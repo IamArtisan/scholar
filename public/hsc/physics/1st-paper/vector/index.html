@@ -16,211 +16,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="/assets/css/tokens.css">
-<style>
-/* Chapter page layout: sticky progress bar, contents sidebar on wide screens, one reading column with
-   graph-paper lab panels and worked-solution blocks. Colours and fonts come from /assets/css/tokens.css. */
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-[hidden]{display:none!important}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17.5px;line-height:1.75;margin:0}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
-a{color:var(--a)}
-:focus-visible{outline:3px solid var(--a);outline-offset:2px;border-radius:6px}
-
-.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:15px;color:var(--muted);min-width:0}
-.crumbs a{color:var(--muted);text-decoration:none}
-.crumbs a:hover{color:var(--ink);text-decoration:underline}
-.crumbs .home{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:22px;line-height:1;color:var(--ink);margin-right:4px}
-.crumbs .home:hover{text-decoration:none}
-.crumbs .home img{display:block;border-radius:8px}
-.crumbs .sep{opacity:.45}
-.crumbs b{font-weight:600;color:var(--ink)}
-.theme-btn{font:inherit;font-size:14.5px;font-weight:500;border:0;background:var(--sheet);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap}
-.theme-btn:hover{background:var(--chip)}
-
-.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--rule);
-  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:10px}
-.topbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
-.prog{flex:1;min-width:170px;display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:500;color:var(--muted)}
-.prog-bar{flex:1;height:8px;background:var(--sheet);border-radius:4px;overflow:hidden}
-.prog-bar i{display:block;height:100%;width:0;border-radius:4px;background:var(--a);transition:width .3s}
-
-.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:44px;
-  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:32px 80px}
-.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);align-self:start;max-height:calc(100vh - 100px);overflow:auto;font-size:15.5px}
-.toc h4{font-family:var(--display);margin:0 0 8px 12px;font-size:19px;font-weight:800}
-.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
-.toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--ink);padding:5px 12px;border-radius:12px;line-height:1.4}
-.toc a:hover{background:var(--sheet)}
-.toc a .n{font-size:13px;font-weight:600;color:var(--muted);min-width:34px;font-variant-numeric:tabular-nums}
-.toc a.done{color:var(--muted)}
-.toc a.done::after{content:"✓";margin-left:auto;color:var(--good);font-weight:700}
-.toc-mobile{display:none}
-main{min-width:0;max-width:820px}
-
-@media (max-width:980px){
-  .shell{grid-template-columns:minmax(0,1fr)}
-  .toc{display:none}
-  .toc-mobile{display:block;background:var(--sheet);border-radius:18px;padding:10px 18px;margin-bottom:28px}
-  .toc-mobile summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:18px}
-  .toc-mobile ol{list-style:none;padding:0;margin:8px 0;display:grid;gap:2px}
-  .toc-mobile a{text-decoration:none;color:var(--ink);display:block;padding:3px 0}
-}
-
-.hero{display:grid;gap:14px;margin-bottom:56px}
-.eyebrow{font-size:16px;font-weight:600;color:var(--muted)}
-.hero h1{font-family:var(--display);font-size:clamp(60px,11vw,112px);line-height:1;margin:0;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
-.hero h1 .en{font-family:var(--body);font-size:18px;font-weight:600;line-height:1.5;background:var(--hl);color:var(--hl-ink);border-radius:999px;padding:3px 18px;rotate:-4deg}
-.hero p.lead{margin:0;font-size:19px;color:var(--muted);max-width:62ch}
-
-section.chap{scroll-margin-top:84px;margin-bottom:72px}
-.sec-head{display:flex;align-items:flex-start;gap:10px 14px;flex-wrap:wrap;margin-bottom:14px}
-.sec-head .num{font-family:var(--display);font-size:19px;font-weight:800;line-height:1.5;background:var(--sky);border-radius:999px;padding:2px 14px;margin-top:6px;font-variant-numeric:tabular-nums}
-.sec-head h2{font-family:var(--display);font-size:clamp(28px,4.4vw,38px);line-height:1.2;margin:0;flex:1;min-width:220px;font-weight:800;text-wrap:balance}
-.sec-head h2 .en{display:block;font-family:var(--body);font-size:15.5px;font-weight:500;color:var(--muted);margin-top:2px}
-.done-btn{font-family:var(--body);font-size:15px;font-weight:500;border:2px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 18px;cursor:pointer;margin-top:6px}
-.done-btn:hover{border-color:var(--ink)}
-.done-btn[aria-pressed="true"]{background:var(--good-bg);color:var(--good);border-color:transparent}
-.done-btn[aria-pressed="true"]::before{content:"✓ "}
-h3{font-family:var(--display);font-size:24px;margin:34px 0 6px;font-weight:700;line-height:1.3;text-wrap:balance}
-h3 .en{font-family:var(--body);font-size:15px;font-weight:500;color:var(--muted);margin-left:6px}
-p{margin:8px 0}
-main :is(p,ul,ol,.note,.def,.q){overflow-x:auto;overflow-y:hidden} /* a long inline formula scrolls inside its own block instead of widening the page */
-ul,ol{padding-left:1.3em;margin:8px 0}
-li{margin:3px 0}
-.def{background:var(--sky);padding:14px 20px;margin:14px 0;border-radius:20px}
-.def b:first-child{font-family:var(--display);font-size:1.08em}
-.hot{background:var(--hl);color:var(--hl-ink);font-size:13px;padding:1px 10px;border-radius:999px;font-weight:600;white-space:nowrap;vertical-align:2px;margin-left:6px}
-.note{background:var(--butter);border-radius:20px;padding:14px 20px;margin:16px 0;font-size:16.5px}
-.note b{font-family:var(--display)}
-.eq{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:6px 0}
-.v{position:relative;display:inline-block;font-style:italic;font-family:"Times New Roman",serif;padding-top:.15em}
-.v::before{content:"→";position:absolute;top:-.55em;left:0;right:0;text-align:center;font-size:.72em;font-style:normal}
-.mono{font-family:var(--mono);font-size:.9em}
-table.t{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
-table.t th,table.t td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
-table.t th{font-weight:600;color:var(--muted);font-size:14.5px}
-table.t.c td,table.t.c th{text-align:center}
-.tw{overflow-x:auto}
-
-/* interactive lab: tinted panel, white graph paper inside */
-.lab{background:var(--sheet);border-radius:28px;margin:22px 0;overflow:hidden}
-.lab-head{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap;padding:16px 22px 12px}
-.lab-head b{font-family:var(--display);font-size:21px;font-weight:800}
-.lab-head .tag{font-size:14px;color:var(--muted)}
-.lab-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;padding:0 14px 14px}
-@media (max-width:720px){.lab-body{grid-template-columns:minmax(0,1fr)}}
-.stage{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;min-width:0;border-radius:18px;overflow:hidden}
-.stage svg{display:block;width:100%;height:auto;touch-action:none}
-.controls{padding:8px 8px 4px 20px;display:grid;gap:10px;align-content:start;min-width:0;font-size:15.5px}
-@media (max-width:720px){.controls{padding:16px 8px 4px}}
-.ctl{display:grid;gap:2px}
-.ctl label{display:flex;justify-content:space-between;gap:8px;font-weight:500}
-.ctl label output{font-family:var(--mono);font-size:14px;color:var(--ink)}
-input[type=range]{width:100%;accent-color:var(--a)}
-.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15.5px;border-top:1px solid var(--rule);padding-top:10px;margin:0}
-.readout dt{color:var(--muted)}
-.readout dd{margin:0;font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-button.b{font-family:var(--body);font-size:15px;font-weight:500;border:2px solid transparent;background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer}
-button.b:hover{border-color:var(--ink)}
-button.b.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.small{font-size:14.5px;color:var(--muted)}
-.handle{cursor:grab}
-.handle:focus{outline:none}
-.handle:focus-visible circle.ring{stroke:var(--ink);stroke-width:2}
-.lbl{font-family:var(--mono);font-size:13px;font-weight:600}
-
-/* live worked solution under each lab */
-.work{background:var(--work);padding:16px 22px 18px;font-size:16px}
-.work h6{margin:0 0 4px;font-family:var(--display);font-size:18px;font-weight:700}
-.work .fml{margin:2px 0 8px}
-.work ol{margin:6px 0 0;padding-left:1.4em;display:grid;gap:6px}
-.work li{margin:0}
-.work .calc{display:block;font-family:var(--mono);font-size:14px;overflow-x:auto;white-space:nowrap;padding:1px 0;font-variant-numeric:tabular-nums}
-.work .why{display:block;color:var(--muted);font-size:15px}
-
-/* solved examples */
-details.ex{background:var(--sheet);border-radius:20px;margin:10px 0;padding:0 20px}
-details.ex[open]{box-shadow:inset 0 0 0 2px var(--grid-strong)}
-details.ex>summary{cursor:pointer;padding:14px 0;list-style:none;display:flex;gap:12px;align-items:baseline}
-details.ex>summary::-webkit-details-marker{display:none}
-details.ex>summary::before{content:"+";flex:none;align-self:flex-start;width:26px;height:26px;margin-top:2px;border-radius:50%;background:var(--ink);color:var(--paper);font-weight:700;line-height:26px;text-align:center}
-details.ex[open]>summary::before{content:"−";background:var(--a);color:var(--on-a)}
-details.ex>summary .q{flex:1;min-width:0}
-details.ex>summary .src{font-size:13.5px;color:var(--muted);white-space:nowrap}
-details.ex .sol{border-top:1px solid var(--rule);padding:12px 0 18px;display:grid;gap:8px}
-.sol .row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:baseline}
-.sol .row>b{font-size:14px;font-weight:600;color:var(--muted);padding-top:2px}
-.sol .row.idea>b{color:var(--c)}
-.sol .row.fm>b{color:var(--a)}
-.sol .row>div{min-width:0;overflow-x:auto}
-.sol ol.steps{margin:0;padding-left:1.4em;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;overflow-x:auto;overflow-y:hidden}
-.sol ol.steps li{margin:0}
-@media (max-width:520px){.sol .row{grid-template-columns:minmax(0,1fr);gap:0}}
-.ans{display:inline-block;justify-self:start;background:var(--good-bg);color:var(--good);font-weight:600;padding:2px 14px;border-radius:999px;margin-top:4px}
-
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
-.card{background:var(--sheet);border:0;border-radius:20px;padding:16px 18px;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:4px}
-.card h5{margin:0;font-family:var(--display);font-size:19px;font-weight:700}
-.card h5 small{font-family:var(--body);font-weight:500;color:var(--muted);font-size:13.5px;margin-left:4px}
-.card p{margin:0;font-size:15.5px;line-height:1.6}
-.card .eg{color:var(--muted);font-size:14.5px}
-.quizmode .card{cursor:pointer}
-.quizmode .card:not(.shown) p{filter:blur(6px);user-select:none}
-.quizmode .card:not(.shown)::after{content:"ট্যাপ করে সংজ্ঞা দেখো";font-size:13.5px;font-weight:500;color:var(--a)}
-
-.sort{display:grid;gap:6px;margin:10px 0}
-.sort-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--sheet);border:2px solid transparent;border-radius:16px;padding:8px 14px}
-.sort-row .nm{flex:1;min-width:120px;font-weight:500}
-.sort-row .fb{font-size:14px;width:100%;color:var(--muted)}
-.sort-row.ok{border-color:var(--good);background:var(--good-bg)}
-.sort-row.no{border-color:var(--bad);background:var(--bad-bg)}
-
-.calc-in{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px 8px;align-items:center;padding:6px 22px 16px}
-.calc-in .hd{font-size:14px;font-weight:600;color:var(--muted);text-align:center}
-.calc-in .nm{font-family:var(--mono);font-weight:700}
-.calc-in input{width:100%;min-width:0;font-family:var(--mono);font-size:15px;padding:7px 8px;border:2px solid transparent;border-radius:12px;background:var(--paper);color:var(--ink);text-align:center}
-.calc-in input:focus{outline:none;border-color:var(--a)}
-.calc-out{padding:6px 22px 16px}
-.calc-out table td:last-child{font-family:var(--mono);font-size:14px;white-space:nowrap}
-.pills{display:flex;flex-wrap:wrap;gap:6px;padding:4px 22px}
-.pill{font-size:14px;font-weight:500;padding:2px 12px;border-radius:999px;background:var(--paper);color:var(--muted)}
-.pill.yes{color:var(--good);background:var(--good-bg)}
-
-.mcq{display:grid;gap:14px}
-.mq{background:var(--sheet);border-radius:20px;padding:16px 20px}
-.mq .qt{font-weight:600;display:flex;gap:8px}
-.mq .qt .qn{color:var(--muted);font-weight:600;min-width:26px;font-variant-numeric:tabular-nums}
-.mq .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
-@media (max-width:560px){.mq .opts{grid-template-columns:minmax(0,1fr)}}
-.mq .opts button{font:inherit;font-size:16px;text-align:left;background:var(--paper);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:8px 14px;cursor:pointer;display:flex;gap:8px}
-.mq .opts button:hover{border-color:var(--grid-strong)}
-.mq .opts button .k{color:var(--muted)}
-.mq .opts button.right{background:var(--good-bg);border-color:var(--good)}
-.mq .opts button.wrong{background:var(--bad-bg);border-color:var(--bad)}
-.mq .why{font-size:15px;color:var(--muted);margin-top:10px;border-top:1px solid var(--rule);padding-top:8px}
-.score{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border-radius:999px;padding:10px 12px 10px 24px;margin-top:14px;font-weight:600;box-shadow:var(--shadow)}
-.score button{background:var(--paper);color:var(--ink);border:0;border-radius:999px;padding:4px 16px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
-
-.fsearch{width:100%;font:inherit;padding:11px 20px;border:2px solid transparent;border-radius:999px;background:var(--sheet);color:var(--ink);margin:8px 0 12px}
-.fsearch:focus{outline:none;border-color:var(--a);background:var(--paper)}
-.flist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.fitem{background:var(--sheet);border-radius:18px;padding:12px 16px;min-width:0}
-.fitem .fn{font-size:14.5px;font-weight:600}
-.fitem .eq{font-size:15px}
-.fitem .fw{font-size:14px;color:var(--muted);line-height:1.5}
-
-.method{counter-reset:m;list-style:none;padding:0;display:grid;gap:10px}
-.method li{counter-increment:m;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:baseline}
-.method li::before{content:counter(m);font-family:var(--display);font-weight:800;color:var(--hl-ink);background:var(--hl);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:16px}
-
-.errata li{margin:8px 0}
-footer{color:var(--muted);font-size:15px;border-top:1px solid var(--rule);padding-top:16px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
+<link rel="stylesheet" href="/assets/css/chapter.css">
 </head>
-<body>
+<body data-chapter="hsc/physics/1st-paper/vector" data-chapter-title="ভেক্টর" data-chapter-sub="এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ২" data-legacy-progress="vec-done">
 
 <div class="topbar"><div class="topbar-in">
   <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/physics/">পদার্থবিজ্ঞান</a><span class="sep">/</span><a href="/hsc/physics/1st-paper/">প্রথম পত্র</a><span class="sep">/</span><b aria-current="page">২. ভেক্টর</b></nav>
@@ -1005,7 +803,7 @@ footer{color:var(--muted);font-size:15px;border-top:1px solid var(--rule);paddin
 <details class="ex"><summary><span class="q"><b>২.</b> 10 km চওড়া নদীতে স্রোত 5 km/h। প্রথম মাঝি 10 km/h বেগে স্রোতের সাথে α কোণে, দ্বিতীয় মাঝি 10 km/h বেগে স্রোতের লম্বভাবে যাত্রা করল। (গ) α কত হলে প্রথম মাঝি সোজা অপর পাড়ে পৌঁছাবে? (ঘ) কে আগে পৌঁছাবে?</span><span class="src">রা.বো, চ.বো ২০২২</span></summary><div class="sol">
 <div class="row fm"><b>সূত্র</b><div>\(\cos\alpha=-u/v\); পার হওয়ার সময় \(t=\dfrac{l}{v\sin\alpha}\)</div></div>
 <div class="row"><b>(গ)</b><div>\(\cos\alpha=-5/10=-0.5\Rightarrow\alpha=120^\circ\)</div></div>
-<div class="row"><b>(ঘ)</b><ol class="steps"><li>২য় মাঝি (α = 90°): \(t_2=10/10=1\) h</li><li>১ম মাঝি: আড়াআড়ি উপাংশ \(10\sin120^\circ=8.66\) km/h, \(t_1=10/8.66=1.15\) h</li><li>\(t_2<t_1\): লম্বভাবে চালালে আড়াআড়ি উপাংশ পুরো 10 km/h, তাই দ্বিতীয় মাঝি আগে পৌঁছাবে (যদিও ভাটিতে 5 km সরে যাবে)।</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>২য় মাঝি (α = 90°): \(t_2=10/10=1\) h</li><li>১ম মাঝি: আড়াআড়ি উপাংশ \(10\sin120^\circ=8.66\) km/h, \(t_1=10/8.66=1.15\) h</li><li>\(t_2&lt;t_1\): লম্বভাবে চালালে আড়াআড়ি উপাংশ পুরো 10 km/h, তাই দ্বিতীয় মাঝি আগে পৌঁছাবে (যদিও ভাটিতে 5 km সরে যাবে)।</li></ol></div>
 <span class="ans">(গ) 120° (ঘ) দ্বিতীয় মাঝি</span></div></details>
 
 <details class="ex"><summary><span class="q"><b>৩.</b> বৃষ্টি উল্লম্বভাবে 6 km/h বেগে পড়ছে। একজন 4 km/h বেগে হাঁটছে, আরেকজন 8 km/h বেগে সাইকেলে যাচ্ছে। (গ) হাঁটা লোকের সাপেক্ষে বৃষ্টির বেগ কত? (ঘ) দুজনের ছাতা একই রকম বাঁকানো নয়, বিশ্লেষণ কর।</span><span class="src">রা.বো. ২০১৭</span></summary><div class="sol">
@@ -1087,98 +885,11 @@ footer{color:var(--muted);font-size:15px;border-top:1px solid var(--rule);paddin
 </main>
 </div>
 
-<script>
-window.MathJax = {
-  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
-  svg: { fontCache: 'global' },
-  options: { enableMenu: false }
-};
-</script>
+<script src="/assets/js/chapter.js"></script>
 <script>
 (function () {
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const NS = 'http://www.w3.org/2000/svg';
-  const bn = s => String(s).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-  const deg = Math.PI / 180;
-  const fmt = (n, d = 2) => {
-    if (!isFinite(n)) return '∞';
-    if (Math.abs(n) < 1e-9) n = 0;
-    return (+n.toFixed(d)).toString().replace('-', '−');
-  };
-  const p = (n, d = 2) => (n < 0 && Math.abs(n) >= 1e-9 ? '(' + fmt(n, d) + ')' : fmt(n, d));
-  const store = {
-    get(k, f) { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  };
-  function el(tag, attrs, parent) {
-    const e = document.createElementNS(NS, tag);
-    for (const k in attrs) {
-      if (k === 'text') e.textContent = attrs[k];
-      else e.setAttribute(k, attrs[k]);
-    }
-    if (parent) parent.appendChild(e);
-    return e;
-  }
-  function arrow(svg, x1, y1, x2, y2, color, mk, extra) {
-    const len = Math.hypot(x2 - x1, y2 - y1);
-    const a = el('line', Object.assign({ x1, y1, x2, y2, style: 'stroke:var(' + color + ')', 'stroke-width': 2.6, 'stroke-linecap': 'round' }, extra || {}), svg);
-    if (len > 6) a.setAttribute('marker-end', 'url(#' + mk + ')');
-    return a;
-  }
-  function text(svg, x, y, s, color, extra) {
-    return el('text', Object.assign({ x, y, class: 'lbl', style: 'fill:var(' + color + ')', text: s }, extra || {}), svg);
-  }
-  function readout(dl, rows) {
-    dl.innerHTML = rows.map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('');
-  }
-  // steps: [explanation, calculation] pairs
-  function work(ol, steps) {
-    ol.innerHTML = steps.map(s => '<li><span class="why">' + s[0] + '</span>' + (s[1] ? '<span class="calc">' + s[1] + '</span>' : '') + '</li>').join('');
-  }
-  function bindRange(id, unit, fn) {
-    const inp = $('#' + id), out = $('#' + id + 'o');
-    const upd = () => { out.textContent = fmt(+inp.value, 2) + (unit || ''); fn(); };
-    inp.addEventListener('input', upd);
-    return { inp, upd };
-  }
-  const ang = (y, x) => Math.atan2(y, x) / deg;
-
-  /* ---------- progress + TOC ---------- */
-  const secs = $$('section.chap');
-  const PKEY = 'scholar:progress:hsc/physics/1st-paper/vector';
-  const saved = store.get(PKEY, null);
-  const done = new Set(saved && saved.done ? saved.done : store.get('vec-done', []));
-  const saveProgress = () => store.set(PKEY, { done: Array.from(done), total: secs.length });
-  saveProgress();
-  store.set('scholar:last', { href: '/hsc/physics/1st-paper/vector/', path: 'hsc/physics/1st-paper/vector', title: 'ভেক্টর', sub: 'এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ২', at: Date.now() });
-  const toc = $('#toc'), tocM = $('#tocM');
-  secs.forEach(s => {
-    const li = document.createElement('li');
-    li.innerHTML = '<a href="#' + s.id + '"><span class="n">' + s.dataset.n + '</span><span>' + s.dataset.title + '</span></a>';
-    toc.appendChild(li);
-    const li2 = document.createElement('li');
-    li2.innerHTML = '<a href="#' + s.id + '">' + s.dataset.n + ' · ' + s.dataset.title + '</a>';
-    tocM.appendChild(li2);
-  });
-  function paintProgress() {
-    let n = 0;
-    secs.forEach((s, i) => {
-      const on = done.has(s.id); if (on) n++;
-      const b = $('.done-btn', s);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.textContent = on ? '✓ পড়া শেষ' : 'পড়া শেষ';
-      toc.children[i].firstChild.classList.toggle('done', on);
-    });
-    $('#progTxt').textContent = bn(n) + '/' + bn(secs.length) + ' অংশ পড়া শেষ';
-    $('#progBar').style.width = (n / secs.length * 100) + '%';
-  }
-  secs.forEach(s => $('.done-btn', s).addEventListener('click', () => {
-    done.has(s.id) ? done.delete(s.id) : done.add(s.id);
-    saveProgress();
-    paintProgress();
-  }));
-  paintProgress();
+  // shared helpers, contents, progress, formula search and MathJax come from /assets/js/chapter.js
+  const { $, $$, bn, fmt, p, el, arrow, text, readout, work, bindRange, ang, deg } = Scholar;
 
   /* ---------- playground ---------- */
   const pg = { A: { x: 5, y: 2 }, B: { x: 2, y: 4 }, sub: false };
@@ -1295,21 +1006,7 @@ window.MathJax = {
     ['তাপমাত্রা', 's', 'স্কেলার ক্ষেত্রের উদাহরণ।'],
     ['কৌণিক ভরবেগ', 'v', 'L = r × p, ক্রস গুণফল।']
   ];
-  const sortBox = $('#sort'); let sOk = 0, sDone = 0;
-  items.forEach(([n, ans, why]) => {
-    const row = document.createElement('div'); row.className = 'sort-row';
-    row.innerHTML = '<span class="nm">' + n + '</span><button class="b" type="button" data-v="s">স্কেলার</button><button class="b" type="button" data-v="v">ভেক্টর</button><span class="fb" hidden></span>';
-    row.addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b || row.dataset.done) return;
-      row.dataset.done = 1; sDone++;
-      const ok = b.dataset.v === ans; if (ok) sOk++;
-      row.classList.add(ok ? 'ok' : 'no');
-      const fb = $('.fb', row); fb.hidden = false;
-      fb.textContent = (ok ? 'ঠিক। ' : 'ভুল, এটি ' + (ans === 'v' ? 'ভেক্টর' : 'স্কেলার') + '। ') + why;
-      $('#sortScore').textContent = bn(sOk) + '/' + bn(sDone) + ' সঠিক' + (sDone === items.length ? ' · সব শেষ!' : '');
-    });
-    sortBox.appendChild(row);
-  });
+  Scholar.sortGame($('#sort'), $('#sortScore'), items, [['s', 'স্কেলার'], ['v', 'ভেক্টর']]);
 
   /* ---------- special vector cards ---------- */
   const V_ = s => '<span class="v">' + s + '</span>';
@@ -1333,20 +1030,7 @@ window.MathJax = {
     ['অক্ষীয় ভেক্টর', 'Axial', 'বস্তুর ঘূর্ণনের সাথে যুক্ত; ঘূর্ণন অক্ষ বরাবর রেখা দিয়ে প্রকাশ, দিক স্ক্রু নিয়মে।', 'কৌণিক বেগ, কৌণিক ত্বরণ, কৌণিক ভরবেগ'],
     ['সীমাবদ্ধ ভেক্টর', 'Localized', 'যে ভেক্টরের পাদবিন্দু নির্দিষ্ট। অবস্থান ভেক্টর সীমাবদ্ধ, কারণ সবসময় মূলবিন্দু থেকে নিতে হয়।', 'BB\'23, \'17']
   ];
-  const cardBox = $('#cards');
-  cards.forEach(([n, en, d, eg]) => {
-    const c = document.createElement('div'); c.className = 'card';
-    c.innerHTML = '<h5>' + n + '<small>' + en + '</small></h5><p>' + d + (eg ? '<br><span class="eg">' + eg + '</span>' : '') + '</p>';
-    c.addEventListener('click', () => { if (cardBox.classList.contains('quizmode')) c.classList.toggle('shown'); });
-    c.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && cardBox.classList.contains('quizmode')) { e.preventDefault(); c.classList.toggle('shown'); } });
-    cardBox.appendChild(c);
-  });
-  $('#quizToggle').addEventListener('click', e => {
-    const on = cardBox.classList.toggle('quizmode');
-    e.currentTarget.setAttribute('aria-pressed', on);
-    e.currentTarget.textContent = on ? 'সব সংজ্ঞা দেখাও' : 'নিজেকে যাচাই: সংজ্ঞা লুকাও';
-    $$('.card', cardBox).forEach(c => { c.classList.remove('shown'); c.tabIndex = on ? 0 : -1; if (on) c.setAttribute('role', 'button'); else c.removeAttribute('role'); });
-  });
+  Scholar.flashcards($('#cards'), $('#quizToggle'), cards);
 
   /* ---------- parallelogram ---------- */
   const parSvg = $('#parSvg');
@@ -1743,13 +1427,6 @@ window.MathJax = {
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawField); } catch (e) {}
   new MutationObserver(drawField).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-  /* ---------- formula search ---------- */
-  $('#fq').addEventListener('input', e => {
-    const q = e.target.value.trim().toLowerCase(); let shown = 0;
-    $$('#flist .fitem').forEach(f => { const ok = !q || f.textContent.toLowerCase().includes(q); f.hidden = !ok; if (ok) shown++; });
-    $('#fnone').hidden = shown > 0;
-  });
-
   /* ---------- MCQ ---------- */
   const R = String.raw;
   const Q = [
@@ -1782,37 +1459,8 @@ window.MathJax = {
     ['দুটি অসমান ভেক্টরের লব্ধি—', ['শূন্য হতে পারে', 'কখনো শূন্য হয় না', 'সবসময় বড়টির সমান', 'সবসময় লম্ব'], 1, R`সবচেয়ে কম লব্ধি যখন বিপরীতমুখী: \(R_{min}=P-Q\)। P ≠ Q হলে এটা শূন্য নয়।`],
     [R`\(\vec F\) ও \(\vec s\)-এর মধ্যবর্তী কোণ 90° হলে কাজ—`, ['সর্বোচ্চ', 'ঋণাত্মক', 'শূন্য', 'Fs'], 2, R`\(W=\vec F\cdot\vec s=Fs\cos90^\circ=0\): সরণের দিকে বলের কোনো উপাংশ নেই।`]
   ];
-  const list = $('#mcqList'); const ans = {};
-  const K = ['ক', 'খ', 'গ', 'ঘ'];
-  Q.forEach((q, i) => {
-    const d = document.createElement('div'); d.className = 'mq';
-    d.innerHTML = '<div class="qt"><span class="qn">' + bn(i + 1) + '.</span><span>' + q[0] + '</span></div><div class="opts">' +
-      q[1].map((o, j) => '<button type="button" data-j="' + j + '"><span class="k">' + K[j] + '</span><span>' + o + '</span></button>').join('') +
-      '</div><div class="why" hidden></div>';
-    d.querySelector('.opts').addEventListener('click', e => {
-      const b = e.target.closest('button'); if (!b || ans[i] !== undefined) return;
-      const j = +b.dataset.j; ans[i] = j;
-      const bs = d.querySelectorAll('.opts button');
-      bs[q[2]].classList.add('right'); if (j !== q[2]) b.classList.add('wrong');
-      const w = d.querySelector('.why'); w.hidden = false;
-      w.innerHTML = (j === q[2] ? '<b style="color:var(--good)">সঠিক।</b> ' : '<b style="color:var(--bad)">ভুল।</b> সঠিক উত্তর (' + K[q[2]] + ')। ') + q[3];
-      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([w]).catch(() => {});
-      score();
-    });
-    list.appendChild(d);
-  });
-  function score() {
-    const n = Object.keys(ans).length, ok = Object.keys(ans).filter(i => ans[i] === Q[i][2]).length;
-    $('#mcqScore').textContent = bn(ok) + '/' + bn(n) + ' সঠিক · মোট ' + bn(Q.length) + 'টি প্রশ্ন';
-  }
-  score();
-  $('#mcqReset').addEventListener('click', () => {
-    Object.keys(ans).forEach(k => delete ans[k]);
-    $$('.mq', list).forEach(d => { d.querySelectorAll('button').forEach(b => b.classList.remove('right', 'wrong')); d.querySelector('.why').hidden = true; });
-    score();
-  });
+  Scholar.mcq(Q);
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
 </body>
 </html>
