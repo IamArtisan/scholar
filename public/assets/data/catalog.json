@@ -205,7 +205,28 @@
           "en": "Money",
           "desc": "সুদ, কিস্তি আর বিলের পেছনের গণিত",
           "children": [
-            { "n": 1, "slug": "compound-interest", "kind": "chapter", "title": "চক্রবৃদ্ধি সুদ", "en": "Compound interest", "status": "soon" },
+            {
+              "n": 1,
+              "slug": "compound-interest",
+              "kind": "chapter",
+              "title": "চক্রবৃদ্ধি সুদ",
+              "en": "Compound interest",
+              "status": "auto-published",
+              "publishedAt": "2026-12-12",
+              "sections": 9,
+              "summary": "সরল ও চক্রবৃদ্ধি সুদ, বছরে কতবার চক্রবৃদ্ধি ও কার্যকর হার, ৭২-এর নিয়ম, মাসিক সঞ্চয় (DPS), ঋণ ও মূল্যস্ফীতি, সাথে টাকার বরফ-গোলা, গ্রোথ-কার্ভ আর ডিপিএস ল্যাব এবং ১৬টি MCQ।",
+              "topics": [
+                { "t": "সুদ কী, সরল সুদ", "a": "simple", "k": "সুদ আসল সবৃদ্ধিমূল সরল সুদ মুনাফা interest principal simple interest Prt" },
+                { "t": "চক্রবৃদ্ধি সুদের সূত্র", "a": "compound", "k": "চক্রবৃদ্ধি সুদ সুদের ওপর সুদ compound interest formula P(1+r)^t" },
+                { "t": "ল্যাব: সরল বনাম চক্রবৃদ্ধি", "a": "lab", "k": "গ্রোথ কার্ভ লেখচিত্র সরল বনাম চক্রবৃদ্ধি growth curve simple vs compound calculator" },
+                { "t": "বছরে কতবার চক্রবৃদ্ধি", "a": "frequency", "k": "ত্রৈমাসিক মাসিক দৈনিক অবিরত চক্রবৃদ্ধি কার্যকর হার compounding frequency effective annual rate continuous e" },
+                { "t": "৭২-এর নিয়ম", "a": "rule72", "k": "৭২-এর নিয়ম দ্বিগুণ হওয়ার সময় rule of 72 doubling time" },
+                { "t": "মাসে মাসে জমানো (DPS)", "a": "dps", "k": "ডিপিএস মাসিক সঞ্চয় কিস্তি DPS monthly deposit savings scheme annuity" },
+                { "t": "উল্টো দিক: ঋণ ও মূল্যস্ফীতি", "a": "flip", "k": "ঋণ ক্রেডিট কার্ড মূল্যস্ফীতি প্রকৃত হার বর্তমান মূল্য debt credit card inflation real rate present value" },
+                { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র formula sheet" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ quiz" }
+              ]
+            },
             { "n": 2, "slug": "electricity-bill", "kind": "chapter", "title": "বিদ্যুৎ বিল কীভাবে হিসাব হয়", "en": "How the electricity bill is calculated", "status": "soon" },
             { "n": 3, "slug": "loan-emi", "kind": "chapter", "title": "কিস্তি ও লোন কীভাবে হিসাব হয়", "en": "How loan EMIs work", "status": "soon" }
           ]

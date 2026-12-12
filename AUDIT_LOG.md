@@ -24,3 +24,18 @@ Once a module is approved, change its catalog status from `auto-published` to `v
   - The motion lab treats a direction reversal correctly: when u and a have opposite signs, distance and displacement differ.
   - CQs are original board-style questions, not copied from a specific board paper, so the board year tags are left out.
   - Without MathJax (offline), formulas show as raw TeX. That's the same behaviour as the Vector chapter.
+
+### চক্রবৃদ্ধি সুদ (Compound interest), Explore · Money, Topic 1
+- **Date and route:** 2026-12-12 · [/explore/money/compound-interest/](https://scholar.iamartisan.dev/explore/money/compound-interest/)
+- **Track and topic:** জেনে রাখো (general knowledge) · Money. This is the first explore module, written for any reader. It has 9 sections: simple interest, the compound interest formula, a simple-vs-compound lab, compounding frequency and effective rate, the rule of 72, monthly deposits (DPS), loans and inflation, a formula sheet and 16 MCQs.
+- **Status:** `auto-published`, `publishedAt: 2026-12-12`
+- **Interactive visuals added:**
+  - Snowball hook comparing simple and compound interest: rate 0 to 20%, years 1 to 30.
+  - Growth-curve lab: principal ৳1,000 to ৳10,00,000, rate 0 to 20%, years 0 to 40, compounding yearly, quarterly, monthly or daily. It has a live work panel and a year-by-year table.
+  - DPS lab: monthly deposit ৳500 to ৳20,000, rate 0 to 15%, years 0 to 20.
+- **Formulas and worked examples:** I = Prt; A = P(1 + r/n)^(nt); effective rate (1 + r/n)^n − 1; doubling time ln2 / ln(1 + r/n) (n years) against 72/r; years and rate needed for a target; present value; real rate (1 + r)/(1 + i) − 1; monthly-deposit future value. Every function is checked in `tests/compound-interest.test.mjs`, which has 15 tests including rate 0, years 0 and very large n.
+- **Review notes and edge cases to spot-check:**
+  - Bank DPS and FDR rates in Bangladesh change often. The examples use round rates (about 6 to 10%), not any bank's real rate. Check that they read as illustrations.
+  - Taka amounts use Indian-style grouping (১০,০০,০০০). Check it reads naturally.
+  - Terms to check: সরল সুদ, চক্রবৃদ্ধি সুদ, আসল, মুনাফা, কার্যকর হার, মূল্যস্ফীতি.
+  - Tax and excise duty on interest are left out on purpose. The page says so.
