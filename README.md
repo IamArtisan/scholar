@@ -12,6 +12,7 @@ scholar/
 ├── netlify.toml              Netlify build + headers
 ├── package.json              npm run build / npm run dev
 ├── scripts/build.mjs         generates browse pages, 404, sitemap from the catalog
+├── templates/chapter.html    starting point for a new chapter page (not deployed)
 └── public/                   everything that gets deployed
     ├── index.html            home (generated)
     ├── 404.html              (generated)
@@ -20,7 +21,9 @@ scholar/
     │   ├── data/catalog.json single source of truth for the site structure
     │   ├── css/tokens.css    colours, fonts and subject tones, shared by every page
     │   ├── css/site.css      styles for browse pages
+    │   ├── css/chapter.css   styles shared by every chapter page
     │   ├── js/site.js        search, reading progress, "continue where you left off"
+    │   ├── js/chapter.js     chapter helpers: contents, progress, formula search, MCQ, MathJax
     │   ├── js/theme.js       light / dark / system toggle (shared with chapter pages)
     │   └── img/favicon.svg
     └── hsc/
@@ -45,9 +48,11 @@ Pages use root-relative paths (`/assets/...`), so open them through a server, no
 
 ## Add a chapter
 
-1. Create `public/<level>/<subject>/<paper>/<chapter-slug>/index.html`.
-   Copy the head (including the `tokens.css` link), top bar and progress code from `vector/index.html` so it gets
-   the shared colours and fonts, breadcrumb, theme toggle and progress saving. The progress key is `scholar:progress:<level>/<subject>/<paper>/<chapter-slug>`.
+1. Copy `templates/chapter.html` to `public/<level>/<subject>/<paper>/<chapter-slug>/index.html` and fill in the
+   `{{…}}` placeholders. The page links `assets/css/chapter.css` and `assets/js/chapter.js`, which give it the
+   layout, contents sidebar, progress bar and saving, formula search, MCQ engine and MathJax; put only the
+   chapter's own widgets in its inline script. Set `data-chapter` on `<body>` to `<level>/<subject>/<paper>/<chapter-slug>`:
+   that is also the progress key (`scholar:progress:…`). Inside maths in HTML, write `<` as `&lt;`.
 2. In `catalog.json`, set that chapter's `"status": "ready"` and add `summary`, `sections` and `topics`
    (each topic is `{ "t": title, "a": section id on the page, "k": extra search keywords }`).
 3. `npm run build`. The subject and paper become clickable automatically, the chapter shows up on the home page,

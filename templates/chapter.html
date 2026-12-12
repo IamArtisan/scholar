@@ -1,0 +1,107 @@
+<!doctype html>
+<!--
+  Starting point for a new chapter page. Copy to public/<level>/<subject>/<paper>/<chapter-slug>/index.html
+  and replace every {{…}} placeholder. Shared styles come from /assets/css/chapter.css and shared behaviour
+  (contents, progress, formula search, MCQ, MathJax) from /assets/js/chapter.js; see the comment at the top of
+  chapter.js for what each part expects in the HTML.
+-->
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{chapter title}} · {{subject}} {{paper}} · {{LEVEL}} | Scholar</title>
+<meta name="description" content="{{one-sentence description in Bangla}}">
+<link rel="canonical" href="https://scholar.iamartisan.dev/{{level/subject/paper/slug}}/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="{{chapter title}} · {{subject}} {{paper}} · {{LEVEL}}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/{{level/subject/paper/slug}}/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+</head>
+<body data-chapter="{{level/subject/paper/slug}}" data-chapter-title="{{chapter title}}" data-chapter-sub="{{level subject paper, অধ্যায় N}}">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/{{level}}/">{{level}}</a><span class="sep">/</span><a href="/{{level/subject}}/">{{subject}}</a><span class="sep">/</span><a href="/{{level/subject/paper}}/">{{paper}}</a><span class="sep">/</span><b aria-current="page">{{N. chapter title}}</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">{{level subject paper}}, অধ্যায় {{N}}</div>
+  <h1>{{chapter title}}<span class="en">{{English title}}</span></h1>
+  <p class="lead">{{what this chapter covers}}</p>
+</header>
+
+<!-- One <section class="chap"> per contents entry. id = anchor used in catalog.json topics. -->
+<section class="chap" id="{{section-id}}" data-title="{{short title for contents}}" data-n="{{N.1}}">
+<div class="sec-head"><span class="num">{{N.1}}</span><h2>{{section heading}}<span class="en">{{English}}</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>{{text}} Inline maths: \(v=u+at\). Write "less than" inside maths as &lt; so the browser doesn't read it as a tag.</p>
+
+<details class="ex"><summary><span class="q">{{worked example question}}</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>{{given}}</div></div>
+<div class="row idea"><b>ধারণা</b><div>{{idea}}</div></div>
+<div class="row fm"><b>সূত্র</b><div>{{formula}}</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>{{step}}</li></ol></div>
+<span class="ans">{{answer}}</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">{{name}}</div><div class="eq">\({{formula}}\)</div><div class="fw">{{when to use}}</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল, ব্যবহৃত সূত্র আর হিসাব দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/{{level/subject/paper}}/">← {{paper}}ের সব অধ্যায়</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, p, el, arrow, text, readout, work, bindRange, ang, deg } = Scholar;
+
+  /* ---------- this chapter's widgets go here ---------- */
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  Scholar.mcq([
+    [R`{{question}}`, ['{{a}}', '{{b}}', '{{c}}', '{{d}}'], 0, R`{{why}}`]
+  ]);
+})();
+</script>
+</body>
+</html>
