@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>কাজ, শক্তি ও ক্ষমতা · এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র · HSC | Scholar</title>
+<meta name="description" content="কাজ, পরিবর্তনশীল বল ও স্প্রিংয়ের কাজ, গতিশক্তি, বিভবশক্তি, কাজ-শক্তি উপপাদ্য, শক্তির সংরক্ষণ, ক্ষমতা ও কর্মদক্ষতা: রোলার কোস্টার, F–x ক্ষেত্রফল ও মোটর-দক্ষতা ল্যাবসহ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/physics/1st-paper/work-energy-power/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="কাজ, শক্তি ও ক্ষমতা · এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/physics/1st-paper/work-energy-power/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+</head>
+<body data-chapter="hsc/physics/1st-paper/work-energy-power" data-chapter-title="কাজ, শক্তি ও ক্ষমতা" data-chapter-sub="এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ৫">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/physics/">পদার্থবিজ্ঞান</a><span class="sep">/</span><a href="/hsc/physics/1st-paper/">পদার্থবিজ্ঞান প্রথম পত্র</a><span class="sep">/</span><b aria-current="page">৫. কাজ, শক্তি ও ক্ষমতা</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ৫</div>
+  <h1>কাজ, শক্তি ও ক্ষমতা<span class="en">Work, Energy and Power</span></h1>
+  <p class="lead">রোলার কোস্টারের গাড়িতে কোনো ইঞ্জিন নেই, তবু সে নামে, ওঠে, আবার নামে। শুরুর উঁচু চূড়ায় জমা থাকা <b style="color:var(--a)">বিভবশক্তি</b> নামার সময় <b style="color:var(--r)">গতিশক্তিতে</b> বদলায়, ওঠার সময় আবার ফিরে আসে। ঘর্ষণ থাকলে কিছু শক্তি <b style="color:var(--b)">তাপ</b> হয়ে যায়। নিচে উচ্চতা আর ঘর্ষণ বদলে "চালাও" চাপো, তারপর শক্তির বারগুলো লক্ষ কর: মোট শক্তি কখনো বাড়ে না।</p>
+
+  <div class="lab" id="cl">
+    <div class="lab-head"><b>রোলার কোস্টার শক্তি ল্যাব</b><span class="tag">নীল = বিভবশক্তি · সবুজ = গতিশক্তি · লাল = তাপ</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="cSvg" viewBox="0 0 420 330" role="img" aria-label="রোলার কোস্টারের ট্র্যাক, গাড়ি এবং শক্তির বার"></svg></div>
+      <div class="controls">
+        <div class="ctl"><label for="cH">শুরুর উচ্চতা H <output id="cHo"></output></label><input type="range" id="cH" min="10" max="40" step="1" value="30"></div>
+        <div class="ctl"><label for="cH2">মাঝের পাহাড় H₂ <output id="cH2o"></output></label><input type="range" id="cH2" min="0" max="45" step="1" value="20"></div>
+        <div class="ctl"><label for="cV">শুরুর বেগ v₀ <output id="cVo"></output></label><input type="range" id="cV" min="0" max="10" step="0.5" value="0"></div>
+        <div class="ctl"><label for="cM">ভর m <output id="cMo"></output></label><input type="range" id="cM" min="100" max="1000" step="50" value="400"></div>
+        <div class="ctl"><label for="cMu">ঘর্ষণ সহগ μ <output id="cMuo"></output></label><input type="range" id="cMu" min="0" max="0.3" step="0.01" value="0.05"></div>
+        <div class="btns"><button class="b" type="button" id="cGo">▶ চালাও</button><button class="b" type="button" id="cFric" aria-pressed="false">ঘর্ষণ: বন্ধ</button><button class="b" type="button" id="cReset">শুরুতে ফেরো</button></div>
+        <dl class="readout" id="cOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <div class="fml small">\(E_0=mgH+\tfrac12mv_0^2,\quad E_k=E_0-mgh-W_{\text{ঘর্ষণ}}\)</div>
+      <ol id="cWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="prep" data-title="শুরুর আগে" data-n="শুরু">
+<div class="sec-head"><span class="num">শুরু</span><h2>শুরুর আগে যা লাগবে<span class="en">Before you start</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>এই অধ্যায়ের প্রায় সব অঙ্ক তিনটি জিনিসের ওপর দাঁড়িয়ে:</p>
+<ul>
+  <li><b>ভেক্টরের ডট গুণন:</b> কাজ হলো বল আর সরণের ডট গুণফল, \(W=\vec F\cdot\vec s\)। দরকার হলে <a href="/hsc/physics/1st-paper/vector/#products">ভেক্টরের গুণন</a> আবার দেখে নাও।</li>
+  <li><b>নিউটনের দ্বিতীয় সূত্র ও গতির সমীকরণ:</b> \(F=ma\) আর \(v^2=u^2+2as\) মিলিয়েই কাজ-শক্তি উপপাদ্য আসে। দেখো <a href="/hsc/physics/1st-paper/newtonian-mechanics/">নিউটনিয়ান বলবিদ্যা</a>।</li>
+  <li><b>যোগজীকরণ (ক্ষেত্রফল):</b> পরিবর্তনশীল বলের কাজ = \(\int F\,dx\), অর্থাৎ বল-সরণ লেখের নিচের ক্ষেত্রফল।</li>
+</ul>
+<h3>অঙ্ক করার পদ্ধতি</h3>
+<ol class="method">
+  <li><span><b>প্রদত্ত</b> রাশিগুলো SI এককে লেখো: km/h কে m/s করতে 3.6 দিয়ে ভাগ, cm কে m করতে 100 দিয়ে ভাগ, g কে kg করতে 1000 দিয়ে ভাগ।</span></li>
+  <li><span><b>অবস্থা দুটি চিহ্নিত কর:</b> শুরু (১) আর শেষ (২)। কোন অবস্থায় কত উচ্চতা, কত বেগ, তা লিখে রাখো।</span></li>
+  <li><span><b>পথ বাছাই:</b> বল আর সরণ দেওয়া থাকলে \(W=Fs\cos\theta\); বেগ বা উচ্চতা বদলালে শক্তির সংরক্ষণ বা কাজ-শক্তি উপপাদ্য; সময় থাকলে ক্ষমতা।</span></li>
+  <li><span><b>ঘর্ষণ ভুলবে না:</b> ঘর্ষণ থাকলে "আদি শক্তি = শেষ শক্তি + ঘর্ষণে হারানো শক্তি"।</span></li>
+  <li><span><b>যাচাই:</b> গতিশক্তি কখনো ঋণাত্মক হয় না, আর দক্ষতা কখনো 100% ছাড়ায় না।</span></li>
+</ol>
+</section>
+
+<section class="chap" id="work" data-title="কাজ: ধ্রুব বল" data-n="৫.১">
+<div class="sec-head"><span class="num">৫.১</span><h2>ধ্রুব বলের দ্বারা কাজ<span class="en">Work done by a constant force</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>সারা দিন একটা ভারী ব্যাগ হাতে দাঁড়িয়ে থাকলে খুব ক্লান্ত লাগে, কিন্তু পদার্থবিজ্ঞানের ভাষায় ব্যাগের ওপর তুমি কোনো কাজ করোনি, কারণ ব্যাগ সরেনি। কাজ হতে হলে বল প্রয়োগ আর বলের দিকে সরণ, দুটোই লাগে।</p>
+<div class="def"><b>কাজ:</b> বল এবং বলের প্রয়োগবিন্দুর সরণের ডট গুণফল। \(W=\vec F\cdot\vec s=Fs\cos\theta\), যেখানে F = বলের মান, s = সরণের মান, θ = বল ও সরণের মধ্যবর্তী কোণ। কাজ স্কেলার রাশি, একক জুল (J): 1 N বল প্রয়োগে বলের দিকে 1 m সরণ হলে কাজ 1 J।</div>
+<div class="eq">\[W=Fs\cos\theta=F_x s_x+F_y s_y+F_z s_z\]</div>
+<h3>ধনাত্মক, ঋণাত্মক ও শূন্য কাজ</h3>
+<div class="tw"><table class="t"><tr><th>কোণ θ</th><th>কাজ</th><th>উদাহরণ</th></tr>
+<tr><td>0° ≤ θ &lt; 90°</td><td>ধনাত্মক</td><td>ঠেলাগাড়ি সামনে ঠেলা, পড়ন্ত বস্তুর ওপর অভিকর্ষ</td></tr>
+<tr><td>θ = 90°</td><td>শূন্য</td><td>বৃত্তপথে ঘোরা পাথরের ওপর সুতার টান, মাথায় বোঝা নিয়ে সমতলে হাঁটা</td></tr>
+<tr><td>90° &lt; θ ≤ 180°</td><td>ঋণাত্মক</td><td>চলন্ত বাক্সের ওপর ঘর্ষণ বল, ওপরে ছোড়া বলের ওপর অভিকর্ষ</td></tr>
+<tr><td>s = 0</td><td>শূন্য</td><td>দেয়াল ঠেলা, যা নড়ে না</td></tr></table></div>
+<p>ঋণাত্মক কাজ মানে বলটি বস্তু থেকে শক্তি কেড়ে নিচ্ছে। যেমন ব্রেকের ঘর্ষণ গাড়ির গতিশক্তি কমিয়ে তাপে বদলে দেয়।</p>
+
+<div class="lab" id="wl">
+  <div class="lab-head"><b>বল-কোণ ল্যাব</b><span class="tag">লাল তীর = বল · নীল তীর = সরণ · ড্যাশ = সরণের দিকে বলের উপাংশ</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="wSvg" viewBox="0 0 420 210" role="img" aria-label="মেঝেতে বাক্স, বল ও সরণের তীর"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="wF">বল F <output id="wFo"></output></label><input type="range" id="wF" min="0" max="100" step="5" value="50"></div>
+      <div class="ctl"><label for="wS">সরণ s <output id="wSo"></output></label><input type="range" id="wS" min="0" max="10" step="0.5" value="6"></div>
+      <div class="ctl"><label for="wT">কোণ θ <output id="wTo"></output></label><input type="range" id="wT" min="0" max="180" step="5" value="30"></div>
+      <dl class="readout" id="wOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="wWork"></ol></div>
+</div>
+
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি বাক্সকে অনুভূমিকের সাথে 60° কোণে 50 N বলে টেনে মেঝে বরাবর 10 m সরানো হলো। কৃত কাজ কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(F=50\) N, \(s=10\) m, \(\theta=60^\circ\)</div></div>
+<div class="row idea"><b>ধারণা</b><div>সরণ অনুভূমিক, তাই শুধু বলের অনুভূমিক উপাংশ \(F\cos\theta\) কাজ করে। উল্লম্ব উপাংশ সরণের লম্ব, তার কাজ শূন্য।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(W=Fs\cos\theta\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(W=50\times10\times\cos60^\circ=500\times0.5=250\) J</li></ol></div>
+<span class="ans">250 J</span></div></details>
+<details class="ex"><summary><span class="q">মেঝেতে পিছলে চলা একটি বইয়ের ওপর 20 N ঘর্ষণ বল ক্রিয়া করে। বইটি 5 m গেলে ঘর্ষণ বল কত কাজ করে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ঘর্ষণ সবসময় গতির বিপরীতে, তাই \(\theta=180^\circ\) আর \(\cos180^\circ=-1\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(W=20\times5\times(-1)=-100\) J</li><li>ঋণাত্মক চিহ্ন বলছে, ঘর্ষণ বইয়ের গতিশক্তি থেকে 100 J কেড়ে নিয়ে তাপে বদলেছে।</li></ol></div>
+<span class="ans">−100 J</span></div></details>
+<details class="ex"><summary><span class="q">\(\vec F=(3\hat i+4\hat j)\) N বল প্রয়োগে একটি কণার সরণ \(\vec s=(2\hat i-\hat j)\) m হলো। কাজ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(W=\vec F\cdot\vec s=F_xs_x+F_ys_y\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(W=3\times2+4\times(-1)=6-4=2\) J</li></ol></div>
+<span class="ans">2 J</span></div></details>
+</section>
+
+<section class="chap" id="variable" data-title="পরিবর্তনশীল বলের কাজ" data-n="৫.২">
+<div class="sec-head"><span class="num">৫.২</span><h2>পরিবর্তনশীল বলের দ্বারা কাজ<span class="en">Work done by a variable force</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>স্প্রিং যত টানো, তত বেশি জোর লাগে। এখানে বল ধ্রুব নয়, তাই \(W=Fs\) সরাসরি খাটে না। উপায়: সরণকে অসংখ্য ক্ষুদ্র অংশ \(dx\) এ ভাগ করো। প্রতিটি ক্ষুদ্র অংশে বল প্রায় ধ্রুব, কাজ \(F\,dx\)। সব যোগ করলে:</p>
+<div class="eq">\[W=\int_{x_1}^{x_2}F(x)\,dx=\text{বল-সরণ (F–x) লেখের নিচের ক্ষেত্রফল}\]</div>
+<div class="note"><b>চিহ্ন মনে রাখো:</b> x-অক্ষের ওপরের ক্ষেত্রফল (F ধনাত্মক) ধনাত্মক কাজ, নিচেরটা ঋণাত্মক কাজ। বস্তু উল্টো দিকে (x কমার দিকে) সরলে চিহ্ন উল্টে যায়।</div>
+
+<div class="lab" id="fl">
+  <div class="lab-head"><b>F–x ক্ষেত্রফল ল্যাব</b><span class="tag">বল F = F₀ + bx · সবুজ = ধনাত্মক কাজ · গোলাপি = ঋণাত্মক কাজ</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="fSvg" viewBox="0 0 420 260" role="img" aria-label="বল-সরণ লেখচিত্র ও তার নিচের ক্ষেত্রফল"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="fF0">x = 0 তে বল F₀ <output id="fF0o"></output></label><input type="range" id="fF0" min="-20" max="20" step="1" value="4"></div>
+      <div class="ctl"><label for="fB">ঢাল b <output id="fBo"></output></label><input type="range" id="fB" min="-10" max="10" step="0.5" value="2"></div>
+      <div class="ctl"><label for="fX1">শুরু x₁ <output id="fX1o"></output></label><input type="range" id="fX1" min="0" max="10" step="0.5" value="0"></div>
+      <div class="ctl"><label for="fX2">শেষ x₂ <output id="fX2o"></output></label><input type="range" id="fX2" min="0" max="10" step="0.5" value="3"></div>
+      <div class="btns"><button class="b" type="button" data-f="0,8,0,5">স্প্রিং টানা (F = kx)</button><button class="b" type="button" data-f="10,0,2,8">ধ্রুব বল</button><button class="b" type="button" data-f="-12,4,0,6">চিহ্ন বদল</button></div>
+      <dl class="readout" id="fOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><div class="fml small">\(W=F_0(x_2-x_1)+\tfrac12b(x_2^2-x_1^2)\)</div><ol id="fWork"></ol></div>
+</div>
+
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি কণার ওপর বল \(F=(4+2x)\) N, যেখানে x মিটারে। কণাটি x = 0 থেকে x = 3 m পর্যন্ত সরলে কাজ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(W=\int_0^3(4+2x)\,dx\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(W=\left[4x+x^2\right]_0^3=12+9=21\) J</li><li>যাচাই: লেখটি একটি ট্রাপিজিয়াম, সমান্তরাল বাহু 4 N ও 10 N, প্রস্থ 3 m: \(\tfrac12(4+10)\times3=21\) J</li></ol></div>
+<span class="ans">21 J</span></div></details>
+<details class="ex"><summary><span class="q">বল \(F=(2+3x^2)\) N দ্বারা একটি বস্তু x = 0 থেকে x = 2 m সরানো হলো। কাজ নির্ণয় কর।</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(W=\int_0^2(2+3x^2)\,dx=\left[2x+x^3\right]_0^2=4+8=12\) J</li></ol></div>
+<span class="ans">12 J</span></div></details>
+<details class="ex"><summary><span class="q">একটি F–x লেখ (0, 0) থেকে সরলরেখায় (2 m, 10 N) এ ওঠে, 5 m পর্যন্ত 10 N এ সমান থাকে, তারপর সরলরেখায় 6 m এ শূন্যে নামে। মোট কাজ কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>লেখের নিচের ক্ষেত্রটি একটি ট্রাপিজিয়াম: সমান্তরাল বাহু 6 m (ভূমি) ও 3 m (ওপর), উচ্চতা 10 N।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(W=\tfrac12(6+3)\times10=45\) J</li><li>অথবা তিন অংশ: \(10+30+5=45\) J</li></ol></div>
+<span class="ans">45 J</span></div></details>
+</section>
+
+<section class="chap" id="spring" data-title="স্প্রিংয়ের কাজ" data-n="৫.৩">
+<div class="sec-head"><span class="num">৫.৩</span><h2>স্প্রিং বল ও স্প্রিংয়ের কাজ<span class="en">Spring force and elastic work</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>হুকের সূত্র অনুযায়ী স্থিতিস্থাপক সীমার মধ্যে স্প্রিংয়ের প্রত্যয়নী বল সরণের সমানুপাতিক এবং সরণের বিপরীত দিকে:</p>
+<div class="eq">\[F_s=-kx\]</div>
+<p>এখানে k = স্প্রিং ধ্রুবক (N m⁻¹), x = সাম্যাবস্থা থেকে প্রসারণ বা সংকোচন। k যত বড়, স্প্রিং তত শক্ত।</p>
+<p>স্প্রিংকে ধীরে ধীরে টানতে বাইরের বল \(F=kx\) লাগে। F–x লেখটি মূলবিন্দুগামী সরলরেখা, তাই x পর্যন্ত টানতে কাজ = ত্রিভুজের ক্ষেত্রফল:</p>
+<div class="eq">\[W=\int_0^x kx\,dx=\tfrac12kx^2,\qquad W_{x_1\to x_2}=\tfrac12k\left(x_2^2-x_1^2\right)\]</div>
+<p>এই কাজ স্প্রিংয়ে <b>স্থিতিস্থাপক বিভবশক্তি</b> হিসেবে জমা থাকে। একই সময়ে স্প্রিং বল নিজে করে \(-\tfrac12kx^2\) কাজ, কারণ তার দিক সরণের বিপরীত। ওপরের ল্যাবে "স্প্রিং টানা" চাপলে ত্রিভুজটা দেখতে পাবে।</p>
+<div class="note"><b>সাবধান:</b> 4 cm থেকে 10 cm টানার কাজ \(\tfrac12k(0.1^2-0.04^2)\), \(\tfrac12k(0.06)^2\) নয়। প্রসারণ সবসময় সাম্যাবস্থা থেকে মাপা হয়।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি স্প্রিংকে 20 N বলে টানলে 4 cm প্রসারিত হয়। স্প্রিংটিকে 4 cm থেকে 10 cm প্রসারিত করতে কত কাজ লাগবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(F=20\) N, \(x=0.04\) m, \(x_1=0.04\) m, \(x_2=0.10\) m</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(k=F/x,\quad W=\tfrac12k(x_2^2-x_1^2)\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(k=20/0.04=500\) N/m</li><li>\(W=\tfrac12\times500\times(0.01-0.0016)=250\times0.0084=2.1\) J</li></ol></div>
+<span class="ans">2.1 J</span></div></details>
+</section>
+
+<section class="chap" id="ke" data-title="গতিশক্তি" data-n="৫.৪">
+<div class="sec-head"><span class="num">৫.৪</span><h2>শক্তি ও গতিশক্তি<span class="en">Energy and kinetic energy</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>শক্তি:</b> কোনো বস্তুর কাজ করার সামর্থ্য। বস্তু যত কাজ করতে পারে, তার শক্তি তত। শক্তি স্কেলার, একক জুল (J)। যান্ত্রিক শক্তি দুই রকম: গতিশক্তি আর বিভবশক্তি।</div>
+<div class="def"><b>গতিশক্তি:</b> গতির কারণে বস্তু যে শক্তি পায়। m ভরের বস্তু v বেগে চললে \(E_k=\tfrac12mv^2\)।</div>
+<h3>প্রতিপাদন</h3>
+<p>স্থির অবস্থার একটি বস্তুর ওপর ধ্রুব বল F প্রয়োগে s সরণে বেগ v হলো। \(v^2=0+2as\) থেকে \(s=v^2/2a\)। তাই কাজ \(W=Fs=ma\cdot\dfrac{v^2}{2a}=\tfrac12mv^2\)। এই কাজই গতিশক্তি হিসেবে বস্তুতে জমা থাকে।</p>
+<ul>
+  <li>গতিশক্তি কখনো ঋণাত্মক নয়, কারণ \(v^2\ge0\)।</li>
+  <li>বেগ দ্বিগুণ হলে গতিশক্তি চারগুণ (\(E_k\propto v^2\))। তাই হাইওয়েতে দ্রুত গাড়ির দুর্ঘটনা এত মারাত্মক।</li>
+  <li>ভরবেগের সাথে সম্পর্ক: \(E_k=\dfrac{p^2}{2m}\), \(p=\sqrt{2mE_k}\)। একই গতিশক্তিতে ভারী বস্তুর ভরবেগ বেশি।</li>
+</ul>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">1000 kg ভরের একটি গাড়ি 72 km/h বেগে চলছে। এর গতিশক্তি কত? বেগ দ্বিগুণ হলে গতিশক্তি কত হবে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(v=72/3.6=20\) m/s</li><li>\(E_k=\tfrac12\times1000\times20^2=200000\) J = 200 kJ</li><li>বেগ দ্বিগুণ হলে \(E_k\) হবে \(2^2=4\) গুণ, অর্থাৎ 800 kJ</li></ol></div>
+<span class="ans">200 kJ; বেগ দ্বিগুণে 800 kJ</span></div></details>
+<details class="ex"><summary><span class="q">4 kg ভরের একটি বস্তুর ভরবেগ 20 kg m/s। গতিশক্তি কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(E_k=\dfrac{p^2}{2m}=\dfrac{400}{8}=50\) J</li></ol></div>
+<span class="ans">50 J</span></div></details>
+</section>
+
+<section class="chap" id="pe" data-title="বিভবশক্তি" data-n="৫.৫">
+<div class="sec-head"><span class="num">৫.৫</span><h2>বিভবশক্তি<span class="en">Potential energy</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>বিভবশক্তি:</b> অবস্থান বা বিকৃতির কারণে বস্তুতে জমা থাকা শক্তি। ছাদের ওপর রাখা ইট, টানা ধনুক, প্যাঁচানো ঘড়ির স্প্রিং সবার বিভবশক্তি আছে।</div>
+<h3>অভিকর্ষজ বিভবশক্তি</h3>
+<p>m ভরের বস্তুকে ধ্রুব বেগে h উচ্চতায় তুলতে অভিকর্ষের বিরুদ্ধে বল \(mg\) লাগে, কাজ \(mgh\)। এই কাজ বিভবশক্তি হিসেবে জমা থাকে:</p>
+<div class="eq">\[E_p=mgh\]</div>
+<ul>
+  <li>h মাপা হয় একটি <b>প্রসঙ্গ তল</b> থেকে (সাধারণত ভূপৃষ্ঠ)। প্রসঙ্গ তলের নিচে বিভবশক্তি ঋণাত্মক। আসলে গুরুত্বপূর্ণ হলো বিভবশক্তির <b>পরিবর্তন</b>, যা প্রসঙ্গ তলের ওপর নির্ভর করে না।</li>
+  <li>\(mgh\) সূত্রটি কেবল ভূপৃষ্ঠের কাছে খাটে, যেখানে g প্রায় ধ্রুব। অনেক উঁচুতে \(-\dfrac{GMm}{r}\) লাগে (মহাকর্ষ অধ্যায়)।</li>
+</ul>
+<h3>স্থিতিস্থাপক বিভবশক্তি</h3>
+<div class="eq">\[E_p=\tfrac12kx^2\]</div>
+<p>স্প্রিং প্রসারিত হোক বা সংকুচিত, \(x^2\) ধনাত্মক, তাই জমা শক্তিও ধনাত্মক।</p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">2 kg ভরের একটি বই মেঝে থেকে 5 m উঁচু তাকে রাখা আছে। মেঝের সাপেক্ষে বইয়ের বিভবশক্তি কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(E_p=mgh=2\times9.8\times5=98\) J</li></ol></div>
+<span class="ans">98 J</span></div></details>
+</section>
+
+<section class="chap" id="theorem" data-title="কাজ-শক্তি উপপাদ্য" data-n="৫.৬">
+<div class="sec-head"><span class="num">৫.৬</span><h2>কাজ-শক্তি উপপাদ্য<span class="en">Work–energy theorem</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>কাজ-শক্তি উপপাদ্য:</b> কোনো বস্তুর ওপর ক্রিয়াশীল সব বলের লব্ধি দ্বারা কৃত মোট কাজ বস্তুর গতিশক্তির পরিবর্তনের সমান।</div>
+<div class="eq">\[W_{\text{net}}=\tfrac12mv^2-\tfrac12mu^2=\Delta E_k\]</div>
+<p><b>প্রমাণ (ধ্রুব বল):</b> \(v^2=u^2+2as\) কে \(\tfrac12m\) দিয়ে গুণ করলে \(\tfrac12mv^2-\tfrac12mu^2=mas=Fs=W\)। পরিবর্তনশীল বলেও এটি খাটে: \(W=\int F\,dx=\int m\dfrac{dv}{dt}dx=\int mv\,dv=\tfrac12mv^2\Big|_u^v\)।</p>
+<ul>
+  <li>মোট কাজ ধনাত্মক হলে বস্তু দ্রুততর হয়, ঋণাত্মক হলে ধীর হয়, শূন্য হলে দ্রুতি বদলায় না (যেমন সুষম বৃত্তীয় গতি)।</li>
+  <li>অনুভূমিক রুক্ষ মেঝেতে u বেগে পিছলে থামার দূরত্ব: \(\mu mg\,s=\tfrac12mu^2\Rightarrow s=\dfrac{u^2}{2\mu g}\)। ভর কেটে যায়!</li>
+</ul>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">10 m/s বেগে চলা 2 kg ভরের একটি ব্লকের ওপর মোট −64 J কাজ করা হলো। শেষ বেগ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(v=\sqrt{u^2+\dfrac{2W}{m}}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>আদি গতিশক্তি \(=\tfrac12\times2\times100=100\) J</li><li>শেষ গতিশক্তি \(=100-64=36\) J</li><li>\(v=\sqrt{2\times36/2}=6\) m/s</li></ol></div>
+<span class="ans">6 m/s</span></div></details>
+<details class="ex"><summary><span class="q">400 m/s বেগের 20 g ভরের একটি গুলি একটি কাঠের তক্তায় 10 cm ঢুকে থেমে গেল। তক্তার গড় বাধাদানকারী বল কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>বাধাদানকারী বলের কাজ = গুলির গতিশক্তির পুরো ক্ষয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\Delta E_k=0-\tfrac12\times0.02\times400^2=-1600\) J</li><li>\(F\times0.1=-1600\Rightarrow F=-16000\) N</li></ol></div>
+<span class="ans">16000 N (গতির বিপরীতে)</span></div></details>
+<details class="ex"><summary><span class="q">20 m/s বেগে চলা একটি গাড়ির চাকা হঠাৎ লক হয়ে গেল। রাস্তা ও টায়ারের মধ্যে ঘর্ষণ সহগ 0.5 হলে গাড়িটি কত দূর পিছলে থামবে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(s=\dfrac{u^2}{2\mu g}=\dfrac{400}{2\times0.5\times9.8}=40.82\) m</li></ol></div>
+<span class="ans">40.82 m</span></div></details>
+</section>
+
+<section class="chap" id="conservative" data-title="সংরক্ষণশীল ও অসংরক্ষণশীল বল" data-n="৫.৭">
+<div class="sec-head"><span class="num">৫.৭</span><h2>সংরক্ষণশীল ও অসংরক্ষণশীল বল<span class="en">Conservative and non-conservative forces</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি বই মেঝে থেকে তাকে তোলো, সিঁড়ি দিয়ে ঘুরিয়ে বা সোজা তুলে যেভাবেই হোক, অভিকর্ষের বিরুদ্ধে কাজ একই, \(mgh\)। কিন্তু টেবিলের ওপর বাক্স টেনে নিতে ঘোরানো পথে ঘর্ষণের বিরুদ্ধে বেশি কাজ লাগে।</p>
+<div class="tw"><table class="t"><tr><th>সংরক্ষণশীল বল</th><th>অসংরক্ষণশীল বল</th></tr>
+<tr><td>কাজ শুধু আদি ও শেষ অবস্থানের ওপর নির্ভর করে, পথের ওপর নয়</td><td>কাজ পথের ওপর নির্ভর করে</td></tr>
+<tr><td>বদ্ধ পথে (ঘুরে আগের জায়গায় ফিরলে) মোট কাজ শূন্য</td><td>বদ্ধ পথে মোট কাজ শূন্য নয় (ঘর্ষণে সবসময় ঋণাত্মক)</td></tr>
+<tr><td>কাজ বিভবশক্তি হিসেবে ফেরত পাওয়া যায়</td><td>শক্তি তাপ, শব্দ ইত্যাদিতে বদলে যায়, যান্ত্রিক শক্তি হিসেবে ফেরে না</td></tr>
+<tr><td>উদাহরণ: অভিকর্ষ বল, স্প্রিং বল, স্থির তড়িৎ বল</td><td>উদাহরণ: ঘর্ষণ, বাতাসের বাধা, সান্দ্র বল</td></tr></table></div>
+<p>সংরক্ষণশীল বলের জন্যই বিভবশক্তি সংজ্ঞায়িত করা যায়: \(W_{\text{সংরক্ষণশীল}}=-\Delta E_p\)। যেমন বস্তু নামার সময় অভিকর্ষ ধনাত্মক কাজ করে আর বিভবশক্তি সমপরিমাণ কমে।</p>
+<details class="ex"><summary><span class="q">0.5 kg ভরের একটি বল 4 m খাড়া ওপরে ছুড়ে আবার হাতে ধরা হলো। পুরো যাত্রায় অভিকর্ষ কত কাজ করল?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>ওঠার সময়: \(W_1=mg\times4\times\cos180^\circ=-19.6\) J</li><li>নামার সময়: \(W_2=+19.6\) J</li><li>মোট \(=0\), কারণ অভিকর্ষ সংরক্ষণশীল বল আর পথটি বদ্ধ।</li></ol></div>
+<span class="ans">শূন্য</span></div></details>
+<h3>নিজে যাচাই কর: কোন বলটি সংরক্ষণশীল?</h3>
+<div class="sort" id="sort"></div>
+<p class="small" id="sortScore"></p>
+</section>
+
+<section class="chap" id="conservation" data-title="শক্তির সংরক্ষণ" data-n="৫.৮">
+<div class="sec-head"><span class="num">৫.৮</span><h2>শক্তির সংরক্ষণশীলতা নীতি<span class="en">Conservation of energy</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>শক্তির সংরক্ষণশীলতা নীতি:</b> শক্তির সৃষ্টি বা বিনাশ নেই, শক্তি কেবল এক রূপ থেকে অন্য রূপে বদলায়। কোনো বিচ্ছিন্ন ব্যবস্থার মোট শক্তি সবসময় ধ্রুব।</div>
+<p>শুধু সংরক্ষণশীল বল কাজ করলে যান্ত্রিক শক্তি সংরক্ষিত থাকে:</p>
+<div class="eq">\[E_k+E_p=\text{ধ্রুবক}\quad\Rightarrow\quad\tfrac12mu^2+mgh_1=\tfrac12mv^2+mgh_2\]</div>
+<p>ঘর্ষণ থাকলে: \(E_{1}=E_{2}+W_{\text{ঘর্ষণ}}\), অর্থাৎ হারানো যান্ত্রিক শক্তি তাপ হয়। মোট শক্তি তবুও সংরক্ষিত।</p>
+<h3>মুক্তভাবে পড়ন্ত বস্তু</h3>
+<p>1 kg ভরের একটি বস্তু 20 m উঁচু থেকে স্থির অবস্থা থেকে পড়ছে (g = 9.8 m s⁻²):</p>
+<div class="tw"><table class="t"><tr><th>উচ্চতা h</th><th>বিভবশক্তি mgh</th><th>গতিশক্তি ½mv²</th><th>মোট</th></tr>
+<tr><td>20 m</td><td>196 J</td><td>0 J</td><td>196 J</td></tr>
+<tr><td>15 m</td><td>147 J</td><td>49 J</td><td>196 J</td></tr>
+<tr><td>10 m</td><td>98 J</td><td>98 J</td><td>196 J</td></tr>
+<tr><td>5 m</td><td>49 J</td><td>147 J</td><td>196 J</td></tr>
+<tr><td>0 m</td><td>0 J</td><td>196 J</td><td>196 J</td></tr></table></div>
+<p>অর্ধেক উচ্চতায় গতিশক্তি = বিভবশক্তি। পতনের শেষে \(v=\sqrt{2gh}\), যা ভরের ওপর নির্ভর করে না।</p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">20 m উঁচু থেকে একটি পাথর স্থির অবস্থা থেকে ছেড়ে দেওয়া হলো। ভূমিতে পৌঁছানোর মুহূর্তে বেগ কত? (বাতাসের বাধা নগণ্য)</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(mgh=\tfrac12mv^2\Rightarrow v=\sqrt{2gh}=\sqrt{2\times9.8\times20}=\sqrt{392}=19.80\) m/s</li></ol></div>
+<span class="ans">19.80 m/s</span></div></details>
+<details class="ex"><summary><span class="q">1 m লম্বা একটি সরল দোলককে খাড়া অবস্থান থেকে 60° সরিয়ে ছেড়ে দেওয়া হলো। সর্বনিম্ন বিন্দুতে ববের বেগ কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>সুতার টান সবসময় গতির লম্ব, তাই কাজ করে না। শুধু অভিকর্ষ কাজ করে। ববের উচ্চতার পতন \(h=L(1-\cos\theta)\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(h=1\times(1-0.5)=0.5\) m</li><li>\(v=\sqrt{2\times9.8\times0.5}=\sqrt{9.8}=3.13\) m/s</li></ol></div>
+<span class="ans">3.13 m/s</span></div></details>
+<details class="ex"><summary><span class="q">5 m উঁচু একটি ঢালের ভূমির অনুভূমিক দৈর্ঘ্য 12 m। ঢালের শীর্ষ থেকে একটি বাক্স স্থির অবস্থা থেকে পিছলে নামল, ঘর্ষণ সহগ 0.2। নিচে বাক্সের বেগ কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ঢালে ঘর্ষণ বল \(\mu mg\cos\theta\), ঢালের দৈর্ঘ্য \(d/\cos\theta\)। গুণ করলে ঘর্ষণের কাজ \(\mu mg d\), যেখানে d = অনুভূমিক দৈর্ঘ্য।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(mgh=\tfrac12mv^2+\mu mgd\Rightarrow v=\sqrt{2g(h-\mu d)}\)</li><li>\(v=\sqrt{2\times9.8\times(5-0.2\times12)}=\sqrt{19.6\times2.6}=\sqrt{50.96}=7.14\) m/s</li></ol></div>
+<span class="ans">7.14 m/s</span></div></details>
+</section>
+
+<section class="chap" id="power" data-title="ক্ষমতা" data-n="৫.৯">
+<div class="sec-head"><span class="num">৫.৯</span><h2>ক্ষমতা<span class="en">Power</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>দুজন সমান ওজনের ছাত্র একই সিঁড়ি বেয়ে তিনতলায় উঠল, একজন দৌড়ে, অন্যজন হেঁটে। দুজনের কাজ সমান, কিন্তু যে দৌড়ে উঠেছে তার ক্ষমতা বেশি, কারণ সে কম সময়ে কাজটা করেছে।</p>
+<div class="def"><b>ক্ষমতা:</b> কাজ করার হার, অর্থাৎ একক সময়ে কৃত কাজ। \(P=\dfrac{W}{t}\)। ক্ষমতা স্কেলার, একক ওয়াট (W): 1 সেকেন্ডে 1 J কাজ করার ক্ষমতা 1 W।</div>
+<div class="eq">\[P=\frac{W}{t},\qquad P=\frac{dW}{dt}=\vec F\cdot\vec v=Fv\cos\theta\]</div>
+<ul>
+  <li><b>অশ্বক্ষমতা:</b> 1 hp = 746 W (প্রায়)। মোটর, পাম্প আর গাড়ির ইঞ্জিনের ক্ষমতা প্রায়ই hp এ লেখা হয়।</li>
+  <li><b>কিলোওয়াট-ঘণ্টা:</b> শক্তির ব্যবহারিক একক। 1 kW ক্ষমতায় 1 ঘণ্টা কাজ = 1 kWh = 3.6 × 10⁶ J। বিদ্যুৎ বিলের "১ ইউনিট" মানে 1 kWh। kWh ক্ষমতার একক নয়, শক্তির একক!</li>
+  <li>সমবেগে চলা গাড়িতে ইঞ্জিনের বল বাধার সমান, তাই \(P=F_{\text{বাধা}}\,v\)।</li>
+</ul>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">50 kg ভরের একজন ছাত্র 20 s এ 10 m উঁচু সিঁড়ি বেয়ে উঠল। তার ক্ষমতা কত ওয়াট ও কত অশ্বক্ষমতা?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(W=mgh=50\times9.8\times10=4900\) J</li><li>\(P=4900/20=245\) W</li><li>\(245/746=0.33\) hp</li></ol></div>
+<span class="ans">245 W ≈ 0.33 hp</span></div></details>
+<details class="ex"><summary><span class="q">একটি গাড়ি 25 m/s সমবেগে চলছে, রাস্তা ও বাতাসের মোট বাধা 2000 N। ইঞ্জিনের ক্ষমতা কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>সমবেগ, তাই ইঞ্জিনের বল = 2000 N</li><li>\(P=Fv=2000\times25=50000\) W = 50 kW</li></ol></div>
+<span class="ans">50 kW</span></div></details>
+<details class="ex"><summary><span class="q">1500 W এর একটি হিটার প্রতিদিন 2 ঘণ্টা করে 30 দিন চালানো হলো। কত ইউনিট বিদ্যুৎ খরচ হলো? প্রতি ইউনিট প্রায় 8 টাকা ধরলে বিল কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>মোট সময় \(=2\times30=60\) h</li><li>শক্তি \(=1.5\text{ kW}\times60\text{ h}=90\) kWh = 90 ইউনিট</li><li>বিল ≈ \(90\times8=720\) টাকা (প্রকৃত দর স্তরভেদে আলাদা)</li></ol></div>
+<span class="ans">90 ইউনিট, প্রায় 720 টাকা</span></div></details>
+</section>
+
+<section class="chap" id="efficiency" data-title="কর্মদক্ষতা" data-n="৫.১০">
+<div class="sec-head"><span class="num">৫.১০</span><h2>কর্মদক্ষতা<span class="en">Efficiency</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কোনো যন্ত্রই প্রাপ্ত পুরো শক্তিকে কাজে লাগাতে পারে না। মোটরের একাংশ শক্তি তাপ আর শব্দ হয়ে যায়।</p>
+<div class="def"><b>কর্মদক্ষতা:</b> যন্ত্র থেকে প্রাপ্ত লভ্য কার্যকর শক্তি (বা ক্ষমতা) এবং যন্ত্রে প্রদত্ত মোট শক্তির (বা ক্ষমতার) অনুপাত।</div>
+<div class="eq">\[\eta=\frac{\text{লভ্য কার্যকর শক্তি}}{\text{মোট প্রদত্ত শক্তি}}\times100\%=\frac{P_{\text{out}}}{P_{\text{in}}}\times100\%\]</div>
+<ul>
+  <li>η কোনো একক নেই, সবসময় \(0\le\eta\le100\%\)। 100% এর বেশি হলে শক্তি শূন্য থেকে সৃষ্টি হতো, যা সংরক্ষণ নীতির বিরোধী।</li>
+  <li>অপচয় \(=P_{\text{in}}-P_{\text{out}}\), সাধারণত তাপ।</li>
+</ul>
+
+<div class="lab" id="el">
+  <div class="lab-head"><b>মোটর-কপিকল দক্ষতা ল্যাব</b><span class="tag">বোঝা তোলো, দেখো ইনপুটের কত অংশ কাজে লাগল</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="eSvg" viewBox="0 0 420 230" role="img" aria-label="মোটর বোঝা তুলছে, ইনপুট, লভ্য ও অপচয় ক্ষমতার বার"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="eM">বোঝার ভর m <output id="eMo"></output></label><input type="range" id="eM" min="0" max="500" step="10" value="200"></div>
+      <div class="ctl"><label for="eH">উচ্চতা h <output id="eHo"></output></label><input type="range" id="eH" min="0" max="30" step="1" value="15"></div>
+      <div class="ctl"><label for="eT">সময় t <output id="eTo"></output></label><input type="range" id="eT" min="0" max="60" step="1" value="20"></div>
+      <div class="ctl"><label for="eP">মোটরের ইনপুট ক্ষমতা P<sub>in</sub> <output id="ePo"></output></label><input type="range" id="eP" min="0" max="5000" step="100" value="2000"></div>
+      <dl class="readout" id="eOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="eWork"></ol></div>
+</div>
+
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">2 kW ইনপুট ক্ষমতার একটি মোটর 200 kg বোঝা 20 s এ 15 m উঁচুতে তোলে। মোটরের কর্মদক্ষতা কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>লভ্য কাজ \(=mgh=200\times9.8\times15=29400\) J</li><li>\(P_{\text{out}}=29400/20=1470\) W</li><li>\(\eta=1470/2000\times100\%=73.5\%\)</li></ol></div>
+<span class="ans">73.5%</span></div></details>
+<details class="ex"><summary><span class="q">একটি পাম্প 2 মিনিটে 0.5 m³ পানি 10 m উঁচু ট্যাংকে তোলে। পাম্পের কর্মদক্ষতা 60% হলে ইনপুট ক্ষমতা কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>পানির ভর \(=1000\times0.5=500\) kg</li><li>\(P_{\text{out}}=\dfrac{500\times9.8\times10}{120}=408.33\) W</li><li>\(P_{\text{in}}=408.33/0.6=680.56\) W</li></ol></div>
+<span class="ans">680.56 W</span></div></details>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>নিচের প্রশ্নগুলো বোর্ড-ধাঁচের। আগে নিজে চেষ্টা কর, তারপর সমাধান খুলে মিলিয়ে নাও। (গ) প্রশ্নে হিসাব, (ঘ) প্রশ্নে হিসাবের পর সিদ্ধান্ত লিখতে হয়।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> 40 m উঁচু একটি দালানের ছাদ থেকে 0.5 kg ভরের একটি বল স্থির অবস্থা থেকে ছেড়ে দেওয়া হলো (বাতাসের বাধা নগণ্য)। (গ) ভূমি থেকে 15 m উচ্চতায় বলটির গতিশক্তি নির্ণয় কর। (ঘ) "ভূমি থেকে 10 m উচ্চতায় বলের গতিশক্তি বিভবশক্তির তিনগুণ।" উক্তিটি গাণিতিকভাবে যাচাই কর।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>যান্ত্রিক শক্তি সংরক্ষিত। h উচ্চতায় গতিশক্তি = পতনের দূরত্বে হারানো বিভবশক্তি \(=mg(40-h)\)।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>পতন \(=40-15=25\) m</li><li>\(E_k=0.5\times9.8\times25=122.5\) J</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>10 m এ \(E_p=0.5\times9.8\times10=49\) J</li><li>\(E_k=0.5\times9.8\times30=147\) J</li><li>\(147/49=3\), তাই উক্তিটি সঠিক। সাধারণভাবে \(E_k=3E_p\) হলে \(H-h=3h\Rightarrow h=H/4=10\) m।</li></ol></div>
+<span class="ans">(গ) 122.5 J (ঘ) সঠিক, 147 J = 3 × 49 J</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> 800 N/m স্প্রিং ধ্রুবকের একটি স্প্রিংকে 10 cm সংকুচিত করে তার সামনে 0.2 kg ভরের একটি ব্লক রাখা হলো। ছেড়ে দিলে ব্লকটি মসৃণ তল ছেড়ে একটি রুক্ষ অনুভূমিক মেঝেতে (μ = 0.25) ঢোকে। মেঝের শুরু থেকে 10 m দূরে একটি গর্ত আছে। (গ) স্প্রিং ছেড়ে যাওয়ার মুহূর্তে ব্লকের বেগ নির্ণয় কর। (ঘ) ব্লকটি কি গর্তে পড়বে? বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>স্প্রিংয়ে জমা শক্তি \(=\tfrac12\times800\times0.1^2=4\) J</li><li>মসৃণ তলে পুরোটা গতিশক্তি: \(\tfrac12\times0.2\times v^2=4\Rightarrow v=\sqrt{40}=6.32\) m/s</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>ঘর্ষণ বল \(=\mu mg=0.25\times0.2\times9.8=0.49\) N</li><li>কাজ-শক্তি উপপাদ্য: \(0.49\times s=4\Rightarrow s=8.16\) m</li><li>ব্লক 8.16 m গিয়ে থামবে, যা 10 m এর কম। তাই ব্লকটি গর্তে পড়বে না, গর্তের 1.84 m আগে থামবে।</li></ol></div>
+<span class="ans">(গ) 6.32 m/s (ঘ) না, 8.16 m গিয়ে থামে</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> একটি নির্মাণস্থলে 5 hp ইনপুট ক্ষমতার একটি মোটর 300 kg ইটের বোঝা 25 s এ 20 m উঁচু ছাদে তোলে। (গ) মোটরের কর্মদক্ষতা নির্ণয় কর। (ঘ) ঠিকাদার চান একই বোঝা 15 s এ তুলতে। এই মোটর দিয়ে তা কি সম্ভব? গাণিতিক যুক্তি দাও।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(P_{\text{in}}=5\times746=3730\) W</li><li>লভ্য কাজ \(=300\times9.8\times20=58800\) J, \(P_{\text{out}}=58800/25=2352\) W</li><li>\(\eta=2352/3730\times100\%=63.06\%\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>15 s এ তুলতে লভ্য ক্ষমতা লাগবে \(58800/15=3920\) W</li><li>এটি ইনপুট 3730 W এর চেয়েও বেশি, অর্থাৎ দক্ষতা 100% এর বেশি হতে হবে, যা অসম্ভব।</li><li>100% দক্ষ হলেও ন্যূনতম সময় \(58800/3730=15.76\) s। তাই এই মোটর দিয়ে 15 s এ তোলা সম্ভব নয়।</li></ol></div>
+<span class="ans">(গ) 63.06% (ঘ) সম্ভব নয়, ন্যূনতম 15.76 s লাগে</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> 400 kg ভরের একটি রোলার কোস্টারের গাড়ি 30 m উঁচু চূড়া থেকে স্থির অবস্থা থেকে নেমে নিচের উপত্যকা (0 m) পার হয়ে 20 m উঁচু দ্বিতীয় চূড়ার দিকে ওঠে। (গ) ঘর্ষণ নগণ্য হলে উপত্যকায় গাড়ির বেগ নির্ণয় কর। (ঘ) প্রথম চূড়া থেকে দ্বিতীয় চূড়া পর্যন্ত ঘর্ষণে 50 kJ শক্তি হারালে গাড়িটি কি দ্বিতীয় চূড়া পার হতে পারবে? বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(v=\sqrt{2gH}=\sqrt{2\times9.8\times30}=\sqrt{588}=24.25\) m/s</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>আদি শক্তি \(=400\times9.8\times30=117600\) J</li><li>দ্বিতীয় চূড়ায় বিভবশক্তি \(=400\times9.8\times20=78400\) J</li><li>চূড়ায় গতিশক্তি হতো \(117600-78400-50000=-10800\) J, যা ঋণাত্মক হতে পারে না।</li><li>তাই গাড়িটি চূড়ায় পৌঁছানোর আগেই থেমে পিছিয়ে আসবে। পার হতে হলে ঘর্ষণের ক্ষয় 39200 J এর কম হতে হবে। হিরো ল্যাবে H = 30, H₂ = 20 দিয়ে ঘর্ষণ চালু করে মিলিয়ে দেখো।</li></ol></div>
+<span class="ans">(গ) 24.25 m/s (ঘ) না, শক্তির ঘাটতি 10.8 kJ</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">ধ্রুব বলের কাজ (work)</div><div class="eq">\(W=\vec F\cdot\vec s=Fs\cos\theta\)</div><div class="fw">θ = বল ও সরণের মধ্যবর্তী কোণ</div></div>
+<div class="fitem"><div class="fn">উপাংশে কাজ (dot product)</div><div class="eq">\(W=F_xs_x+F_ys_y+F_zs_z\)</div><div class="fw">বল ও সরণ ভেক্টর আকারে দেওয়া থাকলে</div></div>
+<div class="fitem"><div class="fn">পরিবর্তনশীল বলের কাজ (variable force)</div><div class="eq">\(W=\int_{x_1}^{x_2}F\,dx\)</div><div class="fw">F–x লেখের নিচের ক্ষেত্রফল</div></div>
+<div class="fitem"><div class="fn">হুকের সূত্র (spring)</div><div class="eq">\(F=-kx,\ k=F/x\)</div><div class="fw">স্থিতিস্থাপক সীমার মধ্যে</div></div>
+<div class="fitem"><div class="fn">স্প্রিংয়ের কাজ ও বিভবশক্তি</div><div class="eq">\(W=\tfrac12k(x_2^2-x_1^2),\ E_p=\tfrac12kx^2\)</div><div class="fw">x সাম্যাবস্থা থেকে মাপা</div></div>
+<div class="fitem"><div class="fn">গতিশক্তি (kinetic energy)</div><div class="eq">\(E_k=\tfrac12mv^2=\dfrac{p^2}{2m}\)</div><div class="fw">বেগ দ্বিগুণে গতিশক্তি চারগুণ</div></div>
+<div class="fitem"><div class="fn">অভিকর্ষজ বিভবশক্তি (potential energy)</div><div class="eq">\(E_p=mgh\)</div><div class="fw">ভূপৃষ্ঠের কাছে, প্রসঙ্গ তল থেকে h</div></div>
+<div class="fitem"><div class="fn">কাজ-শক্তি উপপাদ্য (work-energy theorem)</div><div class="eq">\(W_{\text{net}}=\tfrac12mv^2-\tfrac12mu^2\)</div><div class="fw">সব বলের লব্ধির কাজ</div></div>
+<div class="fitem"><div class="fn">থামার দূরত্ব (friction)</div><div class="eq">\(s=\dfrac{u^2}{2\mu g}\)</div><div class="fw">অনুভূমিক রুক্ষ তলে পিছলে থামা</div></div>
+<div class="fitem"><div class="fn">যান্ত্রিক শক্তির সংরক্ষণ (conservation)</div><div class="eq">\(\tfrac12mu^2+mgh_1=\tfrac12mv^2+mgh_2\)</div><div class="fw">শুধু সংরক্ষণশীল বল কাজ করলে</div></div>
+<div class="fitem"><div class="fn">ঘর্ষণসহ শক্তি</div><div class="eq">\(E_1=E_2+W_{\text{ঘর্ষণ}}\)</div><div class="fw">হারানো যান্ত্রিক শক্তি তাপ হয়</div></div>
+<div class="fitem"><div class="fn">পতনের বেগ (free fall)</div><div class="eq">\(v=\sqrt{2gh}\)</div><div class="fw">স্থির অবস্থা থেকে h পতন</div></div>
+<div class="fitem"><div class="fn">ক্ষমতা (power)</div><div class="eq">\(P=\dfrac{W}{t}=Fv\cos\theta\)</div><div class="fw">একক W; 1 hp = 746 W</div></div>
+<div class="fitem"><div class="fn">কিলোওয়াট-ঘণ্টা (kWh, unit)</div><div class="eq">\(1\text{ kWh}=3.6\times10^6\text{ J}\)</div><div class="fw">বিদ্যুৎ বিলের ১ ইউনিট</div></div>
+<div class="fitem"><div class="fn">কর্মদক্ষতা (efficiency)</div><div class="eq">\(\eta=\dfrac{P_{\text{out}}}{P_{\text{in}}}\times100\%\)</div><div class="fw">সবসময় 100% এর কম বা সমান</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল আর কেন, তা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/physics/1st-paper/">← সব অধ্যায়: পদার্থবিজ্ঞান প্রথম পত্র</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/work-energy.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, p, el, arrow, text, readout, work, bindRange, deg } = Scholar;
+  const WE = WorkEnergy, g = WE.G;
+  const kJ = v => fmt(v / 1000, 2) + ' kJ';
+
+  /* ---------- hero: roller-coaster energy lab ---------- */
+  const cSvg = $('#cSvg');
+  const TX = x => 20 + x * 3.8, TY = h => 196 - h * 3.4;
+  let fric = false, cs = null;
+  const cPar = () => ({ H: +$('#cH').value, H2: +$('#cH2').value, v0: +$('#cV').value, m: +$('#cM').value, mu: fric ? +$('#cMu').value : 0 });
+  function cDraw() {
+    const P = cPar(), e = WE.coasterEnergy(cs, P);
+    cSvg.textContent = '';
+    let d = '';
+    for (let i = 0; i <= 200; i++) { const x = i / 2; d += (i ? 'L' : 'M') + TX(x).toFixed(1) + ',' + TY(WE.trackHeight(x, P.H, P.H2)).toFixed(1); }
+    el('path', { d: d + 'L' + TX(100) + ',200L' + TX(0) + ',200Z', style: 'fill:var(--grid-strong);opacity:.35' }, cSvg);
+    el('path', { d, fill: 'none', style: 'stroke:var(--ink)', 'stroke-width': 3, 'stroke-linejoin': 'round' }, cSvg);
+    el('line', { x1: 10, y1: 200, x2: 410, y2: 200, style: 'stroke:var(--muted)' }, cSvg);
+    // the highest point the car could ever reach with its starting energy
+    const hE = P.H + P.v0 * P.v0 / (2 * g);
+    if (hE < 52) {
+      el('line', { x1: TX(0), y1: TY(hE), x2: TX(100), y2: TY(hE), style: 'stroke:var(--a)', 'stroke-dasharray': '5 5', 'stroke-width': 1.2 }, cSvg);
+      text(cSvg, TX(58), TY(hE) - 5, 'শুরুর শক্তির সীমা', '--a', { 'font-size': 11 });
+    }
+    text(cSvg, TX(0) + 2, TY(P.H) - 6, 'H = ' + fmt(P.H, 0) + ' m', '--muted', { 'font-size': 11 });
+    text(cSvg, TX(50) - 24, TY(P.H2) + 16, 'H₂ = ' + fmt(P.H2, 0) + ' m', '--muted', { 'font-size': 11 });
+    // car, tilted along the track
+    const cx = TX(cs.x), cy = TY(e.h);
+    const a = -Math.atan(WE.trackSlope(cs.x, P.H, P.H2) * 3.4 / 3.8) / deg;
+    const car = el('g', { transform: 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ') rotate(' + a.toFixed(1) + ')' }, cSvg);
+    el('rect', { x: -11, y: -15, width: 22, height: 11, rx: 3, style: 'fill:var(--b)' }, car);
+    el('circle', { cx: -6, cy: -3, r: 3, style: 'fill:var(--ink)' }, car);
+    el('circle', { cx: 6, cy: -3, r: 3, style: 'fill:var(--ink)' }, car);
+    text(cSvg, Math.min(cx + 10, 350), Math.max(cy - 20, 14), fmt(e.v, 1) + ' m/s', '--ink', { 'font-size': 12 });
+    // energy bars
+    const L0 = 62, BW = 250, sc = e.E0 > 0 ? BW / e.E0 : 0;
+    const rows = [['বিভব', e.PE, '--a'], ['গতি', e.KE, '--r'], ['তাপ', e.heat, '--b']];
+    rows.forEach(([lb, v, c], i) => {
+      const y = 214 + i * 26;
+      text(cSvg, 8, y + 14, lb, '--ink', { 'font-size': 13 });
+      el('rect', { x: L0, y, width: BW, height: 18, rx: 4, style: 'fill:var(--grid-strong);opacity:.3' }, cSvg);
+      el('rect', { x: L0, y, width: Math.max(0, v * sc), height: 18, rx: 4, style: 'fill:var(' + c + ')' }, cSvg);
+      text(cSvg, L0 + BW + 6, y + 14, kJ(v), '--muted', { 'font-size': 12 });
+    });
+    const y = 214 + 3 * 26;
+    text(cSvg, 8, y + 14, 'মোট', '--ink', { 'font-size': 13 });
+    let x0 = L0;
+    rows.forEach(([, v, c]) => { const w = Math.max(0, v * sc); el('rect', { x: x0, y, width: w, height: 18, style: 'fill:var(' + c + ')' }, cSvg); x0 += w; });
+    text(cSvg, L0 + BW + 6, y + 14, kJ(e.PE + e.KE + e.heat), '--ink', { 'font-size': 12 });
+
+    readout($('#cOut'), [
+      ['উচ্চতা h', fmt(e.h, 1) + ' m'],
+      ['বেগ v', fmt(e.v, 2) + ' m/s (' + fmt(e.v * 3.6, 0) + ' km/h)'],
+      ['বিভবশক্তি', kJ(e.PE)], ['গতিশক্তি', kJ(e.KE)], ['তাপ', kJ(e.heat)], ['মোট', kJ(e.PE + e.KE + e.heat)]
+    ]);
+    const steps = [
+      ['শুরুর মোট শক্তি', 'E₀ = mgH + ½mv₀² = ' + fmt(P.m, 0) + ' × 9.8 × ' + fmt(P.H, 0) + ' + ½ × ' + fmt(P.m, 0) + ' × ' + fmt(P.v0, 1) + '² = ' + kJ(e.E0)],
+      ['এই মুহূর্তে h = ' + fmt(e.h, 2) + ' m', 'Eₚ = mgh = ' + fmt(P.m, 0) + ' × 9.8 × ' + fmt(e.h, 2) + ' = ' + kJ(e.PE)]
+    ];
+    if (fric) steps.push(['ঘর্ষণে তাপ = μmg × অনুভূমিক পথ D (ঢালে μmg cosθ × পথ = μmg × অনুভূমিক দৈর্ঘ্য)', 'W = ' + fmt(P.mu, 2) + ' × ' + fmt(P.m, 0) + ' × 9.8 × ' + fmt(cs.D, 1) + ' = ' + kJ(e.heat)]);
+    steps.push(['বাকিটা গতিশক্তি', 'Eₖ = E₀ − Eₚ' + (fric ? ' − তাপ' : '') + ' = ' + kJ(e.KE) + ',  v = √(2Eₖ/m) = ' + fmt(e.v, 2) + ' m/s']);
+    const top = e.E0 - P.m * g * P.H2 - P.mu * P.m * g * 50;
+    steps.push(top > 0
+      ? ['মাঝের পাহাড়ের চূড়ায় (প্রথমবার) গতিশক্তি থাকবে ' + kJ(top) + ', তাই গাড়ি পাহাড় পার হবে', '']
+      : ['মাঝের পাহাড়ে উঠতে ' + kJ(-top) + ' শক্তি কম পড়ে, তাই গাড়ি চূড়ার আগেই থেমে ফিরে আসবে', '']);
+    if (cs.stopped) steps.push(['গাড়ি থেমে গেছে: চলার পুরো শক্তি ঘর্ষণে তাপ হয়েছে, শুধু অবস্থানের বিভবশক্তি রয়ে গেছে', '']);
+    work($('#cWork'), steps);
+  }
+  const cGo = $('#cGo');
+  const cLoop = Scholar.loop(dt => {
+    const P = cPar();
+    for (let i = 0; i < 4; i++) cs = WE.coasterStep(cs, P, dt / 4);
+    cDraw();
+    if (cs.stopped) { cGo.textContent = '▶ আবার চালাও'; return false; }
+  });
+  function cReset() { cLoop.stop(); cs = WE.coasterInit(cPar()); cGo.textContent = '▶ চালাও'; cDraw(); }
+  cGo.addEventListener('click', () => {
+    if (cLoop.running) { cLoop.stop(); cGo.textContent = '▶ চালাও'; return; }
+    if (cs.stopped) cs = WE.coasterInit(cPar());
+    if (cLoop.start()) cGo.textContent = '⏸ থামাও';
+    else { const P = cPar(); for (let t = 0; t < 8 && !cs.stopped; t += 1 / 60) cs = WE.coasterStep(cs, P, 1 / 60); cDraw(); }
+  });
+  $('#cReset').addEventListener('click', cReset);
+  const cFric = $('#cFric');
+  cFric.addEventListener('click', () => {
+    fric = !fric;
+    cFric.classList.toggle('on', fric); cFric.setAttribute('aria-pressed', fric);
+    cFric.textContent = fric ? 'ঘর্ষণ: চালু' : 'ঘর্ষণ: বন্ধ';
+    $('#cMu').disabled = !fric;
+    cReset();
+  });
+  $('#cMu').disabled = true;
+  const cR = [['cH', ' m'], ['cH2', ' m'], ['cV', ' m/s'], ['cM', ' kg'], ['cMu', '']].map(([id, u]) => bindRange(id, u, () => { if (cs) cReset(); }));
+  cs = WE.coasterInit(cPar());
+  cR.forEach(r => r.upd());
+
+  /* ---------- work by a constant force: angle lab ---------- */
+  const wSvg = $('#wSvg');
+  function wDraw() {
+    const F = +$('#wF').value, s = +$('#wS').value, th = +$('#wT').value;
+    const W = WE.work(F, s, th), kind = WE.workKind(F, s, th), c = WE.forceComponents(F, th);
+    wSvg.textContent = '';
+    const GY = 140, x0 = 90, cx = x0 + s * 25, cy = 125;
+    el('line', { x1: 10, y1: GY, x2: 410, y2: GY, style: 'stroke:var(--ink)', 'stroke-width': 2 }, wSvg);
+    for (let x = 14; x < 410; x += 14) el('line', { x1: x, y1: GY, x2: x - 8, y2: GY + 8, style: 'stroke:var(--muted)' }, wSvg);
+    el('rect', { x: x0 - 20, y: GY - 30, width: 40, height: 30, rx: 3, style: 'fill:none;stroke:var(--muted)', 'stroke-dasharray': '4 3' }, wSvg);
+    el('rect', { x: cx - 20, y: GY - 30, width: 40, height: 30, rx: 3, style: 'fill:var(--c);opacity:.85' }, wSvg);
+    if (s > 0) { arrow(wSvg, x0, 170, cx, 170, '--a', 'hA'); text(wSvg, (x0 + cx) / 2 - 20, 192, 's = ' + fmt(s, 1) + ' m', '--a'); }
+    else text(wSvg, x0 - 30, 186, 'সরণ শূন্য', '--a');
+    const Lf = F > 0 ? 15 + F * 0.6 : 0, r = th * deg;
+    if (Lf > 0) {
+      const fx = cx + Lf * Math.cos(r), fy = cy - Lf * Math.sin(r);
+      if (Math.abs(Math.cos(r)) > 0.02) arrow(wSvg, cx, cy, cx + Lf * Math.cos(r), cy, '--muted', 'hK', { 'stroke-dasharray': '5 4', 'stroke-width': 2 });
+      arrow(wSvg, cx, cy, fx, fy, '--b', 'hB');
+      text(wSvg, fx + (Math.cos(r) >= 0 ? 4 : -30), fy - 4, 'F', '--b');
+      if (th > 0) el('path', { d: 'M' + (cx + 22) + ',' + cy + ' A22,22 0 0,0 ' + (cx + 22 * Math.cos(r)).toFixed(1) + ',' + (cy - 22 * Math.sin(r)).toFixed(1), fill: 'none', style: 'stroke:var(--ink)' }, wSvg);
+    }
+    const col = kind === 'positive' ? '--r' : kind === 'negative' ? '--b' : '--muted';
+    text(wSvg, 12, 24, 'W = ' + fmt(W, 1) + ' J', col, { 'font-size': 16 });
+    text(wSvg, 12, 44, kind === 'positive' ? 'ধনাত্মক কাজ' : kind === 'negative' ? 'ঋণাত্মক কাজ' : 'শূন্য কাজ', col, { 'font-size': 13 });
+    readout($('#wOut'), [
+      ['সরণের দিকে উপাংশ F cosθ', fmt(c.along, 2) + ' N'],
+      ['সরণের লম্ব উপাংশ F sinθ', fmt(c.across, 2) + ' N'],
+      ['কাজ W', fmt(W, 2) + ' J']
+    ]);
+    const steps = [['কাজ = বল × সরণ × cosθ', 'W = ' + fmt(F, 0) + ' × ' + fmt(s, 1) + ' × cos ' + fmt(th, 0) + '° = ' + fmt(F, 0) + ' × ' + fmt(s, 1) + ' × ' + p(Math.cos(r), 3) + ' = ' + fmt(W, 2) + ' J']];
+    if (s === 0) steps.push(['সরণ শূন্য, তাই বল যত বড়ই হোক কাজ শূন্য (দেয়াল ঠেলার মতো)', '']);
+    else if (F === 0) steps.push(['কোনো বল নেই, তাই কাজও নেই', '']);
+    else if (kind === 'zero') steps.push(['বল সরণের লম্ব: সরণের দিকে বলের কোনো উপাংশ নেই, তাই কাজ শূন্য', '']);
+    else if (kind === 'negative') steps.push(['বলের উপাংশ সরণের বিপরীতে (θ > 90°): ঋণাত্মক কাজ, বল বস্তুর শক্তি কেড়ে নেয়', '']);
+    else steps.push(['বলের উপাংশ সরণের দিকে (θ < 90°): ধনাত্মক কাজ, বল বস্তুকে শক্তি দেয়', '']);
+    work($('#wWork'), steps);
+  }
+  ['wF', 'wS', 'wT'].map((id, i) => bindRange(id, [' N', ' m', '°'][i], wDraw)).forEach(r => r.upd());
+
+  /* ---------- variable force: F–x area lab ---------- */
+  const fSvg = $('#fSvg');
+  function fDraw() {
+    const F0 = +$('#fF0').value, b = +$('#fB').value, x1 = +$('#fX1').value, x2 = +$('#fX2').value;
+    const F = x => F0 + b * x, r = WE.linearForceWork(F0, b, x1, x2);
+    let lo = Math.min(0, F(0), F(10)), hi = Math.max(0, F(0), F(10));
+    if (hi - lo < 1) { lo -= 1; hi += 1; }
+    const pad = (hi - lo) * 0.1;
+    const m = Scholar.plot(fSvg, { x: [0, 10], y: [lo - pad, hi + pad], xl: 'x (m)', yl: 'F (N)', series: [{ f: F, color: '--a' }] });
+    const a = Math.min(x1, x2), c = Math.max(x1, x2), dir = x2 >= x1 ? 1 : -1;
+    const parts = r.xZero === null ? [[a, c]] : [[a, r.xZero], [r.xZero, c]];
+    for (const [u, v] of parts) {
+      if (v - u < 1e-9) continue;
+      const sgn = Math.sign(F((u + v) / 2)) * dir;
+      el('polygon', { points: [[m.X(u), m.Y(0)], [m.X(u), m.Y(F(u))], [m.X(v), m.Y(F(v))], [m.X(v), m.Y(0)]].map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' '), style: 'fill:var(' + (sgn >= 0 ? '--r' : '--b') + ');opacity:.35' }, fSvg);
+    }
+    for (const [x, lb] of [[x1, 'x₁'], [x2, 'x₂']]) {
+      el('line', { x1: m.X(x), y1: m.T, x2: m.X(x), y2: m.H - m.B, style: 'stroke:var(--muted)', 'stroke-dasharray': '3 3' }, fSvg);
+      el('circle', { cx: m.X(x), cy: m.Y(F(x)), r: 4.5, style: 'fill:var(--a)' }, fSvg);
+      text(fSvg, m.X(x) + (lb === 'x₁' ? -18 : 5), m.T + 14, lb, '--ink', { 'font-size': 12 });
+    }
+    readout($('#fOut'), [
+      ['মোট কাজ W', fmt(r.W, 2) + ' J'], ['ধনাত্মক অংশ', fmt(r.pos, 2) + ' J'], ['ঋণাত্মক অংশ', fmt(r.neg, 2) + ' J'],
+      ['F(x₁), F(x₂)', fmt(r.F1, 1) + ' N, ' + fmt(r.F2, 1) + ' N']
+    ]);
+    const steps = [['দুই প্রান্তে বল', 'F(x₁) = ' + fmt(F0, 1) + ' + ' + p(b, 1) + ' × ' + fmt(x1, 1) + ' = ' + fmt(r.F1, 2) + ' N,  F(x₂) = ' + fmt(r.F2, 2) + ' N']];
+    if (r.dx === 0) steps.push(['x₁ = x₂: সরণ শূন্য, তাই ক্ষেত্রফল নেই, কাজ শূন্য', 'W = 0 J']);
+    else {
+      steps.push(['লেখের নিচের ক্ষেত্রফল (যোগজীকরণ)', 'W = ' + p(F0, 1) + ' × (' + fmt(x2, 1) + ' − ' + fmt(x1, 1) + ') + ½ × ' + p(b, 1) + ' × (' + fmt(x2, 1) + '² − ' + fmt(x1, 1) + '²) = ' + fmt(r.W, 2) + ' J']);
+      if (r.xZero !== null) steps.push(['x = ' + fmt(r.xZero, 2) + ' m এ বল শূন্য হয়ে চিহ্ন বদলায়, তাই দুই অংশ আলাদা চিহ্নের', 'ধনাত্মক ' + fmt(r.pos, 2) + ' J + ঋণাত্মক ' + p(r.neg, 2) + ' J = ' + fmt(r.W, 2) + ' J']);
+      if (dir < 0) steps.push(['বস্তু x কমার দিকে সরছে, তাই ক্ষেত্রফলের চিহ্ন উল্টে যায়', '']);
+      if (F0 === 0 && x1 === 0 && b > 0) steps.push(['মূলবিন্দুগামী লেখ, ঠিক স্প্রিং টানার মতো (k = b): ত্রিভুজের ক্ষেত্রফল', '½kx² = ½ × ' + fmt(b, 1) + ' × ' + fmt(x2, 1) + '² = ' + fmt(0.5 * b * x2 * x2, 2) + ' J']);
+      else if (b === 0) steps.push(['b = 0: বল ধ্রুব, ক্ষেত্রফলটি আয়তক্ষেত্র, W = F × সরণ', '']);
+    }
+    work($('#fWork'), steps);
+  }
+  const fR = [['fF0', ' N'], ['fB', ' N/m'], ['fX1', ' m'], ['fX2', ' m']].map(([id, u]) => bindRange(id, u, fDraw));
+  $$('#fl button[data-f]').forEach(btn => btn.addEventListener('click', () => {
+    const v = btn.dataset.f.split(',');
+    ['fF0', 'fB', 'fX1', 'fX2'].forEach((id, i) => { $('#' + id).value = v[i]; });
+    fR.forEach(r => r.upd());
+  }));
+  fR.forEach(r => r.upd());
+
+  /* ---------- efficiency lab ---------- */
+  const eSvg = $('#eSvg');
+  function eDraw() {
+    const m = +$('#eM').value, h = +$('#eH').value, t = +$('#eT').value, Pin = +$('#eP').value;
+    const r = WE.lift(m, h, t, Pin);
+    eSvg.textContent = '';
+    // crane: pole, arm, motor, rope and load
+    const GY = 210, hy = v => GY - v * 5.4;
+    el('line', { x1: 10, y1: GY, x2: 150, y2: GY, style: 'stroke:var(--ink)', 'stroke-width': 2 }, eSvg);
+    el('line', { x1: 40, y1: GY, x2: 40, y2: 24, style: 'stroke:var(--ink)', 'stroke-width': 3 }, eSvg);
+    el('line', { x1: 40, y1: 24, x2: 110, y2: 24, style: 'stroke:var(--ink)', 'stroke-width': 3 }, eSvg);
+    el('rect', { x: 28, y: 30, width: 24, height: 18, rx: 3, style: 'fill:var(--c)' }, eSvg);
+    text(eSvg, 34, 44, 'M', '--paper', { 'font-size': 12 });
+    el('circle', { cx: 110, cy: 24, r: 5, style: 'fill:none;stroke:var(--ink)', 'stroke-width': 2 }, eSvg);
+    const by = Math.max(hy(h) - 20, 32);
+    el('line', { x1: 115, y1: 24, x2: 115, y2: by, style: 'stroke:var(--muted)', 'stroke-width': 1.5 }, eSvg);
+    el('rect', { x: 100, y: by, width: 30, height: 20, rx: 2, style: 'fill:var(--a)' }, eSvg);
+    text(eSvg, 98, by + 34, fmt(m, 0) + ' kg', '--ink', { 'font-size': 11 });
+    if (h > 0) { arrow(eSvg, 145, GY, 145, hy(h) + 2, '--muted', 'hK', { 'stroke-width': 1.5 }); text(eSvg, 60, Math.max(hy(h / 2), 60), 'h = ' + fmt(h, 0) + ' m', '--muted', { 'font-size': 11 }); }
+    // power bars
+    const Pout = r.Pout === null ? 0 : r.Pout, top = Math.max(Pin, Pout), sc = top > 0 ? 215 / top : 0;
+    const bars = [['ইনপুট P<sub>in</sub>', 'ইনপুট', Pin, '--c'], ['', 'লভ্য', Pout, '--r'], ['', 'অপচয়', r.waste, '--b']];
+    bars.forEach(([, lb, v, col], i) => {
+      const y = 30 + i * 46;
+      text(eSvg, 170, y - 5, lb + ': ' + (r.Pout === null && i > 0 ? '—' : fmt(v, 0) + ' W'), '--ink', { 'font-size': 12 });
+      el('rect', { x: 170, y, width: 215, height: 18, rx: 4, style: 'fill:var(--grid-strong);opacity:.3' }, eSvg);
+      el('rect', { x: 170, y, width: Math.max(0, Math.min(215, v * sc)), height: 18, rx: 4, style: 'fill:var(' + col + ')' }, eSvg);
+    });
+    let msg, col = '--ink';
+    if (r.Pout === null) { msg = 't = 0: ক্ষমতা নির্ণয় অসম্ভব'; col = '--bad'; }
+    else if (!(Pin > 0)) { msg = 'ইনপুট নেই, মোটর চলবে না'; col = '--bad'; }
+    else if (!r.possible) { msg = 'η > 100%: অসম্ভব!'; col = '--bad'; }
+    else msg = 'η = ' + fmt(r.percent, 1) + '%';
+    text(eSvg, 170, 186, msg, col, { 'font-size': 16 });
+    readout($('#eOut'), [
+      ['লভ্য কাজ mgh', fmt(r.Wout, 0) + ' J'],
+      ['লভ্য ক্ষমতা P<sub>out</sub>', r.Pout === null ? '—' : fmt(r.Pout, 1) + ' W'],
+      ['কর্মদক্ষতা η', r.possible ? fmt(r.percent, 1) + '%' : '—'],
+      ['ন্যূনতম সময় (100% দক্ষ)', r.tMin === null ? '—' : fmt(r.tMin, 2) + ' s']
+    ]);
+    const steps = [['লভ্য কাজ = বোঝার বিভবশক্তি বৃদ্ধি', 'W = mgh = ' + fmt(m, 0) + ' × 9.8 × ' + fmt(h, 0) + ' = ' + fmt(r.Wout, 0) + ' J']];
+    if (r.Pout === null) steps.push(['সময় শূন্য দিয়ে ভাগ করা যায় না: t > 0 নাও', '']);
+    else {
+      steps.push(['লভ্য ক্ষমতা', 'P_out = W/t = ' + fmt(r.Wout, 0) + ' / ' + fmt(t, 0) + ' = ' + fmt(r.Pout, 1) + ' W']);
+      if (!(Pin > 0)) steps.push(['ইনপুট ক্ষমতা শূন্য, তাই দক্ষতার অনুপাত অর্থহীন', '']);
+      else if (r.Wout === 0) steps.push(['m বা h শূন্য, তাই কোনো লভ্য কাজ হয়নি: পুরো ইনপুটই অপচয়', 'η = 0%']);
+      else if (r.possible) {
+        steps.push(['কর্মদক্ষতা', 'η = ' + fmt(r.Pout, 1) + ' / ' + fmt(Pin, 0) + ' × 100% = ' + fmt(r.percent, 1) + '%']);
+        steps.push(['অপচয় (তাপ, শব্দ)', fmt(Pin, 0) + ' − ' + fmt(r.Pout, 1) + ' = ' + fmt(r.waste, 1) + ' W']);
+      } else steps.push(['হিসাবে η = ' + fmt(r.Pout / Pin * 100, 1) + '%, যা 100% ছাড়ায়: শক্তি শূন্য থেকে আসতে পারে না। এই মোটরে এত দ্রুত তোলা অসম্ভব', '100% দক্ষ হলেও ন্যূনতম সময় = W/P_in = ' + fmt(r.tMin, 2) + ' s']);
+    }
+    work($('#eWork'), steps);
+  }
+  [['eM', ' kg'], ['eH', ' m'], ['eT', ' s'], ['eP', ' W']].map(([id, u]) => bindRange(id, u, eDraw)).forEach(r => r.upd());
+
+  /* ---------- sort game ---------- */
+  Scholar.sortGame($('#sort'), $('#sortScore'), [
+    ['অভিকর্ষ বল', 'c', 'বই যে পথেই তোলো, কাজ mgh; বদ্ধ পথে মোট কাজ শূন্য।'],
+    ['ঘর্ষণ বল', 'n', 'পথ যত লম্বা, ঘর্ষণের বিরুদ্ধে কাজ তত বেশি; শক্তি তাপ হয়ে যায়।'],
+    ['স্প্রিং বল', 'c', 'টেনে ছেড়ে দিলে জমা শক্তি পুরোটা ফেরত আসে।'],
+    ['বাতাসের বাধা', 'n', 'দুই দিকেই গতির বিপরীতে কাজ করে, তাই বদ্ধ পথে মোট কাজ ঋণাত্মক।'],
+    ['দুই আধানের মধ্যে স্থির তড়িৎ বল', 'c', 'অভিকর্ষের মতোই, কাজ কেবল আদি ও শেষ অবস্থানের ওপর নির্ভর করে।'],
+    ['মধুর মধ্যে চলা গুলির ওপর সান্দ্র বল', 'n', 'সান্দ্রতা ঘর্ষণের মতো, যান্ত্রিক শক্তিকে তাপে বদলায়।']
+  ], [['c', 'সংরক্ষণশীল'], ['n', 'অসংরক্ষণশীল']]);
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    [R`কাজের একক জুল (J) নিচের কোনটির সমান?`, ['N s', 'N m', 'kg m s⁻¹', 'W s⁻¹'], 1, R`\(W=Fs\), তাই একক N × m = N m = J।`],
+    [R`বল ও সরণের মধ্যবর্তী কোণ কত হলে একই বল ও সরণে কাজ সবচেয়ে ঋণাত্মক হয়?`, ['0°', '90°', '45°', '180°'], 3, R`\(W=Fs\cos\theta\), আর \(\cos180^\circ=-1\) হলো cos এর সর্বনিম্ন মান।`],
+    [R`সুষম বৃত্তীয় গতিতে ঘুরন্ত পাথরের ওপর সুতার টান কত কাজ করে?`, ['শূন্য', 'ধনাত্মক', 'ঋণাত্মক', '\(mv^2\)'], 0, R`টান সবসময় কেন্দ্রের দিকে, আর বেগ স্পর্শক বরাবর। কোণ 90°, তাই \(\cos90^\circ=0\) এবং কাজ শূন্য।`],
+    [R`\(\vec F=(2\hat i+3\hat j)\) N বলে কণার সরণ \(\vec s=(3\hat i-2\hat j)\) m হলে কাজ কত?`, ['12 J', '13 J', '0 J', '5 J'], 2, R`\(W=\vec F\cdot\vec s=2\times3+3\times(-2)=6-6=0\)। বল ও সরণ পরস্পর লম্ব।`],
+    [R`বল-সরণ (F–x) লেখের নিচের ক্ষেত্রফল কোন রাশি নির্দেশ করে?`, ['ক্ষমতা', 'কাজ', 'ভরবেগ', 'ত্বরণ'], 1, R`\(W=\int F\,dx\), যা F–x লেখের নিচের ক্ষেত্রফল।`],
+    [R`200 N/m স্প্রিং ধ্রুবকের স্প্রিংকে 0.1 m প্রসারিত করলে জমা শক্তি কত?`, ['2 J', '10 J', '1 J', '20 J'], 2, R`\(E_p=\tfrac12kx^2=\tfrac12\times200\times0.01=1\) J।`],
+    [R`কোনো বস্তুর বেগ তিনগুণ করলে গতিশক্তি কতগুণ হবে?`, ['3 গুণ', '6 গুণ', '1/3 গুণ', '9 গুণ'], 3, R`\(E_k\propto v^2\), তাই \(3^2=9\) গুণ।`],
+    [R`1 kg ও 4 kg ভরের দুটি বস্তুর গতিশক্তি সমান। তাদের ভরবেগের অনুপাত কত?`, ['1 : 2', '1 : 4', '2 : 1', '1 : 1'], 0, R`\(p=\sqrt{2mE_k}\), তাই \(p_1:p_2=\sqrt1:\sqrt4=1:2\)।`],
+    [R`2 kg ভরের একটি বস্তুকে 10 m উঁচুতে তুললে বিভবশক্তি কত বাড়ে? (g = 9.8 m/s²)`, ['20 J', '196 J', '98 J', '19.6 J'], 1, R`\(\Delta E_p=mgh=2\times9.8\times10=196\) J।`],
+    [R`কাজ-শক্তি উপপাদ্য অনুযায়ী বস্তুর ওপর লব্ধি বলের কৃত কাজ কোনটির সমান?`, ['বিভবশক্তির পরিবর্তন', 'ভরবেগের পরিবর্তন', 'গতিশক্তির পরিবর্তন', 'মোট শক্তি'], 2, R`\(W_{\text{net}}=\tfrac12mv^2-\tfrac12mu^2=\Delta E_k\)।`],
+    [R`10 m/s বেগে চলা একটি বাক্স রুক্ষ মেঝেতে (μ = 0.5) কত দূর পিছলে থামবে?`, ['5.10 m', '20.41 m', '1.02 m', '10.20 m'], 3, R`\(s=\dfrac{u^2}{2\mu g}=\dfrac{100}{2\times0.5\times9.8}=10.20\) m।`],
+    [R`নিচের কোনটি অসংরক্ষণশীল বল?`, ['অভিকর্ষ বল', 'ঘর্ষণ বল', 'স্প্রিং বল', 'স্থির তড়িৎ বল'], 1, R`ঘর্ষণের কাজ পথের ওপর নির্ভর করে এবং বদ্ধ পথে শূন্য হয় না; শক্তি তাপে বদলে যায়।`],
+    [R`সংরক্ষণশীল বল দ্বারা একটি বদ্ধ পথে কৃত মোট কাজ কত?`, ['সর্বদা ধনাত্মক', 'শূন্য', 'সর্বদা ঋণাত্মক', 'পথের দৈর্ঘ্যের সমানুপাতিক'], 1, R`সংরক্ষণশীল বলের কাজ কেবল আদি ও শেষ অবস্থানের ওপর নির্ভর করে। বদ্ধ পথে দুটো একই, তাই কাজ শূন্য।`],
+    [R`45 m উঁচু থেকে স্থির অবস্থা থেকে পড়ন্ত বস্তু কত বেগে ভূমিতে পড়বে? (বাতাসের বাধা নগণ্য)`, ['21.00 m/s', '44.10 m/s', '29.70 m/s', '882 m/s'], 2, R`\(v=\sqrt{2gh}=\sqrt{2\times9.8\times45}=\sqrt{882}=29.70\) m/s।`],
+    [R`H উচ্চতা থেকে স্থির অবস্থা থেকে ছাড়া বস্তুর গতিশক্তি ও বিভবশক্তি কোন উচ্চতায় সমান হয়?`, ['H/2', 'H/4', 'H/3', '3H/4'], 0, R`h উচ্চতায় \(E_p=mgh\), \(E_k=mg(H-h)\)। সমান হলে \(h=H-h\Rightarrow h=H/2\)।`],
+    [R`1 kWh সমান কত?`, ['3600 J', '1000 J', '3.6 × 10⁵ J', '3.6 × 10⁶ J'], 3, R`\(1\text{ kWh}=1000\text{ W}\times3600\text{ s}=3.6\times10^6\) J। এটি শক্তির একক, ক্ষমতার নয়।`],
+    [R`1 অশ্বক্ষমতা (hp) প্রায় কত ওয়াট?`, ['550 W', '746 W', '1000 W', '100 W'], 1, R`1 hp ≈ 746 W। (550 হলো ft lb s⁻¹ এককে মান, ওয়াটে নয়।)`],
+    [R`1000 N বাধার বিরুদ্ধে 20 m/s সমবেগে চলা গাড়ির ইঞ্জিনের ক্ষমতা কত?`, ['20 kW', '50 W', '2 kW', '200 kW'], 0, R`সমবেগে ইঞ্জিনের বল = বাধা, \(P=Fv=1000\times20=20000\) W = 20 kW।`],
+    [R`একটি মোটরে 500 W ক্ষমতা দিলে 400 W লভ্য ক্ষমতা পাওয়া যায়। কর্মদক্ষতা কত?`, ['125%', '20%', '80%', '90%'], 2, R`\(\eta=400/500\times100\%=80\%\)। বাকি 100 W তাপ ও শব্দে অপচয়।`],
+    [R`কোনো যন্ত্রের কর্মদক্ষতা 100% এর বেশি হতে পারে না, কারণ`, ['নিউটনের তৃতীয় সূত্র', 'ভরবেগের সংরক্ষণ', 'হুকের সূত্র', 'শক্তির সংরক্ষণ নীতি'], 3, R`100% এর বেশি মানে প্রদত্ত শক্তির চেয়ে বেশি শক্তি পাওয়া, অর্থাৎ শক্তি সৃষ্টি, যা সংরক্ষণ নীতির বিরোধী।`],
+    [R`ক্ষমতার মাত্রা কোনটি?`, ['ML²T⁻²', 'ML²T⁻³', 'MLT⁻²', 'ML²T⁻¹'], 1, R`\(P=W/t\): কাজের মাত্রা \(ML^2T^{-2}\) কে T দিয়ে ভাগ করলে \(ML^2T^{-3}\)।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>

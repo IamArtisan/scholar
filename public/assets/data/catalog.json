@@ -54,7 +54,31 @@
               "en": "1st Paper",
               "desc": "সাধারণত একাদশ শ্রেণিতে পড়ানো হয়",
               "children": [
-                { "n": 1, "slug": "physical-world-and-measurement", "kind": "chapter", "title": "ভৌত জগৎ ও পরিমাপ", "en": "Physical World and Measurement", "status": "soon" },
+                {
+                  "n": 1,
+                  "slug": "physical-world-and-measurement",
+                  "kind": "chapter",
+                  "title": "ভৌত জগৎ ও পরিমাপ",
+                  "en": "Physical World and Measurement",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-13",
+                  "sections": 12,
+                  "summary": "ভৌত জগৎ, মৌলিক ও লব্ধ রাশি, SI একক ও উপসর্গ, মাত্রা ও মাত্রা বিশ্লেষণ, তাৎপর্যপূর্ণ অঙ্ক, পরিমাপের ত্রুটি, ভার্নিয়ার ক্যালিপার্স ও স্ক্রু গজ, সাথে টেনে সরানো যায় এমন ভার্নিয়ার ও স্ক্রু গজ (শূন্য ত্রুটিসহ), উপসর্গ রূপান্তর, মাত্রা যাচাই, তাৎপর্যপূর্ণ অঙ্ক ও বারবার মাপার ল্যাব, ৪টি সৃজনশীল প্রশ্ন এবং ২১টি MCQ।",
+                  "topics": [
+                    { "t": "পদার্থবিজ্ঞান ও ভৌত জগৎ", "a": "physics", "k": "পদার্থবিজ্ঞান ভৌত জগৎ পরিসর বিজ্ঞানের পদ্ধতি physics physical world scope scientific method" },
+                    { "t": "মৌলিক ও লব্ধ রাশি", "a": "quantities", "k": "মৌলিক রাশি লব্ধ রাশি ভৌত রাশি fundamental derived physical quantity" },
+                    { "t": "SI একক ও উপসর্গ", "a": "si", "k": "SI একক উপসর্গ মিটার কিলোগ্রাম সেকেন্ড একক রূপান্তর SI units prefixes kilo milli micro nano unit conversion" },
+                    { "t": "মাত্রা ও মাত্রা সমীকরণ", "a": "dimensions", "k": "মাত্রা মাত্রা সমীকরণ মাত্রাহীন dimensions dimensional formula dimensionless" },
+                    { "t": "মাত্রা বিশ্লেষণ", "a": "dimanalysis", "k": "মাত্রা বিশ্লেষণ মাত্রার সমতা সমীকরণ যাচাই একক পদ্ধতি রূপান্তর dimensional analysis homogeneity dyne erg" },
+                    { "t": "তাৎপর্যপূর্ণ অঙ্ক", "a": "sigfig", "k": "তাৎপর্যপূর্ণ অঙ্ক আসন্নীকরণ significant figures rounding" },
+                    { "t": "পরিমাপের ত্রুটি", "a": "errors", "k": "ত্রুটি পরম ত্রুটি আপেক্ষিক ত্রুটি শতকরা ত্রুটি যথার্থতা সূক্ষ্মতা error absolute relative percentage accuracy precision propagation" },
+                    { "t": "ভার্নিয়ার ক্যালিপার্স", "a": "vernier", "k": "ভার্নিয়ার ক্যালিপার্স ভার্নিয়ার ধ্রুবক লঘিষ্ঠ গণন শূন্য ত্রুটি vernier calipers vernier constant least count zero error" },
+                    { "t": "স্ক্রু গজ", "a": "screw", "k": "স্ক্রু গজ পিচ লঘিষ্ঠ গণন বৃত্তাকার স্কেল শূন্য ত্রুটি screw gauge micrometer pitch least count zero error" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র সূত্রাবলি formula sheet" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative question board-style" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
+                  ]
+                },
                 {
                   "n": 2,
                   "slug": "vector",
