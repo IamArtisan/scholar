@@ -1,0 +1,34 @@
+# Pre-publish gates. Make the "gates" check required on main so a pull request
+# (including the scheduled content runs) can only merge when all of these pass.
+name: gates
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # actions/checkout can't fetch from a SHA-256 repository, so check out with plain git.
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}"
+          git fetch -q --depth=1 origin "${{ github.ref }}"
+          git checkout -q FETCH_HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build browse pages
+        run: npm run build
+      - name: Catalog schema, links and maths
+        run: npm run check
+      - name: Formula and simulator tests
+        run: npm test
+      - name: Install Chromium for the smoke test
+        run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Smoke test every page at phone and desktop widths
+        run: npm run smoke

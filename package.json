@@ -5,7 +5,11 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "dev": "node scripts/build.mjs && python3 -m http.server 8080 --directory public"
+    "dev": "node scripts/build.mjs && python3 -m http.server 8080 --directory public",
+    "check": "node scripts/check.mjs",
+    "test": "node --test",
+    "smoke": "node scripts/smoke.mjs",
+    "gates": "npm run build && npm run check && npm test && npm run smoke"
   },
   "engines": {
     "node": ">=18"

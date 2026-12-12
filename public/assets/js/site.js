@@ -36,7 +36,8 @@
   /* ---------- search ---------- */
   var KIND = { level: 'ক্লাস', subject: 'বিষয়', paper: 'পত্র', chapter: 'অধ্যায়', topic: 'টপিক' };
   var index = null, loading = null;
-  function isReady(n) { return n.status === 'ready' || (n.children || []).some(isReady); }
+  var PUBLISHED = { 'ready': 1, 'auto-published': 1, 'verified': 1 };
+  function isReady(n) { return PUBLISHED[n.status] === 1 || (n.children || []).some(isReady); }
   function buildIndex(cat) {
     var out = [];
     function walk(node, chain) {
