@@ -133,7 +133,34 @@
                     { "t": "MCQ অনুশীলন", "a": "mcq", "k": "MCQ বহুনির্বাচনি quiz" }
                   ]
                 },
-                { "n": 4, "slug": "newtonian-mechanics", "kind": "chapter", "title": "নিউটনিয়ান বলবিদ্যা", "en": "Newtonian Mechanics", "status": "soon" },
+                {
+                  "n": 4,
+                  "slug": "newtonian-mechanics",
+                  "kind": "chapter",
+                  "title": "নিউটনিয়ান বলবিদ্যা",
+                  "en": "Newtonian Mechanics",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-13",
+                  "sections": 15,
+                  "summary": "নিউটনের গতিসূত্র ও জড়তা, বলের ঘাত, ভরবেগের সংরক্ষণ, সংঘর্ষ ও প্রত্যয়নী গুণাঙ্ক, ঘর্ষণ ও স্থিতি কোণ, কেন্দ্রমুখী বল, রাস্তার ব্যাংকিং, টর্ক, জড়তার ভ্রামক, কৌণিক ভরবেগ ও গড়িয়ে নামা; সংঘর্ষ ট্রলি, বল-সময় লেখচিত্র, বাঁকা রাস্তা ও গড়ানো দৌড়ের ইন্টারঅ্যাকটিভ ল্যাবসহ।",
+                  "topics": [
+                    { "t": "শুরুর আগে", "a": "prep", "k": "পূর্বজ্ঞান মুক্ত বস্তু চিত্র free body diagram method" },
+                    { "t": "নিউটনের গতিসূত্র ও জড়তা", "a": "laws", "k": "নিউটনের গতিসূত্র জড়তা ক্রিয়া প্রতিক্রিয়া আপাত ওজন লিফট Newton's laws inertia apparent weight lift" },
+                    { "t": "ভরবেগ ও বলের ঘাত", "a": "impulse", "k": "ভরবেগ বলের ঘাত ঘাত বল F-t লেখচিত্র momentum impulse impulsive force" },
+                    { "t": "ভরবেগের সংরক্ষণ", "a": "conservation", "k": "ভরবেগের সংরক্ষণ পশ্চাৎবেগ বিস্ফোরণ রকেট conservation of momentum recoil explosion rocket thrust" },
+                    { "t": "সংঘর্ষ", "a": "collision", "k": "সংঘর্ষ স্থিতিস্থাপক অস্থিতিস্থাপক প্রত্যয়নী গুণাঙ্ক collision elastic inelastic coefficient of restitution" },
+                    { "t": "ঘর্ষণ ও স্থিতি কোণ", "a": "friction", "k": "ঘর্ষণ স্থিতি ঘর্ষণ গতীয় ঘর্ষণ সীমাস্থ ঘর্ষণ স্থিতি কোণ ঘর্ষণ কোণ নত তল friction angle of repose incline" },
+                    { "t": "কেন্দ্রমুখী বল", "a": "centripetal", "k": "কেন্দ্রমুখী বল কেন্দ্রবিমুখী উল্লম্ব বৃত্ত centripetal force centrifugal vertical circle" },
+                    { "t": "রাস্তার ব্যাংকিং", "a": "banking", "k": "ব্যাংকিং বাঁকা রাস্তার ঢাল সাইকেল আরোহী banking of roads banked curve cyclist" },
+                    { "t": "টর্ক ও দ্বন্দ্ব", "a": "torque", "k": "টর্ক বলের ভ্রামক দ্বন্দ্ব কৌণিক ত্বরণ torque couple angular acceleration" },
+                    { "t": "জড়তার ভ্রামক", "a": "inertia", "k": "জড়তার ভ্রামক চক্রগতির ব্যাসার্ধ সমান্তরাল অক্ষ লম্ব অক্ষ উপপাদ্য moment of inertia radius of gyration parallel axis perpendicular axis theorem" },
+                    { "t": "কৌণিক ভরবেগ ও ঘূর্ণন গতিশক্তি", "a": "angular", "k": "কৌণিক ভরবেগ সংরক্ষণ ঘূর্ণন গতিশক্তি angular momentum rotational kinetic energy flywheel" },
+                    { "t": "ঢালু তলে গড়ানো", "a": "rolling", "k": "গড়ানো গতি নত তল বলয় চাকতি গোলক rolling motion incline ring disc sphere" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন সমাধান creative question CQ" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র formula sheet" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz" }
+                  ]
+                },
                 { "n": 5, "slug": "work-energy-power", "kind": "chapter", "title": "কাজ, শক্তি ও ক্ষমতা", "en": "Work, Energy and Power", "status": "soon" },
                 { "n": 6, "slug": "gravitation", "kind": "chapter", "title": "মহাকর্ষ ও অভিকর্ষ", "en": "Gravitation and Gravity", "status": "soon" },
                 { "n": 7, "slug": "structural-properties-of-matter", "kind": "chapter", "title": "পদার্থের গাঠনিক ধর্ম", "en": "Structural Properties of Matter", "status": "soon" },
