@@ -188,7 +188,31 @@
                     { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ quiz" }
                   ]
                 },
-                { "n": 6, "slug": "gravitation", "kind": "chapter", "title": "মহাকর্ষ ও অভিকর্ষ", "en": "Gravitation and Gravity", "status": "soon" },
+                {
+                  "n": 6,
+                  "slug": "gravitation",
+                  "kind": "chapter",
+                  "title": "মহাকর্ষ ও অভিকর্ষ",
+                  "en": "Gravitation and Gravity",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-13",
+                  "sections": 12,
+                  "summary": "নিউটনের মহাকর্ষ সূত্র, g ও G এর সম্পর্ক, উচ্চতা-গভীরতা-অক্ষাংশে g এর তারতম্য, মহাকর্ষীয় প্রাবল্য ও বিভব, মুক্তিবেগ, কৃত্রিম উপগ্রহের বেগ-পর্যায়কাল-শক্তি, ভূস্থির উপগ্রহ ও কেপলারের সূত্র; নিউটনের কামান, কেপলার, g মানচিত্র ও উপগ্রহ ল্যাবসহ।",
+                  "topics": [
+                    { "t": "শুরুর আগে", "a": "prep", "k": "পূর্বজ্ঞান কেন্দ্রমুখী বল বিভবশক্তি অঙ্কের পদ্ধতি prerequisites method" },
+                    { "t": "কেপলারের সূত্র", "a": "kepler", "k": "কেপলার উপবৃত্ত ক্ষেত্রফল পর্যায়কাল অনুসূর অপসূর Kepler's laws ellipse equal areas perihelion aphelion T² ∝ a³" },
+                    { "t": "নিউটনের মহাকর্ষ সূত্র", "a": "newton", "k": "মহাকর্ষ সূত্র মহাকর্ষীয় ধ্রুবক G ক্যাভেন্ডিশ নিরপেক্ষ বিন্দু Newton's law of gravitation universal constant null point" },
+                    { "t": "অভিকর্ষ ও অভিকর্ষজ ত্বরণ", "a": "gravity", "k": "অভিকর্ষ অভিকর্ষজ ত্বরণ g ও G সম্পর্ক পৃথিবীর ভর ঘনত্ব ভর ওজন gravity acceleration due to gravity mass of Earth density weight" },
+                    { "t": "g-এর তারতম্য", "a": "variation", "k": "উচ্চতা গভীরতা অক্ষাংশ আহ্নিক গতি পৃথিবীর কেন্দ্র variation of g height depth latitude rotation" },
+                    { "t": "মহাকর্ষীয় প্রাবল্য ও বিভব", "a": "field", "k": "মহাকর্ষীয় ক্ষেত্র প্রাবল্য বিভব বিভবশক্তি gravitational field intensity potential potential energy" },
+                    { "t": "মুক্তিবেগ", "a": "escape", "k": "মুক্তিবেগ 11.2 km/s চাঁদের বায়ুমণ্ডল escape velocity vertical launch maximum height" },
+                    { "t": "কৃত্রিম উপগ্রহ ও কক্ষপথ", "a": "satellite", "k": "কৃত্রিম উপগ্রহ কক্ষীয় বেগ পর্যায়কাল মোট শক্তি বন্ধন শক্তি satellite orbital velocity period energy binding energy" },
+                    { "t": "ভূস্থির উপগ্রহ ও ওজনহীনতা", "a": "geo", "k": "ভূস্থির উপগ্রহ ওজনহীনতা মুক্ত পতন geostationary satellite weightlessness free fall GPS" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative questions board-style solutions" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র formula sheet gravitation formulas" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
+                  ]
+                },
                 { "n": 7, "slug": "structural-properties-of-matter", "kind": "chapter", "title": "পদার্থের গাঠনিক ধর্ম", "en": "Structural Properties of Matter", "status": "soon" },
                 { "n": 8, "slug": "periodic-motion", "kind": "chapter", "title": "পর্যাবৃত্ত গতি", "en": "Periodic Motion", "status": "soon" },
                 { "n": 9, "slug": "waves", "kind": "chapter", "title": "তরঙ্গ", "en": "Waves", "status": "soon" },
