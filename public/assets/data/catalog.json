@@ -1,10 +1,5 @@
 {
-  "site": {
-    "name": "Scholar",
-    "headline": "যে অধ্যায়ে আটকে আছো, সেখান থেকেই শুরু করো",
-    "url": "https://scholar.iamartisan.dev",
-    "tagline": "ক্লাস, বিষয়, পত্র আর অধ্যায় ধরে সাজানো পাঠ সহায়িকা। প্রতিটি অঙ্কে সূত্র আর ধাপে ধাপে ব্যাখ্যা।"
-  },
+  "site": { "name": "Scholar", "headline": "যে অধ্যায়ে আটকে আছো, সেখান থেকেই শুরু করো", "url": "https://scholar.iamartisan.dev", "tagline": "ক্লাস, বিষয়, পত্র আর অধ্যায় ধরে সাজানো পাঠ সহায়িকা। প্রতিটি অঙ্কে সূত্র আর ধাপে ধাপে ব্যাখ্যা।" },
   "tree": [
     {
       "slug": "ssc",
@@ -12,7 +7,31 @@
       "title": "এসএসসি",
       "en": "SSC",
       "desc": "নবম ও দশম শ্রেণি",
-      "status": "soon"
+      "children": [
+        {
+          "slug": "physics",
+          "kind": "subject",
+          "title": "পদার্থবিজ্ঞান",
+          "en": "Physics",
+          "desc": "বিজ্ঞান বিভাগ, নবম-দশম শ্রেণি",
+          "children": [
+            { "n": 1, "slug": "physical-quantities-and-measurement", "kind": "chapter", "title": "ভৌত রাশি ও পরিমাপ", "en": "Physical Quantities and Measurement", "status": "soon" },
+            { "n": 2, "slug": "motion", "kind": "chapter", "title": "গতি", "en": "Motion", "status": "soon" },
+            { "n": 3, "slug": "force", "kind": "chapter", "title": "বল", "en": "Force", "status": "soon" },
+            { "n": 4, "slug": "work-power-energy", "kind": "chapter", "title": "কাজ, ক্ষমতা ও শক্তি", "en": "Work, Power and Energy", "status": "soon" },
+            { "n": 5, "slug": "states-of-matter-and-pressure", "kind": "chapter", "title": "পদার্থের অবস্থা ও চাপ", "en": "States of Matter and Pressure", "status": "soon" },
+            { "n": 6, "slug": "effect-of-heat-on-matter", "kind": "chapter", "title": "বস্তুর উপর তাপের প্রভাব", "en": "Effect of Heat on Matter", "status": "soon" },
+            { "n": 7, "slug": "waves-and-sound", "kind": "chapter", "title": "তরঙ্গ ও শব্দ", "en": "Waves and Sound", "status": "soon" },
+            { "n": 8, "slug": "reflection-of-light", "kind": "chapter", "title": "আলোর প্রতিফলন", "en": "Reflection of Light", "status": "soon" },
+            { "n": 9, "slug": "refraction-of-light", "kind": "chapter", "title": "আলোর প্রতিসরণ", "en": "Refraction of Light", "status": "soon" },
+            { "n": 10, "slug": "static-electricity", "kind": "chapter", "title": "স্থির বিদ্যুৎ", "en": "Static Electricity", "status": "soon" },
+            { "n": 11, "slug": "current-electricity", "kind": "chapter", "title": "চল বিদ্যুৎ", "en": "Current Electricity", "status": "soon" },
+            { "n": 12, "slug": "magnetic-effect-of-current", "kind": "chapter", "title": "বিদ্যুতের চৌম্বক ক্রিয়া", "en": "Magnetic Effect of Current", "status": "soon" },
+            { "n": 13, "slug": "modern-physics-and-electronics", "kind": "chapter", "title": "আধুনিক পদার্থবিজ্ঞান ও ইলেকট্রনিক্স", "en": "Modern Physics and Electronics", "status": "soon" },
+            { "n": 14, "slug": "physics-to-save-lives", "kind": "chapter", "title": "জীবন বাঁচাতে পদার্থবিজ্ঞান", "en": "Physics to Save Lives", "status": "soon" }
+          ]
+        }
+      ]
     },
     {
       "slug": "hsc",
@@ -75,71 +94,19 @@
                   "sections": 13,
                   "summary": "সরণ, বেগ, ত্বরণ, গতির লেখচিত্র, সমত্বরণের সমীকরণ, পড়ন্ত বস্তু, প্রাস, বৃত্তীয় গতি ও আপেক্ষিক বেগ। গতির লেখচিত্র ল্যাব, প্রাস সিমুলেটর, বৃত্তীয় গতি ল্যাব, সৃজনশীল প্রশ্ন ও MCQ।",
                   "topics": [
-                    {
-                      "t": "শুরুর আগে",
-                      "a": "prep",
-                      "k": "অঙ্ক করার পদ্ধতি চিহ্নের নিয়ম sign convention method"
-                    },
-                    {
-                      "t": "প্রসঙ্গ কাঠামো, স্থিতি ও গতি",
-                      "a": "frame",
-                      "k": "reference frame inertial non-inertial জড় অজড় স্থিতি গতি আপেক্ষিক গতির প্রকারভেদ"
-                    },
-                    {
-                      "t": "দূরত্ব, সরণ, দ্রুতি ও বেগ",
-                      "a": "velocity",
-                      "k": "distance displacement speed velocity গড় বেগ তাৎক্ষণিক বেগ average instantaneous"
-                    },
-                    {
-                      "t": "ত্বরণ",
-                      "a": "acceleration",
-                      "k": "acceleration মন্দন retardation সুষম ত্বরণ uniform"
-                    },
-                    {
-                      "t": "লেখচিত্রে গতি",
-                      "a": "graphs",
-                      "k": "graph লেখচিত্র x-t v-t ঢাল ক্ষেত্রফল slope area"
-                    },
-                    {
-                      "t": "সমত্বরণে গতির সমীকরণ",
-                      "a": "equations",
-                      "k": "equations of motion v=u+at s=ut+½at² v²=u²+2as t-তম সেকেন্ড nth second"
-                    },
-                    {
-                      "t": "পড়ন্ত বস্তু",
-                      "a": "freefall",
-                      "k": "free fall অভিকর্ষ g গ্যালিলিও Galileo খাড়া ওপরে নিক্ষেপ"
-                    },
-                    {
-                      "t": "প্রাসের গতি",
-                      "a": "projectile",
-                      "k": "projectile প্রাস পাল্লা range উড্ডয়ন কাল time of flight সর্বোচ্চ উচ্চতা গতিপথ পরাবৃত্ত simulator সিমুলেটর"
-                    },
-                    {
-                      "t": "বৃত্তীয় গতি",
-                      "a": "circular",
-                      "k": "circular motion কৌণিক বেগ angular velocity কেন্দ্রমুখী ত্বরণ centripetal rpm পর্যায়কাল"
-                    },
-                    {
-                      "t": "আপেক্ষিক বেগ",
-                      "a": "relative",
-                      "k": "relative velocity ট্রেন train আপেক্ষিক"
-                    },
-                    {
-                      "t": "সূত্রাবলি",
-                      "a": "formulas",
-                      "k": "formula sheet সূত্র"
-                    },
-                    {
-                      "t": "সৃজনশীল প্রশ্নের সমাধান",
-                      "a": "cq",
-                      "k": "CQ সৃজনশীল creative question"
-                    },
-                    {
-                      "t": "MCQ অনুশীলন",
-                      "a": "mcq",
-                      "k": "MCQ বহুনির্বাচনি quiz"
-                    }
+                    { "t": "শুরুর আগে", "a": "prep", "k": "অঙ্ক করার পদ্ধতি চিহ্নের নিয়ম sign convention method" },
+                    { "t": "প্রসঙ্গ কাঠামো, স্থিতি ও গতি", "a": "frame", "k": "reference frame inertial non-inertial জড় অজড় স্থিতি গতি আপেক্ষিক গতির প্রকারভেদ" },
+                    { "t": "দূরত্ব, সরণ, দ্রুতি ও বেগ", "a": "velocity", "k": "distance displacement speed velocity গড় বেগ তাৎক্ষণিক বেগ average instantaneous" },
+                    { "t": "ত্বরণ", "a": "acceleration", "k": "acceleration মন্দন retardation সুষম ত্বরণ uniform" },
+                    { "t": "লেখচিত্রে গতি", "a": "graphs", "k": "graph লেখচিত্র x-t v-t ঢাল ক্ষেত্রফল slope area" },
+                    { "t": "সমত্বরণে গতির সমীকরণ", "a": "equations", "k": "equations of motion v=u+at s=ut+½at² v²=u²+2as t-তম সেকেন্ড nth second" },
+                    { "t": "পড়ন্ত বস্তু", "a": "freefall", "k": "free fall অভিকর্ষ g গ্যালিলিও Galileo খাড়া ওপরে নিক্ষেপ" },
+                    { "t": "প্রাসের গতি", "a": "projectile", "k": "projectile প্রাস পাল্লা range উড্ডয়ন কাল time of flight সর্বোচ্চ উচ্চতা গতিপথ পরাবৃত্ত simulator সিমুলেটর" },
+                    { "t": "বৃত্তীয় গতি", "a": "circular", "k": "circular motion কৌণিক বেগ angular velocity কেন্দ্রমুখী ত্বরণ centripetal rpm পর্যায়কাল" },
+                    { "t": "আপেক্ষিক বেগ", "a": "relative", "k": "relative velocity ট্রেন train আপেক্ষিক" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "formula sheet সূত্র" },
+                    { "t": "সৃজনশীল প্রশ্নের সমাধান", "a": "cq", "k": "CQ সৃজনশীল creative question" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "MCQ বহুনির্বাচনি quiz" }
                   ]
                 },
                 { "n": 4, "slug": "newtonian-mechanics", "kind": "chapter", "title": "নিউটনিয়ান বলবিদ্যা", "en": "Newtonian Mechanics", "status": "soon" },
@@ -174,8 +141,118 @@
           ]
         },
         { "slug": "chemistry", "kind": "subject", "title": "রসায়ন", "en": "Chemistry", "desc": "প্রথম ও দ্বিতীয় পত্র", "status": "soon" },
-        { "slug": "higher-math", "kind": "subject", "title": "উচ্চতর গণিত", "en": "Higher Mathematics", "desc": "প্রথম ও দ্বিতীয় পত্র", "status": "soon" },
+        {
+          "slug": "higher-math",
+          "kind": "subject",
+          "title": "উচ্চতর গণিত",
+          "en": "Higher Mathematics",
+          "desc": "প্রথম ও দ্বিতীয় পত্র",
+          "children": [
+            {
+              "slug": "1st-paper",
+              "kind": "paper",
+              "title": "প্রথম পত্র",
+              "en": "1st Paper",
+              "desc": "সাধারণত একাদশ শ্রেণিতে পড়ানো হয়",
+              "children": [
+                { "n": 1, "slug": "matrices-and-determinants", "kind": "chapter", "title": "ম্যাট্রিক্স ও নির্ণায়ক", "en": "Matrices and Determinants", "status": "soon" },
+                { "n": 2, "slug": "vectors", "kind": "chapter", "title": "ভেক্টর", "en": "Vectors", "status": "soon" },
+                { "n": 3, "slug": "straight-lines", "kind": "chapter", "title": "সরলরেখা", "en": "Straight Lines", "status": "soon" },
+                { "n": 4, "slug": "circle", "kind": "chapter", "title": "বৃত্ত", "en": "Circle", "status": "soon" },
+                { "n": 5, "slug": "permutations-and-combinations", "kind": "chapter", "title": "বিন্যাস ও সমাবেশ", "en": "Permutations and Combinations", "status": "soon" },
+                { "n": 6, "slug": "trigonometric-ratios", "kind": "chapter", "title": "ত্রিকোণমিতিক অনুপাত", "en": "Trigonometric Ratios", "status": "soon" },
+                { "n": 7, "slug": "compound-angles", "kind": "chapter", "title": "সংযুক্ত ও যৌগিক কোণের ত্রিকোণমিতিক অনুপাত", "en": "Associated and Compound Angles", "status": "soon" },
+                { "n": 8, "slug": "functions-and-graphs", "kind": "chapter", "title": "ফাংশন ও ফাংশনের লেখচিত্র", "en": "Functions and Graphs", "status": "soon" },
+                { "n": 9, "slug": "differentiation", "kind": "chapter", "title": "অন্তরীকরণ", "en": "Differentiation", "status": "soon" },
+                { "n": 10, "slug": "integration", "kind": "chapter", "title": "যোগজীকরণ", "en": "Integration", "status": "soon" }
+              ]
+            },
+            {
+              "slug": "2nd-paper",
+              "kind": "paper",
+              "title": "দ্বিতীয় পত্র",
+              "en": "2nd Paper",
+              "desc": "সাধারণত দ্বাদশ শ্রেণিতে পড়ানো হয়",
+              "children": [
+                { "n": 1, "slug": "real-numbers-and-inequalities", "kind": "chapter", "title": "বাস্তব সংখ্যা ও অসমতা", "en": "Real Numbers and Inequalities", "status": "soon" },
+                { "n": 2, "slug": "linear-programming", "kind": "chapter", "title": "যোগাশ্রয়ী প্রোগ্রাম", "en": "Linear Programming", "status": "soon" },
+                { "n": 3, "slug": "complex-numbers", "kind": "chapter", "title": "জটিল সংখ্যা", "en": "Complex Numbers", "status": "soon" },
+                { "n": 4, "slug": "polynomials", "kind": "chapter", "title": "বহুপদী ও বহুপদী সমীকরণ", "en": "Polynomials and Polynomial Equations", "status": "soon" },
+                { "n": 5, "slug": "binomial-expansion", "kind": "chapter", "title": "দ্বিপদী বিস্তৃতি", "en": "Binomial Expansion", "status": "soon" },
+                { "n": 6, "slug": "conics", "kind": "chapter", "title": "কনিক", "en": "Conics", "status": "soon" },
+                { "n": 7, "slug": "inverse-trigonometric-functions", "kind": "chapter", "title": "বিপরীত ত্রিকোণমিতিক ফাংশন ও ত্রিকোণমিতিক সমীকরণ", "en": "Inverse Trigonometric Functions and Equations", "status": "soon" },
+                { "n": 8, "slug": "statics", "kind": "chapter", "title": "স্থিতিবিদ্যা", "en": "Statics", "status": "soon" },
+                { "n": 9, "slug": "motion-of-particles-in-a-plane", "kind": "chapter", "title": "সমতলে বস্তুকণার গতি", "en": "Motion of Particles in a Plane", "status": "soon" },
+                { "n": 10, "slug": "dispersion-and-probability", "kind": "chapter", "title": "বিস্তার পরিমাপ ও সম্ভাবনা", "en": "Measures of Dispersion and Probability", "status": "soon" }
+              ]
+            }
+          ]
+        },
         { "slug": "biology", "kind": "subject", "title": "জীববিজ্ঞান", "en": "Biology", "desc": "প্রথম ও দ্বিতীয় পত্র", "status": "soon" }
+      ]
+    },
+    {
+      "slug": "explore",
+      "kind": "level",
+      "title": "জেনে রাখো",
+      "en": "Explore",
+      "desc": "টাকা, প্রযুক্তি, গণিত আর পৃথিবীর মজার ব্যাখ্যা, সবার জন্য",
+      "children": [
+        {
+          "slug": "money",
+          "kind": "subject",
+          "title": "টাকা-পয়সার হিসাব",
+          "en": "Money",
+          "desc": "সুদ, কিস্তি আর বিলের পেছনের গণিত",
+          "children": [
+            { "n": 1, "slug": "compound-interest", "kind": "chapter", "title": "চক্রবৃদ্ধি সুদ", "en": "Compound interest", "status": "soon" },
+            { "n": 2, "slug": "electricity-bill", "kind": "chapter", "title": "বিদ্যুৎ বিল কীভাবে হিসাব হয়", "en": "How the electricity bill is calculated", "status": "soon" },
+            { "n": 3, "slug": "loan-emi", "kind": "chapter", "title": "কিস্তি ও লোন কীভাবে হিসাব হয়", "en": "How loan EMIs work", "status": "soon" }
+          ]
+        },
+        {
+          "slug": "tech",
+          "kind": "subject",
+          "title": "প্রযুক্তি",
+          "en": "Technology",
+          "desc": "রোজ ব্যবহার করা প্রযুক্তি ভেতর থেকে",
+          "children": [
+            { "n": 1, "slug": "how-gps-works", "kind": "chapter", "title": "জিপিএস কীভাবে কাজ করে", "en": "How GPS works", "status": "soon" },
+            { "n": 2, "slug": "how-wifi-works", "kind": "chapter", "title": "ওয়াই-ফাই কীভাবে কাজ করে", "en": "How Wi-Fi works", "status": "soon" },
+            { "n": 3, "slug": "how-encryption-works", "kind": "chapter", "title": "এনক্রিপশন কীভাবে কাজ করে", "en": "How encryption works", "status": "soon" },
+            { "n": 4, "slug": "how-the-internet-works", "kind": "chapter", "title": "ইন্টারনেট কীভাবে কাজ করে", "en": "How the internet works", "status": "soon" }
+          ]
+        },
+        {
+          "slug": "math",
+          "kind": "subject",
+          "title": "দৈনন্দিন গণিত",
+          "en": "Everyday math",
+          "desc": "সম্ভাবনা, অনুপাত আর সংখ্যার খেলা",
+          "children": [
+            { "n": 1, "slug": "probability", "kind": "chapter", "title": "সম্ভাবনা", "en": "Probability in daily life", "status": "soon" }
+          ]
+        },
+        {
+          "slug": "earth",
+          "kind": "subject",
+          "title": "পৃথিবী ও প্রকৃতি",
+          "en": "Earth",
+          "desc": "ভূমিকম্প, আবহাওয়া আর আমাদের গ্রহ",
+          "children": [
+            { "n": 1, "slug": "earthquakes", "kind": "chapter", "title": "ভূমিকম্প কীভাবে মাপা হয়", "en": "How earthquakes are measured", "status": "soon" }
+          ]
+        },
+        {
+          "slug": "computing",
+          "kind": "subject",
+          "title": "কম্পিউটিং",
+          "en": "Computing",
+          "desc": "কম্পিউটার কীভাবে ভাবে",
+          "children": [
+            { "n": 1, "slug": "binary-and-logic", "kind": "chapter", "title": "বাইনারি সংখ্যা ও লজিক গেট", "en": "Binary numbers and logic gates", "status": "soon" }
+          ]
+        }
       ]
     }
   ]
