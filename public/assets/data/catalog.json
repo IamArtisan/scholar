@@ -161,7 +161,33 @@
                     { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz" }
                   ]
                 },
-                { "n": 5, "slug": "work-energy-power", "kind": "chapter", "title": "কাজ, শক্তি ও ক্ষমতা", "en": "Work, Energy and Power", "status": "soon" },
+                {
+                  "n": 5,
+                  "slug": "work-energy-power",
+                  "kind": "chapter",
+                  "title": "কাজ, শক্তি ও ক্ষমতা",
+                  "en": "Work, Energy and Power",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-13",
+                  "sections": 14,
+                  "summary": "ধ্রুব ও পরিবর্তনশীল বলের কাজ, স্প্রিংয়ের কাজ, গতিশক্তি, বিভবশক্তি, কাজ-শক্তি উপপাদ্য, সংরক্ষণশীল ও অসংরক্ষণশীল বল, শক্তির সংরক্ষণ, ক্ষমতা ও কর্মদক্ষতা, সাথে রোলার কোস্টার শক্তি ল্যাব (ঘর্ষণ চালু/বন্ধ), বল-কোণ ল্যাব, F–x ক্ষেত্রফল ল্যাব ও মোটর-দক্ষতা ল্যাব।",
+                  "topics": [
+                    { "t": "শুরুর আগে", "a": "prep", "k": "পূর্বজ্ঞান অঙ্ক করার পদ্ধতি ডট গুণন prerequisites method" },
+                    { "t": "কাজ: ধ্রুব বল", "a": "work", "k": "কাজ জুল ধনাত্মক ঋণাত্মক শূন্য কাজ Fs cosθ work joule constant force dot product" },
+                    { "t": "পরিবর্তনশীল বলের কাজ", "a": "variable", "k": "পরিবর্তনশীল বল F-x লেখ ক্ষেত্রফল যোগজীকরণ variable force area under graph integral" },
+                    { "t": "স্প্রিংয়ের কাজ", "a": "spring", "k": "স্প্রিং হুকের সূত্র স্প্রিং ধ্রুবক ½kx² spring Hooke's law elastic work" },
+                    { "t": "গতিশক্তি", "a": "ke", "k": "শক্তি গতিশক্তি ½mv² ভরবেগ energy kinetic energy momentum" },
+                    { "t": "বিভবশক্তি", "a": "pe", "k": "বিভবশক্তি mgh অভিকর্ষজ স্থিতিস্থাপক প্রসঙ্গ তল potential energy gravitational elastic" },
+                    { "t": "কাজ-শক্তি উপপাদ্য", "a": "theorem", "k": "কাজ-শক্তি উপপাদ্য থামার দূরত্ব ঘর্ষণ work-energy theorem stopping distance" },
+                    { "t": "সংরক্ষণশীল ও অসংরক্ষণশীল বল", "a": "conservative", "k": "সংরক্ষণশীল অসংরক্ষণশীল বল বদ্ধ পথ ঘর্ষণ conservative non-conservative force closed path" },
+                    { "t": "শক্তির সংরক্ষণ", "a": "conservation", "k": "শক্তির সংরক্ষণশীলতা নীতি যান্ত্রিক শক্তি পড়ন্ত বস্তু দোলক conservation of energy mechanical energy pendulum free fall" },
+                    { "t": "ক্ষমতা", "a": "power", "k": "ক্ষমতা ওয়াট অশ্বক্ষমতা কিলোওয়াট-ঘণ্টা ইউনিট power watt horsepower kWh Fv" },
+                    { "t": "কর্মদক্ষতা", "a": "efficiency", "k": "কর্মদক্ষতা দক্ষতা লভ্য শক্তি অপচয় মোটর পাম্প efficiency motor pump waste" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন সমাধান বোর্ড-ধাঁচের CQ creative questions" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র তালিকা formula sheet" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ quiz" }
+                  ]
+                },
                 { "n": 6, "slug": "gravitation", "kind": "chapter", "title": "মহাকর্ষ ও অভিকর্ষ", "en": "Gravitation and Gravity", "status": "soon" },
                 { "n": 7, "slug": "structural-properties-of-matter", "kind": "chapter", "title": "পদার্থের গাঠনিক ধর্ম", "en": "Structural Properties of Matter", "status": "soon" },
                 { "n": 8, "slug": "periodic-motion", "kind": "chapter", "title": "পর্যাবৃত্ত গতি", "en": "Periodic Motion", "status": "soon" },
