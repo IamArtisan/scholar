@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>মহাকর্ষ ও অভিকর্ষ · এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র · HSC | Scholar</title>
+<meta name="description" content="নিউটনের মহাকর্ষ সূত্র, g ও তার তারতম্য, মহাকর্ষীয় প্রাবল্য ও বিভব, মুক্তিবেগ, কৃত্রিম উপগ্রহ, ভূস্থির কক্ষপথ ও কেপলারের সূত্র: নিউটনের কামান, কেপলার, g ও উপগ্রহ ল্যাবসহ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/physics/1st-paper/gravitation/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="মহাকর্ষ ও অভিকর্ষ · এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/physics/1st-paper/gravitation/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+</head>
+<body data-chapter="hsc/physics/1st-paper/gravitation" data-chapter-title="মহাকর্ষ ও অভিকর্ষ" data-chapter-sub="এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ৬">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/physics/">পদার্থবিজ্ঞান</a><span class="sep">/</span><a href="/hsc/physics/1st-paper/">পদার্থবিজ্ঞান প্রথম পত্র</a><span class="sep">/</span><b aria-current="page">৬. মহাকর্ষ ও অভিকর্ষ</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ৬</div>
+  <h1>মহাকর্ষ ও অভিকর্ষ<span class="en">Gravitation and Gravity</span></h1>
+  <p class="lead">একটা উঁচু পাহাড়ের চূড়া থেকে কামানের গোলা অনুভূমিকভাবে ছুড়লে কী হয়? আস্তে ছুড়লে কাছেই পড়ে, জোরে ছুড়লে দূরে। আরও জোরে ছুড়লে গোলা এত দূরে পড়তে চায় যে পৃথিবীর বাঁকা পৃষ্ঠ নিচ থেকে সরে যায়, গোলা পড়তেই থাকে কিন্তু মাটি ছোঁয় না: এটাই কক্ষপথ। নিউটন ঠিক এই চিন্তা থেকেই বুঝেছিলেন, যে বল আপেলকে মাটিতে টানে, সেই বলই চাঁদকে পৃথিবীর চারদিকে ঘোরায়। নিচে উৎক্ষেপণ <b style="color:var(--r)">বেগ v</b> আর <b>উচ্চতা h</b> বদলে "ছোড়ো" চাপো।</p>
+
+  <div class="lab" id="nc">
+    <div class="lab-head"><b>নিউটনের কামান</b><span class="tag">বাতাসের বাধা নেই ধরা হয়েছে · অ্যানিমেশন প্রায় ৯০০ গুণ দ্রুত</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="ncSvg" viewBox="0 0 360 340" role="img" aria-label="পৃথিবী, পাহাড়চূড়ার কামান ও গোলার গতিপথ"></svg></div>
+      <div class="controls">
+        <div class="ctl"><label for="ncV">উৎক্ষেপণ বেগ v <output id="ncVo"></output></label><input type="range" id="ncV" min="0" max="12" step="0.1" value="6.5"></div>
+        <div class="ctl"><label for="ncH">ভূপৃষ্ঠ থেকে উচ্চতা h <output id="ncHo"></output></label><input type="range" id="ncH" min="0" max="3000" step="50" value="500"></div>
+        <div class="btns"><button class="b" type="button" id="ncGo">▶ ছোড়ো</button><button class="b" type="button" id="ncCirc">বৃত্তাকার কক্ষপথের বেগ</button><button class="b" type="button" id="ncEsc">মুক্তিবেগ</button></div>
+        <dl class="readout" id="ncOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <div class="fml small">\(v_c=\sqrt{\dfrac{GM}{r}},\quad v_e=\sqrt{\dfrac{2GM}{r}},\quad r=R+h\)</div>
+      <ol id="ncWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="prep" data-title="শুরুর আগে" data-n="শুরু">
+<div class="sec-head"><span class="num">শুরু</span><h2>শুরুর আগে যা লাগবে<span class="en">Before you start</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>এই অধ্যায়ে আগের তিনটি ধারণা বারবার কাজে লাগবে:</p>
+<ul>
+  <li><b>কেন্দ্রমুখী বল:</b> বৃত্তপথে v বেগে ঘুরতে হলে কেন্দ্রের দিকে \(\dfrac{mv^2}{r}=m\omega^2r\) বল লাগে। উপগ্রহের বেলায় এই বল জোগায় মহাকর্ষ। দরকার হলে <a href="/hsc/physics/1st-paper/newtonian-mechanics/#centripetal">কেন্দ্রমুখী বল</a> আবার দেখে নাও।</li>
+  <li><b>বিভবশক্তি ও শক্তির সংরক্ষণ:</b> মুক্তিবেগ আর উপগ্রহের শক্তি দুটোই শক্তির হিসাব। দেখো <a href="/hsc/physics/1st-paper/work-energy-power/#pe">বিভবশক্তি</a>।</li>
+  <li><b>বৈজ্ঞানিক প্রতীক:</b> \(6.67\times10^{-11}\) এর মতো খুব ছোট বা \(6\times10^{24}\) এর মতো খুব বড় সংখ্যা নিয়ে গুণ-ভাগ করতে হবে। ঘাতগুলো আলাদা যোগ-বিয়োগ করলে ভুল কম হয়।</li>
+</ul>
+<div class="note"><b>এই পাতার মান:</b> \(G=6.67\times10^{-11}\) N m² kg⁻², পৃথিবীর ভর \(M=6\times10^{24}\) kg, ব্যাসার্ধ \(R=6.4\times10^{6}\) m (6400 km), ভূপৃষ্ঠে \(g=9.8\) m s⁻²। অঙ্কে অন্য মান দেওয়া থাকলে সেটাই নেবে।</div>
+<h3>অঙ্ক করার পদ্ধতি</h3>
+<ol class="method">
+  <li><span><b>দূরত্ব কোথা থেকে?</b> মহাকর্ষের সব সূত্রে r মাপা হয় পৃথিবীর <b>কেন্দ্র</b> থেকে। ভূপৃষ্ঠ থেকে উচ্চতা h দেওয়া থাকলে \(r=R+h\)।</span></li>
+  <li><span><b>একক মেলাও:</b> km কে m এ নাও (×1000), ঘণ্টাকে সেকেন্ডে (×3600)।</span></li>
+  <li><span><b>অনুপাতের কৌশল:</b> "পৃথিবীর তুলনায় কত গুণ" ধরনের প্রশ্নে G, M এর মান বসানোর দরকার নেই, দুই অবস্থার সূত্র ভাগ করলেই হয়।</span></li>
+  <li><span><b>যাচাই:</b> উচ্চতা বাড়লে g, কক্ষীয় বেগ কমে, কিন্তু পর্যায়কাল বাড়ে। উত্তর এই প্রবণতা মানছে কি না দেখো।</span></li>
+</ol>
+</section>
+
+<section class="chap" id="kepler" data-title="কেপলারের সূত্র" data-n="৬.১">
+<div class="sec-head"><span class="num">৬.১</span><h2>গ্রহের গতি: কেপলারের সূত্র<span class="en">Kepler's laws of planetary motion</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>নিউটনের আগেই জোহানেস কেপলার বহু বছরের জ্যোতির্বৈজ্ঞানিক পর্যবেক্ষণ বিশ্লেষণ করে গ্রহের গতির তিনটি নিয়ম বের করেন। এগুলো "কী ঘটে" বলে, "কেন ঘটে" বলে না; কারণটা পরে দেয় নিউটনের মহাকর্ষ সূত্র।</p>
+<div class="def"><b>প্রথম সূত্র (কক্ষপথের সূত্র):</b> প্রত্যেক গ্রহ সূর্যকে একটি ফোকাসে রেখে উপবৃত্তাকার পথে ঘোরে।</div>
+<div class="def"><b>দ্বিতীয় সূত্র (ক্ষেত্রফলের সূত্র):</b> সূর্য ও গ্রহের সংযোগকারী রেখা (ব্যাসার্ধ ভেক্টর) সমান সময়ে সমান ক্ষেত্রফল অতিক্রম করে। তাই গ্রহ সূর্যের কাছে (অনুসূর বা perihelion) দ্রুত আর দূরে (অপসূর বা aphelion) ধীরে চলে।</div>
+<div class="def"><b>তৃতীয় সূত্র (পর্যায়কালের সূত্র):</b> গ্রহের পর্যায়কালের বর্গ সূর্য থেকে তার গড় দূরত্বের (অর্ধ-পরাক্ষের) ঘনের সমানুপাতিক: \(T^2\propto a^3\)।</div>
+<div class="eq">\[\frac{T_1^2}{T_2^2}=\frac{a_1^3}{a_2^3},\qquad v_pr_p=v_ar_a\]</div>
+<p>দ্বিতীয় সূত্র আসলে <b>কৌণিক ভরবেগের সংরক্ষণ</b>: মহাকর্ষ বল সবসময় সূর্যের দিকে, তাই সূর্যের সাপেক্ষে টর্ক শূন্য, কৌণিক ভরবেগ \(L=mvr\) (অনুসূর ও অপসূরে) ধ্রুব থাকে।</p>
+
+<div class="lab" id="kp">
+  <div class="lab-head"><b>কেপলার ল্যাব: সমান সময়ে সমান ক্ষেত্রফল</b><span class="tag">প্রতিটি রঙিন খণ্ড এক পর্যায়কালের ৮ ভাগের ১ ভাগ সময়ে অতিক্রান্ত</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="kpSvg" viewBox="0 0 360 260" role="img" aria-label="সূর্যের চারদিকে উপবৃত্তাকার কক্ষপথে গ্রহ"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="kpE">উৎকেন্দ্রিকতা e <output id="kpEo"></output></label><input type="range" id="kpE" min="0" max="0.8" step="0.05" value="0.5"></div>
+      <div class="btns"><button class="b" type="button" id="kpGo">▶ চালাও</button></div>
+      <dl class="readout" id="kpOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <div class="fml small">\(r_p=a(1-e),\ r_a=a(1+e),\ \dfrac{v_p}{v_a}=\dfrac{r_a}{r_p}=\dfrac{1+e}{1-e}\)</div>
+    <ol id="kpWork"></ol>
+  </div>
+</div>
+
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">মঙ্গল গ্রহের সূর্য থেকে গড় দূরত্ব পৃথিবীর গড় দূরত্বের 1.52 গুণ। মঙ্গলের এক বছর পৃথিবীর কত বছরের সমান?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(a_M=1.52\,a_E\), \(T_E=1\) বছর</div></div>
+<div class="row idea"><b>ধারণা</b><div>একই সূর্যকে ঘিরে ঘোরা দুই গ্রহে কেপলারের তৃতীয় সূত্র খাটে। অনুপাত নিলে সূর্যের ভর লাগে না।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(T_M=T_E\left(\dfrac{a_M}{a_E}\right)^{3/2}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(T_M=1\times1.52^{1.5}=\sqrt{1.52^3}=\sqrt{3.512}=1.874\) বছর</li></ol></div>
+<span class="ans">প্রায় 1.87 বছর (প্রায় 684 দিন)</span></div></details>
+<details class="ex"><summary><span class="q">একটি ধূমকেতু সূর্যের সবচেয়ে কাছে আসে 0.6 AU দূরত্বে, তখন তার দ্রুতি 50 km/s। সবচেয়ে দূরের বিন্দু 5 AU হলে সেখানে দ্রুতি কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>অনুসূর ও অপসূরে বেগ ব্যাসার্ধ ভেক্টরের লম্ব, তাই কৌণিক ভরবেগ \(mvr\) সমান।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(v_ar_a=v_pr_p\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(v_a=\dfrac{50\times0.6}{5}=6\) km/s</li></ol></div>
+<span class="ans">6 km/s (দূরত্ব একক AU হলেও অনুপাতে কেটে যায়)</span></div></details>
+</section>
+
+<section class="chap" id="newton" data-title="নিউটনের মহাকর্ষ সূত্র" data-n="৬.২">
+<div class="sec-head"><span class="num">৬.২</span><h2>নিউটনের মহাকর্ষ সূত্র<span class="en">Newton's law of universal gravitation</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>মহাকর্ষ সূত্র:</b> মহাবিশ্বের যেকোনো দুটি বস্তুকণা পরস্পরকে আকর্ষণ করে। এই আকর্ষণ বলের মান কণা দুটির ভরের গুণফলের সমানুপাতিক এবং মধ্যবর্তী দূরত্বের বর্গের ব্যস্তানুপাতিক, আর বলটি ক্রিয়া করে কণা দুটির সংযোগ সরলরেখা বরাবর।</div>
+<div class="eq">\[F=G\frac{m_1m_2}{r^2}\]</div>
+<ul>
+  <li>\(m_1, m_2\): দুই বস্তুর ভর (kg); \(r\): তাদের কেন্দ্রের মধ্যবর্তী দূরত্ব (m)।</li>
+  <li>\(G\): <b>মহাকর্ষীয় ধ্রুবক</b>, \(6.67\times10^{-11}\) N m² kg⁻²। একক ভরের দুটি কণা একক দূরত্বে থাকলে যে বলে আকর্ষণ করে, তা-ই G। এর মাত্রা \([M^{-1}L^3T^{-2}]\)।</li>
+  <li>G <b>সার্বজনীন</b> ধ্রুবক: মাধ্যম, স্থান, তাপমাত্রা বা বস্তুর প্রকৃতির ওপর নির্ভর করে না। ক্যাভেন্ডিশ সর্বপ্রথম পরীক্ষাগারে মোচড় দাঁড়িপাল্লা (torsion balance) দিয়ে এর মান মাপেন।</li>
+</ul>
+<h3>মহাকর্ষ বলের বৈশিষ্ট্য</h3>
+<ul>
+  <li>সবসময় আকর্ষণ, কখনো বিকর্ষণ নয়; এবং কেন্দ্রীয় বল (সংযোগ রেখা বরাবর)।</li>
+  <li>নিউটনের তৃতীয় সূত্র মানে: পৃথিবী আপেলকে যত বলে টানে, আপেলও পৃথিবীকে ঠিক তত বলে টানে। পৃথিবীর ভর বিশাল বলে তার ত্বরণ চোখে পড়ে না।</li>
+  <li>প্রকৃতির চারটি মৌলিক বলের মধ্যে সবচেয়ে দুর্বল, কিন্তু পাল্লা অসীম; গ্রহ-নক্ষত্রের গতি এটাই নিয়ন্ত্রণ করে।</li>
+  <li>সংরক্ষণশীল বল: দুই বিন্দুর মধ্যে কাজ পথের ওপর নির্ভর করে না।</li>
+</ul>
+<div class="note"><b>কেপলার থেকে নিউটন:</b> বৃত্তাকার কক্ষপথে মহাকর্ষই কেন্দ্রমুখী বল: \(\dfrac{GMm}{r^2}=\dfrac{4\pi^2mr}{T^2}\Rightarrow T^2=\dfrac{4\pi^2}{GM}r^3\)। অর্থাৎ বিপরীত বর্গের সূত্র থেকেই কেপলারের তৃতীয় সূত্র বেরিয়ে আসে।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">50 kg ভরের দুজন শিক্ষার্থী 1 m দূরত্বে বসে আছে। তাদের মধ্যে মহাকর্ষ বল কত? এটি কেন টের পাওয়া যায় না?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(F=G\dfrac{m_1m_2}{r^2}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(F=\dfrac{6.67\times10^{-11}\times50\times50}{1^2}=1.67\times10^{-7}\) N</li><li>একজনের ওজন \(50\times9.8=490\) N, যা এই বলের প্রায় 300 কোটি গুণ। মেঝের ঘর্ষণই এই সামান্য টান সহজে ঠেকিয়ে দেয়।</li></ol></div>
+<span class="ans">\(1.67\times10^{-7}\) N, ঘর্ষণের তুলনায় নগণ্য</span></div></details>
+<details class="ex"><summary><span class="q">পৃথিবী ও চাঁদের কেন্দ্রের দূরত্ব \(3.84\times10^{8}\) m, চাঁদের ভর \(7.4\times10^{22}\) kg। দুইয়ের সংযোগ রেখার কোন বিন্দুতে একটি বস্তুর ওপর লব্ধি মহাকর্ষ বল শূন্য হবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>নিরপেক্ষ বিন্দুতে পৃথিবী ও চাঁদের টান সমান ও বিপরীত। পৃথিবী থেকে দূরত্ব x ধরলে চাঁদ থেকে \(d-x\)।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\dfrac{GM_Em}{x^2}=\dfrac{GM_mm}{(d-x)^2}\Rightarrow x=\dfrac{d}{1+\sqrt{M_m/M_E}}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\sqrt{M_m/M_E}=\sqrt{7.4\times10^{22}/6\times10^{24}}=\sqrt{0.01233}=0.1111\)</li><li>\(x=\dfrac{3.84\times10^8}{1.1111}=3.46\times10^{8}\) m</li></ol></div>
+<span class="ans">পৃথিবীর কেন্দ্র থেকে প্রায় \(3.46\times10^{8}\) m (দূরত্বের প্রায় 90%), চাঁদের দিকে</span></div></details>
+</section>
+
+<section class="chap" id="gravity" data-title="অভিকর্ষ ও অভিকর্ষজ ত্বরণ" data-n="৬.৩">
+<div class="sec-head"><span class="num">৬.৩</span><h2>অভিকর্ষ ও অভিকর্ষজ ত্বরণ<span class="en">Gravity and acceleration due to gravity</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>যেকোনো দুই বস্তুর আকর্ষণ <b>মহাকর্ষ</b>। এর মধ্যে একটি বস্তু যখন পৃথিবী (বা অন্য কোনো গ্রহ-উপগ্রহ), তখন সেই বিশেষ আকর্ষণকে বলে <b>অভিকর্ষ</b>। অভিকর্ষ বলের প্রভাবে মুক্তভাবে পড়ন্ত বস্তুর ত্বরণই <b>অভিকর্ষজ ত্বরণ g</b>।</p>
+<h3>g ও G এর সম্পর্ক</h3>
+<p>ভূপৃষ্ঠে m ভরের বস্তুর ওজন \(mg\), আবার মহাকর্ষ সূত্রে সেটি \(\dfrac{GMm}{R^2}\)। দুটো সমান ধরে:</p>
+<div class="eq">\[g=\frac{GM}{R^2}=\frac{4}{3}\pi G\rho R\]</div>
+<p>এখানে ρ পৃথিবীর গড় ঘনত্ব (\(M=\tfrac43\pi R^3\rho\) বসিয়ে)। লক্ষ করো, g বস্তুর নিজের ভরের ওপর নির্ভর করে না, তাই বাতাস না থাকলে পালক আর পাথর একসাথে পড়ে।</p>
+<div class="tw"><table class="t"><tr><th></th><th>G</th><th>g</th></tr>
+<tr><td>পরিচয়</td><td>মহাকর্ষীয় ধ্রুবক</td><td>অভিকর্ষজ ত্বরণ</td></tr>
+<tr><td>ধরন</td><td>সার্বজনীন ধ্রুবক, স্কেলার</td><td>স্থানভেদে বদলায়, ভেক্টর (কেন্দ্রের দিকে)</td></tr>
+<tr><td>মান</td><td>\(6.67\times10^{-11}\) N m² kg⁻²</td><td>ভূপৃষ্ঠে গড়ে 9.8 m s⁻², চাঁদে প্রায় 1.6 m s⁻²</td></tr>
+<tr><td>একক</td><td>N m² kg⁻²</td><td>m s⁻² (বা N kg⁻¹)</td></tr></table></div>
+<div class="note"><b>ভর ও ওজন:</b> ভর বস্তুর জড়তার পরিমাপ, সব জায়গায় একই। ওজন \(W=mg\) একটি বল, যেখানে g বদলায় সেখানে ওজনও বদলায়। চাঁদে তোমার ভর একই, ওজন প্রায় ছয় ভাগের এক ভাগ।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">g = 9.8 m s⁻² এবং R = 6400 km ধরে পৃথিবীর ভর ও গড় ঘনত্ব নির্ণয় কর।</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(M=\dfrac{gR^2}{G}\), \(\rho=\dfrac{3g}{4\pi GR}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(M=\dfrac{9.8\times(6.4\times10^6)^2}{6.67\times10^{-11}}=\dfrac{9.8\times4.096\times10^{13}}{6.67\times10^{-11}}=6.02\times10^{24}\) kg</li><li>\(\rho=\dfrac{3\times9.8}{4\pi\times6.67\times10^{-11}\times6.4\times10^6}=\dfrac{29.4}{5.364\times10^{-3}}=5481\) kg m⁻³</li></ol></div>
+<span class="ans">\(M\approx6.02\times10^{24}\) kg, \(\rho\approx5.48\times10^{3}\) kg m⁻³ (পানির প্রায় সাড়ে পাঁচ গুণ)</span></div></details>
+<details class="ex"><summary><span class="q">চাঁদের ভর \(7.4\times10^{22}\) kg, ব্যাসার্ধ 1740 km। চাঁদের পৃষ্ঠে g কত? 60 kg ভরের নভোচারীর ওজন সেখানে কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(g_m=\dfrac{GM_m}{R_m^2}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(g_m=\dfrac{6.67\times10^{-11}\times7.4\times10^{22}}{(1.74\times10^6)^2}=\dfrac{4.936\times10^{12}}{3.028\times10^{12}}=1.63\) m s⁻²</li><li>ওজন \(=60\times1.63=97.8\) N (পৃথিবীতে 588 N)</li></ol></div>
+<span class="ans">\(g_m\approx1.63\) m s⁻², ওজন প্রায় 98 N</span></div></details>
+</section>
+
+<section class="chap" id="variation" data-title="g-এর তারতম্য" data-n="৬.৪">
+<div class="sec-head"><span class="num">৬.৪</span><h2>অভিকর্ষজ ত্বরণের তারতম্য<span class="en">Variation of g with height, depth and latitude</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<h3>১. উচ্চতার সাথে</h3>
+<p>ভূপৃষ্ঠ থেকে h উচ্চতায় কেন্দ্র থেকে দূরত্ব \(R+h\), তাই</p>
+<div class="eq">\[g_h=\frac{GM}{(R+h)^2}=g\left(\frac{R}{R+h}\right)^2\approx g\left(1-\frac{2h}{R}\right)\quad(h\ll R)\]</div>
+<p>উচ্চতা বাড়লে g বিপরীত বর্গ নিয়মে কমে, তবে শূন্য হয় না। আসন্ন রূপটি কেবল R এর তুলনায় খুব কম উচ্চতায় (কয়েক দশ km) খাটে।</p>
+<h3>২. গভীরতার সাথে</h3>
+<p>d গভীরতায় নামলে বাইরের খোলসটির টান সব দিক থেকে কেটে যায়, টানে কেবল \(R-d\) ব্যাসার্ধের ভেতরের গোলক। পৃথিবীর ঘনত্ব সুষম ধরলে</p>
+<div class="eq">\[g_d=\frac43\pi G\rho(R-d)=g\left(1-\frac{d}{R}\right)\]</div>
+<p>গভীরতার সাথে g সরলরৈখিকভাবে কমে, আর পৃথিবীর কেন্দ্রে (d = R) <b>g = 0</b>। কেন্দ্রে বস্তুর ভর থাকে কিন্তু ওজন থাকে না।</p>
+<h3>৩. অক্ষাংশের সাথে (পৃথিবীর আকৃতি ও আহ্নিক গতি)</h3>
+<ul>
+  <li><b>আকৃতি:</b> পৃথিবী মেরুর দিকে কিছুটা চাপা, মেরুতে ব্যাসার্ধ কম, তাই সেখানে g বেশি।</li>
+  <li><b>আহ্নিক গতি:</b> λ অক্ষাংশে ঘূর্ণনের কারণে কার্যকর অভিকর্ষজ ত্বরণ \(g_\lambda=g-\omega^2R\cos^2\lambda\)। নিরক্ষরেখায় (λ = 0°) কমে সবচেয়ে বেশি, \(\omega^2R\approx0.034\) m s⁻²; মেরুতে (λ = 90°) কোনো প্রভাব নেই।</li>
+</ul>
+<p class="small">এখানে ω = 2π/(86400 s) ≈ \(7.27\times10^{-5}\) rad s⁻¹। আকৃতি আর ঘূর্ণন দুটো মিলিয়ে বাস্তবে মেরু ও নিরক্ষে g এর পার্থক্য প্রায় 0.05 m s⁻²।</p>
+
+<div class="lab" id="gl">
+  <div class="lab-head"><b>g মানচিত্র ল্যাব: কেন্দ্র থেকে মহাশূন্য পর্যন্ত</b><span class="tag">পৃথিবী সুষম ঘনত্বের গোলক ধরা হয়েছে · g = 9.8 m s⁻²</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="glSvg" viewBox="0 0 360 230" role="img" aria-label="কেন্দ্র থেকে দূরত্বের সাথে g এর লেখচিত্র"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="glR">কেন্দ্র থেকে দূরত্ব r/R <output id="glRo"></output></label><input type="range" id="glR" min="0" max="5" step="0.05" value="1.25"></div>
+      <div class="ctl"><label for="glLat">অক্ষাংশ λ (ভূপৃষ্ঠে) <output id="glLato"></output></label><input type="range" id="glLat" min="0" max="90" step="1" value="24"></div>
+      <div class="btns"><button class="b" type="button" id="glC">কেন্দ্রে যাও</button><button class="b" type="button" id="glS">ভূপৃষ্ঠে</button><button class="b" type="button" id="glH">h = R</button></div>
+      <dl class="readout" id="glOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <div class="fml small">\(r\lt R:\ g_d=g\left(1-\dfrac dR\right);\quad r\ge R:\ g_h=g\dfrac{R^2}{(R+h)^2}\)</div>
+    <ol id="glWork"></ol>
+  </div>
+</div>
+
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">ভূপৃষ্ঠ থেকে কত উচ্চতায় এবং কত গভীরতায় g এর মান ভূপৃষ্ঠের অর্ধেক হবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(g'=g/2\), R = 6400 km</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>উচ্চতা: \(\left(\dfrac{R}{R+h}\right)^2=\dfrac12\Rightarrow R+h=\sqrt2R\Rightarrow h=(\sqrt2-1)R=0.4142\times6400=2651\) km</li><li>গভীরতা: \(1-\dfrac dR=\dfrac12\Rightarrow d=\dfrac R2=3200\) km</li></ol></div>
+<span class="ans">উচ্চতা ≈ 2651 km, গভীরতা 3200 km। একই হারে কমাতে ওপরে কম যেতে হয়।</span></div></details>
+<details class="ex"><summary><span class="q">কত উচ্চতায় g এর মান 1% কমে যাবে? আসন্ন সূত্রের উত্তরের সাথে তুলনা কর।</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>সঠিক সূত্র: \(\left(\dfrac{R}{R+h}\right)^2=0.99\Rightarrow h=R\left(\dfrac{1}{\sqrt{0.99}}-1\right)=6400\times0.005038=32.24\) km</li><li>আসন্ন সূত্র: \(\dfrac{2h}{R}=0.01\Rightarrow h=\dfrac{0.01\times6400}{2}=32\) km</li></ol></div>
+<span class="ans">প্রায় 32.2 km; কম উচ্চতায় আসন্ন সূত্রও (32 km) প্রায় একই উত্তর দেয়</span></div></details>
+<details class="ex"><summary><span class="q">পৃথিবীর কৌণিক বেগ কত হলে নিরক্ষরেখার বস্তু ওজনহীন হবে? তখন দিনের দৈর্ঘ্য কত হতো?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>নিরক্ষে \(g'=g-\omega^2R\)। ওজনহীন মানে \(g'=0\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\omega=\sqrt{g/R}=\sqrt{9.8/6.4\times10^6}=1.237\times10^{-3}\) rad s⁻¹</li><li>\(T=2\pi/\omega=5078\) s ≈ 1.41 ঘণ্টা (বর্তমান কৌণিক বেগের প্রায় 17 গুণ)</li></ol></div>
+<span class="ans">\(\omega\approx1.24\times10^{-3}\) rad s⁻¹, দিন হতো প্রায় 1.4 ঘণ্টার</span></div></details>
+</section>
+
+<section class="chap" id="field" data-title="মহাকর্ষীয় প্রাবল্য ও বিভব" data-n="৬.৫">
+<div class="sec-head"><span class="num">৬.৫</span><h2>মহাকর্ষীয় ক্ষেত্র, প্রাবল্য ও বিভব<span class="en">Gravitational field, intensity and potential</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কোনো বস্তুর চারপাশে যে অঞ্চলে অন্য বস্তু রাখলে সে মহাকর্ষ বল অনুভব করে, সেটাই তার <b>মহাকর্ষীয় ক্ষেত্র</b>।</p>
+<div class="def"><b>মহাকর্ষীয় প্রাবল্য (E):</b> ক্ষেত্রের কোনো বিন্দুতে একক ভরের বস্তু যে বল অনুভব করে। \(E=\dfrac{F}{m}=\dfrac{GM}{r^2}\), একক N kg⁻¹, ভেক্টর (বস্তুর কেন্দ্রের দিকে)। পৃথিবীর ক্ষেত্রে ভূপৃষ্ঠে প্রাবল্য ও অভিকর্ষজ ত্বরণ একই রাশি: E = g।</div>
+<div class="def"><b>মহাকর্ষীয় বিভব (V):</b> একক ভরের বস্তুকে অসীম দূরত্ব থেকে ক্ষেত্রের কোনো বিন্দুতে আনতে মহাকর্ষ বল যে কাজ করে তার ঋণাত্মক, অর্থাৎ বাইরের এজেন্টের করা কাজ। \(V=-\dfrac{GM}{r}\), একক J kg⁻¹, স্কেলার।</div>
+<ul>
+  <li>বিভব ঋণাত্মক কারণ অসীমে V = 0 ধরা হয়, আর বস্তু নিজে থেকেই পৃথিবীর দিকে আসে (আকর্ষণ)। কাছে এলে বিভব আরও ঋণাত্মক, মানে কমে।</li>
+  <li>সম্পর্ক: \(E=-\dfrac{dV}{dr}\)। বিভব যে দিকে সবচেয়ে দ্রুত কমে, প্রাবল্য সেদিকে।</li>
+  <li>m ভরের বস্তুর মহাকর্ষীয় বিভবশক্তি \(U=mV=-\dfrac{GMm}{r}\)। r₁ থেকে r₂ তে তুলতে কাজ \(W=GMm\left(\dfrac1{r_1}-\dfrac1{r_2}\right)\)।</li>
+  <li>সুষম গোলকের ভেতরে (r &lt; R): \(E=\dfrac{GMr}{R^3}\) (কেন্দ্রে শূন্য), \(V=-\dfrac{GM(3R^2-r^2)}{2R^3}\) (কেন্দ্রে সবচেয়ে কম, \(-\tfrac32\dfrac{GM}{R}\))।</li>
+</ul>
+<div class="stage"><svg id="fvSvg" viewBox="0 0 360 230" role="img" aria-label="কেন্দ্র থেকে দূরত্বের সাথে মহাকর্ষীয় প্রাবল্য ও বিভবের লেখচিত্র"></svg></div>
+<p class="small"><b style="color:var(--b)">নীল:</b> প্রাবল্য E, ভূপৃষ্ঠের মানের ভগ্নাংশে · <b style="color:var(--r)">লাল:</b> বিভব V, \(GM/R\) এককে · অনুভূমিক অক্ষ r/R। ভূপৃষ্ঠে (r = R) প্রাবল্য সর্বোচ্চ, বিভবের লেখ কোথাও ভাঙে না।</p>
+<p>ভূপৃষ্ঠের কাছে h উচ্চতা পর্যন্ত তুললে \(W=GMm\left(\dfrac1R-\dfrac1{R+h}\right)=\dfrac{mgh}{1+h/R}\approx mgh\) (h ≪ R)। অর্থাৎ পরিচিত \(mgh\) এই সূত্রেরই আসন্ন রূপ।</p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">ভূপৃষ্ঠে মহাকর্ষীয় বিভব কত? 100 kg ভরের বস্তুকে ভূপৃষ্ঠ থেকে R উচ্চতায় তুলতে কত কাজ লাগবে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(V=-\dfrac{GM}{R}\), \(W=GMm\left(\dfrac1R-\dfrac1{2R}\right)=\dfrac{GMm}{2R}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(GM=6.67\times10^{-11}\times6\times10^{24}=4.002\times10^{14}\) N m² kg⁻¹</li><li>\(V=-\dfrac{4.002\times10^{14}}{6.4\times10^6}=-6.25\times10^{7}\) J kg⁻¹</li><li>\(W=\dfrac{4.002\times10^{14}\times100}{2\times6.4\times10^6}=3.13\times10^{9}\) J</li></ol></div>
+<span class="ans">\(V=-6.25\times10^7\) J kg⁻¹, \(W\approx3.13\times10^9\) J (mgh নিলে ভুল করে দ্বিগুণ, 6.27 × 10⁹ J আসত)</span></div></details>
+</section>
+
+<section class="chap" id="escape" data-title="মুক্তিবেগ" data-n="৬.৬">
+<div class="sec-head"><span class="num">৬.৬</span><h2>মুক্তিবেগ<span class="en">Escape velocity</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>মুক্তিবেগ:</b> সর্বনিম্ন যে বেগে কোনো বস্তুকে ভূপৃষ্ঠ থেকে ছুড়লে সেটি আর ফিরে আসে না, পৃথিবীর মহাকর্ষ ক্ষেত্র ছাড়িয়ে (অসীমে) চলে যায়।</div>
+<p>অসীমে পৌঁছে বেগ ঠিক শূন্য হলে মোট শক্তি শূন্য। তাই ভূপৃষ্ঠে গতিশক্তি = বিভবশক্তির মান:</p>
+<div class="eq">\[\tfrac12mv_e^2=\frac{GMm}{R}\ \Rightarrow\ v_e=\sqrt{\frac{2GM}{R}}=\sqrt{2gR}\]</div>
+<ul>
+  <li>পৃথিবীতে \(v_e=\sqrt{2\times9.8\times6.4\times10^6}=\sqrt{1.2544\times10^8}=11200\) m s⁻¹ = <b>11.2 km s⁻¹</b>।</li>
+  <li>মুক্তিবেগ বস্তুর ভর বা ছোড়ার দিকের ওপর নির্ভর করে না (বাতাস না থাকলে)।</li>
+  <li>একই কক্ষে বৃত্তাকার কক্ষীয় বেগের সাথে সম্পর্ক: \(v_e=\sqrt2\,v_c\)। পাতার শুরুর "নিউটনের কামান" ল্যাবে দুই বোতাম চেপে মিলিয়ে দেখো।</li>
+  <li>চাঁদে মুক্তিবেগ মাত্র প্রায় 2.4 km s⁻¹। চাঁদের পৃষ্ঠ দিনে খুব গরম হয়, তখন গ্যাসের অণুর গড় দ্রুতি এর কাছাকাছি হলে অণু ধীরে ধীরে পালিয়ে যায়; তাই চাঁদে বায়ুমণ্ডল প্রায় নেই।</li>
+</ul>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">চাঁদের ভর \(7.4\times10^{22}\) kg, ব্যাসার্ধ 1740 km। চাঁদে মুক্তিবেগ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(v_e=\sqrt{\dfrac{2GM}{R}}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(v_e=\sqrt{\dfrac{2\times6.67\times10^{-11}\times7.4\times10^{22}}{1.74\times10^6}}=\sqrt{5.673\times10^{6}}=2382\) m s⁻¹</li></ol></div>
+<span class="ans">প্রায় 2.38 km s⁻¹ (পৃথিবীর প্রায় পাঁচ ভাগের এক ভাগ)</span></div></details>
+<details class="ex"><summary><span class="q">একটি বস্তুকে ভূপৃষ্ঠ থেকে 8 km s⁻¹ বেগে খাড়া ওপরে ছোড়া হলো (বাতাসের বাধা নেই)। এটি কত উচ্চতায় উঠবে? \(h=v^2/2g\) কেন এখানে ভুল?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>এত উচ্চতায় g ধ্রুব থাকে না, তাই শক্তির সংরক্ষণে বিভবশক্তি \(-GMm/r\) নিতে হবে। \(GM=gR^2\) বসালে হিসাব সহজ।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\tfrac12v^2=gR^2\left(\dfrac1R-\dfrac1{R+h}\right)\Rightarrow h=\dfrac{v^2R}{2gR-v^2}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(h=\dfrac{(8000)^2\times6.4\times10^6}{1.2544\times10^8-6.4\times10^7}=\dfrac{4.096\times10^{14}}{6.144\times10^7}=6.67\times10^{6}\) m</li><li>\(v^2/2g\) দিলে আসত মাত্র 3265 km; কারণ ওটা ধরে নেয় g সব উচ্চতায় 9.8, অথচ ওপরে g কমে বলে বস্তু আরও উঁচুতে ওঠে।</li></ol></div>
+<span class="ans">প্রায় 6667 km (≈ R এর সমান)</span></div></details>
+</section>
+
+<section class="chap" id="satellite" data-title="কৃত্রিম উপগ্রহ ও কক্ষপথ" data-n="৬.৭">
+<div class="sec-head"><span class="num">৬.৭</span><h2>কৃত্রিম উপগ্রহ: কক্ষীয় বেগ, পর্যায়কাল ও শক্তি<span class="en">Satellites: orbital speed, period and energy</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>h উচ্চতায় (কক্ষের ব্যাসার্ধ \(r=R+h\)) বৃত্তপথে ঘুরতে হলে মহাকর্ষকেই কেন্দ্রমুখী বল জোগাতে হবে:</p>
+<div class="eq">\[\frac{GMm}{r^2}=\frac{mv_c^2}{r}\ \Rightarrow\ v_c=\sqrt{\frac{GM}{r}}=R\sqrt{\frac{g}{R+h}},\qquad T=\frac{2\pi r}{v_c}=2\pi\sqrt{\frac{r^3}{GM}}\]</div>
+<ul>
+  <li>কক্ষীয় বেগ উপগ্রহের ভরের ওপর নির্ভর করে না; উচ্চতা বাড়লে কমে।</li>
+  <li>ভূপৃষ্ঠ ঘেঁষে (h ≈ 0) \(v_c=\sqrt{gR}\approx7.9\) km s⁻¹, পর্যায়কাল প্রায় 85 মিনিট। এটাকে প্রথম মহাজাগতিক বেগও বলে।</li>
+  <li>শক্তি: গতিশক্তি \(K=\dfrac{GMm}{2r}\), বিভবশক্তি \(U=-\dfrac{GMm}{r}\), মোট শক্তি \(E=K+U=-\dfrac{GMm}{2r}\)। মোট শক্তি ঋণাত্মক মানে উপগ্রহ পৃথিবীর সাথে <b>বদ্ধ</b>; \(|E|\) ই বন্ধন শক্তি।</li>
+  <li>কক্ষপথ উঁচু করতে শক্তি দিতে হয় (E কম ঋণাত্মক হয়), অথচ বেগ কমে যায়। অদ্ভুত লাগলেও \(K=-E\) থেকেই তা বোঝা যায়।</li>
+</ul>
+
+<div class="lab" id="st">
+  <div class="lab-head"><b>উপগ্রহ ল্যাব</b><span class="tag">পৃথিবী আর উপগ্রহ একই অনুপাতে দ্রুত ঘোরানো হয়েছে · বেগুনি দাগটি পৃথিবীর ওপর একটি নির্দিষ্ট স্থান</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="stSvg" viewBox="0 0 360 260" role="img" aria-label="ঘূর্ণায়মান পৃথিবী ও বৃত্তাকার কক্ষপথে উপগ্রহ"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="stH">উচ্চতা h <output id="stHo"></output></label><input type="range" id="stH" min="0" max="40000" step="100" value="600"></div>
+      <div class="ctl"><label for="stM">উপগ্রহের ভর m <output id="stMo"></output></label><input type="range" id="stM" min="100" max="5000" step="100" value="1000"></div>
+      <div class="btns"><button class="b" type="button" id="stGeo">ভূস্থির উচ্চতা</button><button class="b" type="button" id="stLow">ভূপৃষ্ঠ ঘেঁষে</button><button class="b" type="button" id="stGo">⏸ থামাও</button></div>
+      <dl class="readout" id="stOut"></dl>
+    </div>
+  </div>
+  <div class="stage"><svg id="stPlot" viewBox="0 0 360 200" role="img" aria-label="উচ্চতার সাথে পর্যায়কালের লেখচিত্র"></svg></div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <div class="fml small">\(GM=6.67\times10^{-11}\times6\times10^{24}=4.002\times10^{14}\) N m² kg⁻¹</div>
+    <ol id="stWork"></ol>
+  </div>
+</div>
+
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">1000 kg ভরের একটি উপগ্রহ ভূপৃষ্ঠ থেকে 600 km উঁচুতে বৃত্তপথে ঘুরছে। এর কক্ষীয় বেগ, পর্যায়কাল ও মোট শক্তি নির্ণয় কর।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(r=6400+600=7000\) km \(=7\times10^6\) m, m = 1000 kg</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(v=\sqrt{GM/r}\), \(T=2\pi r/v\), \(E=-GMm/2r\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(v=\sqrt{\dfrac{4.002\times10^{14}}{7\times10^6}}=\sqrt{5.717\times10^7}=7561\) m s⁻¹</li><li>\(T=\dfrac{2\pi\times7\times10^6}{7561}=5817\) s ≈ 96.9 মিনিট</li><li>\(E=-\dfrac{4.002\times10^{14}\times1000}{2\times7\times10^6}=-2.86\times10^{10}\) J</li></ol></div>
+<span class="ans">v ≈ 7.56 km s⁻¹, T ≈ 97 মিনিট, E ≈ −2.86 × 10¹⁰ J</span></div></details>
+</section>
+
+<section class="chap" id="geo" data-title="ভূস্থির উপগ্রহ ও ওজনহীনতা" data-n="৬.৮">
+<div class="sec-head"><span class="num">৬.৮</span><h2>ভূস্থির উপগ্রহ ও ওজনহীনতা<span class="en">Geostationary satellites and weightlessness</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>ভূস্থির (geostationary) উপগ্রহ:</b> যে উপগ্রহ পৃথিবীর আহ্নিক গতির সমান পর্যায়কালে (24 ঘণ্টা), একই দিকে (পশ্চিম থেকে পূর্বে), নিরক্ষীয় তলে ঘোরে। ভূপৃষ্ঠ থেকে একে আকাশের একই জায়গায় স্থির মনে হয়।</div>
+<p>শর্ত তিনটি: (১) T = 24 h, (২) কক্ষপথ নিরক্ষীয় তলে, (৩) ঘূর্ণনের দিক পৃথিবীর ঘূর্ণনের দিকে। প্রয়োজনীয় উচ্চতা:</p>
+<div class="eq">\[r=\left(\frac{GMT^2}{4\pi^2}\right)^{1/3}=\left(\frac{4.002\times10^{14}\times(86400)^2}{4\pi^2}\right)^{1/3}=4.23\times10^{7}\text{ m}\]</div>
+<p>অর্থাৎ \(h=r-R\approx35{,}900\) km, আর কক্ষীয় বেগ \(v=2\pi r/T\approx3.08\) km s⁻¹। ডিশ অ্যান্টেনা একবার এর দিকে তাক করলে আর ঘোরাতে হয় না, তাই টেলিভিশন সম্প্রচার, টেলিযোগাযোগ ও আবহাওয়া পর্যবেক্ষণে এ ধরনের উপগ্রহ ব্যবহৃত হয়। বাংলাদেশের যোগাযোগ উপগ্রহও ভূস্থির কক্ষপথে আছে।</p>
+<p class="small">GPS উপগ্রহ ভূস্থির নয়: প্রায় 20,000 km উঁচুতে, প্রায় 12 ঘণ্টা পর্যায়কালে ঘোরে। আর আন্তর্জাতিক মহাকাশ স্টেশন মাত্র প্রায় 400 km উঁচুতে, দেড় ঘণ্টায় একবার পৃথিবী ঘোরে।</p>
+<h3>উপগ্রহে ওজনহীনতা</h3>
+<p>400 km উচ্চতায় g প্রায় 8.7 m s⁻², অর্থাৎ ভূপৃষ্ঠের প্রায় 89%। তবু নভোচারী ভাসেন কেন? কারণ উপগ্রহ আর নভোচারী দুজনেই একই ত্বরণে পৃথিবীর দিকে <b>মুক্তভাবে পড়ছেন</b> (নিউটনের কামানের গোলার মতো)। মেঝে নভোচারীকে কোনো প্রতিক্রিয়া বল দেয় না, তাই আপাত ওজন শূন্য। অভিকর্ষ সেখানে আছে, নইলে উপগ্রহ সোজা চলে যেত।</p>
+<div class="note"><b>লিফটের সাথে মিল:</b> a ত্বরণে নিচে নামা লিফটে আপাত ওজন \(m(g-a)\)। দড়ি ছিঁড়ে লিফট মুক্তভাবে পড়লে a = g, আপাত ওজন শূন্য। কক্ষপথের উপগ্রহ চিরকাল এই অবস্থায় থাকে।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি উপগ্রহ পৃথিবীর চারদিকে T পর্যায়কালে ঘোরে। আরেকটির কক্ষের ব্যাসার্ধ প্রথমটির 4 গুণ হলে তার পর্যায়কাল কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(T\propto r^{3/2}\Rightarrow T_2=T\left(\dfrac{r_2}{r_1}\right)^{3/2}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(T_2=T\times4^{1.5}=T\times8\)</li></ol></div>
+<span class="ans">8T</span></div></details>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>আগে নিজে চেষ্টা কর, তারপর সমাধান খুলে মিলিয়ে নাও। সবগুলো বোর্ড-ধাঁচের মৌলিক প্রশ্ন। (গ) প্রশ্নে হিসাব, (ঘ) প্রশ্নে হিসাবের পর সিদ্ধান্ত লিখতে হয়।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> একটি কাল্পনিক গ্রহের ভর পৃথিবীর 8 গুণ এবং ব্যাসার্ধ পৃথিবীর 2 গুণ। একজন ক্রীড়াবিদ পৃথিবীতে খাড়া লাফে 0.8 m উঁচুতে উঠতে পারেন। (গ) গ্রহটির পৃষ্ঠে অভিকর্ষজ ত্বরণ নির্ণয় কর। (ঘ) একই আদিবেগে লাফ দিয়ে ক্রীড়াবিদ কি গ্রহটিতে 0.5 m উঁচু বাধা পেরোতে পারবেন? গাণিতিকভাবে বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>\(g=GM/R^2\), তাই অনুপাতে \(\dfrac{g_p}{g}=\dfrac{M_p/M}{(R_p/R)^2}\)। লাফের উচ্চতা \(h=u^2/2g\), একই u তে \(h\propto1/g\)।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(\dfrac{g_p}{g}=\dfrac{8}{2^2}=2\)</li><li>\(g_p=2\times9.8=19.6\) m s⁻²</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(h_p=h\times\dfrac{g}{g_p}=0.8\times\dfrac12=0.4\) m</li><li>0.4 m, যা 0.5 m এর চেয়ে কম। তাই তিনি বাধা পেরোতে পারবেন না।</li><li>(একই সাথে মুক্তিবেগ \(v_e\propto\sqrt{M/R}\): \(11.2\times\sqrt{8/2}=22.4\) km s⁻¹, পৃথিবীর দ্বিগুণ।)</li></ol></div>
+<span class="ans">(গ) 19.6 m s⁻² (ঘ) না, মাত্র 0.4 m উঠবেন</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> 60 kg ভরের দুজন গবেষকের একজন একটি কাল্পনিক সুড়ঙ্গে ভূপৃষ্ঠ থেকে 1600 km নিচে নামলেন, আরেকজন রকেটে ভূপৃষ্ঠ থেকে 1600 km ওপরে স্থির একটি প্ল্যাটফর্মে উঠলেন। (R = 6400 km, g = 9.8 m s⁻²) (গ) প্রথম গবেষকের ওজন নির্ণয় কর। (ঘ) "সমান দূরত্ব সরলে ওপরে ও নিচে ওজন সমান কমে।" উক্তিটির যথার্থতা যাচাই কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(g_d=9.8\left(1-\dfrac{1600}{6400}\right)=9.8\times0.75=7.35\) m s⁻²</li><li>ওজন \(=60\times7.35=441\) N</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(g_h=9.8\left(\dfrac{6400}{8000}\right)^2=9.8\times0.64=6.272\) m s⁻²</li><li>ওপরের গবেষকের ওজন \(=60\times6.272=376.3\) N</li><li>ভূপৃষ্ঠে ওজন 588 N। নিচে কমে 147 N, ওপরে কমে 211.7 N। তাই উক্তিটি যথার্থ নয়; একই দূরত্বে উচ্চতায় g বেশি কমে, কারণ ওপরে বিপরীত বর্গ নিয়ম আর নিচে সরলরৈখিক নিয়ম খাটে।</li></ol></div>
+<span class="ans">(গ) 441 N (ঘ) যথার্থ নয়: ওপরে 376.3 N, নিচে 441 N</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> একটি আবহাওয়া উপগ্রহ ভূপৃষ্ঠ থেকে 3600 km উঁচুতে বৃত্তাকার কক্ষপথে ঘুরছে। (G = 6.67 × 10⁻¹¹ N m² kg⁻², M = 6 × 10²⁴ kg, R = 6400 km) (গ) উপগ্রহটির কক্ষীয় বেগ নির্ণয় কর। (ঘ) উপগ্রহটি কি ভূস্থির উপগ্রহ হিসেবে কাজ করতে পারবে? না পারলে কী পরিবর্তন দরকার, বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(r=6400+3600=10^4\) km \(=10^7\) m</li><li>\(v=\sqrt{\dfrac{4.002\times10^{14}}{10^7}}=\sqrt{4.002\times10^7}=6326\) m s⁻¹</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(T=\dfrac{2\pi\times10^7}{6326}=9932\) s ≈ 2.76 ঘণ্টা</li><li>ভূস্থির হতে T = 24 ঘণ্টা লাগবে; এটি দিনে প্রায় 8.7 বার ঘোরে, তাই ভূপৃষ্ঠ থেকে আকাশে সরে যেতে দেখা যাবে।</li><li>T = 86400 s এর জন্য \(r=\left(\dfrac{GMT^2}{4\pi^2}\right)^{1/3}=4.23\times10^7\) m, অর্থাৎ উচ্চতা প্রায় 35,900 km করতে হবে, এবং কক্ষপথ নিরক্ষীয় তলে পশ্চিম থেকে পূর্বমুখী রাখতে হবে।</li></ol></div>
+<span class="ans">(গ) ≈ 6.33 km s⁻¹ (ঘ) না, T ≈ 2.76 h; উচ্চতা ≈ 35,900 km লাগবে</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> একটি পরীক্ষামূলক রকেট-চালিত প্রোব ভূপৃষ্ঠ থেকে 8 km s⁻¹ বেগে খাড়া ওপরে ছোড়া হলো (বাতাসের বাধা ও পৃথিবীর ঘূর্ণন উপেক্ষণীয়, g = 9.8 m s⁻², R = 6400 km)। (গ) প্রোবটি সর্বোচ্চ কত উচ্চতায় উঠবে? (ঘ) একজন শিক্ষার্থী বলল, "বেগ 1.5 গুণ করে 12 km s⁻¹ করলে প্রোব (1.5)² = 2.25 গুণ উঁচুতে উঠে ফিরে আসবে।" উক্তিটি বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>শক্তির সংরক্ষণ: \(h=\dfrac{v^2R}{2gR-v^2}\)</li><li>\(h=\dfrac{6.4\times10^7\times6.4\times10^6}{1.2544\times10^8-6.4\times10^7}=6.67\times10^6\) m ≈ 6667 km</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>মুক্তিবেগ \(v_e=\sqrt{2gR}=11.2\) km s⁻¹</li><li>12 km s⁻¹ &gt; 11.2 km s⁻¹, তাই সূত্রের হর \(2gR-v^2=1.2544\times10^8-1.44\times10^8\) ঋণাত্মক: কোনো সর্বোচ্চ উচ্চতা নেই।</li><li>প্রোব পৃথিবীর মহাকর্ষ ছাড়িয়ে চলে যাবে, আর ফিরবে না। উক্তিটি সঠিক নয়; \(h\propto v^2\) কেবল কম উচ্চতায় (g ধ্রুব ধরলে) খাটে।</li></ol></div>
+<span class="ans">(গ) ≈ 6667 km (ঘ) সঠিক নয়, 12 km s⁻¹ মুক্তিবেগের বেশি, প্রোব ফিরে আসবে না</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">নিউটনের মহাকর্ষ সূত্র</div><div class="eq">\(F=G\dfrac{m_1m_2}{r^2}\)</div><div class="fw">দুই বস্তুর আকর্ষণ বল; r কেন্দ্র থেকে কেন্দ্র</div></div>
+<div class="fitem"><div class="fn">নিরপেক্ষ বিন্দু</div><div class="eq">\(x=\dfrac{d}{1+\sqrt{M_2/M_1}}\)</div><div class="fw">যেখানে দুই ভরের টান কাটাকাটি হয়, M₁ থেকে দূরত্ব</div></div>
+<div class="fitem"><div class="fn">g ও G এর সম্পর্ক</div><div class="eq">\(g=\dfrac{GM}{R^2}=\tfrac43\pi G\rho R\)</div><div class="fw">পৃথিবীর ভর বা ঘনত্ব বের করতে</div></div>
+<div class="fitem"><div class="fn">উচ্চতায় g</div><div class="eq">\(g_h=g\left(\dfrac{R}{R+h}\right)^2\approx g\left(1-\dfrac{2h}{R}\right)\)</div><div class="fw">আসন্ন রূপ কেবল h ≪ R হলে</div></div>
+<div class="fitem"><div class="fn">গভীরতায় g</div><div class="eq">\(g_d=g\left(1-\dfrac dR\right)\)</div><div class="fw">সুষম ঘনত্ব; কেন্দ্রে g = 0</div></div>
+<div class="fitem"><div class="fn">অক্ষাংশে g (আহ্নিক গতি)</div><div class="eq">\(g_\lambda=g-\omega^2R\cos^2\lambda\)</div><div class="fw">নিরক্ষে সবচেয়ে কম, মেরুতে প্রভাব নেই</div></div>
+<div class="fitem"><div class="fn">মহাকর্ষীয় প্রাবল্য</div><div class="eq">\(E=\dfrac{F}{m}=\dfrac{GM}{r^2}\)</div><div class="fw">একক ভরের ওপর বল, N kg⁻¹</div></div>
+<div class="fitem"><div class="fn">মহাকর্ষীয় বিভব</div><div class="eq">\(V=-\dfrac{GM}{r},\quad E=-\dfrac{dV}{dr}\)</div><div class="fw">অসীমে শূন্য, J kg⁻¹</div></div>
+<div class="fitem"><div class="fn">মহাকর্ষীয় বিভবশক্তি ও কাজ</div><div class="eq">\(U=-\dfrac{GMm}{r},\ W=GMm\left(\dfrac1{r_1}-\dfrac1{r_2}\right)\)</div><div class="fw">বড় উচ্চতায় তুলতে; ছোট h এ mgh</div></div>
+<div class="fitem"><div class="fn">মুক্তিবেগ</div><div class="eq">\(v_e=\sqrt{\dfrac{2GM}{R}}=\sqrt{2gR}\)</div><div class="fw">পৃথিবীতে 11.2 km s⁻¹; ভরের ওপর নির্ভর করে না</div></div>
+<div class="fitem"><div class="fn">খাড়া ছুড়লে সর্বোচ্চ উচ্চতা</div><div class="eq">\(h=\dfrac{v^2R}{2gR-v^2}\)</div><div class="fw">বড় বেগে; v ≥ vₑ হলে ফেরে না</div></div>
+<div class="fitem"><div class="fn">কক্ষীয় বেগ</div><div class="eq">\(v_c=\sqrt{\dfrac{GM}{R+h}}=R\sqrt{\dfrac{g}{R+h}}\)</div><div class="fw">বৃত্তাকার কক্ষপথ; ভূপৃষ্ঠ ঘেঁষে 7.9 km s⁻¹</div></div>
+<div class="fitem"><div class="fn">উপগ্রহের পর্যায়কাল</div><div class="eq">\(T=2\pi\sqrt{\dfrac{(R+h)^3}{GM}}\)</div><div class="fw">উচ্চতা বাড়লে পর্যায়কাল বাড়ে</div></div>
+<div class="fitem"><div class="fn">উপগ্রহের শক্তি</div><div class="eq">\(K=\dfrac{GMm}{2r},\ U=-\dfrac{GMm}{r},\ E=-\dfrac{GMm}{2r}\)</div><div class="fw">মোট শক্তি ঋণাত্মক: বদ্ধ কক্ষপথ</div></div>
+<div class="fitem"><div class="fn">ভূস্থির কক্ষের ব্যাসার্ধ</div><div class="eq">\(r=\left(\dfrac{GMT^2}{4\pi^2}\right)^{1/3}\)</div><div class="fw">T = 24 h; h ≈ 35,900 km</div></div>
+<div class="fitem"><div class="fn">কেপলারের তৃতীয় সূত্র</div><div class="eq">\(\dfrac{T_1^2}{T_2^2}=\dfrac{a_1^3}{a_2^3}\)</div><div class="fw">একই কেন্দ্রীয় বস্তুকে ঘিরে দুই গ্রহ বা উপগ্রহ</div></div>
+<div class="fitem"><div class="fn">কেপলারের দ্বিতীয় সূত্র (অনুসূর-অপসূর)</div><div class="eq">\(v_pr_p=v_ar_a\)</div><div class="fw">কৌণিক ভরবেগের সংরক্ষণ</div></div>
+<div class="fitem"><div class="fn">মুক্তিবেগ ও কক্ষীয় বেগ</div><div class="eq">\(v_e=\sqrt2\,v_c\)</div><div class="fw">একই দূরত্বে তুলনা</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল, ব্যবহৃত সূত্র আর হিসাব দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/physics/1st-paper/">← সব অধ্যায়: পদার্থবিজ্ঞান প্রথম পত্র</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/gravitation.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, bn, fmt, p, el, arrow, text, readout, work, bindRange, deg } = Scholar;
+  const L = Gravitation;
+  const RE = L.RE, MU = L.GM, G0 = 9.8;
+  const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  // scientific notation for readouts: 2.86 × 10¹⁰
+  const sci = (x, d = 2) => {
+    const s = L.sci(x, d);
+    if (!s) return '—';
+    return s.e === 0 ? fmt(s.m, d) : fmt(s.m, d) + ' × 10' + String(s.e).replace(/./g, c => SUP[c] || c);
+  };
+  const km = x => fmt(x / 1000, 0);
+
+  /* ---------- hero: Newton's cannon ---------- */
+  const ncSvg = $('#ncSvg'), CX = 180, CY = 170, RAD = 150, TS = 900;
+  const nc = { res: null, r0: RE, v: 0, th: 0, r: RE, vr: 0, view: 1.3 * RE };
+  const KIND = {
+    drop: 'সোজা নিচে পড়ে', crash: 'বাঁকা পথে ভূপৃষ্ঠে পড়ে',
+    circle: 'বৃত্তাকার কক্ষপথ', orbit: 'উপবৃত্তাকার কক্ষপথ', escape: 'পৃথিবী ছেড়ে চলে যায় (মুক্তি)'
+  };
+  const kindOf = res => (res.kind === 'orbit' && Math.abs(res.e) < 0.01 ? 'circle' : res.kind);
+  function ncSetup() {
+    const v = +$('#ncV').value * 1000, h = +$('#ncH').value * 1000;
+    nc.v = v; nc.r0 = RE + h; nc.res = L.launch(nc.r0, v, RE, L.ME);
+    nc.th = 0; nc.r = nc.r0; nc.vr = 0; nc.done = false;
+    const res = nc.res;
+    const far = res.kind === 'escape' || !Number.isFinite(res.rMax) ? 4.5 * RE : res.rMax * 1.08;
+    nc.view = Math.max(1.3 * RE, nc.r0 * 1.08, Math.min(far, 4.5 * RE));
+  }
+  const P = (th, r) => { const s = RAD / nc.view; return [CX + r * s * Math.sin(th), CY - r * s * Math.cos(th)]; };
+  function ncPath() {
+    const res = nc.res, pts = [];
+    if (res.kind === 'drop') return [P(0, nc.r0), P(0, RE)];
+    let end = 2 * Math.PI;
+    if (res.kind === 'crash') end = res.thetaHit;
+    else if (res.kind === 'escape') end = Math.acos(-1 / res.e) - 0.02;
+    for (let i = 0; i <= 240; i++) {
+      const th = end * i / 240, r = L.conicR(res.p, res.e, th);
+      if (r === null || r > 6 * RE) break;
+      pts.push(P(th, r));
+    }
+    return pts;
+  }
+  function ncDraw() {
+    const res = nc.res, s = RAD / nc.view;
+    ncSvg.textContent = '';
+    el('circle', { cx: CX, cy: CY, r: RE * s, style: 'fill:var(--a);fill-opacity:.18;stroke:var(--a)', 'stroke-width': 1.5 }, ncSvg);
+    text(ncSvg, CX, CY + 4, 'পৃথিবী', '--a', { 'text-anchor': 'middle' });
+    const [tx, ty] = P(0, nc.r0);
+    el('line', { x1: CX, y1: CY - RE * s, x2: tx, y2: ty, style: 'stroke:var(--muted)', 'stroke-width': 4, 'stroke-linecap': 'round' }, ncSvg);
+    const pts = ncPath();
+    if (pts.length > 1) el('polyline', { points: pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' '), style: 'fill:none;stroke:var(--r);stroke-opacity:.6', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, ncSvg);
+    if (nc.v > 0) arrow(ncSvg, tx, ty - 8, tx + 10 + nc.v / 1000 * 4, ty - 8, '--r', 'hR');
+    const [bx, by] = P(nc.th, nc.r);
+    el('circle', { cx: bx, cy: by, r: 5.5, style: 'fill:var(--r);stroke:var(--paper)', 'stroke-width': 1.5 }, ncSvg);
+    text(ncSvg, 10, 20, KIND[kindOf(res)], '--ink', { 'font-weight': 700 });
+    text(ncSvg, 10, 330, 'স্কেল: পৃথিবীর ব্যাসার্ধ 6400 km', '--muted', { 'font-size': 11 });
+  }
+  function ncInfo() {
+    const res = nc.res, v = nc.v, r0 = nc.r0, k = kindOf(res);
+    readout($('#ncOut'), [
+      ['পরিণতি', KIND[k]],
+      ['এই উচ্চতায় কক্ষীয় বেগ v<sub>c</sub>', fmt(res.vc / 1000, 2) + ' km/s'],
+      ['মুক্তিবেগ vₑ', fmt(res.ve / 1000, 2) + ' km/s'],
+      ['পর্যায়কাল', res.kind === 'orbit' ? fmt(res.T / 60, 1) + ' মিনিট' : '—'],
+      ['সবচেয়ে দূরের বিন্দুর উচ্চতা', res.kind === 'escape' ? 'অসীম' : km(res.rMax - RE) + ' km']
+    ]);
+    const steps = [
+      ['কেন্দ্র থেকে দূরত্ব', 'r = R + h = 6400 + ' + km(r0 - RE) + ' = ' + km(r0) + ' km'],
+      ['বৃত্তাকার কক্ষপথের বেগ', 'v<sub>c</sub> = √(GM/r) = √(4.002×10¹⁴ / ' + sci(r0, 3) + ') = ' + fmt(res.vc, 0) + ' m/s'],
+      ['মুক্তিবেগ', 'vₑ = √2 × v<sub>c</sub> = ' + fmt(res.ve, 0) + ' m/s']
+    ];
+    if (v < 1e-6) steps.push(['বেগ শূন্য: গোলা কেবল অভিকর্ষের টানে সোজা নিচে পড়ে', '']);
+    else if (k === 'crash') steps.push(['v = ' + fmt(v, 0) + ' m/s &lt; v<sub>c</sub>: পথটি এমন উপবৃত্ত যার উৎক্ষেপণ বিন্দুই সবচেয়ে দূরে; পথের নিচের অংশ পৃথিবীর ভেতর দিয়ে যায়, তাই গোলা মাটিতে পড়ে', 'উপবৃত্তের নিকটতম বিন্দু ' + km(res.rMin) + ' km &lt; R = 6400 km']);
+    else if (k === 'circle') steps.push(['v ≈ v<sub>c</sub>: গোলা পড়তে থাকে কিন্তু মাটিও সমান হারে বেঁকে সরে যায়, তাই উচ্চতা একই থাকে', 'T = 2πr/v = ' + fmt(res.T / 60, 1) + ' মিনিট']);
+    else if (k === 'orbit') steps.push([v < res.vc ? 'v &lt; v<sub>c</sub> হলেও নিকটতম বিন্দু ভূপৃষ্ঠের ওপরে, তাই গোলা উপবৃত্তাকার কক্ষপথে ঘোরে' : 'v<sub>c</sub> &lt; v &lt; vₑ: উৎক্ষেপণ বিন্দু নিকটতম বিন্দু (অনুভূ), গোলা উপবৃত্তে ঘোরে', 'নিকটতম ' + km(res.rMin) + ' km, দূরতম ' + km(res.rMax) + ' km (কেন্দ্র থেকে)']);
+    else steps.push(['v ≥ vₑ: মোট শক্তি ½v² − GM/r ≥ 0, তাই গোলা আর ফেরে না', 'প্রতি kg এ মোট শক্তি = ' + sci(res.E, 2) + ' J']);
+    work($('#ncWork'), steps);
+  }
+  const ncLoop = Scholar.loop(dt => {
+    const res = nc.res;
+    const n = 20, h = dt * TS / n;
+    for (let i = 0; i < n; i++) {
+      if (res.kind === 'drop') {
+        nc.vr -= MU / (nc.r * nc.r) * h; nc.r += nc.vr * h;
+        if (nc.r <= RE) { nc.r = RE; nc.done = true; break; }
+        continue;
+      }
+      const r = L.conicR(res.p, res.e, nc.th);
+      if (r === null) { nc.done = true; break; }
+      nc.r = r;
+      nc.th += nc.r0 * nc.v / (r * r) * h;
+      if (res.kind === 'crash' && nc.th >= res.thetaHit) { nc.th = res.thetaHit; nc.r = RE; nc.done = true; break; }
+      if (res.kind === 'orbit' && nc.th >= 4 * Math.PI) { nc.done = true; break; }
+      if (res.kind === 'escape' && r > nc.view * 1.15) { nc.done = true; break; }
+    }
+    ncDraw();
+    if (nc.done) { $('#ncGo').textContent = '▶ ছোড়ো'; return false; }
+  });
+  function ncEnd() {
+    const res = nc.res;
+    if (res.kind === 'drop') nc.r = RE;
+    else if (res.kind === 'crash') { nc.th = res.thetaHit; nc.r = RE; }
+    else if (res.kind === 'escape') { nc.th = Math.acos(-1 / res.e) * 0.6; nc.r = L.conicR(res.p, res.e, nc.th) || nc.r0; }
+  }
+  function ncReset() { ncLoop.stop(); $('#ncGo').textContent = '▶ ছোড়ো'; ncSetup(); ncDraw(); ncInfo(); }
+  bindRange('ncV', ' km/s', ncReset).upd();
+  bindRange('ncH', ' km', ncReset).upd();
+  $('#ncGo').addEventListener('click', () => {
+    ncLoop.stop(); ncSetup();
+    if (nc.res.kind === 'crash' && nc.res.thetaHit === 0) { nc.r = RE; ncDraw(); return; }
+    if (ncLoop.start()) $('#ncGo').textContent = '… উড়ছে';
+    else { ncEnd(); ncDraw(); }
+  });
+  const ncSet = v => { const i = $('#ncV'); i.value = Math.min(12, Math.max(0, v)).toFixed(1); i.dispatchEvent(new Event('input')); };
+  $('#ncCirc').addEventListener('click', () => ncSet(Math.round(L.orbitalSpeed(L.ME, RE + +$('#ncH').value * 1000) / 100) / 10));
+  $('#ncEsc').addEventListener('click', () => ncSet(Math.ceil(L.escapeSpeed(L.ME, RE + +$('#ncH').value * 1000) / 100) / 10));
+
+  /* ---------- Kepler lab ---------- */
+  const kpSvg = $('#kpSvg'), KA = 130, KCX = 180, KCY = 130;
+  let kpF = 0.06;
+  function kpDraw() {
+    const e = +$('#kpE').value, b = KA * Math.sqrt(1 - e * e);
+    const sx = KCX + KA * e, sy = KCY;
+    const Pt = f => { const q = L.keplerAt(KA, e, f); return [sx + q.x, sy - q.y]; };
+    kpSvg.textContent = '';
+    for (let k = 0; k < 8; k++) {
+      const pts = [[sx, sy]];
+      for (let j = 0; j <= 16; j++) pts.push(Pt((k + j / 16) / 8));
+      el('polygon', { points: pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' '), style: 'fill:var(' + (k % 2 ? '--c' : '--a') + ');fill-opacity:.22' }, kpSvg);
+    }
+    el('ellipse', { cx: KCX, cy: KCY, rx: KA, ry: b, style: 'fill:none;stroke:var(--ink)', 'stroke-width': 1.4 }, kpSvg);
+    el('circle', { cx: sx, cy: sy, r: 9, style: 'fill:#f2b705' }, kpSvg);
+    text(kpSvg, sx, sy + 24, 'সূর্য', '--ink', { 'text-anchor': 'middle', 'font-size': 12 });
+    const [px, py] = Pt(kpF);
+    el('line', { x1: sx, y1: sy, x2: px, y2: py, style: 'stroke:var(--muted)', 'stroke-width': 1.2 }, kpSvg);
+    el('circle', { cx: px, cy: py, r: 6, style: 'fill:var(--b)' }, kpSvg);
+    text(kpSvg, KCX + KA - 2, KCY - 6, 'অনুসূর', '--muted', { 'text-anchor': 'end', 'font-size': 11 });
+    text(kpSvg, KCX - KA + 2, KCY - 6, 'অপসূর', '--muted', { 'font-size': 11 });
+    const q = L.keplerAt(1, e, kpF);
+    const vr = L.visViva(1, q.r, 1);
+    const ratio = L.perihelionRatio(e);
+    readout($('#kpOut'), [
+      ['r_p : r_a', fmt(1 - e, 2) + ' : ' + fmt(1 + e, 2)],
+      ['v_p ÷ v_a', fmt(ratio, 2)],
+      ['প্রতি খণ্ডের ক্ষেত্রফল', fmt(L.sweptArea(1, e, 0, 1 / 8), 3) + ' a²'],
+      ['এখন সূর্য থেকে দূরত্ব', fmt(q.r, 2) + ' a'],
+      ['এখন দ্রুতি (বৃত্তাকার কক্ষের তুলনায়)', fmt(vr, 2) + ' গুণ']
+    ]);
+    work($('#kpWork'), [
+      ['অনুসূর ও অপসূর দূরত্ব (a = অর্ধ-পরাক্ষ)', 'r_p = a(1 − ' + fmt(e) + ') = ' + fmt(1 - e) + 'a,  r_a = a(1 + ' + fmt(e) + ') = ' + fmt(1 + e) + 'a'],
+      ['দ্বিতীয় সূত্র: v_p r_p = v_a r_a', 'v_p / v_a = ' + fmt(1 + e) + ' / ' + fmt(1 - e) + ' = ' + fmt(ratio)],
+      ['প্রতিটি খণ্ড T/8 সময়ে অতিক্রান্ত, তাই ক্ষেত্রফল সমান', 'πab/8 = π × 1 × ' + fmt(Math.sqrt(1 - e * e), 3) + ' / 8 = ' + fmt(L.sweptArea(1, e, 0, 1 / 8), 3) + ' a²'],
+      [e === 0 ? 'e = 0: কক্ষপথ বৃত্ত, দ্রুতি সবখানে সমান' : 'অনুসূরের কাছের খণ্ড চওড়া ও খাটো, অপসূরের কাছেরটা সরু ও লম্বা, তবু ক্ষেত্রফল সমান', '']
+    ]);
+  }
+  const kpLoop = Scholar.loop(dt => { kpF = (kpF + dt / 8) % 1; kpDraw(); });
+  bindRange('kpE', '', kpDraw).upd();
+  $('#kpGo').addEventListener('click', () => {
+    if (kpLoop.running) { kpLoop.stop(); $('#kpGo').textContent = '▶ চালাও'; }
+    else if (kpLoop.start()) $('#kpGo').textContent = '⏸ থামাও';
+    else { kpF = (kpF + 0.125) % 1; kpDraw(); }
+  });
+
+  /* ---------- g lab ---------- */
+  const glSvg = $('#glSvg');
+  function glDraw() {
+    const x = +$('#glR').value, lat = +$('#glLat').value;
+    const r = x * RE, g = L.gAt(G0, RE, r);
+    Scholar.plot(glSvg, {
+      x: [0, 5], y: [0, 10.5], xl: 'r/R', yl: 'g (m/s²)',
+      series: [{ pts: [[1, 0], [1, 10.5]], color: '--muted', dash: '4 4', width: 1.2 }, { f: t => L.gAt(G0, 1, t), color: '--b' }],
+      dots: [{ x, y: g, color: '--r' }]
+    });
+    const gl = L.gLatitude(G0, RE, L.OMEGA_E, lat);
+    const where = x === 0 ? 'পৃথিবীর কেন্দ্র' : x < 1 ? 'গভীরতা ' + km(RE - r) + ' km' : x === 1 ? 'ভূপৃষ্ঠ' : 'উচ্চতা ' + km(r - RE) + ' km';
+    readout($('#glOut'), [
+      ['অবস্থান', where],
+      ['g', fmt(g, 3) + ' m/s²'],
+      ['ভূপৃষ্ঠের তুলনায়', fmt(g / G0 * 100, 1) + '%'],
+      ['60 kg ভরের ওজন', fmt(60 * g, 1) + ' N'],
+      ['ভূপৃষ্ঠে ' + bn(lat) + '° অক্ষাংশে g', fmt(gl, 4) + ' m/s²']
+    ]);
+    const steps = [];
+    if (x < 1) {
+      const d = RE - r;
+      steps.push(['কেন্দ্রের ভেতরের দিকে: গভীরতা d = R − r', 'd = 6400 − ' + km(r) + ' = ' + km(d) + ' km']);
+      steps.push(['গভীরতার সূত্র (সরলরৈখিক হ্রাস)', 'g_d = 9.8 × (1 − ' + km(d) + '/6400) = ' + fmt(g, 3) + ' m/s²']);
+      if (x === 0) steps.push(['কেন্দ্রে চারদিকের টান কেটে যায়: g = 0, ওজন শূন্য কিন্তু ভর একই', '']);
+    } else {
+      const h = r - RE;
+      steps.push(['ভূপৃষ্ঠ বা তার ওপরে: উচ্চতা h = r − R', 'h = ' + km(r) + ' − 6400 = ' + km(h) + ' km']);
+      steps.push(['উচ্চতার সূত্র (বিপরীত বর্গ)', 'g_h = 9.8 × (6400 / ' + km(r) + ')² = ' + fmt(g, 3) + ' m/s²']);
+      if (h > 0 && h <= 0.05 * RE) steps.push(['h ≪ R, তাই আসন্ন সূত্রও প্রায় একই দেয়', 'g(1 − 2h/R) = ' + fmt(L.gHeightApprox(G0, RE, h), 3) + ' m/s²']);
+      if (h > 0.05 * RE) steps.push(['h বড় বলে আসন্ন সূত্র g(1 − 2h/R) এখানে খাটে না', 'আসন্ন মান হতো ' + fmt(L.gHeightApprox(G0, RE, h), 2) + ' m/s² (ভুল)']);
+    }
+    steps.push(['আহ্নিক গতির প্রভাব (ভূপৃষ্ঠে), ω²R = 0.0338 m/s²', 'g_λ = 9.8 − 0.0338 × cos²' + fmt(lat, 0) + '° = ' + fmt(gl, 4) + ' m/s²']);
+    work($('#glWork'), steps);
+  }
+  bindRange('glR', '', glDraw).upd();
+  bindRange('glLat', '°', glDraw).upd();
+  const glSet = v => { const i = $('#glR'); i.value = v; i.dispatchEvent(new Event('input')); };
+  $('#glC').addEventListener('click', () => glSet(0));
+  $('#glS').addEventListener('click', () => glSet(1));
+  $('#glH').addEventListener('click', () => glSet(2));
+
+  /* ---------- field and potential plot ---------- */
+  Scholar.plot($('#fvSvg'), {
+    x: [0, 5], y: [-1.6, 1.1], xl: 'r/R', yl: 'E/g, V/(GM/R)',
+    series: [
+      { f: t => (t < 1 ? t : 1 / (t * t)), color: '--b' },
+      { f: t => (t < 1 ? -(3 - t * t) / 2 : -1 / t), color: '--r' }
+    ],
+    dots: [{ x: 1, y: 1, color: '--b' }, { x: 1, y: -1, color: '--r' }]
+  });
+
+  /* ---------- satellite lab ---------- */
+  const stSvg = $('#stSvg'), SCX = 180, SCY = 130;
+  let stA = 0, stE = 0, st = null;
+  const dispPeriod = T => 4 * Math.sqrt(T / 5085); // seconds on screen, same rule for Earth and satellite
+  function stCalc() {
+    const h = +$('#stH').value * 1000, m = +$('#stM').value;
+    st = Object.assign({ h, m, r: RE + h }, L.satellite(L.ME, RE + h, m));
+  }
+  function stDraw() {
+    const s = 112 / (st.r * 1.0 + 1);
+    stSvg.textContent = '';
+    el('circle', { cx: SCX, cy: SCY, r: st.r * s, style: 'fill:none;stroke:var(--muted)', 'stroke-dasharray': '4 4' }, stSvg);
+    el('circle', { cx: SCX, cy: SCY, r: RE * s, style: 'fill:var(--a);fill-opacity:.2;stroke:var(--a)' }, stSvg);
+    const ex = SCX + RE * s * Math.cos(stE), ey = SCY - RE * s * Math.sin(stE);
+    el('line', { x1: SCX, y1: SCY, x2: ex, y2: ey, style: 'stroke:var(--c)', 'stroke-width': 1.5 }, stSvg);
+    el('circle', { cx: ex, cy: ey, r: 4, style: 'fill:var(--c)' }, stSvg);
+    const sx = SCX + st.r * s * Math.cos(stA), sy = SCY - st.r * s * Math.sin(stA);
+    el('rect', { x: sx - 5, y: sy - 5, width: 10, height: 10, rx: 2, style: 'fill:var(--r)' }, stSvg);
+    text(stSvg, 8, 18, 'উত্তর মেরুর ওপর থেকে দেখা', '--muted', { 'font-size': 11 });
+    text(stSvg, 8, 252, 'T = ' + (st.T >= 7200 ? fmt(st.T / 3600, 2) + ' ঘণ্টা' : fmt(st.T / 60, 1) + ' মিনিট'), '--ink', { 'font-weight': 700 });
+  }
+  function stInfo() {
+    Scholar.plot($('#stPlot'), {
+      x: [0, 40], y: [0, 30], xl: 'h (হাজার km)', yl: 'T (ঘণ্টা)',
+      series: [{ pts: [[0, 24], [40, 24]], color: '--muted', dash: '4 4', width: 1.2 }, { f: x => L.orbitalPeriod(L.ME, RE + x * 1e6) / 3600, color: '--a' }],
+      dots: [{ x: st.h / 1e6, y: st.T / 3600, color: '--r' }]
+    });
+    readout($('#stOut'), [
+      ['কক্ষের ব্যাসার্ধ r', km(st.r) + ' km'],
+      ['কক্ষীয় বেগ v', fmt(st.v / 1000, 3) + ' km/s'],
+      ['পর্যায়কাল T', fmt(st.T / 60, 1) + ' মিনিট = ' + fmt(st.T / 3600, 2) + ' ঘণ্টা'],
+      ['সেখানে g', fmt(st.a, 3) + ' m/s²'],
+      ['গতিশক্তি K', sci(st.KE) + ' J'],
+      ['বিভবশক্তি U', sci(st.PE) + ' J'],
+      ['মোট শক্তি E', sci(st.E) + ' J']
+    ]);
+    const steps = [
+      ['কেন্দ্র থেকে কক্ষের ব্যাসার্ধ', 'r = 6400 + ' + km(st.h) + ' = ' + km(st.r) + ' km = ' + sci(st.r, 3) + ' m'],
+      ['মহাকর্ষ = কেন্দ্রমুখী বল থেকে', 'v = √(GM/r) = √(4.002×10¹⁴ / ' + sci(st.r, 3) + ') = ' + fmt(st.v, 0) + ' m/s'],
+      ['এক পাক ঘুরতে সময়', 'T = 2πr/v = 2π × ' + sci(st.r, 3) + ' / ' + fmt(st.v, 0) + ' = ' + fmt(st.T, 0) + ' s'],
+      ['মোট শক্তি (m = ' + fmt(st.m, 0) + ' kg)', 'E = −GMm/2r = ' + sci(st.E) + ' J, আর K = −E = ' + sci(st.KE) + ' J']
+    ];
+    if (Math.abs(st.T - L.DAY) < 1800) steps.push(['T ≈ 24 ঘণ্টা: নিরক্ষীয় তলে পশ্চিম থেকে পূর্বে ঘুরলে এটি ভূস্থির উপগ্রহ; বেগুনি দাগের ওপরেই থেকে যায়', '']);
+    else if (st.h === 0) steps.push(['h = 0: ভূপৃষ্ঠ ঘেঁষে ঘোরা (বাতাস না থাকলে), প্রথম মহাজাগতিক বেগ ≈ 7.9 km/s', '']);
+    work($('#stWork'), steps);
+  }
+  function stUpdate() { stCalc(); stDraw(); stInfo(); }
+  const stLoop = Scholar.loop(dt => {
+    stA = (stA + 2 * Math.PI * dt / dispPeriod(st.T)) % (2 * Math.PI);
+    stE = (stE + 2 * Math.PI * dt / dispPeriod(L.DAY)) % (2 * Math.PI);
+    stDraw();
+  });
+  bindRange('stH', ' km', stUpdate).upd();
+  bindRange('stM', ' kg', stUpdate).upd();
+  const stSet = v => { const i = $('#stH'); i.value = v; stA = stE; i.dispatchEvent(new Event('input')); };
+  $('#stGeo').addEventListener('click', () => stSet(Math.round((L.radiusForPeriod(L.ME, L.DAY) - RE) / 1e5) * 100));
+  $('#stLow').addEventListener('click', () => stSet(0));
+  $('#stGo').addEventListener('click', () => {
+    if (stLoop.running) { stLoop.stop(); $('#stGo').textContent = '▶ চালাও'; }
+    else if (stLoop.start()) $('#stGo').textContent = '⏸ থামাও';
+  });
+  if (!stLoop.start()) $('#stGo').textContent = '▶ চালাও';
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const Q = [
+    ['মহাকর্ষীয় ধ্রুবক G এর একক কোনটি?', ['N m² kg⁻²', 'N kg⁻¹', 'N m kg⁻²', 'm s⁻²'], 0, 'F = Gm₁m₂/r² থেকে G = Fr²/(m₁m₂), তাই একক N m² kg⁻²। N kg⁻¹ হলো প্রাবল্যের একক।'],
+    ['দুটি বস্তুর মধ্যবর্তী দূরত্ব দ্বিগুণ করলে মহাকর্ষ বল কত হবে?', ['দ্বিগুণ', 'অর্ধেক', 'এক-চতুর্থাংশ', 'চার গুণ'], 2, 'F ∝ 1/r², তাই r দ্বিগুণ হলে F হয় 1/2² = 1/4 গুণ।'],
+    ['পৃথিবীর কেন্দ্রে অভিকর্ষজ ত্বরণের মান কত?', ['9.8 m s⁻²', 'অসীম', 'শূন্য', '4.9 m s⁻²'], 2, 'g_d = g(1 − d/R), কেন্দ্রে d = R বসালে g = 0। চারদিকের ভরের টান সমান ও বিপরীত বলে কেটে যায়।'],
+    ['ভূপৃষ্ঠ থেকে পৃথিবীর ব্যাসার্ধের সমান উচ্চতায় g এর মান কত?', ['g/2', 'g/4', 'g/8', '2g'], 1, 'g_h = g R²/(R + h)², h = R হলে g R²/(2R)² = g/4।'],
+    ['পৃথিবীপৃষ্ঠ থেকে মুক্তিবেগের মান প্রায় কত?', ['7.9 km/s', '11.2 km/s', '3.1 km/s', '30 km/s'], 1, 'vₑ = √(2gR) = √(2 × 9.8 × 6.4×10⁶) = 11200 m/s। 7.9 km/s হলো ভূপৃষ্ঠ ঘেঁষা কক্ষীয় বেগ, 3.1 km/s ভূস্থির উপগ্রহের বেগ।'],
+    ['কোনো উচ্চতায় বৃত্তাকার কক্ষীয় বেগ v হলে সেই উচ্চতা থেকে মুক্তিবেগ কত?', ['v/√2', '2v', '√2 v', 'v²'], 2, 'কক্ষীয় বেগ √(GM/r) আর মুক্তিবেগ √(2GM/r), তাই মুক্তিবেগ = √2 × কক্ষীয় বেগ = √2 v।'],
+    ['ভূস্থির উপগ্রহের পর্যায়কাল কত?', ['12 ঘণ্টা', '24 ঘণ্টা', '84 মিনিট', '27 দিন'], 1, 'পৃথিবীর আহ্নিক গতির সমান পর্যায়কালে (24 ঘণ্টা) একই দিকে ঘোরে বলে ভূপৃষ্ঠ থেকে স্থির মনে হয়।'],
+    ['r ব্যাসার্ধের বৃত্তাকার কক্ষপথে m ভরের উপগ্রহের মোট শক্তি কত?', ['−GMm/2r', 'GMm/2r', '−GMm/r', 'শূন্য'], 0, 'K = GMm/2r, U = −GMm/r, যোগ করলে E = −GMm/2r। ঋণাত্মক মানে উপগ্রহ বদ্ধ।'],
+    ['কেপলারের দ্বিতীয় সূত্র (সমান সময়ে সমান ক্ষেত্রফল) কোন সংরক্ষণ নীতির ফল?', ['রৈখিক ভরবেগ', 'কৌণিক ভরবেগ', 'ভর', 'আধান'], 1, 'মহাকর্ষ কেন্দ্রীয় বল, সূর্যের সাপেক্ষে টর্ক শূন্য, তাই কৌণিক ভরবেগ ধ্রুব; ক্ষেত্রফল অতিক্রমের হার L/2m ও তাই ধ্রুব।'],
+    ['কোনো গ্রহের সূর্য থেকে গড় দূরত্ব 4 গুণ হলে পর্যায়কাল কত গুণ হবে?', ['4 গুণ', '16 গুণ', '8 গুণ', '2 গুণ'], 2, 'T² ∝ a³, তাই T ∝ a^1.5 = 4^1.5 = 8।'],
+    ['নিরক্ষরেখা থেকে মেরুর দিকে গেলে g এর মান কেমন হয়?', ['কমে', 'বাড়ে', 'একই থাকে', 'প্রথমে বাড়ে পরে কমে'], 1, 'মেরুতে ব্যাসার্ধ কম আর আহ্নিক গতির প্রভাব ω²R cos²λ শূন্য, দুই কারণেই g বাড়ে।'],
+    ['মহাকর্ষীয় বিভবের একক কোনটি?', ['J kg⁻¹', 'N kg⁻¹', 'J', 'N m'], 0, 'বিভব = একক ভরে কাজ বা বিভবশক্তি, তাই J kg⁻¹। J বা N m হলো শক্তির একক।'],
+    ['পৃথিবীর সমান ঘনত্বের একটি গ্রহের ব্যাসার্ধ পৃথিবীর দ্বিগুণ হলে তার পৃষ্ঠে অভিকর্ষজ ত্বরণ কত?', ['g/2', 'g', '2g', '4g'], 2, 'g = (4/3)πGρR, ρ একই থাকলে g ∝ R, তাই 2g। (ভর 8 গুণ হয়, কিন্তু R² 4 গুণ।)'],
+    ['কক্ষপথে ঘুরতে থাকা উপগ্রহে নভোচারী ওজনহীনতা অনুভব করেন কারণ—', ['সেখানে g শূন্য', 'তিনি ও উপগ্রহ একসাথে মুক্তভাবে পড়ছেন', 'সেখানে বায়ুমণ্ডল নেই', 'দ্রুত চললে মহাকর্ষ কাজ করে না'], 1, 'কক্ষপথে g শূন্য নয়, কিন্তু নভোচারী আর উপগ্রহ একই ত্বরণে পড়ছেন বলে মেঝে কোনো প্রতিক্রিয়া বল দেয় না; আপাত ওজন শূন্য।'],
+    ['একটি গ্রহের ব্যাসার্ধ পৃথিবীর সমান কিন্তু ভর 4 গুণ। তার মুক্তিবেগ পৃথিবীর কত গুণ?', ['2 গুণ', '4 গুণ', '16 গুণ', 'অর্ধেক'], 0, 'vₑ = √(2GM/R) ∝ √M, তাই √4 = 2 গুণ।'],
+    ['ভূপৃষ্ঠ থেকে অল্প দূরত্ব x নিচে ও x ওপরে গেলে g এর হ্রাসের তুলনা কোনটি সঠিক?', ['দুটি সমান', 'নিচের হ্রাস ওপরের হ্রাসের অর্ধেক', 'নিচের হ্রাস ওপরের হ্রাসের দ্বিগুণ', 'ওপরে g বাড়ে'], 1, 'নিচে হ্রাস g·x/R, ওপরে (h ≪ R) হ্রাস g·2x/R। তাই নিচের হ্রাস অর্ধেক।'],
+    ['মহাকর্ষীয় প্রাবল্য E ও বিভব V এর সম্পর্ক কোনটি?', ['E = −dV/dr', 'E = dV/dr', 'E = V/r²', 'E = −Vr'], 0, 'V = −GM/r অন্তরীকরণ করলে dV/dr = GM/r², আর প্রাবল্য বিভব কমার দিকে, তাই E = −dV/dr (মান GM/r², কেন্দ্রের দিকে)।']
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
