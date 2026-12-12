@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>গতিবিদ্যা · পদার্থবিজ্ঞান প্রথম পত্র · HSC | Scholar</title>
+<meta name="description" content="HSC পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ৩ গতিবিদ্যা: সরণ, বেগ, ত্বরণ, গতির লেখচিত্র, সমত্বরণের সমীকরণ, পড়ন্ত বস্তু, প্রাস, বৃত্তীয় গতি ও আপেক্ষিক বেগ। ইন্টারঅ্যাক্টিভ ল্যাব, ধাপে ধাপে সমাধান, সৃজনশীল প্রশ্ন ও MCQ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/physics/1st-paper/dynamics/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="গতিবিদ্যা · পদার্থবিজ্ঞান প্রথম পত্র · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/physics/1st-paper/dynamics/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+</head>
+<body data-chapter="hsc/physics/1st-paper/dynamics" data-chapter-title="গতিবিদ্যা" data-chapter-sub="এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ৩">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/physics/">পদার্থবিজ্ঞান</a><span class="sep">/</span><a href="/hsc/physics/1st-paper/">প্রথম পত্র</a><span class="sep">/</span><b aria-current="page">৩. গতিবিদ্যা</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ৩</div>
+  <h1>গতিবিদ্যা<span class="en">Dynamics</span></h1>
+  <p class="lead">একটা গাড়ি স্থির থেকে চলতে শুরু করল। কত দ্রুত চলছে, কত দূর গেল, কখন থামবে? পুরো অধ্যায় এই তিন প্রশ্নের উত্তর: সরণ, বেগ আর ত্বরণ। নিচে গাড়ির শুরুর বেগ <b style="color:var(--a)">u</b> আর ত্বরণ <b style="color:var(--b)">a</b> বদলাও, তারপর "চালাও" চাপো। গাড়ি চলার সাথে সাথে বেগ-সময় আর অবস্থান-সময় লেখচিত্র আঁকা হবে।</p>
+
+  <div class="lab" id="ml">
+    <div class="lab-head"><b>গতির লেখচিত্র ল্যাব</b><span class="tag">ডানে চলা ধনাত্মক · বেগ-সময় লেখের নিচের সবুজ অংশই সরণ</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="mlSvg" viewBox="0 0 420 360" role="img" aria-label="রাস্তায় গাড়ি, বেগ-সময় ও অবস্থান-সময় লেখচিত্র"></svg></div>
+      <div class="controls">
+        <div class="ctl"><label for="mlU">আদিবেগ u <output id="mlUo"></output></label><input type="range" id="mlU" min="-10" max="20" step="1" value="2"></div>
+        <div class="ctl"><label for="mlA">ত্বরণ a <output id="mlAo"></output></label><input type="range" id="mlA" min="-4" max="4" step="0.5" value="1.5"></div>
+        <div class="ctl"><label for="mlT">সময় t <output id="mlTo"></output></label><input type="range" id="mlT" min="0" max="10" step="0.1" value="6"></div>
+        <div class="btns"><button class="b" type="button" id="mlGo">▶ চালাও</button><button class="b" type="button" id="mlBrake">ব্রেক কষো (u = 20, a = −4)</button></div>
+        <dl class="readout" id="mlOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <div class="fml small">\(v=u+at,\quad s=ut+\tfrac12at^2\)</div>
+      <ol id="mlWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="prep" data-title="শুরুর আগে" data-n="শুরু">
+<div class="sec-head"><span class="num">শুরু</span><h2>শুরুর আগে যা লাগবে<span class="en">Before you start</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>এই অধ্যায়ে তিনটি জিনিস বারবার লাগবে:</p>
+<ul>
+  <li><b>ভেক্টর ও উপাংশ:</b> সরণ, বেগ, ত্বরণ সবই ভেক্টর। প্রাসের অঙ্কে বেগকে অনুভূমিক ও উল্লম্ব উপাংশে ভাগ করতে হয়। দরকার হলে <a href="/hsc/physics/1st-paper/vector/#resolution">ভেক্টরের বিভাজন</a> আবার দেখে নাও।</li>
+  <li><b>অন্তরীকরণ:</b> \(\frac{d}{dt}(t^n)=nt^{n-1}\)। অবস্থানকে সময়ের সাপেক্ষে অন্তরীকরণ করলে বেগ, বেগকে করলে ত্বরণ।</li>
+  <li><b>চিহ্নের নিয়ম:</b> শুরুতেই একটা দিক ধনাত্মক ধরে নাও (সাধারণত ডান বা ওপর), তারপর পুরো অঙ্কে সেটাই মানো। উল্টো দিকের রাশি ঋণাত্মক।</li>
+</ul>
+<h3>অঙ্ক করার পদ্ধতি</h3>
+<ol class="method">
+  <li><span><b>প্রদত্ত</b> রাশিগুলো প্রতীক ও SI এককে লেখো (km/h কে m/s করতে 3.6 দিয়ে ভাগ)।</span></li>
+  <li><span><b>দিক ঠিক কর।</b> কোন দিক ধনাত্মক, তা লিখে রাখো। পড়ন্ত বস্তুর অঙ্কে g-এর চিহ্ন এখান থেকেই আসে।</span></li>
+  <li><span><b>সূত্র বাছাই:</b> যে রাশিটা দেওয়া নেই এবং চাওয়াও হয়নি, সেটা যে সূত্রে নেই সেই সূত্র নাও। যেমন সময় না থাকলে \(v^2=u^2+2as\)।</span></li>
+  <li><span><b>মান বসাও</b>, এককসহ হিসাব কর।</span></li>
+  <li><span><b>যাচাই:</b> উত্তর যুক্তিসংগত কি না দেখো। সময় কখনো ঋণাত্মক হয় না, আর মন্দনে বেগ কমে।</span></li>
+</ol>
+</section>
+
+<section class="chap" id="frame" data-title="প্রসঙ্গ কাঠামো, স্থিতি ও গতি" data-n="৩.১">
+<div class="sec-head"><span class="num">৩.১</span><h2>প্রসঙ্গ কাঠামো, স্থিতি ও গতি<span class="en">Frame of reference, rest and motion</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>চলন্ত বাসে পাশের সিটের যাত্রী তোমার কাছে স্থির, কিন্তু রাস্তার পাশে দাঁড়ানো লোকের কাছে তিনি ঘণ্টায় ৫০ কিলোমিটার বেগে চলছেন। কাজেই "স্থির" বা "গতিশীল" বলার আগে বলতে হয় <b>কার সাপেক্ষে</b>।</p>
+<div class="def"><b>প্রসঙ্গ কাঠামো:</b> যে বস্তু বা স্থানাঙ্ক ব্যবস্থার সাপেক্ষে অন্য বস্তুর অবস্থান, স্থিতি বা গতি বর্ণনা করা হয়।</div>
+<div class="def"><b>স্থিতি ও গতি:</b> সময়ের সাথে প্রসঙ্গ কাঠামোর সাপেক্ষে কোনো বস্তুর অবস্থান না বদলালে বস্তুটি স্থির, আর বদলালে বস্তুটি গতিশীল। সব স্থিতি ও গতিই আপেক্ষিক, কারণ পরম স্থির কোনো কাঠামো আমরা জানি না।</div>
+<h3>জড় ও অজড় প্রসঙ্গ কাঠামো<span class="en">Inertial and non-inertial frames</span></h3>
+<div class="tw"><table class="t"><tr><th>জড় কাঠামো</th><th>অজড় কাঠামো</th></tr>
+<tr><td>স্থির থাকে বা সমবেগে সরলরেখায় চলে</td><td>ত্বরণ আছে: বেগের মান বা দিক বদলায়</td></tr>
+<tr><td>নিউটনের গতিসূত্র সরাসরি খাটে</td><td>কাল্পনিক বল (যেমন কেন্দ্রবিমুখী বল) না ধরলে নিউটনের সূত্র মেলে না</td></tr>
+<tr><td>উদাহরণ: সমবেগে চলা ট্রেন, ব্যবহারিক কাজে ভূপৃষ্ঠ</td><td>উদাহরণ: ব্রেক কষা বাস, ঘুরন্ত নাগরদোলা</td></tr></table></div>
+<p class="small">পৃথিবী নিজ অক্ষে ঘোরে বলে কঠোরভাবে এটি অজড় কাঠামো, তবে সেই ত্বরণ খুব কম বলে দৈনন্দিন অঙ্কে ভূপৃষ্ঠকে জড় কাঠামো ধরা হয়।</p>
+<h3>নিজে যাচাই কর: জড় না অজড়?</h3>
+<div class="sort" id="sort"></div>
+<p class="small" id="sortScore"></p>
+<h3>গতির প্রকারভেদ</h3>
+<ul>
+  <li><b>রৈখিক বা সরলরৈখিক গতি:</b> সরলপথে চলা, যেমন সোজা রাস্তায় গাড়ি।</li>
+  <li><b>ঘূর্ণন গতি:</b> একটি অক্ষের চারদিকে ঘোরা, যেমন বৈদ্যুতিক পাখা।</li>
+  <li><b>বৃত্তীয় গতি:</b> বৃত্তাকার পথে চলা, যেমন সুতায় বাঁধা ঘুরন্ত পাথর।</li>
+  <li><b>পর্যাবৃত্ত গতি:</b> নির্দিষ্ট সময় পরপর একই অবস্থায় ফিরে আসা, যেমন সরল দোলক।</li>
+  <li><b>প্রাস গতি:</b> অনুভূমিকে সমবেগ আর উল্লম্বে সমত্বরণ একসাথে, যেমন ছুড়ে দেওয়া বল।</li>
+</ul>
+</section>
+
+<section class="chap" id="velocity" data-title="দূরত্ব, সরণ, দ্রুতি ও বেগ" data-n="৩.২">
+<div class="sec-head"><span class="num">৩.২</span><h2>দূরত্ব, সরণ, দ্রুতি ও বেগ<span class="en">Distance, displacement, speed and velocity</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বাড়ি থেকে 3 km পূর্বে স্কুলে গিয়ে আবার বাড়ি ফিরলে তুমি 6 km পথ চলেছ, কিন্তু শেষে আছ ঠিক শুরুর জায়গায়। প্রথমটা দূরত্ব, দ্বিতীয়টা (শূন্য) সরণ।</p>
+<div class="tw"><table class="t"><tr><th>রাশি</th><th>সংজ্ঞা</th><th>ধরন</th><th>একক</th></tr>
+<tr><td>দূরত্ব</td><td>চলার পথের মোট দৈর্ঘ্য</td><td>স্কেলার</td><td>m</td></tr>
+<tr><td>সরণ</td><td>আদি থেকে শেষ অবস্থানের সরলরৈখিক দূরত্ব, দিকসহ</td><td>ভেক্টর</td><td>m</td></tr>
+<tr><td>দ্রুতি</td><td>একক সময়ে অতিক্রান্ত দূরত্ব</td><td>স্কেলার</td><td>m s⁻¹</td></tr>
+<tr><td>বেগ</td><td>একক সময়ে সরণ, অর্থাৎ সরণের হার</td><td>ভেক্টর</td><td>m s⁻¹</td></tr></table></div>
+<h3>গড় বেগ ও তাৎক্ষণিক বেগ</h3>
+<div class="eq">\[\bar{\vec v}=\frac{\Delta\vec r}{\Delta t},\qquad \vec v=\lim_{\Delta t\to0}\frac{\Delta\vec r}{\Delta t}=\frac{d\vec r}{dt}\]</div>
+<p>গাড়ির স্পিডোমিটার যে সংখ্যা দেখায়, তা তাৎক্ষণিক দ্রুতি। অবস্থান-সময় লেখচিত্রে কোনো বিন্দুতে স্পর্শকের ঢালই সেই মুহূর্তের বেগ।</p>
+<div class="note"><b>সাবধান:</b> সমান দূরত্ব দুই বেগে গেলে গড় দ্রুতি দুই বেগের গড় নয়। সময় কম লাগে বেশি বেগের অংশে, তাই গড়টা কম বেগের দিকে হেলে থাকে: \(\bar v=\dfrac{2v_1v_2}{v_1+v_2}\)। সমান সময় ধরে চললে অবশ্য \(\bar v=\dfrac{v_1+v_2}{2}\)।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি বাস প্রথম অর্ধেক পথ 30 km/h এবং বাকি অর্ধেক পথ 60 km/h বেগে গেল। গড় দ্রুতি কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(v_1=30\) km/h, \(v_2=60\) km/h, দুই অংশের দূরত্ব সমান (প্রতিটি d)</div></div>
+<div class="row idea"><b>ধারণা</b><div>গড় দ্রুতি = মোট দূরত্ব ÷ মোট সময়। প্রথম অংশে সময় \(d/30\), দ্বিতীয় অংশে \(d/60\)।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\bar v=\dfrac{2d}{d/v_1+d/v_2}=\dfrac{2v_1v_2}{v_1+v_2}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\bar v=\dfrac{2\times30\times60}{30+60}=\dfrac{3600}{90}=40\) km/h</li></ol></div>
+<span class="ans">40 km/h (45 km/h নয়)</span></div></details>
+<details class="ex"><summary><span class="q">একটি কণার অবস্থান \(x=3t^2+2t+1\) (x মিটারে, t সেকেন্ডে)। t = 2 s এ বেগ ও ত্বরণ কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>বেগ = অবস্থানের অন্তরজ, ত্বরণ = বেগের অন্তরজ।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(v=\dfrac{dx}{dt},\ a=\dfrac{dv}{dt}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(v=\dfrac{d}{dt}(3t^2+2t+1)=6t+2\)</li><li>t = 2 s এ \(v=6(2)+2=14\) m/s</li><li>\(a=\dfrac{d}{dt}(6t+2)=6\) m/s², যা সময়ের ওপর নির্ভর করে না, তাই গতিটি সমত্বরিত</li></ol></div>
+<span class="ans">v = 14 m/s, a = 6 m/s²</span></div></details>
+</section>
+
+<section class="chap" id="acceleration" data-title="ত্বরণ" data-n="৩.৩">
+<div class="sec-head"><span class="num">৩.৩</span><h2>ত্বরণ<span class="en">Acceleration</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>ত্বরণ:</b> সময়ের সাথে বেগ পরিবর্তনের হার। \(\vec a=\dfrac{d\vec v}{dt}=\dfrac{d^2\vec r}{dt^2}\)। একক m s⁻²। বেগের মান বদলালে ত্বরণ হয়, আবার শুধু দিক বদলালেও (যেমন বৃত্তীয় গতিতে) ত্বরণ হয়।</div>
+<ul>
+  <li><b>সুষম ত্বরণ:</b> প্রতি সেকেন্ডে বেগ একই পরিমাণ বদলায়, যেমন বিনা বাধায় পড়ন্ত বস্তু (g = 9.8 m s⁻²)।</li>
+  <li><b>অসম ত্বরণ:</b> বেগ পরিবর্তনের হার সময়ের সাথে বদলায়, যেমন শহরের রাস্তায় চলা গাড়ি।</li>
+  <li><b>মন্দন:</b> বেগের মান কমতে থাকলে সেই ত্বরণকে মন্দন বলে।</li>
+</ul>
+<div class="note"><b>ঋণাত্মক ত্বরণ মানেই মন্দন নয়।</b> বেগ আর ত্বরণ একই চিহ্নের হলে বস্তু দ্রুততর হয়, বিপরীত চিহ্নের হলে ধীর হয়। ওপরের ল্যাবে u = −5 আর a = −2 দিয়ে দেখো: ত্বরণ ঋণাত্মক, তবু গাড়ি বাঁ দিকে আরও জোরে ছুটছে।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">72 km/h বেগে চলা একটি ট্রেন সুষম মন্দনে 200 m গিয়ে থামল। মন্দন ও থামতে লাগা সময় নির্ণয় কর।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(u=72\) km/h \(=72/3.6=20\) m/s, \(v=0\), \(s=200\) m</div></div>
+<div class="row idea"><b>ধারণা</b><div>সময় দেওয়া নেই, চাওয়াও হয়নি প্রথমে, তাই সময়হীন সূত্র নাও।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(v^2=u^2+2as\), \(v=u+at\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(0=20^2+2a(200)\Rightarrow a=-\dfrac{400}{400}=-1\) m/s²</li><li>\(0=20+(-1)t\Rightarrow t=20\) s</li></ol></div>
+<span class="ans">মন্দন 1 m/s², সময় 20 s</span></div></details>
+</section>
+
+<section class="chap" id="graphs" data-title="লেখচিত্রে গতি" data-n="৩.৪">
+<div class="sec-head"><span class="num">৩.৪</span><h2>লেখচিত্রে গতি<span class="en">Motion graphs</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটা লেখচিত্র থেকে তিনভাবে তথ্য বের হয়: কোন মান পড়া যাচ্ছে, ঢাল কত, আর নিচের ক্ষেত্রফল কত। শুরুর ল্যাবে স্লাইডার নেড়ে নিচের প্রতিটি কথা মিলিয়ে নাও।</p>
+<div class="tw"><table class="t"><tr><th>লেখচিত্র</th><th>ঢাল</th><th>নিচের ক্ষেত্রফল</th><th>সমত্বরণে আকার</th></tr>
+<tr><td>অবস্থান-সময় (x–t)</td><td>বেগ</td><td>(অর্থহীন)</td><td>পরাবৃত্ত</td></tr>
+<tr><td>বেগ-সময় (v–t)</td><td>ত্বরণ</td><td>সরণ</td><td>ঢালু সরলরেখা</td></tr>
+<tr><td>ত্বরণ-সময় (a–t)</td><td>(ঝাঁকুনি)</td><td>বেগের পরিবর্তন</td><td>অনুভূমিক রেখা</td></tr></table></div>
+<ul>
+  <li>x–t লেখ অনুভূমিক হলে বস্তু স্থির। সরলরেখা হলে বেগ সুষম।</li>
+  <li>v–t লেখ সময় অক্ষের নিচে গেলে সরণ ঋণাত্মক হয়। মোট দূরত্ব পেতে ক্ষেত্রফলগুলো চিহ্ন ছাড়া যোগ করতে হয়।</li>
+  <li>কোনো মুহূর্তে x–t লেখের সর্বোচ্চ বা সর্বনিম্ন বিন্দুতে বেগ শূন্য: বস্তু সেখানে দিক বদলায়।</li>
+</ul>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি গাড়ি স্থির থেকে 4 s এ 20 m/s বেগ পেল, পরের 4 s সেই বেগে চলল, তারপর 2 s এ থেমে গেল। মোট সরণ ও গড় বেগ কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>v–t লেখটি একটি ট্রাপিজিয়াম: একটি ত্রিভুজ, একটি আয়ত, আরেকটি ত্রিভুজ। ক্ষেত্রফলই সরণ।</div></div>
+<div class="row fm"><b>সূত্র</b><div>ত্রিভুজ \(=\tfrac12\times\)ভূমি\(\times\)উচ্চতা, আয়ত \(=\) দৈর্ঘ্য \(\times\) প্রস্থ</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>ত্বরণ অংশ: \(\tfrac12\times4\times20=40\) m</li><li>সমবেগ অংশ: \(4\times20=80\) m</li><li>মন্দন অংশ: \(\tfrac12\times2\times20=20\) m</li><li>মোট \(=140\) m, সময় \(=10\) s, গড় বেগ \(=140/10=14\) m/s</li></ol></div>
+<span class="ans">140 m, 14 m/s</span></div></details>
+</section>
+
+<section class="chap" id="equations" data-title="সমত্বরণে গতির সমীকরণ" data-n="৩.৫">
+<div class="sec-head"><span class="num">৩.৫</span><h2>সমত্বরণে গতির সমীকরণ<span class="en">Equations of uniformly accelerated motion</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ত্বরণ ধ্রুব থাকলে পাঁচটি রাশি (u, v, a, s, t) চারটি সমীকরণে বাঁধা। যেকোনো তিনটি জানলে বাকি দুটি বের করা যায়।</p>
+<div class="eq">\[v=u+at\qquad s=ut+\tfrac12at^2\qquad v^2=u^2+2as\qquad s=\frac{u+v}{2}\,t\]</div>
+<h3>লেখচিত্র থেকে প্রমাণ</h3>
+<svg viewBox="0 0 320 170" width="100%" style="max-width:420px;display:block;margin:6px 0" role="img" aria-label="বেগ-সময় লেখচিত্রে ট্রাপিজিয়াম">
+  <line x1="40" y1="140" x2="300" y2="140" style="stroke:var(--ink)" stroke-width="1.5"/>
+  <line x1="40" y1="140" x2="40" y2="15" style="stroke:var(--ink)" stroke-width="1.5"/>
+  <polygon points="40,140 40,100 260,100 260,140" style="fill:var(--a);fill-opacity:.15"/>
+  <polygon points="40,100 260,30 260,100" style="fill:var(--r);fill-opacity:.2"/>
+  <line x1="40" y1="100" x2="260" y2="30" style="stroke:var(--b)" stroke-width="2.5"/>
+  <line x1="260" y1="140" x2="260" y2="30" style="stroke:var(--muted)" stroke-dasharray="4 4"/>
+  <text x="18" y="104" class="lbl" style="fill:var(--a)">u</text><text x="268" y="34" class="lbl" style="fill:var(--b)">v</text>
+  <text x="254" y="158" class="lbl" style="fill:var(--ink)">t</text><text x="292" y="158" class="lbl" style="fill:var(--muted)">সময়</text>
+  <text x="120" y="126" class="lbl" style="fill:var(--a)">ut</text><text x="190" y="88" class="lbl" style="fill:var(--r)">½·t·at</text>
+  <text x="270" y="72" class="lbl" style="fill:var(--muted)">at</text>
+</svg>
+<ol>
+  <li>v–t রেখার ঢাল ত্বরণ: \(a=\dfrac{v-u}{t}\Rightarrow v=u+at\)।</li>
+  <li>নিচের ক্ষেত্রফল সরণ। নীল আয়ত \(ut\), সবুজ ত্রিভুজ \(\tfrac12\cdot t\cdot at\)। যোগ করলে \(s=ut+\tfrac12at^2\)।</li>
+  <li>প্রথম সমীকরণ থেকে \(t=\frac{v-u}{a}\) বসিয়ে দ্বিতীয়টিতে দিলে \(v^2=u^2+2as\)।</li>
+</ol>
+<h3>ক্যালকুলাস দিয়ে প্রমাণ</h3>
+<p>\(\dfrac{dv}{dt}=a\) (ধ্রুব)। দুই পাশে সমাকলন: \(\displaystyle\int_u^v dv=\int_0^t a\,dt\Rightarrow v=u+at\)। আবার \(\dfrac{dx}{dt}=u+at\), তাই \(\displaystyle s=\int_0^t(u+at)\,dt=ut+\tfrac12at^2\)।</p>
+<h3>t-তম সেকেন্ডে অতিক্রান্ত দূরত্ব</h3>
+<div class="eq">\[s_{t\text{-th}}=s(t)-s(t-1)=u+\tfrac12a(2t-1)\]</div>
+<p>স্থির অবস্থা থেকে শুরু করলে প্রথম, দ্বিতীয়, তৃতীয় সেকেন্ডের দূরত্বের অনুপাত \(1:3:5:\dots\), অর্থাৎ বিজোড় সংখ্যার অনুপাত।</p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি গাড়ি স্থির অবস্থা থেকে 2 m/s² সুষম ত্বরণে চলতে শুরু করল। 10 s পরে বেগ কত এবং এ সময়ে কত দূর যাবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>u = 0, a = 2 m/s², t = 10 s</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(v=u+at,\ s=ut+\tfrac12at^2\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(v=0+2\times10=20\) m/s</li><li>\(s=0+\tfrac12\times2\times10^2=100\) m</li></ol></div>
+<span class="ans">20 m/s, 100 m</span></div></details>
+<details class="ex"><summary><span class="q">স্থির অবস্থা থেকে 4 m/s² ত্বরণে চলা একটি বস্তু পঞ্চম সেকেন্ডে কত দূরত্ব অতিক্রম করবে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(s_{t\text{-th}}=u+\tfrac12a(2t-1)\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(s_5=0+\tfrac12\times4\times(2\times5-1)=2\times9=18\) m</li><li>যাচাই: 5 s এ মোট \(\tfrac12(4)(25)=50\) m, 4 s এ \(32\) m, পার্থক্য 18 m।</li></ol></div>
+<span class="ans">18 m</span></div></details>
+<details class="ex"><summary><span class="q">10 m/s আদিবেগ ও 2 m/s² ত্বরণে চলা বস্তু তৃতীয় সেকেন্ডে কত দূর যাবে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(s_3=10+\tfrac12\times2\times(2\times3-1)=10+5=15\) m</li></ol></div>
+<span class="ans">15 m</span></div></details>
+</section>
+
+<section class="chap" id="freefall" data-title="পড়ন্ত বস্তু" data-n="৩.৬">
+<div class="sec-head"><span class="num">৩.৬</span><h2>পড়ন্ত বস্তু<span class="en">Freely falling bodies</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বায়ুর বাধা না থাকলে ভূপৃষ্ঠের কাছে সব বস্তু একই ত্বরণে পড়ে: \(g\approx9.8\) m s⁻², ভর যা-ই হোক। বায়ুশূন্য নলে একটা পালক আর একটা পয়সা একসাথে ছাড়লে দুটো একসাথে নিচে পৌঁছায়।</p>
+<h3>গ্যালিলিওর পড়ন্ত বস্তুর সূত্র (স্থির অবস্থা থেকে, বায়ুর বাধা ছাড়া)</h3>
+<ol>
+  <li>সব বস্তু সমান সময়ে সমান দূরত্ব অতিক্রম করে।</li>
+  <li>নির্দিষ্ট সময়ে প্রাপ্ত বেগ সময়ের সমানুপাতিক: \(v\propto t\)।</li>
+  <li>অতিক্রান্ত দূরত্ব সময়ের বর্গের সমানুপাতিক: \(h\propto t^2\)।</li>
+</ol>
+<p>গতির সমীকরণে a-এর জায়গায় g আর s-এর জায়গায় h বসালেই পড়ন্ত বস্তুর সমীকরণ পাওয়া যায়। নিচের দিক ধনাত্মক ধরলে \(v=gt\), \(h=\tfrac12gt^2\), \(v^2=2gh\)।</p>
+<div class="note"><b>খাড়া ওপরে ছুড়লে</b> ওপরের দিক ধনাত্মক আর \(a=-g\)। সর্বোচ্চ বিন্দুতে বেগ শূন্য, কিন্তু ত্বরণ তখনো g, নিচের দিকে। ওঠার সময় \(u/g\), সর্বোচ্চ উচ্চতা \(u^2/2g\), আর ওঠা ও নামার সময় সমান।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">78.4 m উঁচু টাওয়ার থেকে একটি পাথর ছেড়ে দেওয়া হলো। ভূমিতে পৌঁছাতে কত সময় লাগবে এবং কত বেগে আঘাত করবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>u = 0, h = 78.4 m, g = 9.8 m/s² (নিচের দিক ধনাত্মক)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(h=\tfrac12gt^2,\ v=gt\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(t=\sqrt{2h/g}=\sqrt{2\times78.4/9.8}=\sqrt{16}=4\) s</li><li>\(v=9.8\times4=39.2\) m/s</li></ol></div>
+<span class="ans">4 s, 39.2 m/s</span></div></details>
+<details class="ex"><summary><span class="q">একটি বল 19.6 m/s বেগে খাড়া ওপরে ছোড়া হলো। সর্বোচ্চ উচ্চতা ও ফিরে আসার মোট সময় কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(H=\dfrac{u^2}{2g},\ t_{\text{মোট}}=\dfrac{2u}{g}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(H=\dfrac{19.6^2}{2\times9.8}=\dfrac{384.16}{19.6}=19.6\) m</li><li>\(t_{\text{মোট}}=\dfrac{2\times19.6}{9.8}=4\) s</li></ol></div>
+<span class="ans">19.6 m, 4 s</span></div></details>
+<details class="ex"><summary><span class="q">49 m/s বেগে খাড়া ওপরে ছোড়া বস্তু কখন 78.4 m উচ্চতায় থাকবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>বস্তুটি একবার ওঠার পথে, একবার নামার পথে ওই উচ্চতা পার হয়, তাই দুটি উত্তর।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(h=ut-\tfrac12gt^2\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(78.4=49t-4.9t^2\Rightarrow t^2-10t+16=0\)</li><li>\((t-2)(t-8)=0\Rightarrow t=2\) s অথবা \(t=8\) s</li></ol></div>
+<span class="ans">ওঠার পথে 2 s এ, নামার পথে 8 s এ</span></div></details>
+</section>
+
+<section class="chap" id="projectile" data-title="প্রাসের গতি" data-n="৩.৭">
+<div class="sec-head"><span class="num">৩.৭</span><h2>প্রাসের গতি<span class="en">Projectile motion</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ক্রিকেট বলে ছক্কা মারলে বল যে বাঁকা পথে যায়, তা আসলে দুটি সহজ গতির যোগফল: অনুভূমিকে কোনো বল নেই, তাই সমবেগ। উল্লম্বে অভিকর্ষ, তাই সমত্বরণ। দুটিকে আলাদা হিসাব করে মিলিয়ে দিলেই প্রাস।</p>
+
+<div class="lab" id="pj">
+  <div class="lab-head"><b>প্রাস সিমুলেটর</b><span class="tag">g = 9.8 m/s² · বায়ুর বাধা নেই</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="pjSvg" viewBox="0 0 420 250" role="img" aria-label="প্রাসের গতিপথ"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="pjU">নিক্ষেপ বেগ u <output id="pjUo"></output></label><input type="range" id="pjU" min="5" max="40" step="1" value="20"></div>
+      <div class="ctl"><label for="pjTh">নিক্ষেপ কোণ θ <output id="pjTho"></output></label><input type="range" id="pjTh" min="0" max="90" step="1" value="30"></div>
+      <div class="ctl"><label for="pjH">নিক্ষেপ বিন্দুর উচ্চতা h <output id="pjHo"></output></label><input type="range" id="pjH" min="0" max="40" step="1" value="0"></div>
+      <div class="btns"><button class="b" type="button" id="pjGo">▶ ছোড়ো</button><button class="b" type="button" id="pjComp" aria-pressed="false">পরিপূরক কোণও দেখাও</button><button class="b" type="button" id="pj45">θ = 45°</button></div>
+      <dl class="readout" id="pjOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ধাপে ধাপে সমাধান</h6>
+    <div class="fml small">\(u_x=u\cos\theta,\ \ u_y=u\sin\theta,\ \ x=u_xt,\ \ y=h+u_yt-\tfrac12gt^2\)</div>
+    <ol id="pjWork"></ol>
+  </div>
+</div>
+
+<h3>ভূমি থেকে θ কোণে ছুড়লে</h3>
+<div class="tw"><table class="t"><tr><th>রাশি</th><th>সূত্র</th><th>কীভাবে আসে</th></tr>
+<tr><td>উড্ডয়ন কাল</td><td>\(T=\dfrac{2u\sin\theta}{g}\)</td><td>ভূমিতে ফিরলে y = 0: \(u_yT-\tfrac12gT^2=0\)</td></tr>
+<tr><td>সর্বোচ্চ উচ্চতা</td><td>\(H=\dfrac{u^2\sin^2\theta}{2g}\)</td><td>শীর্ষে উল্লম্ব বেগ শূন্য: \(0=u_y^2-2gH\)</td></tr>
+<tr><td>অনুভূমিক পাল্লা</td><td>\(R=\dfrac{u^2\sin2\theta}{g}\)</td><td>\(R=u_xT=u\cos\theta\cdot\dfrac{2u\sin\theta}{g}\)</td></tr>
+<tr><td>সর্বোচ্চ পাল্লা</td><td>\(R_{max}=\dfrac{u^2}{g}\), θ = 45°</td><td>sin 2θ সর্বোচ্চ 1, যখন 2θ = 90°</td></tr></table></div>
+<h3>গতিপথ পরাবৃত্ত কেন</h3>
+<p>\(x=u\cos\theta\cdot t\) থেকে \(t=\dfrac{x}{u\cos\theta}\)। এটি y-এর সমীকরণে বসালে</p>
+<div class="eq">\[y=x\tan\theta-\frac{g\,x^2}{2u^2\cos^2\theta}\]</div>
+<p>এটি \(y=bx-cx^2\) আকারের, অর্থাৎ একটি পরাবৃত্ত।</p>
+<ul>
+  <li><b>শীর্ষবিন্দুতে</b> বেগ শূন্য নয়, \(u\cos\theta\) (শুধু অনুভূমিক উপাংশ থাকে)। ত্বরণ সবসময় g, নিচের দিকে।</li>
+  <li><b>পরিপূরক কোণ</b> (θ ও 90° − θ) একই বেগে একই পাল্লা দেয়, কারণ \(\sin2\theta=\sin(180^\circ-2\theta)\)। সিমুলেটরে "পরিপূরক কোণও দেখাও" চেপে দেখো।</li>
+  <li><b>অনুভূমিকভাবে ছুড়লে</b> (θ = 0, উচ্চতা h থেকে): পড়ার সময় \(t=\sqrt{2h/g}\), ঠিক ছেড়ে দেওয়া বস্তুর মতো। অনুভূমিক দূরত্ব \(ut\)।</li>
+</ul>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি বল 20 m/s বেগে অনুভূমিকের সাথে 30° কোণে ছোড়া হলো। উড্ডয়ন কাল, সর্বোচ্চ উচ্চতা ও পাল্লা নির্ণয় কর।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>u = 20 m/s, θ = 30°, g = 9.8 m/s²</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(T=\dfrac{2u\sin\theta}{g},\ H=\dfrac{u^2\sin^2\theta}{2g},\ R=\dfrac{u^2\sin2\theta}{g}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(T=\dfrac{2\times20\times0.5}{9.8}=\dfrac{20}{9.8}=2.04\) s</li><li>\(H=\dfrac{400\times0.25}{19.6}=5.10\) m</li><li>\(R=\dfrac{400\times\sin60^\circ}{9.8}=\dfrac{400\times0.866}{9.8}=35.35\) m</li></ol></div>
+<span class="ans">T = 2.04 s, H = 5.10 m, R = 35.35 m</span></div></details>
+<details class="ex"><summary><span class="q">19.6 m উঁচু ছাদ থেকে একটি বল 10 m/s বেগে অনুভূমিকভাবে ছোড়া হলো। কত দূরে এবং কত বেগে ভূমিতে পড়বে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>উল্লম্বে আদিবেগ শূন্য, তাই পড়ার সময় ছেড়ে দেওয়া বস্তুর সমান। অনুভূমিক বেগ পুরো পথে 10 m/s।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(t=\sqrt{2\times19.6/9.8}=\sqrt4=2\) s</li><li>অনুভূমিক দূরত্ব \(=10\times2=20\) m</li><li>ভূমিতে \(v_x=10,\ v_y=9.8\times2=19.6\) m/s, \(v=\sqrt{10^2+19.6^2}=22.0\) m/s</li><li>অনুভূমিকের সাথে কোণ \(\tan^{-1}(19.6/10)=63.0^\circ\), নিচের দিকে</li></ol></div>
+<span class="ans">20 m দূরে, 22.0 m/s বেগে, অনুভূমিকের নিচে 63.0° কোণে</span></div></details>
+<details class="ex"><summary><span class="q">কোন নিক্ষেপ কোণে প্রাসের অনুভূমিক পাল্লা সর্বোচ্চ উচ্চতার সমান হবে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\dfrac{u^2\sin^2\theta}{2g}=\dfrac{2u^2\sin\theta\cos\theta}{g}\)</li><li>\(\sin\theta=4\cos\theta\Rightarrow\tan\theta=4\Rightarrow\theta=75.96^\circ\)</li></ol></div>
+<span class="ans">θ = tan⁻¹ 4 ≈ 76°</span></div></details>
+<details class="ex"><summary><span class="q">একজন খেলোয়াড় সর্বোচ্চ 40 m দূরে বল ছুড়তে পারেন। তিনি কত বেগে বল ছোড়েন?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>সর্বোচ্চ পাল্লা 45° এ: \(R_{max}=u^2/g\)</li><li>\(u=\sqrt{40\times9.8}=\sqrt{392}=19.8\) m/s</li></ol></div>
+<span class="ans">19.8 m/s</span></div></details>
+</section>
+
+<section class="chap" id="circular" data-title="বৃত্তীয় গতি" data-n="৩.৮">
+<div class="sec-head"><span class="num">৩.৮</span><h2>বৃত্তীয় গতি<span class="en">Circular motion</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>নাগরদোলার আসন সমান দ্রুতিতে ঘুরলেও প্রতি মুহূর্তে তার বেগের দিক বদলায়। দিক বদলানো মানেই ত্বরণ, আর এই ত্বরণ সবসময় বৃত্তের কেন্দ্রের দিকে। নিচে ব্যাসার্ধ আর ঘূর্ণন হার বদলে দেখো তীর দুটি কীভাবে বদলায়।</p>
+
+<div class="lab" id="cm">
+  <div class="lab-head"><b>বৃত্তীয় গতি ল্যাব</b><span class="tag"><b style="color:var(--b)">v</b> স্পর্শক বরাবর · <b style="color:var(--r)">a</b> কেন্দ্রের দিকে</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="cmSvg" viewBox="0 0 300 260" role="img" aria-label="বৃত্তীয় পথে ঘুরন্ত কণা, বেগ ও কেন্দ্রমুখী ত্বরণ"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="cmR">ব্যাসার্ধ r <output id="cmRo"></output></label><input type="range" id="cmR" min="0.5" max="3" step="0.1" value="1.5"></div>
+      <div class="ctl"><label for="cmN">ঘূর্ণন হার n <output id="cmNo"></output></label><input type="range" id="cmN" min="5" max="120" step="1" value="30"></div>
+      <div class="btns"><button class="b" type="button" id="cmGo">▶ ঘোরাও</button></div>
+      <dl class="readout" id="cmOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ধাপে ধাপে সমাধান</h6>
+    <div class="fml small">\(\omega=\dfrac{2\pi n}{60},\ \ v=\omega r,\ \ a=\omega^2r=\dfrac{v^2}{r},\ \ T=\dfrac{2\pi}{\omega}\)</div>
+    <ol id="cmWork"></ol>
+  </div>
+</div>
+
+<div class="tw"><table class="t"><tr><th>রাশি</th><th>সংজ্ঞা</th><th>একক</th></tr>
+<tr><td>কৌণিক সরণ θ</td><td>কেন্দ্রে উৎপন্ন কোণ: \(\theta=\dfrac{s}{r}\)</td><td>rad</td></tr>
+<tr><td>কৌণিক বেগ ω</td><td>কৌণিক সরণের হার: \(\omega=\dfrac{d\theta}{dt}\)</td><td>rad s⁻¹</td></tr>
+<tr><td>কৌণিক ত্বরণ α</td><td>কৌণিক বেগ পরিবর্তনের হার: \(\alpha=\dfrac{d\omega}{dt}\)</td><td>rad s⁻²</td></tr>
+<tr><td>পর্যায়কাল T</td><td>একবার ঘুরতে লাগা সময়: \(T=\dfrac{2\pi}{\omega}\)</td><td>s</td></tr>
+<tr><td>কেন্দ্রমুখী ত্বরণ</td><td>\(a=\dfrac{v^2}{r}=\omega^2r\), কেন্দ্রের দিকে</td><td>m s⁻²</td></tr></table></div>
+<p><b>রৈখিক ও কৌণিক রাশির সম্পর্ক:</b> \(s=r\theta\) কে সময়ের সাপেক্ষে অন্তরীকরণ করলে \(v=r\omega\), আরেকবার করলে স্পর্শকীয় ত্বরণ \(a_t=r\alpha\)।</p>
+<p><b>কৌণিক গতির সমীকরণ</b> (α ধ্রুব হলে), রৈখিক সমীকরণের হুবহু অনুরূপ:</p>
+<div class="eq">\[\omega=\omega_0+\alpha t\qquad \theta=\omega_0t+\tfrac12\alpha t^2\qquad \omega^2=\omega_0^2+2\alpha\theta\]</div>
+<div class="note"><b>সুষম বৃত্তীয় গতিতে</b> দ্রুতি ধ্রুব, কিন্তু বেগ ধ্রুব নয় (দিক বদলায়)। কেন্দ্রমুখী ত্বরণ বেগের সাথে সবসময় লম্ব, তাই এটি দ্রুতি বাড়ায়-কমায় না, শুধু দিক ঘোরায়।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি চাকা মিনিটে 300 বার ঘোরে। কেন্দ্র থেকে 0.5 m দূরের একটি বিন্দুর রৈখিক বেগ ও কেন্দ্রমুখী ত্বরণ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\omega=\dfrac{2\pi n}{60},\ v=\omega r,\ a=\omega^2r\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\omega=\dfrac{2\pi\times300}{60}=10\pi=31.42\) rad/s</li><li>\(v=31.42\times0.5=15.71\) m/s</li><li>\(a=(10\pi)^2\times0.5=986.96\times0.5=493.48\) m/s²</li></ol></div>
+<span class="ans">15.71 m/s, 493.48 m/s²</span></div></details>
+<details class="ex"><summary><span class="q">36 km/h বেগে একটি গাড়ি 50 m ব্যাসার্ধের বাঁক ঘুরছে। কেন্দ্রমুখী ত্বরণ কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(v=36/3.6=10\) m/s</li><li>\(a=\dfrac{v^2}{r}=\dfrac{100}{50}=2\) m/s²</li></ol></div>
+<span class="ans">2 m/s²</span></div></details>
+<details class="ex"><summary><span class="q">একটি পাখা স্থির অবস্থা থেকে সুষম কৌণিক ত্বরণে 10 s এ 600 rpm বেগ পেল। এ সময়ে পাখাটি কতবার ঘুরেছে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\omega=\dfrac{2\pi\times600}{60}=20\pi=62.83\) rad/s</li><li>\(\alpha=\dfrac{\omega-0}{t}=\dfrac{62.83}{10}=6.283\) rad/s²</li><li>\(\theta=\tfrac12\alpha t^2=\tfrac12\times6.283\times100=314.16\) rad</li><li>ঘূর্ণন সংখ্যা \(=\dfrac{314.16}{2\pi}=50\)</li></ol></div>
+<span class="ans">50 বার</span></div></details>
+<details class="ex"><summary><span class="q">ঘড়ির মিনিটের কাঁটার কৌণিক বেগ কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>মিনিটের কাঁটা 3600 s এ একবার (2π rad) ঘোরে</li><li>\(\omega=\dfrac{2\pi}{3600}=1.745\times10^{-3}\) rad/s</li></ol></div>
+<span class="ans">π/1800 rad/s ≈ 1.745 × 10⁻³ rad/s</span></div></details>
+</section>
+
+<section class="chap" id="relative" data-title="আপেক্ষিক বেগ" data-n="৩.৯">
+<div class="sec-head"><span class="num">৩.৯</span><h2>আপেক্ষিক বেগ<span class="en">Relative velocity</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>আপেক্ষিক বেগ:</b> B-এর সাপেক্ষে A-এর বেগ \(\vec v_{AB}=\vec v_A-\vec v_B\), অর্থাৎ B-তে বসে থাকা পর্যবেক্ষক A-কে যে বেগে চলতে দেখেন।</div>
+<ul>
+  <li>একই দিকে চললে আপেক্ষিক বেগের মান \(v_A-v_B\): পাশাপাশি দুটি ট্রেন প্রায় স্থির মনে হয়।</li>
+  <li>বিপরীত দিকে চললে মান \(v_A+v_B\): উল্টো দিকের ট্রেন খুব দ্রুত পার হয়ে যায়।</li>
+  <li>বেগ দুটি কোণে থাকলে ভেক্টর বিয়োগ লাগে, যেমন নদী-নৌকা আর বৃষ্টি-ছাতার অঙ্ক। সেগুলো <a href="/hsc/physics/1st-paper/vector/#river">ভেক্টর অধ্যায়ের নদী পারাপার সিমুলেটরে</a> দেখো।</li>
+</ul>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">100 m ও 150 m লম্বা দুটি ট্রেন যথাক্রমে 72 km/h ও 54 km/h বেগে বিপরীত দিকে চলছে। একে অপরকে সম্পূর্ণ পার হতে কত সময় লাগবে? একই দিকে চললে কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>পুরোপুরি পার হতে আপেক্ষিক সরণ হতে হবে দুই ট্রেনের দৈর্ঘ্যের যোগফল।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>বেগ: 72 km/h = 20 m/s, 54 km/h = 15 m/s; মোট দৈর্ঘ্য 250 m</li><li>বিপরীত দিকে: আপেক্ষিক বেগ \(20+15=35\) m/s, সময় \(250/35=7.14\) s</li><li>একই দিকে: আপেক্ষিক বেগ \(20-15=5\) m/s, সময় \(250/5=50\) s</li></ol></div>
+<span class="ans">বিপরীতে 7.14 s, একই দিকে 50 s</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো, যেমন পাল্লা">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">বেগ ও ত্বরণ (ক্যালকুলাস)</div><div class="eq">\(v=\dfrac{dx}{dt},\ a=\dfrac{dv}{dt}\)</div><div class="fw">অবস্থান সময়ের ফাংশন হিসেবে দেওয়া থাকলে।</div></div>
+<div class="fitem"><div class="fn">সমত্বরণে বেগ</div><div class="eq">\(v=u+at\)</div><div class="fw">সরণ দেওয়া নেই, চাওয়াও হয়নি।</div></div>
+<div class="fitem"><div class="fn">সমত্বরণে সরণ</div><div class="eq">\(s=ut+\tfrac12at^2\)</div><div class="fw">শেষ বেগ দেওয়া নেই।</div></div>
+<div class="fitem"><div class="fn">সময়হীন সমীকরণ</div><div class="eq">\(v^2=u^2+2as\)</div><div class="fw">সময় দেওয়া নেই।</div></div>
+<div class="fitem"><div class="fn">গড় বেগ দিয়ে সরণ</div><div class="eq">\(s=\dfrac{u+v}{2}t\)</div><div class="fw">ত্বরণ দেওয়া নেই (তবে ধ্রুব)।</div></div>
+<div class="fitem"><div class="fn">t-তম সেকেন্ডের দূরত্ব</div><div class="eq">\(s_{t\text{-th}}=u+\tfrac12a(2t-1)\)</div><div class="fw">নির্দিষ্ট এক সেকেন্ডে অতিক্রান্ত পথ।</div></div>
+<div class="fitem"><div class="fn">গড় দ্রুতি (সমান দূরত্ব)</div><div class="eq">\(\bar v=\dfrac{2v_1v_2}{v_1+v_2}\)</div><div class="fw">অর্ধেক পথ এক বেগে, বাকি অর্ধেক অন্য বেগে।</div></div>
+<div class="fitem"><div class="fn">পড়ন্ত বস্তু</div><div class="eq">\(v=gt,\ h=\tfrac12gt^2,\ v^2=2gh\)</div><div class="fw">স্থির অবস্থা থেকে, বায়ুর বাধা ছাড়া।</div></div>
+<div class="fitem"><div class="fn">খাড়া ওপরে নিক্ষেপ</div><div class="eq">\(H=\dfrac{u^2}{2g},\ t_{up}=\dfrac{u}{g}\)</div><div class="fw">সর্বোচ্চ উচ্চতা ও ওঠার সময়।</div></div>
+<div class="fitem"><div class="fn">প্রাসের উড্ডয়ন কাল</div><div class="eq">\(T=\dfrac{2u\sin\theta}{g}\)</div><div class="fw">ভূমি থেকে ছুড়ে ভূমিতে ফিরলে।</div></div>
+<div class="fitem"><div class="fn">প্রাসের সর্বোচ্চ উচ্চতা</div><div class="eq">\(H=\dfrac{u^2\sin^2\theta}{2g}\)</div><div class="fw">শীর্ষে উল্লম্ব বেগ শূন্য।</div></div>
+<div class="fitem"><div class="fn">প্রাসের পাল্লা</div><div class="eq">\(R=\dfrac{u^2\sin2\theta}{g},\ R_{max}=\dfrac{u^2}{g}\)</div><div class="fw">সর্বোচ্চ পাল্লা 45° এ।</div></div>
+<div class="fitem"><div class="fn">প্রাসের গতিপথ</div><div class="eq">\(y=x\tan\theta-\dfrac{gx^2}{2u^2\cos^2\theta}\)</div><div class="fw">নির্দিষ্ট অনুভূমিক দূরত্বে উচ্চতা।</div></div>
+<div class="fitem"><div class="fn">কৌণিক বেগ</div><div class="eq">\(\omega=\dfrac{2\pi n}{60}=\dfrac{2\pi}{T}\)</div><div class="fw">n = প্রতি মিনিটে ঘূর্ণন (rpm)।</div></div>
+<div class="fitem"><div class="fn">রৈখিক ও কৌণিক বেগ</div><div class="eq">\(v=\omega r\)</div><div class="fw">r = ঘূর্ণন অক্ষ থেকে দূরত্ব।</div></div>
+<div class="fitem"><div class="fn">কেন্দ্রমুখী ত্বরণ</div><div class="eq">\(a=\dfrac{v^2}{r}=\omega^2r\)</div><div class="fw">সুষম বৃত্তীয় গতিতে, কেন্দ্রের দিকে।</div></div>
+<div class="fitem"><div class="fn">কৌণিক গতির সমীকরণ</div><div class="eq">\(\omega=\omega_0+\alpha t,\ \theta=\omega_0t+\tfrac12\alpha t^2\)</div><div class="fw">কৌণিক ত্বরণ ধ্রুব হলে।</div></div>
+<div class="fitem"><div class="fn">আপেক্ষিক বেগ</div><div class="eq">\(\vec v_{AB}=\vec v_A-\vec v_B\)</div><div class="fw">B-এর সাপেক্ষে A-এর বেগ।</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>আগে নিজে চেষ্টা কর, তারপর সমাধান খুলে মিলিয়ে নাও। (গ) প্রশ্নে হিসাব, (ঘ) প্রশ্নে হিসাবের পর সিদ্ধান্ত লিখতে হয়।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> একটি গাড়ি স্থির অবস্থা থেকে 2 m/s² সুষম ত্বরণে 10 s চলল, তারপর প্রাপ্ত বেগে 20 s চলল, এবং শেষে সুষম মন্দনে 5 s এ থেমে গেল। (গ) মোট অতিক্রান্ত দূরত্ব নির্ণয় কর। (ঘ) পুরো যাত্রায় গাড়ির গড় দ্রুতি 15 m/s-এর বেশি ছিল কি? গাণিতিকভাবে বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>তিন অংশ আলাদা হিসাব কর। প্রথম অংশের শেষ বেগই দ্বিতীয় অংশের সমবেগ।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>প্রথম অংশ: \(v=2\times10=20\) m/s, \(s_1=\tfrac12\times2\times10^2=100\) m</li><li>দ্বিতীয় অংশ: \(s_2=20\times20=400\) m</li><li>তৃতীয় অংশ: \(s_3=\dfrac{20+0}{2}\times5=50\) m</li><li>মোট \(=100+400+50=550\) m</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>মোট সময় \(=10+20+5=35\) s</li><li>গড় দ্রুতি \(=550/35=15.71\) m/s</li><li>15.71 m/s, যা 15 m/s-এর চেয়ে বেশি। তাই হ্যাঁ, গড় দ্রুতি 15 m/s-এর বেশি ছিল।</li></ol></div>
+<span class="ans">(গ) 550 m (ঘ) হ্যাঁ, 15.71 m/s</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> 24.5 m উঁচু ছাদ থেকে একটি বল 19.6 m/s বেগে খাড়া ওপরে ছোড়া হলো। পরে বলটি ছাদের পাশ দিয়ে ভূমিতে পড়ল। (গ) ভূমি থেকে বলটির সর্বোচ্চ উচ্চতা নির্ণয় কর। (ঘ) "বলটি নিক্ষেপ বেগের দ্বিগুণ বেগে ভূমিতে আঘাত করে।" উক্তিটির যথার্থতা যাচাই কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>ছাদ থেকে ওঠে \(H=\dfrac{19.6^2}{2\times9.8}=19.6\) m</li><li>ভূমি থেকে \(=24.5+19.6=44.1\) m</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>সর্বোচ্চ বিন্দু থেকে স্থির অবস্থায় 44.1 m পড়ে: \(v=\sqrt{2\times9.8\times44.1}=\sqrt{864.36}=29.4\) m/s</li><li>নিক্ষেপ বেগের দ্বিগুণ \(=39.2\) m/s, কিন্তু আঘাতের বেগ 29.4 m/s, যা নিক্ষেপ বেগের 1.5 গুণ</li><li>তাই উক্তিটি যথার্থ নয়। (মোট সময়: ওঠা 2 s + পড়া \(\sqrt{2\times44.1/9.8}=3\) s = 5 s)</li></ol></div>
+<span class="ans">(গ) 44.1 m (ঘ) যথার্থ নয়, আঘাতের বেগ 29.4 m/s = 1.5u</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> একজন ফুটবলার গোলপোস্ট থেকে 36 m দূর থেকে বলে 20 m/s বেগে অনুভূমিকের সাথে 45° কোণে কিক করলেন। গোলপোস্টের ক্রসবারের উচ্চতা 2.44 m। (গ) বলটির সর্বোচ্চ উচ্চতা নির্ণয় কর। (ঘ) বলটি কি গোলে ঢুকবে? গাণিতিক যুক্তি দাও।</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(H=\dfrac{u^2\sin^2\theta}{2g}\), \(y=x\tan\theta-\dfrac{gx^2}{2u^2\cos^2\theta}\)</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(H=\dfrac{400\times0.5}{19.6}=10.20\) m</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>x = 36 m এ: \(y=36\times1-\dfrac{9.8\times36^2}{2\times400\times0.5}=36-\dfrac{12700.8}{400}=36-31.75=4.25\) m</li><li>গোলপোস্টের কাছে বল 4.25 m উঁচুতে, ক্রসবার 2.44 m। তাই বল ক্রসবারের ওপর দিয়ে চলে যাবে, গোল হবে না।</li><li>(পাল্লা \(R=400/9.8=40.82\) m, তাই বল পোস্টের পেছনে পড়ে।)</li></ol></div>
+<span class="ans">(গ) 10.20 m (ঘ) না, পোস্টের কাছে বল 4.25 m উঁচুতে থাকে</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> 0.5 m লম্বা সুতার মাথায় একটি পাথর বেঁধে ভূমি থেকে 1.8 m উঁচুতে অনুভূমিক বৃত্তে প্রতি সেকেন্ডে 2 বার ঘোরানো হচ্ছে। হঠাৎ সুতা ছিঁড়ে গেল। (গ) পাথরের কেন্দ্রমুখী ত্বরণ নির্ণয় কর। (ঘ) সুতা ছেঁড়ার বিন্দু থেকে অনুভূমিকভাবে 3 m দূরে রাখা ঝুড়ির ভেতরে কি পাথরটি পড়তে পারে? বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>সুতা ছিঁড়লে পাথর স্পর্শক বরাবর অনুভূমিক বেগ \(v=\omega r\) নিয়ে ছুটে যায়, অর্থাৎ অনুভূমিক প্রাস।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(\omega=2\pi f=2\pi\times2=4\pi=12.57\) rad/s</li><li>\(a=\omega^2r=(4\pi)^2\times0.5=157.91\times0.5=78.96\) m/s²</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(v=\omega r=12.57\times0.5=6.28\) m/s, অনুভূমিক</li><li>পড়ার সময় \(t=\sqrt{2\times1.8/9.8}=0.606\) s</li><li>অনুভূমিক দূরত্ব \(=6.28\times0.606=3.81\) m</li><li>পাথর 3.81 m দূরে পড়ে, ঝুড়ি 3 m এ। তাই পাথর ঝুড়ি পেরিয়ে যাবে; ঝুড়িতে ফেলতে হলে ঘূর্ণন হার কমাতে হবে।</li></ol></div>
+<span class="ans">(গ) 78.96 m/s² (ঘ) না, পাথর 3.81 m দূরে পড়ে</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৫.</b> একটি চোরের গাড়ি 72 km/h সমবেগে একটি পুলিশ গাড়িকে পার হলো। ঠিক সেই মুহূর্তে পুলিশ গাড়ি স্থির অবস্থা থেকে 4 m/s² ত্বরণে পিছু নিল। (গ) পুলিশ গাড়ির বেগের কোনো সীমা না থাকলে কত সময় পরে চোরকে ধরবে? (ঘ) পুলিশ গাড়ির সর্বোচ্চ বেগ 108 km/h হলে চোর 250 m দূরের সীমান্ত পার হওয়ার আগে পুলিশ তাকে ধরতে পারবে কি?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ধরার মুহূর্তে দুই গাড়ির সরণ সমান। চোরের বেগ 72 km/h = 20 m/s, পুলিশের সর্বোচ্চ বেগ 108 km/h = 30 m/s।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(20t=\tfrac12\times4\times t^2\Rightarrow t=10\) s (t = 0 বাদ)</li><li>তখন দুজনেই \(20\times10=200\) m দূরে</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>পুলিশ 30 m/s বেগে পৌঁছায় \(30/4=7.5\) s এ, ততক্ষণে যায় \(\tfrac12\times4\times7.5^2=112.5\) m</li><li>এরপর পুলিশের সরণ \(112.5+30(t-7.5)=30t-112.5\)</li><li>ধরার শর্ত: \(30t-112.5=20t\Rightarrow t=11.25\) s, তখন সরণ \(20\times11.25=225\) m</li><li>225 m, যা 250 m-এর চেয়ে কম। তাই সীমান্তের 25 m আগেই পুলিশ চোরকে ধরবে।</li></ol></div>
+<span class="ans">(গ) 10 s (ঘ) হ্যাঁ, 11.25 s এ, 225 m দূরে</span></div></details>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল আর কেন, তা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/physics/1st-paper/">← প্রথম পত্রের সব অধ্যায়</a> · <a href="/">Scholar হোম</a></p>
+<p>এই অধ্যায়টি স্বয়ংক্রিয়ভাবে প্রকাশিত; সাপ্তাহিক পর্যালোচনার পর যাচাই করা হবে। কোনো ভুল চোখে পড়লে জানাও। g = 9.8 m s⁻² ধরা হয়েছে, বায়ুর বাধা উপেক্ষিত।</p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/chapter.js"></script>
+<script src="/assets/js/lib/kinematics.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, p, el, arrow, text, readout, work, bindRange, deg, typeset } = Scholar;
+  const K = Kinematics;
+  const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- motion lab ---------- */
+  const mlSvg = $('#mlSvg');
+  const X0 = 44, X1 = 404, TMAX = 10;
+  const tx = t => X0 + (t / TMAX) * (X1 - X0);
+  let mlAnim = null;
+  const range = vals => {
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
+    const pad = (hi - lo) * 0.08; return [lo - pad, hi + pad];
+  };
+  function panel(top, bot, lo, hi, label, unit) {
+    const y = v => bot - ((v - lo) / (hi - lo)) * (bot - top);
+    el('rect', { x: X0, y: top, width: X1 - X0, height: bot - top, style: 'fill:none;stroke:var(--grid-strong)' }, mlSvg);
+    const y0 = y(0);
+    if (y0 >= top && y0 <= bot) el('line', { x1: X0, y1: y0, x2: X1, y2: y0, style: 'stroke:var(--ink)', 'stroke-width': 1.2 }, mlSvg);
+    for (let t = 0; t <= TMAX; t += 2) text(mlSvg, tx(t) - 4, bot + 13, bn(t), '--muted', { 'font-size': 11 });
+    text(mlSvg, 4, top + 12, label, '--ink');
+    text(mlSvg, 4, top + 26, unit, '--muted', { 'font-size': 11 });
+    text(mlSvg, 4, bot - 2, fmt(lo, 0), '--muted', { 'font-size': 10 });
+    text(mlSvg, 4, top + 40, fmt(hi, 0), '--muted', { 'font-size': 10 });
+    return y;
+  }
+  function mlDraw() {
+    const u = +$('#mlU').value, a = +$('#mlA').value, t = +$('#mlT').value;
+    const r = K.uniform(u, a, t);
+    mlSvg.innerHTML = '';
+    // track with the car
+    const xs = []; for (let i = 0; i <= 50; i++) xs.push(K.uniform(u, a, (i / 50) * TMAX).s);
+    const [xlo, xhi] = range([0, ...xs]);
+    const px = x => X0 + ((x - xlo) / (xhi - xlo)) * (X1 - X0);
+    el('line', { x1: X0, y1: 40, x2: X1, y2: 40, style: 'stroke:var(--ink)', 'stroke-width': 2 }, mlSvg);
+    el('line', { x1: px(0), y1: 30, x2: px(0), y2: 46, style: 'stroke:var(--muted)', 'stroke-dasharray': '3 3' }, mlSvg);
+    text(mlSvg, px(0) - 12, 58, 'শুরু', '--muted', { 'font-size': 11 });
+    const cx = px(r.s);
+    el('rect', { x: cx - 13, y: 22, width: 26, height: 14, rx: 4, style: 'fill:var(--a)' }, mlSvg);
+    el('circle', { cx: cx - 7, cy: 37, r: 3.5, style: 'fill:var(--ink)' }, mlSvg);
+    el('circle', { cx: cx + 7, cy: 37, r: 3.5, style: 'fill:var(--ink)' }, mlSvg);
+    if (Math.abs(r.v) > 0.05) arrow(mlSvg, cx, 14, cx + Math.sign(r.v) * Math.min(60, 8 + Math.abs(r.v) * 2.5), 14, '--b', 'hB');
+    // v–t
+    const vEnd = u + a * TMAX;
+    const [vlo, vhi] = range([0, u, vEnd]);
+    const yv = panel(80, 200, vlo, vhi, 'v', 'm/s');
+    el('polygon', { points: [[tx(0), yv(0)], [tx(0), yv(u)], [tx(t), yv(r.v)], [tx(t), yv(0)]].map(q => q.join(',')).join(' '), style: 'fill:var(--r);fill-opacity:.22' }, mlSvg);
+    el('line', { x1: tx(0), y1: yv(u), x2: tx(TMAX), y2: yv(vEnd), style: 'stroke:var(--b)', 'stroke-width': 2.4 }, mlSvg);
+    el('line', { x1: tx(t), y1: 80, x2: tx(t), y2: 200, style: 'stroke:var(--muted)', 'stroke-dasharray': '3 3' }, mlSvg);
+    el('circle', { cx: tx(t), cy: yv(r.v), r: 4, style: 'fill:var(--b)' }, mlSvg);
+    // x–t
+    const yx = panel(228, 348, xlo, xhi, 'x', 'm');
+    const pts = xs.map((x, i) => tx((i / 50) * TMAX) + ',' + yx(x)).join(' ');
+    el('polyline', { points: pts, style: 'fill:none;stroke:var(--a)', 'stroke-width': 2.4 }, mlSvg);
+    el('line', { x1: tx(t), y1: 228, x2: tx(t), y2: 348, style: 'stroke:var(--muted)', 'stroke-dasharray': '3 3' }, mlSvg);
+    el('circle', { cx: tx(t), cy: yx(r.s), r: 4, style: 'fill:var(--a)' }, mlSvg);
+    text(mlSvg, X1 - 34, 242, 't (s)', '--muted', { 'font-size': 11 });
+
+    readout($('#mlOut'), [
+      ['বেগ v', fmt(r.v) + ' m/s'],
+      ['সরণ s', fmt(r.s) + ' m'],
+      ['অতিক্রান্ত দূরত্ব', fmt(r.distance) + ' m'],
+      ['গড় বেগ', t > 0 ? fmt(r.s / t) + ' m/s' : '—']
+    ]);
+    const steps = [
+      ['বেগ: আদিবেগের সাথে প্রতি সেকেন্ডে a যোগ হয়', 'v = u + at = ' + p(u) + ' + ' + p(a) + ' × ' + fmt(t) + ' = ' + fmt(r.v) + ' m/s'],
+      ['সরণ: v–t লেখের নিচের ক্ষেত্রফল', 's = ut + ½at² = ' + p(u) + ' × ' + fmt(t) + ' + ½ × ' + p(a) + ' × ' + fmt(t) + '² = ' + fmt(r.s) + ' m']
+    ];
+    if (Math.abs(r.distance - Math.abs(r.s)) > 1e-6) {
+      const tr = -u / a;
+      steps.push(['t = −u/a = ' + fmt(tr) + ' s এ বেগ শূন্য হয়ে গাড়ি উল্টো দিকে চলেছে, তাই দূরত্ব সরণের চেয়ে বেশি', 'দূরত্ব = |s(' + fmt(tr) + ')| + |s(' + fmt(t) + ') − s(' + fmt(tr) + ')| = ' + fmt(r.distance) + ' m']);
+    }
+    if (Math.abs(a) > 0 && Math.abs(r.v) > 1e-9) steps.push(r.v * a < 0
+      ? ['এই মুহূর্তে v আর a বিপরীত চিহ্নের, তাই গাড়ি ধীর হচ্ছে (মন্দন)', '']
+      : ['এই মুহূর্তে v আর a একই চিহ্নের, তাই গাড়ি দ্রুততর হচ্ছে', '']);
+    work($('#mlWork'), steps);
+  }
+  const mlStop = () => { if (mlAnim) cancelAnimationFrame(mlAnim); mlAnim = null; $('#mlGo').textContent = '▶ চালাও'; };
+  const mlU = bindRange('mlU', ' m/s', () => { mlStop(); mlDraw(); });
+  const mlA = bindRange('mlA', ' m/s²', () => { mlStop(); mlDraw(); });
+  const mlT = bindRange('mlT', ' s', mlDraw);
+  $('#mlGo').addEventListener('click', () => {
+    if (mlAnim) { mlStop(); return; }
+    $('#mlGo').textContent = '❚❚ থামাও';
+    const t0 = performance.now(), dur = reduceMotion ? 0 : 5000;
+    const step = now => {
+      const q = dur ? Math.min(1, (now - t0) / dur) : 1;
+      $('#mlT').value = (q * TMAX).toFixed(1); mlT.upd();
+      if (q < 1) mlAnim = requestAnimationFrame(step); else mlStop();
+    };
+    mlAnim = requestAnimationFrame(step);
+  });
+  $('#mlBrake').addEventListener('click', () => { mlStop(); $('#mlU').value = 20; $('#mlA').value = -4; $('#mlT').value = 5; mlU.upd(); mlA.upd(); mlT.upd(); });
+  mlU.upd(); mlA.upd(); mlT.upd();
+
+  /* ---------- projectile ---------- */
+  const pjSvg = $('#pjSvg');
+  let pjComp = false, pjAnim = null, pjT = null;
+  function pjDraw() {
+    const u = +$('#pjU').value, th = +$('#pjTh').value, h0 = +$('#pjH').value;
+    const P = K.projectile(u, th, h0);
+    const C = pjComp ? K.projectile(u, 90 - th, h0) : null;
+    const W = Math.max(P.R, C ? C.R : 0, 5), Hh = Math.max(P.H, C ? C.H : 0, 5);
+    const sc = Math.min(360 / W, 200 / Hh);
+    const OX = 34, GY = 228;
+    const X = x => OX + x * sc, Y = y => GY - y * sc;
+    pjSvg.innerHTML = '';
+    el('line', { x1: 0, y1: GY, x2: 420, y2: GY, style: 'stroke:var(--ink)', 'stroke-width': 2 }, pjSvg);
+    if (h0 > 0) {
+      el('rect', { x: OX - 14, y: Y(h0), width: 14, height: h0 * sc, style: 'fill:var(--grid-strong)' }, pjSvg);
+      text(pjSvg, 2, Y(h0 / 2), 'h', '--muted');
+    }
+    const path = Q => { const pts = []; for (let i = 0; i <= 80; i++) { const s = K.projectileAt(u, Q, (i / 80) * K.projectile(u, Q, h0).T, h0); pts.push(X(s.x) + ',' + Y(s.y)); } return pts.join(' '); };
+    if (C) el('polyline', { points: path(90 - th), style: 'fill:none;stroke:var(--c)', 'stroke-width': 2, 'stroke-dasharray': '6 4' }, pjSvg);
+    el('polyline', { points: path(th), style: 'fill:none;stroke:var(--a)', 'stroke-width': 2.4 }, pjSvg);
+    // highest point and landing
+    const top = K.projectileAt(u, th, P.tTop, h0);
+    el('line', { x1: X(top.x), y1: Y(top.y), x2: X(top.x), y2: GY, style: 'stroke:var(--muted)', 'stroke-dasharray': '3 4' }, pjSvg);
+    text(pjSvg, Math.min(X(top.x) + 4, 340), (Y(top.y) + GY) / 2, 'H = ' + fmt(P.H) + ' m', '--muted', { 'font-size': 11 });
+    el('circle', { cx: X(P.R), cy: GY, r: 3.5, style: 'fill:var(--a)' }, pjSvg);
+    text(pjSvg, Math.max(4, Math.min(X(P.R) - 30, 330)), GY + 16, 'R = ' + fmt(P.R) + ' m', '--a', { 'font-size': 11 });
+    // ball with velocity components
+    const tb = pjT == null ? P.tTop : pjT;
+    const b = K.projectileAt(u, th, tb, h0);
+    const k = 2.2, bx = X(b.x), by = Y(b.y);
+    if (Math.abs(b.vx) > 0.2) arrow(pjSvg, bx, by, bx + b.vx * k, by, '--r', 'hR');
+    if (Math.abs(b.vy) > 0.2) arrow(pjSvg, bx, by, bx, by - b.vy * k, '--b', 'hB');
+    el('circle', { cx: bx, cy: by, r: 6, style: 'fill:var(--ink)' }, pjSvg);
+    if (C) text(pjSvg, 250, 18, (90 - th) + '° এর পথ (ড্যাশ)', '--c', { 'font-size': 11 });
+
+    readout($('#pjOut'), [
+      ['উড্ডয়ন কাল T', fmt(P.T) + ' s'],
+      ['সর্বোচ্চ উচ্চতা (ভূমি থেকে)', fmt(P.H) + ' m'],
+      ['অনুভূমিক পাল্লা R', fmt(P.R) + ' m'],
+      ['ভূমিতে বেগ', fmt(P.vLand) + ' m/s, নিচে ' + fmt(P.landAngleDeg, 1) + '°'],
+      ['বলের বেগ (এই মুহূর্তে)', 'vₓ = ' + fmt(b.vx) + ', v_y = ' + fmt(b.vy) + ' m/s']
+    ]);
+    const steps = [['বেগকে উপাংশে ভাগ কর', 'uₓ = ' + fmt(u) + ' × cos ' + th + '° = ' + fmt(P.ux) + ' m/s,  u_y = ' + fmt(u) + ' × sin ' + th + '° = ' + fmt(P.uy) + ' m/s']];
+    if (h0 === 0) {
+      steps.push(['উড্ডয়ন কাল: y = 0 হলে', 'T = 2u_y / g = 2 × ' + fmt(P.uy) + ' / 9.8 = ' + fmt(P.T) + ' s']);
+      steps.push(['সর্বোচ্চ উচ্চতা: শীর্ষে উল্লম্ব বেগ শূন্য', 'H = u_y² / 2g = ' + fmt(P.uy) + '² / 19.6 = ' + fmt(P.H) + ' m']);
+      steps.push(['পাল্লা: অনুভূমিক বেগ × সময়', 'R = uₓ × T = ' + fmt(P.ux) + ' × ' + fmt(P.T) + ' = ' + fmt(P.R) + ' m']);
+      if (th > 0 && th < 90 && th !== 45) steps.push(['পরিপূরক কোণ ' + (90 - th) + '° এও পাল্লা একই, কারণ sin ' + (2 * th) + '° = sin ' + (180 - 2 * th) + '°', '']);
+    } else {
+      steps.push(['h উঁচু থেকে: ভূমিতে y = 0, অর্থাৎ 0 = h + u_yT − ½gT²; ধনাত্মক মূল নাও', 'T = (u_y + √(u_y² + 2gh)) / g = (' + fmt(P.uy) + ' + √(' + fmt(P.uy) + '² + 2 × 9.8 × ' + fmt(h0) + ')) / 9.8 = ' + fmt(P.T) + ' s']);
+      steps.push(['সর্বোচ্চ উচ্চতা = নিক্ষেপ বিন্দুর উচ্চতা + u_y²/2g', 'H = ' + fmt(h0) + ' + ' + fmt(P.uy) + '² / 19.6 = ' + fmt(P.H) + ' m']);
+      steps.push(['অনুভূমিক দূরত্ব', 'R = uₓ × T = ' + fmt(P.ux) + ' × ' + fmt(P.T) + ' = ' + fmt(P.R) + ' m']);
+    }
+    if (th === 90) steps.push(['θ = 90°: খাড়া ওপরে ছোড়া, তাই পাল্লা শূন্য', '']);
+    work($('#pjWork'), steps);
+  }
+  const pjStop = () => { if (pjAnim) cancelAnimationFrame(pjAnim); pjAnim = null; };
+  const pjU = bindRange('pjU', ' m/s', () => { pjStop(); pjT = null; pjDraw(); });
+  const pjTh = bindRange('pjTh', '°', () => { pjStop(); pjT = null; pjDraw(); });
+  const pjH = bindRange('pjH', ' m', () => { pjStop(); pjT = null; pjDraw(); });
+  $('#pjGo').addEventListener('click', () => {
+    pjStop();
+    const P = K.projectile(+$('#pjU').value, +$('#pjTh').value, +$('#pjH').value);
+    if (reduceMotion) { pjT = P.T; pjDraw(); return; }
+    const dur = Math.min(3200, Math.max(1200, P.T * 500)), t0 = performance.now();
+    const step = now => { const q = Math.min(1, (now - t0) / dur); pjT = q * P.T; pjDraw(); if (q < 1) pjAnim = requestAnimationFrame(step); else pjAnim = null; };
+    pjAnim = requestAnimationFrame(step);
+  });
+  $('#pjComp').addEventListener('click', e => { pjComp = !pjComp; e.currentTarget.classList.toggle('on', pjComp); e.currentTarget.setAttribute('aria-pressed', pjComp); pjDraw(); });
+  $('#pj45').addEventListener('click', () => { pjStop(); pjT = null; $('#pjTh').value = 45; $('#pjH').value = 0; pjTh.upd(); pjH.upd(); });
+  pjU.upd(); pjTh.upd(); pjH.upd();
+
+  /* ---------- circular motion ---------- */
+  const cmSvg = $('#cmSvg');
+  let phi = Math.PI / 6, cmAnim = null, last = 0;
+  function cmDraw() {
+    const r = +$('#cmR').value, n = +$('#cmN').value;
+    const w = K.rpmToOmega(n), c = K.circular(r, w);
+    const CX = 150, CY = 130, R = (r / 3) * 105;
+    cmSvg.innerHTML = '';
+    el('circle', { cx: CX, cy: CY, r: R, style: 'fill:none;stroke:var(--grid-strong)', 'stroke-width': 2, 'stroke-dasharray': '4 4' }, cmSvg);
+    el('circle', { cx: CX, cy: CY, r: 3, style: 'fill:var(--ink)' }, cmSvg);
+    const px = CX + R * Math.cos(phi), py = CY - R * Math.sin(phi);
+    el('line', { x1: CX, y1: CY, x2: px, y2: py, style: 'stroke:var(--muted)', 'stroke-width': 1.2 }, cmSvg);
+    text(cmSvg, (CX + px) / 2 + 4, (CY + py) / 2 - 4, 'r', '--muted');
+    // v along the tangent (counter-clockwise), a towards the centre
+    const vLen = 18 + 62 * Math.min(1, c.v / 38), aLen = Math.min(R - 6, 14 + 60 * Math.sqrt(Math.min(1, c.a / 480)));
+    arrow(cmSvg, px, py, px - vLen * Math.sin(phi), py - vLen * Math.cos(phi), '--b', 'hB');
+    arrow(cmSvg, px, py, px - aLen * Math.cos(phi), py + aLen * Math.sin(phi), '--r', 'hR');
+    el('circle', { cx: px, cy: py, r: 7, style: 'fill:var(--a)' }, cmSvg);
+    text(cmSvg, px - vLen * Math.sin(phi) + 4, py - vLen * Math.cos(phi) - 4, 'v', '--b');
+    readout($('#cmOut'), [
+      ['কৌণিক বেগ ω', fmt(w) + ' rad/s'],
+      ['রৈখিক বেগ v', fmt(c.v) + ' m/s'],
+      ['কেন্দ্রমুখী ত্বরণ a', fmt(c.a) + ' m/s²'],
+      ['পর্যায়কাল T', fmt(c.T, 3) + ' s'],
+      ['কম্পাঙ্ক f', fmt(c.f, 3) + ' Hz']
+    ]);
+  }
+  function cmWork() {
+    const r = +$('#cmR').value, n = +$('#cmN').value;
+    const w = K.rpmToOmega(n), c = K.circular(r, w);
+    work($('#cmWork'), [
+      ['rpm থেকে কৌণিক বেগ', 'ω = 2πn / 60 = 2π × ' + fmt(n, 0) + ' / 60 = ' + fmt(w) + ' rad/s'],
+      ['রৈখিক বেগ', 'v = ωr = ' + fmt(w) + ' × ' + fmt(r) + ' = ' + fmt(c.v) + ' m/s'],
+      ['কেন্দ্রমুখী ত্বরণ', 'a = ω²r = ' + fmt(w) + '² × ' + fmt(r) + ' = ' + fmt(c.a) + ' m/s²'],
+      ['পর্যায়কাল', 'T = 2π / ω = ' + fmt(c.T, 3) + ' s'],
+      ['r দ্বিগুণ করলে v ও a দুটোই দ্বিগুণ হয়; n দ্বিগুণ করলে v দ্বিগুণ, কিন্তু a চার গুণ', '']
+    ]);
+  }
+  const cmUpd = () => { cmDraw(); cmWork(); };
+  const cmR = bindRange('cmR', ' m', cmUpd);
+  const cmN = bindRange('cmN', ' rpm', cmUpd);
+  $('#cmGo').addEventListener('click', e => {
+    if (cmAnim) { cancelAnimationFrame(cmAnim); cmAnim = null; e.currentTarget.textContent = '▶ ঘোরাও'; return; }
+    e.currentTarget.textContent = '❚❚ থামাও'; last = performance.now();
+    const step = now => {
+      phi += K.rpmToOmega(+$('#cmN').value) * Math.min(0.05, (now - last) / 1000); last = now;
+      cmDraw(); cmAnim = requestAnimationFrame(step);
+    };
+    cmAnim = requestAnimationFrame(step);
+  });
+  cmR.upd(); cmN.upd();
+
+  /* ---------- sort game: inertial or not ---------- */
+  Scholar.sortGame($('#sort'), $('#sortScore'), [
+    ['সমবেগে সোজা লাইনে চলা ট্রেন', 'i', 'ত্বরণ নেই, তাই জড় কাঠামো।'],
+    ['ব্রেক কষে থামতে থাকা বাস', 'n', 'বেগ কমছে, অর্থাৎ ত্বরণ আছে; যাত্রীরা সামনে ঝুঁকে পড়ে।'],
+    ['ঘুরন্ত নাগরদোলা', 'n', 'দিক প্রতিনিয়ত বদলায়, কেন্দ্রমুখী ত্বরণ আছে।'],
+    ['সমবেগে সোজা উড়ন্ত বিমান', 'i', 'বেগের মান ও দিক দুটোই স্থির।'],
+    ['বাঁক নেওয়া গাড়ি', 'n', 'দ্রুতি সমান থাকলেও দিক বদলাচ্ছে, তাই ত্বরণ আছে।'],
+    ['টেবিলে স্থির রাখা বই (ভূপৃষ্ঠ)', 'i', 'দৈনন্দিন হিসাবে ভূপৃষ্ঠকে জড় কাঠামো ধরা হয়।'],
+    ['ছাড়ার মুহূর্তে গতি বাড়াতে থাকা লিফট', 'n', 'ওপরের দিকে ত্বরণ আছে, তাই নিজেকে ভারী মনে হয়।']
+  ], [['i', 'জড়'], ['n', 'অজড়']]);
+
+  /* ---------- MCQ ---------- */
+  const R = String.raw;
+  const Q = [
+    ['সুষম ত্বরণে চলমান বস্তুর বেগ-সময় লেখচিত্র কেমন?', ['অনুভূমিক সরলরেখা', 'ঢালু সরলরেখা', 'পরাবৃত্ত', 'বৃত্ত'], 1, R`\(v=u+at\) সময়ের একঘাত সমীকরণ, তাই লেখ সরলরেখা; ঢাল = a। পরাবৃত্ত হয় অবস্থান-সময় লেখ।`],
+    ['বেগ-সময় লেখচিত্রের নিচের ক্ষেত্রফল কী নির্দেশ করে?', ['ত্বরণ', 'সরণ', 'বল', 'ভরবেগ'], 1, R`ক্ষেত্রফল = বেগ × সময় = সরণ। ঢাল নির্দেশ করে ত্বরণ।`],
+    ['স্থির অবস্থা থেকে সমত্বরণে চলা বস্তু ১ম, ২য় ও ৩য় সেকেন্ডে যে দূরত্ব যায় তাদের অনুপাত—', ['1 : 2 : 3', '1 : 4 : 9', '1 : 3 : 5', '1 : 1 : 1'], 2, R`\(s_{t\text{-th}}=\tfrac12a(2t-1)\): t = 1, 2, 3 বসালে \(\tfrac a2,\tfrac{3a}2,\tfrac{5a}2\)। 1 : 4 : 9 হলো মোট দূরত্বের অনুপাত।`],
+    ['72 km/h বেগকে m/s এককে প্রকাশ করলে—', ['20', '72', '7.2', '36'], 0, R`\(72\times\frac{1000}{3600}=72/3.6=20\) m/s।`],
+    ['19.6 m/s বেগে খাড়া ওপরে ছোড়া বস্তুর সর্বোচ্চ উচ্চতায় উঠতে সময় লাগে—', ['1 s', '2 s', '4 s', '9.8 s'], 1, R`শীর্ষে v = 0: \(0=19.6-9.8t\Rightarrow t=2\) s। 4 s হলো ফিরে আসার মোট সময়।`],
+    ['খাড়া ওপরে ছোড়া বস্তুর সর্বোচ্চ উচ্চতায়—', ['বেগ ও ত্বরণ দুটোই শূন্য', 'বেগ শূন্য, ত্বরণ g', 'বেগ সর্বোচ্চ, ত্বরণ শূন্য', 'বেগ ও ত্বরণ দুটোই সর্বোচ্চ'], 1, 'শীর্ষে মুহূর্তের জন্য বেগ শূন্য, কিন্তু অভিকর্ষ তখনো কাজ করছে, তাই ত্বরণ g, নিচের দিকে। ত্বরণ শূন্য হলে বস্তু আর নামত না।'],
+    ['ভূমি থেকে ছোড়া প্রাসের সর্বোচ্চ পাল্লার জন্য নিক্ষেপ কোণ—', ['30°', '45°', '60°', '90°'], 1, R`\(R=\dfrac{u^2\sin2\theta}{g}\); sin 2θ সর্বোচ্চ 1 যখন 2θ = 90°, অর্থাৎ θ = 45°।`],
+    ['প্রাসের সর্বোচ্চ উচ্চতায় বেগ—', ['শূন্য', R`\(u\cos\theta\)`, R`\(u\sin\theta\)`, 'u'], 1, R`শীর্ষে উল্লম্ব উপাংশ শূন্য, কিন্তু অনুভূমিক উপাংশ \(u\cos\theta\) পুরো পথে অপরিবর্তিত।`],
+    ['বায়ুর বাধা উপেক্ষা করলে প্রাসের গতিপথ—', ['সরলরেখা', 'বৃত্ত', 'পরাবৃত্ত', 'উপবৃত্ত'], 2, R`\(y=x\tan\theta-\dfrac{gx^2}{2u^2\cos^2\theta}\) সমীকরণটি \(y=bx-cx^2\) আকারের, অর্থাৎ পরাবৃত্ত।`],
+    ['একই বেগে 30° কোণে ছুড়লে যে পাল্লা, আর কোন কোণে ছুড়লে একই পাল্লা পাওয়া যাবে?', ['45°', '60°', '90°', '120°'], 1, R`পরিপূরক কোণে পাল্লা সমান: \(\sin60^\circ=\sin120^\circ\), তাই 30° ও 60°।`],
+    ['প্রাসের অনুভূমিক পাল্লা সর্বোচ্চ উচ্চতার সমান হলে tan θ = ?', ['1', '2', '4', '1/4'], 2, R`\(\dfrac{u^2\sin^2\theta}{2g}=\dfrac{2u^2\sin\theta\cos\theta}{g}\Rightarrow\tan\theta=4\)।`],
+    ['সুষম বৃত্তীয় গতিতে কোনটি ধ্রুব থাকে?', ['বেগ', 'ত্বরণ', 'দ্রুতি', 'ভরবেগ'], 2, 'দ্রুতি (বেগের মান) ধ্রুব; কিন্তু বেগ, ত্বরণ ও ভরবেগের দিক প্রতি মুহূর্তে বদলায়, তাই সেগুলো ধ্রুব নয়।'],
+    ['কেন্দ্রমুখী ত্বরণের রাশিমালা কোনটি?', [R`\(\omega r\)`, R`\(v/r\)`, R`\(v^2/r\)`, R`\(vr^2\)`], 2, R`\(a=\dfrac{v^2}{r}=\omega^2r\)। \(\omega r\) হলো রৈখিক বেগ।`],
+    ['ঘড়ির মিনিটের কাঁটার কৌণিক বেগ—', [R`\(\pi/30\) rad/s`, R`\(\pi/1800\) rad/s`, R`\(\pi/21600\) rad/s`, R`\(2\pi\) rad/s`], 1, R`এক ঘণ্টায় একবার: \(\omega=\dfrac{2\pi}{3600}=\dfrac{\pi}{1800}\) rad/s। π/30 হলো সেকেন্ডের কাঁটার।`],
+    ['300 rpm কে rad/s এককে প্রকাশ করলে—', [R`\(5\pi\)`, R`\(10\pi\)`, R`\(300\pi\)`, R`\(600\pi\)`], 1, R`\(\omega=\dfrac{2\pi\times300}{60}=10\pi\) rad/s।`],
+    ['দুটি ট্রেন 15 m/s ও 10 m/s বেগে পরস্পর বিপরীত দিকে চললে একটির সাপেক্ষে অপরটির বেগের মান—', ['5 m/s', '25 m/s', '12.5 m/s', '150 m/s'], 1, R`বিপরীত দিকে: \(v_{AB}=v_A-(-v_B)=15+10=25\) m/s।`],
+    ['একটি গাড়ি সমান দূরত্ব 30 km/h ও 60 km/h বেগে গেলে গড় দ্রুতি কত km/h?', ['45', '40', '50', '35'], 1, R`সমান দূরত্বে \(\bar v=\dfrac{2v_1v_2}{v_1+v_2}=\dfrac{2(30)(60)}{90}=40\)। 45 হতো সমান সময় ধরে চললে।`],
+    [R`\(x=3t^2+2t+1\) হলে t = 2 s এ বেগ কত m/s?`, ['14', '12', '17', '6'], 0, R`\(v=\dfrac{dx}{dt}=6t+2=6(2)+2=14\)। 17 হলো ওই মুহূর্তের অবস্থান x।`],
+    ['বায়ুশূন্য স্থানে একটি পালক ও একটি পাথর একই উচ্চতা থেকে একসাথে ছেড়ে দিলে—', ['পাথর আগে পড়বে', 'পালক আগে পড়বে', 'একসাথে পড়বে', 'পালক ভেসে থাকবে'], 2, 'বায়ুর বাধা না থাকলে সব বস্তুর ত্বরণ g, ভর যা-ই হোক। এটাই গ্যালিলিওর প্রথম সূত্র।'],
+    ['78.4 m উচ্চতা থেকে বিনা বাধায় পড়লে ভূমিতে পৌঁছাতে সময় লাগে (g = 9.8 m/s²)—', ['2 s', '4 s', '8 s', '16 s'], 1, R`\(t=\sqrt{2h/g}=\sqrt{2\times78.4/9.8}=\sqrt{16}=4\) s।`],
+    ['কোনো বস্তুর বেগ ঋণাত্মক এবং ত্বরণও ঋণাত্মক হলে বস্তুটি—', ['ধীর হচ্ছে', 'দ্রুততর হচ্ছে', 'স্থির আছে', 'সমবেগে চলছে'], 1, 'বেগ ও ত্বরণ একই চিহ্নের হলে বেগের মান বাড়ে। ঋণাত্মক ত্বরণ মানেই মন্দন নয়; মন্দন হয় যখন বেগ ও ত্বরণ বিপরীত চিহ্নের।'],
+    ['সমবেগে সরলপথে চলা ট্রেন কোন ধরনের প্রসঙ্গ কাঠামো?', ['জড়', 'অজড়', 'ঘূর্ণায়মান', 'কোনোটিই নয়'], 0, 'ত্বরণ না থাকলে কাঠামোটি জড়, আর সেখানে নিউটনের সূত্র সরাসরি খাটে।']
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>

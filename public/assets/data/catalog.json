@@ -64,7 +64,84 @@
                     { "t": "বইয়ের সংশোধনী", "a": "errata", "k": "ভুল errata correction" }
                   ]
                 },
-                { "n": 3, "slug": "dynamics", "kind": "chapter", "title": "গতিবিদ্যা", "en": "Dynamics", "status": "soon" },
+                {
+                  "n": 3,
+                  "slug": "dynamics",
+                  "kind": "chapter",
+                  "title": "গতিবিদ্যা",
+                  "en": "Dynamics",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-12",
+                  "sections": 13,
+                  "summary": "সরণ, বেগ, ত্বরণ, গতির লেখচিত্র, সমত্বরণের সমীকরণ, পড়ন্ত বস্তু, প্রাস, বৃত্তীয় গতি ও আপেক্ষিক বেগ। গতির লেখচিত্র ল্যাব, প্রাস সিমুলেটর, বৃত্তীয় গতি ল্যাব, সৃজনশীল প্রশ্ন ও MCQ।",
+                  "topics": [
+                    {
+                      "t": "শুরুর আগে",
+                      "a": "prep",
+                      "k": "অঙ্ক করার পদ্ধতি চিহ্নের নিয়ম sign convention method"
+                    },
+                    {
+                      "t": "প্রসঙ্গ কাঠামো, স্থিতি ও গতি",
+                      "a": "frame",
+                      "k": "reference frame inertial non-inertial জড় অজড় স্থিতি গতি আপেক্ষিক গতির প্রকারভেদ"
+                    },
+                    {
+                      "t": "দূরত্ব, সরণ, দ্রুতি ও বেগ",
+                      "a": "velocity",
+                      "k": "distance displacement speed velocity গড় বেগ তাৎক্ষণিক বেগ average instantaneous"
+                    },
+                    {
+                      "t": "ত্বরণ",
+                      "a": "acceleration",
+                      "k": "acceleration মন্দন retardation সুষম ত্বরণ uniform"
+                    },
+                    {
+                      "t": "লেখচিত্রে গতি",
+                      "a": "graphs",
+                      "k": "graph লেখচিত্র x-t v-t ঢাল ক্ষেত্রফল slope area"
+                    },
+                    {
+                      "t": "সমত্বরণে গতির সমীকরণ",
+                      "a": "equations",
+                      "k": "equations of motion v=u+at s=ut+½at² v²=u²+2as t-তম সেকেন্ড nth second"
+                    },
+                    {
+                      "t": "পড়ন্ত বস্তু",
+                      "a": "freefall",
+                      "k": "free fall অভিকর্ষ g গ্যালিলিও Galileo খাড়া ওপরে নিক্ষেপ"
+                    },
+                    {
+                      "t": "প্রাসের গতি",
+                      "a": "projectile",
+                      "k": "projectile প্রাস পাল্লা range উড্ডয়ন কাল time of flight সর্বোচ্চ উচ্চতা গতিপথ পরাবৃত্ত simulator সিমুলেটর"
+                    },
+                    {
+                      "t": "বৃত্তীয় গতি",
+                      "a": "circular",
+                      "k": "circular motion কৌণিক বেগ angular velocity কেন্দ্রমুখী ত্বরণ centripetal rpm পর্যায়কাল"
+                    },
+                    {
+                      "t": "আপেক্ষিক বেগ",
+                      "a": "relative",
+                      "k": "relative velocity ট্রেন train আপেক্ষিক"
+                    },
+                    {
+                      "t": "সূত্রাবলি",
+                      "a": "formulas",
+                      "k": "formula sheet সূত্র"
+                    },
+                    {
+                      "t": "সৃজনশীল প্রশ্নের সমাধান",
+                      "a": "cq",
+                      "k": "CQ সৃজনশীল creative question"
+                    },
+                    {
+                      "t": "MCQ অনুশীলন",
+                      "a": "mcq",
+                      "k": "MCQ বহুনির্বাচনি quiz"
+                    }
+                  ]
+                },
                 { "n": 4, "slug": "newtonian-mechanics", "kind": "chapter", "title": "নিউটনিয়ান বলবিদ্যা", "en": "Newtonian Mechanics", "status": "soon" },
                 { "n": 5, "slug": "work-energy-power", "kind": "chapter", "title": "কাজ, শক্তি ও ক্ষমতা", "en": "Work, Energy and Power", "status": "soon" },
                 { "n": 6, "slug": "gravitation", "kind": "chapter", "title": "মহাকর্ষ ও অভিকর্ষ", "en": "Gravitation and Gravity", "status": "soon" },
