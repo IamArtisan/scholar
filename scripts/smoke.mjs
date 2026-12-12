@@ -34,7 +34,9 @@ const pages = (function walk(dir) {
     if (statSync(p).isDirectory()) return walk(p);
     return f === 'index.html' ? ['/' + relative(PUB, dir).split('\\').join('/') + (dir === PUB ? '' : '/')] : [];
   });
-})(PUB).map(u => u.replace('//', '/'));
+})(PUB).map(u => u.replace('//', '/'))
+  // SMOKE_ONLY=/hsc/physics/1st-paper/waves/,/explore/ checks only pages under those prefixes (used while building one module).
+  .filter(u => !process.env.SMOKE_ONLY || process.env.SMOKE_ONLY.split(',').some(pre => u.startsWith(pre.trim())));
 
 const browser = await chromium.launch();
 const failures = [];

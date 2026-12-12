@@ -9,7 +9,8 @@
     "check": "node scripts/check.mjs",
     "test": "node --test",
     "smoke": "node scripts/smoke.mjs",
-    "gates": "npm run build && npm run check && npm test && npm run smoke"
+    "gates": "npm run build && npm run check && npm test && npm run smoke",
+    "new-chapter": "node scripts/new-chapter.mjs"
   },
   "engines": {
     "node": ">=18"
