@@ -213,7 +213,16 @@ ${searchBox('nf', true)}</section>`
 const today = new Date().toISOString().slice(0, 10);
 const urls = [...pages.map(p => href(p)), ...readyChapters.map(c => href(c.path))];
 for (const c of readyChapters) {
-  if (!existsSync(join(PUB, ...c.path, 'index.html'))) console.warn(`! catalog marks ${c.path.join('/')} ready, but public/${c.path.join('/')}/index.html is missing`);
+  const file = join(PUB, ...c.path, 'index.html');
+  if (!existsSync(file)) { console.warn(`! catalog marks ${c.path.join('/')} ready, but public/${c.path.join('/')}/index.html is missing`); continue; }
+  // In HTML, "<" followed by a letter starts a tag, so maths like \(t_2<t_1\) silently swallows the text after it.
+  const html = readFileSync(file, 'utf8').replace(/<script[\s\S]*?<\/script>/g, s => s.replace(/[^\n]/g, ''));
+  for (const m of html.matchAll(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g)) {
+    if (/<[A-Za-z!\/?]/.test(m[0])) {
+      const line = html.slice(0, m.index).split('\n').length;
+      console.warn(`! ${c.path.join('/')}/index.html:${line}: write "<" as "&lt;" inside maths: ${m[0].slice(0, 60)}`);
+    }
+  }
 }
 writeFileSync(join(PUB, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
