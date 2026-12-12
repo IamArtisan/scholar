@@ -1,0 +1,26 @@
+# Pre-publish gates. Make the "gates" check required on main so a pull request
+# (including the scheduled content runs) can only merge when all of these pass.
+name: gates
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build browse pages
+        run: npm run build
+      - name: Catalog schema, links and maths
+        run: npm run check
+      - name: Formula and simulator tests
+        run: npm test
+      - name: Install Chromium for the smoke test
+        run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Smoke test every page at phone and desktop widths
+        run: npm run smoke

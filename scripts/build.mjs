@@ -13,7 +13,9 @@ const FONTS = 'https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800
 
 const bn = s => String(s).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const isReady = n => n.status === 'ready' || (n.children || []).some(isReady);
+// A chapter is readable once it is published: hand-made ('ready'), auto-published by the content agent, or verified after review.
+const PUBLISHED = new Set(['ready', 'auto-published', 'verified']);
+const isReady = n => PUBLISHED.has(n.status) || (n.children || []).some(isReady);
 const chapters = n => (n.kind === 'chapter' ? [n] : (n.children || []).flatMap(chapters));
 const href = path => '/' + (path.length ? path.join('/') + '/' : '');
 
