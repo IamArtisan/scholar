@@ -15,7 +15,8 @@
 //   data-chapter-title="ভেক্টর"
 //   data-chapter-sub="এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ২"
 //
-// The chapter's script can then call Scholar.mcq(questions), Scholar.sortGame(...) and Scholar.flashcards(...).
+// The chapter's script can then call Scholar.mcq(questions), Scholar.sortGame(...) and Scholar.flashcards(...),
+// draw graphs with Scholar.plot(svg, opt) and animate with Scholar.loop(step) (see the comments above each).
 (function () {
   'use strict';
 
@@ -72,6 +73,69 @@
     return { inp, upd };
   }
   const ang = (y, x) => Math.atan2(y, x) / deg;
+
+  /* ---------- graphs and animation (shared by every lab) ---------- */
+  // Draws axes, grid and curves into an <svg viewBox="0 0 W H"> and returns the coordinate maps.
+  //   opt: { x: [min, max], y: [min, max], xl: 'x-axis label', yl: 'y-axis label', ticks: true,
+  //          series: [{ f: x => y } or { pts: [[x, y], ...] }, color: '--a', width, dash, fill: true (shade to y = 0)],
+  //          dots: [{ x, y, color, r, label }] }
+  // Non-finite points break the line instead of drawing a spike, so asymptotes are safe.
+  function plot(svg, opt) {
+    const vb = svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width ? svg.viewBox.baseVal : { width: 360, height: 220 };
+    const W = vb.width, H = vb.height, L = 40, R = 12, T = 12, B = 30;
+    const [x0, x1] = opt.x, [y0, y1] = opt.y;
+    const X = x => L + (x - x0) / (x1 - x0 || 1) * (W - L - R);
+    const Y = y => H - B - (y - y0) / (y1 - y0 || 1) * (H - T - B);
+    svg.textContent = '';
+    const nice = (a, b) => { const span = Math.abs(b - a) || 1, m = Math.pow(10, Math.floor(Math.log10(span / 5))); const st = [1, 2, 5, 10].map(k => k * m).find(k => span / k <= 6) || 10 * m; const out = []; for (let v = Math.ceil(a / st) * st; v <= b + 1e-9; v += st) out.push(+v.toFixed(10)); return out; };
+    if (opt.ticks !== false) {
+      for (const v of nice(x0, x1)) { el('line', { x1: X(v), y1: T, x2: X(v), y2: H - B, class: 'grid' }, svg); el('text', { x: X(v), y: H - B + 15, class: 'tick', 'text-anchor': 'middle', text: bn(fmt(v, 2)) }, svg); }
+      for (const v of nice(y0, y1)) { el('line', { x1: L, y1: Y(v), x2: W - R, y2: Y(v), class: 'grid' }, svg); el('text', { x: L - 5, y: Y(v) + 4, class: 'tick', 'text-anchor': 'end', text: bn(fmt(v, 2)) }, svg); }
+    }
+    const ax = (a, b, c, d) => el('line', { x1: a, y1: b, x2: c, y2: d, class: 'axis' }, svg);
+    ax(L, Math.min(Math.max(Y(0), T), H - B), W - R, Math.min(Math.max(Y(0), T), H - B));
+    ax(Math.min(Math.max(X(0), L), W - R), T, Math.min(Math.max(X(0), L), W - R), H - B);
+    if (opt.xl) el('text', { x: W - R, y: H - 4, class: 'tick', 'text-anchor': 'end', text: opt.xl }, svg);
+    if (opt.yl) el('text', { x: L + 4, y: T + 10, class: 'tick', text: opt.yl }, svg);
+    const clipY = y => Math.min(Math.max(y, y0 - (y1 - y0)), y1 + (y1 - y0));
+    for (const sr of opt.series || []) {
+      let pts = sr.pts;
+      if (!pts && sr.f) { pts = []; const n = sr.n || 200; for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n; pts.push([x, sr.f(x)]); } }
+      let d = '', pen = false;
+      for (const [x, y] of pts) {
+        if (!Number.isFinite(y) || !Number.isFinite(x)) { pen = false; continue; }
+        d += (pen ? 'L' : 'M') + X(x).toFixed(1) + ',' + Y(clipY(y)).toFixed(1); pen = true;
+      }
+      if (sr.fill && pts.length) {
+        const f = pts.filter(q => Number.isFinite(q[1]));
+        if (f.length) el('path', { d: 'M' + X(f[0][0]) + ',' + Y(0) + f.map(q => 'L' + X(q[0]).toFixed(1) + ',' + Y(clipY(q[1])).toFixed(1)).join('') + 'L' + X(f[f.length - 1][0]) + ',' + Y(0) + 'Z', style: 'fill:var(' + (sr.color || '--a') + ');opacity:.18' }, svg);
+      }
+      el('path', { d, fill: 'none', style: 'stroke:var(' + (sr.color || '--a') + ')', 'stroke-width': sr.width || 2.4, 'stroke-dasharray': sr.dash || '', 'stroke-linejoin': 'round' }, svg);
+    }
+    for (const dt of opt.dots || []) {
+      if (!Number.isFinite(dt.x) || !Number.isFinite(dt.y)) continue;
+      el('circle', { cx: X(dt.x), cy: Y(dt.y), r: dt.r || 4.5, style: 'fill:var(' + (dt.color || '--a') + ')' }, svg);
+      if (dt.label) text(svg, X(dt.x) + 7, Y(dt.y) - 7, dt.label, dt.color || '--ink');
+    }
+    return { X, Y, W, H, L, R, T, B };
+  }
+  // Animation loop: step(dt in seconds, t total) runs each frame until it returns false or stop() is called.
+  // With prefers-reduced-motion the loop does not run; call step yourself to show the end state.
+  const reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function loop(step) {
+    let id = 0, last = 0, t = 0;
+    const tick = now => {
+      const dt = last ? Math.min((now - last) / 1000, 0.05) : 0; last = now; t += dt;
+      if (step(dt, t) === false) { id = 0; return; }
+      id = requestAnimationFrame(tick);
+    };
+    return {
+      start() { if (id || reduced) return false; last = 0; id = requestAnimationFrame(tick); return true; },
+      stop() { if (id) cancelAnimationFrame(id); id = 0; },
+      reset() { this.stop(); t = 0; },
+      get running() { return !!id; }
+    };
+  }
   // re-typeset maths in nodes added or revealed after load
   const typeset = nodes => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise(nodes).catch(() => {}); };
 
@@ -227,5 +291,5 @@
     });
   }
 
-  window.Scholar = { $, $$, NS, bn, deg, fmt, p, store, el, arrow, text, readout, work, bindRange, ang, typeset, mcq, sortGame, flashcards };
+  window.Scholar = { $, $$, NS, bn, deg, fmt, p, store, el, arrow, text, readout, work, bindRange, ang, typeset, plot, loop, reduced, mcq, sortGame, flashcards };
 })();
