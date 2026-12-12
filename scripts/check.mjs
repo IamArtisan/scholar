@@ -16,7 +16,8 @@ const err = (where, msg) => errors.push(`${where}: ${msg}`);
 /* ---------- catalog schema ---------- */
 const STATUSES = new Set(['soon', 'ready', 'auto-published', 'verified']);
 const PUBLISHED = new Set(['ready', 'auto-published', 'verified']);
-const KIND_CHILD = { level: 'subject', subject: 'paper', paper: 'chapter' };
+// A subject holds papers (HSC physics) or chapters directly (SSC physics, explore topics).
+const KIND_CHILD = { level: ['subject'], subject: ['paper', 'chapter'], paper: ['chapter'] };
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 let cat;
@@ -28,9 +29,11 @@ if (!Array.isArray(cat.tree)) err('catalog.tree', 'must be an array');
 const published = [];
 (function walk(list, path, kind) {
   const seen = new Set();
+  const kinds = new Set((list || []).map(n => n.kind));
+  if (kinds.size > 1) err('catalog ' + (path.join('/') || 'tree'), `children mix kinds: ${[...kinds].join(', ')}`);
   (list || []).forEach((n, i) => {
     const where = 'catalog ' + [...path, n.slug || `#${i}`].join('/');
-    if (n.kind !== kind) err(where, `kind is "${n.kind}", expected "${kind}"`);
+    if (!kind.includes(n.kind)) err(where, `kind is "${n.kind}", expected ${kind.join(' or ')}`);
     if (typeof n.slug !== 'string' || !SLUG.test(n.slug)) err(where, 'slug must be lowercase-with-dashes');
     if (seen.has(n.slug)) err(where, 'duplicate slug'); seen.add(n.slug);
     for (const f of ['title', 'en']) if (typeof n[f] !== 'string' || !n[f].trim()) err(where, `missing ${f}`);
@@ -58,7 +61,7 @@ const published = [];
       err(where, 'a level, subject or paper with no children must be "soon"');
     }
   });
-})(cat.tree, [], 'level');
+})(cat.tree, [], ['level']);
 
 /* ---------- pages ---------- */
 function htmlFiles(dir) {

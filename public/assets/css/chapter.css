@@ -112,6 +112,10 @@ button.b.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .handle:focus{outline:none}
 .handle:focus-visible circle.ring{stroke:var(--ink);stroke-width:2}
 .lbl{font-family:var(--mono);font-size:13px;font-weight:600}
+/* Scholar.plot */
+svg .grid{stroke:var(--grid);stroke-width:1}
+svg .axis{stroke:var(--muted);stroke-width:1.4}
+svg .tick{font-family:var(--mono);font-size:11px;fill:var(--muted)}
 
 /* live worked solution under each lab */
 .work{background:var(--work);padding:16px 22px 18px;font-size:16px}

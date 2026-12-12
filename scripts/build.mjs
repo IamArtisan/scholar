@@ -186,7 +186,9 @@ for (const n of nodes) {
   let body = `<header class="page-h tone-${n.tone}">${crumbs(n)}<h1>${esc(fullTitle(n))}</h1><span class="en">${esc(level === n ? n.en : `${level.en} ${n.en}`)}</span>${n.desc ? `<p>${esc(n.desc)}</p>` : ''}</header>`;
   if (n.kind === 'level') {
     body += `<section><div class="grid">${(n.children || []).map(s => card(s,
-      s.children ? `<ul class="sub">${s.children.map(p => `<li><span>${esc(p.title)}</span><span class="pill${isReady(p) ? ' ok' : ''}">${isReady(p) ? 'পড়া যাবে' : 'শীঘ্রই'}</span></li>`).join('')}</ul>` : '')).join('')}</div></section>`;
+      s.children && s.children[0].kind === 'paper' ? `<ul class="sub">${s.children.map(p => `<li><span>${esc(p.title)}</span><span class="pill${isReady(p) ? ' ok' : ''}">${isReady(p) ? 'পড়া যাবে' : 'শীঘ্রই'}</span></li>`).join('')}</ul>` : '')).join('')}</div></section>`;
+  } else if (n.kind === 'subject' && (n.children || [])[0]?.kind === 'chapter') {
+    body += `<section><ol class="chapters">${n.children.map(c => chapterItem(c)).join('')}</ol></section>`;
   } else if (n.kind === 'subject') {
     body += `<section><div class="grid">${(n.children || []).map(p => card(p)).join('')}</div></section>`;
   } else if (n.kind === 'paper') {

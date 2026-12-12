@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>চক্রবৃদ্ধি সুদ · জেনে রাখো টাকা-পয়সার হিসাব · Explore | Scholar</title>
+<meta name="description" content="চক্রবৃদ্ধি সুদ সহজ ভাষায়: সরল বনাম চক্রবৃদ্ধি সুদ, বছরে কতবার চক্রবৃদ্ধি, কার্যকর হার, ৭২-এর নিয়ম, মাসিক সঞ্চয় (DPS), ঋণ ও মূল্যস্ফীতি, ইন্টারঅ্যাকটিভ ল্যাব আর অনুশীলনসহ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/explore/money/compound-interest/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="চক্রবৃদ্ধি সুদ · জেনে রাখো টাকা-পয়সার হিসাব · Explore">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/explore/money/compound-interest/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+</head>
+<body data-chapter="explore/money/compound-interest" data-chapter-title="চক্রবৃদ্ধি সুদ" data-chapter-sub="জেনে রাখো টাকা-পয়সার হিসাব, অধ্যায় ১">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/explore/">জেনে রাখো</a><span class="sep">/</span><a href="/explore/money/">টাকা-পয়সার হিসাব</a><span class="sep">/</span><b aria-current="page">১. চক্রবৃদ্ধি সুদ</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+
+<header class="hero">
+  <div class="eyebrow">জেনে রাখো টাকা-পয়সার হিসাব, অধ্যায় ১</div>
+  <h1>চক্রবৃদ্ধি সুদ<span class="en">Compound interest</span></h1>
+  <p class="lead">ব্যাংকে ১ লাখ টাকা রাখলে প্রথম বছরের সুদ আসলের সাথে যোগ হয়। পরের বছর সুদ হয় সেই বড় অঙ্কের ওপর, মানে সুদের ওপরও সুদ। শুরুতে পার্থক্যটা চোখে পড়ে না, কিন্তু বছর গড়ালে বরফের গোলার মতো বাড়ে। নিচে ▶ চেপে দেখো গোলাপি অংশটা কীভাবে ফুলে ওঠে।</p>
+
+  <div class="lab" id="sb">
+    <div class="lab-head"><b>টাকার বরফ-গোলা</b><span class="tag">আসল ৳1,00,000 · <span style="color:var(--a)">■</span> আসল <span style="color:var(--r)">■</span> সরল সুদ <span style="color:var(--b)">■</span> সুদের ওপর সুদ</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="sbSvg" viewBox="0 0 420 300" role="img" aria-label="প্রতি বছরের শেষে জমা টাকার স্তম্ভ: আসল, সরল সুদ আর সুদের ওপর সুদ"></svg></div>
+      <div class="controls">
+        <div class="ctl"><label for="sbR">বার্ষিক সুদের হার <output id="sbRo"></output></label><input type="range" id="sbR" min="0" max="20" step="0.5" value="10"></div>
+        <div class="ctl"><label for="sbT">কত বছর <output id="sbTo"></output></label><input type="range" id="sbT" min="1" max="30" step="1" value="20"></div>
+        <div class="btns"><button class="b" type="button" id="sbGo">▶ বছর গড়াও</button></div>
+        <dl class="readout" id="sbOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <div class="fml small">\(A=P(1+r)^t\), সরল সুদ \(=Prt\), সুদের ওপর সুদ \(=A-P-Prt\)</div>
+      <ol id="sbWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="simple" data-title="সুদ কী, সরল সুদ" data-n="১">
+<div class="sec-head"><span class="num">১</span><h2>সুদ কী, আর সরল সুদ<span class="en">Interest and simple interest</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>তুমি ব্যাংকে টাকা রাখলে ব্যাংক সেই টাকা অন্যকে ধার দেয়। টাকাটা ব্যবহার করতে দেওয়ার বিনিময়ে ব্যাংক তোমাকে যে বাড়তি টাকা দেয়, তা-ই <b>সুদ</b> বা মুনাফা। উল্টোভাবে তুমি ঋণ নিলে সুদ দাও তুমি।</p>
+<div class="def"><b>তিনটি শব্দ:</b> <b>আসল</b> (P, Principal) হলো শুরুতে রাখা বা ধার নেওয়া টাকা। <b>সুদের হার</b> (r, Rate) সাধারণত বছরে শতকরা কত, যেমন 8% মানে প্রতি ১০০ টাকায় বছরে ৮ টাকা। <b>সময়</b> (t) বছরে মাপা হয়। আসল আর সুদ মিলিয়ে মোট টাকাকে বলে <b>সবৃদ্ধিমূল</b> (A, Amount)।</div>
+<p><b>সরল সুদে</b> প্রতি বছর সুদ হয় শুধু আসলের ওপর। তাই প্রতি বছর একই পরিমাণ সুদ যোগ হয়, আর টাকা বাড়ে সরলরেখায়।</p>
+<div class="eq">\[I=P\times r\times t,\qquad A=P+I=P(1+rt)\]</div>
+<p class="small">এখানে r দশমিকে লিখতে হয়: 8% মানে \(r=0.08\)।</p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">রিনা ৳50,000 বছরে 8% সরল সুদে ৩ বছরের জন্য রাখলেন। সুদ ও মোট টাকা কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(P=50000\), \(r=0.08\), \(t=3\)</div></div>
+<div class="row idea"><b>ধারণা</b><div>সরল সুদে প্রতি বছর একই সুদ: \(50000\times0.08=4000\) টাকা।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(I=Prt\), \(A=P+I\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(I=50000\times0.08\times3=12000\)</li><li>\(A=50000+12000=62000\)</li></ol></div>
+<span class="ans">সুদ ৳12,000, মোট ৳62,000</span></div></details>
+</section>
+
+<section class="chap" id="compound" data-title="চক্রবৃদ্ধি সুদের সূত্র" data-n="২">
+<div class="sec-head"><span class="num">২</span><h2>চক্রবৃদ্ধি সুদের সূত্র<span class="en">The compound interest formula</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p><b>চক্রবৃদ্ধি সুদে</b> প্রতি বছরের শেষে সুদ আসলের সাথে যোগ হয়ে নতুন আসল হয়। ধরো ৳1,00,000 রাখলে বছরে 10%:</p>
+<div class="tw"><table class="t"><tr><th>বছর</th><th>বছরের শুরুতে</th><th>এ বছরের সুদ (10%)</th><th>বছরের শেষে</th></tr>
+<tr><td>১</td><td>৳1,00,000</td><td>৳10,000</td><td>৳1,10,000</td></tr>
+<tr><td>২</td><td>৳1,10,000</td><td>৳11,000</td><td>৳1,21,000</td></tr>
+<tr><td>৩</td><td>৳1,21,000</td><td>৳12,100</td><td>৳1,33,100</td></tr></table></div>
+<p>সরল সুদে প্রতি বছর ঠিক ৳10,000 করে আসত, ৩ বছরে ৳1,30,000। বাড়তি ৳3,100 হলো সুদের ওপর সুদ। প্রতি বছর টাকা আগের বছরের \((1+r)\) গুণ হয়, তাই t বছরে:</p>
+<div class="eq">\[A=P(1+r)^t,\qquad \text{চক্রবৃদ্ধি সুদ}=A-P\]</div>
+<ul>
+  <li>সরল সুদে টাকা প্রতি বছর একই <b>পরিমাণ</b> বাড়ে (যোগ), চক্রবৃদ্ধিতে একই <b>অনুপাতে</b> বাড়ে (গুণ)।</li>
+  <li>প্রথম বছরে দুটো সমান। পার্থক্য শুরু হয় দ্বিতীয় বছর থেকে, আর সময় যত লম্বা, ফাঁক তত দ্রুত বাড়ে।</li>
+  <li>সময় দ্বিগুণ হলে গুণক বর্গ হয়: যে টাকা ২০ বছরে ৪ গুণ হয়, ৪০ বছরে তা \(4^2=16\) গুণ।</li>
+</ul>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">৳1,00,000 বছরে 10% চক্রবৃদ্ধি সুদে ৩ বছর রাখলে মোট কত হবে? সরল সুদের চেয়ে কত বেশি?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(P=100000\), \(r=0.10\), \(t=3\)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(A=P(1+r)^t\), সরল: \(A_s=P(1+rt)\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\((1.1)^3=1.331\)</li><li>\(A=100000\times1.331=133100\)</li><li>\(A_s=100000\times(1+0.3)=130000\)</li><li>পার্থক্য \(=133100-130000=3100\)</li></ol></div>
+<span class="ans">৳1,33,100; সরল সুদের চেয়ে ৳3,100 বেশি</span></div></details>
+</section>
+
+<section class="chap" id="lab" data-title="ল্যাব: সরল বনাম চক্রবৃদ্ধি" data-n="৩">
+<div class="sec-head"><span class="num">৩</span><h2>গ্রোথ-কার্ভ ল্যাব<span class="en">Simple vs compound growth</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>নিজের অঙ্ক বসাও। নীল বাঁকা রেখা চক্রবৃদ্ধি, সবুজ ড্যাশ সরলরেখা সরল সুদ। ধূসর অনুভূমিক রেখাটি আসলের দ্বিগুণ: নীল রেখা যেখানে সেটা ছোঁয়, সেটাই সত্যিকারের দ্বিগুণ হওয়ার সময়, আর বেগুনি বিন্দু ৭২-এর নিয়মের অনুমান (অংশ ৫)।</p>
+<div class="lab" id="gl">
+  <div class="lab-head"><b>গ্রোথ-কার্ভ ল্যাব</b><span class="tag">হার ০–২০% · সময় ০–৪০ বছর</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="glSvg" viewBox="0 0 400 280" role="img" aria-label="সময়ের সাথে সরল ও চক্রবৃদ্ধি সুদে মোট টাকার লেখচিত্র"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="glP">আসল P <output id="glPo"></output></label><input type="range" id="glP" min="1000" max="1000000" step="1000" value="100000"></div>
+      <div class="ctl"><label for="glR">বার্ষিক হার r <output id="glRo"></output></label><input type="range" id="glR" min="0" max="20" step="0.5" value="10"></div>
+      <div class="ctl"><label for="glT">সময় t <output id="glTo"></output></label><input type="range" id="glT" min="0" max="40" step="1" value="20"></div>
+      <div class="btns" id="glN" role="group" aria-label="বছরে কতবার চক্রবৃদ্ধি">
+        <button class="b on" type="button" data-n="1" aria-pressed="true">বার্ষিক</button><button class="b" type="button" data-n="4" aria-pressed="false">ত্রৈমাসিক</button><button class="b" type="button" data-n="12" aria-pressed="false">মাসিক</button><button class="b" type="button" data-n="365" aria-pressed="false">দৈনিক</button><button class="b" type="button" data-n="Infinity" aria-pressed="false">অবিরত</button>
+      </div>
+      <dl class="readout" id="glOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <div class="fml small">\(A=P\left(1+\frac{r}{n}\right)^{nt}\), সরল সুদে \(A_s=P(1+rt)\)</div>
+    <ol id="glWork"></ol>
+  </div>
+</div>
+<div class="note"><b>খেলে দেখো:</b> হার 0% করো, দুটো রেখা এক হয়ে মেঝেতে শুয়ে পড়বে। সময় 5 বছর রেখে দেখো রেখা দুটো প্রায় কাছাকাছি, তারপর 40 বছর করো। আসল বদলালে আকার একই থাকে, শুধু অক্ষের সংখ্যা বদলায়, কারণ সব টাকাই P-এর সমানুপাতিক।</div>
+</section>
+
+<section class="chap" id="frequency" data-title="বছরে কতবার চক্রবৃদ্ধি" data-n="৪">
+<div class="sec-head"><span class="num">৪</span><h2>বছরে কতবার চক্রবৃদ্ধি?<span class="en">Compounding frequency and effective rate</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>অনেক ব্যাংক বছরে একবার নয়, প্রতি তিন মাসে বা প্রতি মাসে সুদ যোগ করে। বছরে n বার যোগ হলে প্রতিবার হার হয় \(r/n\), আর t বছরে মোট \(nt\) বার:</p>
+<div class="eq">\[A=P\left(1+\frac{r}{n}\right)^{nt}\]</div>
+<p>৳1,00,000, বার্ষিক 12%, ১ বছর:</p>
+<div class="tw"><table class="t"><tr><th>কতবার (n)</th><th>প্রতিবারের হার</th><th>১ বছর পর</th><th>কার্যকর হার</th></tr>
+<tr><td>বার্ষিক (1)</td><td>12%</td><td>৳1,12,000.00</td><td>12.00%</td></tr>
+<tr><td>ষাণ্মাসিক (2)</td><td>6%</td><td>৳1,12,360.00</td><td>12.36%</td></tr>
+<tr><td>ত্রৈমাসিক (4)</td><td>3%</td><td>৳1,12,550.88</td><td>12.55%</td></tr>
+<tr><td>মাসিক (12)</td><td>1%</td><td>৳1,12,682.50</td><td>12.68%</td></tr>
+<tr><td>দৈনিক (365)</td><td>0.0329%</td><td>৳1,12,747.46</td><td>12.75%</td></tr>
+<tr><td>অবিরত (∞)</td><td>—</td><td>৳1,12,749.69</td><td>12.75%</td></tr></table></div>
+<div class="def"><b>কার্যকর বার্ষিক হার</b> (Effective annual rate): বছরে একবার চক্রবৃদ্ধি হলে যে হারে একই টাকা পাওয়া যেত। \(r_{\text{eff}}=\left(1+\frac{r}{n}\right)^n-1\)। দুটো সঞ্চয় বা দুটো ঋণ তুলনা করতে এটাই ঠিক মাপকাঠি।</div>
+<p>n বাড়ালে টাকা বাড়ে, কিন্তু অসীম হারে নয়। দৈনিক আর "প্রতি মুহূর্তে" চক্রবৃদ্ধির পার্থক্য মাত্র কয়েক টাকা। সেই সীমার নাম <b>অবিরত চক্রবৃদ্ধি</b> (continuous compounding), যেখানে বিখ্যাত সংখ্যা \(e\approx2.718\) আসে:</p>
+<div class="eq">\[\lim_{n\to\infty}\left(1+\frac{r}{n}\right)^{nt}=e^{rt},\qquad A=Pe^{rt}\]</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">ব্যাংক ক দেয় বার্ষিক 12%, মাসিক চক্রবৃদ্ধি। ব্যাংক খ দেয় বার্ষিক 12.5%, বছরে একবার চক্রবৃদ্ধি। কোনটি ভালো?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ঘোষিত হার নয়, কার্যকর বার্ষিক হার তুলনা করতে হয়।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(r_{\text{eff}}=\left(1+\frac{r}{n}\right)^n-1\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>ক: \((1+0.01)^{12}-1=1.12683-1=0.12683\), অর্থাৎ 12.68%</li><li>খ: বছরে একবার, তাই কার্যকর হার 12.50%</li></ol></div>
+<span class="ans">ব্যাংক ক ভালো (12.68% > 12.50%)</span></div></details>
+</section>
+
+<section class="chap" id="rule72" data-title="৭২-এর নিয়ম" data-n="৫">
+<div class="sec-head"><span class="num">৫</span><h2>৭২-এর নিয়ম: টাকা দ্বিগুণ কবে?<span class="en">The rule of 72</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ক্যালকুলেটর ছাড়াই মনে মনে হিসাব: <b>৭২-কে বার্ষিক হারের শতকরা সংখ্যা দিয়ে ভাগ করো</b>, প্রায় তত বছরে টাকা দ্বিগুণ হবে।</p>
+<div class="eq">\[\text{দ্বিগুণ হওয়ার সময়}\approx\frac{72}{\text{হার (\%)}}\qquad\text{সঠিক মান: } t_2=\frac{\ln 2}{\ln(1+r)}\]</div>
+<div class="tw"><table class="t"><tr><th>হার</th><th>৭২-এর নিয়মে</th><th>সঠিক (বার্ষিক চক্রবৃদ্ধি)</th></tr>
+<tr><td>3%</td><td>24 বছর</td><td>23.45 বছর</td></tr>
+<tr><td>6%</td><td>12 বছর</td><td>11.90 বছর</td></tr>
+<tr><td>9%</td><td>8 বছর</td><td>8.04 বছর</td></tr>
+<tr><td>12%</td><td>6 বছর</td><td>6.12 বছর</td></tr>
+<tr><td>18%</td><td>4 বছর</td><td>4.19 বছর</td></tr></table></div>
+<p><b>কেন ৭২?</b> \(\ln2\approx0.693\), আর ছোট r-এ \(\ln(1+r)\approx r\)। তাই সঠিক সময় প্রায় \(69.3/\text{হার}\)। বার্ষিক চক্রবৃদ্ধিতে একটু বাড়তি লাগে বলে ৭০-এর চেয়ে ৭২ ভালো মেলে, আর ৭২ সংখ্যাটা ২, ৩, ৪, ৬, ৮, ৯, ১২ দিয়ে নিঃশেষে ভাগ যায়। ৬% থেকে ১০% হারে নিয়মটা খুব কাছাকাছি থাকে; খুব বেশি বা খুব কম হারে ভুল একটু বাড়ে। ল্যাবে দুটোই দেখতে পাবে।</p>
+<p>একই নিয়ম উল্টো দিকেও খাটে: ১০ বছরে টাকা দ্বিগুণ করতে চাইলে লাগবে প্রায় \(72/10=7.2\%\) হার (সঠিক মান 7.18%)। আর দ্বিগুণের দ্বিগুণ, অর্থাৎ ৪ গুণ হতে লাগে দ্বিগুণ সময়।</p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">বার্ষিক 8% চক্রবৃদ্ধি সুদে ৳50,000 কত বছরে ৳1,00,000 হবে? ৭২-এর নিয়মের সাথে মিলিয়ে দেখো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(P=50000\), \(A=100000\), \(r=0.08\)</div></div>
+<div class="row idea"><b>ধারণা</b><div>\(A=P(1+r)^t\) থেকে t বের করতে দুই পাশে লগ নাও।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(t=\dfrac{\ln(A/P)}{\ln(1+r)}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(A/P=2\), তাই \(t=\dfrac{\ln2}{\ln1.08}=\dfrac{0.6931}{0.07696}=9.01\) বছর</li><li>৭২-এর নিয়মে: \(72/8=9\) বছর</li></ol></div>
+<span class="ans">প্রায় ৯ বছর (9.01); নিয়মটি প্রায় হুবহু মেলে</span></div></details>
+</section>
+
+<section class="chap" id="dps" data-title="মাসে মাসে জমানো (DPS)" data-n="৬">
+<div class="sec-head"><span class="num">৬</span><h2>মাসে মাসে জমানো (DPS)<span class="en">Monthly savings plans</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বেশির ভাগ মানুষ একবারে বড় অঙ্ক রাখে না, প্রতি মাসে অল্প অল্প জমায়, যেমন ব্যাংকের ডিপিএস (DPS, Deposit Pension Scheme)। এখানে প্রতিটি কিস্তি আলাদা সময় ধরে চক্রবৃদ্ধি পায়: প্রথম মাসের টাকা পুরো মেয়াদ, শেষ মাসের টাকা মাত্র এক মাস। সবগুলো যোগ করলে একটি গুণোত্তর ধারা হয়:</p>
+<div class="eq">\[A=D\times\frac{(1+i)^m-1}{i}\times(1+i),\qquad i=\frac{r}{12},\ m=12t\]</div>
+<p class="small">D = প্রতি মাসের কিস্তি (মাসের শুরুতে জমা), i = মাসিক হার, m = মোট কিস্তির সংখ্যা। হার শূন্য হলে \(A=D\times m\)। এখানে ধরা হয়েছে প্রতি মাসে চক্রবৃদ্ধি; আসল ডিপিএসে ব্যাংকভেদে নিয়ম আর হার আলাদা, আর মুনাফা থেকে কর ও শুল্ক কাটা যায়।</p>
+<div class="lab" id="dp">
+  <div class="lab-head"><b>ডিপিএস ল্যাব</b><span class="tag">সবুজ ড্যাশ = নিজের জমা · নীল = মোট ব্যালান্স</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="dpSvg" viewBox="0 0 400 260" role="img" aria-label="মাসিক জমা ও মোট ব্যালান্সের লেখচিত্র"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="dpD">মাসিক কিস্তি D <output id="dpDo"></output></label><input type="range" id="dpD" min="500" max="20000" step="500" value="2000"></div>
+      <div class="ctl"><label for="dpR">বার্ষিক হার r <output id="dpRo"></output></label><input type="range" id="dpR" min="0" max="15" step="0.5" value="8"></div>
+      <div class="ctl"><label for="dpT">মেয়াদ <output id="dpTo"></output></label><input type="range" id="dpT" min="0" max="20" step="1" value="5"></div>
+      <dl class="readout" id="dpOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <ol id="dpWork"></ol>
+  </div>
+</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">প্রতি মাসের শুরুতে ৳2,000 করে ৫ বছর জমালে, বার্ষিক 8% (মাসিক চক্রবৃদ্ধি) হারে মেয়াদ শেষে কত পাওয়া যাবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(D=2000\), \(i=0.08/12=0.006667\), \(m=60\)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(A=D\times\dfrac{(1+i)^m-1}{i}\times(1+i)\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\((1.006667)^{60}=1.48985\)</li><li>\(\dfrac{1.48985-1}{0.006667}=73.477\)</li><li>\(A=2000\times73.477\times1.006667=147933\) (প্রায়)</li><li>নিজের জমা \(2000\times60=120000\), মুনাফা \(\approx27933\)</li></ol></div>
+<span class="ans">প্রায় ৳1,47,933 (মুনাফা প্রায় ৳27,933, কর বাদের আগে)</span></div></details>
+</section>
+
+<section class="chap" id="flip" data-title="উল্টো দিক: ঋণ ও মূল্যস্ফীতি" data-n="৭">
+<div class="sec-head"><span class="num">৭</span><h2>উল্টো দিক: ঋণ ও মূল্যস্ফীতি<span class="en">Debt, inflation and present value</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>চক্রবৃদ্ধি শুধু সঞ্চয়ে বন্ধু নয়; ঋণে আর দামে এটা উল্টো দিকে কাজ করে।</p>
+<ul>
+  <li><b>ক্রেডিট কার্ড ও বকেয়া ঋণ:</b> শোধ না করা টাকার ওপর প্রতি মাসে সুদ যোগ হয়, পরের মাসে সেই সুদের ওপরও সুদ। মাসিক হার ছোট দেখালেও বছরে কার্যকর হার অনেক বড়।</li>
+  <li><b>মূল্যস্ফীতি</b> (Inflation): জিনিসের দামও চক্রবৃদ্ধিতে বাড়ে। সঞ্চয়ের সুদ মূল্যস্ফীতির চেয়ে কম হলে টাকার অঙ্ক বাড়লেও কেনার ক্ষমতা কমে।</li>
+</ul>
+<div class="eq">\[\text{প্রকৃত হার}=\frac{1+r}{1+\text{মূল্যস্ফীতি}}-1,\qquad \text{বর্তমান মূল্য } P=\frac{A}{(1+r)^t}\]</div>
+<p><b>বর্তমান মূল্য</b> (Present value) উল্টো প্রশ্নের উত্তর: ভবিষ্যতে A টাকা পেতে আজ কত রাখতে হবে, বা ভবিষ্যতের A টাকার আজকের হিসাবে দাম কত।</p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">ক্রেডিট কার্ডে ৳20,000 বকেয়া রইল, মাসে 2.5% সুদ। এক বছর কিছুই শোধ না করলে বকেয়া কত হবে? বছরে কার্যকর হার কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(P=20000\), মাসিক হার \(0.025\), \(m=12\) মাস</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(A=P(1+i)^m\), \(r_{\text{eff}}=(1+i)^{12}-1\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\((1.025)^{12}=1.344889\)</li><li>\(A=20000\times1.344889=26897.78\)</li><li>কার্যকর হার \(=1.344889-1=34.49\%\), যা "মাসে 2.5%" শুনে মনে হওয়া 30%-এর চেয়ে বেশি</li></ol></div>
+<span class="ans">প্রায় ৳26,898; কার্যকর হার প্রায় 34.5%</span></div></details>
+<details class="ex"><summary><span class="q">সঞ্চয়ে সুদ বছরে 7%, মূল্যস্ফীতি বছরে 9%। প্রকৃত হার কত? মূল্যস্ফীতি 9% থাকলে আজকের ৳1,00,000-এর কেনার ক্ষমতা ১০ বছর পর আজকের কত টাকার সমান হবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>প্রকৃত হার ঋণাত্মক হলে সঞ্চয় আসলে কেনার ক্ষমতা হারায়। ১০ বছর পরের দাম ফেরাতে মূল্যস্ফীতির গুণক দিয়ে ভাগ করো।</div></div>
+<div class="row fm"><b>সূত্র</b><div>প্রকৃত হার \(=\dfrac{1.07}{1.09}-1\), কেনার ক্ষমতা \(=\dfrac{100000}{(1.09)^{10}}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\dfrac{1.07}{1.09}-1=0.98165-1=-0.0183\), অর্থাৎ −1.83%</li><li>\((1.09)^{10}=2.36736\)</li><li>\(100000/2.36736=42241\)</li></ol></div>
+<span class="ans">প্রকৃত হার প্রায় −1.83%; কেনার ক্ষমতা আজকের প্রায় ৳42,241-এর সমান</span></div></details>
+<div class="note"><b>মূল কথা:</b> সঞ্চয় যত আগে শুরু, চক্রবৃদ্ধি তত বেশি সময় পায়; আর চড়া সুদের ঋণ যত আগে শোধ, তত কম সুদের ওপর সুদ গুনতে হয়।</div>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p class="small">সব সূত্রে r = বার্ষিক হার দশমিকে (8% = 0.08), t = বছর, n = বছরে কতবার চক্রবৃদ্ধি।</p>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">সরল সুদ (simple interest)</div><div class="eq">\(I=Prt,\quad A=P(1+rt)\)</div><div class="fw">সুদ শুধু আসলের ওপর; প্রতি বছর একই পরিমাণ</div></div>
+<div class="fitem"><div class="fn">চক্রবৃদ্ধি, বছরে একবার (compound)</div><div class="eq">\(A=P(1+r)^t,\quad I=A-P\)</div><div class="fw">প্রতি বছরের সুদ আসলে যোগ হয়</div></div>
+<div class="fitem"><div class="fn">চক্রবৃদ্ধি, বছরে n বার</div><div class="eq">\(A=P\left(1+\frac{r}{n}\right)^{nt}\)</div><div class="fw">ত্রৈমাসিক n = 4, মাসিক n = 12, দৈনিক n = 365</div></div>
+<div class="fitem"><div class="fn">অবিরত চক্রবৃদ্ধি (continuous)</div><div class="eq">\(A=Pe^{rt}\)</div><div class="fw">n অসীম হলে সীমা; e ≈ 2.718</div></div>
+<div class="fitem"><div class="fn">কার্যকর বার্ষিক হার (effective rate)</div><div class="eq">\(r_{\text{eff}}=\left(1+\frac{r}{n}\right)^n-1\)</div><div class="fw">দুটো সঞ্চয় বা ঋণ তুলনা করতে</div></div>
+<div class="fitem"><div class="fn">দ্বিগুণ হওয়ার সঠিক সময় (doubling time)</div><div class="eq">\(t_2=\dfrac{\ln2}{n\ln\left(1+\frac{r}{n}\right)}\)</div><div class="fw">বছরে একবার হলে \(\ln2/\ln(1+r)\)</div></div>
+<div class="fitem"><div class="fn">৭২-এর নিয়ম (rule of 72)</div><div class="eq">\(t_2\approx\dfrac{72}{\text{হার}\,(\%)}\)</div><div class="fw">মনে মনে দ্রুত অনুমান; ৪ গুণ হতে এর দ্বিগুণ সময়</div></div>
+<div class="fitem"><div class="fn">লক্ষ্যে পৌঁছানোর সময়</div><div class="eq">\(t=\dfrac{\ln(A/P)}{\ln(1+r)}\)</div><div class="fw">P থেকে A হতে কত বছর</div></div>
+<div class="fitem"><div class="fn">প্রয়োজনীয় হার</div><div class="eq">\(r=\left(\dfrac{A}{P}\right)^{1/t}-1\)</div><div class="fw">t বছরে P কে A বানাতে কত হার লাগবে</div></div>
+<div class="fitem"><div class="fn">বর্তমান মূল্য (present value)</div><div class="eq">\(P=\dfrac{A}{(1+r)^t}\)</div><div class="fw">ভবিষ্যতের টাকার আজকের দাম</div></div>
+<div class="fitem"><div class="fn">প্রকৃত হার (real rate, inflation)</div><div class="eq">\(r_{\text{real}}=\dfrac{1+r}{1+\pi}-1\approx r-\pi\)</div><div class="fw">π = মূল্যস্ফীতির হার</div></div>
+<div class="fitem"><div class="fn">মাসিক জমা (DPS)</div><div class="eq">\(A=D\,\dfrac{(1+i)^m-1}{i}\,(1+i)\)</div><div class="fw">i = r/12, m = 12t, কিস্তি মাসের শুরুতে</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>নিজেকে যাচাই করো<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল আর কেন, তা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/explore/money/">← সব অধ্যায়: টাকা-পয়সার হিসাব</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/compound-interest.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, el, text, readout, work, bindRange, plot, loop } = Scholar;
+  const C = window.CompoundInterest;
+  const tk = (x, d = 0) => C.taka(x, d);
+  const pct = x => fmt(x, 2) + '%';
+  const yrs = x => (x == null ? 'কখনো না' : fmt(x, 2) + ' বছর');
+
+  /* ---------- hero: snowball bars ---------- */
+  const sbSvg = $('#sbSvg'), SB_P = 100000;
+  let sbShown = null; // years drawn while the animation runs (null = all)
+  function sbDraw() {
+    const r = +$('#sbR').value, T = +$('#sbT').value;
+    const upto = sbShown == null ? T : Math.min(T, sbShown);
+    const top = C.compound(SB_P, r, T).amount;
+    const [u, ul] = C.axisUnit(top);
+    const g = plot(sbSvg, { x: [0, T + 1], y: [0, top / u * 1.08], xl: 'বছর', yl: ul, series: [] });
+    const w = Math.max(2, (g.X(1) - g.X(0)) * 0.72);
+    for (let y = 1; y <= upto; y++) {
+      const s = C.split(SB_P, r, y);
+      let base = 0;
+      for (const [v, col] of [[s.principal, '--a'], [s.simplePart, '--r'], [s.onInterest, '--b']]) {
+        if (v <= 0) continue;
+        const y0 = g.Y(base / u), y1 = g.Y((base + v) / u);
+        el('rect', { x: g.X(y) - w / 2, y: y1, width: w, height: Math.max(0, y0 - y1), style: 'fill:var(' + col + ')', opacity: col === '--a' ? 0.85 : 1 }, sbSvg);
+        base += v;
+      }
+    }
+    const s = C.split(SB_P, r, upto);
+    if (upto >= 1) text(sbSvg, Math.min(g.X(upto) - 40, 330), Math.max(g.Y(s.amount / u) - 8, 24), C.words(s.amount), '--ink', { 'font-size': 12 });
+    readout($('#sbOut'), [
+      [bn(upto) + ' বছর পর মোট', tk(s.amount)],
+      ['আসল', tk(s.principal)],
+      ['সরল সুদের অংশ', tk(s.simplePart)],
+      ['সুদের ওপর সুদ', tk(s.onInterest)],
+      ['সুদের ওপর সুদের ভাগ', s.amount > s.principal ? pct((s.onInterest / (s.amount - s.principal)) * 100) + ' (মোট সুদের)' : '0%']
+    ]);
+    const steps = [['প্রতি বছর টাকা (1 + r) গুণ হয়', 'A = ' + tk(SB_P) + ' × (1 + ' + fmt(r / 100, 4) + ')^' + upto + ' = ' + tk(s.amount)],
+      ['শুধু আসলের ওপর সুদ (সরল সুদের অংশ)', 'Prt = ' + tk(SB_P) + ' × ' + fmt(r / 100, 4) + ' × ' + upto + ' = ' + tk(s.simplePart)],
+      ['বাকিটা সুদের ওপর সুদ', 'A − P − Prt = ' + tk(s.amount) + ' − ' + tk(s.principal) + ' − ' + tk(s.simplePart) + ' = ' + tk(s.onInterest)]];
+    if (r === 0) steps.push(['হার শূন্য: কোনো সুদ নেই, তাই স্তম্ভ শুধু আসল', '']);
+    else if (upto === 1) steps.push(['প্রথম বছরে সুদের ওপর সুদ নেই: চক্রবৃদ্ধি আর সরল সুদ সমান', '']);
+    work($('#sbWork'), steps);
+  }
+  const sbLoop = loop((dt, t) => {
+    const T = +$('#sbT').value;
+    sbShown = 1 + Math.floor(t * 5);
+    sbDraw();
+    if (sbShown >= T) { sbShown = null; sbDraw(); $('#sbGo').textContent = '▶ বছর গড়াও'; return false; }
+  });
+  const sbStop = () => { sbLoop.reset(); sbShown = null; $('#sbGo').textContent = '▶ বছর গড়াও'; };
+  const sbR = bindRange('sbR', '%', () => { if (!sbLoop.running) sbDraw(); });
+  const sbT = bindRange('sbT', ' বছর', () => { sbStop(); sbDraw(); });
+  $('#sbGo').addEventListener('click', () => {
+    if (sbLoop.running) { sbStop(); sbDraw(); return; }
+    sbLoop.reset();
+    if (sbLoop.start()) { sbShown = 1; $('#sbGo').textContent = '❚❚ থামাও'; sbDraw(); }
+    else { sbShown = null; sbDraw(); }
+  });
+  sbR.upd(); sbT.upd();
+
+  /* ---------- growth-curve lab ---------- */
+  const glSvg = $('#glSvg');
+  let glN = 1;
+  const nName = { 1: 'বার্ষিক', 4: 'ত্রৈমাসিক', 12: 'মাসিক', 365: 'দৈনিক', Infinity: 'অবিরত' };
+  function glDraw() {
+    const P = +$('#glP').value, r = +$('#glR').value, t = +$('#glT').value, n = glN;
+    $('#glPo').textContent = tk(P);
+    const c = C.compound(P, r, t, n), s = C.simple(P, r, t);
+    const dExact = C.doublingTime(r, n), d72 = C.rule72(r);
+    const xmax = Math.max(t, 1);
+    const top = Math.max(c.amount, s.amount, P) * 1.1;
+    const [u, ul] = C.axisUnit(top);
+    const N = 120, cp = [], sp = [];
+    for (let k = 0; k <= N; k++) { const x = t * k / N; cp.push([x, C.compound(P, r, x, n).amount / u]); sp.push([x, C.simple(P, r, x).amount / u]); }
+    const series = [];
+    if (2 * P <= top) series.push({ pts: [[0, 2 * P / u], [xmax, 2 * P / u]], color: '--muted', width: 1.4, dash: '5 5' });
+    series.push({ pts: sp, color: '--r', dash: '7 5' }, { pts: cp, color: '--a', fill: true });
+    const dots = [{ x: t, y: c.amount / u, color: '--a' }, { x: t, y: s.amount / u, color: '--r', r: 3.5 }];
+    if (dExact != null && dExact <= t) dots.push({ x: dExact, y: 2 * P / u, color: '--ink', r: 4, label: 'দ্বিগুণ' });
+    if (d72 != null && d72 <= t) dots.push({ x: d72, y: 2 * P / u, color: '--c', r: 3.5 });
+    plot(glSvg, { x: [0, xmax], y: [0, top / u], xl: 'বছর', yl: ul, series, dots });
+    const err72 = dExact != null ? d72 - dExact : null;
+    readout($('#glOut'), [
+      ['চক্রবৃদ্ধিতে মোট', tk(c.amount)],
+      ['সরল সুদে মোট', tk(s.amount)],
+      ['বাড়তি (সুদের ওপর সুদ)', tk(c.amount - s.amount)],
+      ['কথায়', C.words(c.amount) + ' টাকা'],
+      ['আসল কত গুণ', '× ' + fmt(c.amount / P, 3)],
+      ['কার্যকর বার্ষিক হার', pct(C.effectiveRate(r, n))],
+      ['দ্বিগুণ (সঠিক)', yrs(dExact)],
+      ['দ্বিগুণ (৭২-এর নিয়ম)', d72 == null ? 'কখনো না' : yrs(d72) + (err72 != null ? ' (' + (err72 >= 0 ? '+' : '−') + fmt(Math.abs(err72), 2) + ')' : '')]
+    ]);
+    const rr = r / 100, steps = [];
+    steps.push(['প্রদত্ত মান', 'P = ' + tk(P) + ', r = ' + fmt(r, 2) + '% = ' + fmt(rr, 4) + ', t = ' + t + ' বছর, ' + nName[n] + (n === Infinity ? ' (n → ∞)' : ' (n = ' + n + ')')]);
+    if (n === Infinity) {
+      steps.push(['অবিরত চক্রবৃদ্ধিতে গুণক e^(rt)', 'e^(' + fmt(rr, 4) + ' × ' + t + ') = e^' + fmt(rr * t, 4) + ' = ' + fmt(C.factor(r, t, n), 5)]);
+    } else {
+      steps.push(['প্রতিবারের হার আর মোট কতবার', 'r/n = ' + fmt(rr / n, 6) + ',  nt = ' + n + ' × ' + t + ' = ' + n * t]);
+      steps.push(['গুণক (1 + r/n)^(nt)', '(1 + ' + fmt(rr / n, 6) + ')^' + n * t + ' = ' + fmt(C.factor(r, t, n), 5)]);
+    }
+    steps.push(['চক্রবৃদ্ধিতে মোট', 'A = ' + tk(P) + ' × ' + fmt(C.factor(r, t, n), 5) + ' = ' + tk(c.amount, 2)]);
+    steps.push(['সরল সুদে মোট', 'A_s = P(1 + rt) = ' + tk(P) + ' × (1 + ' + fmt(rr, 4) + ' × ' + t + ') = ' + tk(s.amount, 2)]);
+    if (t === 0) steps.push(['সময় শূন্য: সুদ জমার সময়ই পায়নি, তাই A = P', '']);
+    else if (r === 0) steps.push(['হার শূন্য: টাকা বাড়ে না, দ্বিগুণও কখনো হবে না', '']);
+    else {
+      steps.push(['দ্বিগুণ হওয়ার সঠিক সময়', 'ln 2 / ln(' + fmt(C.factor(r, 1, n), 5) + ') = ' + fmt(dExact, 2) + ' বছর']);
+      steps.push(['৭২-এর নিয়মে অনুমান', '72 / ' + fmt(r, 2) + ' = ' + fmt(d72, 2) + ' বছর']);
+      if (t === 1 && n === 1) steps.push(['১ বছর, বছরে একবার চক্রবৃদ্ধি: সরল আর চক্রবৃদ্ধি সমান', '']);
+    }
+    work($('#glWork'), steps);
+  }
+  $('#glN').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    glN = b.dataset.n === 'Infinity' ? Infinity : +b.dataset.n;
+    $$('#glN button').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    glDraw();
+  });
+  const glP = bindRange('glP', '', glDraw);
+  const glR = bindRange('glR', '%', glDraw);
+  const glT = bindRange('glT', ' বছর', glDraw);
+  glP.upd(); glR.upd(); glT.upd();
+
+  /* ---------- DPS lab ---------- */
+  const dpSvg = $('#dpSvg');
+  function dpDraw() {
+    const D = +$('#dpD').value, r = +$('#dpR').value, t = +$('#dpT').value;
+    $('#dpDo').textContent = tk(D);
+    const m = C.monthlyDeposit(D, r, t), ser = C.depositSeries(D, r, t);
+    const top = Math.max(m.amount, D) * 1.1;
+    const [u, ul] = C.axisUnit(top);
+    plot(dpSvg, { x: [0, Math.max(t, 1)], y: [0, top / u], xl: 'বছর', yl: ul,
+      series: [{ pts: ser.map(q => [q[0] / 12, q[1] / u]), color: '--r', dash: '7 5' }, { pts: ser.map(q => [q[0] / 12, q[2] / u]), color: '--a', fill: true }],
+      dots: [{ x: t, y: m.amount / u, color: '--a' }] });
+    readout($('#dpOut'), [
+      ['কিস্তির সংখ্যা', bn(m.months) + 'টি'],
+      ['নিজের মোট জমা', tk(m.paid)],
+      ['মেয়াদ শেষে', tk(m.amount)],
+      ['মুনাফা (কর বাদের আগে)', tk(m.profit)],
+      ['মুনাফা জমার কত ভাগ', m.paid > 0 ? pct(m.profit / m.paid * 100) : '0%']
+    ]);
+    const i = r / 1200, steps = [['মাসিক হার ও কিস্তির সংখ্যা', 'i = ' + fmt(r, 2) + '% / 12 = ' + fmt(i, 6) + ',  m = 12 × ' + t + ' = ' + m.months]];
+    if (m.months === 0) steps.push(['মেয়াদ শূন্য: কোনো কিস্তি জমা হয়নি, তাই ব্যালান্স ৳0', '']);
+    else if (r === 0) steps.push(['হার শূন্য: শুধু নিজের জমা ফেরত', 'A = D × m = ' + tk(D) + ' × ' + m.months + ' = ' + tk(m.amount)]);
+    else {
+      const g = Math.pow(1 + i, m.months);
+      steps.push(['গুণক (1 + i)^m', '(1 + ' + fmt(i, 6) + ')^' + m.months + ' = ' + fmt(g, 5)]);
+      steps.push(['গুণোত্তর ধারার যোগফল', '((1 + i)^m − 1) / i = ' + fmt((g - 1) / i, 3)]);
+      steps.push(['মাসের শুরুতে জমা, তাই আরও এক মাসের সুদ: × (1 + i)', 'A = ' + tk(D) + ' × ' + fmt((g - 1) / i, 3) + ' × ' + fmt(1 + i, 6) + ' = ' + tk(m.amount)]);
+      steps.push(['মুনাফা = মেয়াদ শেষের টাকা − নিজের জমা', tk(m.amount) + ' − ' + tk(m.paid) + ' = ' + tk(m.profit)]);
+    }
+    work($('#dpWork'), steps);
+  }
+  const dpD = bindRange('dpD', '', dpDraw);
+  const dpR = bindRange('dpR', '%', dpDraw);
+  const dpT = bindRange('dpT', ' বছর', dpDraw);
+  dpD.upd(); dpR.upd(); dpT.upd();
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    ['৳20,000 বছরে 5% সরল সুদে ২ বছর রাখলে সুদ কত?', ['৳2,000', '৳2,050', '৳1,000', '৳4,000'], 0, R`\(I=Prt=20000\times0.05\times2=2000\)। ৳2,050 হতো চক্রবৃদ্ধি সুদে, কারণ দ্বিতীয় বছরে ৳1,000-এর ওপরও 5% যোগ হতো।`],
+    ['৳10,000 বছরে 10% চক্রবৃদ্ধি সুদে ২ বছর পর মোট কত হবে?', ['৳12,000', '৳12,100', '৳12,210', '৳11,000'], 1, R`\(A=10000\times(1.1)^2=10000\times1.21=12100\)। ৳12,000 হলো সরল সুদের উত্তর।`],
+    ['৭২-এর নিয়মে বার্ষিক 6% হারে টাকা দ্বিগুণ হতে আনুমানিক কত বছর লাগে?', ['6 বছর', '12 বছর', '18 বছর', '72 বছর'], 1, R`\(72/6=12\) বছর। সঠিক মান \(\ln2/\ln1.06\approx11.9\) বছর, প্রায় একই।`],
+    ['সময়ের সাথে চক্রবৃদ্ধি সুদে মোট টাকার লেখচিত্র দেখতে কেমন?', ['অনুভূমিক সরলরেখা', 'ঢালু সরলরেখা', 'ক্রমশ খাড়া হতে থাকা বাঁকা রেখা', 'নিচের দিকে নামা রেখা'], 2, R`\(A=P(1+r)^t\) সূচকীয় (exponential): প্রতি বছর আগের চেয়ে বেশি টাকা যোগ হয়, তাই রেখা ক্রমশ খাড়া হয়। ঢালু সরলরেখা হলো সরল সুদ।`],
+    ['একই বার্ষিক 12% হারে কোন ব্যবস্থায় এক বছরে সবচেয়ে বেশি টাকা পাওয়া যাবে?', ['বার্ষিক চক্রবৃদ্ধি', 'ত্রৈমাসিক চক্রবৃদ্ধি', 'মাসিক চক্রবৃদ্ধি', 'দৈনিক চক্রবৃদ্ধি'], 3, 'যত ঘন ঘন সুদ আসলে যোগ হয়, তত আগে থেকে সুদের ওপর সুদ শুরু হয়। দৈনিকে কার্যকর হার প্রায় 12.75%, মাসিকে 12.68%, বার্ষিকে 12%।'],
+    ['বার্ষিক 10% হার ষাণ্মাসিক (বছরে দুবার) চক্রবৃদ্ধি হলে কার্যকর বার্ষিক হার কত?', ['10%', '10.25%', '20%', '5%'], 1, R`প্রতি ছয় মাসে 5%: \((1.05)^2-1=1.1025-1=0.1025\), অর্থাৎ 10.25%।`],
+    ['সুদের হার 0% হলে ৳50,000 দশ বছর পর কত হবে?', ['৳50,000', '৳0', '৳5,00,000', '৳1,00,000'], 0, R`\(r=0\) হলে \((1+0)^{10}=1\), তাই \(A=P\)। সুদ না থাকলে টাকা বাড়েও না, কমেও না।`],
+    ['বার্ষিক 8% চক্রবৃদ্ধিতে টাকা ৪ গুণ হতে আনুমানিক কত বছর লাগবে?', ['9 বছর', '18 বছর', '32 বছর', '36 বছর'], 1, R`দ্বিগুণ হতে প্রায় \(72/8=9\) বছর; ৪ গুণ মানে দ্বিগুণের দ্বিগুণ, তাই আরও 9 বছর, মোট প্রায় 18 বছর।`],
+    ['সঞ্চয়ের সুদ বছরে 6% আর মূল্যস্ফীতিও বছরে 6% হলে কেনার ক্ষমতা—', ['প্রতি বছর 6% বাড়ে', 'প্রায় একই থাকে', 'প্রতি বছর 12% বাড়ে', 'প্রতি বছর 6% কমে'], 1, R`প্রকৃত হার \(=\frac{1.06}{1.06}-1=0\)। টাকার অঙ্ক বাড়ে, কিন্তু দামও একই হারে বাড়ে, তাই কেনার ক্ষমতা প্রায় অপরিবর্তিত।`],
+    [R`\(A=P\left(1+\frac{r}{n}\right)^{nt}\) সূত্রে n কী বোঝায়?`, ['মোট বছর', 'বছরে কতবার সুদ আসলে যোগ হয়', 'সুদের হার', 'কিস্তির পরিমাণ'], 1, 'n হলো বছরে চক্রবৃদ্ধির সংখ্যা: ত্রৈমাসিক 4, মাসিক 12, দৈনিক 365। প্রতিবার হার r/n, আর t বছরে মোট nt বার।'],
+    ['ক্রেডিট কার্ডে মাসে 3% চক্রবৃদ্ধি সুদ হলে বছরে কার্যকর হার প্রায় কত?', ['36%', '42.6%', '30%', '3%'], 1, R`\((1.03)^{12}-1=1.4258-1\approx42.6\%\)। মাসিক হারকে 12 দিয়ে গুণ করলে (36%) সুদের ওপর সুদ বাদ পড়ে যায়।`],
+    ['সুদের হার 6% থেকে বাড়িয়ে 12% করলে টাকা দ্বিগুণ হওয়ার সময় মোটামুটি—', ['দ্বিগুণ হয়', 'অর্ধেক হয়', 'একই থাকে', 'চার গুণ হয়'], 1, R`৭২-এর নিয়মে সময় হারের ব্যস্তানুপাতিক: \(72/6=12\) বছর থেকে \(72/12=6\) বছর।`],
+    ['৳1,00,000 বছরে 10% হারে ৩ বছর রাখলে চক্রবৃদ্ধি ও সরল সুদের পার্থক্য কত?', ['৳0', '৳1,000', '৳3,100', '৳33,100'], 2, R`চক্রবৃদ্ধি: \(100000\times1.331=133100\); সরল: \(130000\)। পার্থক্য ৳3,100। ৳33,100 হলো মোট চক্রবৃদ্ধি সুদ।`],
+    ['৫ বছর পর ৳1,61,051 পেতে বার্ষিক 10% চক্রবৃদ্ধি সুদে আজ কত রাখতে হবে?', ['৳1,00,000', '৳1,10,000', '৳80,525', '৳1,50,000'], 0, R`বর্তমান মূল্য \(P=\dfrac{A}{(1+r)^t}=\dfrac{161051}{(1.1)^5}=\dfrac{161051}{1.61051}=100000\)।`],
+    ['যে টাকা চক্রবৃদ্ধি সুদে ২০ বছরে ৪ গুণ হয়, একই হারে ৪০ বছরে তা কত গুণ হবে?', ['8 গুণ', '12 গুণ', '16 গুণ', '40 গুণ'], 2, R`\((1+r)^{40}=\left[(1+r)^{20}\right]^2=4^2=16\)। চক্রবৃদ্ধিতে সময় দ্বিগুণ হলে গুণক বর্গ হয়, দ্বিগুণ নয়।`],
+    ['প্রতি মাসে ৳1,000 করে ১২ মাস জমালে, সুদ 0% হলে বছর শেষে কত থাকবে?', ['৳1,000', '৳12,000', '৳12,780', '৳6,000'], 1, R`হার শূন্য হলে মাসিক জমার সূত্র দাঁড়ায় \(A=D\times m=1000\times12=12000\)। মুনাফা না থাকায় শুধু নিজের জমা।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>

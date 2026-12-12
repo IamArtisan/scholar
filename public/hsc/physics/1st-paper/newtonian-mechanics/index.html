@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>নিউটনিয়ান বলবিদ্যা · এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র · HSC | Scholar</title>
+<meta name="description" content="নিউটনের গতিসূত্র, ঘাত, ভরবেগের সংরক্ষণ, সংঘর্ষ, ঘর্ষণ, ব্যাংকিং, টর্ক, জড়তার ভ্রামক ও কৌণিক ভরবেগ: সংঘর্ষ, বাঁকা রাস্তা আর গড়ানো দৌড়ের ইন্টারঅ্যাকটিভ ল্যাবসহ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/physics/1st-paper/newtonian-mechanics/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="নিউটনিয়ান বলবিদ্যা · এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/physics/1st-paper/newtonian-mechanics/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+</head>
+<body data-chapter="hsc/physics/1st-paper/newtonian-mechanics" data-chapter-title="নিউটনিয়ান বলবিদ্যা" data-chapter-sub="এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ৪">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/physics/">পদার্থবিজ্ঞান</a><span class="sep">/</span><a href="/hsc/physics/1st-paper/">পদার্থবিজ্ঞান প্রথম পত্র</a><span class="sep">/</span><b aria-current="page">৪. নিউটনিয়ান বলবিদ্যা</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ৪</div>
+  <h1>নিউটনিয়ান বলবিদ্যা<span class="en">Newtonian Mechanics</span></h1>
+  <p class="lead">ঝাঁকুনি খেয়ে দুটি ট্রলি ধাক্কা খেল। কোনটা কত বেগে ছিটকে যাবে? ধাক্কার আগে মোট ভরবেগ যা ছিল, পরেও ঠিক তা-ই থাকে, কিন্তু গতিশক্তি সব সময় থাকে না। নিচে দুই ট্রলির ভর <b style="color:var(--a)">m₁</b>, <b style="color:var(--b)">m₂</b>, বেগ আর প্রত্যয়নী গুণাঙ্ক <b>e</b> বদলাও, তারপর "ধাক্কা দাও" চাপো। নিচের বার দুটিতে দেখবে ভরবেগ অপরিবর্তিত, আর গতিশক্তির লাল অংশটুকু হারিয়ে গেছে।</p>
+
+  <div class="lab" id="cl">
+    <div class="lab-head"><b>সংঘর্ষ ল্যাব</b><span class="tag">ডানে চলা ধনাত্মক · e = 1 স্থিতিস্থাপক, e = 0 জোড়া লেগে যায়</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="clSvg" viewBox="0 0 420 300" role="img" aria-label="রেলপথে দুটি ট্রলির সংঘর্ষ, নিচে ভরবেগ ও গতিশক্তির বার"></svg></div>
+      <div class="controls">
+        <div class="ctl"><label for="clM1">ভর m₁ <output id="clM1o"></output></label><input type="range" id="clM1" min="0" max="10" step="0.5" value="2"></div>
+        <div class="ctl"><label for="clM2">ভর m₂ <output id="clM2o"></output></label><input type="range" id="clM2" min="0" max="10" step="0.5" value="4"></div>
+        <div class="ctl"><label for="clU1">বেগ u₁ <output id="clU1o"></output></label><input type="range" id="clU1" min="-10" max="10" step="0.5" value="6"></div>
+        <div class="ctl"><label for="clU2">বেগ u₂ <output id="clU2o"></output></label><input type="range" id="clU2" min="-10" max="10" step="0.5" value="0"></div>
+        <div class="ctl"><label for="clE">প্রত্যয়নী গুণাঙ্ক e <output id="clEo"></output></label><input type="range" id="clE" min="0" max="1" step="0.05" value="1"></div>
+        <div class="btns"><button class="b" type="button" id="clGo">▶ ধাক্কা দাও</button><button class="b" type="button" id="clEq">সমান ভর, e = 1</button><button class="b" type="button" id="clStick">জোড়া লাগে (e = 0)</button></div>
+        <dl class="readout" id="clOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <div class="fml small">\(m_1u_1+m_2u_2=m_1v_1+m_2v_2,\quad v_2-v_1=e(u_1-u_2)\)</div>
+      <ol id="clWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="prep" data-title="শুরুর আগে" data-n="শুরু">
+<div class="sec-head"><span class="num">শুরু</span><h2>শুরুর আগে যা লাগবে<span class="en">Before you start</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>এই অধ্যায়ে গতিবিদ্যার সূত্রগুলো ধরে নিয়ে প্রশ্ন করব: গতি <b>কেন</b> বদলায়? উত্তর হলো বল। যা আগে থেকে জানা থাকা দরকার:</p>
+<ul>
+  <li><b>গতির সমীকরণ:</b> \(v=u+at\), \(s=ut+\tfrac12at^2\), \(v^2=u^2+2as\)। দরকার হলে <a href="/hsc/physics/1st-paper/dynamics/#equations">গতিবিদ্যার সমীকরণ</a> দেখে নাও।</li>
+  <li><b>বৃত্তীয় গতি:</b> \(v=\omega r\), কেন্দ্রমুখী ত্বরণ \(a=v^2/r=\omega^2r\) (<a href="/hsc/physics/1st-paper/dynamics/#circular">গতিবিদ্যা, বৃত্তীয় গতি</a>)।</li>
+  <li><b>ভেক্টর বিভাজন:</b> ঢালু তলে ওজন mg কে ঢাল বরাবর \(mg\sin\theta\) আর ঢালের লম্বে \(mg\cos\theta\) উপাংশে ভাগ করতে হয় (<a href="/hsc/physics/1st-paper/vector/#resolution">ভেক্টরের বিভাজন</a>)।</li>
+</ul>
+<h3>বলের অঙ্ক করার পদ্ধতি</h3>
+<ol class="method">
+  <li><span><b>বস্তু আলাদা কর।</b> যে বস্তুর গতি চাওয়া হয়েছে, শুধু তার ওপর ক্রিয়াশীল বলগুলো আঁক (মুক্ত বস্তু চিত্র)।</span></li>
+  <li><span><b>অক্ষ বাছাই:</b> ত্বরণের দিকে একটি অক্ষ নাও; ঢালু তলে ঢাল বরাবর ও ঢালের লম্বে।</span></li>
+  <li><span><b>প্রতি অক্ষে \(\sum F=ma\)</b> লেখো। যে দিকে ত্বরণ নেই, সেদিকে বলের যোগফল শূন্য।</span></li>
+  <li><span><b>সংঘর্ষ বা বিস্ফোরণে</b> বল না খুঁজে ভরবেগের সংরক্ষণ ব্যবহার কর; ঘূর্ণনে \(\tau=I\alpha\) ও \(L=I\omega\)।</span></li>
+  <li><span><b>যাচাই:</b> একক মিলছে কি না, আর চিহ্ন (দিক) যুক্তিসংগত কি না দেখো।</span></li>
+</ol>
+</section>
+
+<section class="chap" id="laws" data-title="নিউটনের গতিসূত্র ও জড়তা" data-n="৪.১">
+<div class="sec-head"><span class="num">৪.১</span><h2>নিউটনের গতিসূত্র ও জড়তা<span class="en">Newton's laws and inertia</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>চলন্ত বাস হঠাৎ ব্রেক কষলে যাত্রীরা সামনে ঝুঁকে পড়েন, আর হঠাৎ চলতে শুরু করলে পেছনে হেলে যান। শরীর তার আগের অবস্থা ধরে রাখতে চায়, এই ধর্মই <b>জড়তা</b>।</p>
+<div class="def"><b>প্রথম সূত্র (জড়তার সূত্র):</b> বাইরে থেকে নিট বল প্রযুক্ত না হলে স্থির বস্তু স্থিরই থাকে, আর গতিশীল বস্তু সুষম বেগে সরলপথে চলতে থাকে। এ সূত্র থেকে বলের <b>সংজ্ঞা</b> পাওয়া যায়: যা বস্তুর স্থিতি বা গতির অবস্থা বদলায় বা বদলাতে চায়, তা-ই বল।</div>
+<ul>
+  <li><b>স্থিতি জড়তা:</b> স্থির বস্তুর স্থির থাকতে চাওয়া। কম্বল ঝাড়লে ধুলা কম্বল ছেড়ে পড়ে যায়।</li>
+  <li><b>গতি জড়তা:</b> গতিশীল বস্তুর চলতে থাকতে চাওয়া। লাফ দেওয়ার আগে দৌড়ে আসলে বেশি দূর যাওয়া যায়।</li>
+  <li>জড়তার পরিমাপ হলো <b>ভর</b>। ভর যত বেশি, অবস্থা বদলাতে তত বেশি বল লাগে।</li>
+</ul>
+<div class="def"><b>দ্বিতীয় সূত্র:</b> বস্তুর ভরবেগের পরিবর্তনের হার প্রযুক্ত বলের সমানুপাতিক এবং বল যেদিকে ক্রিয়া করে ভরবেগের পরিবর্তনও সেদিকে হয়।</div>
+<div class="eq">\[\vec F=\frac{d\vec p}{dt}=\frac{d(m\vec v)}{dt}=m\frac{d\vec v}{dt}=m\vec a\quad(\text{ভর স্থির হলে})\]</div>
+<p>এখানে \(\vec p=m\vec v\) <b>ভরবেগ</b> (একক kg m s⁻¹), F বল (একক নিউটন, 1 N = 1 kg m s⁻²)। এ সূত্র থেকে বলের <b>পরিমাপ</b> পাওয়া যায়। রকেটের মতো যেখানে ভর বদলায়, সেখানে \(F=dp/dt\) রূপটাই ব্যবহার করতে হয়।</p>
+<div class="def"><b>তৃতীয় সূত্র:</b> প্রত্যেক ক্রিয়ারই একটি সমান ও বিপরীত প্রতিক্রিয়া আছে। ক্রিয়া ও প্রতিক্রিয়া <b>দুটি ভিন্ন বস্তুর</b> ওপর কাজ করে, তাই একে অপরকে বাতিল করে না।</div>
+<p>নৌকা থেকে তীরে লাফ দিলে নৌকা পেছনে সরে যায়; সাঁতারু পানিকে পেছনে ঠেলে, পানি তাকে সামনে ঠেলে। টেবিলে রাখা বইয়ের ওজন আর টেবিলের অভিলম্ব প্রতিক্রিয়া কিন্তু ক্রিয়া-প্রতিক্রিয়া জোড় নয়, কারণ দুটিই বইয়ের ওপর কাজ করে।</p>
+<div class="note"><b>জড় কাঠামো:</b> নিউটনের সূত্র কেবল জড় প্রসঙ্গ কাঠামোয় (স্থির বা সমবেগে চলমান) সরাসরি খাটে। ত্বরণশীল লিফট বা বাঁক নেওয়া গাড়ির ভেতর থেকে হিসাব করলে কাল্পনিক বল ধরতে হয়।</div>
+<h3>লিফটে আপাত ওজন</h3>
+<p>লিফটের মেঝে তোমাকে যে অভিলম্ব বল R দিয়ে ঠেলে, ওজন মাপার যন্ত্র সেটাই দেখায়। ওপরের দিকে ত্বরণ a ধনাত্মক ধরলে \(R-mg=ma\), অর্থাৎ \(R=m(g+a)\)। লিফট মুক্তভাবে পড়লে \(a=-g\), তখন \(R=0\): ভরশূন্যতা।</p>
+<details class="ex"><summary><span class="q">60 kg ভরের একজন ছাত্র লিফটে ওজন মাপার যন্ত্রে দাঁড়িয়ে। লিফট (ক) 2 m/s² ত্বরণে ওপরে উঠলে, (খ) 2 m/s² ত্বরণে নিচে নামলে, (গ) মুক্তভাবে পড়লে যন্ত্রের পাঠ কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>m = 60 kg, g = 9.8 m/s², ওপরের দিক ধনাত্মক</div></div>
+<div class="row idea"><b>ধারণা</b><div>যন্ত্রের পাঠ = মেঝের প্রতিক্রিয়া R। নিট বল \(R-mg\) ত্বরণ সৃষ্টি করে।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(R=m(g+a)\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>(ক) \(R=60(9.8+2)=708\) N</li><li>(খ) \(R=60(9.8-2)=468\) N</li><li>(গ) \(a=-9.8\): \(R=60(9.8-9.8)=0\)</li></ol></div>
+<span class="ans">708 N, 468 N, 0 N (স্থির লিফটে 588 N)</span></div></details>
+</section>
+
+<section class="chap" id="impulse" data-title="ভরবেগ ও বলের ঘাত" data-n="৪.২">
+<div class="sec-head"><span class="num">৪.২</span><h2>ভরবেগ ও বলের ঘাত<span class="en">Momentum and impulse</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ক্রিকেট বল ক্যাচ ধরার সময় খেলোয়াড় হাত পেছনে টেনে নেন। কেন? বলের ভরবেগ শূন্য করতেই হবে, কিন্তু সময়টা বাড়িয়ে দিলে হাতে বল কম লাগে।</p>
+<div class="def"><b>বলের ঘাত (Impulse):</b> বল ও তার ক্রিয়াকালের গুণফল, যা ভরবেগের পরিবর্তনের সমান। \(\vec J=\vec F\,\Delta t=\Delta\vec p=m\vec v-m\vec u\)। একক N s, যা kg m s⁻¹-এর সমান।</div>
+<p>খুব অল্প সময় ধরে ক্রিয়াশীল বড় বলকে <b>ঘাত বল</b> বলে (ব্যাটের আঘাত, হাতুড়ির বাড়ি)। এমন বল সময়ের সাথে বদলায়, তাই ঘাত হলো বল-সময় (F–t) লেখচিত্রের নিচের ক্ষেত্রফল:</p>
+<div class="eq">\[J=\int_0^{\Delta t}F\,dt=\bar F\,\Delta t\]</div>
+<div class="lab" id="ip">
+  <div class="lab-head"><b>বল-সময় লেখচিত্র ল্যাব</b><span class="tag">ছায়াঘেরা ক্ষেত্রফল = ঘাত = ভরবেগের পরিবর্তন</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="ipSvg" viewBox="0 0 420 240" role="img" aria-label="বল-সময় লেখচিত্র, নিচের ক্ষেত্রফল ছায়াঘেরা"></svg></div>
+    <div class="controls">
+      <div class="btns" id="ipShape"><button class="b on" type="button" data-s="tri">ত্রিভুজ</button><button class="b" type="button" data-s="sine">অর্ধ-সাইন</button><button class="b" type="button" data-s="rect">আয়তাকার</button></div>
+      <div class="ctl"><label for="ipF">সর্বোচ্চ বল F<sub>max</sub> <output id="ipFo"></output></label><input type="range" id="ipF" min="0" max="1000" step="10" value="400"></div>
+      <div class="ctl"><label for="ipDt">ক্রিয়াকাল Δt <output id="ipDto"></output></label><input type="range" id="ipDt" min="0.01" max="0.2" step="0.01" value="0.05"></div>
+      <div class="ctl"><label for="ipM">বলের ভর m <output id="ipMo"></output></label><input type="range" id="ipM" min="0.1" max="1" step="0.05" value="0.5"></div>
+      <dl class="readout" id="ipOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <div class="fml small">\(J=\text{ক্ষেত্রফল}=\bar F\Delta t,\quad v=u+J/m\ (u=0)\)</div>
+    <ol id="ipWork"></ol>
+  </div>
+</div>
+<p class="small">একই ঘাত পেতে Δt বাড়ালে গড় বল কমে। গাড়ির এয়ারব্যাগ, হেলমেটের ফোম আর লং জাম্পের বালির গর্ত এই কাজটাই করে।</p>
+<details class="ex"><summary><span class="q">0.16 kg ভরের একটি ক্রিকেট বল 30 m/s বেগে ব্যাটে এসে 20 m/s বেগে সোজা উল্টো দিকে ফিরে গেল। ব্যাট ও বলের সংস্পর্শকাল 0.01 s হলে গড় বল কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>ব্যাট থেকে ফেরার দিক ধনাত্মক: u = −30 m/s, v = 20 m/s, m = 0.16 kg, Δt = 0.01 s</div></div>
+<div class="row idea"><b>ধারণা</b><div>দিক উল্টে যাওয়ায় বেগের পরিবর্তন 20 − (−30) = 50 m/s, শুধু 10 m/s নয়।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\bar F=\dfrac{m(v-u)}{\Delta t}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>ঘাত \(J=0.16\times50=8\) N s</li><li>\(\bar F=8/0.01=800\) N</li></ol></div>
+<span class="ans">800 N (ঘাত 8 N s)</span></div></details>
+<details class="ex"><summary><span class="q">একটি ফুটবলে লাথির বল ত্রিভুজাকারে বেড়ে 0.025 s এ সর্বোচ্চ 400 N হয়ে আবার 0.05 s এ শূন্যে নামে। 0.5 kg ভরের স্থির বলটি কত বেগ পাবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ঘাত = F–t লেখের নিচের ত্রিভুজের ক্ষেত্রফল।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(J=\tfrac12F_{max}\Delta t,\ v=J/m\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(J=\tfrac12\times400\times0.05=10\) N s</li><li>\(v=10/0.5=20\) m/s</li></ol></div>
+<span class="ans">20 m/s</span></div></details>
+</section>
+
+<section class="chap" id="conservation" data-title="ভরবেগের সংরক্ষণ" data-n="৪.৩">
+<div class="sec-head"><span class="num">৪.৩</span><h2>রৈখিক ভরবেগের সংরক্ষণ<span class="en">Conservation of linear momentum</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>সূত্র:</b> কোনো ব্যবস্থার ওপর বাইরের নিট বল শূন্য হলে ব্যবস্থার মোট রৈখিক ভরবেগ ধ্রুব থাকে। \(\sum\vec F_{ext}=0\Rightarrow\sum m\vec v=\text{ধ্রুবক}\)।</div>
+<p><b>প্রমাণের ধারণা:</b> দুটি বস্তু ধাক্কা খাওয়ার সময় তৃতীয় সূত্র অনুযায়ী \(\vec F_{12}=-\vec F_{21}\)। দুজনের ওপর বল একই সময় Δt ধরে কাজ করে, তাই \(\Delta\vec p_1=-\Delta\vec p_2\), অর্থাৎ \(\Delta(\vec p_1+\vec p_2)=0\)।</p>
+<ul>
+  <li><b>বন্দুকের পশ্চাৎবেগ:</b> শুরুতে মোট ভরবেগ শূন্য, তাই \(mv+MV=0\Rightarrow V=-\dfrac{mv}{M}\)। ঋণাত্মক চিহ্ন বলে বন্দুক গুলির উল্টো দিকে যায়।</li>
+  <li><b>বিস্ফোরণ:</b> স্থির বোমা দুই টুকরা হলে টুকরা দুটি বিপরীত দিকে ছোটে, \(m_1v_1=-m_2v_2\)। গতিশক্তি আসে রাসায়নিক শক্তি থেকে।</li>
+  <li><b>রকেট:</b> প্রতি সেকেন্ডে \(dm/dt\) ভরের গ্যাস রকেটের সাপেক্ষে u বেগে বের হলে ধাক্কা বল (thrust) \(F=u\,\dfrac{dm}{dt}\)। বাতাস না থাকলেও রকেট চলে, কারণ সে ঠেলে নিজের গ্যাসকে।</li>
+</ul>
+<details class="ex"><summary><span class="q">4 kg ভরের একটি বন্দুক থেকে 20 g ভরের গুলি 400 m/s বেগে ছোড়া হলো। বন্দুকের পশ্চাৎবেগ কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>m = 0.02 kg, v = 400 m/s, M = 4 kg</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(V=-\dfrac{mv}{M}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(V=-\dfrac{0.02\times400}{4}=-2\) m/s</li></ol></div>
+<span class="ans">2 m/s, গুলির উল্টো দিকে</span></div></details>
+<details class="ex"><summary><span class="q">স্থির অবস্থায় থাকা 3 kg ভরের একটি বস্তু বিস্ফোরিত হয়ে 1 kg ও 2 kg এর দুই টুকরা হলো। 1 kg টুকরাটি 12 m/s বেগে ছুটলে অন্যটির বেগ এবং বিস্ফোরণে মুক্ত গতিশক্তি কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(m_1v_1+m_2v_2=0\), \(E=\tfrac12m_1v_1^2+\tfrac12m_2v_2^2\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(v_2=-\dfrac{1\times12}{2}=-6\) m/s</li><li>\(E=\tfrac12(1)(144)+\tfrac12(2)(36)=72+36=108\) J</li></ol></div>
+<span class="ans">6 m/s উল্টো দিকে, 108 J</span></div></details>
+<p class="small">রকেট: গ্যাস 2000 m/s বেগে প্রতি সেকেন্ডে 5 kg হারে বের হলে ধাক্কা বল \(2000\times5=10^4\) N।</p>
+</section>
+
+<section class="chap" id="collision" data-title="সংঘর্ষ" data-n="৪.৪">
+<div class="sec-head"><span class="num">৪.৪</span><h2>সংঘর্ষ ও প্রত্যয়নী গুণাঙ্ক<span class="en">Collisions and coefficient of restitution</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>সব সংঘর্ষেই মোট ভরবেগ সংরক্ষিত থাকে (বাইরের বল নগণ্য)। পার্থক্য হয় গতিশক্তিতে:</p>
+<div class="tw"><table class="t"><tr><th>ধরন</th><th>গতিশক্তি</th><th>e</th><th>উদাহরণ</th></tr>
+<tr><td>স্থিতিস্থাপক</td><td>সংরক্ষিত</td><td>1</td><td>গ্যাসের অণুর সংঘর্ষ, প্রায় বিলিয়ার্ড বল</td></tr>
+<tr><td>অস্থিতিস্থাপক</td><td>কিছু অংশ তাপ, শব্দ, বিকৃতিতে যায়</td><td>0 &lt; e &lt; 1</td><td>মেঝেতে বলের লাফ</td></tr>
+<tr><td>পূর্ণ অস্থিতিস্থাপক</td><td>সবচেয়ে বেশি হারায়, বস্তু জোড়া লেগে চলে</td><td>0</td><td>কাদার দলা, বালির বস্তায় গুলি</td></tr></table></div>
+<div class="def"><b>প্রত্যয়নী গুণাঙ্ক:</b> সংঘর্ষের পর বিচ্ছেদের আপেক্ষিক বেগ ও সংঘর্ষের আগে নৈকট্যের আপেক্ষিক বেগের অনুপাত: \(e=\dfrac{v_2-v_1}{u_1-u_2}\)।</div>
+<p>ভরবেগের সমীকরণ আর e-এর সংজ্ঞা একসাথে সমাধান করলে:</p>
+<div class="eq">\[v_1=\frac{m_1u_1+m_2u_2-m_2e(u_1-u_2)}{m_1+m_2},\qquad v_2=\frac{m_1u_1+m_2u_2+m_1e(u_1-u_2)}{m_1+m_2}\]</div>
+<div class="eq">\[\text{গতিশক্তি হ্রাস}=\frac12\,\frac{m_1m_2}{m_1+m_2}\,(1-e^2)(u_1-u_2)^2\]</div>
+<ul>
+  <li>e = 1, \(m_1=m_2\): বেগ বিনিময় হয় (নিউটনের দোলনা)।</li>
+  <li>e = 1, ভারী বস্তু হালকা স্থির বস্তুকে ধাক্কা দিলে হালকাটি প্রায় \(2u_1\) বেগে ছোটে; হালকা বস্তু ভারী দেয়ালে লাগলে প্রায় একই দ্রুতিতে ফিরে আসে।</li>
+  <li>h₁ উচ্চতা থেকে ফেলা বল h₂ পর্যন্ত লাফালে \(e=\sqrt{h_2/h_1}\), n-তম লাফের পর উচ্চতা \(e^{2n}h_1\)।</li>
+</ul>
+<p>ওপরের সংঘর্ষ ল্যাবে e = 0 করলে দেখবে দুই ট্রলি একই বেগে চলে, আর গতিশক্তির লাল (হারানো) অংশ সবচেয়ে বড়।</p>
+<details class="ex"><summary><span class="q">2 kg ভরের একটি বস্তু 6 m/s বেগে 4 kg ভরের একটি স্থির বস্তুকে সরাসরি ধাক্কা দিল। সংঘর্ষ (ক) স্থিতিস্থাপক, (খ) পূর্ণ অস্থিতিস্থাপক হলে পরের বেগ ও গতিশক্তির হ্রাস কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>m₁ = 2 kg, u₁ = 6 m/s, m₂ = 4 kg, u₂ = 0; মোট ভরবেগ 12 kg m/s, আদি গতিশক্তি 36 J</div></div>
+<div class="row fm"><b>সূত্র</b><div>ওপরের v₁, v₂ সূত্র</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>(ক) e = 1: \(v_1=\dfrac{12-4\times6}{6}=-2\) m/s, \(v_2=\dfrac{12+2\times6}{6}=4\) m/s</li><li>যাচাই: \(\tfrac12(2)(4)+\tfrac12(4)(16)=4+32=36\) J, হ্রাস 0</li><li>(খ) e = 0: \(v=\dfrac{12}{6}=2\) m/s, পরের গতিশক্তি \(\tfrac12(6)(4)=12\) J</li><li>হ্রাস \(=36-12=24\) J (আদির দুই-তৃতীয়াংশ)</li></ol></div>
+<span class="ans">(ক) −2 m/s ও 4 m/s, হ্রাস 0 (খ) 2 m/s, হ্রাস 24 J</span></div></details>
+<details class="ex"><summary><span class="q">2 m উচ্চতা থেকে ফেলা একটি বল মেঝে থেকে 1.28 m লাফিয়ে উঠল। প্রত্যয়নী গুণাঙ্ক এবং দ্বিতীয় লাফের পর উচ্চতা কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(e=\sqrt{h_2/h_1}\), \(h_n=e^{2n}h_1\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(e=\sqrt{1.28/2}=\sqrt{0.64}=0.8\)</li><li>\(h_2=0.8^4\times2=0.4096\times2=0.8192\) m</li></ol></div>
+<span class="ans">e = 0.8, 0.82 m</span></div></details>
+</section>
+
+<section class="chap" id="friction" data-title="ঘর্ষণ ও স্থিতি কোণ" data-n="৪.৫">
+<div class="sec-head"><span class="num">৪.৫</span><h2>ঘর্ষণ ও স্থিতি কোণ<span class="en">Friction and angle of repose</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ভারী আলমারি ঠেলতে প্রথমে অনেক জোর লাগে, একবার নড়তে শুরু করলে একটু কম জোরেই চলে। কারণ স্থির অবস্থার ঘর্ষণের সর্বোচ্চ মান চলন্ত অবস্থার ঘর্ষণের চেয়ে বেশি।</p>
+<div class="tw"><table class="t"><tr><th>ঘর্ষণ</th><th>কখন</th><th>মান</th></tr>
+<tr><td>স্থিতি ঘর্ষণ</td><td>তল দুটি পরস্পরের সাপেক্ষে স্থির</td><td>0 থেকে প্রযুক্ত বলের সমান, সর্বোচ্চ \(\mu_sR\) (সীমাস্থ ঘর্ষণ)</td></tr>
+<tr><td>গতীয় (বিসর্প) ঘর্ষণ</td><td>একটি তল অন্যটির ওপর পিছলে চলে</td><td>\(f_k=\mu_kR\), \(\mu_k&lt;\mu_s\)</td></tr>
+<tr><td>আবর্ত ঘর্ষণ</td><td>চাকা বা বল গড়িয়ে চলে</td><td>সবচেয়ে কম, তাই চাকা ও বল-বিয়ারিং</td></tr></table></div>
+<p>এখানে R অভিলম্ব প্রতিক্রিয়া, μ ঘর্ষণ গুণাঙ্ক (একক নেই)। ঘর্ষণ মোটামুটি স্পর্শতলের ক্ষেত্রফলের ওপর নির্ভর করে না।</p>
+<h3>ঘর্ষণ কোণ ও স্থিতি কোণ</h3>
+<p>সীমাস্থ ঘর্ষণ ও অভিলম্ব প্রতিক্রিয়ার লব্ধি অভিলম্বের সাথে যে কোণ λ করে, তা <b>ঘর্ষণ কোণ</b>: \(\tan\lambda=\mu_s\)। একটি তলকে ধীরে ধীরে কাত করলে যে কোণে ওপরে রাখা বস্তু ঠিক পিছলাতে শুরু করে, তা <b>স্থিতি কোণ</b> θ। তখন \(mg\sin\theta=\mu_smg\cos\theta\), তাই</p>
+<div class="eq">\[\mu_s=\tan\theta\quad(\text{স্থিতি কোণ = ঘর্ষণ কোণ})\]</div>
+<p>ঢালু তলে পিছলে নামার সময় ত্বরণ \(a=g(\sin\theta-\mu_k\cos\theta)\)। μ = 0 হলে \(a=g\sin\theta\), আর θ = 90° হলে a = g (মুক্ত পতন)।</p>
+<details class="ex"><summary><span class="q">মেঝেতে রাখা 5 kg ভরের একটি বাক্সকে 30 N অনুভূমিক বলে ঠেলা হলো। \(\mu_s=0.5\), \(\mu_k=0.4\)। বাক্সটি নড়বে কি? নড়লে ত্বরণ কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>আগে সীমাস্থ ঘর্ষণের সাথে তুলনা কর। প্রযুক্ত বল বেশি হলে বাক্স চলে, তখন গতীয় ঘর্ষণ খাটে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(R=mg=5\times9.8=49\) N</li><li>সীমাস্থ ঘর্ষণ \(=0.5\times49=24.5\) N, যা 30 N এর চেয়ে কম, তাই বাক্স নড়বে</li><li>\(f_k=0.4\times49=19.6\) N</li><li>\(a=\dfrac{30-19.6}{5}=2.08\) m/s²</li></ol></div>
+<span class="ans">নড়বে, a = 2.08 m/s²</span></div></details>
+<details class="ex"><summary><span class="q">30° নত তলে একটি ব্লক রাখা হলো। \(\mu_s=0.4\), \(\mu_k=0.3\)। ব্লকটি কি পিছলাবে? পিছলালে ত্বরণ কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>পিছলানোর শর্ত \(\tan\theta>\mu_s\)। \(\tan30°=0.577>0.4\), তাই পিছলাবে। স্থিতি কোণ \(\tan^{-1}0.4=21.8°\)।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(a=g(\sin\theta-\mu_k\cos\theta)\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(a=9.8(0.5-0.3\times0.866)=9.8\times0.2402=2.354\) m/s²</li></ol></div>
+<span class="ans">হ্যাঁ, a ≈ 2.35 m/s²</span></div></details>
+<details class="ex"><summary><span class="q">20 m/s বেগের একটি গাড়ি চাকা আটকে ব্রেক কষল। রাস্তা ও টায়ারের \(\mu_k=0.5\) হলে থামতে কত দূরত্ব লাগবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>মন্দন \(a=\mu_kg\), ভরের ওপর নির্ভর করে না।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(s=\dfrac{v^2}{2\mu_kg}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(s=\dfrac{400}{2\times0.5\times9.8}=40.82\) m</li></ol></div>
+<span class="ans">40.82 m</span></div></details>
+</section>
+
+<section class="chap" id="centripetal" data-title="কেন্দ্রমুখী বল" data-n="৪.৬">
+<div class="sec-head"><span class="num">৪.৬</span><h2>কেন্দ্রমুখী বল<span class="en">Centripetal force</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বৃত্তপথে সমদ্রুতিতে চললেও বেগের দিক প্রতি মুহূর্তে বদলায়, তাই কেন্দ্রের দিকে ত্বরণ \(v^2/r\) থাকে। এই ত্বরণ জোগাতে কেন্দ্রের দিকে যে নিট বল লাগে, তা-ই <b>কেন্দ্রমুখী বল</b>:</p>
+<div class="eq">\[F=\frac{mv^2}{r}=m\omega^2r\]</div>
+<p>কেন্দ্রমুখী বল আলাদা কোনো বল নয়; সুতার টান, মহাকর্ষ, ঘর্ষণ বা অভিলম্ব প্রতিক্রিয়ার উপাংশ এই ভূমিকা নেয়। ঘুরন্ত কাঠামোর ভেতরের দর্শক যে বাইরের দিকে টান অনুভব করেন, তা কাল্পনিক <b>কেন্দ্রবিমুখী বল</b>।</p>
+<ul>
+  <li><b>সমতল বাঁকে গাড়ি:</b> কেন্দ্রমুখী বল জোগায় টায়ারের ঘর্ষণ। নিরাপদ শর্ত \(\dfrac{mv^2}{r}\le\mu mg\), অর্থাৎ \(v_{max}=\sqrt{\mu rg}\)।</li>
+  <li><b>উল্লম্ব বৃত্তে বালতি:</b> শীর্ষবিন্দুতে সুতার টান শূন্য হলেও ওজন কেন্দ্রমুখী বল দেয়, তাই ন্যূনতম দ্রুতি \(v=\sqrt{gr}\)।</li>
+</ul>
+<details class="ex"><summary><span class="q">1000 kg ভরের একটি গাড়ি 72 km/h বেগে 80 m ব্যাসার্ধের সমতল বাঁক নিচ্ছে। প্রয়োজনীয় কেন্দ্রমুখী বল এবং ন্যূনতম ঘর্ষণ গুণাঙ্ক কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>v = 72/3.6 = 20 m/s, r = 80 m, m = 1000 kg</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(F=\dfrac{mv^2}{r}\), \(\mu\ge\dfrac{v^2}{rg}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(F=\dfrac{1000\times400}{80}=5000\) N</li><li>\(\mu=\dfrac{400}{80\times9.8}=0.51\)</li></ol></div>
+<span class="ans">5000 N, μ ≥ 0.51</span></div></details>
+<details class="ex"><summary><span class="q">0.9 m লম্বা দড়িতে বাঁধা পানিভর্তি বালতি উল্লম্ব বৃত্তে ঘোরানো হচ্ছে। শীর্ষবিন্দুতে পানি না পড়ার জন্য ন্যূনতম দ্রুতি কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(mg=\dfrac{mv^2}{r}\Rightarrow v=\sqrt{gr}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(v=\sqrt{9.8\times0.9}=\sqrt{8.82}=2.97\) m/s</li></ol></div>
+<span class="ans">2.97 m/s</span></div></details>
+</section>
+
+<section class="chap" id="banking" data-title="রাস্তার ব্যাংকিং" data-n="৪.৭">
+<div class="sec-head"><span class="num">৪.৭</span><h2>বাঁকা রাস্তার ঢাল (ব্যাংকিং)<span class="en">Banking of roads</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>শুধু ঘর্ষণের ওপর ভরসা করা বিপজ্জনক: বৃষ্টিতে μ কমে যায়। তাই বাঁকের বাইরের কিনারা ভেতরের চেয়ে উঁচু করে রাস্তা θ কোণে কাত করা হয়। তখন অভিলম্ব প্রতিক্রিয়া R-এর অনুভূমিক উপাংশ \(R\sin\theta\) কেন্দ্রমুখী বল জোগায়।</p>
+<div class="eq">\[R\cos\theta=mg,\quad R\sin\theta=\frac{mv^2}{r}\ \Rightarrow\ \tan\theta=\frac{v^2}{rg}\]</div>
+<p>এই v হলো আদর্শ দ্রুতি \(v_0=\sqrt{rg\tan\theta}\), যাতে ঘর্ষণের দরকারই হয় না। ঘর্ষণ গুণাঙ্ক μ থাকলে নিরাপদ দ্রুতির একটা পরিসর পাওয়া যায়:</p>
+<div class="eq">\[v_{max}=\sqrt{rg\,\frac{\sin\theta+\mu\cos\theta}{\cos\theta-\mu\sin\theta}},\qquad v_{min}=\sqrt{rg\,\frac{\sin\theta-\mu\cos\theta}{\cos\theta+\mu\sin\theta}}\]</div>
+<p>\(v>v_0\) হলে গাড়ি বাইরে পিছলাতে চায়, ঘর্ষণ ঢাল বেয়ে নিচের (ভেতরের) দিকে কাজ করে; \(v&lt;v_0\) হলে উল্টো। μ ≥ tanθ হলে থেমে থাকা গাড়িও পিছলায় না (\(v_{min}=0\)), আর μ ≥ cotθ হলে ওপরের সীমা থাকে না। একই কারণে বাঁক নেওয়ার সময় সাইকেল আরোহী \(\tan\theta=v^2/rg\) কোণে ভেতরে হেলে পড়েন।</p>
+<div class="lab" id="bk">
+  <div class="lab-head"><b>বাঁকা রাস্তা ল্যাব</b><span class="tag">রাস্তার প্রস্থচ্ছেদ · বাঁকের কেন্দ্র বাম দিকে</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="bkSvg" viewBox="0 0 420 300" role="img" aria-label="ঢালু রাস্তায় গাড়ি, ওজন, অভিলম্ব প্রতিক্রিয়া ও ঘর্ষণ বল, ওপরে নিরাপদ দ্রুতির পরিসর"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="bkR">বাঁকের ব্যাসার্ধ r <output id="bkRo"></output></label><input type="range" id="bkR" min="10" max="200" step="5" value="50"></div>
+      <div class="ctl"><label for="bkV">দ্রুতি v <output id="bkVo"></output></label><input type="range" id="bkV" min="0" max="40" step="0.5" value="15"></div>
+      <div class="ctl"><label for="bkTh">ঢাল θ <output id="bkTho"></output></label><input type="range" id="bkTh" min="0" max="90" step="1" value="15"></div>
+      <div class="ctl"><label for="bkMu">ঘর্ষণ গুণাঙ্ক μ <output id="bkMuo"></output></label><input type="range" id="bkMu" min="0" max="1" step="0.05" value="0.3"></div>
+      <div class="btns"><button class="b" type="button" id="bkIdeal">আদর্শ দ্রুতিতে চালাও</button><button class="b" type="button" id="bkRain">বৃষ্টি (μ = 0.1)</button></div>
+      <dl class="readout" id="bkOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <div class="fml small">\(v_0=\sqrt{rg\tan\theta}\), প্রয়োজনীয় ঘর্ষণ \(f/R=\dfrac{|a_c\cos\theta-g\sin\theta|}{g\cos\theta+a_c\sin\theta}\)</div>
+    <ol id="bkWork"></ol>
+  </div>
+</div>
+<details class="ex"><summary><span class="q">100 m ব্যাসার্ধের একটি বাঁকে গাড়িগুলো 20 m/s বেগে চলবে। ঘর্ষণ ছাড়াই নিরাপদে চলতে রাস্তা কত কোণে কাত করতে হবে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\tan\theta=\dfrac{v^2}{rg}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\tan\theta=\dfrac{400}{100\times9.8}=0.408\)</li><li>\(\theta=\tan^{-1}0.408=22.2°\)</li></ol></div>
+<span class="ans">22.2°</span></div></details>
+<details class="ex"><summary><span class="q">50 m ব্যাসার্ধের একটি বাঁক 15° কোণে কাত, টায়ার ও রাস্তার μ = 0.3। আদর্শ দ্রুতি ও সর্বোচ্চ নিরাপদ দ্রুতি কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>sin15° = 0.2588, cos15° = 0.9659, tan15° = 0.2679</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(v_0=\sqrt{50\times9.8\times0.2679}=\sqrt{131.3}=11.46\) m/s</li><li>\(v_{max}=\sqrt{490\times\dfrac{0.2588+0.3\times0.9659}{0.9659-0.3\times0.2588}}=\sqrt{490\times0.6176}=17.40\) m/s</li><li>μ = 0.3 > tan15°, তাই \(v_{min}=0\): ধীরে চললেও গাড়ি ভেতরে পিছলায় না</li></ol></div>
+<span class="ans">11.46 m/s, 17.40 m/s (প্রায় 63 km/h)</span></div></details>
+</section>
+
+<section class="chap" id="torque" data-title="টর্ক ও দ্বন্দ্ব" data-n="৪.৮">
+<div class="sec-head"><span class="num">৪.৮</span><h2>টর্ক ও দ্বন্দ্ব<span class="en">Torque and couple</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>দরজার কবজার কাছে ঠেললে দরজা সহজে ঘোরে না, হাতলে ঠেললে ঘোরে। ঘোরানোর ক্ষমতা নির্ভর করে বলের মান, অক্ষ থেকে দূরত্ব আর বলের দিক, তিনটির ওপর।</p>
+<div class="def"><b>টর্ক (বলের ভ্রামক):</b> \(\vec\tau=\vec r\times\vec F\), মান \(\tau=rF\sin\theta\), যেখানে θ হলো \(\vec r\) ও \(\vec F\) এর মধ্যবর্তী কোণ। একক N m (জুল নয়, কারণ এটি কাজ নয়)। ডান হাতের নিয়মে দিক ঘূর্ণন অক্ষ বরাবর।</div>
+<ul>
+  <li>θ = 90° হলে টর্ক সর্বোচ্চ; বল অক্ষের দিকে বা বিপরীতে (θ = 0° বা 180°) হলে টর্ক শূন্য।</li>
+  <li><b>দ্বন্দ্ব (Couple):</b> সমান, বিপরীতমুখী, সমান্তরাল দুটি বল যাদের ক্রিয়ারেখা আলাদা। লব্ধি বল শূন্য, কিন্তু টর্ক \(\tau=Fd\) (d লম্ব দূরত্ব)। স্টিয়ারিং ঘোরানো, কলের প্যাঁচ খোলা।</li>
+  <li><b>ঘূর্ণনের দ্বিতীয় সূত্র:</b> \(\tau=I\alpha\), রৈখিক \(F=ma\)-এর ঘূর্ণন রূপ।</li>
+</ul>
+<div class="tw"><table class="t"><tr><th>রৈখিক গতি</th><th>ঘূর্ণন গতি</th></tr>
+<tr><td>সরণ s, বেগ v, ত্বরণ a</td><td>কৌণিক সরণ θ, কৌণিক বেগ ω, কৌণিক ত্বরণ α</td></tr>
+<tr><td>ভর m</td><td>জড়তার ভ্রামক I</td></tr>
+<tr><td>বল F = ma</td><td>টর্ক τ = Iα</td></tr>
+<tr><td>ভরবেগ p = mv</td><td>কৌণিক ভরবেগ L = Iω</td></tr>
+<tr><td>গতিশক্তি ½mv²</td><td>ঘূর্ণন গতিশক্তি ½Iω²</td></tr></table></div>
+<details class="ex"><summary><span class="q">0.25 m লম্বা রেঞ্চের মাথায় 40 N বল (ক) রেঞ্চের লম্বভাবে, (খ) রেঞ্চের সাথে 30° কোণে প্রয়োগ করলে টর্ক কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\tau=rF\sin\theta\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>(ক) \(\tau=0.25\times40\times1=10\) N m</li><li>(খ) \(\tau=0.25\times40\times0.5=5\) N m</li></ol></div>
+<span class="ans">10 N m, 5 N m</span></div></details>
+<details class="ex"><summary><span class="q">2 kg ভর ও 0.5 m ব্যাসার্ধের একটি চাকতির অক্ষে 1 N m টর্ক প্রয়োগ করা হলো। কৌণিক ত্বরণ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(I=\tfrac12MR^2\), \(\alpha=\tau/I\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(I=\tfrac12\times2\times0.25=0.25\) kg m²</li><li>\(\alpha=1/0.25=4\) rad/s²</li></ol></div>
+<span class="ans">4 rad/s²</span></div></details>
+</section>
+
+<section class="chap" id="inertia" data-title="জড়তার ভ্রামক" data-n="৪.৯">
+<div class="sec-head"><span class="num">৪.৯</span><h2>জড়তার ভ্রামক ও চক্রগতির ব্যাসার্ধ<span class="en">Moment of inertia and radius of gyration</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>সমান ভরের একটি বলয় আর একটি চাকতি একই টর্কে ঘোরালে বলয় ধীরে বেগ পায়। কারণ বলয়ের সব ভর অক্ষ থেকে দূরে। ঘূর্ণনে জড়তা শুধু ভরের ওপর নয়, ভর অক্ষ থেকে কত দূরে ছড়ানো তার ওপরও নির্ভর করে।</p>
+<div class="def"><b>জড়তার ভ্রামক:</b> \(I=\sum m_ir_i^2\) (অবিচ্ছিন্ন বস্তুতে \(I=\int r^2\,dm\)), যেখানে \(r_i\) ঘূর্ণন অক্ষ থেকে কণার লম্ব দূরত্ব। একক kg m²। এটি নির্ভর করে ভর, ভরের বণ্টন ও অক্ষের অবস্থানের ওপর; কৌণিক বেগের ওপর নয়।</div>
+<div class="tw"><table class="t"><tr><th>বস্তু (ভর M)</th><th>অক্ষ</th><th>I</th></tr>
+<tr><td>সরু বলয়, ব্যাসার্ধ R</td><td>কেন্দ্র দিয়ে তলের লম্বে</td><td>\(MR^2\)</td></tr>
+<tr><td>চাকতি বা নিরেট সিলিন্ডার</td><td>কেন্দ্র দিয়ে তলের লম্বে (অক্ষ বরাবর)</td><td>\(\tfrac12MR^2\)</td></tr>
+<tr><td>সরু দণ্ড, দৈর্ঘ্য l</td><td>মধ্যবিন্দু দিয়ে দৈর্ঘ্যের লম্বে</td><td>\(\tfrac1{12}Ml^2\)</td></tr>
+<tr><td>সরু দণ্ড, দৈর্ঘ্য l</td><td>এক প্রান্ত দিয়ে দৈর্ঘ্যের লম্বে</td><td>\(\tfrac13Ml^2\)</td></tr>
+<tr><td>নিরেট গোলক</td><td>ব্যাস বরাবর</td><td>\(\tfrac25MR^2\)</td></tr>
+<tr><td>ফাঁপা গোলক (পাতলা খোল)</td><td>ব্যাস বরাবর</td><td>\(\tfrac23MR^2\)</td></tr></table></div>
+<h3>দুটি উপপাদ্য</h3>
+<ul>
+  <li><b>সমান্তরাল অক্ষ উপপাদ্য:</b> ভরকেন্দ্রগামী অক্ষের সমান্তরাল, d দূরের অক্ষে \(I=I_{cm}+Md^2\)।</li>
+  <li><b>লম্ব অক্ষ উপপাদ্য</b> (শুধু সমতল পাতের জন্য): তলের ওপর পরস্পর লম্ব দুই অক্ষ x, y হলে তলের লম্ব অক্ষে \(I_z=I_x+I_y\)। যেমন বলয়ের ব্যাস বরাবর \(I=\tfrac12MR^2\)।</li>
+</ul>
+<div class="def"><b>চক্রগতির ব্যাসার্ধ:</b> অক্ষ থেকে যে দূরত্বে বস্তুর সব ভর জমা ধরলে জড়তার ভ্রামক একই থাকে: \(I=MK^2\Rightarrow K=\sqrt{I/M}\)। চাকতির জন্য \(K=R/\sqrt2\)।</div>
+<details class="ex"><summary><span class="q">0.5 kg ভর ও 1.2 m দৈর্ঘ্যের একটি সরু দণ্ডের (ক) মধ্যবিন্দু, (খ) এক প্রান্ত দিয়ে দৈর্ঘ্যের লম্ব অক্ষে জড়তার ভ্রামক কত? সমান্তরাল অক্ষ উপপাদ্যে (খ) যাচাই কর।</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>(ক) \(I=\tfrac1{12}\times0.5\times1.44=0.06\) kg m²</li><li>(খ) \(I=\tfrac13\times0.5\times1.44=0.24\) kg m²</li><li>যাচাই: \(I=0.06+0.5\times0.6^2=0.06+0.18=0.24\) kg m²</li></ol></div>
+<span class="ans">0.06 kg m², 0.24 kg m²</span></div></details>
+<details class="ex"><summary><span class="q">3 kg ভর ও 0.4 m ব্যাসার্ধের একটি চাকতির অক্ষ বরাবর চক্রগতির ব্যাসার্ধ কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(I=\tfrac12\times3\times0.16=0.24\) kg m²</li><li>\(K=\sqrt{0.24/3}=\sqrt{0.08}=0.283\) m</li></ol></div>
+<span class="ans">0.283 m (= R/√2)</span></div></details>
+</section>
+
+<section class="chap" id="angular" data-title="কৌণিক ভরবেগ ও ঘূর্ণন গতিশক্তি" data-n="৪.১০">
+<div class="sec-head"><span class="num">৪.১০</span><h2>কৌণিক ভরবেগ ও ঘূর্ণন গতিশক্তি<span class="en">Angular momentum and rotational KE</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>কৌণিক ভরবেগ:</b> কণার জন্য \(\vec L=\vec r\times\vec p\); অক্ষের চারদিকে ঘুরন্ত দৃঢ় বস্তুর জন্য \(L=I\omega\)। একক kg m² s⁻¹। টর্ক হলো কৌণিক ভরবেগের পরিবর্তনের হার: \(\vec\tau=\dfrac{d\vec L}{dt}\)।</div>
+<div class="def"><b>কৌণিক ভরবেগের সংরক্ষণ:</b> বাইরের নিট টর্ক শূন্য হলে \(I_1\omega_1=I_2\omega_2\)।</div>
+<p>বরফে ঘুরতে থাকা নর্তকী হাত গুটিয়ে নিলে I কমে, তাই ω বেড়ে যায়। ডাইভার শূন্যে শরীর গুটিয়ে দ্রুত ডিগবাজি খান। গ্রহ সূর্যের কাছে এলে দ্রুত চলে (কেপলারের দ্বিতীয় সূত্র) একই কারণে।</p>
+<div class="eq">\[E_{rot}=\tfrac12I\omega^2,\qquad \text{গড়ানো বস্তু: }E=\tfrac12mv^2+\tfrac12I\omega^2=\tfrac12mv^2(1+k),\ k=\frac{I}{mR^2}\]</div>
+<p>গড়ানোর সময় পিছলানো না থাকলে \(v=\omega R\)। চাকতির k = ½, তাই এর মোট গতিশক্তির এক-তৃতীয়াংশ ঘূর্ণনে থাকে।</p>
+<details class="ex"><summary><span class="q">একজন নর্তকী হাত ছড়িয়ে 3 rad/s কৌণিক বেগে ঘুরছেন, তখন জড়তার ভ্রামক 4 kg m²। হাত গুটালে তা 1.5 kg m² হয়। নতুন কৌণিক বেগ ও ঘূর্ণন গতিশক্তির পরিবর্তন কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(I_1\omega_1=I_2\omega_2\), \(E=\tfrac12I\omega^2\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\omega_2=\dfrac{4\times3}{1.5}=8\) rad/s</li><li>আগে \(E=\tfrac12\times4\times9=18\) J, পরে \(E=\tfrac12\times1.5\times64=48\) J</li><li>গতিশক্তি 30 J বাড়ল; হাত টেনে আনতে নর্তকীর পেশি এই কাজ করেছে। কৌণিক ভরবেগ সংরক্ষিত, গতিশক্তি নয়।</li></ol></div>
+<span class="ans">8 rad/s, গতিশক্তি 18 J থেকে 48 J</span></div></details>
+<details class="ex"><summary><span class="q">2 kg m² জড়তার ভ্রামকের একটি ফ্লাইহুইল মিনিটে 600 বার ঘুরছে। এর ঘূর্ণন গতিশক্তি কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\omega=\dfrac{2\pi\times600}{60}=20\pi=62.83\) rad/s</li><li>\(E=\tfrac12\times2\times62.83^2=3947.8\) J</li></ol></div>
+<span class="ans">প্রায় 3.95 kJ</span></div></details>
+<details class="ex"><summary><span class="q">2 kg ভরের একটি চাকতি পিছলানো ছাড়া 3 m/s বেগে গড়িয়ে চলছে। এর চলন, ঘূর্ণন ও মোট গতিশক্তি কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>চলন: \(\tfrac12\times2\times9=9\) J</li><li>ঘূর্ণন: \(\tfrac12I\omega^2=\tfrac12\cdot\tfrac12mR^2\cdot\dfrac{v^2}{R^2}=\tfrac14mv^2=4.5\) J</li><li>মোট \(=13.5\) J</li></ol></div>
+<span class="ans">9 J, 4.5 J, 13.5 J</span></div></details>
+</section>
+
+<section class="chap" id="rolling" data-title="ঢালু তলে গড়ানো" data-n="৪.১১">
+<div class="sec-head"><span class="num">৪.১১</span><h2>ঢালু তলে গড়িয়ে নামা<span class="en">Rolling down an incline</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একই উচ্চতা থেকে একটি বলয় আর একটি নিরেট গোলক একসাথে ছেড়ে দাও। কে আগে নামবে? ভর বা ব্যাসার্ধ নয়, উত্তর ঠিক করে আকৃতি। শক্তির সংরক্ষণ থেকে:</p>
+<div class="eq">\[mgh=\tfrac12mv^2(1+k)\Rightarrow v=\sqrt{\frac{2gh}{1+k}},\qquad a=\frac{g\sin\theta}{1+k}\]</div>
+<p>যার k (অর্থাৎ \(I/mR^2\)) যত কম, সে তত দ্রুত। ক্রম: নিরেট গোলক (k = 0.4), চাকতি (0.5), ফাঁপা গোলক (0.67), বলয় (1)। ঘর্ষণহীন তলে পিছলে নামা ব্লক (k = 0) সবার আগে, কারণ তার কোনো শক্তি ঘূর্ণনে যায় না। পিছলানো ছাড়া গড়াতে ঘর্ষণ গুণাঙ্ক অন্তত \(\mu_{min}=\dfrac{k\tan\theta}{1+k}\) হতে হয়; গড়ানোর সময় ঘর্ষণ কোনো কাজ করে না।</p>
+<div class="lab" id="rl">
+  <div class="lab-head"><b>গড়ানো দৌড় ল্যাব</b><span class="tag">আকৃতি বাছাই কর · নিচের পাঁচ লেনে সবার দৌড়</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="rlSvg" viewBox="0 0 420 320" role="img" aria-label="ঢালু তলে গড়িয়ে নামা বস্তু, নিচে পাঁচ আকৃতির দৌড়"></svg></div>
+    <div class="controls">
+      <div class="btns" id="rlShape"><button class="b" type="button" data-k="ring">বলয়</button><button class="b" type="button" data-k="hollowSphere">ফাঁপা গোলক</button><button class="b on" type="button" data-k="disc">চাকতি</button><button class="b" type="button" data-k="solidSphere">নিরেট গোলক</button><button class="b" type="button" data-k="block">ব্লক</button></div>
+      <div class="ctl"><label for="rlTh">ঢালের কোণ θ <output id="rlTho"></output></label><input type="range" id="rlTh" min="0" max="90" step="1" value="30"></div>
+      <div class="ctl"><label for="rlH">উচ্চতা h <output id="rlHo"></output></label><input type="range" id="rlH" min="0" max="5" step="0.1" value="2"></div>
+      <div class="btns"><button class="b" type="button" id="rlGo">▶ গড়াও</button></div>
+      <dl class="readout" id="rlOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <div class="fml small">\(a=\dfrac{g\sin\theta}{1+k},\ v=\sqrt{\dfrac{2gh}{1+k}},\ t=\sqrt{\dfrac{2L}{a}},\ L=\dfrac{h}{\sin\theta}\)</div>
+    <ol id="rlWork"></ol>
+  </div>
+</div>
+<details class="ex"><summary><span class="q">2 m উঁচু, 30° নত তলের শীর্ষ থেকে একটি নিরেট গোলক ও একটি বলয় গড়িয়ে নামল, আর একটি ব্লক ঘর্ষণহীনভাবে পিছলে নামল। প্রত্যেকের তলদেশে দ্রুতি কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(v=\sqrt{2gh/(1+k)}\), \(2gh=39.2\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>নিরেট গোলক: \(v=\sqrt{39.2/1.4}=\sqrt{28}=5.29\) m/s</li><li>বলয়: \(v=\sqrt{39.2/2}=4.43\) m/s</li><li>ব্লক: \(v=\sqrt{39.2}=6.26\) m/s</li></ol></div>
+<span class="ans">5.29 m/s, 4.43 m/s, 6.26 m/s</span></div></details>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বোর্ড-ধাঁচের প্রশ্ন। আগে নিজে চেষ্টা কর, তারপর সমাধান খুলে মিলিয়ে নাও। (গ) প্রশ্নে হিসাব, (ঘ) প্রশ্নে হিসাবের পর সিদ্ধান্ত লিখতে হয়।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> ঘর্ষণহীন রেলপথে 3 kg ভরের একটি ট্রলি 4 m/s বেগে চলে 1 kg ভরের একটি স্থির ট্রলিকে ধাক্কা দিল এবং দুটি জোড়া লেগে চলতে লাগল। (গ) সংঘর্ষের পর মিলিত বেগ নির্ণয় কর। (ঘ) "ট্রলি দুটির মাঝে স্প্রিং লাগিয়ে প্রত্যয়নী গুণাঙ্ক 0.5 করলে গতিশক্তির হ্রাস অর্ধেক হয়ে যাবে।" উক্তিটি যাচাই কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(3\times4+1\times0=(3+1)v\Rightarrow v=3\) m/s</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>আদি গতিশক্তি \(\tfrac12\times3\times16=24\) J; e = 0 তে পরে \(\tfrac12\times4\times9=18\) J, হ্রাস 6 J</li><li>e = 0.5: \(v_1=\dfrac{12-1\times0.5\times4}{4}=2.5\) m/s, \(v_2=\dfrac{12+3\times0.5\times4}{4}=4.5\) m/s</li><li>পরের গতিশক্তি \(\tfrac12(3)(6.25)+\tfrac12(1)(20.25)=9.375+10.125=19.5\) J, হ্রাস 4.5 J</li><li>অথবা সরাসরি: হ্রাস ∝ \((1-e^2)\), তাই \(6\times0.75=4.5\) J</li><li>4.5 J হলো 6 J এর 75%, অর্ধেক (3 J) নয়। তাই উক্তিটি সঠিক নয়; অর্ধেক করতে \(1-e^2=0.5\), অর্থাৎ e ≈ 0.71 লাগত।</li></ol></div>
+<span class="ans">(গ) 3 m/s (ঘ) সঠিক নয়, হ্রাস 6 J থেকে 4.5 J (75%)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> একটি মহাসড়কের 60 m ব্যাসার্ধের বাঁক 12° কোণে কাত করা। টায়ার ও রাস্তার ঘর্ষণ গুণাঙ্ক 0.25। একটি 1200 kg ভরের বাস বাঁকে ঢুকল। (গ) কোন দ্রুতিতে চললে বাসের কোনো ঘর্ষণ লাগবে না? (ঘ) চালক 72 km/h বেগে বাঁক নিলে বাসটি নিরাপদ থাকবে কি? গাণিতিকভাবে বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>sin12° = 0.2079, cos12° = 0.9781, tan12° = 0.2126, rg = 588 m²/s²</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(v_0=\sqrt{588\times0.2126}=\sqrt{125.0}=11.18\) m/s (প্রায় 40 km/h)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>72 km/h = 20 m/s</li><li>\(v_{max}=\sqrt{588\times\dfrac{0.2079+0.25\times0.9781}{0.9781-0.25\times0.2079}}=\sqrt{588\times\dfrac{0.4525}{0.9262}}=\sqrt{287.3}=16.95\) m/s</li><li>অন্যভাবে: দরকারি ঘর্ষণ \(\dfrac{f}{R}=\dfrac{a_c\cos\theta-g\sin\theta}{g\cos\theta+a_c\sin\theta}=\dfrac{6.67\times0.9781-2.04}{9.59+1.39}=0.41\), যা 0.25 এর বেশি</li><li>20 m/s > 16.95 m/s, তাই বাসটি বাইরের দিকে পিছলে যাবে। নিরাপদ থাকতে বেগ প্রায় 61 km/h এর নিচে রাখতে হবে। ভর 1200 kg উত্তরে লাগেনি।</li></ol></div>
+<span class="ans">(গ) 11.18 m/s (ঘ) নিরাপদ নয়, সর্বোচ্চ 16.95 m/s</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> 1.5 m উঁচু, 30° নত তলের শীর্ষ থেকে একই সাথে একটি নিরেট গোলক ও একটি সরু বলয় (রিং) স্থির অবস্থা থেকে পিছলানো ছাড়া গড়িয়ে ছাড়া হলো। (গ) তলদেশে গোলকের দ্রুতি নির্ণয় কর। (ঘ) কোনটি আগে তলদেশে পৌঁছাবে এবং কত আগে? বস্তুর ভর বা ব্যাসার্ধ বদলালে উত্তর বদলাবে কি? বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>গোলকের k = 0.4: \(v=\sqrt{\dfrac{2\times9.8\times1.5}{1.4}}=\sqrt{21}=4.58\) m/s</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>তলের দৈর্ঘ্য \(L=1.5/\sin30°=3\) m</li><li>গোলক: \(a=\dfrac{4.9}{1.4}=3.5\) m/s², \(t=\sqrt{6/3.5}=1.309\) s</li><li>বলয়: \(a=\dfrac{4.9}{2}=2.45\) m/s², \(t=\sqrt{6/2.45}=1.565\) s</li><li>গোলক প্রায় 0.256 s আগে পৌঁছাবে। a ও t-এর সূত্রে শুধু k আছে, m বা R নেই, তাই ভর বা ব্যাসার্ধ বদলালেও ফল একই থাকবে।</li></ol></div>
+<span class="ans">(গ) 4.58 m/s (ঘ) গোলক, প্রায় 0.26 s আগে; ভর-ব্যাসার্ধে নির্ভর করে না</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> 10 kg ভর ও 0.3 m ব্যাসার্ধের একটি চাকতি অক্ষের চারদিকে মিনিটে 300 বার ঘুরছে। একই রকম একটি স্থির চাকতি ওপর থেকে সমাক্ষভাবে এর ওপর ফেলা হলো, দুটি একসাথে ঘুরতে লাগল। (গ) প্রথম চাকতির আদি ঘূর্ণন গতিশক্তি নির্ণয় কর। (ঘ) "এ ঘটনায় কৌণিক ভরবেগ ও ঘূর্ণন গতিশক্তি দুটিই সংরক্ষিত থাকে।" উক্তিটি বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(I=\tfrac12\times10\times0.09=0.45\) kg m²</li><li>\(\omega=\dfrac{2\pi\times300}{60}=10\pi=31.42\) rad/s</li><li>\(E=\tfrac12\times0.45\times(31.42)^2=222.07\) J</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>বাইরের টর্ক নেই, তাই \(I\omega=2I\omega'\Rightarrow\omega'=\omega/2=15.71\) rad/s। কৌণিক ভরবেগ সংরক্ষিত।</li><li>পরের গতিশক্তি \(\tfrac12\times0.9\times15.71^2=111.03\) J</li><li>অর্ধেক গতিশক্তি দুই চাকতির মধ্যকার ঘর্ষণে তাপে গেছে, ঠিক পূর্ণ অস্থিতিস্থাপক সংঘর্ষের মতো। তাই উক্তির প্রথম অংশ সঠিক, দ্বিতীয় অংশ ভুল।</li></ol></div>
+<span class="ans">(গ) 222.07 J (ঘ) কৌণিক ভরবেগ সংরক্ষিত, গতিশক্তি 111.03 J এ নামে</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">নিউটনের দ্বিতীয় সূত্র</div><div class="eq">\(F=\dfrac{dp}{dt}=ma\)</div><div class="fw">ভর স্থির হলে F = ma; রকেটে dp/dt।</div></div>
+<div class="fitem"><div class="fn">লিফটে আপাত ওজন</div><div class="eq">\(R=m(g+a)\)</div><div class="fw">ওপরের ত্বরণ ধনাত্মক; মুক্ত পতনে R = 0।</div></div>
+<div class="fitem"><div class="fn">বলের ঘাত (impulse)</div><div class="eq">\(J=F\Delta t=mv-mu\)</div><div class="fw">F–t লেখের নিচের ক্ষেত্রফল; দিক উল্টালে চিহ্ন খেয়াল কর।</div></div>
+<div class="fitem"><div class="fn">ভরবেগের সংরক্ষণ</div><div class="eq">\(m_1u_1+m_2u_2=m_1v_1+m_2v_2\)</div><div class="fw">সংঘর্ষ, বিস্ফোরণ, পশ্চাৎবেগ।</div></div>
+<div class="fitem"><div class="fn">বন্দুকের পশ্চাৎবেগ</div><div class="eq">\(V=-\dfrac{mv}{M}\)</div><div class="fw">শুরুতে সব স্থির।</div></div>
+<div class="fitem"><div class="fn">রকেটের ধাক্কা বল</div><div class="eq">\(F=u\dfrac{dm}{dt}\)</div><div class="fw">u: রকেটের সাপেক্ষে গ্যাসের বেগ।</div></div>
+<div class="fitem"><div class="fn">প্রত্যয়নী গুণাঙ্ক</div><div class="eq">\(e=\dfrac{v_2-v_1}{u_1-u_2}=\sqrt{h_2/h_1}\)</div><div class="fw">1 স্থিতিস্থাপক, 0 জোড়া লাগে।</div></div>
+<div class="fitem"><div class="fn">সংঘর্ষের পর বেগ</div><div class="eq">\(v_1=\dfrac{m_1u_1+m_2u_2-m_2e(u_1-u_2)}{m_1+m_2}\)</div><div class="fw">v₂-তে \(+m_1e(u_1-u_2)\)।</div></div>
+<div class="fitem"><div class="fn">সংঘর্ষে গতিশক্তি হ্রাস</div><div class="eq">\(\Delta E=\dfrac{m_1m_2(1-e^2)(u_1-u_2)^2}{2(m_1+m_2)}\)</div><div class="fw">e = 1 হলে শূন্য।</div></div>
+<div class="fitem"><div class="fn">ঘর্ষণ ও স্থিতি কোণ</div><div class="eq">\(f=\mu R,\ \mu_s=\tan\theta\)</div><div class="fw">স্থিতি কোণ = ঘর্ষণ কোণ।</div></div>
+<div class="fitem"><div class="fn">নত তলে পিছলানো</div><div class="eq">\(a=g(\sin\theta-\mu_k\cos\theta)\)</div><div class="fw">tanθ > μs হলে তবেই পিছলায়।</div></div>
+<div class="fitem"><div class="fn">কেন্দ্রমুখী বল</div><div class="eq">\(F=\dfrac{mv^2}{r}=m\omega^2r\)</div><div class="fw">সমতল বাঁকে \(v_{max}=\sqrt{\mu rg}\)।</div></div>
+<div class="fitem"><div class="fn">রাস্তার ব্যাংকিং</div><div class="eq">\(\tan\theta=\dfrac{v^2}{rg}\)</div><div class="fw">ঘর্ষণ ছাড়া আদর্শ দ্রুতি; সাইকেল আরোহীর হেলে পড়াও একই।</div></div>
+<div class="fitem"><div class="fn">ব্যাংকিংয়ে সর্বোচ্চ দ্রুতি</div><div class="eq">\(v_{max}^2=rg\dfrac{\sin\theta+\mu\cos\theta}{\cos\theta-\mu\sin\theta}\)</div><div class="fw">ন্যূনতমে চিহ্ন দুটি উল্টো।</div></div>
+<div class="fitem"><div class="fn">টর্ক</div><div class="eq">\(\tau=rF\sin\theta=I\alpha\)</div><div class="fw">দ্বন্দ্বে τ = Fd।</div></div>
+<div class="fitem"><div class="fn">জড়তার ভ্রামক</div><div class="eq">\(I=\sum mr^2=MK^2\)</div><div class="fw">K চক্রগতির ব্যাসার্ধ।</div></div>
+<div class="fitem"><div class="fn">সমান্তরাল ও লম্ব অক্ষ উপপাদ্য</div><div class="eq">\(I=I_{cm}+Md^2,\ I_z=I_x+I_y\)</div><div class="fw">লম্ব অক্ষ শুধু সমতল পাতে।</div></div>
+<div class="fitem"><div class="fn">কৌণিক ভরবেগ</div><div class="eq">\(L=I\omega,\ I_1\omega_1=I_2\omega_2\)</div><div class="fw">বাইরের টর্ক শূন্য হলে সংরক্ষিত।</div></div>
+<div class="fitem"><div class="fn">ঘূর্ণন গতিশক্তি</div><div class="eq">\(E=\tfrac12I\omega^2\)</div><div class="fw">rpm কে \(\omega=2\pi n/60\) কর।</div></div>
+<div class="fitem"><div class="fn">গড়িয়ে নামা</div><div class="eq">\(v=\sqrt{\dfrac{2gh}{1+k}},\ a=\dfrac{g\sin\theta}{1+k}\)</div><div class="fw">k = I/mR²: বলয় 1, চাকতি ½, নিরেট গোলক ⅖।</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল, ব্যবহৃত সূত্র আর হিসাব দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/physics/1st-paper/">← সব অধ্যায়: পদার্থবিজ্ঞান প্রথম পত্র</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/kinematics.js"></script>
+<script src="/assets/js/lib/newtonian.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, p, el, arrow, text, readout, work, bindRange, deg, plot, loop } = Scholar;
+  const N = Newtonian, K = Kinematics;
+  const note = (svg, x, y, s, color, extra) => text(svg, x, y, s, color || '--r', Object.assign({ 'font-size': 12 }, extra || {}));
+
+  /* ---------- collision lab (hero) ---------- */
+  const clSvg = $('#clSvg'), GAP = 3, CW = 46;
+  let clT = 0;
+  const clV = () => ({ m1: +$('#clM1').value, m2: +$('#clM2').value, u1: +$('#clU1').value, u2: +$('#clU2').value, e: +$('#clE').value });
+  function clSpan(c) {
+    const r = N.collide(c.m1, c.m2, c.u1, c.u2, c.e);
+    if (!r) return { r: null, tc: null, T: 1 };
+    const tc = r.meet ? GAP / (c.u1 - c.u2) : null;
+    return { r, tc, T: tc !== null ? tc + Math.max(tc, 1.2) : 2 };
+  }
+  function cart(x, m, color, label) {
+    const h = Math.min(36, 14 + m * 2.2);
+    el('rect', { x, y: 88 - h, width: CW, height: h, rx: 5, style: 'fill:var(' + color + ')' + (m > 0 ? '' : ';fill-opacity:.25') }, clSvg);
+    el('circle', { cx: x + 11, cy: 91, r: 5, style: 'fill:var(--ink)' }, clSvg);
+    el('circle', { cx: x + CW - 11, cy: 91, r: 5, style: 'fill:var(--ink)' }, clSvg);
+    text(clSvg, x + CW / 2, 88 - h / 2 + 5, label, '--paper', { 'text-anchor': 'middle' });
+  }
+  function vArrow(cx, y, v, color, mk) {
+    if (Math.abs(v) < 0.05) { note(clSvg, cx, y + 4, '0', color, { 'text-anchor': 'middle' }); return; }
+    const len = Math.min(70, 8 + Math.abs(v) * 6), x2 = cx + Math.sign(v) * len;
+    arrow(clSvg, cx, y, x2, y, color, mk);
+    note(clSvg, x2 + Math.sign(v) * 4, y + 4, fmt(v) + ' m/s', color, { 'text-anchor': v > 0 ? 'start' : 'end' });
+  }
+  function clDraw() {
+    const c = clV(), S = clSpan(c), r = S.r;
+    clSvg.textContent = '';
+    el('line', { x1: 8, y1: 96, x2: 412, y2: 96, style: 'stroke:var(--ink)', 'stroke-width': 2 }, clSvg);
+    if (!r) {
+      cart(110, c.m1, '--a', 'm₁'); cart(110 + CW + 70, c.m2, '--b', 'm₂');
+      note(clSvg, 210, 130, 'ভর শূন্য মানে বস্তুই নেই!', '--r', { 'text-anchor': 'middle', 'font-size': 14 });
+      note(clSvg, 210, 152, 'দুই ট্রলির ভর 0-এর বেশি দাও।', '--muted', { 'text-anchor': 'middle' });
+      readout($('#clOut'), [['অবস্থা', 'ভর > 0 দাও']]);
+      work($('#clWork'), [['m = 0 হলে ভরবেগ ও গতিশক্তি অর্থহীন, আর v-এর সূত্রে হর \\(m_1+m_2\\) শূন্য হতে পারে। তাই ল্যাব হিসাব করছে না।', '']]);
+      return;
+    }
+    const pos = t => N.collisionAt(c.m1, c.m2, c.u1, c.u2, c.e, GAP, t);
+    const ts = [0, S.T].concat(S.tc !== null ? [S.tc] : []);
+    const lo = Math.min(...ts.map(t => pos(t).x1)), hi = Math.max(...ts.map(t => pos(t).x2));
+    const A = 14 + CW, B = 406 - CW, X = x => A + (x - lo) / (hi - lo || 1) * (B - A);
+    const now = pos(Math.min(clT, S.T));
+    cart(X(now.x1) - CW, c.m1, '--a', 'm₁'); cart(X(now.x2), c.m2, '--b', 'm₂');
+    vArrow(X(now.x1) - CW / 2, 30, now.v1, '--a', 'hA');
+    vArrow(X(now.x2) + CW / 2, 12, now.v2, '--b', 'hB');
+    note(clSvg, 410, 112, S.tc === null ? 'u₁ ≤ u₂: পেছনেরটি ধরতে পারে না' : now.after ? 'সংঘর্ষের পরে' : 'সংঘর্ষের আগে', S.tc === null ? '--r' : '--muted', { 'text-anchor': 'end' });
+    // momentum bars
+    const pB = r.pBefore, pA = r.pAfter, pm = Math.max(Math.abs(pB), 1), mid = 196;
+    note(clSvg, 20, 122, 'মোট ভরবেগ (kg m/s)', '--ink');
+    el('line', { x1: 20, y1: mid, x2: 196, y2: mid, class: 'axis' }, clSvg);
+    [[pB, 50, 'আগে'], [pA, 120, 'পরে']].forEach(([v, x, lb]) => {
+      const hgt = v / pm * 50;
+      el('rect', { x, y: Math.min(mid, mid - hgt), width: 40, height: Math.abs(hgt), style: 'fill:var(--c)' }, clSvg);
+      note(clSvg, x + 20, mid - hgt + (v >= 0 ? -5 : 14), fmt(v), '--ink', { 'text-anchor': 'middle' });
+      note(clSvg, x + 20, 290, lb, '--muted', { 'text-anchor': 'middle' });
+    });
+    // kinetic energy bars
+    const km = Math.max(r.KEb, 1e-9), base = 270, H = 112, kh = v => v / km * H;
+    note(clSvg, 226, 122, 'মোট গতিশক্তি (J)', '--ink');
+    el('line', { x1: 226, y1: base, x2: 410, y2: base, class: 'axis' }, clSvg);
+    el('rect', { x: 256, y: base - kh(r.KEb), width: 40, height: kh(r.KEb), style: 'fill:var(--a)' }, clSvg);
+    el('rect', { x: 330, y: base - kh(r.KEa), width: 40, height: kh(r.KEa), style: 'fill:var(--a)' }, clSvg);
+    if (r.loss > 1e-9) {
+      el('rect', { x: 330, y: base - kh(r.KEb), width: 40, height: kh(r.loss), style: 'fill:var(--r);fill-opacity:.3;stroke:var(--r)', 'stroke-dasharray': '4 3' }, clSvg);
+      note(clSvg, 374, base - kh(r.KEb) + 14, 'হারানো', '--r');
+    }
+    note(clSvg, 276, base - kh(r.KEb) - 5, fmt(r.KEb, 1), '--ink', { 'text-anchor': 'middle' });
+    note(clSvg, 350, base - kh(r.KEb) - 5, fmt(r.KEa, 1), '--ink', { 'text-anchor': 'middle' });
+    note(clSvg, 276, 290, 'আগে', '--muted', { 'text-anchor': 'middle' });
+    note(clSvg, 350, 290, 'পরে', '--muted', { 'text-anchor': 'middle' });
+
+    readout($('#clOut'), [
+      ['পরে v₁', fmt(r.v1) + ' m/s'], ['পরে v₂', fmt(r.v2) + ' m/s'],
+      ['ভরবেগ আগে → পরে', fmt(pB) + ' → ' + fmt(pA)],
+      ['গতিশক্তি হ্রাস', fmt(r.loss) + ' J (' + fmt(r.lossFrac * 100, 1) + '%)']
+    ]);
+    const M = c.m1 + c.m2, rel = c.u1 - c.u2;
+    const st = [['মোট ভরবেগ: \\(p=m_1u_1+m_2u_2\\)', 'p = ' + fmt(c.m1) + ' × ' + p(c.u1) + ' + ' + fmt(c.m2) + ' × ' + p(c.u2) + ' = ' + fmt(pB) + ' kg m/s']];
+    if (!r.meet) {
+      st.push(['নৈকট্যের আপেক্ষিক বেগ u₁ − u₂ = ' + fmt(rel) + ' m/s, যা ধনাত্মক নয়। পেছনের ট্রলি সামনেরটিকে ধরতে পারে না, তাই সংঘর্ষই হয় না; দুটির বেগ অপরিবর্তিত।', '']);
+    } else {
+      st.push(['v₁: ভরবেগ ও \\(v_2-v_1=e(u_1-u_2)\\) একসাথে সমাধান', 'v₁ = (' + fmt(pB) + ' − ' + fmt(c.m2) + ' × ' + fmt(c.e) + ' × ' + p(rel) + ') / ' + fmt(M) + ' = ' + fmt(r.v1) + ' m/s']);
+      st.push(['v₂', 'v₂ = (' + fmt(pB) + ' + ' + fmt(c.m1) + ' × ' + fmt(c.e) + ' × ' + p(rel) + ') / ' + fmt(M) + ' = ' + fmt(r.v2) + ' m/s']);
+      st.push(['গতিশক্তি হ্রাস \\(=\\tfrac12\\frac{m_1m_2}{m_1+m_2}(1-e^2)(u_1-u_2)^2\\)', 'ΔE = ½ × ' + fmt(c.m1 * c.m2 / M, 3) + ' × ' + fmt(1 - c.e * c.e, 4) + ' × ' + fmt(rel * rel) + ' = ' + fmt(r.loss) + ' J']);
+      if (c.e === 1) st.push(['e = 1: পূর্ণ স্থিতিস্থাপক, গতিশক্তি পুরোটাই ফিরে এসেছে' + (c.m1 === c.m2 ? '; ভর সমান বলে বেগ বিনিময় হয়েছে' : ''), '']);
+      else if (c.e === 0) st.push(['e = 0: পূর্ণ অস্থিতিস্থাপক, দুটি জোড়া লেগে ভরকেন্দ্রের বেগ ' + fmt(r.vcm) + ' m/s এ চলে', '']);
+    }
+    work($('#clWork'), st);
+    Scholar.typeset([$('#clWork')]);
+  }
+  const clGoBtn = $('#clGo');
+  const clLoop = loop(dt => {
+    const S = clSpan(clV());
+    clT += dt * S.T / 3; clDraw();
+    if (clT >= S.T) { clGoBtn.textContent = '▶ ধাক্কা দাও'; return false; }
+  });
+  const clReset = () => { clLoop.stop(); clT = 0; clGoBtn.textContent = '▶ ধাক্কা দাও'; clDraw(); };
+  const clR = [['clM1', ' kg'], ['clM2', ' kg'], ['clU1', ' m/s'], ['clU2', ' m/s'], ['clE', '']].map(([id, u]) => bindRange(id, u, clReset));
+  clGoBtn.addEventListener('click', () => {
+    clLoop.stop(); clT = 0;
+    if (clLoop.start()) clGoBtn.textContent = '↻ আবার';
+    else { clT = clSpan(clV()).T; clDraw(); }
+  });
+  const clSet = (vals) => { ['clM1', 'clM2', 'clU1', 'clU2', 'clE'].forEach((id, i) => { if (vals[i] !== null) $('#' + id).value = vals[i]; }); clR.forEach(b => b.upd()); };
+  $('#clEq').addEventListener('click', () => clSet([3, 3, 5, 0, 1]));
+  $('#clStick').addEventListener('click', () => clSet([null, null, null, null, 0]));
+  clR.forEach(b => b.upd());
+
+  /* ---------- impulse lab ---------- */
+  let ipS = 'tri';
+  const shapeName = { tri: 'ত্রিভুজ', sine: 'অর্ধ-সাইন', rect: 'আয়তাকার' };
+  function ipDraw() {
+    const F = +$('#ipF').value, dt = +$('#ipDt').value, m = +$('#ipM').value;
+    const J = N.pulseImpulse(ipS, F, dt), Fav = J / dt, v = J / m;
+    const g = plot($('#ipSvg'), { x: [0, 0.2], y: [0, 1000], xl: 't (s)', yl: 'F (N)', series: [
+      { f: t => N.pulseForce(ipS, F, dt, t), color: '--a', fill: true, n: 400 },
+      { f: t => (t <= dt ? Fav : NaN), color: '--r', dash: '5 4', width: 1.6 }
+    ] });
+    text($('#ipSvg'), g.X(dt) + 6, g.Y(Fav) - 4, 'গড় বল', '--r', { 'font-size': 11 });
+    readout($('#ipOut'), [['ঘাত J', fmt(J, 3) + ' N s'], ['গড় বল', fmt(Fav, 1) + ' N'], ['বলের বেগ v', fmt(v) + ' m/s']]);
+    const area = ipS === 'rect' ? ['আয়তক্ষেত্র: \\(J=F_{max}\\Delta t\\)', 'J = ' + fmt(F) + ' × ' + fmt(dt) + ' = ' + fmt(J, 3) + ' N s']
+      : ipS === 'tri' ? ['ত্রিভুজ: \\(J=\\tfrac12F_{max}\\Delta t\\)', 'J = ½ × ' + fmt(F) + ' × ' + fmt(dt) + ' = ' + fmt(J, 3) + ' N s']
+      : ['অর্ধ-সাইন: \\(J=\\tfrac2\\pi F_{max}\\Delta t\\)', 'J = 0.6366 × ' + fmt(F) + ' × ' + fmt(dt) + ' = ' + fmt(J, 3) + ' N s'];
+    const st = [area,
+      ['গড় বল: একই ক্ষেত্রফলের আয়তক্ষেত্রের উচ্চতা', 'F̄ = J/Δt = ' + fmt(J, 3) + ' / ' + fmt(dt) + ' = ' + fmt(Fav, 1) + ' N'],
+      ['স্থির বলের বেগ: \\(J=mv-0\\)', 'v = J/m = ' + fmt(J, 3) + ' / ' + fmt(m) + ' = ' + fmt(v) + ' m/s']];
+    if (F === 0) st.push(['বল শূন্য, তাই ঘাতও শূন্য; বল স্থিরই থাকে', '']);
+    work($('#ipWork'), st);
+    Scholar.typeset([$('#ipWork')]);
+  }
+  $$('#ipShape button').forEach(b => b.addEventListener('click', () => {
+    ipS = b.dataset.s; $$('#ipShape button').forEach(x => x.classList.toggle('on', x === b)); ipDraw();
+  }));
+  [['ipF', ' N'], ['ipDt', ' s'], ['ipM', ' kg']].map(([id, u]) => bindRange(id, u, ipDraw)).forEach(b => b.upd());
+
+  /* ---------- banked curve lab ---------- */
+  const bkSvg = $('#bkSvg');
+  function bkDraw() {
+    const r = +$('#bkR').value, v = +$('#bkV').value, th = +$('#bkTh').value, mu = +$('#bkMu').value;
+    const b = N.banked(r, v, th, mu), g = N.G;
+    const s = Math.sin(th * deg), c = Math.cos(th * deg);
+    bkSvg.textContent = '';
+    const P = [230, 196], HL = 96, d = [c, -s], n = [-s, -c];
+    const e1 = [P[0] - HL * d[0], P[1] - HL * d[1]], e2 = [P[0] + HL * d[0], P[1] + HL * d[1]];
+    el('polygon', { points: [e1, e2, [e2[0], 300], [e1[0], 300]].map(q => q.join(',')).join(' '), style: 'fill:var(--muted);fill-opacity:.18' }, bkSvg);
+    el('line', { x1: e1[0], y1: e1[1], x2: e2[0], y2: e2[1], style: 'stroke:var(--ink)', 'stroke-width': 3 }, bkSvg);
+    note(bkSvg, 8, 292, '← বাঁকের কেন্দ্র', '--muted');
+    const car = el('g', { transform: 'translate(' + P[0] + ',' + P[1] + ') rotate(' + (-th) + ')' }, bkSvg);
+    el('rect', { x: -28, y: -26, width: 56, height: 17, rx: 5, style: 'fill:var(--a)' }, car);
+    el('circle', { cx: -16, cy: -5, r: 5, style: 'fill:var(--ink)' }, car);
+    el('circle', { cx: 16, cy: -5, r: 5, style: 'fill:var(--ink)' }, car);
+    // speed band
+    const VM = 40, X0 = 30, X1 = 400, sx = u => X0 + Math.min(u, VM) / VM * (X1 - X0);
+    el('line', { x1: X0, y1: 40, x2: X1, y2: 40, class: 'axis' }, bkSvg);
+    for (let u = 0; u <= VM; u += 10) note(bkSvg, sx(u), 56, bn(u), '--muted', { 'text-anchor': 'middle', 'font-size': 11 });
+    note(bkSvg, X1, 70, 'v (m/s)', '--muted', { 'text-anchor': 'end', 'font-size': 11 });
+    if (!b) {
+      note(bkSvg, 210, 100, 'θ = 90°: রাস্তা খাড়া দেয়াল হয়ে গেছে,', '--r', { 'text-anchor': 'middle', 'font-size': 13 });
+      note(bkSvg, 210, 118, 'ব্যাংকিংয়ের হিসাব এখানে খাটে না', '--r', { 'text-anchor': 'middle', 'font-size': 13 });
+      readout($('#bkOut'), [['অবস্থা', 'θ < 90° নাও']]);
+      work($('#bkWork'), [['θ = 90° হলে cosθ = 0, তাই \\(R\\cos\\theta=mg\\) কখনো মেলে না: অভিলম্ব প্রতিক্রিয়া ওজন ধরে রাখতে পারে না। দেয়ালে চলা (মৃত্যুকূপ) পুরোপুরি ঘর্ষণনির্ভর আলাদা সমস্যা।', '']]);
+      Scholar.typeset([$('#bkWork')]);
+      return;
+    }
+    const hiV = Math.min(b.vMax, VM);
+    if (hiV > b.vMin) el('rect', { x: sx(b.vMin), y: 32, width: sx(hiV) - sx(b.vMin), height: 16, rx: 4, style: 'fill:var(--good);fill-opacity:.35' }, bkSvg);
+    note(bkSvg, X0, 24, 'সবুজ = নিরাপদ দ্রুতি', '--good');
+    if (b.ideal <= VM) { el('line', { x1: sx(b.ideal), y1: 28, x2: sx(b.ideal), y2: 52, style: 'stroke:var(--b)', 'stroke-width': 2 }, bkSvg); note(bkSvg, sx(b.ideal), 22, 'v₀', '--b', { 'text-anchor': 'middle' }); }
+    el('circle', { cx: sx(v), cy: 40, r: 6, style: 'fill:var(--ink)' }, bkSvg);
+    // forces per unit mass
+    const Lp = a => Math.min(95, 4 * a), O = [P[0] + n[0] * 16, P[1] + n[1] * 16];
+    arrow(bkSvg, O[0], O[1], O[0], O[1] + Lp(g), '--muted', 'hK'); note(bkSvg, O[0] + 5, O[1] + Lp(g) - 2, 'mg', '--muted');
+    const Rv = Lp(b.N); arrow(bkSvg, O[0], O[1], O[0] + n[0] * Rv, O[1] + n[1] * Rv, '--b', 'hB'); note(bkSvg, O[0] + n[0] * Rv + 6, O[1] + n[1] * Rv, 'R', '--b');
+    if (b.ac > 1e-9) { arrow(bkSvg, O[0], O[1], O[0] - Lp(b.ac), O[1], '--c', 'hC', { 'stroke-dasharray': '5 4' }); note(bkSvg, O[0] - Lp(b.ac), O[1] - 6, 'v²/r', '--c'); }
+    const fa = b.safe ? Math.abs(b.f) : mu * b.N;
+    if (fa > 0.01 && b.fDir !== 0) {
+      const fl = Lp(fa), sg = -b.fDir;
+      arrow(bkSvg, P[0], P[1], P[0] + sg * d[0] * fl, P[1] + sg * d[1] * fl, '--r', 'hR');
+      note(bkSvg, P[0] + sg * d[0] * fl, P[1] + sg * d[1] * fl + 16, 'f', '--r');
+    }
+    const status = b.safe ? (b.fDir === 0 ? 'আদর্শ: ঘর্ষণ লাগছে না' : 'নিরাপদ') : b.fDir > 0 ? 'বাইরের দিকে পিছলাবে!' : 'ভেতরের দিকে পিছলাবে!';
+    note(bkSvg, 410, 92, status, b.safe ? '--good' : '--r', { 'text-anchor': 'end', 'font-size': 14 });
+
+    const vmaxTxt = b.vMax === Infinity ? 'সীমা নেই' : fmt(b.vMax) + ' m/s';
+    readout($('#bkOut'), [
+      ['আদর্শ দ্রুতি v₀', fmt(b.ideal) + ' m/s'],
+      ['নিরাপদ পরিসর', fmt(b.vMin) + ' – ' + vmaxTxt],
+      ['দরকারি f/R', fmt(b.need, 3) + ' (μ = ' + fmt(mu) + ')'],
+      ['অবস্থা', status]
+    ]);
+    const st = [
+      ['দরকারি কেন্দ্রমুখী ত্বরণ', 'a꜀ = v²/r = ' + fmt(v) + '² / ' + fmt(r) + ' = ' + fmt(b.ac) + ' m/s²'],
+      ['ঘর্ষণ ছাড়া আদর্শ দ্রুতি: \\(\\tan\\theta=v_0^2/rg\\)', 'v₀ = √(' + fmt(r) + ' × 9.8 × ' + fmt(Math.tan(th * deg), 4) + ') = ' + fmt(b.ideal) + ' m/s'],
+      ['ঢাল বরাবর ঘর্ষণ (একক ভরে) ও অভিলম্ব প্রতিক্রিয়া', 'f = a꜀cosθ − g sinθ = ' + fmt(b.f) + ',  R = g cosθ + a꜀sinθ = ' + fmt(b.N)],
+      ['দরকারি ঘর্ষণ গুণাঙ্ক \\(|f|/R\\) কে μ এর সাথে তুলনা', fmt(b.need, 3) + (b.safe ? ' ≤ ' : ' > ') + fmt(mu) + (b.safe ? ' → নিরাপদ' : ' → পিছলাবে')],
+      ['নিরাপদ পরিসর', 'v_min = ' + fmt(b.vMin) + ' m/s, v_max = ' + vmaxTxt]
+    ];
+    if (b.fDir > 0) st.push(['v > v₀: গাড়ি বাইরে যেতে চায়, ঘর্ষণ ঢাল বেয়ে নিচে (কেন্দ্রের দিকে) কাজ করে', '']);
+    else if (b.fDir < 0) st.push(['v < v₀: গাড়ি ভেতরে নেমে যেতে চায়, ঘর্ষণ ঢাল বেয়ে ওপরে কাজ করে', '']);
+    if (b.vMax === Infinity) st.push(['μ ≥ cotθ, তাই যত জোরেই চলুক বাইরে পিছলাবে না (বাস্তবে উল্টে যাওয়ার ঝুঁকি থাকে)', '']);
+    if (th === 0) st.push(['θ = 0: সমতল রাস্তা, পুরো কেন্দ্রমুখী বল ঘর্ষণকেই দিতে হয়: \\(v_{max}=\\sqrt{\\mu rg}\\)', '']);
+    work($('#bkWork'), st);
+    Scholar.typeset([$('#bkWork')]);
+  }
+  const bkR = [['bkR', ' m'], ['bkV', ' m/s'], ['bkTh', '°'], ['bkMu', '']].map(([id, u]) => bindRange(id, u, bkDraw));
+  $('#bkIdeal').addEventListener('click', () => {
+    const b = N.banked(+$('#bkR').value, 0, +$('#bkTh').value, 0);
+    if (b) { $('#bkV').value = Math.min(40, Math.round(b.ideal * 2) / 2); bkR[1].upd(); }
+  });
+  $('#bkRain').addEventListener('click', () => { $('#bkMu').value = 0.1; bkR[3].upd(); });
+  bkR.forEach(b => b.upd());
+
+  /* ---------- rolling race lab ---------- */
+  const rlSvg = $('#rlSvg');
+  const SH = [['ring', 'বলয়'], ['hollowSphere', 'ফাঁপা গোলক'], ['disc', 'চাকতি'], ['solidSphere', 'নিরেট গোলক'], ['block', 'ব্লক']];
+  let rlK = 'disc', rlT = 0;
+  const rlRes = () => { const th = +$('#rlTh').value, h = +$('#rlH').value; return { th, h, res: SH.map(([k]) => N.roll(N.K2[k], th, h)) }; };
+  const frac = (r, t) => (r.L > 0 && r.t !== null ? Math.min(1, K.uniform(0, r.a, t).s / r.L) : 0);
+  function rlDraw() {
+    const { th, h, res } = rlRes(), idx = SH.findIndex(s => s[0] === rlK), me = res[idx];
+    rlSvg.textContent = '';
+    const tn = Math.tan(th * deg);
+    let Hp, Bp;
+    if (th >= 90) { Hp = 140; Bp = 0; } else if (360 * tn <= 140) { Bp = 360; Hp = 360 * tn; } else { Hp = 140; Bp = 140 / tn; }
+    const A = [40, 170 - Hp], B = [40 + Bp, 170];
+    el('line', { x1: 10, y1: 170, x2: 412, y2: 170, style: 'stroke:var(--ink)', 'stroke-width': 1.5 }, rlSvg);
+    el('polygon', { points: [A, B, [40, 170]].map(q => q.join(',')).join(' '), style: 'fill:var(--b);fill-opacity:.15;stroke:var(--ink)' }, rlSvg);
+    if (th > 0 && th < 90) note(rlSvg, B[0] - 34, 164, 'θ', '--ink');
+    const len = Math.hypot(B[0] - A[0], B[1] - A[1]), dx = (B[0] - A[0]) / len, dy = (B[1] - A[1]) / len, nx = dy, ny = -dx;
+    const q = frac(me, rlT), R0 = 13, cx = A[0] + q * (B[0] - A[0]) + nx * R0, cy = A[1] + q * (B[1] - A[1]) + ny * R0;
+    if (rlK === 'block') {
+      el('rect', { x: -11, y: -11, width: 22, height: 22, transform: 'translate(' + cx + ',' + cy + ') rotate(' + Math.atan2(dy, dx) / deg + ')', style: 'fill:var(--a)' }, rlSvg);
+    } else {
+      const fill = { ring: 'none', hollowSphere: 'var(--a);fill-opacity:.25', disc: 'var(--a);fill-opacity:.55', solidSphere: 'var(--a)' }[rlK];
+      el('circle', { cx, cy, r: R0, style: 'fill:' + fill + ';stroke:var(--a)', 'stroke-width': rlK === 'ring' ? 4 : 2 }, rlSvg);
+      const ph = q * len / R0;
+      el('line', { x1: cx, y1: cy, x2: cx + R0 * Math.cos(ph), y2: cy + R0 * Math.sin(ph), style: 'stroke:var(--ink)', 'stroke-width': 2 }, rlSvg);
+    }
+    // race lanes
+    note(rlSvg, 8, 190, 'দৌড়: একই উচ্চতা থেকে সবাই একসাথে', '--ink');
+    SH.forEach(([k, nm], i) => {
+      const y = 210 + i * 22, r = res[i], qi = frac(r, rlT), sel = k === rlK;
+      note(rlSvg, 8, y + 4, nm, sel ? '--a' : '--muted', sel ? { 'font-weight': 700 } : {});
+      el('line', { x1: 110, y1: y, x2: 400, y2: y, style: 'stroke:var(--grid-strong)', 'stroke-width': 1.5 }, rlSvg);
+      el('circle', { cx: 110 + 290 * qi, cy: y, r: sel ? 7 : 5, style: 'fill:var(' + (sel ? '--a' : '--muted') + ')' }, rlSvg);
+      if (qi >= 1 && r.t !== null) note(rlSvg, 392, y - 6, fmt(r.t) + ' s', '--ink', { 'text-anchor': 'end', 'font-size': 11 });
+    });
+    el('line', { x1: 400, y1: 200, x2: 400, y2: 308, style: 'stroke:var(--ink)', 'stroke-dasharray': '3 3' }, rlSvg);
+    if (th === 0) note(rlSvg, 220, 120, 'θ = 0: ঢাল নেই, কিছুই গড়ায় না', '--r', { 'text-anchor': 'middle', 'font-size': 13 });
+    else if (h === 0) note(rlSvg, 220, 120, 'h = 0: নামার মতো উচ্চতা নেই', '--r', { 'text-anchor': 'middle', 'font-size': 13 });
+    else if (th === 90 && rlK !== 'block') note(rlSvg, 220, 60, 'খাড়া দেয়ালে গড়ানো অসম্ভব (μ_min = ∞)', '--r', { 'text-anchor': 'middle', 'font-size': 12 });
+
+    const k = N.K2[rlK], moving = me.t !== null && me.L > 0;
+    readout($('#rlOut'), [
+      ['ত্বরণ a', fmt(me.a) + ' m/s²'],
+      ['তলদেশে দ্রুতি v', fmt(me.v) + ' m/s'],
+      ['সময় t', moving ? fmt(me.t) + ' s' : '—'],
+      ['ঘূর্ণনে শক্তির অংশ', fmt(me.rotFrac * 100, 1) + '%'],
+      ['দরকারি μ (ন্যূনতম)', me.muMin === Infinity ? '∞' : fmt(me.muMin, 3)]
+    ]);
+    const st = [['এই আকৃতির \\(k=I/mR^2\\)', 'k = ' + fmt(k, 3)]];
+    if (th === 0) st.push(['θ = 0 হলে sinθ = 0, তাই a = 0: সমতলে স্থির বস্তু স্থিরই থাকে (জড়তা)', '']);
+    else {
+      st.push(['ত্বরণ: \\(a=g\\sin\\theta/(1+k)\\)', 'a = 9.8 × ' + fmt(Math.sin(th * deg), 4) + ' / ' + fmt(1 + k, 3) + ' = ' + fmt(me.a) + ' m/s²']);
+      st.push(['তলের দৈর্ঘ্য \\(L=h/\\sin\\theta\\)', 'L = ' + fmt(h) + ' / ' + fmt(Math.sin(th * deg), 4) + ' = ' + fmt(me.L) + ' m']);
+      st.push(['শক্তির সংরক্ষণ: \\(mgh=\\tfrac12mv^2(1+k)\\)', 'v = √(2 × 9.8 × ' + fmt(h) + ' / ' + fmt(1 + k, 3) + ') = ' + fmt(me.v) + ' m/s']);
+      if (moving) st.push(['\\(L=\\tfrac12at^2\\) থেকে সময়', 't = √(2 × ' + fmt(me.L) + ' / ' + fmt(me.a) + ') = ' + fmt(me.t) + ' s']);
+      st.push(['পিছলানো ছাড়া গড়াতে ন্যূনতম ঘর্ষণ গুণাঙ্ক \\(k\\tan\\theta/(1+k)\\)', me.muMin === Infinity ? 'tan 90° অসীম, তাই কোনো ঘর্ষণেই খাড়া দেয়ালে গড়ানো যায় না; বস্তু পড়ে যায়' : 'μ_min = ' + fmt(me.muMin, 3)]);
+    }
+    if (rlK === 'block') st.push(['ঘর্ষণহীন ব্লক ঘোরে না (k = 0), পুরো স্থিতিশক্তি চলন গতিশক্তিতে যায়, তাই সে সবার আগে', '']);
+    work($('#rlWork'), st);
+    Scholar.typeset([$('#rlWork')]);
+  }
+  const rlGoBtn = $('#rlGo');
+  const rlEnd = () => Math.max(0, ...rlRes().res.map(r => (r.t !== null && r.L > 0 ? r.t : 0)));
+  const rlLoop = loop(dt => {
+    const T = rlEnd(); rlT += dt * Math.max(1, T / 6); rlDraw();
+    if (rlT >= T) { rlGoBtn.textContent = '▶ গড়াও'; return false; }
+  });
+  const rlReset = () => { rlLoop.stop(); rlT = 0; rlGoBtn.textContent = '▶ গড়াও'; rlDraw(); };
+  rlGoBtn.addEventListener('click', () => {
+    rlLoop.stop(); rlT = 0;
+    if (rlEnd() > 0 && rlLoop.start()) rlGoBtn.textContent = '↻ আবার';
+    else { rlT = rlEnd(); rlDraw(); }
+  });
+  $$('#rlShape button').forEach(b => b.addEventListener('click', () => {
+    rlK = b.dataset.k; $$('#rlShape button').forEach(x => x.classList.toggle('on', x === b)); rlLoop.running ? rlDraw() : rlDraw();
+  }));
+  [['rlTh', '°'], ['rlH', ' m']].map(([id, u]) => bindRange(id, u, rlReset)).forEach(b => b.upd());
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    ['জড়তার পরিমাপ কোনটি?', ['বেগ', 'ভর', 'বল', 'ত্বরণ'], 1, R`ভর যত বেশি, স্থিতি বা গতির অবস্থা বদলাতে তত বেশি বল লাগে। তাই ভরই জড়তার পরিমাপ।`],
+    ['নিউটনের প্রথম গতিসূত্র থেকে কী পাওয়া যায়?', ['বলের পরিমাপ', 'ভরবেগের সংরক্ষণ', 'বলের সংজ্ঞা', 'ক্রিয়া-প্রতিক্রিয়ার সম্পর্ক'], 2, R`প্রথম সূত্র বলে নিট বল না থাকলে অবস্থা বদলায় না; অর্থাৎ বল হলো যা অবস্থা বদলায়। পরিমাপ \(F=ma\) আসে দ্বিতীয় সূত্র থেকে।`],
+    ['বলের ঘাতের একক কোনটি?', ['N s', 'N m', 'N/s', 'J/s'], 0, R`\(J=F\Delta t\), তাই একক N s = kg m s⁻¹, যা ভরবেগের এককের সমান। N m টর্ক বা কাজের একক।`],
+    ['বল-সময় লেখচিত্রের নিচের ক্ষেত্রফল নির্দেশ করে—', ['কাজ', 'ক্ষমতা', 'ত্বরণ', 'ভরবেগের পরিবর্তন'], 3, R`ক্ষেত্রফল \(=\int F\,dt=J=\Delta p\)। বল-সরণ লেখের ক্ষেত্রফল হতো কাজ।`],
+    ['4 kg ভরের বন্দুক থেকে 20 g ভরের গুলি 400 m/s বেগে বের হলে বন্দুকের পশ্চাৎবেগের মান—', ['0.2 m/s', '2 m/s', '20 m/s', '8 m/s'], 1, R`\(V=mv/M=0.02\times400/4=2\) m/s। গ্রামকে কেজিতে নিতে ভুল করলে 2000 আসে।`],
+    ['ক্যাচ ধরার সময় হাত পেছনে টেনে নিলে কী হয়?', ['ভরবেগের পরিবর্তন কমে', 'ঘাত বাড়ে', 'সংস্পর্শকাল বাড়ায় বল কমে', 'বলের বেগ বাড়ে'], 2, R`বলকে থামাতে \(\Delta p\) একই থাকে, কিন্তু \(\bar F=\Delta p/\Delta t\); Δt বাড়লে হাতে গড় বল কমে।`],
+    ['পূর্ণ স্থিতিস্থাপক সংঘর্ষে প্রত্যয়নী গুণাঙ্কের মান—', ['0', '0.5', '1', '∞'], 2, R`\(e=(v_2-v_1)/(u_1-u_2)=1\) হলে বিচ্ছেদের বেগ নৈকট্যের বেগের সমান, গতিশক্তির হ্রাস \(\propto(1-e^2)=0\)।`],
+    ['সমান ভরের দুটি বস্তুর একমাত্রিক স্থিতিস্থাপক সংঘর্ষে—', ['বস্তু দুটি বেগ বিনিময় করে', 'দুটিই থেমে যায়', 'দুটি জোড়া লেগে চলে', 'প্রথমটি দ্বিগুণ বেগে ফেরে'], 0, R`\(m_1=m_2,\ e=1\) বসালে \(v_1=u_2\), \(v_2=u_1\)। সংঘর্ষ ল্যাবে "সমান ভর, e = 1" চেপে দেখো।`],
+    ['লিফটের তার ছিঁড়ে মুক্তভাবে পড়লে ভেতরের আরোহীর আপাত ওজন—', ['শূন্য', 'mg', '2mg', 'mg/2'], 0, R`\(R=m(g+a)\) এবং \(a=-g\), তাই R = 0। মহাকর্ষ কিন্তু তখনও কাজ করছে; শুধু মেঝের ঠেলা নেই।`],
+    ['স্থিতি কোণ θ ও স্থিতি ঘর্ষণ গুণাঙ্ক μ এর সম্পর্ক—', ['μ = sinθ', 'μ = cosθ', 'μ = cotθ', 'μ = tanθ'], 3, R`ঠিক পিছলানোর মুহূর্তে \(mg\sin\theta=\mu mg\cos\theta\), তাই \(\mu=\tan\theta\)।`],
+    ['সীমাস্থ (স্থিতি) ঘর্ষণ আর গতীয় ঘর্ষণের মধ্যে কোনটি সত্য?', ['গতীয় ঘর্ষণ বেশি', 'সীমাস্থ ঘর্ষণ বেশি', 'দুটি সমান', 'দুটিই ক্ষেত্রফলের সমানুপাতিক'], 1, R`\(\mu_k&lt;\mu_s\); তাই ভারী জিনিস নড়াতে বেশি জোর লাগে, চলতে থাকলে কম।`],
+    ['বাঁকা পথে গাড়ির দ্রুতি দ্বিগুণ করলে প্রয়োজনীয় কেন্দ্রমুখী বল হয়—', ['দ্বিগুণ', 'অর্ধেক', 'চার গুণ', 'অপরিবর্তিত'], 2, R`\(F=mv^2/r\), v দ্বিগুণে \(v^2\) চার গুণ।`],
+    ['ঘর্ষণ ছাড়া বাঁক নেওয়ার জন্য রাস্তার ঢাল θ এর সূত্র—', ['tanθ = v²/(rg)', 'sinθ = v²/(rg)', 'tanθ = rg/v²', 'cosθ = v/(rg)'], 0, R`\(R\sin\theta=mv^2/r\) এবং \(R\cos\theta=mg\) ভাগ করলে \(\tan\theta=v^2/rg\)।`],
+    ['0.5 m ব্যাসার্ধের বৃত্তপথে 2 kg ভরের বস্তু 3 m/s দ্রুতিতে ঘুরলে কেন্দ্রমুখী বল—', ['12 N', '18 N', '36 N', '6 N'], 2, R`\(F=mv^2/r=2\times9/0.5=36\) N।`],
+    ['টর্কের একক কোনটি?', ['N m', 'N/m', 'kg m²', 'N s'], 0, R`\(\tau=rF\sin\theta\): মিটার × নিউটন। এটি জুল লেখা হয় না, কারণ টর্ক কাজ নয়।`],
+    ['কোনো বস্তুর জড়তার ভ্রামক কোনটির ওপর নির্ভর করে না?', ['ভর', 'ভরের বণ্টন', 'ঘূর্ণন অক্ষের অবস্থান', 'কৌণিক বেগ'], 3, R`\(I=\sum mr^2\) এ শুধু ভর আর অক্ষ থেকে দূরত্ব আছে; ω নেই।`],
+    ['M ভর ও l দৈর্ঘ্যের সরু দণ্ডের এক প্রান্ত দিয়ে দৈর্ঘ্যের লম্ব অক্ষে জড়তার ভ্রামক—', ['Ml²/12', 'Ml²/3', 'Ml²', 'Ml²/2'], 1, R`মধ্যবিন্দুতে \(Ml^2/12\); সমান্তরাল অক্ষে \(Ml^2/12+M(l/2)^2=Ml^2/3\)।`],
+    ['ঘুরন্ত নর্তকী হাত গুটিয়ে নিলে—', ['কৌণিক ভরবেগ বাড়ে', 'জড়তার ভ্রামক বাড়ে', 'কৌণিক বেগ বাড়ে', 'কৌণিক বেগ কমে'], 2, R`বাইরের টর্ক নেই, তাই \(I\omega\) ধ্রুব। হাত গুটালে I কমে, তাই ω বাড়ে।`],
+    ['একই উচ্চতা থেকে গড়িয়ে নামলে কোনটি সবার আগে তলদেশে পৌঁছায়?', ['বলয়', 'চাকতি', 'ফাঁপা গোলক', 'নিরেট গোলক'], 3, R`\(a=g\sin\theta/(1+k)\); নিরেট গোলকের k = 0.4 সবচেয়ে কম, তাই ত্বরণ সবচেয়ে বেশি।`],
+    ['পিছলানো ছাড়া গড়ানো চাকতির মোট গতিশক্তির কত অংশ ঘূর্ণন গতিশক্তি?', ['1/2', '1/3', '2/3', '1/4'], 1, R`চাকতির \(k=\tfrac12\): ঘূর্ণন/মোট \(=k/(1+k)=\tfrac{1/2}{3/2}=\tfrac13\)।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
