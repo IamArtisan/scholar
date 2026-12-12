@@ -1,0 +1,1818 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ভেক্টর · পদার্থবিজ্ঞান প্রথম পত্র · HSC | Scholar</title>
+<meta name="description" content="HSC পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ২ ভেক্টর: সংজ্ঞা, প্রমাণ, ধাপে ধাপে সমাধানসহ বোর্ড প্রশ্ন, ইন্টারঅ্যাক্টিভ সিমুলেটর, ভেক্টর ক্যালকুলেটর, সৃজনশীল প্রশ্ন ও MCQ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/physics/1st-paper/vector/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="ভেক্টর · পদার্থবিজ্ঞান প্রথম পত্র · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/physics/1st-paper/vector/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<style>
+/* Chapter page layout: sticky progress bar, contents sidebar on wide screens, one reading column with
+   graph-paper lab panels and worked-solution blocks. Colours and fonts come from /assets/css/tokens.css. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17.5px;line-height:1.75;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:var(--a)}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px;border-radius:6px}
+
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:15px;color:var(--muted);min-width:0}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.crumbs .home{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-weight:800;font-size:22px;line-height:1;color:var(--ink);margin-right:4px}
+.crumbs .home:hover{text-decoration:none}
+.crumbs .home img{display:block;border-radius:8px}
+.crumbs .sep{opacity:.45}
+.crumbs b{font-weight:600;color:var(--ink)}
+.theme-btn{font:inherit;font-size:14.5px;font-weight:500;border:0;background:var(--sheet);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap}
+.theme-btn:hover{background:var(--chip)}
+
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--rule);
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:10px}
+.topbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.prog{flex:1;min-width:170px;display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:500;color:var(--muted)}
+.prog-bar{flex:1;height:8px;background:var(--sheet);border-radius:4px;overflow:hidden}
+.prog-bar i{display:block;height:100%;width:0;border-radius:4px;background:var(--a);transition:width .3s}
+
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:44px;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:32px 80px}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);align-self:start;max-height:calc(100vh - 100px);overflow:auto;font-size:15.5px}
+.toc h4{font-family:var(--display);margin:0 0 8px 12px;font-size:19px;font-weight:800}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--ink);padding:5px 12px;border-radius:12px;line-height:1.4}
+.toc a:hover{background:var(--sheet)}
+.toc a .n{font-size:13px;font-weight:600;color:var(--muted);min-width:34px;font-variant-numeric:tabular-nums}
+.toc a.done{color:var(--muted)}
+.toc a.done::after{content:"✓";margin-left:auto;color:var(--good);font-weight:700}
+.toc-mobile{display:none}
+main{min-width:0;max-width:820px}
+
+@media (max-width:980px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .toc{display:none}
+  .toc-mobile{display:block;background:var(--sheet);border-radius:18px;padding:10px 18px;margin-bottom:28px}
+  .toc-mobile summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:18px}
+  .toc-mobile ol{list-style:none;padding:0;margin:8px 0;display:grid;gap:2px}
+  .toc-mobile a{text-decoration:none;color:var(--ink);display:block;padding:3px 0}
+}
+
+.hero{display:grid;gap:14px;margin-bottom:56px}
+.eyebrow{font-size:16px;font-weight:600;color:var(--muted)}
+.hero h1{font-family:var(--display);font-size:clamp(60px,11vw,112px);line-height:1;margin:0;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.hero h1 .en{font-family:var(--body);font-size:18px;font-weight:600;line-height:1.5;background:var(--hl);color:var(--hl-ink);border-radius:999px;padding:3px 18px;rotate:-4deg}
+.hero p.lead{margin:0;font-size:19px;color:var(--muted);max-width:62ch}
+
+section.chap{scroll-margin-top:84px;margin-bottom:72px}
+.sec-head{display:flex;align-items:flex-start;gap:10px 14px;flex-wrap:wrap;margin-bottom:14px}
+.sec-head .num{font-family:var(--display);font-size:19px;font-weight:800;line-height:1.5;background:var(--sky);border-radius:999px;padding:2px 14px;margin-top:6px;font-variant-numeric:tabular-nums}
+.sec-head h2{font-family:var(--display);font-size:clamp(28px,4.4vw,38px);line-height:1.2;margin:0;flex:1;min-width:220px;font-weight:800;text-wrap:balance}
+.sec-head h2 .en{display:block;font-family:var(--body);font-size:15.5px;font-weight:500;color:var(--muted);margin-top:2px}
+.done-btn{font-family:var(--body);font-size:15px;font-weight:500;border:2px solid var(--rule);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 18px;cursor:pointer;margin-top:6px}
+.done-btn:hover{border-color:var(--ink)}
+.done-btn[aria-pressed="true"]{background:var(--good-bg);color:var(--good);border-color:transparent}
+.done-btn[aria-pressed="true"]::before{content:"✓ "}
+h3{font-family:var(--display);font-size:24px;margin:34px 0 6px;font-weight:700;line-height:1.3;text-wrap:balance}
+h3 .en{font-family:var(--body);font-size:15px;font-weight:500;color:var(--muted);margin-left:6px}
+p{margin:8px 0}
+main :is(p,ul,ol,.note,.def,.q){overflow-x:auto;overflow-y:hidden} /* a long inline formula scrolls inside its own block instead of widening the page */
+ul,ol{padding-left:1.3em;margin:8px 0}
+li{margin:3px 0}
+.def{background:var(--sky);padding:14px 20px;margin:14px 0;border-radius:20px}
+.def b:first-child{font-family:var(--display);font-size:1.08em}
+.hot{background:var(--hl);color:var(--hl-ink);font-size:13px;padding:1px 10px;border-radius:999px;font-weight:600;white-space:nowrap;vertical-align:2px;margin-left:6px}
+.note{background:var(--butter);border-radius:20px;padding:14px 20px;margin:16px 0;font-size:16.5px}
+.note b{font-family:var(--display)}
+.eq{overflow-x:auto;overflow-y:hidden;padding:4px 0;margin:6px 0}
+.v{position:relative;display:inline-block;font-style:italic;font-family:"Times New Roman",serif;padding-top:.15em}
+.v::before{content:"→";position:absolute;top:-.55em;left:0;right:0;text-align:center;font-size:.72em;font-style:normal}
+.mono{font-family:var(--mono);font-size:.9em}
+table.t{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+table.t th,table.t td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{font-weight:600;color:var(--muted);font-size:14.5px}
+table.t.c td,table.t.c th{text-align:center}
+.tw{overflow-x:auto}
+
+/* interactive lab: tinted panel, white graph paper inside */
+.lab{background:var(--sheet);border-radius:28px;margin:22px 0;overflow:hidden}
+.lab-head{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap;padding:16px 22px 12px}
+.lab-head b{font-family:var(--display);font-size:21px;font-weight:800}
+.lab-head .tag{font-size:14px;color:var(--muted)}
+.lab-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;padding:0 14px 14px}
+@media (max-width:720px){.lab-body{grid-template-columns:minmax(0,1fr)}}
+.stage{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px;min-width:0;border-radius:18px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;touch-action:none}
+.controls{padding:8px 8px 4px 20px;display:grid;gap:10px;align-content:start;min-width:0;font-size:15.5px}
+@media (max-width:720px){.controls{padding:16px 8px 4px}}
+.ctl{display:grid;gap:2px}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-weight:500}
+.ctl label output{font-family:var(--mono);font-size:14px;color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--a)}
+.readout{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15.5px;border-top:1px solid var(--rule);padding-top:10px;margin:0}
+.readout dt{color:var(--muted)}
+.readout dd{margin:0;font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button.b{font-family:var(--body);font-size:15px;font-weight:500;border:2px solid transparent;background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 16px;cursor:pointer}
+button.b:hover{border-color:var(--ink)}
+button.b.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.small{font-size:14.5px;color:var(--muted)}
+.handle{cursor:grab}
+.handle:focus{outline:none}
+.handle:focus-visible circle.ring{stroke:var(--ink);stroke-width:2}
+.lbl{font-family:var(--mono);font-size:13px;font-weight:600}
+
+/* live worked solution under each lab */
+.work{background:var(--work);padding:16px 22px 18px;font-size:16px}
+.work h6{margin:0 0 4px;font-family:var(--display);font-size:18px;font-weight:700}
+.work .fml{margin:2px 0 8px}
+.work ol{margin:6px 0 0;padding-left:1.4em;display:grid;gap:6px}
+.work li{margin:0}
+.work .calc{display:block;font-family:var(--mono);font-size:14px;overflow-x:auto;white-space:nowrap;padding:1px 0;font-variant-numeric:tabular-nums}
+.work .why{display:block;color:var(--muted);font-size:15px}
+
+/* solved examples */
+details.ex{background:var(--sheet);border-radius:20px;margin:10px 0;padding:0 20px}
+details.ex[open]{box-shadow:inset 0 0 0 2px var(--grid-strong)}
+details.ex>summary{cursor:pointer;padding:14px 0;list-style:none;display:flex;gap:12px;align-items:baseline}
+details.ex>summary::-webkit-details-marker{display:none}
+details.ex>summary::before{content:"+";flex:none;align-self:flex-start;width:26px;height:26px;margin-top:2px;border-radius:50%;background:var(--ink);color:var(--paper);font-weight:700;line-height:26px;text-align:center}
+details.ex[open]>summary::before{content:"−";background:var(--a);color:var(--on-a)}
+details.ex>summary .q{flex:1;min-width:0}
+details.ex>summary .src{font-size:13.5px;color:var(--muted);white-space:nowrap}
+details.ex .sol{border-top:1px solid var(--rule);padding:12px 0 18px;display:grid;gap:8px}
+.sol .row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:baseline}
+.sol .row>b{font-size:14px;font-weight:600;color:var(--muted);padding-top:2px}
+.sol .row.idea>b{color:var(--c)}
+.sol .row.fm>b{color:var(--a)}
+.sol .row>div{min-width:0;overflow-x:auto}
+.sol ol.steps{margin:0;padding-left:1.4em;display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;overflow-x:auto;overflow-y:hidden}
+.sol ol.steps li{margin:0}
+@media (max-width:520px){.sol .row{grid-template-columns:minmax(0,1fr);gap:0}}
+.ans{display:inline-block;justify-self:start;background:var(--good-bg);color:var(--good);font-weight:600;padding:2px 14px;border-radius:999px;margin-top:4px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--sheet);border:0;border-radius:20px;padding:16px 18px;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:4px}
+.card h5{margin:0;font-family:var(--display);font-size:19px;font-weight:700}
+.card h5 small{font-family:var(--body);font-weight:500;color:var(--muted);font-size:13.5px;margin-left:4px}
+.card p{margin:0;font-size:15.5px;line-height:1.6}
+.card .eg{color:var(--muted);font-size:14.5px}
+.quizmode .card{cursor:pointer}
+.quizmode .card:not(.shown) p{filter:blur(6px);user-select:none}
+.quizmode .card:not(.shown)::after{content:"ট্যাপ করে সংজ্ঞা দেখো";font-size:13.5px;font-weight:500;color:var(--a)}
+
+.sort{display:grid;gap:6px;margin:10px 0}
+.sort-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--sheet);border:2px solid transparent;border-radius:16px;padding:8px 14px}
+.sort-row .nm{flex:1;min-width:120px;font-weight:500}
+.sort-row .fb{font-size:14px;width:100%;color:var(--muted)}
+.sort-row.ok{border-color:var(--good);background:var(--good-bg)}
+.sort-row.no{border-color:var(--bad);background:var(--bad-bg)}
+
+.calc-in{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px 8px;align-items:center;padding:6px 22px 16px}
+.calc-in .hd{font-size:14px;font-weight:600;color:var(--muted);text-align:center}
+.calc-in .nm{font-family:var(--mono);font-weight:700}
+.calc-in input{width:100%;min-width:0;font-family:var(--mono);font-size:15px;padding:7px 8px;border:2px solid transparent;border-radius:12px;background:var(--paper);color:var(--ink);text-align:center}
+.calc-in input:focus{outline:none;border-color:var(--a)}
+.calc-out{padding:6px 22px 16px}
+.calc-out table td:last-child{font-family:var(--mono);font-size:14px;white-space:nowrap}
+.pills{display:flex;flex-wrap:wrap;gap:6px;padding:4px 22px}
+.pill{font-size:14px;font-weight:500;padding:2px 12px;border-radius:999px;background:var(--paper);color:var(--muted)}
+.pill.yes{color:var(--good);background:var(--good-bg)}
+
+.mcq{display:grid;gap:14px}
+.mq{background:var(--sheet);border-radius:20px;padding:16px 20px}
+.mq .qt{font-weight:600;display:flex;gap:8px}
+.mq .qt .qn{color:var(--muted);font-weight:600;min-width:26px;font-variant-numeric:tabular-nums}
+.mq .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (max-width:560px){.mq .opts{grid-template-columns:minmax(0,1fr)}}
+.mq .opts button{font:inherit;font-size:16px;text-align:left;background:var(--paper);color:var(--ink);border:2px solid transparent;border-radius:14px;padding:8px 14px;cursor:pointer;display:flex;gap:8px}
+.mq .opts button:hover{border-color:var(--grid-strong)}
+.mq .opts button .k{color:var(--muted)}
+.mq .opts button.right{background:var(--good-bg);border-color:var(--good)}
+.mq .opts button.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.mq .why{font-size:15px;color:var(--muted);margin-top:10px;border-top:1px solid var(--rule);padding-top:8px}
+.score{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border-radius:999px;padding:10px 12px 10px 24px;margin-top:14px;font-weight:600;box-shadow:var(--shadow)}
+.score button{background:var(--paper);color:var(--ink);border:0;border-radius:999px;padding:4px 16px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+
+.fsearch{width:100%;font:inherit;padding:11px 20px;border:2px solid transparent;border-radius:999px;background:var(--sheet);color:var(--ink);margin:8px 0 12px}
+.fsearch:focus{outline:none;border-color:var(--a);background:var(--paper)}
+.flist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.fitem{background:var(--sheet);border-radius:18px;padding:12px 16px;min-width:0}
+.fitem .fn{font-size:14.5px;font-weight:600}
+.fitem .eq{font-size:15px}
+.fitem .fw{font-size:14px;color:var(--muted);line-height:1.5}
+
+.method{counter-reset:m;list-style:none;padding:0;display:grid;gap:10px}
+.method li{counter-increment:m;display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:baseline}
+.method li::before{content:counter(m);font-family:var(--display);font-weight:800;color:var(--hl-ink);background:var(--hl);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:16px}
+
+.errata li{margin:8px 0}
+footer{color:var(--muted);font-size:15px;border-top:1px solid var(--rule);padding-top:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/physics/">পদার্থবিজ্ঞান</a><span class="sep">/</span><a href="/hsc/physics/1st-paper/">প্রথম পত্র</a><span class="sep">/</span><b aria-current="page">২. ভেক্টর</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ২</div>
+  <h1>ভেক্টর<span class="en">Vector</span></h1>
+  <p class="lead">পুরো অধ্যায় এক পাতায়: সংজ্ঞা, সূত্রের প্রমাণ, প্রতিটি অঙ্কের সূত্র আর ধাপে ধাপে ব্যাখ্যা, সৃজনশীল প্রশ্ন আর MCQ। নিচের গ্রাফ কাগজে <b style="color:var(--a)">A</b> আর <b style="color:var(--b)">B</b> ভেক্টরের মাথা টেনে সরাও; নিচের "কীভাবে হিসাব হলো" অংশে প্রতিটি সংখ্যা কোন সূত্র থেকে এলো তা দেখা যাবে।</p>
+
+  <div class="lab" id="pg">
+    <div class="lab-head"><b>ভেক্টর খেলাঘর</b><span class="tag">মাথার বিন্দু টেনে সরাও · কীবোর্ডে তীর-কী</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="pgSvg" viewBox="-90 -240 420 300" role="img" aria-label="দুটি ভেক্টর ও তাদের লব্ধির চিত্র"></svg></div>
+      <div class="controls">
+        <div class="btns" role="group" aria-label="অপারেশন">
+          <button class="b on" id="pgAdd" type="button">A + B</button>
+          <button class="b" id="pgSub" type="button">A − B</button>
+        </div>
+        <dl class="readout" id="pgOut"></dl>
+        <p class="small" id="pgNote"></p>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <div class="fml small">ব্যবহৃত সূত্র: \(|\vec A|=\sqrt{A_x^2+A_y^2}\), \(\ \vec A\pm\vec B=(A_x\pm B_x)\hat i+(A_y\pm B_y)\hat j\), \(\ \vec A\cdot\vec B=A_xB_x+A_yB_y=AB\cos\alpha\), \(\ \vec A\times\vec B=(A_xB_y-A_yB_x)\hat k\)</div>
+      <ol id="pgWork"></ol>
+    </div>
+  </div>
+</header>
+
+<!-- 0 -->
+<section class="chap" id="prep" data-title="যে গণিত আগে লাগবে" data-n="শুরু">
+<div class="sec-head"><span class="num">শুরু</span><h2>যে গণিত আগে জানা দরকার<span class="en">Math toolkit for this chapter</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>এই অধ্যায়ের প্রায় সব অঙ্ক চারটি গাণিতিক কৌশলে দাঁড়িয়ে আছে। আগে এগুলো একবার দেখে নাও; পরে কোনো ধাপ না বুঝলে এখানে ফিরে আসো।</p>
+
+<h3>১. সমকোণী ত্রিভুজ ও ত্রিকোণমিতি</h3>
+<p>সমকোণী ত্রিভুজে অতিভুজ h, θ কোণের বিপরীত বাহু (লম্ব) p, সংলগ্ন বাহু (ভূমি) b হলে:</p>
+<div class="eq">\[h^2=p^2+b^2,\qquad \sin\theta=\frac{p}{h},\qquad \cos\theta=\frac{b}{h},\qquad \tan\theta=\frac{p}{b}=\frac{\sin\theta}{\cos\theta}\]</div>
+<p>তাই কোনো ভেক্টর R যদি অনুভূমিকের সাথে θ কোণ করে, তার অনুভূমিক অংশ \(R\cos\theta\) আর উল্লম্ব অংশ \(R\sin\theta\)। পুরো অধ্যায়ে এটাই সবচেয়ে বেশি লাগবে।</p>
+<div class="tw"><table class="t c">
+<tr><th>θ</th><th>0°</th><th>30°</th><th>37°</th><th>45°</th><th>53°</th><th>60°</th><th>90°</th><th>120°</th><th>180°</th></tr>
+<tr><td>sin θ</td><td>0</td><td>1/2</td><td>≈0.6</td><td>1/√2</td><td>≈0.8</td><td>√3/2</td><td>1</td><td>√3/2</td><td>0</td></tr>
+<tr><td>cos θ</td><td>1</td><td>√3/2</td><td>≈0.8</td><td>1/√2</td><td>≈0.6</td><td>1/2</td><td>0</td><td>−1/2</td><td>−1</td></tr>
+<tr><td>tan θ</td><td>0</td><td>1/√3</td><td>≈0.75</td><td>1</td><td>≈1.33</td><td>√3</td><td>∞</td><td>−√3</td><td>0</td></tr>
+</table></div>
+<p class="small">দ্বিতীয় চতুর্ভাগে (90° থেকে 180°) cos ঋণাত্মক: \(\cos(180^\circ-\theta)=-\cos\theta\), কিন্তু \(\sin(180^\circ-\theta)=\sin\theta\)। নদীর অঙ্কে স্রোতের বিপরীতে হেলানো নৌকার জন্য এটা লাগবে। উল্টো দিক থেকে কোণ বের করতে \(\theta=\tan^{-1}(\ldots)\) বা \(\cos^{-1}(\ldots)\) ক্যালকুলেটরে চাপো (degree মোডে)।</p>
+
+<h3>২. ৩×৩ নির্ণায়ক (ক্রস গুণনের জন্য)</h3>
+<p>প্রথম সারিতে \(\hat i,\hat j,\hat k\), দ্বিতীয় সারিতে প্রথম ভেক্টরের উপাংশ, তৃতীয় সারিতে দ্বিতীয়টির। প্রতিটি একক ভেক্টরের জন্য তার সারি ও কলাম ঢেকে বাকি ২×২ অংশের "আড়াআড়ি গুণফলের বিয়োগ" নাও। <b>মাঝেরটির (ĵ) আগে বিয়োগ চিহ্ন</b>।</p>
+<div class="eq">\[\begin{vmatrix}\hat i&\hat j&\hat k\\a_1&a_2&a_3\\b_1&b_2&b_3\end{vmatrix}=\hat i\,(a_2b_3-a_3b_2)\;-\;\hat j\,(a_1b_3-a_3b_1)\;+\;\hat k\,(a_1b_2-a_2b_1)\]</div>
+<p>উদাহরণ: \((2,3,-4)\times(1,-2,3)\): \(\hat i(3\cdot3-(-4)(-2))-\hat j(2\cdot3-(-4)(1))+\hat k(2(-2)-3\cdot1)=\hat i(9-8)-\hat j(6+4)+\hat k(-4-3)=\hat i-10\hat j-7\hat k\)।</p>
+
+<h3>৩. অন্তরীকরণের নিয়ম</h3>
+<div class="tw"><table class="t">
+<tr><th>নিয়ম</th><th>উদাহরণ</th></tr>
+<tr><td>ঘাত নিয়ম: \(\frac{d}{dt}t^n=nt^{n-1}\)</td><td>\(\frac{d}{dt}(16t^2)=32t\), \(\frac{d}{dt}(5t^3)=15t^2\)</td></tr>
+<tr><td>ধ্রুবকের অন্তরজ শূন্য</td><td>\(\frac{d}{dt}(32)=0\)</td></tr>
+<tr><td>\(t\)-এর অন্তরজ 1</td><td>\(\frac{d}{dt}(16t)=16\)</td></tr>
+<tr><td>গুণের নিয়ম: \((uv)'=u'v+uv'\)</td><td>\(\frac{d}{dt}(\vec A\cdot\vec A)=2\vec A\cdot\frac{d\vec A}{dt}\)</td></tr>
+</table></div>
+
+<h3>৪. আংশিক অন্তরীকরণ (∂)</h3>
+<p>\(\frac{\partial}{\partial x}\) নেওয়ার সময় শুধু x-কে চলক ধরো; y আর z-কে সংখ্যার মতো ধ্রুবক ধরো। একইভাবে \(\partial/\partial y\)-তে শুধু y চলক।</p>
+<div class="eq">\[\varphi=3x^2y:\quad \frac{\partial\varphi}{\partial x}=6xy,\quad \frac{\partial\varphi}{\partial y}=3x^2,\quad \frac{\partial\varphi}{\partial z}=0\]</div>
+<p>গ্রেডিয়েন্ট, ডাইভারজেন্স আর কার্লের সব অঙ্কে শুধু এটুকুই লাগে।</p>
+
+<h3>অঙ্ক করার পদ্ধতি</h3>
+<ol class="method">
+  <li><span><b>প্রদত্ত</b> রাশিগুলো প্রতীক ও একক দিয়ে লেখো, আর কী বের করতে হবে তা চিহ্নিত কর।</span></li>
+  <li><span><b>চিত্র আঁকো।</b> ভেক্টরের অঙ্কে একটা ছোট চিত্রই অর্ধেক সমাধান: কোন ভেক্টর কোন দিকে, কোণ কোনটা।</span></li>
+  <li><span><b>সূত্র বাছাই</b>: দুটি ভেক্টর কোণসহ দেওয়া থাকলে সামান্তরিক সূত্র; উপাংশে (î, ĵ, k̂) দেওয়া থাকলে উপাংশের সূত্র; লম্ব/সমান্তরাল যাচাইয়ে ডট/ক্রস গুণন।</span></li>
+  <li><span><b>মান বসাও</b>, এককসহ হিসাব কর।</span></li>
+  <li><span><b>যাচাই</b>: উত্তর কি যুক্তিসংগত? যেমন লব্ধি কখনো \(P+Q\)-এর বেশি বা \(|P-Q|\)-এর কম হতে পারে না।</span></li>
+</ol>
+</section>
+
+<!-- 1 -->
+<section class="chap" id="intro" data-title="স্কেলার ও ভেক্টর" data-n="২.০">
+<div class="sec-head"><span class="num">২.০</span><h2>স্কেলার ও ভেক্টর রাশি<span class="en">Introduction · Scalar and vector quantities</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>পদার্থের যেসব বৈশিষ্ট্য পরিমাপ করা যায় তাদের প্রত্যেকটি একটি <b>রাশি</b> (quantity)। পদার্থবিজ্ঞানে ব্যবহৃত যেকোনো রাশিকে <b>ভৌত রাশি</b> বলে। কিছু রাশি শুধু মান দিয়েই পুরোপুরি বোঝানো যায়, কিছু রাশির জন্য মান ও দিক দুটোই লাগে। তাই ভৌত রাশি দুই রকম।</p>
+<div class="def"><b>স্কেলার রাশি (অদিক রাশি):</b> যেসব ভৌত রাশির শুধু মান আছে, দিক নেই। <span class="hot">বোর্ডে বারবার</span><br>উদাহরণ: দৈর্ঘ্য, ভর, সময়, জনসংখ্যা, তাপমাত্রা, তাপ, বৈদ্যুতিক বিভব, দ্রুতি, কাজ।</div>
+<div class="def"><b>ভেক্টর রাশি (দিক রাশি / সদিক রাশি):</b> যেসব ভৌত রাশির মান এবং দিক দুই-ই আছে। <span class="hot">বোর্ডে বারবার</span><br>উদাহরণ: সরণ, বেগ, ত্বরণ, মন্দন, বল, ওজন।</div>
+<p><b>কেন পার্থক্যটা জরুরি?</b> 3 kg আর 4 kg ভর মিলে সবসময় 7 kg। কিন্তু 3 N আর 4 N বল মিলে 7 N হবে কেবল যদি দুটি একই দিকে টানে; পরস্পর লম্বভাবে টানলে লব্ধি 5 N, বিপরীতে টানলে 1 N। দিক থাকলে যোগের নিয়মই বদলে যায়, আর সেই নিয়মগুলোই এই অধ্যায়।</p>
+<div class="note"><b>সাবধান:</b> মান ও দিক থাকলেই কোনো রাশি ভেক্টর হয় না। তড়িৎ প্রবাহের মান ও অভিমুখ আছে, কিন্তু দুটি প্রবাহ ভেক্টর যোগের সূত্র মেনে যোগ হয় না (তারের সংযোগস্থলে প্রবাহ শুধু বীজগাণিতিকভাবে যোগ হয়)। তাই তড়িৎ প্রবাহ স্কেলার রাশি।</div>
+
+<h3>নিজে যাচাই কর: কোনটা কী?</h3>
+<p class="small">প্রতিটি রাশির পাশে ঠিক বোতামটি চাপো।</p>
+<div class="sort" id="sort"></div>
+<p class="small" id="sortScore"></p>
+
+<h3>২.১ ভেক্টরের ধর্ম<span class="en">Properties</span></h3>
+<ol>
+  <li>ভেক্টর রাশির মান ও অভিমুখ আছে।</li>
+  <li>দুই বা ততোধিক সমজাতীয় ভেক্টর যোগ করা যায়; ভিন্ন জাতের ভেক্টর (যেমন বল + বেগ) যোগ করা যায় না।</li>
+  <li>যোগফল ভেক্টরটি মূল ভেক্টরগুলোর সম্মিলিত ক্রিয়ার সমান ফল দেয়।</li>
+  <li>দুটি ভেক্টরের ভেক্টর গুণফল একটি ভেক্টর।</li>
+  <li>দুটি ভেক্টরের স্কেলার গুণফল একটি স্কেলার।</li>
+  <li>কোনো ভেক্টরকে তার মান দিয়ে ভাগ করলে তার দিক (একক ভেক্টর) পাওয়া যায়।</li>
+  <li>ভেক্টর যোগ সংযোজন ও বণ্টন সূত্র মেনে চলে।</li>
+  <li>ভেক্টরকে উপাংশে বিভক্ত করা যায়।</li>
+</ol>
+<h3>ভেক্টর লেখার নিয়ম</h3>
+<p>অক্ষরের ওপর তীর চিহ্ন: \(\vec{A}\), মান \(|\vec{A}|\) বা শুধু \(A\)। এছাড়া ওপরে রেখা \(\bar{A}\), নিচে রেখা \(\underline{A}\) বা মোটা হরফ <b>A</b> দিয়েও লেখা হয়। তীর চিহ্নই সবচেয়ে প্রচলিত। ত্রিমাত্রিক স্থানাঙ্কে ধনাত্মক X, Y, Z অক্ষ বরাবর একক ভেক্টর যথাক্রমে \(\hat{i},\ \hat{j},\ \hat{k}\)। চিত্রে ভেক্টর আঁকা হয় তীরচিহ্নিত রেখা দিয়ে: রেখার দৈর্ঘ্য মান, তীরের মাথা দিক।</p>
+</section>
+
+<!-- 2 -->
+<section class="chap" id="representation" data-title="ভৌত রাশির ভেক্টর রূপ" data-n="২.২">
+<div class="sec-head"><span class="num">২.২</span><h2>ভৌত রাশির ভেক্টর প্রকাশ<span class="en">Vector representation</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="tw"><table class="t">
+<tr><th>রাশি</th><th>ভেক্টর রূপ</th><th>ব্যাখ্যা</th></tr>
+<tr><td><b>বল</b></td><td>\(\vec{F}=m\vec{a}\)</td><td>যে বাহ্যিক কারণ বস্তুর গতি বা স্থিতি অবস্থার পরিবর্তন ঘটায় বা ঘটাতে চায়। m স্কেলার, তাই \(\vec F\)-এর দিক \(\vec a\)-এর দিকেই।</td></tr>
+<tr><td><b>টর্ক</b> (ঘূর্ণন বল)</td><td>\(\vec{\tau}=\vec{r}\times\vec{F}\)</td><td>অক্ষ সাপেক্ষে বল প্রয়োগ বিন্দুর অবস্থান ভেক্টর ও বলের ক্রস গুণফল। মান \(rF\sin\theta\); দরজার কবজা থেকে দূরে, লম্বভাবে ঠেললে টর্ক সবচেয়ে বেশি। একক N·m।</td></tr>
+<tr><td><b>কৌণিক বেগ</b></td><td>\(\vec{v}=\vec{\omega}\times\vec{r}\)</td><td>কৌণিক সরণের পরিবর্তনের হার। দিক ডানহাতি স্ক্রু নিয়মে: কণা যেদিকে ঘোরে সেদিকে স্ক্রু ঘোরালে স্ক্রু যেদিকে এগোয়।</td></tr>
+<tr><td><b>কৌণিক ভরবেগ</b></td><td>\(\vec{L}=\vec{r}\times\vec{p}\)</td><td>মান \(L=rp\sin\theta\), যেখানে \(r\sin\theta\) হলো ঘূর্ণন কেন্দ্র থেকে ভরবেগের ক্রিয়ারেখার লম্ব দূরত্ব। একক kg m² s⁻¹।</td></tr>
+<tr><td><b>তল</b> <span class="hot">SB'23</span></td><td>\(\vec{S}=S\hat{n}\)</td><td>কোনো পৃষ্ঠের ওপর অঙ্কিত অভিলম্বের দিকই ওই তলের ভেক্টরের দিক। অভিলম্ব একক ভেক্টর \(\hat n\)। কুণ্ডলীর তল চৌম্বক ক্ষেত্রের সাথে লম্ব হলে সবচেয়ে বেশি বলরেখা অতিক্রম করে।</td></tr>
+</table></div>
+</section>
+
+<!-- 3 -->
+<section class="chap" id="special" data-title="বিশেষ ভেক্টর" data-n="২.৩">
+<div class="sec-head"><span class="num">২.৩</span><h2>বিশেষ ভেক্টর<span class="en">Special vectors</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>সংজ্ঞাগুলো জ্ঞানমূলক (ক) প্রশ্নে প্রায় প্রতি বছর আসে। মুখস্থ যাচাই করতে নিচের বোতাম চাপো, সংজ্ঞাগুলো ঝাপসা হয়ে যাবে; কার্ডে ট্যাপ করলে দেখা যাবে।</p>
+<div class="btns"><button class="b" id="quizToggle" type="button" aria-pressed="false">নিজেকে যাচাই: সংজ্ঞা লুকাও</button></div>
+<div class="cards" id="cards"></div>
+
+<h3>একক ভেক্টর কীভাবে বের করবে</h3>
+<div class="eq">\[\hat a=\frac{\vec A}{|\vec A|}=\frac{A_x\hat i+A_y\hat j+A_z\hat k}{\sqrt{A_x^2+A_y^2+A_z^2}}\]</div>
+<p>যেকোনো ভেক্টরকে তার নিজের মান দিয়ে ভাগ করলে দিক একই থাকে, কিন্তু মান হয়ে যায় 1। যেমন \(\vec A=3\hat i+4\hat j\) হলে \(|\vec A|=5\), \(\hat a=0.6\hat i+0.8\hat j\); যাচাই: \(\sqrt{0.36+0.64}=1\)। উল্টোভাবে \(\vec A=A\hat a\): মান × একক ভেক্টর = ভেক্টর।</p>
+
+<h3>শূন্য ভেক্টরের গুরুত্ব</h3>
+<ol>
+  <li>দুটি সমান ভেক্টরের বিয়োগফল বোঝাতে: \(\vec A-\vec A=\vec 0\)।</li>
+  <li>দুটি সমান্তরাল ভেক্টরের ভেক্টর গুণফল বোঝাতে: \(\vec A\parallel\vec B\) হলে \(\vec A\times\vec B=\vec 0\)।</li>
+  <li>সমবেগে চলমান বস্তুর ত্বরণ বোঝাতে: ত্বরণ ভেক্টর, তাই সমবেগে \(\vec a=\vec 0\)।</li>
+</ol>
+<div class="note"><b>প্রশ্ন:</b> \(|\vec A|\ne|\vec B|\) হলে কি \(\vec A+\vec B=\vec 0\) সম্ভব? <br><b>উত্তর:</b> না। \(\vec A+\vec B=0\) হলে \(\vec A=-\vec B\); দুই পাশের মান নিলে \(A=B\)। অর্থাৎ দুটির মান সমান ও দিক বিপরীত হতেই হবে। মান অসমান হলে লব্ধি কখনো শূন্য হয় না।</div>
+
+<h3>অবস্থান ভেক্টর থেকে দূরত্ব</h3>
+<p>বিন্দু P-এর স্থানাঙ্ক \((x,y,z)\) হলে অবস্থান (ব্যাসার্ধ) ভেক্টর \(\vec r=x\hat i+y\hat j+z\hat k\), মান \(r=\sqrt{x^2+y^2+z^2}\)। দুটি বিন্দুর মধ্যে সরণ \(\Delta\vec r=\vec r_2-\vec r_1\) ("শেষ বিয়োগ শুরু")।</p>
+<details class="ex"><summary><span class="q">\(\vec r_1=\vec{OA}=10\hat i-12\hat j+16\hat k\) এবং \(\vec r_2=\vec{OB}=4\hat i+5\hat j-12\hat k\) হলে (i) \(|\vec r_1+\vec r_2|\) ও (ii) \(|\vec{AB}|\) নির্ণয় কর।</span></summary>
+<div class="sol">
+<div class="row idea"><b>ধারণা</b><div>উপাংশে দেওয়া ভেক্টর যোগ করতে একই একক ভেক্টরের সহগ যোগ করতে হয় (î-এর সাথে î)। আর ত্রিভুজ সূত্রে \(\vec{OA}+\vec{AB}=\vec{OB}\), তাই \(\vec{AB}=\vec{OB}-\vec{OA}\)।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(|\vec R|=\sqrt{R_x^2+R_y^2+R_z^2}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+<li>\(\vec r_1+\vec r_2=(10+4)\hat i+(-12+5)\hat j+(16-12)\hat k=14\hat i-7\hat j+4\hat k\)</li>
+<li>\(|\vec r_1+\vec r_2|=\sqrt{14^2+(-7)^2+4^2}=\sqrt{196+49+16}=\sqrt{261}=16.16\)</li>
+<li>\(\vec{AB}=\vec r_2-\vec r_1=(4-10)\hat i+(5+12)\hat j+(-12-16)\hat k=-6\hat i+17\hat j-28\hat k\)</li>
+<li>\(|\vec{AB}|=\sqrt{36+289+784}=\sqrt{1109}=33.30\)</li></ol></div>
+<span class="ans">(i) 16.16 একক (ii) 33.30 একক</span></div></details>
+</section>
+
+<!-- 4 -->
+<section class="chap" id="addition" data-title="জ্যামিতিক যোজন" data-n="২.৪">
+<div class="sec-head"><span class="num">২.৪</span><h2>ভেক্টরের জ্যামিতিক যোজন<span class="en">Rules of geometrical addition</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ভেক্টরের দিক আছে বলে সাধারণ বীজগণিতে যোগ করা যায় না। নৌকায় দাঁড়ের বেগ 8 km/h আর স্রোতের বেগ 6 km/h হলে নৌকার প্রকৃত বেগ 14 km/h হয় না; সেটা দুই বেগের মাঝামাঝি কোনো দিকে হয়, আর মান নির্ভর করে দুটির মধ্যবর্তী কোণের ওপর। দুই বা ততোধিক ভেক্টরের যোগফলকে <b>লব্ধি</b> (Resultant) বলে।</p>
+<p>জ্যামিতিক পদ্ধতিতে যোগের পাঁচটি সূত্র: (১) সাধারণ সূত্র, (২) ত্রিভুজ সূত্র, (৩) বহুভুজ সূত্র, (৪) সামান্তরিক সূত্র, (৫) উপাংশ সূত্র।</p>
+
+<h3>১. সাধারণ সূত্র</h3>
+<p>প্রথম ভেক্টরের শীর্ষবিন্দুতে দ্বিতীয় ভেক্টরের পাদবিন্দু বসাও ("মাথায় লেজ")। প্রথমটির পাদবিন্দু থেকে দ্বিতীয়টির শীর্ষবিন্দু পর্যন্ত রেখাই লব্ধির মান ও দিক: \(\vec R=\vec P+\vec Q\)। একই নিয়মে তিনটি: \(\vec R=\vec P+\vec Q+\vec S\)।</p>
+
+<h3>২. ত্রিভুজ সূত্র <span class="hot">বোর্ডে বারবার</span></h3>
+<div class="def">কোনো ত্রিভুজের দুটি সন্নিহিত বাহু একই ক্রমে দুটি ভেক্টরের মান ও দিক নির্দেশ করলে তৃতীয় বাহুটি বিপরীত ক্রমে তাদের লব্ধি নির্দেশ করে।</div>
+<div class="eq">\[\vec{AB}+\vec{BC}=\vec{AC}\ \Rightarrow\ \vec{AB}+\vec{BC}+\vec{CA}=\vec 0\]</div>
+<p><b>সিদ্ধান্ত:</b> একই বিন্দুতে ক্রিয়াশীল তিনটি সমতলীয় ভেক্টরকে একই ক্রমে কোনো ত্রিভুজের তিন বাহু দিয়ে নির্দেশ করা গেলে তাদের লব্ধি শূন্য। কারণ A থেকে ঘুরে আবার A-তে ফিরলে মোট সরণ শূন্য। এটাই "তিনটি ভেক্টরের লব্ধি কখন শূন্য হয়?" প্রশ্নের উত্তর।</p>
+
+<h3>৩. বহুভুজ সূত্র</h3>
+<p>অনেকগুলো ভেক্টরকে একটির শীর্ষে পরেরটির পাদবিন্দু রেখে পরপর সাজালে, প্রথমটির পাদবিন্দু থেকে শেষটির শীর্ষবিন্দু পর্যন্ত বাহুটিই লব্ধি: \(\vec R=\vec A+\vec B+\vec C+\vec D+\vec E\)। এটা আসলে ত্রিভুজ সূত্র বারবার প্রয়োগ।</p>
+
+<h3>৪. সামান্তরিক সূত্র <span class="hot">বোর্ডে বারবার</span></h3>
+<div class="def">কোনো সামান্তরিকের একই বিন্দু থেকে অঙ্কিত দুটি সন্নিহিত বাহু যদি একই সময়ে কোনো কণার ওপর ক্রিয়াশীল দুটি ভেক্টরের মান ও দিক নির্দেশ করে, তবে ওই বিন্দু থেকে অঙ্কিত কর্ণটি তাদের লব্ধির মান ও দিক নির্দেশ করে।</div>
+<p><b>প্রমাণ:</b> O বিন্দুতে \(\vec{OA}=\vec P\) ও \(\vec{OC}=\vec Q\) পরস্পর α কোণে ক্রিয়াশীল। OABC সামান্তরিক আঁকি, কর্ণ \(\vec{OB}=\vec R\)। B থেকে বর্ধিত OA-এর ওপর লম্ব BN টানি। AB ∥ OC এবং AB = Q বলে ∠BAN = α।</p>
+<ol>
+<li>সমকোণী ΔABN-এ: \(BN=AB\sin\alpha=Q\sin\alpha\) এবং \(AN=AB\cos\alpha=Q\cos\alpha\)।</li>
+<li>সমকোণী ΔOBN-এ পিথাগোরাস: \(OB^2=ON^2+BN^2=(OA+AN)^2+BN^2\)।</li>
+<li>মান বসিয়ে: \(R^2=(P+Q\cos\alpha)^2+Q^2\sin^2\alpha=P^2+2PQ\cos\alpha+Q^2(\cos^2\alpha+\sin^2\alpha)\)।</li>
+<li>\(\cos^2\alpha+\sin^2\alpha=1\) বসিয়ে মান পাওয়া যায়; আর ΔOBN-এ \(\tan\theta=BN/ON\) থেকে দিক।</li>
+</ol>
+<div class="eq">\[\boxed{R=\sqrt{P^2+Q^2+2PQ\cos\alpha}}\qquad \boxed{\tan\theta=\frac{Q\sin\alpha}{P+Q\cos\alpha}}\]</div>
+<p>এখানে α = দুটি ভেক্টরের মধ্যবর্তী কোণ, θ = \(\vec P\)-এর সাথে লব্ধির কোণ। <b>সতর্কতা:</b> α সবসময় দুটি ভেক্টরের লেজ একসাথে রেখে মাপা কোণ।</p>
+
+<div class="lab" id="par">
+  <div class="lab-head"><b>সামান্তরিক সূত্র যন্ত্র</b><span class="tag">R = √(P² + Q² + 2PQ cos α)</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="parSvg" viewBox="0 0 420 280" role="img" aria-label="সামান্তরিক সূত্রের চিত্র"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="parP">P <output id="parPo"></output></label><input type="range" id="parP" min="1" max="10" step="0.5" value="6"></div>
+      <div class="ctl"><label for="parQ">Q <output id="parQo"></output></label><input type="range" id="parQ" min="1" max="10" step="0.5" value="4"></div>
+      <div class="ctl"><label for="parA">মধ্যবর্তী কোণ α <output id="parAo"></output></label><input type="range" id="parA" min="0" max="180" step="1" value="60"></div>
+      <div class="btns"><button class="b" type="button" data-a="0">0°</button><button class="b" type="button" data-a="90">90°</button><button class="b" type="button" data-a="120">120°</button><button class="b" type="button" data-a="180">180°</button></div>
+      <dl class="readout" id="parOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ধাপে ধাপে সমাধান</h6>
+    <div class="fml small">\(R=\sqrt{P^2+Q^2+2PQ\cos\alpha}\), \(\ \tan\theta=\dfrac{Q\sin\alpha}{P+Q\cos\alpha}\)</div>
+    <ol id="parWork"></ol>
+  </div>
+</div>
+
+<h3>বিশেষ ক্ষেত্র</h3>
+<p>সাধারণ সূত্রে α-এর নির্দিষ্ট মান বসালেই নিচের ফলগুলো আসে। যেমন α = 0° হলে cos 0° = 1, তাই \(R^2=P^2+Q^2+2PQ=(P+Q)^2\)।</p>
+<div class="tw"><table class="t">
+<tr><th>কোণ α</th><th>লব্ধির মান R</th><th>দিক θ</th><th>মন্তব্য</th></tr>
+<tr><td>0°</td><td>\(P+Q\)</td><td>0°</td><td>একই দিকে, লব্ধি সর্বোচ্চ: \(R_{max}=P+Q\)</td></tr>
+<tr><td>90°</td><td>\(\sqrt{P^2+Q^2}\)</td><td>\(\tan^{-1}(Q/P)\)</td><td>পরস্পর লম্ব; cos 90° = 0, sin 90° = 1</td></tr>
+<tr><td>120°</td><td>P = Q হলে R = P</td><td>60°</td><td>দুটি সমান ভেক্টরের লব্ধি প্রত্যেকটির সমান <span class="hot">SB'23</span></td></tr>
+<tr><td>180°</td><td>\(P\sim Q\)</td><td>বড়টির দিকে</td><td>বিপরীতমুখী, লব্ধি সর্বনিম্ন: \(R_{min}=P\sim Q\)</td></tr>
+</table></div>
+<p><b>120° কোণের প্রমাণ:</b> P = Q = a এবং লব্ধি b হলে \(b^2=a^2+a^2+2a^2\cos\theta=2a^2(1+\cos\theta)\)। b = a হতে হলে \(2(1+\cos\theta)=1\Rightarrow\cos\theta=-\tfrac12\Rightarrow\theta=120^\circ\)।</p>
+<ul>
+  <li>দুটি সমান ও বিপরীতমুখী ভেক্টরের লব্ধি শূন্য।</li>
+  <li><b>দুটি অসমান ভেক্টরের লব্ধি কখনো শূন্য হতে পারে না</b>, কারণ সর্বনিম্ন লব্ধি \(P-Q\ne 0\)।</li>
+  <li>দুটি ভেক্টরের লব্ধি তাদের মানের যোগফলের চেয়ে বড় হতে পারে না।</li>
+  <li>দুটি সমান মানের ভেক্টরের লব্ধি তাদের মধ্যবর্তী কোণকে সমদ্বিখণ্ডিত করে: P = Q হলে \(\tan\theta=\frac{\sin\alpha}{1+\cos\alpha}=\frac{2\sin\frac\alpha2\cos\frac\alpha2}{2\cos^2\frac\alpha2}=\tan\frac{\alpha}{2}\), তাই θ = α/2।</li>
+</ul>
+
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি কণার উত্তর ও পূর্ব দিকে যথাক্রমে 4 km ও 10 km সরণ হলে লব্ধি সরণ নির্ণয় কর।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>P = 4 km (উত্তরে), Q = 10 km (পূর্বে), উত্তর ও পূর্বের মধ্যবর্তী কোণ α = 90°</div></div>
+<div class="row idea"><b>ধারণা</b><div>সরণ দুটি পরস্পর লম্ব, তাই লব্ধি একটি সমকোণী ত্রিভুজের অতিভুজ। cos 90° = 0 বসালে সামান্তরিক সূত্র পিথাগোরাস হয়ে যায়।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(R=\sqrt{P^2+Q^2}\), \(\tan\theta=\dfrac{Q}{P}\) (θ = উত্তর দিকের সাথে কোণ)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(R=\sqrt{4^2+10^2}=\sqrt{116}=10.77\) km</li><li>\(\tan\theta=10/4=2.5\Rightarrow\theta=\tan^{-1}2.5=68.2^\circ\)</li></ol></div>
+<span class="ans">10.77 km, উত্তর দিকের সাথে পূর্বে 68.2°</span></div></details>
+
+<details class="ex"><summary><span class="q">একটি বস্তুকে 50 N বল দিয়ে পশ্চিমে এবং 20 N বল দিয়ে উত্তরে টানা হচ্ছে। লব্ধির মান ও দিক কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>P = 50 N (পশ্চিমে), Q = 20 N (উত্তরে), α = 90°</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(R=\sqrt{P^2+Q^2+2PQ\cos\alpha}\), \(\tan\theta=\dfrac{Q\sin\alpha}{P+Q\cos\alpha}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>cos 90° = 0, তাই \(R=\sqrt{2500+400}=\sqrt{2900}=53.85\) N</li><li>sin 90° = 1, তাই \(\tan\theta=\dfrac{20}{50+0}=0.4\Rightarrow\theta=21.80^\circ\) (P অর্থাৎ পশ্চিম দিকের সাথে)</li></ol></div>
+<span class="ans">53.85 N, পশ্চিম দিকের সাথে উত্তরে 21.80°</span></div></details>
+
+<details class="ex"><summary><span class="q">দুটি বলের বৃহত্তম লব্ধি 10 N ও ক্ষুদ্রতম লব্ধি 4 N। বল দুটি 90° কোণে ক্রিয়া করলে লব্ধি কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>বৃহত্তম লব্ধি যখন বল দুটি একই দিকে (α = 0°): \(P+Q\)। ক্ষুদ্রতম যখন বিপরীতে (α = 180°): \(P-Q\)। এই দুটি সমীকরণ থেকে P ও Q আলাদা করা যায়।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(R_{max}=P+Q,\ R_{min}=P-Q,\ R=\sqrt{P^2+Q^2}\) (α = 90°)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(P+Q=10\) … (i), \(P-Q=4\) … (ii)</li><li>(i) + (ii): \(2P=14\Rightarrow P=7\) N; (i) − (ii): \(2Q=6\Rightarrow Q=3\) N</li><li>\(R=\sqrt{7^2+3^2}=\sqrt{58}=7.62\) N</li></ol></div>
+<span class="ans">√58 N ≈ 7.62 N</span></div></details>
+
+<details class="ex"><summary><span class="q">পরস্পর লম্ব দুটি বলের লব্ধি 80 N, লব্ধি একটি বলের সাথে 60° কোণে আনত। বল দুটির মান কত?</span><span class="src">RUET 17-18</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>α = 90°, R = 80 N, P-এর সাথে লব্ধির কোণ θ = 60°</div></div>
+<div class="row idea"><b>ধারণা</b><div>দিকের সূত্র থেকে P ও Q-এর অনুপাত পাওয়া যাবে, তারপর মানের সূত্রে বসালে একটি অজানা থাকবে।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\tan\theta=\dfrac{Q\sin\alpha}{P+Q\cos\alpha}\), \(R^2=P^2+Q^2+2PQ\cos\alpha\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\tan60^\circ=\dfrac{Q\cdot1}{P+0}\Rightarrow\sqrt3=Q/P\Rightarrow Q=\sqrt3P\)</li><li>\(80^2=P^2+(\sqrt3P)^2+0=4P^2\Rightarrow P^2=1600\Rightarrow P=40\) N</li><li>\(Q=\sqrt3\times40=69.28\) N</li></ol></div>
+<span class="ans">40 N ও 69.28 N</span></div></details>
+
+<details class="ex"><summary><span class="q">\(\vec P+\vec Q=\vec R\) এবং \(P^2+Q^2=R^2\) হলে \(\vec P\) ও \(\vec Q\)-এর সম্পর্ক কী?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(R^2=P^2+Q^2+2PQ\cos\theta\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>দেওয়া শর্ত \(R^2=P^2+Q^2\) সূত্রের সাথে তুলনা করলে \(2PQ\cos\theta=0\)।</li><li>P ও Q শূন্য নয়, তাই \(\cos\theta=0\Rightarrow\theta=90^\circ\)।</li></ol></div>
+<span class="ans">ভেক্টর দুটি পরস্পর লম্ব</span></div></details>
+
+<details class="ex"><summary><span class="q">দুটি ভেক্টরের লব্ধির মান R একটির মানের সমান এবং তার সাথে লম্ব। অন্যটির মান কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ত্রিভুজ সূত্র: \(\vec R=\vec R_1+\vec P\), যেখানে একটি ভেক্টর \(\vec R_1\) (মান R)। \(\vec R\perp\vec R_1\) হওয়ায় \(\vec R_1\), \(\vec R\) আর \(\vec P\) একটি সমকোণী ত্রিভুজ গঠন করে যার অতিভুজ \(\vec P\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\vec P=\vec R-\vec R_1\), আর \(\vec R\perp\vec R_1\)।</li><li>পিথাগোরাস: \(P^2=R^2+R^2=2R^2\Rightarrow P=\sqrt2R\)।</li></ol></div>
+<span class="ans">P = √2 R</span></div></details>
+
+<details class="ex"><summary><span class="q">ক্রিয়াকর্ম: 3F ও 3F ভেক্টরের লব্ধি R। প্রথমটি দ্বিগুণ করলে লব্ধিও দ্বিগুণ হয়। মধ্যবর্তী কোণ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(R^2=P^2+Q^2+2PQ\cos\alpha\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>প্রথমে: \(R^2=9F^2+9F^2+18F^2\cos\alpha=18F^2(1+\cos\alpha)\)</li><li>পরে P = 6F: \((2R)^2=36F^2+9F^2+36F^2\cos\alpha=45F^2+36F^2\cos\alpha\)</li><li>\(4\times18F^2(1+\cos\alpha)=45F^2+36F^2\cos\alpha\Rightarrow72+72\cos\alpha=45+36\cos\alpha\)</li><li>\(36\cos\alpha=-27\Rightarrow\cos\alpha=-0.75\Rightarrow\alpha=138.6^\circ\)</li></ol></div>
+<span class="ans">138.6° (বইয়ে 163.73° লেখা)</span></div></details>
+</section>
+
+<!-- 5 -->
+<section class="chap" id="river" data-title="নদীতে নৌকা ও আপেক্ষিক বেগ" data-n="২.৫">
+<div class="sec-head"><span class="num">২.৫</span><h2>নদীতে নৌকার গতি ও আপেক্ষিক বেগ<span class="en">Motion of a boat on a river</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>নদীর প্রস্থ \(l\), স্থির পানিতে নৌকার বেগ \(v\), স্রোতের বেগ \(u\)। নৌকা একসাথে দুটি বেগ নিয়ে চলে, তাই তার প্রকৃত বেগ দুটির লব্ধি।</p>
+<p><b>মূল কৌশল:</b> নৌকার বেগকে দুটি উপাংশে ভাঙো। স্রোতের সাথে α কোণে চালালে:</p>
+<p>স্রোত বরাবর: \(v_x=u+v\cos\alpha\) &nbsp;&nbsp; আড়াআড়ি: \(v_y=v\sin\alpha\)</p>
+<p>নদী পার হওয়ার সময় শুধু আড়াআড়ি উপাংশের ওপর নির্ভর করে: \(t=l/v_y\), কারণ শুধু এই উপাংশই নৌকাকে এক পাড় থেকে অন্য পাড়ের দিকে নেয়। আর স্রোত বরাবর উপাংশ নৌকাকে ভাটিতে সরায়: সরণ \(=v_x\,t\)।</p>
+<div class="tw"><table class="t">
+<tr><th>লক্ষ্য</th><th>শর্ত ও কারণ</th><th>পার হওয়ার সময়</th></tr>
+<tr><td><b>ন্যূনতম দূরত্বে</b> (সোজা অপর পাড়ে) <span class="hot">বোর্ডে বারবার</span></td><td>ভাটিতে সরণ শূন্য চাই, তাই \(v_x=0\): \(u+v\cos\alpha=0\Rightarrow\cos\alpha=-u/v\)। আড়াআড়ি দিকের সাথে θ কোণে উজানে হেলালে \(\sin\theta=u/v\)।</td><td>\(t'=\dfrac{l}{v\cos\theta}=\dfrac{l}{\sqrt{v^2-u^2}}\)</td></tr>
+<tr><td><b>ন্যূনতম সময়ে</b></td><td>\(t=l/(v\sin\alpha)\) সবচেয়ে ছোট যখন \(\sin\alpha=1\), অর্থাৎ α = 90°: সোজা আড়াআড়ি চালাও, স্রোত যত বেশিই হোক।</td><td>\(t=\dfrac{l}{v}\); নৌকা ভাটিতে \(ut\) দূরে পৌঁছায়, লব্ধি বেগ \(\sqrt{u^2+v^2}\)</td></tr>
+</table></div>
+<p class="small">সোজা অপর পাড়ে যাওয়া সম্ভব কেবল যখন \(v>u\), কারণ \(\cos\alpha=-u/v\)-এর মান −1-এর চেয়ে ছোট হতে পারে না।</p>
+
+<div class="lab" id="rv">
+  <div class="lab-head"><b>নদী পারাপার সিমুলেটর</b><span class="tag">স্রোত →  · নৌকা A থেকে রওনা</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="rvSvg" viewBox="0 0 400 260" role="img" aria-label="নদী পারাপারের চিত্র"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="rvD">নদীর প্রস্থ l <output id="rvDo"></output></label><input type="range" id="rvD" min="0.2" max="3" step="0.1" value="1"></div>
+      <div class="ctl"><label for="rvU">স্রোতের বেগ u <output id="rvUo"></output></label><input type="range" id="rvU" min="0" max="15" step="0.5" value="6"></div>
+      <div class="ctl"><label for="rvV">নৌকার বেগ v <output id="rvVo"></output></label><input type="range" id="rvV" min="1" max="20" step="0.5" value="10"></div>
+      <div class="ctl"><label for="rvA">স্রোতের সাথে কোণ α <output id="rvAo"></output></label><input type="range" id="rvA" min="20" max="160" step="0.1" value="90"></div>
+      <div class="btns"><button class="b" type="button" id="rvMinT">ন্যূনতম সময়</button><button class="b" type="button" id="rvMinD">ন্যূনতম দূরত্ব</button><button class="b" type="button" id="rvGo">নৌকা ছাড়ো</button></div>
+      <dl class="readout" id="rvOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ধাপে ধাপে সমাধান</h6>
+    <div class="fml small">\(v_x=u+v\cos\alpha,\ \ v_y=v\sin\alpha,\ \ R=\sqrt{v_x^2+v_y^2},\ \ t=\dfrac{l}{v_y},\ \ \text{drift}=v_x\,t\)</div>
+    <ol id="rvWork"></ol>
+  </div>
+</div>
+
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">দুটি নৌকা প্রতিটি 10 km/h বেগে 1 km চওড়া নদী পার হয়, স্রোত 6 km/h। একটি ন্যূনতম পথে, অন্যটি ন্যূনতম সময়ে পার হলে কত সময়ের ব্যবধানে অপর পাড়ে পৌঁছাবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>v = 10 km/h, u = 6 km/h, l = 1 km</div></div>
+<div class="row idea"><b>ধারণা</b><div>ন্যূনতম পথে নৌকাকে উজানে হেলাতে হয় যাতে লব্ধি সোজা আড়াআড়ি হয়। তখন বেগ ত্রিভুজে v অতিভুজ, u ও লব্ধি w দুই বাহু। ন্যূনতম সময়ে নৌকা সোজা আড়াআড়ি চালানো হয়, আড়াআড়ি উপাংশ পুরো v।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(w=\sqrt{v^2-u^2},\ t_1=l/w\); \(t_2=l/v\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(w=\sqrt{100-36}=8\) km/h, \(t_1=1/8\) h = 7.5 min</li><li>\(t_2=1/10\) h = 6 min</li><li>ব্যবধান \(=7.5-6=1.5\) min</li></ol></div>
+<span class="ans">1.5 min</span>
+<p class="small">বইয়ে এখানে \(\sqrt{v^2+u^2}\) লিখে 11.57 min দেওয়া আছে, যা ভুল।</p></div></details>
+
+<details class="ex"><summary><span class="q">দাঁড়ের নৌকার বেগ স্রোতের অনুকূলে 18 km/h, প্রতিকূলে 6 km/h। কোন দিকে চালালে সোজা অপর পাড়ে পৌঁছাবে, কত বেগে?</span><span class="src">RUET 10-11</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>অনুকূলে চললে দুই বেগ যোগ হয় (v + u), প্রতিকূলে বিয়োগ (v − u)। এই দুটি থেকে v ও u বের করে "সোজা পার" শর্ত বসাতে হবে।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\cos\alpha=-u/v\); \(R=\sqrt{u^2+v^2+2uv\cos\alpha}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(v+u=18,\ v-u=6\Rightarrow v=12,\ u=6\) km/h</li><li>\(\cos\alpha=-6/12=-\tfrac12\Rightarrow\alpha=120^\circ\)</li><li>\(R=\sqrt{36+144+2(6)(12)(-\tfrac12)}=\sqrt{108}=6\sqrt3=10.39\) km/h (অথবা \(R=v\sin\alpha=12\times0.866\))</li></ol></div>
+<span class="ans">স্রোতের সাথে 120° কোণে, 10.39 km/h</span></div></details>
+
+<details class="ex"><summary><span class="q">সাঁতারু স্থির পানিতে 4 km/h বেগে সাঁতরায়, স্রোত 2 km/h। ঠিক বিপরীত বিন্দুতে যেতে কোন দিকে কত বেগে সাঁতরাবে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>সোজা পারের শর্ত \(u+v\cos\alpha=0\); \(R=\sqrt{u^2+v^2+2uv\cos\alpha}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\cos\alpha=-2/4=-\tfrac12\Rightarrow\alpha=120^\circ\)</li><li>\(R=\sqrt{4+16+2(2)(4)(-\tfrac12)}=\sqrt{12}=3.46\) km/h</li></ol></div>
+<span class="ans">স্রোতের সাথে 120° কোণে, লব্ধি 3.46 km/h</span></div></details>
+
+<details class="ex"><summary><span class="q">স্থির পানিতে নৌকার বেগ 5 km/h। নৌকাটি 20 min-এ 1 km চওড়া নদী আড়াআড়িভাবে (সোজা) পার হয়। স্রোতের বেগ কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>সোজা পার হয়েছে, তাই লব্ধি বেগ w আড়াআড়ি এবং \(w=l/t\)। বেগ ত্রিভুজে নৌকার বেগ v অতিভুজ: \(v^2=u^2+w^2\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>20 min = 1/3 h, \(w=1\div\tfrac13=3\) km/h</li><li>\(u=\sqrt{v^2-w^2}=\sqrt{25-9}=4\) km/h</li></ol></div>
+<span class="ans">4 km/h</span></div></details>
+
+<h3>আপেক্ষিক বেগ: বৃষ্টি ও ছাতা</h3>
+<p>B-এর সাপেক্ষে A-এর আপেক্ষিক বেগ \(\vec v_{AB}=\vec v_A-\vec v_B\): A-এর বেগের সাথে B-এর বেগের <b>বিপরীত ভেক্টর</b> যোগ কর। খাড়া বৃষ্টিতে u বেগে, তুমি অনুভূমিক v বেগে হাঁটলে তোমার সাপেক্ষে বৃষ্টির বেগ \(\vec v_{RM}=\vec v_R-\vec v_M\): নিচের দিকে u আর পেছনের দিকে v। এ দুটি লম্ব, তাই মান \(\sqrt{u^2+v^2}\), উল্লম্বের সাথে কোণ \(\tan\theta=v/u\)। বৃষ্টি তোমার সামনে থেকে তির্যকভাবে আসে, তাই ছাতা সামনের দিকে θ কোণে হেলিয়ে ধরতে হয়।</p>
+<div class="lab" id="rn">
+  <div class="lab-head"><b>ছাতা কত কোণে ধরবে?</b><span class="tag">tan θ = v / u</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="rnSvg" viewBox="0 0 320 230" role="img" aria-label="বৃষ্টিতে হাঁটা মানুষ ও ছাতার চিত্র"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="rnU">বৃষ্টির বেগ u <output id="rnUo"></output></label><input type="range" id="rnU" min="1" max="12" step="0.5" value="6"></div>
+      <div class="ctl"><label for="rnV">তোমার বেগ v <output id="rnVo"></output></label><input type="range" id="rnV" min="0" max="12" step="0.5" value="4"></div>
+      <dl class="readout" id="rnOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ধাপে ধাপে সমাধান</h6>
+    <div class="fml small">\(\vec v_{RM}=\vec v_R-\vec v_M,\ \ |\vec v_{RM}|=\sqrt{u^2+v^2},\ \ \tan\theta=\dfrac{v}{u}\)</div>
+    <ol id="rnWork"></ol>
+  </div>
+</div>
+<ul>
+  <li><b>গাড়ির wiper কেন সামনের কাচে?</b> চলন্ত গাড়ির সাপেক্ষে বৃষ্টির আপেক্ষিক বেগ \(\vec v_R-\vec v_m\) সামনের দিক থেকে তির্যকভাবে আসে (\(\tan\varphi=v_m/v_R\))। তাই সামনের কাচ বেশি ভেজে, পেছনের কাচ ভেজে না।</li>
+  <li><b>পাখি পাখা দিয়ে দুই পাশে বাতাসে আঘাত করে, তবু সামনে ওড়ে কেন?</b> দুই পাখা বাতাসে \(F_1\) ও \(F_2\) বল দেয়; নিউটনের ৩য় সূত্রে বাতাস \(R_1\) ও \(R_2\) প্রতিক্রিয়া বল দেয়। সামান্তরিক সূত্রে এদের লব্ধি R পাখিকে সামনে ও ওপরে ঠেলে।</li>
+</ul>
+<details class="ex"><summary><span class="q">4 m/s বেগে দৌড়ানো লোক 6 m/s বেগে খাড়া বৃষ্টির মুখোমুখি। কত কোণে ছাতা ধরবে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\tan\theta=\dfrac{v_m}{v_r}\) (\(v_m\) লোকের বেগ, \(v_r\) বৃষ্টির বেগ; θ উল্লম্বের সাথে)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\tan\theta=4/6=0.667\)</li><li>\(\theta=\tan^{-1}0.667=33.7^\circ\)</li></ol></div>
+<span class="ans">উল্লম্বের সাথে সামনের দিকে 33.7°</span></div></details>
+<details class="ex"><summary><span class="q">বৃষ্টি 4 km/h বেগে খাড়া পড়ছে, লোক 3 km/h বেগে হাঁটছে। লোকের সাপেক্ষে বৃষ্টির বেগ কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>\(\vec V_{RM}=\vec V_R+(-\vec V_M)\)। \(\vec V_R\) নিচে, \(-\vec V_M\) পেছনে; দুটি লম্ব।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(V_{RM}=\sqrt{3^2+4^2}=5\) km/h</li><li>\(\tan\theta=3/4\Rightarrow\theta=36.9^\circ\)</li></ol></div>
+<span class="ans">5 km/h, উল্লম্বের সাথে 36.9°</span></div></details>
+<details class="ex"><summary><span class="q">জাহাজ 20 km/h বেগে পূর্বে চলছে। একটি নৌকা উত্তরের সাথে 30° কোণে পূর্ব দিকে যাচ্ছে। নৌকার বেগ কত হলে জাহাজ থেকে মনে হবে নৌকা সবসময় উত্তরে যাচ্ছে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>জাহাজের সাপেক্ষে নৌকার বেগ \(\vec v-\vec u\)। এটা খাড়া উত্তরমুখী হতে হলে পূর্ব-পশ্চিম অংশ শূন্য: নৌকার পূর্বমুখী উপাংশ = জাহাজের বেগ।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>নৌকার পূর্বমুখী উপাংশ \(v\sin30^\circ\) (উত্তরের সাথে 30° বলে sin)</li><li>\(v\sin30^\circ=20\Rightarrow v\times\tfrac12=20\Rightarrow v=40\) km/h</li></ol></div>
+<span class="ans">40 km/h</span></div></details>
+<details class="ex"><summary><span class="q">একজন লোক 6 m/s² ত্বরণে চলা গাড়িতে বসে আছে। তার চোখে অভিকর্ষজ ত্বরণের মান ও দিক কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>লোকের সাপেক্ষে আপেক্ষিক ত্বরণ \(\vec g'=\vec g-\vec a\)। \(\vec g\) খাড়া নিচে, \(-\vec a\) গতির বিপরীতে অনুভূমিক; দুটি লম্ব।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(g'=\sqrt{9.8^2+6^2}=\sqrt{96.04+36}=\sqrt{132.04}=11.49\) m/s²</li><li>\(\tan\theta=a/g=6/9.8=0.612\Rightarrow\theta=31.5^\circ\)</li></ol></div>
+<span class="ans">11.49 m/s², উল্লম্বের সাথে গতির বিপরীত দিকে 31.5°</span></div></details>
+<details class="ex"><summary><span class="q">ঘণ্টায় 40 km বেগে পূর্বে চলা গাড়ির চালক একটি ট্রাককে 40√3 km/h বেগে উত্তরে চলতে দেখল। ট্রাকের প্রকৃত বেগ ও দিক কত?</span><span class="src">রা.বো. ২০১১</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>\(\vec V_{TC}=\vec V_T-\vec V_C\) থেকে \(\vec V_T=\vec V_{TC}+\vec V_C\)। আপেক্ষিক বেগ উত্তরে, গাড়ির বেগ পূর্বে, তাই দুটি লম্ব।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(V_T=\sqrt{(40\sqrt3)^2+40^2}=\sqrt{4800+1600}=\sqrt{6400}=80\) km/h</li><li>\(\tan\theta=\dfrac{40}{40\sqrt3}=\dfrac1{\sqrt3}\Rightarrow\theta=30^\circ\) (উত্তরের সাথে)</li></ol></div>
+<span class="ans">80 km/h, উত্তরের সাথে 30° পূর্বে</span></div></details>
+</section>
+
+<!-- 6 -->
+<section class="chap" id="laws" data-title="যোগের সূত্র ও বিয়োগ" data-n="২.৬">
+<div class="sec-head"><span class="num">২.৬</span><h2>ভেক্টর যোগের সূত্র ও বিয়োগ<span class="en">Laws of vector addition · Subtraction</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="tw"><table class="t">
+<tr><th>সূত্র</th><th>রূপ</th><th>প্রমাণের মূল কথা</th></tr>
+<tr><td>বিনিময় (Commutative)</td><td>\(\vec P+\vec Q=\vec Q+\vec P\)</td><td>সামান্তরিক OABC-তে ΔOAB থেকে \(\vec{OB}=\vec P+\vec Q\), আর ΔOCB থেকে \(\vec{OB}=\vec Q+\vec P\)। একই কর্ণ, তাই দুটি সমান।</td></tr>
+<tr><td>সংযোজন (Associative)</td><td>\((\vec P+\vec Q)+\vec R=\vec P+(\vec Q+\vec R)\)</td><td>ABCD চতুর্ভুজে ACD ত্রিভুজ থেকে \(\vec{AD}=(\vec P+\vec Q)+\vec R\), ABD ত্রিভুজ থেকে \(\vec{AD}=\vec P+(\vec Q+\vec R)\)।</td></tr>
+<tr><td>বণ্টন (Distributive)</td><td>\(m(\vec P+\vec Q)=m\vec P+m\vec Q\)</td><td>OAB ও OCD সদৃশকোণী ত্রিভুজ, বাহুগুলোর অনুপাত m। তাই \(\vec{OD}=m\vec{OB}=m(\vec P+\vec Q)\), আবার \(\vec{OD}=\vec{OC}+\vec{CD}=m\vec P+m\vec Q\)।</td></tr>
+</table></div>
+
+<h3>ভেক্টরের বিয়োগ</h3>
+<p>\(\vec A-\vec B\) মানে \(\vec A\)-এর সাথে \(\vec B\)-এর বিপরীত ভেক্টর যোগ: \(\vec A-\vec B=\vec A+(-\vec B)\)। \(\vec A\) ও \(\vec B\)-এর মধ্যবর্তী কোণ α হলে, \(\vec A\) ও \(-\vec B\)-এর মধ্যবর্তী কোণ \(180^\circ-\alpha\)। সামান্তরিক সূত্রে \(\cos(180^\circ-\alpha)=-\cos\alpha\) আর \(\sin(180^\circ-\alpha)=\sin\alpha\) বসালে:</p>
+<div class="eq">\[|\vec A-\vec B|=\sqrt{A^2+B^2-2AB\cos\alpha},\qquad \tan\varphi=\frac{B\sin\alpha}{A-B\cos\alpha}\]</div>
+<p><b>বিশেষ ক্ষেত্র:</b> α = 90° হলে \(\cos\alpha=0\), তাই যোগফল ও বিয়োগফলের মান সমান: \(\sqrt{A^2+B^2}\)। আর A = B হলে দুটোই \(\sqrt2 A\)।</p>
+<div class="note"><b>অনুধাবন <span class="mono">(রা.বো. ২০১১)</span>:</b> দুটি ভেক্টরের যোগফল ও বিয়োগফলের মান সমান হলে কোণ কত? <br>\(|\vec A+\vec B|=|\vec A-\vec B|\) দুই পাশ বর্গ করে: \(A^2+B^2+2AB\cos\theta=A^2+B^2-2AB\cos\theta\Rightarrow4AB\cos\theta=0\Rightarrow\theta=\pi/2\)।</div>
+<details class="ex"><summary><span class="q">\(\vec A\) ও \(\vec B\) যথাক্রমে পূর্ব ও দক্ষিণে, মান 4a ও 3a। \((\vec A-\vec B)\)-এর মান ও দিক নির্ণয় কর।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>\(\vec A-\vec B=\vec A+(-\vec B)\)। \(\vec B\) দক্ষিণে, তাই \(-\vec B\) উত্তরে। পূর্ব ও দক্ষিণের মধ্যবর্তী কোণ α = 90°।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(|\vec A-\vec B|=\sqrt{A^2+B^2-2AB\cos\alpha}\), \(\tan\varphi=\dfrac{B\sin\alpha}{A-B\cos\alpha}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(|\vec A-\vec B|=\sqrt{16a^2+9a^2-0}=\sqrt{25a^2}=5a\)</li><li>\(\tan\varphi=\dfrac{3a\cdot1}{4a-0}=\dfrac34\Rightarrow\varphi=36.9^\circ\)</li></ol></div>
+<span class="ans">5a, পূর্ব দিকের সাথে উত্তরে 36.9°</span></div></details>
+<details class="ex"><summary><span class="q">\(\vec A+\vec B=\vec C\) এবং A + B = C হলে \(\vec A\) ও \(\vec B\)-এর মধ্যবর্তী কোণ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(C^2=A^2+B^2+2AB\cos\theta\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>C = A + B বসাই: \((A+B)^2=A^2+B^2+2AB\cos\theta\)</li><li>বাঁ পাশ খুলে: \(A^2+B^2+2AB=A^2+B^2+2AB\cos\theta\Rightarrow2AB(1-\cos\theta)=0\)</li><li>\(\cos\theta=1\Rightarrow\theta=0^\circ\)</li></ol></div>
+<span class="ans">0° (ভেক্টর দুটি একই দিকে)</span></div></details>
+</section>
+
+<!-- 7 -->
+<section class="chap" id="resolution" data-title="ভেক্টরের বিভাজন" data-n="২.৭">
+<div class="sec-head"><span class="num">২.৭–২.৮</span><h2>ভেক্টরের বিভাজন ও উপাংশ<span class="en">Resolution of vectors</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>ভেক্টর বিভাজন:</b> কোনো ভেক্টরকে দুই বা ততোধিক ভেক্টরে এমনভাবে বিভক্ত করা যাতে মূল ভেক্টরটি বিভাজিত অংশগুলোর লব্ধি হয়। অংশগুলোকে মূল ভেক্টরের <b>উপাংশ</b> (component) বা অংশক বলে।</div>
+<p>যোগ যেমন দুটি ভেক্টর থেকে একটি বানায়, বিভাজন তার উল্টো: একটি ভেক্টরকে দুটি সুবিধাজনক দিকে ভাঙা। প্রায় সব সমস্যা লম্ব উপাংশে ভাঙলে সহজ হয়ে যায়।</p>
+<h3>দুটি উপাংশে বিভাজন</h3>
+<p>\(\vec R\)-কে তার সাথে α ও β কোণে আনত দুটি উপাংশ a ও b-তে ভাগ করলে সামান্তরিকের অর্ধেক ত্রিভুজ OAB-তে সাইন সূত্র (প্রতিটি বাহু ÷ বিপরীত কোণের sine সমান) থেকে</p>
+<div class="eq">\[\frac{a}{\sin\beta}=\frac{b}{\sin\alpha}=\frac{R}{\sin(\alpha+\beta)}\]</div>
+<p>(R-এর বিপরীত কোণ \(180^\circ-(\alpha+\beta)\), আর \(\sin(180^\circ-x)=\sin x\)।)</p>
+<h3>লম্ব উপাংশে বিভাজন <span class="hot">বোর্ডে বারবার</span></h3>
+<p>উপাংশ দুটি পরস্পর লম্ব হলে \(\alpha+\beta=90^\circ\), তাই \(\sin(\alpha+\beta)=1\) এবং \(\sin\beta=\cos\alpha\)। সাইন সূত্রে বসালে:</p>
+<div class="eq">\[P=R\cos\alpha,\qquad Q=R\sin\alpha,\qquad \vec R=R\cos\alpha\,\hat i+R\sin\alpha\,\hat j\]</div>
+<p>P অনুভূমিক উপাংশ, Q উল্লম্ব উপাংশ। উল্টোভাবে উপাংশ জানা থাকলে \(R=\sqrt{P^2+Q^2}\) এবং \(\tan\alpha=Q/P\)। <b>মনে রাখার কৌশল:</b> যে অক্ষের সাথে কোণ দেওয়া, সেই অক্ষ বরাবর উপাংশে cos; অন্যটিতে sin।</p>
+<p>α = 0 বসালে দেখা যায়: ভেক্টরের নিজ দিকে উপাংশ ভেক্টরটির সমান (\(R\cos0=R\)), আর <b>কোনো ভেক্টরের তার লম্ব দিকে কোনো উপাংশ নেই</b> (\(R\sin0=0\))।</p>
+<details class="ex"><summary><span class="q">30 N বল Y-অক্ষের সাথে 60° কোণে আনত। X ও Y অক্ষ বরাবর উপাংশ এবং তাদের যোগফল ও বিয়োগফল নির্ণয় কর।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>কোণটি Y-অক্ষের সাথে দেওয়া। তাই Y বরাবর উপাংশে cos, X বরাবর sin। (X-অক্ষের সাথে কোণ 90° − 60° = 30° ধরেও একই ফল।)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(P_x=30\sin60^\circ=30\times\tfrac{\sqrt3}{2}=15\sqrt3=25.98\) N</li><li>\(P_y=30\cos60^\circ=30\times\tfrac12=15\) N</li><li>যোগফল \(15\sqrt3+15=15(\sqrt3+1)=40.98\) N; বিয়োগফল \(15(\sqrt3-1)=10.98\) N</li></ol></div>
+<span class="ans">Pₓ = 15√3 N, Pᵧ = 15 N</span></div></details>
+
+<h3>বাস্তব প্রয়োগ</h3>
+<p><b>১. নৌকার গুণ টানা</b> <span class="hot">CoB, ChB'22, DB'21</span>: গুণ (দড়ি) দিয়ে F বলে θ কোণে টানলে অনুভূমিক উপাংশ \(F\cos\theta\) নৌকাকে সামনে নেয়, উল্লম্ব উপাংশ \(F\sin\theta\) পাড়ের দিকে টানে যা হাল দিয়ে প্রশমিত হয়। <b>গুণ যত লম্বা, θ তত ছোট</b>; θ ছোট হলে cos θ বড়, তাই \(F\cos\theta\) বড় হয় আর নৌকা দ্রুত চলে।</p>
+<p><b>২. লন রোলার</b> <span class="hot">ChB'23, RB'22</span>: ঘর্ষণ বল \(f=\mu N\), যেখানে N হলো মাটির ওপর মোট খাড়া চাপ (কার্যকর ওজন)। ঠেলার সময় বলের উল্লম্ব উপাংশ নিচের দিকে, তাই N = W + F sin θ বাড়ে; টানার সময় উপাংশ ওপরের দিকে, তাই N = W − F sin θ কমে। তাই টানা সহজ।</p>
+<div class="lab" id="rl">
+  <div class="lab-head"><b>লন রোলার: ঠেলা বনাম টানা</b><span class="tag">কার্যকর ওজন = W ± F sin θ</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="rlSvg" viewBox="0 0 340 230" role="img" aria-label="লন রোলার ঠেলা ও টানার চিত্র"></svg></div>
+    <div class="controls">
+      <div class="btns" role="group" aria-label="ঠেলা বা টানা"><button class="b on" type="button" id="rlPush">ঠেলা</button><button class="b" type="button" id="rlPull">টানা</button></div>
+      <div class="ctl"><label for="rlF">প্রযুক্ত বল F <output id="rlFo"></output></label><input type="range" id="rlF" min="0" max="300" step="5" value="150"></div>
+      <div class="ctl"><label for="rlT">হাতলের কোণ θ <output id="rlTo"></output></label><input type="range" id="rlT" min="0" max="75" step="1" value="40"></div>
+      <div class="ctl"><label for="rlW">রোলারের ওজন W <output id="rlWo"></output></label><input type="range" id="rlW" min="100" max="600" step="10" value="400"></div>
+      <dl class="readout" id="rlOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ধাপে ধাপে সমাধান</h6>
+    <div class="fml small">\(F_x=F\cos\theta,\ \ F_y=F\sin\theta,\ \ N=W\pm F\sin\theta,\ \ f=\mu N\)</div>
+    <ol id="rlWork"></ol>
+  </div>
+</div>
+<p><b>৩. নত তলে বস্তু:</b> ওজন mg-কে নত তল বরাবর \(mg\sin\theta\) ও তলের লম্ব বরাবর \(mg\cos\theta\) উপাংশে ভাগ করা যায় (তলের কোণ θ হলে ওজন আর তলের লম্বের মধ্যেও কোণ θ)। \(mg\cos\theta\) তলের প্রতিক্রিয়া বল দিয়ে প্রশমিত হয়; ইঞ্জিন বন্ধ গাড়ি \(mg\sin\theta\)-এর কারণে নিচে নামে।</p>
+<p><b>৪. ট্রলি ব্যাগের হাতল লম্বা কেন?</b> লম্বা হাতলে টানার কোণ অনুভূমিকের সাথে ছোট হয়, তাই অনুভূমিক উপাংশ \(F\cos\theta\) বেশি আর ব্যাগ টানা সহজ।</p>
+<p><b>৫. বৃষ্টিতে ছাতা হেলানো:</b> চলার কারণে বৃষ্টির আপেক্ষিক বেগ তির্যক হয় (২.৫ দেখো)।</p>
+</section>
+
+<!-- 8 -->
+<section class="chap" id="threeD" data-title="ত্রিমাত্রিক বিভাজন" data-n="২.৯">
+<div class="sec-head"><span class="num">২.৯</span><h2>ত্রিমাত্রিক আয়তাকার স্থানাঙ্কে বিভাজন<span class="en">Resolution in 3D rectangular coordinates</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>পরস্পর লম্ব OX, OY, OZ অক্ষে P(x, y, z) বিন্দু থেকে XY তলে লম্ব PN, আর N থেকে OX-এ লম্ব NQ টানো। ভেক্টর যোগের নিয়মে \(\vec{OP}=\vec{OQ}+\vec{QN}+\vec{NP}=x\hat i+y\hat j+z\hat k\)। দুবার পিথাগোরাস প্রয়োগ করে (\(ON^2=x^2+y^2\), তারপর \(OP^2=ON^2+z^2\)):</p>
+<div class="eq">\[\vec r=x\hat i+y\hat j+z\hat k,\qquad r=\sqrt{x^2+y^2+z^2},\qquad \hat r=\frac{\vec r}{r}=\frac{x\hat i+y\hat j+z\hat k}{\sqrt{x^2+y^2+z^2}}\]</div>
+<h3>উপাংশে যোগ ও বিয়োগ</h3>
+<p>î, ĵ, k̂ আলাদা দিক, তাই শুধু একই একক ভেক্টরের সহগ যোগ-বিয়োগ করা যায়:</p>
+<div class="eq">\[\vec A\pm\vec B=(A_x\pm B_x)\hat i+(A_y\pm B_y)\hat j+(A_z\pm B_z)\hat k\]</div>
+<div class="eq">\[|\vec A\pm\vec B|=\sqrt{(A_x\pm B_x)^2+(A_y\pm B_y)^2+(A_z\pm B_z)^2}\]</div>
+<p><b>অক্ষের সাথে কোণ:</b> \(\vec A\) X-অক্ষের সাথে α কোণ করলে \(\cos\alpha=A_x/A\) (একইভাবে Y ও Z অক্ষের জন্য \(A_y/A\), \(A_z/A\))।</p>
+<div class="note"><b>প্রশ্ন:</b> তিনটি একক ভেক্টর যোগ করলে কি একক ভেক্টর পাওয়া যায়? <b>উত্তর:</b> হ্যাঁ, যদি দুটি সমান ও বিপরীত হয়: \(\hat i+(-\hat i)+\hat j=\hat j\)।</div>
+<details class="ex"><summary><span class="q">\((2\hat i+3\hat j-5\hat k)\) এবং \((\hat i-2\hat j+3\hat k)\)-এর সাথে কোন ভেক্টর যোগ করলে লব্ধি \(\hat j\) হবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>অজানা ভেক্টর \(\vec A\) ধরে সমীকরণ লেখো, তারপর সাধারণ বীজগণিতের মতো পক্ষান্তর কর।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>দুটি জানা ভেক্টরের যোগফল: \((2+1)\hat i+(3-2)\hat j+(-5+3)\hat k=3\hat i+\hat j-2\hat k\)</li><li>\(\vec A+3\hat i+\hat j-2\hat k=\hat j\)</li><li>\(\vec A=\hat j-3\hat i-\hat j+2\hat k=-3\hat i+2\hat k\)</li></ol></div>
+<span class="ans">−3î + 2k̂</span></div></details>
+<details class="ex"><summary><span class="q">কণার অবস্থান ভেক্টর \(\vec r=(t^2-1)\hat i+2t\hat j\)। দেখাও যে XY তলে কণার সঞ্চারপথ একটি অধিবৃত্ত।</span><span class="src">ম.বো. ২০২১</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>XY তলে \(\vec r=x\hat i+y\hat j\)। সহগ মিলিয়ে x ও y-কে t দিয়ে লিখে, তারপর t বাদ দিলে পথের সমীকরণ পাওয়া যায়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(x=t^2-1,\ y=2t\Rightarrow t=y/2\)</li><li>\(x=(y/2)^2-1=y^2/4-1\Rightarrow y^2=4(x+1)\)</li><li>এটা \(y^2=4aX\) আকারের, তাই অধিবৃত্ত।</li></ol></div></div></details>
+</section>
+
+<!-- 9 -->
+<section class="chap" id="products" data-title="ডট ও ক্রস গুণন" data-n="২.১০">
+<div class="sec-head"><span class="num">২.১০</span><h2>ভেক্টরের গুণন: ডট ও ক্রস<span class="en">Scalar (dot) and vector (cross) product</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<h3>স্কেলার বা ডট গুণন <span class="hot">ChB'22, RB'22</span></h3>
+<div class="def">দুটি ভেক্টরের গুণফল একটি স্কেলার রাশি হলে তাকে স্কেলার গুণন বলে। গুণফলের মান ভেক্টর দুটির মান এবং তাদের মধ্যবর্তী কোণের কোসাইনের গুণফলের সমান।</div>
+<div class="eq">\[\vec P\cdot\vec Q=PQ\cos\alpha,\qquad 0\le\alpha\le\pi\]</div>
+<p>\(Q\cos\alpha\) হলো \(\vec P\)-এর দিকে \(\vec Q\)-এর উপাংশ বা <b>লম্ব অভিক্ষেপ</b> (Q-এর ছায়া P-এর ওপর)। তাই ডট গুণফল = একটি ভেক্টরের মান × তার দিকে অন্যটির অভিক্ষেপ। উদাহরণ: কাজ \(W=\vec F\cdot\vec s=Fs\cos\alpha\): বলের শুধু সরণের দিকের অংশই কাজ করে। স্থিতিশক্তি, বৈদ্যুতিক বিভবও স্কেলার গুণফলের উদাহরণ।</p>
+<p><b>উপাংশের সূত্র কোথা থেকে এলো?</b> \((A_x\hat i+A_y\hat j+A_z\hat k)\cdot(B_x\hat i+B_y\hat j+B_z\hat k)\) গুণ করলে নয়টি পদ হয়। \(\hat i\cdot\hat i=1\) কিন্তু \(\hat i\cdot\hat j=0\) (কারণ cos 90° = 0), তাই শুধু একই একক ভেক্টরের তিনটি পদ টিকে থাকে: \(A_xB_x+A_yB_y+A_zB_z\)।</p>
+<div class="tw"><table class="t">
+<tr><th>ধর্ম</th><th>রূপ</th></tr>
+<tr><td>বিনিময় সূত্র মানে</td><td>\(\vec A\cdot\vec B=\vec B\cdot\vec A\)</td></tr>
+<tr><td>নিজের সাথে গুণ</td><td>\(\vec A\cdot\vec A=A^2\) (cos 0° = 1)</td></tr>
+<tr><td>লম্ব হওয়ার শর্ত <span class="hot">SB'21, RB'16</span></td><td>\(\vec A\cdot\vec B=0\) (A, B ≠ 0)</td></tr>
+<tr><td>একক ভেক্টর</td><td>\(\hat i\cdot\hat i=\hat j\cdot\hat j=\hat k\cdot\hat k=1\); \(\hat i\cdot\hat j=\hat j\cdot\hat k=\hat k\cdot\hat i=0\)</td></tr>
+<tr><td>উপাংশে</td><td>\(\vec A\cdot\vec B=A_xB_x+A_yB_y+A_zB_z\)</td></tr>
+<tr><td>মধ্যবর্তী কোণ</td><td>\(\theta=\cos^{-1}\dfrac{\vec A\cdot\vec B}{AB}\)</td></tr>
+<tr><td>\(\vec A\)-এর দিকে \(\vec B\)-এর অভিক্ষেপ</td><td>\(B\cos\theta=\dfrac{\vec A\cdot\vec B}{A}=\vec B\cdot\hat a\)</td></tr>
+<tr><td>কোণের ধরন</td><td>\(\vec A\cdot\vec B>0\): সূক্ষ্মকোণ; \(=0\): সমকোণ; \(<0\): স্থূলকোণ</td></tr>
+</table></div>
+
+<h3>ভেক্টর বা ক্রস গুণন</h3>
+<div class="def">দুটি ভেক্টরের গুণফল একটি ভেক্টর রাশি হলে তাকে ভেক্টর গুণন বলে। গুণফলের মান ভেক্টর দুটির মান এবং মধ্যবর্তী কোণের সাইনের গুণফলের সমান; দিক উভয় ভেক্টরের তলের লম্ব বরাবর, ডানহাতি স্ক্রু নিয়মে।</div>
+<div class="eq">\[\vec P\times\vec Q=\hat n\,PQ\sin\alpha,\qquad 0\le\alpha\le\pi\]</div>
+<p><b>ডানহাতি স্ক্রু নিয়ম:</b> দুই ভেক্টরের তলের লম্বভাবে একটি ডানহাতি স্ক্রু রেখে প্রথম ভেক্টর থেকে দ্বিতীয় ভেক্টরের দিকে ক্ষুদ্রতম কোণে ঘোরালে স্ক্রু যেদিকে এগোয় সেটাই গুণফলের দিক। \(\vec P\times\vec Q\) ওপরের দিকে হলে \(\vec Q\times\vec P\) নিচের দিকে (ঘড়ির কাঁটার বিপরীত ঘূর্ণন ধনাত্মক)।</p>
+<p><b>জ্যামিতিক অর্থ:</b> সামান্তরিক OABC-তে \(\vec{OA}=\vec P\), \(\vec{OC}=\vec Q\)। C থেকে OA-এর ওপর লম্ব CD = \(Q\sin\alpha\) হলো উচ্চতা। ক্ষেত্রফল = ভূমি × উচ্চতা = \(P\cdot Q\sin\alpha=|\vec P\times\vec Q|\)।</p>
+<div class="lab"><div class="lab-head"><b>একক ভেক্টরের ক্রস গুণন চক্র</b><span class="tag">তীরের দিকে +, উল্টো দিকে −</span></div>
+<div class="lab-body"><div class="stage"><svg viewBox="0 0 260 200" role="img" aria-label="i j k চক্র">
+<circle cx="130" cy="100" r="62" fill="none" style="stroke:var(--muted)" stroke-dasharray="4 4"/>
+<path d="M 92 52 A 62 62 0 0 1 168 52" fill="none" style="stroke:var(--r)" stroke-width="2.5" marker-end="url(#hR)"/>
+<path d="M 189 115 A 62 62 0 0 1 150 160" fill="none" style="stroke:var(--r)" stroke-width="2.5" marker-end="url(#hR)"/>
+<path d="M 105 160 A 62 62 0 0 1 72 120" fill="none" style="stroke:var(--r)" stroke-width="2.5" marker-end="url(#hR)"/>
+<text x="130" y="44" text-anchor="middle" class="lbl" style="fill:var(--ink);font-size:20px">î</text>
+<text x="190" y="152" text-anchor="middle" class="lbl" style="fill:var(--ink);font-size:20px">ĵ</text>
+<text x="70" y="152" text-anchor="middle" class="lbl" style="fill:var(--ink);font-size:20px">k̂</text>
+</svg></div>
+<div class="controls"><p>তীরের দিকে গেলে ধনাত্মক:</p><p class="mono">î × ĵ = k̂<br>ĵ × k̂ = î<br>k̂ × î = ĵ</p><p>উল্টো দিকে গেলে ঋণাত্মক:</p><p class="mono">ĵ × î = −k̂<br>k̂ × ĵ = −î<br>î × k̂ = −ĵ</p><p class="mono">î × î = ĵ × ĵ = k̂ × k̂ = 0</p><p class="small">কারণ একই ভেক্টরের মধ্যে কোণ 0°, sin 0° = 0।</p></div></div></div>
+
+<div class="tw"><table class="t">
+<tr><th>ধর্ম</th><th>রূপ</th></tr>
+<tr><td>বিনিময় সূত্র মানে না <span class="hot">DB'15</span></td><td>\(\vec A\times\vec B=-\vec B\times\vec A\)</td></tr>
+<tr><td>নিজের সাথে</td><td>\(\vec A\times\vec A=0\)</td></tr>
+<tr><td>সমান্তরাল হওয়ার শর্ত</td><td>\(\vec A\times\vec B=\vec 0\); সহজ পরীক্ষা: \(\dfrac{A_x}{B_x}=\dfrac{A_y}{B_y}=\dfrac{A_z}{B_z}\)</td></tr>
+<tr><td>লম্ব হলে</td><td>\(|\vec A\times\vec B|=AB\); \(\vec A,\ \vec B,\ \vec A\times\vec B\) তিনটি পরস্পর লম্ব</td></tr>
+<tr><td>নির্ণায়ক রূপ (শুরুর অংশে ব্যাখ্যা আছে)</td><td>\(\vec A\times\vec B=\begin{vmatrix}\hat i&\hat j&\hat k\\A_x&A_y&A_z\\B_x&B_y&B_z\end{vmatrix}\)</td></tr>
+<tr><td>সামান্তরিকের ক্ষেত্রফল <span class="hot">RB'23</span></td><td>\(|\vec P\times\vec Q|\) (সন্নিহিত বাহু); কর্ণ দুটি দেওয়া থাকলে \(\tfrac12|\vec d_1\times\vec d_2|\)</td></tr>
+<tr><td>ত্রিভুজের ক্ষেত্রফল</td><td>\(\tfrac12|\vec P\times\vec Q|\) (সামান্তরিকের অর্ধেক)</td></tr>
+<tr><td>তিনটি ভেক্টর সমতলীয় হওয়ার শর্ত</td><td>\(\vec A\cdot(\vec B\times\vec C)=0\): \(\vec B\times\vec C\) তলের লম্ব; \(\vec A\) সেই তলে থাকলে লম্বের সাথে ডট শূন্য</td></tr>
+<tr><td>দুই গুণনের সম্পর্ক</td><td>\((\vec A\cdot\vec B)^2+|\vec A\times\vec B|^2=A^2B^2(\cos^2\theta+\sin^2\theta)=A^2B^2\); \(\tan\alpha=\dfrac{|\vec P\times\vec Q|}{\vec P\cdot\vec Q}\)</td></tr>
+</table></div>
+<div class="note"><b>মনে রাখো:</b> কোণ 45° হলে \(\cos45^\circ=\sin45^\circ\), তাই \(\vec A\cdot\vec B=|\vec A\times\vec B|\)। দুটি ভেক্টর একই দিকে হলে স্কেলার যোগফল আর ভেক্টর যোগফলের মান সমান হয়।</div>
+
+<div class="lab" id="calc">
+  <div class="lab-head"><b>ভেক্টর ক্যালকুলেটর</b><span class="tag">উপাংশ বসাও, প্রতিটি ধাপ সাথে সাথে</span></div>
+  <div class="calc-in" id="calcIn"></div>
+  <div class="pills" id="calcPills"></div>
+  <div class="calc-out tw"><table class="t" id="calcOut"></table></div>
+  <div class="work">
+    <h6>ধাপে ধাপে সমাধান</h6>
+    <ol id="calcWork"></ol>
+  </div>
+</div>
+
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">\(\vec A=9\hat i+\hat j-6\hat k\) ও \(\vec B=4\hat i-6\hat j+5\hat k\)-এর স্কেলার গুণফল নির্ণয় কর এবং দেখাও যে এরা পরস্পর লম্ব।</span><span class="src">য.বো. ২০১১</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\vec A\cdot\vec B=A_xB_x+A_yB_y+A_zB_z=AB\cos\theta\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\vec A\cdot\vec B=(9)(4)+(1)(-6)+(-6)(5)=36-6-30=0\)</li><li>A ≠ 0, B ≠ 0 হলেও গুণফল শূন্য, তাই \(\cos\theta=0\Rightarrow\theta=90^\circ\)।</li></ol></div>
+<span class="ans">A·B = 0, পরস্পর লম্ব</span></div></details>
+<details class="ex"><summary><span class="q">\(\vec P=2\hat i-3\hat j+\hat k\)-এর ওপর \(\vec Q=4\hat j+5\hat k\)-এর লম্ব অভিক্ষেপ নির্ণয় কর।</span><span class="src">BUET 13-14</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>"P-এর ওপর Q-এর অভিক্ষেপ" মানে Q-এর যে অংশ P-এর দিকে: \(Q\cos\theta\)। ডট গুণনের সংজ্ঞা থেকে \(Q\cos\theta=\vec P\cdot\vec Q/P\)। ভাগ হবে যার <b>ওপর</b> অভিক্ষেপ, তার মান দিয়ে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\vec P\cdot\vec Q=(2)(0)+(-3)(4)+(1)(5)=-12+5=-7\)</li><li>\(P=\sqrt{4+9+1}=\sqrt{14}\)</li><li>\(Q\cos\theta=-7/\sqrt{14}=-1.87\) (ঋণাত্মক মানে কোণ স্থূল)</li></ol></div>
+<span class="ans">−7/√14 ≈ −1.87</span></div></details>
+<details class="ex"><summary><span class="q">m-এর মান কত হলে \(\vec A=2\hat i+2\hat j-2\hat k\) ও \(\vec B=m\hat i+3\hat j+4\hat k\) পরস্পর লম্ব হবে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>লম্বের শর্ত \(\vec A\cdot\vec B=0\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\((2)(m)+(2)(3)+(-2)(4)=0\)</li><li>\(2m+6-8=0\Rightarrow2m=2\Rightarrow m=1\)</li></ol></div>
+<span class="ans">m = 1</span></div></details>
+<details class="ex"><summary><span class="q">m-এর মান কত হলে \(\vec A=\hat i-3\hat j+5\hat k\) ও \(\vec B=m\hat i+6\hat j-10\hat k\) সমান্তরাল হবে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>সমান্তরালের শর্ত \(\vec A\times\vec B=0\), অর্থাৎ উপাংশগুলো সমানুপাতিক: \(\dfrac{A_x}{B_x}=\dfrac{A_y}{B_y}=\dfrac{A_z}{B_z}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\dfrac{-3}{6}=\dfrac{5}{-10}=-\dfrac12\), তাই \(\dfrac{1}{m}=-\dfrac12\Rightarrow m=-2\)</li><li>নির্ণায়ক দিয়ে যাচাই: \(\vec A\times\vec B=\hat i(30-30)-\hat j(-10-5m)+\hat k(6+3m)\); m = −2 বসালে সব উপাংশ শূন্য।</li></ol></div>
+<span class="ans">m = −2</span></div></details>
+<details class="ex"><summary><span class="q">\(\vec P=2\hat i+3\hat j-4\hat k\) ও \(\vec Q=\hat i-2\hat j+3\hat k\) যে তলে আছে তার লম্ব দিকে একক ভেক্টর নির্ণয় কর।</span><span class="src">য.বো, কু.বো, চ.বো</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>\(\vec P\times\vec Q\) সংজ্ঞা অনুযায়ীই দুটি ভেক্টরের তলের লম্ব। এটাকে তার মান দিয়ে ভাগ করলে একক ভেক্টর।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\hat\eta=\dfrac{\vec P\times\vec Q}{|\vec P\times\vec Q|}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\hat i\,[(3)(3)-(-4)(-2)]=\hat i(9-8)=\hat i\)</li><li>\(-\hat j\,[(2)(3)-(-4)(1)]=-\hat j(6+4)=-10\hat j\)</li><li>\(\hat k\,[(2)(-2)-(3)(1)]=\hat k(-4-3)=-7\hat k\)</li><li>\(|\vec P\times\vec Q|=\sqrt{1+100+49}=\sqrt{150}\)</li></ol></div>
+<span class="ans">η̂ = (î − 10ĵ − 7k̂)/√150</span></div></details>
+<details class="ex"><summary><span class="q">3 kg ভরের কণার বেগ \(\vec v=2\hat i+2\hat j-\hat k\), অবস্থান \(\vec r=\hat i+\hat j\)। মূলবিন্দু সাপেক্ষে কৌণিক ভরবেগ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\vec p=m\vec v\), \(\vec L=\vec r\times\vec p\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\vec p=3(2\hat i+2\hat j-\hat k)=6\hat i+6\hat j-3\hat k\)</li><li>\(\vec r=(1,1,0)\), \(\vec p=(6,6,-3)\)</li><li>\(\hat i[(1)(-3)-(0)(6)]-\hat j[(1)(-3)-(0)(6)]+\hat k[(1)(6)-(1)(6)]=-3\hat i+3\hat j+0\hat k\)</li></ol></div>
+<span class="ans">−3î + 3ĵ kg m² s⁻¹</span></div></details>
+<details class="ex"><summary><span class="q">ঘূর্ণনরত কণার ব্যাসার্ধ ভেক্টর \(\vec r=(2\hat i+2\hat j-\hat k)\) m, বল \(\vec F=(6\hat i+3\hat j-3\hat k)\) N। টর্কের মান ও দিক কত?</span><span class="src">সি.বো. ২০১৫</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\vec\tau=\vec r\times\vec F\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\hat i[(2)(-3)-(-1)(3)]=\hat i(-6+3)=-3\hat i\)</li><li>\(-\hat j[(2)(-3)-(-1)(6)]=-\hat j(-6+6)=0\)</li><li>\(\hat k[(2)(3)-(2)(6)]=\hat k(6-12)=-6\hat k\)</li><li>\(|\vec\tau|=\sqrt{9+36}=\sqrt{45}=6.71\) N·m</li></ol></div>
+<span class="ans">τ = −(3î + 6k̂) N·m, মান √45 N·m</span></div></details>
+<details class="ex"><summary><span class="q">একটি সামান্তরিকের কর্ণ দুটি \(\vec A=3\hat i+\hat j-2\hat k\) ও \(\vec B=\hat i-3\hat j+4\hat k\)। ক্ষেত্রফল কত?</span><span class="src">KUET 14-15</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>বাহু \(\vec P,\vec Q\) হলে কর্ণ \(\vec P+\vec Q\) ও \(\vec P-\vec Q\)। এদের ক্রস গুণফল \(-2(\vec P\times\vec Q)\), তাই কর্ণ দিলে ক্ষেত্রফল \(\tfrac12|\vec d_1\times\vec d_2|\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\hat i[(1)(4)-(-2)(-3)]=\hat i(4-6)=-2\hat i\)</li><li>\(-\hat j[(3)(4)-(-2)(1)]=-\hat j(12+2)=-14\hat j\)</li><li>\(\hat k[(3)(-3)-(1)(1)]=\hat k(-9-1)=-10\hat k\)</li><li>\(\tfrac12\sqrt{4+196+100}=\tfrac12\sqrt{300}=8.66\)</li></ol></div>
+<span class="ans">8.66 বর্গ একক</span></div></details>
+<details class="ex"><summary><span class="q">\(\vec P=4\hat i+3\hat j+\hat k\) ও \(\vec Q=2\hat i+\hat j+5\hat k\) একটি ত্রিভুজের সন্নিহিত বাহু হলে ক্ষেত্রফল কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>ত্রিভুজের ক্ষেত্রফল \(=\tfrac12|\vec P\times\vec Q|\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\hat i(15-1)-\hat j(20-2)+\hat k(4-6)=14\hat i-18\hat j-2\hat k\)</li><li>\(|\vec P\times\vec Q|=\sqrt{196+324+4}=\sqrt{524}=22.89\)</li><li>ক্ষেত্রফল \(=22.89/2=11.45\)</li></ol></div>
+<span class="ans">11.45 বর্গ একক</span></div></details>
+<details class="ex"><summary><span class="q">\(|\vec A+\vec B|=|\vec A-\vec B|\) হলে দেখাও যে ভেক্টরদ্বয় পরস্পর লম্ব।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>মান বর্গ করলে ডট গুণফল আসে: \(|\vec X|^2=\vec X\cdot\vec X\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\((\vec A+\vec B)\cdot(\vec A+\vec B)=(\vec A-\vec B)\cdot(\vec A-\vec B)\)</li><li>\(A^2+2\vec A\cdot\vec B+B^2=A^2-2\vec A\cdot\vec B+B^2\)</li><li>\(4\vec A\cdot\vec B=0\Rightarrow AB\cos\theta=0\Rightarrow\theta=90^\circ\)</li></ol></div></div></details>
+<details class="ex"><summary><span class="q">\(\vec P+\vec Q+\vec R=0\) হলে প্রমাণ কর যে \(\vec P\times\vec Q=\vec Q\times\vec R=\vec R\times\vec P\)।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>একটি ভেক্টরকে অন্য দুটি দিয়ে লিখে ক্রস গুণ কর; মনে রাখো \(\vec Q\times\vec Q=0\) এবং \(\vec R\times\vec Q=-\vec Q\times\vec R\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\vec P=-(\vec Q+\vec R)\Rightarrow\vec P\times\vec Q=-\vec Q\times\vec Q-\vec R\times\vec Q=0+\vec Q\times\vec R\)</li><li>\(\vec R\times\vec P=-\vec R\times(\vec Q+\vec R)=-\vec R\times\vec Q-0=\vec Q\times\vec R\)</li><li>তাই তিনটিই সমান।</li></ol></div></div></details>
+<details class="ex"><summary><span class="q">ভেক্টরের সাহায্যে প্রমাণ কর যে অর্ধবৃত্তস্থ কোণ সমকোণ।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>দুটি বাহু লম্ব প্রমাণ করতে দেখাতে হবে যে তাদের ডট গুণফল শূন্য।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>কেন্দ্র O, ব্যাসের প্রান্ত P ও Q, বৃত্তে R। \(\vec{OQ}=\vec r\), \(\vec{OR}=\vec s\); উভয়ের মান ব্যাসার্ধ, \(|\vec r|=|\vec s|\)। \(\vec{PO}=\vec r\)।</li><li>\(\vec{PR}=\vec{PO}+\vec{OR}=\vec r+\vec s\); \(\vec{RQ}=\vec{OQ}-\vec{OR}=\vec r-\vec s\)</li><li>\(\vec{PR}\cdot\vec{RQ}=(\vec r+\vec s)\cdot(\vec r-\vec s)=r^2-s^2=0\), তাই PR ⊥ RQ।</li></ol></div></div></details>
+<details class="ex"><summary><span class="q">ABC ত্রিভুজে ভেক্টর পদ্ধতিতে প্রমাণ কর: \(\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}\)।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ত্রিভুজ সূত্রে \(\vec b=\vec c+\vec a\)। একটি বাহু দিয়ে ক্রস গুণ করলে সেই বাহুর সাথে নিজের গুণফল শূন্য হয়ে যায়, আর ক্রস গুণফলের মানে sine আসে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\vec b\times\vec a=\vec c\times\vec a+\vec a\times\vec a=\vec c\times\vec a\Rightarrow ab\sin C=ca\sin B\Rightarrow\dfrac{b}{\sin B}=\dfrac{c}{\sin C}\)</li><li>\(\vec b\times\vec c=\vec a\times\vec c\Rightarrow bc\sin A=ac\sin B\Rightarrow\dfrac{a}{\sin A}=\dfrac{b}{\sin B}\)</li></ol></div></div></details>
+<div class="note"><b>হিসাব কর:</b> \(\vec A=3\hat i+\hat j-2\hat k,\ \vec B=\hat i-3\hat j+4\hat k,\ \vec C=2\hat i+3\hat j-\hat k\) সমতলীয় কি না? ওপরের ক্যালকুলেটরে বসিয়ে ধাপগুলো দেখো। (উত্তর: \(\vec B\times\vec C=-9\hat i+9\hat j+9\hat k\), \(\vec A\cdot(\vec B\times\vec C)=-27+9-18=-36\ne0\), সমতলীয় নয়।)</div>
+</section>
+
+<!-- 10 -->
+<section class="chap" id="calculus" data-title="পদার্থবিজ্ঞানে ক্যালকুলাস" data-n="২.১১">
+<div class="sec-head"><span class="num">২.১১–২.১২</span><h2>পদার্থবিজ্ঞানে ক্যালকুলাস ও ভেক্টর ক্যালকুলাস<span class="en">Calculus in physics · Vector calculus</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ক্যালকুলাস হলো পরিবর্তনের গাণিতিক অধ্যয়ন। এর দুটি শাখা: <b>অন্তরীকরণ</b> বা অবকলন (Differential calculus) এবং <b>যোগজীকরণ</b> বা সমাকলন (Integral calculus)। নিউটন সর্বপ্রথম তাত্ত্বিক পদার্থবিজ্ঞানে ডিফারেনশিয়াল ক্যালকুলাস প্রয়োগ করেন।</p>
+<ul>
+  <li><b>অন্তরীকরণ</b> মানে "কত দ্রুত বদলাচ্ছে": \(\frac{dx}{dt}\) হলো খুব ছোট সময় Δt-তে অবস্থানের পরিবর্তন Δx-কে Δt দিয়ে ভাগ, যখন Δt → 0। তাই বেগ সরণের time derivative, ত্বরণ বেগের time derivative। লেখচিত্রে এটা ঢাল।</li>
+  <li><b>সমাকলন</b> মানে "ছোট ছোট অংশ যোগ করা": লেখচিত্রের নিচের ক্ষেত্রফল। ক্ষেত্রফল, আয়তন, ভরকেন্দ্র, কাজ, চাপ ইত্যাদি এভাবে হিসাব হয়।</li>
+  <li>নিউটনের ২য় সূত্র: \(F(t)=m\dfrac{d^2x}{dt^2}\)।</li>
+</ul>
+<div class="lab" id="mo">
+  <div class="lab-head"><b>অবস্থান থেকে বেগ ও ত্বরণ</b><span class="tag">x(t) = at² + bt + c</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="moSvg" viewBox="0 0 400 240" role="img" aria-label="x, v, a বনাম t লেখচিত্র"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="moA">a <output id="moAo"></output></label><input type="range" id="moA" min="-20" max="20" step="1" value="-16"></div>
+      <div class="ctl"><label for="moB">b <output id="moBo"></output></label><input type="range" id="moB" min="-20" max="20" step="1" value="16"></div>
+      <div class="ctl"><label for="moC">c <output id="moCo"></output></label><input type="range" id="moC" min="0" max="40" step="1" value="32"></div>
+      <div class="ctl"><label for="moT">সময় t <output id="moTo"></output></label><input type="range" id="moT" min="0" max="2" step="0.05" value="0.5"></div>
+      <dl class="readout" id="moOut"></dl>
+      <p class="small"><span style="color:var(--a)">━ x(t)</span> &nbsp; <span style="color:var(--b)">━ v = dx/dt</span> &nbsp; <span style="color:var(--r)">━ a = dv/dt</span></p>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ধাপে ধাপে সমাধান</h6>
+    <div class="fml small">\(v=\dfrac{dx}{dt},\ \ a=\dfrac{dv}{dt}=\dfrac{d^2x}{dt^2},\ \ \dfrac{d}{dt}t^n=nt^{n-1}\)</div>
+    <ol id="moWork"></ol>
+  </div>
+</div>
+<h3>পরিবর্তী বলের কাজ: সমাকলন</h3>
+<p>বল ধ্রুব হলে কাজ = বল × সরণ। কিন্তু x-অক্ষ বরাবর বল F(x) যদি বদলায়? মোট সরণকে N টি ক্ষুদ্র Δx অংশে ভাগ কর। প্রতিটি অংশ এত ছোট যে তার মধ্যে বল প্রায় ধ্রুব, কাজ \(\Delta W_k=F_k\Delta x\) (লেখচিত্রে একটি সরু আয়তক্ষেত্রের ক্ষেত্রফল)। সব যোগ করে Δx → 0 নিলে</p>
+<div class="eq">\[W=\lim_{\Delta x\to0}\sum_{k=1}^{N}F_k\Delta x=\int_{x_i}^{x_f}F(x)\,dx\]</div>
+<p>অর্থাৎ বল-সরণ লেখচিত্রের নিচের ক্ষেত্রফলই কাজ। একইভাবে বেগ-সময় লেখচিত্রের নিচের ক্ষেত্রফল অতিক্রান্ত দূরত্ব: \(s=\int_{t_A}^{t_B}v(t)\,dt\)। অন্তরীকরণ ও যোগজীকরণ পরস্পর বিপরীত প্রক্রিয়া: \(\frac{d}{dx}\sin x=\cos x\) এবং \(\int\cos x\,dx=\sin x\)।</p>
+
+<h3>অপারেটর ও ভেক্টর ডিফারেনশিয়াল অপারেটর ∇</h3>
+<div class="def"><b>অপারেটর:</b> যে গাণিতিক প্রকাশ বা চিহ্ন দিয়ে একটি রাশিকে অন্য রাশিতে রূপান্তর করা যায় বা কোনো পরিবর্তনশীল রাশির ব্যাখ্যা দেওয়া যায়। যেমন √, sin, log, ∫, Σ। এদের নিজস্ব মান নেই, অন্য রাশির সাথে যুক্ত হলে মান পায়: √ একা অর্থহীন, √25 = 5।</div>
+<p>ভেক্টর ডিফারেনশিয়াল অপারেটর স্যার হ্যামিলটন প্রথম আবিষ্কার করেন; গিবস এর নাম দেন "ডেল", অন্য নাম ন্যাবলা। এটা নিজেও ভেক্টরের মতো আচরণ করে, তাই স্কেলারের সাথে সরাসরি, আর ভেক্টরের সাথে ডট (·) বা ক্রস (×) দিয়ে বসে।</p>
+<div class="eq">\[\vec\nabla=\hat i\frac{\partial}{\partial x}+\hat j\frac{\partial}{\partial y}+\hat k\frac{\partial}{\partial z},\qquad \vec\nabla\cdot\vec\nabla=\nabla^2=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}\]</div>
+<p class="small">\(\nabla^2\) (ল্যাপ্লাসিয়ান) একটি স্কেলার অপারেটর, কারণ এটা ∇-এর নিজের সাথে ডট গুণফল।</p>
+<h3>অবস্থান ভেক্টর থেকে বেগ ও ত্বরণ</h3>
+<div class="eq">\[\vec v=\frac{d\vec r}{dt}=\hat i\frac{dx}{dt}+\hat j\frac{dy}{dt}+\hat k\frac{dz}{dt},\qquad \vec a=\frac{d\vec v}{dt}=\hat i\frac{d^2x}{dt^2}+\hat j\frac{d^2y}{dt^2}+\hat k\frac{d^2z}{dt^2}\]</div>
+<p>\(\hat i,\hat j,\hat k\) ধ্রুবক (দিক বদলায় না), তাই এদের সময়-অন্তরজ শূন্য; শুধু উপাংশগুলোকে আলাদা করে অন্তরীকরণ করলেই হয়।</p>
+<details class="ex"><summary><span class="q">\(\vec A=t^2\hat i-t\hat j+(2t+1)\hat k\) ও \(\vec B=5t\hat i+t\hat j-t^3\hat k\) হলে \(\frac{d}{dt}(\vec A\cdot\vec B)\) নির্ণয় কর।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>আগে ডট গুণ করে একটি সাধারণ (স্কেলার) রাশি বানাও, তারপর ঘাত নিয়মে অন্তরীকরণ।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\vec A\cdot\vec B=(t^2)(5t)+(-t)(t)+(2t+1)(-t^3)=5t^3-t^2-2t^4-t^3=4t^3-2t^4-t^2\)</li><li>প্রতিটি পদে \(nt^{n-1}\): \(\frac{d}{dt}(4t^3)=12t^2,\ \frac{d}{dt}(2t^4)=8t^3,\ \frac{d}{dt}(t^2)=2t\)</li><li>\(\frac{d}{dt}(\vec A\cdot\vec B)=12t^2-8t^3-2t\)</li></ol></div></div></details>
+<details class="ex"><summary><span class="q">\(\vec A\) ধ্রুবক মানের ভেক্টর হলে দেখাও যে \(d\vec A/dt\), \(\vec A\)-এর লম্ব।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>মান ধ্রুব হলে \(A^2=\vec A\cdot\vec A\)-ও ধ্রুব, আর ধ্রুবকের অন্তরজ শূন্য। গুণের নিয়ম প্রয়োগ কর।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\frac{d}{dt}(\vec A\cdot\vec A)=\vec A\cdot\frac{d\vec A}{dt}+\frac{d\vec A}{dt}\cdot\vec A=2\vec A\cdot\frac{d\vec A}{dt}\)</li><li>বাঁ পাশ ধ্রুবকের অন্তরজ = 0, তাই \(\vec A\cdot\frac{d\vec A}{dt}=0\)</li><li>ডট গুণফল শূন্য মানে লম্ব। (উদাহরণ: বৃত্তাকার গতিতে বেগ সবসময় ব্যাসার্ধের লম্ব।)</li></ol></div></div></details>
+<details class="ex"><summary><span class="q">কণা \(x=3t^2,\ y=t^2-2t,\ z=3t-4\) পথে চলে। t = 2 সময়ে বেগ ও ত্বরণ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\vec v=\frac{dx}{dt}\hat i+\frac{dy}{dt}\hat j+\frac{dz}{dt}\hat k\), \(\vec a=\frac{d\vec v}{dt}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\vec r=3t^2\hat i+(t^2-2t)\hat j+(3t-4)\hat k\)</li><li>\(\vec v=6t\hat i+(2t-2)\hat j+3\hat k\); t = 2: \(12\hat i+2\hat j+3\hat k\), \(|\vec v|=\sqrt{144+4+9}=\sqrt{157}=12.53\)</li><li>\(\vec a=6\hat i+2\hat j+0\hat k\) (ধ্রুব), \(|\vec a|=\sqrt{40}=6.32\)</li></ol></div>
+<span class="ans">v = 12î + 2ĵ + 3k̂ (12.53), a = 6î + 2ĵ (6.32)</span></div></details>
+</section>
+
+<!-- 11 -->
+<section class="chap" id="operators" data-title="গ্রেডিয়েন্ট, ডাইভারজেন্স, কার্ল" data-n="২.১৩">
+<div class="sec-head"><span class="num">২.১৩</span><h2>গ্রেডিয়েন্ট, ডাইভারজেন্স ও কার্ল<span class="en">Uses of vector operators</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>স্কেলার ক্ষেত্র:</b> ক্ষেত্রের সাথে সংশ্লিষ্ট ভৌত গুণ স্কেলার হলে তাকে স্কেলার ক্ষেত্র বলে। যেমন ঘনত্ব, উষ্ণতা, বিভব; \(\varphi(x,y,z)=3x^2y+2xy^2z+5zy^2\)। ঘরের প্রতিটি বিন্দুর তাপমাত্রা একটি স্কেলার ক্ষেত্র। <span class="hot">SB'23</span></div>
+<div class="def"><b>ভেক্টর ক্ষেত্র:</b> ক্ষেত্রের সাথে সংশ্লিষ্ট ভৌত গুণ ভেক্টর হলে তাকে ভেক্টর ক্ষেত্র বলে। যেমন বেগ, তড়িৎ প্রাবল্য, মহাকর্ষ প্রাবল্য। নদীর প্রতিটি বিন্দুতে পানির বেগ একটি ভেক্টর ক্ষেত্র।</div>
+<p><b>রেখা ইন্টিগ্রাল:</b> আবদ্ধ পথে ভেক্টর ক্ষেত্রের \(\oint\vec V\cdot d\vec l\), যেখানে \(d\vec l\) পথের একটি ক্ষুদ্র অংশ।</p>
+<div class="tw"><table class="t">
+<tr><th>অপারেশন</th><th>কিসের ওপর</th><th>কীভাবে</th><th>ফল</th></tr>
+<tr><td>গ্রেডিয়েন্ট \(\vec\nabla\varphi\)</td><td>স্কেলার</td><td>∇ সরাসরি</td><td>ভেক্টর</td></tr>
+<tr><td>ডাইভারজেন্স \(\vec\nabla\cdot\vec V\)</td><td>ভেক্টর</td><td>ডট</td><td>স্কেলার</td></tr>
+<tr><td>কার্ল \(\vec\nabla\times\vec V\)</td><td>ভেক্টর</td><td>ক্রস</td><td>ভেক্টর</td></tr>
+</table></div>
+
+<h3>গ্রেডিয়েন্ট <span class="hot">SB'23, DB'23</span></h3>
+<div class="eq">\[\text{grad}\,\varphi=\vec\nabla\varphi=\hat i\frac{\partial\varphi}{\partial x}+\hat j\frac{\partial\varphi}{\partial y}+\hat k\frac{\partial\varphi}{\partial z}\]</div>
+<div class="def">গ্রেডিয়েন্ট হলো একটি ভেক্টর ক্ষেত্র যা অদিক রাশির সর্বাধিক বৃদ্ধির হার প্রকাশ করে। একে স্কেলার অপেক্ষকও বলে।</div>
+<p><b>সহজ উদাহরণ:</b> পাহাড়ের উচ্চতা একটি স্কেলার ক্ষেত্র; কোনো বিন্দুতে গ্রেডিয়েন্ট দেখায় কোন দিকে সবচেয়ে খাড়া চড়াই, আর তার মান সেই ঢাল।</p>
+<ol><li>স্কেলার রাশির গ্রেডিয়েন্ট একটি ভেক্টর রাশি।</li><li>এর মান ওই স্কেলারের সর্বোচ্চ বৃদ্ধির হারের সমান, দিক সেই বৃদ্ধির দিকে।</li><li>স্কেলারের পরিবর্তন শুধু বিন্দুর স্থানাঙ্কের ওপর নয়, যেদিকে পরিবর্তন দেখানো হয় সেই দিকের ওপরও নির্ভর করে।</li></ol>
+
+<h3>ডাইভারজেন্স <span class="hot">DB'23, CoB'22</span></h3>
+<div class="eq">\[\vec\nabla\cdot\vec V=\frac{\partial v_1}{\partial x}+\frac{\partial v_2}{\partial y}+\frac{\partial v_3}{\partial z}\]</div>
+<p>ডট গুণনের মতো: ∇-এর x অংশ \(v_1\)-এর ওপর, y অংশ \(v_2\)-এর ওপর, z অংশ \(v_3\)-এর ওপর; তারপর যোগ। ফল সবসময় স্কেলার।</p>
+<div class="def">ভেক্টর ক্ষেত্রের ডাইভারজেন্স একটি স্কেলার ফাংশন যা দিয়ে ক্ষেত্রের কোনো বিন্দুতে ফ্লাক্সের প্রকৃতি (বহির্গামী/অন্তর্গামী) জানা যায়।</div>
+<ul>
+  <li>একক আয়তনে কোনো বিন্দু থেকে মোট কতটুকু ফ্লাক্স বের হচ্ছে বা ঢুকছে তা প্রকাশ করে; তরলের ক্ষেত্রে একক সময়ে ঘনত্ব পরিবর্তনের হার।</li>
+  <li>ধনাত্মক হলে তরলের আয়তন বাড়ে, ঘনত্ব কমে (উৎস)। ঋণাত্মক হলে আয়তন সংকুচিত হয়, ঘনত্ব বাড়ে (শোষক)।</li>
+  <li>শূন্য হলে আগত ও নির্গত ফ্লাক্স সমান। <b>\(\vec\nabla\cdot\vec V=0\) হলে ক্ষেত্রটি সলিনয়ডাল</b> <span class="hot">ChB'17</span>।</li>
+</ul>
+
+<h3>কার্ল <span class="hot">BB'23, SB'22</span></h3>
+<div class="eq">\[\text{curl}\,\vec V=\vec\nabla\times\vec V=\begin{vmatrix}\hat i&\hat j&\hat k\\ \frac{\partial}{\partial x}&\frac{\partial}{\partial y}&\frac{\partial}{\partial z}\\ v_1&v_2&v_3\end{vmatrix}=\hat i\Big(\tfrac{\partial v_3}{\partial y}-\tfrac{\partial v_2}{\partial z}\Big)-\hat j\Big(\tfrac{\partial v_3}{\partial x}-\tfrac{\partial v_1}{\partial z}\Big)+\hat k\Big(\tfrac{\partial v_2}{\partial x}-\tfrac{\partial v_1}{\partial y}\Big)\]</div>
+<p>সাধারণ ক্রস গুণনের নির্ণায়কই, শুধু দ্বিতীয় সারিতে সংখ্যার বদলে \(\partial/\partial x\) ইত্যাদি। "গুণ" মানে সেই চলকের সাপেক্ষে আংশিক অন্তরীকরণ।</p>
+<div class="def">কোনো ভেক্টর ক্ষেত্রের কার্ল একটি ভেক্টর রাশি যা ক্ষেত্রের ঘূর্ণনের সাথে সম্পর্কিত। কোনো বিন্দুর চারদিকে লাইন ইন্টিগ্রালের মান প্রতি একক ক্ষেত্রফলে সর্বোচ্চ হলে তা ওই বিন্দুতে কার্ল প্রকাশ করে।</div>
+<p><b>সহজ উদাহরণ:</b> পানিতে একটা ছোট চাকা রাখলে সেটা ঘুরবে কি না, তা কার্ল বলে দেয়। ঘূর্ণি থাকলে কার্ল শূন্য নয়।</p>
+<ul>
+  <li>কার্লের দিক ক্ষেত্রের ওপর অঙ্কিত লম্ব বরাবর।</li>
+  <li>\(\vec V=\vec\omega\times\vec r\) হলে \(\vec\nabla\times\vec V=2\vec\omega\): রৈখিক বেগের কার্ল কৌণিক বেগের দ্বিগুণ।</li>
+  <li>কার্লের ডাইভারজেন্স সবসময় শূন্য: \(\vec\nabla\cdot(\vec\nabla\times\vec V)=0\) <span class="hot">SB'23</span>।</li>
+  <li>\(\vec\nabla\times\vec F=0\) হলে \(\vec F\) <b>অঘূর্ণনশীল ও সংরক্ষণশীল</b>; \(\ne0\) হলে ঘূর্ণনশীল ও অসংরক্ষণশীল <span class="hot">BB'23</span>।</li>
+</ul>
+
+<div class="lab" id="fd">
+  <div class="lab-head"><b>ভেক্টর ক্ষেত্র দেখো</b><span class="tag">দ্বিমাত্রিক চিত্র</span></div>
+  <div class="lab-body">
+    <div class="stage"><canvas id="fdCv" width="320" height="320" style="width:100%;height:auto;display:block" role="img" aria-label="ভেক্টর ক্ষেত্রের তীরচিত্র"></canvas></div>
+    <div class="controls">
+      <div class="btns" role="group" aria-label="ক্ষেত্রের ধরন">
+        <button class="b on" type="button" data-f="src">উৎস</button>
+        <button class="b" type="button" data-f="snk">শোষক</button>
+        <button class="b" type="button" data-f="uni">সুষম</button>
+        <button class="b" type="button" data-f="rot">ঘূর্ণি</button>
+      </div>
+      <dl class="readout" id="fdOut"></dl>
+      <p class="small" id="fdNote"></p>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ধাপে ধাপে সমাধান</h6>
+    <div class="fml small">দ্বিমাত্রিক ক্ষেত্র \(\vec F=F_x\hat i+F_y\hat j\): \(\ \vec\nabla\cdot\vec F=\dfrac{\partial F_x}{\partial x}+\dfrac{\partial F_y}{\partial y},\ \ \vec\nabla\times\vec F=\Big(\dfrac{\partial F_y}{\partial x}-\dfrac{\partial F_x}{\partial y}\Big)\hat k\)</div>
+    <ol id="fdWork"></ol>
+  </div>
+</div>
+
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">\(\vec A=2x^2\hat i+3yz\hat j-xz^2\hat k\) এবং \(\varphi=2z-x^3y\) হলে (1, 1, −1) বিন্দুতে \(\vec A\cdot\vec\nabla\varphi\) নির্ণয় কর।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>আগে φ-এর গ্রেডিয়েন্ট (একটি ভেক্টর), তারপর \(\vec A\)-এর সাথে ডট গুণন, শেষে বিন্দুর মান বসাও।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\frac{\partial\varphi}{\partial x}=-3x^2y\) (2z ধ্রুবক, শূন্য); \(\frac{\partial\varphi}{\partial y}=-x^3\); \(\frac{\partial\varphi}{\partial z}=2\)</li><li>\(\vec\nabla\varphi=-3x^2y\,\hat i-x^3\hat j+2\hat k\)</li><li>\(\vec A\cdot\vec\nabla\varphi=(2x^2)(-3x^2y)+(3yz)(-x^3)+(-xz^2)(2)=-6x^4y-3x^3yz-2xz^2\)</li><li>(1, 1, −1): \(-6(1)(1)-3(1)(1)(-1)-2(1)(1)=-6+3-2=-5\)</li></ol></div>
+<span class="ans">−5</span></div></details>
+<details class="ex"><summary><span class="q">(1, −1, 1) অবস্থানে \(\vec A=3xyz^3\hat i+2xy^2\hat j-x^3y^2z\hat k\)-এর ডাইভারজেন্স নির্ণয় কর।</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\vec\nabla\cdot\vec A=\frac{\partial A_x}{\partial x}+\frac{\partial A_y}{\partial y}+\frac{\partial A_z}{\partial z}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\frac{\partial}{\partial x}(3xyz^3)=3yz^3\); \(\frac{\partial}{\partial y}(2xy^2)=4xy\); \(\frac{\partial}{\partial z}(-x^3y^2z)=-x^3y^2\)</li><li>\(\vec\nabla\cdot\vec A=3yz^3+4xy-x^3y^2\)</li><li>x = 1, y = −1, z = 1: \(3(-1)(1)+4(1)(-1)-(1)(1)=-3-4-1=-8\)</li></ol></div>
+<span class="ans">−8</span></div></details>
+<details class="ex"><summary><span class="q">(1, 1, −1) বিন্দুতে \(\vec A=xz^2\hat i-2x^3yz\hat j+3yz^3\hat k\)-এর কার্ল নির্ণয় কর।</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\hat i\big(\partial_yA_z-\partial_zA_y\big)-\hat j\big(\partial_xA_z-\partial_zA_x\big)+\hat k\big(\partial_xA_y-\partial_yA_x\big)\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>î: \(\partial_y(3yz^3)-\partial_z(-2x^3yz)=3z^3+2x^3y\)</li><li>ĵ: \(-[\partial_x(3yz^3)-\partial_z(xz^2)]=-[0-2xz]=2xz\)</li><li>k̂: \(\partial_x(-2x^3yz)-\partial_y(xz^2)=-6x^2yz-0\)</li><li>(1, 1, −1): î: \(-3+2=-1\); ĵ: \(2(1)(-1)=-2\); k̂: \(-6(1)(1)(-1)=6\)</li></ol></div>
+<span class="ans">−î − 2ĵ + 6k̂</span></div></details>
+<details class="ex"><summary><span class="q">প্রমাণ কর যে \(\vec A=(6xy+z^3)\hat i+(3x^2-z)\hat j+(3xz^2-y)\hat k\) অঘূর্ণনশীল।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>অঘূর্ণনশীল প্রমাণ করতে দেখাতে হবে \(\vec\nabla\times\vec A=0\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>î: \(\partial_y(3xz^2-y)-\partial_z(3x^2-z)=(-1)-(-1)=0\)</li><li>ĵ: \(-[\partial_x(3xz^2-y)-\partial_z(6xy+z^3)]=-[3z^2-3z^2]=0\)</li><li>k̂: \(\partial_x(3x^2-z)-\partial_y(6xy+z^3)=6x-6x=0\)</li></ol></div>
+<span class="ans">∇ × A = 0, তাই অঘূর্ণনশীল</span></div></details>
+<details class="ex"><summary><span class="q">p-এর মান কত হলে \(\vec V=(5x+2y)\hat i+(2py-z)\hat j+(x-2z)\hat k\) সলিনয়ডাল হবে?</span><span class="src">RUET 15-16</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>সলিনয়ডালের শর্ত \(\vec\nabla\cdot\vec V=0\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\partial_x(5x+2y)=5\); \(\partial_y(2py-z)=2p\); \(\partial_z(x-2z)=-2\)</li><li>\(5+2p-2=0\Rightarrow2p=-3\Rightarrow p=-3/2\)</li></ol></div>
+<span class="ans">p = −3/2</span></div></details>
+<details class="ex"><summary><span class="q">দেখাও যে বৈদ্যুতিক ক্ষেত্র \(\vec E=x\hat i+y\hat j+z\hat k\) একটি সংরক্ষিত ক্ষেত্র।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>সংরক্ষণশীল মানে কার্ল শূন্য। প্রতিটি উপাংশ শুধু নিজের চলকের ওপর নির্ভর করে (\(E_x\) শুধু x-এর ওপর), তাই আড়াআড়ি অন্তরজগুলো সব শূন্য।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>î: \(\partial_y z-\partial_z y=0-0\); ĵ: \(-(\partial_x z-\partial_z x)=0\); k̂: \(\partial_x y-\partial_y x=0\)</li><li>\(\vec\nabla\times\vec E=0\), তাই সংরক্ষিত। (একইভাবে \(\vec\nabla\cdot\vec E=1+1+1=3\)।)</li></ol></div></div></details>
+</section>
+
+<!-- 12 -->
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় গাণিতিক সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রতিটি সূত্রের নিচে কখন ব্যবহার করবে তা লেখা আছে।</p>
+<label for="fq" class="small">খোঁজো (যেমন: লম্ব, ক্ষেত্রফল, কার্ল)</label>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">লব্ধির মান</div><div class="eq">\(R=\sqrt{P^2+Q^2+2PQ\cos\alpha}\)</div><div class="fw">দুটি ভেক্টরের মান ও মধ্যবর্তী কোণ দেওয়া থাকলে।</div></div>
+<div class="fitem"><div class="fn">লব্ধির দিক</div><div class="eq">\(\tan\theta=\dfrac{Q\sin\alpha}{P+Q\cos\alpha}\)</div><div class="fw">θ মাপা হয় P-এর সাপেক্ষে।</div></div>
+<div class="fitem"><div class="fn">সর্বোচ্চ ও সর্বনিম্ন লব্ধি</div><div class="eq">\(R_{max}=P+Q,\ R_{min}=P\sim Q\)</div><div class="fw">α = 0° ও 180°।</div></div>
+<div class="fitem"><div class="fn">বিয়োগফলের মান</div><div class="eq">\(|\vec A-\vec B|=\sqrt{A^2+B^2-2AB\cos\alpha}\)</div><div class="fw">যোগের সূত্রে cos-এর আগে চিহ্ন বদলে যায়।</div></div>
+<div class="fitem"><div class="fn">নদী: ন্যূনতম দূরত্বে কোণ</div><div class="eq">\(\cos\alpha=-u/v,\ \ t=\dfrac{l}{\sqrt{v^2-u^2}}\)</div><div class="fw">সোজা অপর পাড়ে যেতে; α স্রোতের সাথে।</div></div>
+<div class="fitem"><div class="fn">নদী: ন্যূনতম সময়</div><div class="eq">\(t=l/v,\ \ \text{drift}=ut\)</div><div class="fw">আড়াআড়ি চালালে।</div></div>
+<div class="fitem"><div class="fn">আপেক্ষিক বেগ</div><div class="eq">\(\vec v_{AB}=\vec v_A-\vec v_B\)</div><div class="fw">B-এর চোখে A-এর বেগ; বৃষ্টি-ছাতা, গাড়ি-ট্রাক।</div></div>
+<div class="fitem"><div class="fn">উপাংশে বিভাজন</div><div class="eq">\(F_x=F\cos\theta,\ F_y=F\sin\theta\)</div><div class="fw">θ যে অক্ষের সাথে, সেই অক্ষে cos।</div></div>
+<div class="fitem"><div class="fn">ভেক্টরের মান</div><div class="eq">\(A=\sqrt{A_x^2+A_y^2+A_z^2}\)</div><div class="fw">উপাংশ দেওয়া থাকলে।</div></div>
+<div class="fitem"><div class="fn">একক ভেক্টর</div><div class="eq">\(\hat n=\vec A/|\vec A|\)</div><div class="fw">দিক রেখে মান 1 করতে।</div></div>
+<div class="fitem"><div class="fn">ডট গুণন</div><div class="eq">\(\vec A\cdot\vec B=AB\cos\theta=A_xB_x+A_yB_y+A_zB_z\)</div><div class="fw">কোণ, অভিক্ষেপ, কাজ, লম্ব যাচাই।</div></div>
+<div class="fitem"><div class="fn">ক্রস গুণন</div><div class="eq">\(\vec A\times\vec B=\hat n AB\sin\theta\)</div><div class="fw">ক্ষেত্রফল, টর্ক, লম্ব ভেক্টর, সমান্তরাল যাচাই।</div></div>
+<div class="fitem"><div class="fn">লম্বের শর্ত</div><div class="eq">\(\vec A\cdot\vec B=0\)</div><div class="fw">cos 90° = 0।</div></div>
+<div class="fitem"><div class="fn">সমান্তরালের শর্ত</div><div class="eq">\(\vec A\times\vec B=\vec 0\) বা \(A_x/B_x=A_y/B_y=A_z/B_z\)</div><div class="fw">sin 0° = 0।</div></div>
+<div class="fitem"><div class="fn">একক ভেক্টর ডট</div><div class="eq">\(\hat i\cdot\hat i=1,\ \hat i\cdot\hat j=0\)</div><div class="fw">উপাংশে ডট গুণনের ভিত্তি।</div></div>
+<div class="fitem"><div class="fn">একক ভেক্টর ক্রস</div><div class="eq">\(\hat i\times\hat j=\hat k,\ \hat j\times\hat k=\hat i,\ \hat k\times\hat i=\hat j\)</div><div class="fw">চক্রের উল্টো দিকে গেলে ঋণাত্মক।</div></div>
+<div class="fitem"><div class="fn">লম্ব একক ভেক্টর</div><div class="eq">\(\hat n=\dfrac{\vec A\times\vec B}{|\vec A\times\vec B|}\)</div><div class="fw">দুটি ভেক্টরের তলের লম্ব দিক।</div></div>
+<div class="fitem"><div class="fn">লম্ব অভিক্ষেপ (A-এর দিকে B)</div><div class="eq">\(B\cos\theta=\dfrac{\vec A\cdot\vec B}{|\vec A|}\)</div><div class="fw">যার ওপর অভিক্ষেপ, তার মান দিয়ে ভাগ।</div></div>
+<div class="fitem"><div class="fn">কাজ</div><div class="eq">\(W=\vec F\cdot\vec s\)</div><div class="fw">স্কেলার; বল ও সরণ লম্ব হলে শূন্য।</div></div>
+<div class="fitem"><div class="fn">টর্ক</div><div class="eq">\(\vec\tau=\vec r\times\vec F\)</div><div class="fw">ক্রমটা r আগে, F পরে।</div></div>
+<div class="fitem"><div class="fn">কৌণিক ভরবেগ</div><div class="eq">\(\vec L=\vec r\times\vec p,\ \vec p=m\vec v\)</div><div class="fw">আগে ভরবেগ বের কর।</div></div>
+<div class="fitem"><div class="fn">সামান্তরিকের ক্ষেত্রফল</div><div class="eq">\(|\vec A\times\vec B|\) (বাহু), \(\tfrac12|\vec d_1\times\vec d_2|\) (কর্ণ)</div><div class="fw">বাহু না কর্ণ, প্রশ্নে খেয়াল কর।</div></div>
+<div class="fitem"><div class="fn">ত্রিভুজের ক্ষেত্রফল</div><div class="eq">\(\tfrac12|\vec A\times\vec B|\)</div><div class="fw">দুটি সন্নিহিত বাহু দেওয়া থাকলে।</div></div>
+<div class="fitem"><div class="fn">তিনটি ভেক্টর সমতলীয় হওয়ার শর্ত</div><div class="eq">\(\vec A\cdot(\vec B\times\vec C)=0\)</div><div class="fw">আগে ক্রস, তারপর ডট।</div></div>
+<div class="fitem"><div class="fn">গ্রেডিয়েন্ট</div><div class="eq">\(\vec\nabla\varphi=\hat i\partial_x\varphi+\hat j\partial_y\varphi+\hat k\partial_z\varphi\)</div><div class="fw">স্কেলার থেকে ভেক্টর।</div></div>
+<div class="fitem"><div class="fn">সলিনয়ডালের শর্ত (ডাইভারজেন্স)</div><div class="eq">\(\vec\nabla\cdot\vec V=0\)</div><div class="fw">আগত = নির্গত ফ্লাক্স।</div></div>
+<div class="fitem"><div class="fn">অঘূর্ণনশীলের শর্ত (কার্ল)</div><div class="eq">\(\vec\nabla\times\vec V=0\)</div><div class="fw">সংরক্ষণশীল ক্ষেত্র।</div></div>
+<div class="fitem"><div class="fn">কার্লের ডাইভারজেন্স</div><div class="eq">\(\vec\nabla\cdot(\vec\nabla\times\vec V)=0\)</div><div class="fw">যেকোনো ভেক্টরের জন্য সবসময় সত্য।</div></div>
+<div class="fitem"><div class="fn">বেগ ও ত্বরণ (ক্যালকুলাস)</div><div class="eq">\(\vec v=\dfrac{d\vec r}{dt},\ \vec a=\dfrac{d\vec v}{dt}\)</div><div class="fw">প্রতিটি উপাংশ আলাদা করে অন্তরীকরণ।</div></div>
+</div>
+<p class="small" id="fnone" hidden>এই নামে কোনো সূত্র নেই।</p>
+</section>
+
+<!-- 13 -->
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions from board papers</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>আগে নিজে চেষ্টা কর, তারপর সমাধান খুলে মিলিয়ে নাও। (গ) প্রশ্নে হিসাব, (ঘ) প্রশ্নে হিসাবের পর সিদ্ধান্ত লিখতে হয়; সমাধানে দুটোই দেখানো আছে।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> রবিনের বাড়ির সামনে 1000 m প্রশস্ত নদী। ক্লাস শুরুর 10 min আগে সে স্রোতের সাথে 120° কোণে 10 km/h বেগের নৌকায় রওনা দিয়ে সোজা অপর পাড়ে পৌঁছাল। (গ) স্রোতের বেগ কত? (ঘ) রবিন কি সময়মতো ক্লাসে পৌঁছাবে?</span><span class="src">য.বো, চ.বো ২০২১</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>সোজা পার হয়েছে মানে স্রোত বরাবর লব্ধির উপাংশ শূন্য। আর সময় নির্ভর করে আড়াআড়ি উপাংশের ওপর।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(u+v\cos\alpha=0\); \(R=v\sin\alpha\); \(t=l/R\)</div></div>
+<div class="row"><b>(গ)</b><div>\(u+10\cos120^\circ=0\Rightarrow u-5=0\Rightarrow u=5\) km/h</div></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(R=10\sin120^\circ=8.66\) km/h \(=8.66\times\frac{1000}{3600}=2.41\) m/s</li><li>\(t=1000/2.41=416\) s ≈ 6.9 min</li><li>6.9 min &lt; 10 min, তাই সময়মতো পৌঁছাবে।</li></ol></div>
+<span class="ans">(গ) 5 km/h (ঘ) হ্যাঁ, প্রায় 6.9 মিনিটে পৌঁছাবে</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> 10 km চওড়া নদীতে স্রোত 5 km/h। প্রথম মাঝি 10 km/h বেগে স্রোতের সাথে α কোণে, দ্বিতীয় মাঝি 10 km/h বেগে স্রোতের লম্বভাবে যাত্রা করল। (গ) α কত হলে প্রথম মাঝি সোজা অপর পাড়ে পৌঁছাবে? (ঘ) কে আগে পৌঁছাবে?</span><span class="src">রা.বো, চ.বো ২০২২</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\cos\alpha=-u/v\); পার হওয়ার সময় \(t=\dfrac{l}{v\sin\alpha}\)</div></div>
+<div class="row"><b>(গ)</b><div>\(\cos\alpha=-5/10=-0.5\Rightarrow\alpha=120^\circ\)</div></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>২য় মাঝি (α = 90°): \(t_2=10/10=1\) h</li><li>১ম মাঝি: আড়াআড়ি উপাংশ \(10\sin120^\circ=8.66\) km/h, \(t_1=10/8.66=1.15\) h</li><li>\(t_2<t_1\): লম্বভাবে চালালে আড়াআড়ি উপাংশ পুরো 10 km/h, তাই দ্বিতীয় মাঝি আগে পৌঁছাবে (যদিও ভাটিতে 5 km সরে যাবে)।</li></ol></div>
+<span class="ans">(গ) 120° (ঘ) দ্বিতীয় মাঝি</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> বৃষ্টি উল্লম্বভাবে 6 km/h বেগে পড়ছে। একজন 4 km/h বেগে হাঁটছে, আরেকজন 8 km/h বেগে সাইকেলে যাচ্ছে। (গ) হাঁটা লোকের সাপেক্ষে বৃষ্টির বেগ কত? (ঘ) দুজনের ছাতা একই রকম বাঁকানো নয়, বিশ্লেষণ কর।</span><span class="src">রা.বো. ২০১৭</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(v_r=\sqrt{u^2+v^2}\); \(\tan\theta=v/u\) (উল্লম্বের সাথে)</div></div>
+<div class="row"><b>(গ)</b><div>\(v_r=\sqrt{36+16}=\sqrt{52}=7.21\) km/h, উল্লম্বের সাথে \(\tan^{-1}(4/6)=33.69^\circ\)</div></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>হাঁটা লোক: \(\theta_1=\tan^{-1}(4/6)=33.69^\circ\)</li><li>সাইকেল আরোহী: \(\theta_2=\tan^{-1}(8/6)=53.13^\circ\)</li><li>বেগ বেশি হলে tan θ বড়, তাই ছাতা বেশি হেলাতে হয়। পর্যবেক্ষণ সঠিক।</li></ol></div>
+<span class="ans">(গ) 7.21 km/h (ঘ) 33.69° বনাম 53.13°</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> \(\vec A=2\hat i+4\hat j+2\hat k,\ \vec B=3\hat i+3\hat j+4\hat k,\ \vec C=\hat i+2\hat j+\hat k\)। (গ) \(\vec B\) ও \(\vec A\) দিয়ে গঠিত সামান্তরিকের ক্ষেত্রফল কত? (ঘ) ভেক্টর তিনটি সমতলীয় কি না?</span><span class="src">ঢা.বো, দি.বো ২০২১</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>ক্ষেত্রফল \(=|\vec B\times\vec A|\); সমতলীয় শর্ত \(\vec A\cdot(\vec B\times\vec C)=0\)</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(\vec B\times\vec A\): î\((3\cdot2-4\cdot4)=-10\); −ĵ\((3\cdot2-4\cdot2)=+2\); k̂\((3\cdot4-3\cdot2)=6\)</li><li>\(|\vec B\times\vec A|=\sqrt{100+4+36}=\sqrt{140}=11.83\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(\vec B\times\vec C\): î\((3\cdot1-4\cdot2)=-5\); −ĵ\((3\cdot1-4\cdot1)=+1\); k̂\((3\cdot2-3\cdot1)=3\)</li><li>\(\vec A\cdot(-5\hat i+\hat j+3\hat k)=-10+4+6=0\), তাই সমতলীয়।</li></ol></div>
+<span class="ans">(গ) 11.83 বর্গ একক (ঘ) সমতলীয়</span>
+<p class="small">বইয়ে (গ)-এর উত্তর √152 = 12.33 দেওয়া, কিন্তু 100 + 4 + 36 = 140।</p></div></details>
+
+<details class="ex"><summary><span class="q"><b>৫.</b> L(2, −1, 1), M(1, 1, −2), N(1, −2, 3) বিন্দুর অবস্থান ভেক্টর যথাক্রমে \(\vec A,\vec B,\vec C\)। (গ) \(\vec C\) X-অক্ষের সাথে কত কোণ করে? (ঘ) \(\vec B\) ও \(\vec C\)-এর লম্ব দিকের ভেক্টর \(\vec A\)-এর লম্ব কি না?</span><span class="src">কু.বো. ২০১৬</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\cos\alpha=C_x/C\); লম্ব ভেক্টর \(\vec D=\vec B\times\vec C\); লম্বের শর্ত \(\vec D\cdot\vec A=0\)</div></div>
+<div class="row"><b>(গ)</b><div>\(C=\sqrt{1+4+9}=\sqrt{14}\), \(\cos\alpha=1/\sqrt{14}=0.267\Rightarrow\alpha=74.5^\circ\)</div></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(\vec D=\vec B\times\vec C\): î\((1\cdot3-(-2)(-2))=-1\); −ĵ\((1\cdot3-(-2)(1))=-5\); k̂\((1(-2)-1\cdot1)=-3\)</li><li>\(\vec D\cdot\vec A=(-1)(2)+(-5)(-1)+(-3)(1)=-2+5-3=0\)</li><li>তাই \(\vec D\perp\vec A\)। অর্থাৎ \(\vec A\) আসলে \(\vec B\) ও \(\vec C\)-এর তলেই আছে।</li></ol></div>
+<span class="ans">(গ) 74.5° (ঘ) হ্যাঁ, পরস্পর লম্ব</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৬.</b> P(2, 2, −1) ও Q(6, −3, 2)। (গ) \(\vec{OP}\) ও \(\vec{OQ}\)-এর মধ্যবর্তী কোণ কত? (ঘ) \(\vec{OP},\vec{PQ},\vec{OQ}\) একই সমতলে কি না?</span><span class="src">য.বো. ২০২১</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\cos\theta=\dfrac{\vec{OP}\cdot\vec{OQ}}{|\vec{OP}||\vec{OQ}|}\); সমতলীয় শর্ত \(\vec{OP}\cdot(\vec{PQ}\times\vec{OQ})=0\)</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(\vec{OP}\cdot\vec{OQ}=12-6-2=4\); \(|\vec{OP}|=\sqrt{4+4+1}=3\), \(|\vec{OQ}|=\sqrt{36+9+4}=7\)</li><li>\(\cos\theta=4/21=0.19\Rightarrow\theta=79^\circ\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(\vec{PQ}=\vec{OQ}-\vec{OP}=4\hat i-5\hat j+3\hat k\)</li><li>\(\vec{PQ}\times\vec{OQ}\): î\((-5\cdot2-3(-3))=-1\); −ĵ\((4\cdot2-3\cdot6)=+10\); k̂\((4(-3)-(-5)6)=18\)</li><li>\(\vec{OP}\cdot(-\hat i+10\hat j+18\hat k)=-2+20-18=0\), তাই সমতলীয়।</li></ol></div>
+<span class="ans">(গ) 79° (ঘ) সমতলীয়</span>
+<p class="small">বইয়ে k̂ উপাংশ 18-এর জায়গায় 8 লিখে "সমতলীয় নয়" বলা হয়েছে। আসলে \(\vec{PQ}=\vec{OQ}-\vec{OP}\), তাই এই তিনটি ভেক্টর সবসময় একই ত্রিভুজ OPQ-এর বাহু এবং সমতলীয়।</p></div></details>
+
+<details class="ex"><summary><span class="q"><b>৭.</b> \(\vec P=4\hat i+3\hat j\) ও \(\vec Q=2\hat j+5\hat k\) একটি সামান্তরিক OABC-এর সন্নিহিত বাহু, কর্ণ \(\vec R\)। (গ) \(\vec P\) ও \(\vec R\)-এর মধ্যবর্তী কোণ θ কত? (ঘ) ΔOAB ও ΔOBC-এর ক্ষেত্রফলের সমষ্টি সামান্তরিকের ক্ষেত্রফলের সমান কি না?</span><span class="src">সি.বো. ২০১৯</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\vec R=\vec P+\vec Q\); \(\cos\theta=\dfrac{\vec P\cdot\vec R}{PR}\); ত্রিভুজের ক্ষেত্রফল \(\tfrac12|\vec a\times\vec b|\)</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(\vec R=4\hat i+5\hat j+5\hat k\), \(\vec P\cdot\vec R=16+15+0=31\)</li><li>\(P=5,\ R=\sqrt{16+25+25}=\sqrt{66}=8.12\); \(\cos\theta=31/40.62=0.763\Rightarrow\theta=40.27^\circ\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(\vec P\times\vec Q\): î\((3\cdot5-0)=15\); −ĵ\((4\cdot5-0)=-20\); k̂\((4\cdot2-0)=8\)</li><li>ΔOAB-এর বাহু \(\vec P,\vec Q\) (কারণ \(\vec{AB}=\vec Q\)): \(\tfrac12(15\hat i-20\hat j+8\hat k)\)</li><li>ΔOBC-ও একই আকারের (কর্ণ সামান্তরিককে দুটি সর্বসম ত্রিভুজে ভাগ করে): \(\tfrac12(15\hat i-20\hat j+8\hat k)\)</li><li>যোগফল \(15\hat i-20\hat j+8\hat k=\vec P\times\vec Q\), মান \(\sqrt{689}=26.25\) = সামান্তরিকের ক্ষেত্রফল।</li></ol></div>
+<span class="ans">(গ) 40.27° (ঘ) সমান</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৮.</b> অনিক \(\vec A=2\hat i+\hat j-\hat k\) ও \(\vec B=\hat i-2\hat j-3\hat k\) নিয়ে দেখল, মধ্যবর্তী কোণ একটি নির্দিষ্ট মানে বদলালে ডট ও ক্রস গুণনের মান সমান হয়। (গ) সামান্তরিকের ক্ষেত্রফল কত? (ঘ) অনিকের পর্যবেক্ষণ বিশ্লেষণ কর।</span><span class="src">ব.বো. ২০১৯</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>ক্ষেত্রফল \(|\vec A\times\vec B|\); \(\vec A\cdot\vec B=AB\cos\theta\), \(|\vec A\times\vec B|=AB\sin\theta\)</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>î\((1(-3)-(-1)(-2))=-5\); −ĵ\((2(-3)-(-1)(1))=+5\); k̂\((2(-2)-1\cdot1)=-5\)</li><li>\(|\vec A\times\vec B|=\sqrt{75}=5\sqrt3=8.66\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>সমান হতে হলে \(AB\cos\theta=AB\sin\theta\Rightarrow\tan\theta=1\Rightarrow\theta=45^\circ\)</li><li>বর্তমান কোণ: \(\vec A\cdot\vec B=2-2+3=3\), \(\cos\theta=3/(\sqrt6\sqrt{14})=0.327\Rightarrow\theta=70.9^\circ\)</li><li>কোণ 70.9° থেকে 45°-এ নিলে দুটি গুণনের মান সমান হবে; পর্যবেক্ষণ সঠিক।</li></ol></div>
+<span class="ans">(গ) 8.66 বর্গ একক (ঘ) কোণ 45° হলে সমান</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৯.</b> \(\vec A=4\hat i+3\hat j+5\hat k,\ \vec B=2\hat i+\hat j+2\hat k,\ \vec C=x^2y\hat i+y^2z\hat j+z^2x\hat k\)। (গ) \(\vec A\) ও \(\vec B\)-এর লম্ব দিকে একক ভেক্টর কত? (ঘ) \(\vec C\)-এর কার্লের ডাইভারজেন্স শূন্য কি না?</span><span class="src">রা.বো. ২০২২, চ.বো. ২০১৯</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\hat n=\dfrac{\vec A\times\vec B}{|\vec A\times\vec B|}\); কার্ল ও ডাইভারজেন্সের সূত্র</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>î\((3\cdot2-5\cdot1)=1\); −ĵ\((4\cdot2-5\cdot2)=+2\); k̂\((4\cdot1-3\cdot2)=-2\)</li><li>\(|\vec A\times\vec B|=\sqrt{1+4+4}=3\), \(\hat n=\tfrac13(\hat i+2\hat j-2\hat k)\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>î: \(\partial_y(z^2x)-\partial_z(y^2z)=0-y^2\); ĵ: \(-[\partial_x(z^2x)-\partial_z(x^2y)]=-z^2\); k̂: \(\partial_x(y^2z)-\partial_y(x^2y)=-x^2\)</li><li>\(\vec\nabla\times\vec C=-y^2\hat i-z^2\hat j-x^2\hat k\)</li><li>ডাইভারজেন্স: \(\partial_x(-y^2)+\partial_y(-z^2)+\partial_z(-x^2)=0+0+0=0\)</li></ol></div>
+<span class="ans">(গ) ⅓(î + 2ĵ − 2k̂) (ঘ) হ্যাঁ, শূন্য (যেকোনো ভেক্টরের জন্যই সত্য)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>১০.</b> A(3, 3, 1) ও B(4, −5, 1)। (গ) \(\vec{AB}\)-এর সমান্তরাল একক ভেক্টর কত? (ঘ) O, A, B যোগে গঠিত ত্রিভুজ সমকোণী কি না?</span><span class="src">ব.বো, ম.বো ২০২১</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ত্রিভুজ সমকোণী হলে কোনো দুটি বাহুর ডট গুণফল শূন্য হবে। তিনটি জোড়াই পরীক্ষা করতে হবে।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(\vec{AB}=\vec{OB}-\vec{OA}=(4-3)\hat i+(-5-3)\hat j+(1-1)\hat k=\hat i-8\hat j\)</li><li>\(|\vec{AB}|=\sqrt{1+64}=\sqrt{65}\), একক ভেক্টর \((\hat i-8\hat j)/\sqrt{65}\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(\vec{OA}\cdot\vec{OB}=12-15+1=-2\)</li><li>\(\vec{OA}\cdot\vec{AB}=3-24+0=-21\)</li><li>\(\vec{OB}\cdot\vec{AB}=4+40+0=44\)</li><li>কোনোটিই শূন্য নয়, তাই সমকোণী নয়।</li></ol></div>
+<span class="ans">(গ) (î − 8ĵ)/√65 (ঘ) সমকোণী নয়</span>
+<p class="small">বইয়ে OA = 2î + 3ĵ + k̂ ধরা হয়েছে, কিন্তু A(3, 3, 1) অনুযায়ী OA = 3î + 3ĵ + k̂। সিদ্ধান্ত একই থাকে।</p></div></details>
+</section>
+
+<!-- 14 -->
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল, ব্যবহৃত সূত্র আর হিসাব দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<section class="chap" id="errata" data-title="বইয়ের সংশোধনী" data-n="!">
+<div class="sec-head"><span class="num">!</span><h2>বইয়ের কয়েকটি ভুল<span class="en">Corrections found while preparing these notes</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<ol class="errata">
+  <li><b>দুই নৌকার উদাহরণ (পৃ. ৭৫–৭৬):</b> ন্যূনতম পথে লব্ধি \(\sqrt{v^2-u^2}=8\) km/h, সময় 7.5 min, ব্যবধান 1.5 min। বইয়ে \(\sqrt{v^2+u^2}\) ধরে 11.57 min লেখা।</li>
+  <li><b>ক্রিয়াকর্ম 3F ও 3F (পৃ. ৭৪):</b> \(\cos\alpha=-3/4\), তাই কোণ 138.6°; বইয়ে 163.73°।</li>
+  <li><b>সৃজনশীল ১১ (পৃ. ১২০):</b> \(|\vec B\times\vec A|=\sqrt{100+4+36}=\sqrt{140}=11.83\), বইয়ে √152।</li>
+  <li><b>সৃজনশীল ১৫ (পৃ. ১২৩):</b> A(3, 3, 1)-এর অবস্থান ভেক্টর \(3\hat i+3\hat j+\hat k\), বইয়ে \(2\hat i+3\hat j+\hat k\)।</li>
+  <li><b>সৃজনশীল ২৩ (পৃ. ১২৯):</b> \(\vec{PQ}\times\vec{OQ}\)-এর k̂ উপাংশ 18, ফলে গুণফল শূন্য এবং ভেক্টর তিনটি সমতলীয়। বইয়ে উল্টো সিদ্ধান্ত।</li>
+  <li><b>সৃজনশীল ১(খ), তমালের সাইকেল (পৃ. ১১৪):</b> 26.57° কোণটি অনুভূমিকের সাথে। ছাতা উল্লম্বের সাথে 63.43° হেলিয়ে ধরতে হবে।</li>
+</ol>
+</section>
+
+<footer>
+<p><a href="/hsc/physics/1st-paper/">← প্রথম পত্রের সব অধ্যায়</a> · <a href="/">Scholar হোম</a></p>
+<p>উৎস: একাডেমিক ও এডমিশন পাঠশালা প্রকাশিত পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ২ (বইয়ের পৃ. ৬৩–১৩৬)। "পড়া শেষ" চিহ্ন শুধু এই ব্রাউজারে সংরক্ষিত থাকে, আর অধ্যায়ের তালিকাতেও দেখা যায়।</p>
+</footer>
+</main>
+</div>
+
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false }
+};
+</script>
+<script>
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const NS = 'http://www.w3.org/2000/svg';
+  const bn = s => String(s).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  const deg = Math.PI / 180;
+  const fmt = (n, d = 2) => {
+    if (!isFinite(n)) return '∞';
+    if (Math.abs(n) < 1e-9) n = 0;
+    return (+n.toFixed(d)).toString().replace('-', '−');
+  };
+  const p = (n, d = 2) => (n < 0 && Math.abs(n) >= 1e-9 ? '(' + fmt(n, d) + ')' : fmt(n, d));
+  const store = {
+    get(k, f) { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function el(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) {
+      if (k === 'text') e.textContent = attrs[k];
+      else e.setAttribute(k, attrs[k]);
+    }
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function arrow(svg, x1, y1, x2, y2, color, mk, extra) {
+    const len = Math.hypot(x2 - x1, y2 - y1);
+    const a = el('line', Object.assign({ x1, y1, x2, y2, style: 'stroke:var(' + color + ')', 'stroke-width': 2.6, 'stroke-linecap': 'round' }, extra || {}), svg);
+    if (len > 6) a.setAttribute('marker-end', 'url(#' + mk + ')');
+    return a;
+  }
+  function text(svg, x, y, s, color, extra) {
+    return el('text', Object.assign({ x, y, class: 'lbl', style: 'fill:var(' + color + ')', text: s }, extra || {}), svg);
+  }
+  function readout(dl, rows) {
+    dl.innerHTML = rows.map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('');
+  }
+  // steps: [explanation, calculation] pairs
+  function work(ol, steps) {
+    ol.innerHTML = steps.map(s => '<li><span class="why">' + s[0] + '</span>' + (s[1] ? '<span class="calc">' + s[1] + '</span>' : '') + '</li>').join('');
+  }
+  function bindRange(id, unit, fn) {
+    const inp = $('#' + id), out = $('#' + id + 'o');
+    const upd = () => { out.textContent = fmt(+inp.value, 2) + (unit || ''); fn(); };
+    inp.addEventListener('input', upd);
+    return { inp, upd };
+  }
+  const ang = (y, x) => Math.atan2(y, x) / deg;
+
+  /* ---------- progress + TOC ---------- */
+  const secs = $$('section.chap');
+  const PKEY = 'scholar:progress:hsc/physics/1st-paper/vector';
+  const saved = store.get(PKEY, null);
+  const done = new Set(saved && saved.done ? saved.done : store.get('vec-done', []));
+  const saveProgress = () => store.set(PKEY, { done: Array.from(done), total: secs.length });
+  saveProgress();
+  store.set('scholar:last', { href: '/hsc/physics/1st-paper/vector/', path: 'hsc/physics/1st-paper/vector', title: 'ভেক্টর', sub: 'এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ২', at: Date.now() });
+  const toc = $('#toc'), tocM = $('#tocM');
+  secs.forEach(s => {
+    const li = document.createElement('li');
+    li.innerHTML = '<a href="#' + s.id + '"><span class="n">' + s.dataset.n + '</span><span>' + s.dataset.title + '</span></a>';
+    toc.appendChild(li);
+    const li2 = document.createElement('li');
+    li2.innerHTML = '<a href="#' + s.id + '">' + s.dataset.n + ' · ' + s.dataset.title + '</a>';
+    tocM.appendChild(li2);
+  });
+  function paintProgress() {
+    let n = 0;
+    secs.forEach((s, i) => {
+      const on = done.has(s.id); if (on) n++;
+      const b = $('.done-btn', s);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? '✓ পড়া শেষ' : 'পড়া শেষ';
+      toc.children[i].firstChild.classList.toggle('done', on);
+    });
+    $('#progTxt').textContent = bn(n) + '/' + bn(secs.length) + ' অংশ পড়া শেষ';
+    $('#progBar').style.width = (n / secs.length * 100) + '%';
+  }
+  secs.forEach(s => $('.done-btn', s).addEventListener('click', () => {
+    done.has(s.id) ? done.delete(s.id) : done.add(s.id);
+    saveProgress();
+    paintProgress();
+  }));
+  paintProgress();
+
+  /* ---------- playground ---------- */
+  const pg = { A: { x: 5, y: 2 }, B: { x: 2, y: 4 }, sub: false };
+  const S = 30;
+  const pgSvg = $('#pgSvg');
+  function drawPG() {
+    pgSvg.innerHTML = '';
+    for (let x = -90; x <= 330; x += S) el('line', { x1: x, y1: -240, x2: x, y2: 60, style: 'stroke:var(--grid-strong)', 'stroke-width': x === 0 ? 1.6 : 0.5 }, pgSvg);
+    for (let y = -240; y <= 60; y += S) el('line', { x1: -90, y1: y, x2: 330, y2: y, style: 'stroke:var(--grid-strong)', 'stroke-width': y === 0 ? 1.6 : 0.5 }, pgSvg);
+    text(pgSvg, 318, -6, 'X', '--muted'); text(pgSvg, 6, -228, 'Y', '--muted');
+    const A = pg.A, B0 = pg.B;
+    const B = pg.sub ? { x: -B0.x, y: -B0.y } : B0;
+    const R = { x: A.x + B.x, y: A.y + B.y };
+    const P = v => [v.x * S, -v.y * S];
+    const [ax, ay] = P(A), [bx, by] = P(B), [rx, ry] = P(R), [b0x, b0y] = P(B0);
+    el('polygon', { points: '0,0 ' + ax + ',' + ay + ' ' + rx + ',' + ry + ' ' + bx + ',' + by, style: 'fill:var(--r);fill-opacity:.07;stroke:none' }, pgSvg);
+    el('line', { x1: ax, y1: ay, x2: rx, y2: ry, style: 'stroke:var(--b)', 'stroke-dasharray': '5 4', 'stroke-width': 1.4 }, pgSvg);
+    el('line', { x1: bx, y1: by, x2: rx, y2: ry, style: 'stroke:var(--a)', 'stroke-dasharray': '5 4', 'stroke-width': 1.4 }, pgSvg);
+    if (pg.sub) {
+      arrow(pgSvg, 0, 0, b0x, b0y, '--b', 'hB', { 'stroke-opacity': .35 });
+      arrow(pgSvg, 0, 0, bx, by, '--b', 'hB', { 'stroke-dasharray': '6 4' });
+      text(pgSvg, bx + 6, by + 14, '−B', '--b');
+    }
+    arrow(pgSvg, 0, 0, rx, ry, '--r', 'hR', { 'stroke-width': 3.2 });
+    arrow(pgSvg, 0, 0, ax, ay, '--a', 'hA');
+    if (!pg.sub) arrow(pgSvg, 0, 0, bx, by, '--b', 'hB');
+    text(pgSvg, rx + 8, ry - 6, pg.sub ? 'A−B' : 'A+B', '--r');
+    [['A', ax, ay, '--a'], ['B', b0x, b0y, '--b']].forEach(([k, x, y, c]) => {
+      const g = el('g', { class: 'handle', tabindex: 0, role: 'slider', 'aria-label': 'ভেক্টর ' + k + '-এর মাথা', 'data-k': k }, pgSvg);
+      el('circle', { cx: x, cy: y, r: 16, style: 'fill:var(' + c + ');fill-opacity:.12' }, g);
+      el('circle', { class: 'ring', cx: x, cy: y, r: 7, style: 'fill:var(--paper);stroke:var(' + c + ')', 'stroke-width': 2.5 }, g);
+      text(g, x + 10, y - 10, k, c, { style: 'fill:var(' + c + ');font-size:16px' });
+    });
+    const a = Math.hypot(A.x, A.y), b = Math.hypot(B0.x, B0.y), r = Math.hypot(R.x, R.y);
+    const dot = A.x * B0.x + A.y * B0.y, cross = A.x * B0.y - A.y * B0.x;
+    const cosA = (a && b) ? Math.max(-1, Math.min(1, dot / (a * b))) : 1;
+    const alpha = Math.acos(cosA) / deg;
+    const th = (a && r) ? Math.acos(Math.max(-1, Math.min(1, (A.x * R.x + A.y * R.y) / (a * r)))) / deg : 0;
+    const sg = pg.sub ? -1 : 1;
+    const fr = Math.sqrt(Math.max(0, a * a + b * b + sg * 2 * a * b * cosA));
+    const op = pg.sub ? '−' : '+';
+    readout($('#pgOut'), [
+      ['<span style="color:var(--a)">A</span>', fmt(A.x) + 'î + ' + fmt(A.y) + 'ĵ'],
+      ['<span style="color:var(--b)">B</span>', fmt(B0.x) + 'î + ' + fmt(B0.y) + 'ĵ'],
+      ['|A|, |B|', fmt(a) + ', ' + fmt(b)],
+      ['মধ্যবর্তী কোণ α', fmt(alpha, 1) + '°'],
+      ['<span style="color:var(--r)">|A ' + op + ' B|</span>', fmt(r)],
+      ['A-এর সাথে কোণ θ', fmt(th, 1) + '°'],
+      ['A · B', fmt(dot)],
+      ['A × B', fmt(cross) + ' k̂']
+    ]);
+    let note = '';
+    if (Math.abs(dot) < 1e-9 && a && b) note += 'A · B = 0, তাই ভেক্টর দুটি পরস্পর লম্ব। ';
+    if (Math.abs(cross) < 1e-9 && a && b) note += 'A × B = 0, তাই ভেক্টর দুটি সমান্তরাল। ';
+    $('#pgNote').textContent = note;
+    const steps = [
+      ['উপাংশ দুটি পরস্পর লম্ব, তাই মান পিথাগোরাসে:', '|A| = √(' + p(A.x) + '² + ' + p(A.y) + '²) = ' + fmt(a, 3) + ',   |B| = √(' + p(B0.x) + '² + ' + p(B0.y) + '²) = ' + fmt(b, 3)],
+      [pg.sub ? 'বিয়োগ মানে B-এর বিপরীত ভেক্টর (−B) যোগ; একই অক্ষের উপাংশ বিয়োগ কর:' : 'যোগ করতে একই অক্ষের উপাংশ যোগ কর (î-এর সাথে î, ĵ-এর সাথে ĵ):',
+        'A ' + op + ' B = (' + fmt(A.x) + ' ' + op + ' ' + p(B0.x) + ')î + (' + fmt(A.y) + ' ' + op + ' ' + p(B0.y) + ')ĵ = ' + fmt(R.x) + 'î + ' + p(R.y) + 'ĵ'],
+      ['লব্ধির মান:', '|A ' + op + ' B| = √(' + p(R.x) + '² + ' + p(R.y) + '²) = ' + fmt(r, 3)],
+      ['ডট গুণফল: একই অক্ষের উপাংশ গুণ করে যোগ:', 'A · B = (' + fmt(A.x) + ')(' + fmt(B0.x) + ') + (' + fmt(A.y) + ')(' + fmt(B0.y) + ') = ' + fmt(dot, 3)],
+      ['ডট গুণনের সংজ্ঞা A·B = AB cos α থেকে মধ্যবর্তী কোণ:', 'cos α = ' + fmt(dot, 3) + ' / (' + fmt(a, 3) + ' × ' + fmt(b, 3) + ') = ' + fmt(cosA, 4) + '  ⇒  α = ' + fmt(alpha, 1) + '°'],
+      ['এখন সামান্তরিক সূত্রে মিলিয়ে দেখো (বিয়োগে cos-এর আগে − চিহ্ন):', 'R = √(A² + B² ' + (pg.sub ? '−' : '+') + ' 2AB cos α) = √(' + fmt(a * a, 2) + ' + ' + fmt(b * b, 2) + ' ' + (pg.sub ? '−' : '+') + ' 2×' + fmt(a, 2) + '×' + fmt(b, 2) + '×' + p(cosA, 3) + ') = ' + fmt(fr, 3) + '  ✓ একই ফল'],
+      ['ক্রস গুণফল (দ্বিমাত্রিকে শুধু k̂ উপাংশ থাকে):', 'A × B = (AₓBᵧ − AᵧBₓ)k̂ = (' + fmt(A.x) + '×' + p(B0.y) + ' − ' + fmt(A.y) + '×' + p(B0.x) + ')k̂ = ' + fmt(cross, 3) + 'k̂'],
+      [cross > 1e-9 ? 'ধনাত্মক: A থেকে B-এর দিকে ঘোরা ঘড়ির কাঁটার বিপরীতে, তাই ডানহাতি স্ক্রু নিয়মে গুণফল কাগজ থেকে বাইরের দিকে (⊙)। মান = AB sin α = সামান্তরিকের ক্ষেত্রফল।'
+        : cross < -1e-9 ? 'ঋণাত্মক: A থেকে B-এর দিকে ঘোরা ঘড়ির কাঁটার দিকে, তাই গুণফল কাগজের ভিতরের দিকে (⊗)। মান = AB sin α = সামান্তরিকের ক্ষেত্রফল।'
+        : 'শূন্য: sin α = 0, অর্থাৎ ভেক্টর দুটি একই রেখায়।', '|A × B| = AB sin α = ' + fmt(a, 2) + ' × ' + fmt(b, 2) + ' × ' + fmt(Math.sin(alpha * deg), 4) + ' = ' + fmt(Math.abs(cross), 3)]
+    ];
+    work($('#pgWork'), steps);
+  }
+  let drag = null;
+  function toUnits(e) {
+    const pt = pgSvg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const q = pt.matrixTransform(pgSvg.getScreenCTM().inverse());
+    const snap = v => Math.round(v * 2) / 2;
+    return { x: Math.max(-3, Math.min(11, snap(q.x / S))), y: Math.max(-2, Math.min(8, snap(-q.y / S))) };
+  }
+  pgSvg.addEventListener('pointerdown', e => {
+    const h = e.target.closest('.handle'); if (!h) return;
+    drag = h.dataset.k; pgSvg.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  pgSvg.addEventListener('pointermove', e => {
+    if (!drag) return;
+    pg[drag] = toUnits(e); drawPG();
+  });
+  const endDrag = () => { if (drag) { const k = drag; drag = null; const h = pgSvg.querySelector('.handle[data-k="' + k + '"]'); if (h) h.focus({ preventScroll: true }); } };
+  pgSvg.addEventListener('pointerup', endDrag);
+  pgSvg.addEventListener('pointercancel', endDrag);
+  pgSvg.addEventListener('keydown', e => {
+    const h = e.target.closest('.handle'); if (!h) return;
+    const k = h.dataset.k, v = pg[k];
+    const m = { ArrowLeft: [-0.5, 0], ArrowRight: [0.5, 0], ArrowUp: [0, 0.5], ArrowDown: [0, -0.5] }[e.key];
+    if (!m) return;
+    e.preventDefault();
+    v.x = Math.max(-3, Math.min(11, v.x + m[0])); v.y = Math.max(-2, Math.min(8, v.y + m[1]));
+    drawPG(); pgSvg.querySelector('.handle[data-k="' + k + '"]').focus();
+  });
+  $('#pgAdd').addEventListener('click', () => { pg.sub = false; $('#pgAdd').classList.add('on'); $('#pgSub').classList.remove('on'); drawPG(); });
+  $('#pgSub').addEventListener('click', () => { pg.sub = true; $('#pgSub').classList.add('on'); $('#pgAdd').classList.remove('on'); drawPG(); });
+  drawPG();
+
+  /* ---------- sort game ---------- */
+  const items = [
+    ['সরণ', 'v', 'দিক আছে: কোন দিকে কতটা সরল।'],
+    ['দ্রুতি', 's', 'দ্রুতি শুধু মান; দিকসহ হলে বেগ।'],
+    ['বেগ', 'v', 'দ্রুতি + দিক।'],
+    ['কাজ', 's', 'বল ও সরণের ডট গুণফল W = F·s, আর ডট গুণফল স্কেলার।'],
+    ['ওজন', 'v', 'সবসময় পৃথিবীর কেন্দ্রের দিকে ক্রিয়া করে।'],
+    ['ভর', 's', 'ভরের দিক নেই।'],
+    ['তড়িৎ প্রবাহ', 's', 'মান ও অভিমুখ আছে, কিন্তু ভেক্টর যোগের সূত্র মানে না।'],
+    ['টর্ক', 'v', 'τ = r × F, ক্রস গুণফল, তাই ভেক্টর।'],
+    ['বৈদ্যুতিক বিভব', 's', 'স্কেলার; এর গ্রেডিয়েন্ট থেকে ভেক্টর ক্ষেত্র পাওয়া যায়।'],
+    ['তড়িৎ ক্ষেত্র', 'v', 'প্রতি বিন্দুতে মান ও দিক আছে।'],
+    ['তাপমাত্রা', 's', 'স্কেলার ক্ষেত্রের উদাহরণ।'],
+    ['কৌণিক ভরবেগ', 'v', 'L = r × p, ক্রস গুণফল।']
+  ];
+  const sortBox = $('#sort'); let sOk = 0, sDone = 0;
+  items.forEach(([n, ans, why]) => {
+    const row = document.createElement('div'); row.className = 'sort-row';
+    row.innerHTML = '<span class="nm">' + n + '</span><button class="b" type="button" data-v="s">স্কেলার</button><button class="b" type="button" data-v="v">ভেক্টর</button><span class="fb" hidden></span>';
+    row.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || row.dataset.done) return;
+      row.dataset.done = 1; sDone++;
+      const ok = b.dataset.v === ans; if (ok) sOk++;
+      row.classList.add(ok ? 'ok' : 'no');
+      const fb = $('.fb', row); fb.hidden = false;
+      fb.textContent = (ok ? 'ঠিক। ' : 'ভুল, এটি ' + (ans === 'v' ? 'ভেক্টর' : 'স্কেলার') + '। ') + why;
+      $('#sortScore').textContent = bn(sOk) + '/' + bn(sDone) + ' সঠিক' + (sDone === items.length ? ' · সব শেষ!' : '');
+    });
+    sortBox.appendChild(row);
+  });
+
+  /* ---------- special vector cards ---------- */
+  const V_ = s => '<span class="v">' + s + '</span>';
+  const cards = [
+    ['একক ভেক্টর', 'Unit', 'যে ভেক্টরের মান এক একক। কোনো ভেক্টরকে তার মান দিয়ে ভাগ করলে পাওয়া যায়: â = ' + V_('A') + '/A। মান সবসময় 1।', V_('A') + ' = 4â; ভেক্টর ও তার একক ভেক্টরের মধ্যবর্তী কোণ 0°'],
+    ['সঠিক ভেক্টর', 'Proper', 'যেসব ভেক্টরের মান শূন্য নয়।', ''],
+    ['নাল বা শূন্য ভেক্টর', 'Null', 'যে ভেক্টরের মান শূন্য এবং কোনো নির্দিষ্ট দিক নেই। পাদবিন্দু ও শীর্ষবিন্দু একই। চিহ্ন ' + V_('0') + '।', 'দুই প্রান্তে সমান বলে দড়ি টানলে লব্ধি'],
+    ['সমান ভেক্টর', 'Equal', 'দুটি ভেক্টরের মান ও দিক একই হলে। আদিবিন্দু আলাদা হতে পারে; দিক ও মান ঠিক রেখে যেকোনো জায়গায় সরানো যায়।', ''],
+    ['বিপরীত ভেক্টর', 'Opposite', 'দুটি ভেক্টরের মান সমান কিন্তু অভিমুখ বিপরীত।', V_('AB') + ' ও ' + V_('BA') + ' = −' + V_('AB')],
+    ['অবস্থান ভেক্টর', 'Position', 'প্রসঙ্গ কাঠামোর মূলবিন্দুর সাপেক্ষে কোনো বিন্দুর অবস্থান যে ভেক্টর দিয়ে নির্দেশ করা হয়।', V_('OP') + ' = ' + V_('r') + '; বহু বোর্ডে এসেছে'],
+    ['ব্যাসার্ধ ভেক্টর', 'Radius', 'মূলবিন্দু থেকে কোনো বিন্দুর অবস্থানের দূরত্ব নির্দেশক ভেক্টর: ' + V_('r') + ' = xî + yĵ + zk̂, r = √(x² + y² + z²)।', ''],
+    ['আয়ত একক ভেক্টর', 'Rectangular unit', 'ত্রিমাত্রিক কার্তেসীয় ব্যবস্থায় তিন ধনাত্মক অক্ষ বরাবর একক ভেক্টর î, ĵ, k̂।', ''],
+    ['সরণ ভেক্টর', 'Displacement', 'রৈখিক পথে বা নির্দিষ্ট দিকে কোনো বিন্দুর অতিক্রান্ত দূরত্ব; অবস্থান ভেক্টরের পরিবর্তন: Δ' + V_('r') + ' = ' + V_('r') + '₂ − ' + V_('r') + '₁।', ''],
+    ['সদৃশ ভেক্টর', 'Like', 'সমজাতীয় অসম মানের দুটি ভেক্টর একই দিকে ক্রিয়া করলে।', V_('A') + ' = 2' + V_('B')],
+    ['বিসদৃশ ভেক্টর', 'Unlike', 'সমজাতীয় অসম মানের বিপরীতমুখী ভেক্টর।', 'BB\'22, DiB\'21'],
+    ['বিপ্রতীপ ভেক্টর', 'Reciprocal', 'দুটি সমান্তরাল ভেক্টরের একটির মান অপরটির বিপ্রতীপ।', V_('A') + ' = 5î, ' + V_('B') + ' = (1/5)î'],
+    ['সমরেখ ভেক্টর', 'Collinear', 'দুই বা ততোধিক ভেক্টর একই রেখায় বা সমান্তরালে ক্রিয়া করলে।', ''],
+    ['সমতলীয় ভেক্টর', 'Coplanar', 'দুই বা ততোধিক ভেক্টর একই তলে অবস্থান করলে।', 'শর্ত: ' + V_('A') + ' · (' + V_('B') + ' × ' + V_('C') + ') = 0'],
+    ['ঋণ ভেক্টর ও সমভেক্টর', 'Negative · Equal', 'বিপরীত দিকে ক্রিয়ারত সমমানের দুটি সমজাতীয় ভেক্টর একে অপরের ঋণ ভেক্টর। সমমান ও একই দিক হলে সমভেক্টর।', ''],
+    ['পোলার ভেক্টর', 'Polar', 'ঘূর্ণনের সাথে যুক্ত নয়; তীরচিহ্নযুক্ত সরলরেখা দিয়ে প্রকাশ করা হয়।', 'বল, ভরবেগ, সরণ, বেগ'],
+    ['অক্ষীয় ভেক্টর', 'Axial', 'বস্তুর ঘূর্ণনের সাথে যুক্ত; ঘূর্ণন অক্ষ বরাবর রেখা দিয়ে প্রকাশ, দিক স্ক্রু নিয়মে।', 'কৌণিক বেগ, কৌণিক ত্বরণ, কৌণিক ভরবেগ'],
+    ['সীমাবদ্ধ ভেক্টর', 'Localized', 'যে ভেক্টরের পাদবিন্দু নির্দিষ্ট। অবস্থান ভেক্টর সীমাবদ্ধ, কারণ সবসময় মূলবিন্দু থেকে নিতে হয়।', 'BB\'23, \'17']
+  ];
+  const cardBox = $('#cards');
+  cards.forEach(([n, en, d, eg]) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.innerHTML = '<h5>' + n + '<small>' + en + '</small></h5><p>' + d + (eg ? '<br><span class="eg">' + eg + '</span>' : '') + '</p>';
+    c.addEventListener('click', () => { if (cardBox.classList.contains('quizmode')) c.classList.toggle('shown'); });
+    c.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && cardBox.classList.contains('quizmode')) { e.preventDefault(); c.classList.toggle('shown'); } });
+    cardBox.appendChild(c);
+  });
+  $('#quizToggle').addEventListener('click', e => {
+    const on = cardBox.classList.toggle('quizmode');
+    e.currentTarget.setAttribute('aria-pressed', on);
+    e.currentTarget.textContent = on ? 'সব সংজ্ঞা দেখাও' : 'নিজেকে যাচাই: সংজ্ঞা লুকাও';
+    $$('.card', cardBox).forEach(c => { c.classList.remove('shown'); c.tabIndex = on ? 0 : -1; if (on) c.setAttribute('role', 'button'); else c.removeAttribute('role'); });
+  });
+
+  /* ---------- parallelogram ---------- */
+  const parSvg = $('#parSvg');
+  function drawPar() {
+    const P = +$('#parP').value, Q = +$('#parQ').value, al = +$('#parA').value;
+    const ca = Math.cos(al * deg), sa = Math.sin(al * deg);
+    const R2 = P * P + Q * Q + 2 * P * Q * ca, R = Math.sqrt(Math.max(0, R2));
+    const num = Q * sa, den = P + Q * ca;
+    const th = ang(num, den);
+    const k = 19, ox = al > 100 ? 220 : 60, oy = 225;
+    const px = ox + P * k, py = oy;
+    const qx = ox + Q * k * ca, qy = oy - Q * k * sa;
+    const rx = px + (qx - ox), ry = py + (qy - oy);
+    parSvg.innerHTML = '';
+    el('line', { x1: 0, y1: oy, x2: 420, y2: oy, style: 'stroke:var(--grid-strong)' }, parSvg);
+    el('polygon', { points: [ox, oy, px, py, rx, ry, qx, qy].join(' '), style: 'fill:var(--r);fill-opacity:.07' }, parSvg);
+    el('line', { x1: px, y1: py, x2: rx, y2: ry, style: 'stroke:var(--b)', 'stroke-dasharray': '5 4' }, parSvg);
+    el('line', { x1: qx, y1: qy, x2: rx, y2: ry, style: 'stroke:var(--a)', 'stroke-dasharray': '5 4' }, parSvg);
+    if (al > 0 && al < 180) {
+      el('line', { x1: rx, y1: ry, x2: rx, y2: oy, style: 'stroke:var(--muted)', 'stroke-dasharray': '2 3' }, parSvg);
+      text(parSvg, rx + 4, oy - 4, 'N', '--muted', { style: 'fill:var(--muted);font-size:11px' });
+    }
+    arrow(parSvg, ox, oy, rx, ry, '--r', 'hR', { 'stroke-width': 3.2 });
+    arrow(parSvg, ox, oy, px, py, '--a', 'hA');
+    arrow(parSvg, ox, oy, qx, qy, '--b', 'hB');
+    if (al > 0 && al < 180) {
+      const r0 = 26, ex = ox + r0 * ca, ey = oy - r0 * sa;
+      el('path', { d: 'M ' + (ox + r0) + ' ' + oy + ' A ' + r0 + ' ' + r0 + ' 0 0 0 ' + ex + ' ' + ey, fill: 'none', style: 'stroke:var(--muted)' }, parSvg);
+      text(parSvg, ox + 30 * Math.cos(al / 2 * deg) + 2, oy - 30 * Math.sin(al / 2 * deg), 'α', '--muted');
+    }
+    text(parSvg, px - 6, py + 18, 'P', '--a'); text(parSvg, qx - 16, qy - 6, 'Q', '--b'); text(parSvg, rx + 6, ry - 6, 'R', '--r');
+    readout($('#parOut'), [
+      ['R', fmt(R, 3)],
+      ['θ (P-এর সাথে)', fmt(th, 2) + '°'],
+      ['P + Q (সর্বোচ্চ)', fmt(P + Q, 2)],
+      ['|P − Q| (সর্বনিম্ন)', fmt(Math.abs(P - Q), 2)]
+    ]);
+    let concl = 'R-এর মান সবসময় |P − Q| = ' + fmt(Math.abs(P - Q)) + ' আর P + Q = ' + fmt(P + Q) + '-এর মধ্যে থাকে; এখানে ' + fmt(R, 3) + ', তাই উত্তর যুক্তিসংগত।';
+    if (al === 0) concl = 'α = 0°: cos 0° = 1, তাই R² = (P + Q)², লব্ধি সর্বোচ্চ, আর θ = 0° (দুটি একই দিকে)।';
+    else if (al === 180) concl = 'α = 180°: cos 180° = −1, তাই R² = (P − Q)², লব্ধি সর্বনিম্ন' + (P === Q ? '; P = Q বলে লব্ধি শূন্য।' : ', দিক বড় ভেক্টরের দিকে।');
+    else if (al === 90) concl = 'α = 90°: cos 90° = 0, তাই সূত্রটি পিথাগোরাস R = √(P² + Q²) হয়ে যায়, আর tan θ = Q/P।';
+    else if (al === 120 && P === Q) concl = 'P = Q এবং α = 120°: cos 120° = −½, তাই R² = P² + P² − P² = P², লব্ধি প্রত্যেকটির সমান।';
+    else if (P === Q) concl = 'P = Q বলে tan θ = sin α/(1 + cos α) = tan(α/2), তাই θ = α/2 = ' + fmt(al / 2, 1) + '°: লব্ধি কোণকে সমদ্বিখণ্ডিত করে।';
+    work($('#parWork'), [
+      ['ΔABN থেকে Q-এর অংশ: P-এর দিকে AN = Q cos α, লম্ব দিকে BN = Q sin α। মান বসাও:', 'Q cos α = ' + fmt(Q) + ' × cos ' + al + '° = ' + fmt(Q, 2) + ' × ' + p(ca, 4) + ' = ' + fmt(Q * ca, 3) + ',   Q sin α = ' + fmt(Q, 2) + ' × ' + fmt(sa, 4) + ' = ' + fmt(num, 3)],
+      ['লব্ধির মানের সূত্রে বসাও:', 'R² = ' + fmt(P) + '² + ' + fmt(Q) + '² + 2 × ' + fmt(P) + ' × ' + fmt(Q) + ' × ' + p(ca, 4) + ' = ' + fmt(P * P, 2) + ' + ' + fmt(Q * Q, 2) + ' + ' + p(2 * P * Q * ca, 3) + ' = ' + fmt(R2, 3)],
+      ['বর্গমূল নাও:', 'R = √' + fmt(R2, 3) + ' = ' + fmt(R, 3)],
+      ['দিক: ΔOBN-এ tan θ = BN/ON = Q sin α / (P + Q cos α):', 'tan θ = ' + fmt(num, 3) + ' / (' + fmt(P) + ' + ' + p(Q * ca, 3) + ') = ' + fmt(num, 3) + ' / ' + p(den, 3) + (Math.abs(den) < 1e-9 ? ' → ∞  ⇒  θ = 90°' : ' = ' + fmt(num / den, 4) + '  ⇒  θ = ' + fmt(th, 2) + '°') + (den < -1e-9 ? '  (হর ঋণাত্মক, তাই θ স্থূলকোণ)' : '')],
+      ['যাচাই:', concl]
+    ]);
+  }
+  ['parP', 'parQ'].forEach(id => bindRange(id, '', drawPar).upd());
+  bindRange('parA', '°', drawPar).upd();
+  $$('#par [data-a]').forEach(b => b.addEventListener('click', () => { $('#parA').value = b.dataset.a; $('#parA').dispatchEvent(new Event('input')); }));
+
+  /* ---------- river ---------- */
+  const rvSvg = $('#rvSvg');
+  let boatAnim = null;
+  function rvCalc() {
+    const d = +$('#rvD').value, u = +$('#rvU').value, v = +$('#rvV').value, a = +$('#rvA').value;
+    const vx = u + v * Math.cos(a * deg), vy = v * Math.sin(a * deg);
+    const t = d / vy, drift = vx * t, R = Math.hypot(vx, vy);
+    return { d, u, v, a, vx, vy, t, drift, R, phi: ang(vy, vx) };
+  }
+  function drawRiver(prog) {
+    const c = rvCalc();
+    const top = 40, bot = 210, Ax = 130;
+    const sc = (bot - top) / c.d;
+    const lx = Ax + c.drift * sc;
+    rvSvg.innerHTML = '';
+    el('rect', { x: 0, y: top, width: 400, height: bot - top, style: 'fill:var(--a);fill-opacity:.07' }, rvSvg);
+    el('line', { x1: 0, y1: top, x2: 400, y2: top, style: 'stroke:var(--ink)', 'stroke-width': 2 }, rvSvg);
+    el('line', { x1: 0, y1: bot, x2: 400, y2: bot, style: 'stroke:var(--ink)', 'stroke-width': 2 }, rvSvg);
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) {
+      const x = 20 + i * 100 + (j % 2) * 40, y = top + 30 + j * 50;
+      el('line', { x1: x, y1: y, x2: x + 24, y2: y, style: 'stroke:var(--a);stroke-opacity:.35', 'stroke-width': 1.5, 'marker-end': 'url(#hA)' }, rvSvg);
+    }
+    el('line', { x1: Ax, y1: bot, x2: Ax, y2: top, style: 'stroke:var(--muted)', 'stroke-dasharray': '3 4' }, rvSvg);
+    el('circle', { cx: Ax, cy: top, r: 4, style: 'fill:var(--ink)' }, rvSvg);
+    text(rvSvg, Ax - 4, top - 10, 'B', '--ink');
+    text(rvSvg, Ax - 4, bot + 22, 'A', '--ink');
+    el('line', { x1: Ax, y1: bot, x2: lx, y2: top, style: 'stroke:var(--r)', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }, rvSvg);
+    if (lx >= 0 && lx <= 400) el('circle', { cx: lx, cy: top, r: 4, style: 'fill:var(--r)' }, rvSvg);
+    const k = 5.5;
+    arrow(rvSvg, Ax, bot, Ax + c.u * k, bot, '--a', 'hA');
+    arrow(rvSvg, Ax, bot, Ax + c.v * k * Math.cos(c.a * deg), bot - c.v * k * Math.sin(c.a * deg), '--b', 'hB');
+    arrow(rvSvg, Ax, bot, Ax + c.vx * k, bot - c.vy * k, '--r', 'hR', { 'stroke-width': 3 });
+    text(rvSvg, Ax + c.u * k + 4, bot + 16, 'u', '--a');
+    text(rvSvg, Ax + c.v * k * Math.cos(c.a * deg) - 14, bot - c.v * k * Math.sin(c.a * deg) - 4, 'v', '--b');
+    const pr = prog == null ? 0 : prog;
+    el('ellipse', { cx: Ax + (lx - Ax) * pr, cy: bot + (top - bot) * pr, rx: 9, ry: 5, style: 'fill:var(--ink)' }, rvSvg);
+    readout($('#rvOut'), [
+      ['লব্ধি বেগ R', fmt(c.R) + ' km/h'],
+      ['স্রোতের সাথে R-এর কোণ', fmt(c.phi, 1) + '°'],
+      ['পার হতে সময়', fmt(c.t * 60, 2) + ' min'],
+      ['ভাটিতে সরে যাবে', fmt(c.drift * 1000, 0) + ' m']
+    ]);
+    const ca = Math.cos(c.a * deg), sa = Math.sin(c.a * deg);
+    let land = Math.abs(c.drift) < 0.0005 ? 'ভাটিতে সরণ শূন্য, তাই নৌকা ঠিক B বিন্দুতে পৌঁছাবে।'
+      : c.drift > 0 ? 'ধনাত্মক মানে নৌকা B থেকে ভাটির দিকে ' + fmt(c.drift * 1000, 0) + ' m দূরে পৌঁছাবে।'
+      : 'ঋণাত্মক মানে নৌকা B থেকে উজানের দিকে ' + fmt(-c.drift * 1000, 0) + ' m দূরে পৌঁছাবে।';
+    const steps = [
+      ['নৌকার বেগ v-কে ভাঙো। স্রোতের দিকে v cos α, তার সাথে স্রোত u যোগ হয়:', 'vₓ = u + v cos α = ' + fmt(c.u) + ' + ' + fmt(c.v) + ' × ' + p(ca, 4) + ' = ' + fmt(c.vx, 3) + ' km/h'],
+      ['আড়াআড়ি দিকে শুধু নৌকার উপাংশ (স্রোতের কোনো আড়াআড়ি অংশ নেই):', 'vᵧ = v sin α = ' + fmt(c.v) + ' × ' + fmt(sa, 4) + ' = ' + fmt(c.vy, 3) + ' km/h'],
+      ['দুটি উপাংশ লম্ব, তাই লব্ধি পিথাগোরাসে; দিক tan φ = vᵧ/vₓ:', 'R = √(' + p(c.vx, 3) + '² + ' + fmt(c.vy, 3) + '²) = ' + fmt(c.R, 3) + ' km/h,   φ = ' + fmt(c.phi, 1) + '° (স্রোতের সাথে)'],
+      ['পার হওয়ার সময় শুধু আড়াআড়ি উপাংশের ওপর নির্ভর করে:', 't = l / vᵧ = ' + fmt(c.d) + ' / ' + fmt(c.vy, 3) + ' = ' + fmt(c.t, 4) + ' h = ' + fmt(c.t * 60, 2) + ' min'],
+      ['এই সময়ে স্রোত বরাবর উপাংশ নৌকাকে সরায়: ' + land, 'drift = vₓ × t = ' + p(c.vx, 3) + ' × ' + fmt(c.t, 4) + ' = ' + fmt(c.drift, 4) + ' km = ' + fmt(c.drift * 1000, 0) + ' m']
+    ];
+    if (c.v > c.u) {
+      const am = Math.acos(-c.u / c.v) / deg;
+      steps.push(['ন্যূনতম দূরত্বের শর্ত vₓ = 0, অর্থাৎ cos α = −u/v:', 'cos α = −' + fmt(c.u) + '/' + fmt(c.v) + ' = ' + fmt(-c.u / c.v, 4) + '  ⇒  α = ' + fmt(am, 1) + '°,  তখন t = l/√(v² − u²) = ' + fmt(c.d / Math.sqrt(c.v * c.v - c.u * c.u) * 60, 2) + ' min']);
+    } else {
+      steps.push(['ন্যূনতম দূরত্ব: v ≤ u হওয়ায় cos α = −u/v ≤ −1, যা অসম্ভব। তাই এই স্রোতে সোজা অপর পাড়ে যাওয়া যাবে না।', '']);
+    }
+    steps.push(['ন্যূনতম সময়ের শর্ত sin α = 1, অর্থাৎ α = 90° (সোজা আড়াআড়ি চালাও):', 't = l/v = ' + fmt(c.d) + '/' + fmt(c.v) + ' = ' + fmt(c.d / c.v * 60, 2) + ' min']);
+    work($('#rvWork'), steps);
+  }
+  bindRange('rvD', ' km', () => drawRiver()).upd();
+  ['rvU', 'rvV'].forEach(id => bindRange(id, ' km/h', () => drawRiver()).upd());
+  bindRange('rvA', '°', () => drawRiver()).upd();
+  $('#rvMinT').addEventListener('click', () => { $('#rvA').value = 90; $('#rvA').dispatchEvent(new Event('input')); });
+  $('#rvMinD').addEventListener('click', () => {
+    const u = +$('#rvU').value, v = +$('#rvV').value;
+    if (v <= u) { drawRiver(); return; }
+    $('#rvA').value = (Math.acos(-u / v) / deg).toFixed(1);
+    $('#rvA').dispatchEvent(new Event('input'));
+  });
+  $('#rvGo').addEventListener('click', () => {
+    if (boatAnim) cancelAnimationFrame(boatAnim);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { drawRiver(1); return; }
+    const t0 = performance.now();
+    const step = now => { const q = Math.min(1, (now - t0) / 2200); drawRiver(q); if (q < 1) boatAnim = requestAnimationFrame(step); };
+    boatAnim = requestAnimationFrame(step);
+  });
+
+  /* ---------- rain ---------- */
+  const rnSvg = $('#rnSvg');
+  const drops = Array.from({ length: 26 }, (_, i) => [(i * 73) % 300 + 10, (i * 41) % 150 + 10]);
+  function drawRain() {
+    const u = +$('#rnU').value, v = +$('#rnV').value;
+    const th = Math.atan2(v, u);
+    rnSvg.innerHTML = '';
+    const dx = -Math.sin(th), dy = Math.cos(th);
+    drops.forEach(([x, y]) => el('line', { x1: x, y1: y, x2: x + dx * 16, y2: y + dy * 16, style: 'stroke:var(--a);stroke-opacity:.6', 'stroke-width': 1.6 }, rnSvg));
+    el('line', { x1: 0, y1: 214, x2: 320, y2: 214, style: 'stroke:var(--ink)', 'stroke-width': 2 }, rnSvg);
+    el('circle', { cx: 150, cy: 128, r: 9, style: 'fill:none;stroke:var(--ink)', 'stroke-width': 2.5 }, rnSvg);
+    el('path', { d: 'M150 137 L150 178 M150 178 L138 213 M150 178 L163 213 M150 150 L166 140', style: 'fill:none;stroke:var(--ink)', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, rnSvg);
+    const hx = 166, hy = 140, L = 58;
+    const tx = hx + L * Math.sin(th), ty = hy - L * Math.cos(th);
+    el('line', { x1: hx, y1: hy, x2: tx, y2: ty, style: 'stroke:var(--b)', 'stroke-width': 2.5 }, rnSvg);
+    const w = 46, px = Math.cos(th), py = Math.sin(th);
+    const x1 = tx - w * px, y1 = ty - w * py, x2 = tx + w * px, y2 = ty + w * py;
+    const ctlx = tx + 30 * Math.sin(th), ctly = ty - 30 * Math.cos(th);
+    el('path', { d: 'M' + x1 + ' ' + y1 + ' Q ' + ctlx + ' ' + ctly + ' ' + x2 + ' ' + y2 + ' Z', style: 'fill:var(--b);fill-opacity:.85' }, rnSvg);
+    arrow(rnSvg, 40, 40, 40 + v * 6, 40, '--ink', 'hK');
+    text(rnSvg, 40, 30, 'তোমার গতি', '--muted', { style: 'fill:var(--muted);font-size:11px' });
+    const rel = Math.hypot(u, v);
+    readout($('#rnOut'), [
+      ['আপেক্ষিক বেগ', fmt(rel) + ' (একই একক)'],
+      ['ছাতার কোণ (উল্লম্বের সাথে)', fmt(th / deg, 1) + '°'],
+      ['অনুভূমিকের সাথে', fmt(90 - th / deg, 1) + '°']
+    ]);
+    work($('#rnWork'), [
+      ['তোমার সাপেক্ষে বৃষ্টির বেগ = বৃষ্টির বেগ + তোমার বেগের বিপরীত ভেক্টর। তাই বৃষ্টি নিচের দিকে u আর পেছনের দিকে v বেগ পায়:', 'v_RM = v_R + (−v_M)'],
+      ['এই দুটি অংশ পরস্পর লম্ব, তাই মান পিথাগোরাসে:', '|v_RM| = √(u² + v²) = √(' + fmt(u) + '² + ' + fmt(v) + '²) = √' + fmt(u * u + v * v, 2) + ' = ' + fmt(rel, 3)],
+      ['উল্লম্বের সাথে কোণ: বিপরীত বাহু (অনুভূমিক v) ÷ সংলগ্ন বাহু (উল্লম্ব u):', 'tan θ = v/u = ' + fmt(v) + '/' + fmt(u) + ' = ' + fmt(v / u, 4) + '  ⇒  θ = tan⁻¹(' + fmt(v / u, 4) + ') = ' + fmt(th / deg, 2) + '°'],
+      [v === 0 ? 'তুমি দাঁড়িয়ে থাকলে বৃষ্টি খাড়া পড়ে, ছাতা সোজা ধরলেই হবে।' : 'বৃষ্টি সামনে থেকে এই কোণে আসছে, তাই ছাতা উল্লম্বের সাথে সামনের দিকে ' + fmt(th / deg, 1) + '° হেলিয়ে ধরো। দ্রুত হাঁটলে v বাড়ে, tan θ বাড়ে, ছাতা আরও হেলাতে হয়।', '']
+    ]);
+  }
+  bindRange('rnU', '', drawRain).upd();
+  bindRange('rnV', '', drawRain).upd();
+
+  /* ---------- roller ---------- */
+  const rlSvg = $('#rlSvg'); let push = true;
+  function drawRoller() {
+    const F = +$('#rlF').value, t = +$('#rlT').value, W = +$('#rlW').value;
+    const ct = Math.cos(t * deg), st = Math.sin(t * deg);
+    const fx = F * ct, fy = F * st;
+    const eff = push ? W + fy : W - fy;
+    const effOther = push ? W - fy : W + fy;
+    rlSvg.innerHTML = '';
+    el('line', { x1: 0, y1: 190, x2: 340, y2: 190, style: 'stroke:var(--ink)', 'stroke-width': 2 }, rlSvg);
+    for (let x = 0; x < 340; x += 14) el('line', { x1: x, y1: 190, x2: x - 8, y2: 200, style: 'stroke:var(--muted)' }, rlSvg);
+    const cx = 170, cy = 158, r = 32, L = 120;
+    el('circle', { cx, cy, r, style: 'fill:var(--chip);stroke:var(--ink)', 'stroke-width': 2 }, rlSvg);
+    const hx = push ? cx - L * ct : cx + L * ct, hy = cy - L * st;
+    el('line', { x1: cx, y1: cy, x2: hx, y2: hy, style: 'stroke:var(--ink)', 'stroke-width': 3, 'stroke-linecap': 'round' }, rlSvg);
+    const s = 0.25;
+    const ex = cx + fx * s, ey = push ? cy + fy * s : cy - fy * s;
+    if (F > 0) {
+      arrow(rlSvg, cx, cy, ex, ey, '--b', 'hB', { 'stroke-width': 3 });
+      arrow(rlSvg, cx, cy, ex, cy, '--a', 'hA', { 'stroke-dasharray': '5 3' });
+      arrow(rlSvg, cx, cy, cx, ey, '--c', 'hC', { 'stroke-dasharray': '5 3' });
+      text(rlSvg, ex + 4, ey + (push ? 12 : -4), 'F', '--b');
+      text(rlSvg, ex + 4, cy - 4, 'F cos θ', '--a');
+      text(rlSvg, cx + 6, ey + (push ? 14 : -4), 'F sin θ', '--c');
+    }
+    arrow(rlSvg, cx - 10, cy, cx - 10, cy + 30, '--muted', 'hK');
+    text(rlSvg, cx - 30, cy + 24, 'W', '--muted');
+    readout($('#rlOut'), [
+      ['সামনে টানে (F cos θ)', fmt(fx, 1) + ' N'],
+      ['উল্লম্ব উপাংশ (F sin θ)', fmt(fy, 1) + ' N ' + (push ? '↓' : '↑')],
+      ['কার্যকর ওজন N', fmt(eff, 1) + ' N'],
+      ['ঘর্ষণ (μ = 0.2 ধরে)', fmt(0.2 * Math.max(0, eff), 1) + ' N']
+    ]);
+    work($('#rlWork'), [
+      ['হাতল বরাবর F বলকে অনুভূমিক ও উল্লম্ব উপাংশে ভাঙো (θ অনুভূমিকের সাথে, তাই অনুভূমিকে cos):', 'F cos θ = ' + fmt(F) + ' × ' + fmt(ct, 4) + ' = ' + fmt(fx, 2) + ' N,   F sin θ = ' + fmt(F) + ' × ' + fmt(st, 4) + ' = ' + fmt(fy, 2) + ' N'],
+      ['F cos θ রোলারকে সামনে নেয়, দুই ক্ষেত্রেই একই।', ''],
+      [push ? 'ঠেলার সময় হাতল পেছনে-ওপরে, বল নিচের দিকে তির্যক। তাই F sin θ নিচে চাপ দেয় এবং ওজনের সাথে যোগ হয়:' : 'টানার সময় হাতল সামনে-ওপরে, বল ওপরের দিকে তির্যক। তাই F sin θ রোলারকে ওপরে তোলে এবং ওজন থেকে বিয়োগ হয়:',
+        'N = W ' + (push ? '+' : '−') + ' F sin θ = ' + fmt(W) + ' ' + (push ? '+' : '−') + ' ' + fmt(fy, 2) + ' = ' + fmt(eff, 2) + ' N'],
+      ['ঘর্ষণ বল মাটির ওপর খাড়া চাপের সমানুপাতিক: f = μN। ধরো μ = 0.2:', 'f = 0.2 × ' + fmt(Math.max(0, eff), 2) + ' = ' + fmt(0.2 * Math.max(0, eff), 2) + ' N   (' + (push ? 'টানলে' : 'ঠেললে') + ' হতো 0.2 × ' + fmt(Math.max(0, effOther), 2) + ' = ' + fmt(0.2 * Math.max(0, effOther), 2) + ' N)'],
+      ['তুলনা: একই F ও θ-তে টানলে খাড়া চাপ ' + fmt(2 * fy, 1) + ' N কম হয়, তাই ঘর্ষণ কম এবং টানা সহজ।' + (!push && eff < 0 ? ' এখানে F sin θ > W, তাই রোলার মাটি থেকে উঠে যাবে।' : ''), '']
+    ]);
+  }
+  bindRange('rlF', ' N', drawRoller).upd();
+  bindRange('rlT', '°', drawRoller).upd();
+  bindRange('rlW', ' N', drawRoller).upd();
+  $('#rlPush').addEventListener('click', () => { push = true; $('#rlPush').classList.add('on'); $('#rlPull').classList.remove('on'); drawRoller(); });
+  $('#rlPull').addEventListener('click', () => { push = false; $('#rlPull').classList.add('on'); $('#rlPush').classList.remove('on'); drawRoller(); });
+
+  /* ---------- calculator ---------- */
+  const calcIn = $('#calcIn');
+  const defaults = { A: [2, 3, -4], B: [1, -2, 3], C: [1, 1, 1] };
+  let html = '<span></span><span class="hd">x (î)</span><span class="hd">y (ĵ)</span><span class="hd">z (k̂)</span>';
+  ['A', 'B', 'C'].forEach(n => {
+    const col = n === 'A' ? '--a' : n === 'B' ? '--b' : '--c';
+    html += '<span class="nm" style="color:var(' + col + ')">' + n + '</span>';
+    ['x', 'y', 'z'].forEach((c, i) => {
+      html += '<input type="number" step="any" id="c' + n + c + '" aria-label="' + n + ' ভেক্টরের ' + c + ' উপাংশ" value="' + defaults[n][i] + '">';
+    });
+  });
+  calcIn.innerHTML = html;
+  const V = n => ['x', 'y', 'z'].map(c => { const v = parseFloat($('#c' + n + c).value); return isFinite(v) ? v : 0; });
+  const add = (a, b) => a.map((x, i) => x + b[i]);
+  const subv = (a, b) => a.map((x, i) => x - b[i]);
+  const dotp = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const mag = a => Math.hypot(a[0], a[1], a[2]);
+  function vs(a) {
+    const u = ['î', 'ĵ', 'k̂']; let s = '';
+    a.forEach((x, i) => {
+      if (Math.abs(x) < 1e-9) return;
+      const ab = Math.abs(x), co = Math.abs(ab - 1) < 1e-9 ? '' : fmt(ab, 3);
+      s += (s ? (x < 0 ? ' − ' : ' + ') : (x < 0 ? '−' : '')) + co + u[i];
+    });
+    return s || '0';
+  }
+  function crossSteps(nm, a, b) {
+    const X = crs(a, b);
+    return [
+      ['নির্ণায়কের î অংশ: ' + nm + '-এর y, z কলাম থেকে আড়াআড়ি গুণফলের বিয়োগ:', 'î[(' + fmt(a[1]) + ')(' + fmt(b[2]) + ') − (' + fmt(a[2]) + ')(' + fmt(b[1]) + ')] = î(' + fmt(a[1] * b[2]) + ' − ' + p(a[2] * b[1]) + ') = ' + fmt(X[0], 3) + 'î'],
+      ['ĵ অংশ: x, z কলাম থেকে; সামনে বিয়োগ চিহ্ন মনে রাখো:', '−ĵ[(' + fmt(a[0]) + ')(' + fmt(b[2]) + ') − (' + fmt(a[2]) + ')(' + fmt(b[0]) + ')] = −ĵ(' + fmt(a[0] * b[2] - a[2] * b[0], 3) + ') = ' + fmt(X[1], 3) + 'ĵ'],
+      ['k̂ অংশ: x, y কলাম থেকে:', 'k̂[(' + fmt(a[0]) + ')(' + fmt(b[1]) + ') − (' + fmt(a[1]) + ')(' + fmt(b[0]) + ')] = ' + fmt(X[2], 3) + 'k̂']
+    ];
+  }
+  function calc() {
+    const A = V('A'), B = V('B'), C = V('C');
+    const a = mag(A), b = mag(B), d = dotp(A, B), X = crs(A, B), x = mag(X), BC = crs(B, C), tr = dotp(A, BC);
+    const cosT = a && b ? Math.max(-1, Math.min(1, d / (a * b))) : NaN;
+    const angT = Math.acos(cosT) / deg;
+    const rows = [
+      ['|A|, |B|', fmt(a, 3) + ', ' + fmt(b, 3)],
+      ['A + B', vs(add(A, B)) + '  (মান ' + fmt(mag(add(A, B)), 3) + ')'],
+      ['A − B', vs(subv(A, B)) + '  (মান ' + fmt(mag(subv(A, B)), 3) + ')'],
+      ['â', a ? '(' + vs(A) + ') / ' + fmt(a, 3) : '—'],
+      ['A · B', fmt(d, 3)],
+      ['কোণ θ', isFinite(angT) ? fmt(angT, 2) + '°' : '—'],
+      ['A-এর দিকে B-এর অভিক্ষেপ', a ? fmt(d / a, 3) : '—'],
+      ['A × B', vs(X)],
+      ['|A × B| = সামান্তরিক', fmt(x, 3)],
+      ['ত্রিভুজের ক্ষেত্রফল', fmt(x / 2, 3)],
+      ['লম্ব একক ভেক্টর', x > 1e-9 ? '(' + vs(X) + ') / ' + fmt(x, 3) : '—'],
+      ['A · (B × C)', fmt(tr, 3)]
+    ];
+    $('#calcOut').innerHTML = '<tr><th>রাশি</th><th>ফল</th></tr>' + rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>').join('');
+    const pills = [
+      [Math.abs(d) < 1e-9 && a && b, 'A ⊥ B (A·B = 0)'],
+      [x < 1e-9 && a && b, 'A ∥ B (A × B = 0)'],
+      [Math.abs(tr) < 1e-9, 'A, B, C সমতলীয়'],
+      [Math.abs(Math.abs(d) - x) < 1e-9 && a && b, '|A·B| = |A×B| (θ = 45° বা 135°)']
+    ];
+    $('#calcPills').innerHTML = pills.map(q => '<span class="pill' + (q[0] ? ' yes' : '') + '">' + (q[0] ? '✓ ' : '✗ ') + q[1] + '</span>').join('');
+    const sq = v => '(' + fmt(v[0]) + ')² + (' + fmt(v[1]) + ')² + (' + fmt(v[2]) + ')²';
+    const steps = [
+      ['মান: তিনটি উপাংশ পরস্পর লম্ব, তাই ত্রিমাত্রিক পিথাগোরাস |A| = √(Aₓ² + Aᵧ² + A_z²):', '|A| = √[' + sq(A) + '] = √' + fmt(a * a, 3) + ' = ' + fmt(a, 3) + ',   |B| = √' + fmt(b * b, 3) + ' = ' + fmt(b, 3)],
+      ['যোগ ও বিয়োগ: একই একক ভেক্টরের সহগ যোগ/বিয়োগ:', 'A + B = (' + fmt(A[0]) + ' + ' + p(B[0]) + ')î + (' + fmt(A[1]) + ' + ' + p(B[1]) + ')ĵ + (' + fmt(A[2]) + ' + ' + p(B[2]) + ')k̂ = ' + vs(add(A, B)) + ';   A − B = ' + vs(subv(A, B))],
+      ['ডট গুণন: î·î = 1 কিন্তু î·ĵ = 0, তাই শুধু একই অক্ষের উপাংশের গুণফল যোগ হয়:', 'A · B = (' + fmt(A[0]) + ')(' + fmt(B[0]) + ') + (' + fmt(A[1]) + ')(' + fmt(B[1]) + ') + (' + fmt(A[2]) + ')(' + fmt(B[2]) + ') = ' + fmt(A[0] * B[0]) + ' + ' + p(A[1] * B[1]) + ' + ' + p(A[2] * B[2]) + ' = ' + fmt(d, 3)],
+      ['কোণ: A·B = AB cos θ থেকে cos θ = A·B / (AB):', a && b ? 'cos θ = ' + fmt(d, 3) + ' / (' + fmt(a, 3) + ' × ' + fmt(b, 3) + ') = ' + fmt(cosT, 4) + '  ⇒  θ = ' + fmt(angT, 2) + '°' + (Math.abs(d) < 1e-9 ? '  (A·B = 0, তাই লম্ব)' : d < 0 ? '  (A·B ঋণাত্মক, তাই স্থূলকোণ)' : '') : 'শূন্য ভেক্টরের সাথে কোণ নির্ধারিত নয়'],
+      ['A-এর দিকে B-এর অভিক্ষেপ: B cos θ = A·B / |A| (যার ওপর অভিক্ষেপ, তার মান দিয়ে ভাগ):', a ? fmt(d, 3) + ' / ' + fmt(a, 3) + ' = ' + fmt(d / a, 3) : '—']
+    ].concat(crossSteps('A ও B', A, B)).concat([
+      ['A × B = ' + vs(X) + '। এর মান সামান্তরিকের ক্ষেত্রফল, অর্ধেক ত্রিভুজের ক্ষেত্রফল:', '|A × B| = √[' + sq(X) + '] = ' + fmt(x, 3) + ',   ত্রিভুজ = ' + fmt(x, 3) + ' / 2 = ' + fmt(x / 2, 3)],
+      ['যাচাই: (A·B)² + |A×B|² = A²B² হওয়া উচিত:', fmt(d * d, 3) + ' + ' + fmt(x * x, 3) + ' = ' + fmt(d * d + x * x, 3) + ',   A²B² = ' + fmt(a * a * b * b, 3) + (Math.abs(d * d + x * x - a * a * b * b) < 1e-6 ? '  ✓' : '')],
+      ['সমতলীয়তা: আগে B × C (এটা B ও C-এর তলের লম্ব), তারপর A-এর সাথে ডট:', 'B × C = ' + vs(BC) + ',   A · (B × C) = (' + fmt(A[0]) + ')(' + fmt(BC[0]) + ') + (' + fmt(A[1]) + ')(' + fmt(BC[1]) + ') + (' + fmt(A[2]) + ')(' + fmt(BC[2]) + ') = ' + fmt(tr, 3) + (Math.abs(tr) < 1e-9 ? '  ⇒ শূন্য, তাই A, B, C সমতলীয়' : '  ⇒ শূন্য নয়, তাই সমতলীয় নয়')]
+    ]);
+    work($('#calcWork'), steps);
+  }
+  calcIn.addEventListener('input', calc);
+  calc();
+
+  /* ---------- motion plot ---------- */
+  const moSvg = $('#moSvg');
+  function drawMotion() {
+    const a = +$('#moA').value, b = +$('#moB').value, c = +$('#moC').value, T = +$('#moT').value;
+    const X = t => a * t * t + b * t + c, Vv = t => 2 * a * t + b, Aa = () => 2 * a;
+    const ts = Array.from({ length: 81 }, (_, i) => i * 2 / 80);
+    let lo = Infinity, hi = -Infinity;
+    ts.forEach(t => [X(t), Vv(t), Aa()].forEach(y => { lo = Math.min(lo, y); hi = Math.max(hi, y); }));
+    lo = Math.min(lo, 0); hi = Math.max(hi, 0);
+    if (hi - lo < 1) { hi += 1; lo -= 1; }
+    const L = 40, Rr = 390, Tp = 14, Bt = 214;
+    const sx = t => L + (Rr - L) * t / 2, sy = y => Bt - (Bt - Tp) * (y - lo) / (hi - lo);
+    moSvg.innerHTML = '';
+    for (let t = 0; t <= 2; t += 0.5) {
+      el('line', { x1: sx(t), y1: Tp, x2: sx(t), y2: Bt, style: 'stroke:var(--grid-strong)', 'stroke-width': .6 }, moSvg);
+      text(moSvg, sx(t) - 8, Bt + 16, fmt(t, 1) + 's', '--muted', { style: 'fill:var(--muted);font-size:11px' });
+    }
+    el('line', { x1: L, y1: sy(0), x2: Rr, y2: sy(0), style: 'stroke:var(--muted)', 'stroke-width': 1 }, moSvg);
+    [hi, lo].forEach(v => text(moSvg, 2, sy(v) + 4, fmt(v, 0), '--muted', { style: 'fill:var(--muted);font-size:11px' }));
+    const path = f => ts.map((t, i) => (i ? 'L' : 'M') + sx(t).toFixed(1) + ' ' + sy(f(t)).toFixed(1)).join(' ');
+    el('path', { d: path(X), fill: 'none', style: 'stroke:var(--a)', 'stroke-width': 2.4 }, moSvg);
+    el('path', { d: path(Vv), fill: 'none', style: 'stroke:var(--b)', 'stroke-width': 2.4 }, moSvg);
+    el('path', { d: path(Aa), fill: 'none', style: 'stroke:var(--r)', 'stroke-width': 2.4 }, moSvg);
+    el('line', { x1: sx(T), y1: Tp, x2: sx(T), y2: Bt, style: 'stroke:var(--ink)', 'stroke-dasharray': '4 3' }, moSvg);
+    [[X, '--a'], [Vv, '--b'], [Aa, '--r']].forEach(([f, col]) => el('circle', { cx: sx(T), cy: sy(f(T)), r: 4.5, style: 'fill:var(' + col + ')' }, moSvg));
+    readout($('#moOut'), [
+      ['x(' + fmt(T) + ')', fmt(X(T), 2)],
+      ['v(' + fmt(T) + ')', fmt(Vv(T), 2)],
+      ['a', fmt(Aa(), 2)]
+    ]);
+    const xs = fmt(a) + 't² + ' + p(b) + 't + ' + fmt(c);
+    const vz = Vv(T);
+    work($('#moWork'), [
+      ['অবস্থানের সমীকরণ:', 'x(t) = ' + xs],
+      ['বেগ = অবস্থানের অন্তরজ। ঘাত নিয়মে প্রতিটি পদ: t² → 2t, t → 1, ধ্রুবক → 0:', 'v = dx/dt = ' + fmt(a) + '×2t + ' + p(b) + '×1 + 0 = ' + fmt(2 * a) + 't + ' + p(b)],
+      ['ত্বরণ = বেগের অন্তরজ। আবার একই নিয়ম:', 'a = dv/dt = ' + fmt(2 * a) + ' × 1 + 0 = ' + fmt(2 * a) + '   (ধ্রুব, তাই লেখচিত্রে সরলরেখা)'],
+      ['t = ' + fmt(T) + ' s বসাও:', 'x = ' + fmt(a) + '×' + fmt(T) + '² + ' + p(b) + '×' + fmt(T) + ' + ' + fmt(c) + ' = ' + fmt(X(T), 3) + ',   v = ' + fmt(2 * a) + '×' + fmt(T) + ' + ' + p(b) + ' = ' + fmt(vz, 3)],
+      [Math.abs(vz) < 1e-9 ? 'এই মুহূর্তে v = 0: বস্তু থেমে দিক বদলাচ্ছে, তাই x লেখচিত্রের এই বিন্দুতে ঢাল শূন্য (চূড়া বা খাদ)।'
+        : vz > 0 ? 'v ধনাত্মক: x বাড়ছে, তাই x লেখচিত্রের ঢাল ধনাত্মক।' : 'v ঋণাত্মক: x কমছে, তাই x লেখচিত্রের ঢাল ঋণাত্মক।', '']
+    ]);
+  }
+  ['moA', 'moB', 'moC'].forEach(id => bindRange(id, '', drawMotion).upd());
+  bindRange('moT', ' s', drawMotion).upd();
+
+  /* ---------- field canvas ---------- */
+  const cv = $('#fdCv'); let mode = 'src';
+  const fieldInfo = {
+    src: { F: 'F = xî + yĵ', Fx: 'x', Fy: 'y', dFx: '∂(x)/∂x = 1', dFy: '∂(y)/∂y = 1', div: '1 + 1 = 2', cFy: '∂(y)/∂x = 0', cFx: '∂(x)/∂y = 0', curl: '0 − 0 = 0',
+      note: 'ধনাত্মক ডাইভারজেন্স: বিন্দু থেকে ফ্লাক্স বেরিয়ে যাচ্ছে (উৎস)। ত্রিমাত্রিক <span class="v">r</span> = xî + yĵ + zk̂-এর জন্য ∇·<span class="v">r</span> = 3।' },
+    snk: { F: 'F = −xî − yĵ', Fx: '−x', Fy: '−y', dFx: '∂(−x)/∂x = −1', dFy: '∂(−y)/∂y = −1', div: '−1 − 1 = −2', cFy: '∂(−y)/∂x = 0', cFx: '∂(−x)/∂y = 0', curl: '0 − 0 = 0',
+      note: 'ঋণাত্মক ডাইভারজেন্স: ফ্লাক্স বিন্দুর দিকে ঢুকছে (শোষক), ঘনত্ব বাড়ে।' },
+    uni: { F: 'F = 1î + 0ĵ', Fx: '1', Fy: '0', dFx: '∂(1)/∂x = 0', dFy: '∂(0)/∂y = 0', div: '0 + 0 = 0', cFy: '∂(0)/∂x = 0', cFx: '∂(1)/∂y = 0', curl: '0 − 0 = 0',
+      note: 'আগত ও নির্গত ফ্লাক্স সমান: সলিনয়ডাল (∇·F = 0) এবং অঘূর্ণনশীল (∇×F = 0)।' },
+    rot: { F: 'F = −yî + xĵ', Fx: '−y', Fy: 'x', dFx: '∂(−y)/∂x = 0', dFy: '∂(x)/∂y = 0', div: '0 + 0 = 0', cFy: '∂(x)/∂x = 1', cFx: '∂(−y)/∂y = −1', curl: '1 − (−1) = 2',
+      note: 'ক্ষেত্র ঘুরছে: কার্ল 2k̂ (শূন্য নয়), তাই ঘূর্ণনশীল ও অসংরক্ষণশীল। ডাইভারজেন্স শূন্য, তাই সলিনয়ডালও। (এটা ω = 1 কৌণিক বেগের ঘূর্ণন; কার্ল = 2ω।)' }
+  };
+  function drawField() {
+    const dpr = window.devicePixelRatio || 1, size = 320;
+    cv.width = size * dpr; cv.height = size * dpr;
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const cs = getComputedStyle(document.documentElement);
+    const col = cs.getPropertyValue('--a').trim() || '#2459d6', ink = cs.getPropertyValue('--muted').trim() || '#56637d';
+    g.clearRect(0, 0, size, size);
+    g.strokeStyle = ink; g.globalAlpha = .4; g.beginPath(); g.moveTo(size / 2, 0); g.lineTo(size / 2, size); g.moveTo(0, size / 2); g.lineTo(size, size / 2); g.stroke(); g.globalAlpha = 1;
+    const n = 9, step = size / (n + 1);
+    for (let i = 1; i <= n; i++) for (let j = 1; j <= n; j++) {
+      const x = (i - (n + 1) / 2) / ((n - 1) / 2), y = -((j - (n + 1) / 2) / ((n - 1) / 2));
+      const f = mode === 'src' ? [x, y] : mode === 'snk' ? [-x, -y] : mode === 'uni' ? [1, 0] : [-y, x];
+      const m = Math.hypot(f[0], f[1]); if (m < 1e-6) continue;
+      const len = Math.min(1, m) * step * .8;
+      const ux = f[0] / m, uy = -f[1] / m;
+      const cx = i * step, cy = j * step;
+      const x1 = cx - ux * len / 2, y1 = cy - uy * len / 2, x2 = cx + ux * len / 2, y2 = cy + uy * len / 2;
+      g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 1.8;
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+      const h = 6, an = Math.atan2(uy, ux);
+      g.beginPath(); g.moveTo(x2, y2);
+      g.lineTo(x2 - h * Math.cos(an - .45), y2 - h * Math.sin(an - .45));
+      g.lineTo(x2 - h * Math.cos(an + .45), y2 - h * Math.sin(an + .45)); g.closePath(); g.fill();
+    }
+    const f = fieldInfo[mode];
+    readout($('#fdOut'), [['ক্ষেত্র', f.F], ['∇ · F', f.div.split('= ').pop()], ['∇ × F', f.curl.split('= ').pop() + ' k̂']]);
+    $('#fdNote').innerHTML = f.note;
+    work($('#fdWork'), [
+      ['উপাংশ চিহ্নিত কর:', 'Fₓ = ' + f.Fx + ',   Fᵧ = ' + f.Fy],
+      ['ডাইভারজেন্স: Fₓ-কে x দিয়ে, Fᵧ-কে y দিয়ে আংশিক অন্তরীকরণ করে যোগ (অন্য চলককে ধ্রুবক ধর):', f.dFx + ',   ' + f.dFy + '   ⇒   ∇·F = ' + f.div],
+      ['কার্লের k̂ উপাংশ: Fᵧ-কে x দিয়ে অন্তরীকরণ বিয়োগ Fₓ-কে y দিয়ে অন্তরীকরণ:', f.cFy + ',   ' + f.cFx + '   ⇒   (∇×F)_z = ' + f.curl],
+      ['সিদ্ধান্ত: ' + f.note.replace(/<[^>]+>/g, ''), '']
+    ]);
+  }
+  $$('#fd [data-f]').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.f; $$('#fd [data-f]').forEach(x => x.classList.toggle('on', x === b)); drawField();
+  }));
+  drawField();
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawField); } catch (e) {}
+  new MutationObserver(drawField).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  /* ---------- formula search ---------- */
+  $('#fq').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase(); let shown = 0;
+    $$('#flist .fitem').forEach(f => { const ok = !q || f.textContent.toLowerCase().includes(q); f.hidden = !ok; if (ok) shown++; });
+    $('#fnone').hidden = shown > 0;
+  });
+
+  /* ---------- MCQ ---------- */
+  const R = String.raw;
+  const Q = [
+    [R`কোন দুটি ভেক্টর রাশি?`, ['গতিশক্তি, বেগ', 'তড়িৎ বিভব, ত্বরণ', 'কেন্দ্রমুখী ত্বরণ, তাপমাত্রা', 'তড়িৎ ক্ষেত্র, বল'], 3, 'যার দিক আছে সেটাই ভেক্টর। গতিশক্তি, বিভব, তাপমাত্রার দিক নেই, তাই স্কেলার; তড়িৎ ক্ষেত্র ও বল দুটোরই দিক আছে।'],
+    [R`দুটি সমান মানের ভেক্টরের লব্ধি যেকোনো একটির সমান হলে মধ্যবর্তী কোণ কত?`, ['0°', '180°', '90°', '120°'], 3, R`সূত্র \(R^2=P^2+Q^2+2PQ\cos\theta\)। P = Q = R = a বসাও: \(a^2=2a^2+2a^2\cos\theta\Rightarrow\cos\theta=-\tfrac12\Rightarrow\theta=120^\circ\)।`],
+    [R`\(\vec A\cdot\vec B=0\) (A ≠ 0, B ≠ 0) হলে ভেক্টর দুটি—`, ['সমান্তরাল', 'পরস্পর লম্ব', 'বিপরীতমুখী', 'সমান'], 1, R`\(\vec A\cdot\vec B=AB\cos\theta=0\)। A, B শূন্য নয়, তাই \(\cos\theta=0\Rightarrow\theta=90^\circ\)।`],
+    [R`\(\vec A\times\vec B=\vec 0\) হলে ভেক্টর দুটি—`, ['পরস্পর লম্ব', 'সমতলীয় নয়', 'সমান্তরাল', '45° কোণে'], 2, R`\(|\vec A\times\vec B|=AB\sin\theta=0\Rightarrow\sin\theta=0\Rightarrow\theta=0^\circ\) বা \(180^\circ\), অর্থাৎ সমান্তরাল।`],
+    [R`\(\hat j\times(\hat j\times\hat k)\)-এর মান কত?`, [R`\(\hat i\)`, R`\(-\hat k\)`, R`\(\hat k\)`, '0'], 1, R`ভেতরেরটা আগে: চক্রে ĵ → k̂ → î, তাই \(\hat j\times\hat k=\hat i\)। তারপর \(\hat j\times\hat i\): চক্রের উল্টো দিক, তাই \(-\hat k\)।`],
+    [R`\(\hat i\times(\hat j\times\hat k)\)-এর মান কত?`, ['0', R`\(\hat i\)`, R`\(-\hat j\)`, '1'], 0, R`\(\hat j\times\hat k=\hat i\), তারপর \(\hat i\times\hat i=(1)(1)\sin0^\circ=0\)।`],
+    [R`\(|\vec A\cdot\vec B|=|\vec A\times\vec B|\) হলে মধ্যবর্তী কোণ কত?`, ['0°', '30°', '45°', '90°'], 2, R`\(AB\cos\theta=AB\sin\theta\Rightarrow\tan\theta=1\Rightarrow\theta=45^\circ\)।`],
+    [R`\(\vec A=5\hat i\) এবং \(\vec B=\tfrac15\hat i\) হলে ভেক্টর দুটি—`, ['বিপ্রতীপ', 'বিপরীত', 'সমান', 'নাল'], 0, 'দুটিই î-এর দিকে (সমান্তরাল), আর মান 5 ও 1/5 পরস্পরের বিপ্রতীপ।'],
+    [R`\(\hat i+\hat j+\hat k\) ভেক্টরের মান কত?`, ['1', '3', R`\(\sqrt3\)`, R`\(\sqrt2\)`], 2, R`\(|\vec A|=\sqrt{A_x^2+A_y^2+A_z^2}=\sqrt{1+1+1}=\sqrt3\)। (3 নয়: মান মানে বর্গের যোগফলের বর্গমূল।)`],
+    [R`\(\vec r=x\hat i+y\hat j+z\hat k\) হলে \(\vec\nabla\cdot\vec r\)-এর মান কত?`, ['0', '1', '3', R`\(\vec r\)`], 2, R`\(\vec\nabla\cdot\vec r=\frac{\partial x}{\partial x}+\frac{\partial y}{\partial y}+\frac{\partial z}{\partial z}=1+1+1=3\)।`],
+    [R`\(\vec\nabla\cdot\vec V=0\) হলে ক্ষেত্রটিকে বলে—`, ['অঘূর্ণনশীল', 'সলিনয়ডাল', 'সংরক্ষণশীল', 'স্কেলার ক্ষেত্র'], 1, 'ডাইভারজেন্স শূন্য মানে আগত ও নির্গত ফ্লাক্স সমান; এমন ক্ষেত্রকে সলিনয়ডাল বলে। (কার্ল শূন্য হলে অঘূর্ণনশীল।)'],
+    [R`\(\vec\nabla\times\vec F=0\) হলে \(\vec F\)—`, ['সলিনয়ডাল', 'ঘূর্ণনশীল', 'অঘূর্ণনশীল ও সংরক্ষণশীল', 'স্কেলার'], 2, 'কার্ল ঘূর্ণন মাপে; কার্ল শূন্য মানে ঘূর্ণন নেই, ক্ষেত্রটি অঘূর্ণনশীল ও সংরক্ষণশীল।'],
+    [R`\(\vec\nabla\cdot(\vec\nabla\times\vec V)\)-এর মান—`, ['সবসময় 0', '1', R`\(\vec V\)`, R`\(\nabla^2\vec V\)`], 0, 'এটা একটি অভেদ: যেকোনো ভেক্টরের কার্লের ডাইভারজেন্স শূন্য, কারণ মিশ্র আংশিক অন্তরজগুলো জোড়ায় জোড়ায় কেটে যায়।'],
+    ['স্কেলার রাশির গ্রেডিয়েন্ট কী ধরনের রাশি?', ['স্কেলার', 'ভেক্টর', 'শূন্য', 'অপারেটর'], 1, R`\(\vec\nabla\varphi=\hat i\,\partial_x\varphi+\hat j\,\partial_y\varphi+\hat k\,\partial_z\varphi\): তিনটি দিকের অংশ আছে, তাই ভেক্টর।`],
+    [R`\(Q(x,y)=3x^2y\) হলে (1, −2) বিন্দুতে \(\vec\nabla Q\) কত?`, [R`\(-12\hat i+3\hat j\)`, R`\(12\hat i-3\hat j\)`, R`\(-6\hat i+3\hat j\)`, R`\(6\hat i+3\hat j\)`], 0, R`\(\partial_xQ=6xy\) (y ধ্রুবক), \(\partial_yQ=3x^2\) (x ধ্রুবক)। x = 1, y = −2: \(6(1)(-2)=-12\), \(3(1)^2=3\)।`],
+    [R`একটি সামান্তরিকের কর্ণ \(2\hat i\) ও \(2\hat j\) হলে ক্ষেত্রফল কত?`, ['4', '2', '1', R`\(2\sqrt2\)`], 1, R`কর্ণ দেওয়া থাকলে ক্ষেত্রফল \(\tfrac12|\vec d_1\times\vec d_2|=\tfrac12|2\hat i\times2\hat j|=\tfrac12|4\hat k|=2\)।`],
+    ['দুটি সমান বল 60° কোণে ক্রিয়া করলে লব্ধির বর্গ বলের মানের বর্গের কত গুণ?', ['2', '3', '4', R`\(\sqrt3\)`], 1, R`\(R^2=F^2+F^2+2F^2\cos60^\circ=2F^2+F^2=3F^2\)।`],
+    [R`\(\vec P=4\hat i+3\hat j\)-এর ওপর লম্ব ভেক্টর কোনটি?`, [R`\(4\hat i-3\hat j\)`, R`\(3\hat i+4\hat j\)`, R`\(3\hat i-4\hat j\)`, R`\(\hat i+\hat j\)`], 2, R`লম্ব হলে ডট গুণফল শূন্য: \((4)(3)+(3)(-4)=12-12=0\)। অন্যগুলোতে শূন্য হয় না।`],
+    [R`\(\vec A=2\vec B\) হলে ভেক্টর দুটি—`, ['সদৃশ', 'বিসদৃশ', 'বিপ্রতীপ', 'লম্ব'], 0, 'ধনাত্মক সংখ্যা দিয়ে গুণ করলে দিক বদলায় না, শুধু মান বাড়ে। সমজাতীয়, অসম মান, একই দিক: সদৃশ।'],
+    [R`\(\vec C=\vec A\times\vec B\) এবং \(\vec D=\vec B\times\vec A\) হলে \(\vec C\) ও \(\vec D\)-এর মধ্যবর্তী কোণ—`, ['0°', '90°', '180°', '45°'], 2, R`ক্রস গুণন বিনিময় মানে না: \(\vec B\times\vec A=-\vec A\times\vec B\), তাই \(\vec D=-\vec C\), বিপরীতমুখী।`],
+    [R`\((\vec A+\vec B)\) ও \((\vec A-\vec B)\) পরস্পর লম্ব হওয়ার শর্ত কী?`, ['A = B', 'A = 2B', R`\(\vec A\parallel\vec B\)`, R`\(\vec A\perp\vec B\)`], 0, R`\((\vec A+\vec B)\cdot(\vec A-\vec B)=A^2-\vec A\cdot\vec B+\vec B\cdot\vec A-B^2=A^2-B^2=0\Rightarrow A=B\)।`],
+    ['নদীতে ন্যূনতম সময়ে পার হতে নৌকা কোন দিকে চালাতে হয়?', ['স্রোতের দিকে', 'স্রোতের লম্ব দিকে', 'স্রোতের সাথে 120°', 'স্রোতের বিপরীতে'], 1, R`পারের সময় \(t=l/(v\sin\alpha)\); sin α সর্বোচ্চ 1 যখন α = 90°, তখন t সবচেয়ে কম।`],
+    [R`\(\vec A=3\hat i-4\hat j\) ও \(\vec B=-3\hat i+4\hat j\) হলে লব্ধি—`, ['একক ভেক্টর', 'নাল ভেক্টর', R`\(6\hat i-8\hat j\)`, '5 একক'], 1, R`উপাংশ যোগ: \((3-3)\hat i+(-4+4)\hat j=0\)। \(\vec B=-\vec A\), সমান ও বিপরীত।`],
+    [R`\(\frac{1}{\sqrt3}(\hat i-\hat j+\hat k)\) কোন ধরনের ভেক্টর?`, ['নাল ভেক্টর', 'একক ভেক্টর', 'অবস্থান ভেক্টর', 'অক্ষীয় ভেক্টর'], 1, R`মান \(=\frac{1}{\sqrt3}\sqrt{1+1+1}=\frac{\sqrt3}{\sqrt3}=1\), তাই একক ভেক্টর।`],
+    ['কৌণিক বেগ কোন ধরনের ভেক্টর?', ['পোলার', 'অক্ষীয়', 'সীমাবদ্ধ', 'নাল'], 1, 'ঘূর্ণনের সাথে যুক্ত, ঘূর্ণন অক্ষ বরাবর আঁকা হয় এবং দিক স্ক্রু নিয়মে: অক্ষীয় ভেক্টর।'],
+    ['লন রোলার ঠেলার চেয়ে টানা সহজ কেন?', ['টানলে ঘর্ষণ বাড়ে', 'টানলে কার্যকর ওজন W − F sin θ হয়', 'ঠেলায় F cos θ বড় হয়', 'টানলে ওজন বাড়ে'], 1, 'টানার সময় বলের উল্লম্ব উপাংশ F sin θ ওপরের দিকে, তাই খাড়া চাপ W − F sin θ কমে, আর ঘর্ষণ f = μN-ও কমে।'],
+    ['দুটি অসমান ভেক্টরের লব্ধি—', ['শূন্য হতে পারে', 'কখনো শূন্য হয় না', 'সবসময় বড়টির সমান', 'সবসময় লম্ব'], 1, R`সবচেয়ে কম লব্ধি যখন বিপরীতমুখী: \(R_{min}=P-Q\)। P ≠ Q হলে এটা শূন্য নয়।`],
+    [R`\(\vec F\) ও \(\vec s\)-এর মধ্যবর্তী কোণ 90° হলে কাজ—`, ['সর্বোচ্চ', 'ঋণাত্মক', 'শূন্য', 'Fs'], 2, R`\(W=\vec F\cdot\vec s=Fs\cos90^\circ=0\): সরণের দিকে বলের কোনো উপাংশ নেই।`]
+  ];
+  const list = $('#mcqList'); const ans = {};
+  const K = ['ক', 'খ', 'গ', 'ঘ'];
+  Q.forEach((q, i) => {
+    const d = document.createElement('div'); d.className = 'mq';
+    d.innerHTML = '<div class="qt"><span class="qn">' + bn(i + 1) + '.</span><span>' + q[0] + '</span></div><div class="opts">' +
+      q[1].map((o, j) => '<button type="button" data-j="' + j + '"><span class="k">' + K[j] + '</span><span>' + o + '</span></button>').join('') +
+      '</div><div class="why" hidden></div>';
+    d.querySelector('.opts').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b || ans[i] !== undefined) return;
+      const j = +b.dataset.j; ans[i] = j;
+      const bs = d.querySelectorAll('.opts button');
+      bs[q[2]].classList.add('right'); if (j !== q[2]) b.classList.add('wrong');
+      const w = d.querySelector('.why'); w.hidden = false;
+      w.innerHTML = (j === q[2] ? '<b style="color:var(--good)">সঠিক।</b> ' : '<b style="color:var(--bad)">ভুল।</b> সঠিক উত্তর (' + K[q[2]] + ')। ') + q[3];
+      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([w]).catch(() => {});
+      score();
+    });
+    list.appendChild(d);
+  });
+  function score() {
+    const n = Object.keys(ans).length, ok = Object.keys(ans).filter(i => ans[i] === Q[i][2]).length;
+    $('#mcqScore').textContent = bn(ok) + '/' + bn(n) + ' সঠিক · মোট ' + bn(Q.length) + 'টি প্রশ্ন';
+  }
+  score();
+  $('#mcqReset').addEventListener('click', () => {
+    Object.keys(ans).forEach(k => delete ans[k]);
+    $$('.mq', list).forEach(d => { d.querySelectorAll('button').forEach(b => b.classList.remove('right', 'wrong')); d.querySelector('.why').hidden = true; });
+    score();
+  });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+</body>
+</html>

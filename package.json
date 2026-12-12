@@ -1,0 +1,13 @@
+{
+  "name": "scholar",
+  "private": true,
+  "description": "Chapter-wise study material for Bangladeshi students (SSC/HSC), organised by level, subject, paper and chapter.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && python3 -m http.server 8080 --directory public"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
