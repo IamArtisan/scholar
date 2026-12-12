@@ -1,0 +1,36 @@
+/* Scholar design tokens. Loaded by every page (browse pages and chapter pages), so colour and type live in one place.
+   --a --b --r --c are also the vector colours used inside chapter diagrams: keep them distinct from each other. */
+:root{
+  --paper:#ffffff; --sheet:#f4f5fb; --ink:#12142e; --muted:#5a5f7c; --rule:#e1e4f0; --grid:#e6e9f4; --grid-strong:#cfd4e6;
+  --a:#2747f0; --b:#e0356f; --r:#0f9463; --c:#8246e0; --on-a:#ffffff;
+  --hl:#ffd84d; --hl-ink:#3a2c00; --chip:#e9ecfb;
+  --good:#0b7a52; --bad:#c92a5b; --good-bg:#dcf5e8; --bad-bg:#fde4eb;
+  --work:#f3efff; --work-rule:#ddd3fa;
+  --sky:#d8e5ff; --mint:#ccf2dc; --butter:#ffe9a0; --rose:#ffd2e1; --lilac:#e2dbff;
+  --shadow:0 18px 40px -18px rgba(18,20,46,.28);
+  --display:"Baloo Da 2","Anek Bangla","Noto Sans Bengali",system-ui,sans-serif;
+  --body:"Anek Bangla","Noto Sans Bengali",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#0e0f1f; --sheet:#181a31; --ink:#eceefb; --muted:#a3a8c6; --rule:#2a2d4b; --grid:#22254a; --grid-strong:#353a66;
+  --a:#8298ff; --b:#ff7aa5; --r:#4fd6a0; --c:#b895ff; --on-a:#0e0f1f;
+  --hl:#ffd84d; --hl-ink:#3a2c00; --chip:#24284f;
+  --good:#4fd6a0; --bad:#ff7aa5; --good-bg:#12362a; --bad-bg:#43182b;
+  --work:#1f1b3d; --work-rule:#383066;
+  --sky:#1b2a5e; --mint:#123b2c; --butter:#40350d; --rose:#47192e; --lilac:#2d2562;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.7);
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --paper:#0e0f1f; --sheet:#181a31; --ink:#eceefb; --muted:#a3a8c6; --rule:#2a2d4b; --grid:#22254a; --grid-strong:#353a66;
+  --a:#8298ff; --b:#ff7aa5; --r:#4fd6a0; --c:#b895ff; --on-a:#0e0f1f;
+  --hl:#ffd84d; --hl-ink:#3a2c00; --chip:#24284f;
+  --good:#4fd6a0; --bad:#ff7aa5; --good-bg:#12362a; --bad-bg:#43182b;
+  --work:#1f1b3d; --work-rule:#383066;
+  --sky:#1b2a5e; --mint:#123b2c; --butter:#40350d; --rose:#47192e; --lilac:#2d2562;
+  --shadow:0 18px 40px -18px rgba(0,0,0,.7);
+  color-scheme:dark }
+
+/* Subject colours. A level or subject gets one tone and everything under it inherits. */
+.tone-sky{--tone:var(--sky)} .tone-mint{--tone:var(--mint)} .tone-butter{--tone:var(--butter)} .tone-rose{--tone:var(--rose)} .tone-lilac{--tone:var(--lilac)}

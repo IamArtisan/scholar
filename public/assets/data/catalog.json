@@ -1,0 +1,105 @@
+{
+  "site": {
+    "name": "Scholar",
+    "headline": "যে অধ্যায়ে আটকে আছো, সেখান থেকেই শুরু করো",
+    "url": "https://scholar.iamartisan.dev",
+    "tagline": "ক্লাস, বিষয়, পত্র আর অধ্যায় ধরে সাজানো পাঠ সহায়িকা। প্রতিটি অঙ্কে সূত্র আর ধাপে ধাপে ব্যাখ্যা।"
+  },
+  "tree": [
+    {
+      "slug": "ssc",
+      "kind": "level",
+      "title": "এসএসসি",
+      "en": "SSC",
+      "desc": "নবম ও দশম শ্রেণি",
+      "status": "soon"
+    },
+    {
+      "slug": "hsc",
+      "kind": "level",
+      "title": "এইচএসসি",
+      "en": "HSC",
+      "desc": "একাদশ ও দ্বাদশ শ্রেণি, বিজ্ঞান বিভাগ",
+      "children": [
+        {
+          "slug": "physics",
+          "kind": "subject",
+          "title": "পদার্থবিজ্ঞান",
+          "en": "Physics",
+          "desc": "প্রথম ও দ্বিতীয় পত্র",
+          "children": [
+            {
+              "slug": "1st-paper",
+              "kind": "paper",
+              "title": "প্রথম পত্র",
+              "en": "1st Paper",
+              "desc": "সাধারণত একাদশ শ্রেণিতে পড়ানো হয়",
+              "children": [
+                { "n": 1, "slug": "physical-world-and-measurement", "kind": "chapter", "title": "ভৌত জগৎ ও পরিমাপ", "en": "Physical World and Measurement", "status": "soon" },
+                {
+                  "n": 2,
+                  "slug": "vector",
+                  "kind": "chapter",
+                  "title": "ভেক্টর",
+                  "en": "Vector",
+                  "status": "ready",
+                  "sections": 16,
+                  "summary": "স্কেলার ও ভেক্টর, যোজন ও বিভাজন, নদী-নৌকা, ডট ও ক্রস গুণন, গ্রেডিয়েন্ট-ডাইভারজেন্স-কার্ল। সিমুলেটর, ভেক্টর ক্যালকুলেটর, সৃজনশীল প্রশ্ন ও MCQ।",
+                  "topics": [
+                    { "t": "যে গণিত আগে লাগবে", "a": "prep", "k": "ত্রিকোণমিতি sin cos tan নির্ণায়ক determinant অন্তরীকরণ আংশিক অন্তরজ partial derivative math primer" },
+                    { "t": "স্কেলার ও ভেক্টর রাশি", "a": "intro", "k": "scalar vector quantity অদিক সদিক রাশি ভেক্টরের ধর্ম" },
+                    { "t": "ভৌত রাশির ভেক্টর রূপ", "a": "representation", "k": "বল টর্ক torque কৌণিক বেগ কৌণিক ভরবেগ angular momentum তল ভেক্টর" },
+                    { "t": "বিশেষ ভেক্টর", "a": "special", "k": "একক ভেক্টর unit null নাল শূন্য অবস্থান ভেক্টর position সরণ সদৃশ বিপ্রতীপ সমতলীয় পোলার অক্ষীয় সীমাবদ্ধ" },
+                    { "t": "জ্যামিতিক যোজন ও সামান্তরিক সূত্র", "a": "addition", "k": "লব্ধি resultant ত্রিভুজ সূত্র বহুভুজ সামান্তরিক parallelogram law triangle law সর্বোচ্চ সর্বনিম্ন লব্ধি" },
+                    { "t": "নদীতে নৌকা ও আপেক্ষিক বেগ", "a": "river", "k": "নদী নৌকা স্রোত river boat ন্যূনতম সময় ন্যূনতম দূরত্ব বৃষ্টি ছাতা umbrella relative velocity wiper" },
+                    { "t": "যোগের সূত্র ও বিয়োগ", "a": "laws", "k": "বিনিময় সংযোজন বণ্টন commutative associative distributive বিয়োগ subtraction" },
+                    { "t": "ভেক্টরের বিভাজন ও উপাংশ", "a": "resolution", "k": "উপাংশ component resolution লম্ব উপাংশ গুণ টানা লন রোলার lawn roller নত তল" },
+                    { "t": "ত্রিমাত্রিক স্থানাঙ্কে বিভাজন", "a": "threeD", "k": "3D ত্রিমাত্রিক i j k একক ভেক্টর মান magnitude" },
+                    { "t": "ডট ও ক্রস গুণন", "a": "products", "k": "ডট গুণন ক্রস গুণন dot product cross product scalar product vector product ডানহাতি স্ক্রু ক্ষেত্রফল সমতলীয় লম্ব অভিক্ষেপ projection calculator ক্যালকুলেটর" },
+                    { "t": "ক্যালকুলাস ও ভেক্টর ক্যালকুলাস", "a": "calculus", "k": "calculus ক্যালকুলাস অন্তরীকরণ সমাকলন integration differentiation বেগ ত্বরণ ডেল nabla অপারেটর" },
+                    { "t": "গ্রেডিয়েন্ট, ডাইভারজেন্স, কার্ল", "a": "operators", "k": "gradient divergence curl গ্রেডিয়েন্ট ডাইভারজেন্স কার্ল সলিনয়ডাল solenoidal অঘূর্ণনশীল irrotational স্কেলার ক্ষেত্র ভেক্টর ক্ষেত্র" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "formula sheet সূত্র" },
+                    { "t": "সৃজনশীল প্রশ্নের সমাধান", "a": "cq", "k": "CQ সৃজনশীল creative question বোর্ড প্রশ্ন" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "MCQ বহুনির্বাচনি quiz কুইজ" },
+                    { "t": "বইয়ের সংশোধনী", "a": "errata", "k": "ভুল errata correction" }
+                  ]
+                },
+                { "n": 3, "slug": "dynamics", "kind": "chapter", "title": "গতিবিদ্যা", "en": "Dynamics", "status": "soon" },
+                { "n": 4, "slug": "newtonian-mechanics", "kind": "chapter", "title": "নিউটনিয়ান বলবিদ্যা", "en": "Newtonian Mechanics", "status": "soon" },
+                { "n": 5, "slug": "work-energy-power", "kind": "chapter", "title": "কাজ, শক্তি ও ক্ষমতা", "en": "Work, Energy and Power", "status": "soon" },
+                { "n": 6, "slug": "gravitation", "kind": "chapter", "title": "মহাকর্ষ ও অভিকর্ষ", "en": "Gravitation and Gravity", "status": "soon" },
+                { "n": 7, "slug": "structural-properties-of-matter", "kind": "chapter", "title": "পদার্থের গাঠনিক ধর্ম", "en": "Structural Properties of Matter", "status": "soon" },
+                { "n": 8, "slug": "periodic-motion", "kind": "chapter", "title": "পর্যাবৃত্ত গতি", "en": "Periodic Motion", "status": "soon" },
+                { "n": 9, "slug": "waves", "kind": "chapter", "title": "তরঙ্গ", "en": "Waves", "status": "soon" },
+                { "n": 10, "slug": "ideal-gas", "kind": "chapter", "title": "আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব", "en": "Ideal Gas and Kinetic Theory", "status": "soon" }
+              ]
+            },
+            {
+              "slug": "2nd-paper",
+              "kind": "paper",
+              "title": "দ্বিতীয় পত্র",
+              "en": "2nd Paper",
+              "desc": "সাধারণত দ্বাদশ শ্রেণিতে পড়ানো হয়",
+              "children": [
+                { "n": 1, "slug": "thermodynamics", "kind": "chapter", "title": "তাপগতিবিদ্যা", "en": "Thermodynamics", "status": "soon" },
+                { "n": 2, "slug": "static-electricity", "kind": "chapter", "title": "স্থির তড়িৎ", "en": "Static Electricity", "status": "soon" },
+                { "n": 3, "slug": "current-electricity", "kind": "chapter", "title": "চল তড়িৎ", "en": "Current Electricity", "status": "soon" },
+                { "n": 4, "slug": "magnetic-effects-of-current", "kind": "chapter", "title": "তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব", "en": "Magnetic Effects of Current and Magnetism", "status": "soon" },
+                { "n": 5, "slug": "electromagnetic-induction", "kind": "chapter", "title": "তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ", "en": "Electromagnetic Induction and Alternating Current", "status": "soon" },
+                { "n": 6, "slug": "geometrical-optics", "kind": "chapter", "title": "জ্যামিতিক আলোকবিজ্ঞান", "en": "Geometrical Optics", "status": "soon" },
+                { "n": 7, "slug": "physical-optics", "kind": "chapter", "title": "ভৌত আলোকবিজ্ঞান", "en": "Physical Optics", "status": "soon" },
+                { "n": 8, "slug": "modern-physics", "kind": "chapter", "title": "আধুনিক পদার্থবিজ্ঞানের সূচনা", "en": "Introduction to Modern Physics", "status": "soon" },
+                { "n": 9, "slug": "atomic-and-nuclear-physics", "kind": "chapter", "title": "পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান", "en": "Atomic Model and Nuclear Physics", "status": "soon" },
+                { "n": 10, "slug": "semiconductors-and-electronics", "kind": "chapter", "title": "সেমিকন্ডাক্টর ও ইলেকট্রনিক্স", "en": "Semiconductors and Electronics", "status": "soon" },
+                { "n": 11, "slug": "astronomy", "kind": "chapter", "title": "জ্যোতির্বিজ্ঞান", "en": "Astronomy", "status": "soon" }
+              ]
+            }
+          ]
+        },
+        { "slug": "chemistry", "kind": "subject", "title": "রসায়ন", "en": "Chemistry", "desc": "প্রথম ও দ্বিতীয় পত্র", "status": "soon" },
+        { "slug": "higher-math", "kind": "subject", "title": "উচ্চতর গণিত", "en": "Higher Mathematics", "desc": "প্রথম ও দ্বিতীয় পত্র", "status": "soon" },
+        { "slug": "biology", "kind": "subject", "title": "জীববিজ্ঞান", "en": "Biology", "desc": "প্রথম ও দ্বিতীয় পত্র", "status": "soon" }
+      ]
+    }
+  ]
+}
