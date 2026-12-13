@@ -266,7 +266,33 @@
                     { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz" }
                   ]
                 },
-                { "n": 9, "slug": "waves", "kind": "chapter", "title": "তরঙ্গ", "en": "Waves", "status": "soon" },
+                {
+                  "n": 9,
+                  "slug": "waves",
+                  "kind": "chapter",
+                  "title": "তরঙ্গ",
+                  "en": "Waves",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-13",
+                  "sections": 14,
+                  "summary": "তরঙ্গের প্রকারভেদ, বিস্তার-পর্যায়কাল-কম্পাঙ্ক-তরঙ্গদৈর্ঘ্য ও v = fλ, অগ্রগামী তরঙ্গের সমীকরণ y = A sin(ωt − kx), দশা পার্থক্য, উপরিপাতন ও ব্যতিচার, স্বরকম্প, স্থির তরঙ্গ, টানা তার ও বায়ুস্তম্ভের কম্পন, অনুনাদী নল এবং শব্দের তীব্রতা ও ডেসিবেল; উপরিপাতন-স্বরকম্প ল্যাব (ঐচ্ছিক শব্দসহ), চলমান তরঙ্গ ল্যাব, স্থির তরঙ্গ ল্যাব ও ডেসিবেল ল্যাব সহ।",
+                  "topics": [
+                    { "t": "শুরুর আগে", "a": "prep", "k": "পূর্বপাঠ সরল ছন্দিত গতি রেডিয়ান লগারিদম অঙ্কের পদ্ধতি prerequisites SHM radian log method" },
+                    { "t": "তরঙ্গ ও এর প্রকারভেদ", "a": "types", "k": "তরঙ্গ যান্ত্রিক তাড়িতচৌম্বক অনুপ্রস্থ অনুদৈর্ঘ্য শীর্ষ পাদ সংকোচন প্রসারণ wave mechanical transverse longitudinal crest trough compression rarefaction" },
+                    { "t": "তরঙ্গের রাশি ও v = fλ", "a": "terms", "k": "বিস্তার পর্যায়কাল কম্পাঙ্ক তরঙ্গদৈর্ঘ্য তরঙ্গবেগ কৌণিক কম্পাঙ্ক তরঙ্গ সংখ্যা amplitude period frequency wavelength wave speed v=fλ angular frequency wave number" },
+                    { "t": "অগ্রগামী তরঙ্গের সমীকরণ", "a": "progressive", "k": "অগ্রগামী তরঙ্গ সমীকরণ কণার বেগ progressive travelling wave equation y=A sin(ωt-kx) particle velocity" },
+                    { "t": "দশা ও দশা পার্থক্য", "a": "phase", "k": "দশা দশা পার্থক্য পথ পার্থক্য সমদশা বিপরীত দশা phase difference path difference in phase out of phase" },
+                    { "t": "উপরিপাতন ও ব্যতিচার", "a": "superposition", "k": "উপরিপাতন নীতি ব্যতিচার গঠনমূলক ধ্বংসাত্মক লব্ধি বিস্তার superposition interference constructive destructive resultant amplitude noise cancelling" },
+                    { "t": "স্বরকম্প (Beats)", "a": "beats", "k": "স্বরকম্প সুরশলাকা মোম ঘষা অজানা কম্পাঙ্ক beats beat frequency tuning fork loading filing unknown frequency" },
+                    { "t": "স্থির তরঙ্গ", "a": "stationary", "k": "স্থির তরঙ্গ নিস্পন্দ সুস্পন্দ বিন্দু stationary standing wave node antinode" },
+                    { "t": "টানা তারের কম্পন", "a": "string", "k": "টানা তার আড় কম্পন মূল সুর হারমোনিক উপসুর টান একক দৈর্ঘ্যের ভর সনোমিটার stretched string fundamental harmonic overtone tension linear density sonometer" },
+                    { "t": "বায়ুস্তম্ভের কম্পন ও অনুনাদ", "a": "pipes", "k": "বায়ুস্তম্ভ খোলা নল বদ্ধ নল অনুনাদ অনুনাদী নল প্রান্ত সংশোধন শব্দের বেগ তাপমাত্রা air column open pipe closed pipe resonance tube end correction speed of sound temperature" },
+                    { "t": "শব্দের তীব্রতা ও ডেসিবেল", "a": "intensity", "k": "তীব্রতা তীব্রতা লেভেল ডেসিবেল বিপরীত বর্গীয় সূত্র শ্রাব্যতার সীমা intensity sound level decibel dB inverse square law threshold of hearing" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন সমাধান বোর্ড-ধাঁচের creative questions CQ solutions" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র তালিকা তরঙ্গ formula sheet waves equations" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন অনুশীলন MCQ quiz practice" }
+                  ]
+                },
                 { "n": 10, "slug": "ideal-gas", "kind": "chapter", "title": "আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব", "en": "Ideal Gas and Kinetic Theory", "status": "soon" }
               ]
             },
