@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>তাপগতিবিদ্যা · এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র · HSC | Scholar</title>
+<meta name="description" content="তাপগতিবিদ্যার শূন্যতম, প্রথম ও দ্বিতীয় সূত্র, সমোষ্ণ-রুদ্ধতাপীয়-সমচাপ-সম-আয়তন প্রক্রিয়া, P-V লেখে কাজ, কার্নো ইঞ্জিন, রেফ্রিজারেটর ও এনট্রপি, হাতেকলমে ল্যাবসহ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/physics/2nd-paper/thermodynamics/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="তাপগতিবিদ্যা · এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/physics/2nd-paper/thermodynamics/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+</head>
+<body data-chapter="hsc/physics/2nd-paper/thermodynamics" data-chapter-title="তাপগতিবিদ্যা" data-chapter-sub="এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ১">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/physics/">পদার্থবিজ্ঞান</a><span class="sep">/</span><a href="/hsc/physics/2nd-paper/">পদার্থবিজ্ঞান দ্বিতীয় পত্র</a><span class="sep">/</span><b aria-current="page">১. তাপগতিবিদ্যা</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+<header class="hero">
+  <div class="eyebrow">এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ১</div>
+  <h1>তাপগতিবিদ্যা<span class="en">Thermodynamics</span></h1>
+  <p class="lead">সাইকেলের পাম্প চাপলে নলটা গরম হয়ে যায়, আবার স্প্রের ক্যান থেকে গ্যাস ছাড়লে ক্যানটা ঠান্ডা লাগে। দুটো ঘটনাতেই তাপ, কাজ আর গ্যাসের অন্তঃস্থ শক্তি একে অন্যে বদলাচ্ছে। নিচে সিলিন্ডারের গ্যাসকে চারভাবে বদলাও: <b style="color:var(--a)">সমচাপ</b>, <b style="color:var(--a)">সমোষ্ণ</b>, <b style="color:var(--a)">রুদ্ধতাপীয়</b> আর <b style="color:var(--a)">সম-আয়তন</b>। P-V লেখের নিচের রঙিন ক্ষেত্রফলই গ্যাসের করা কাজ।</p>
+
+  <div class="lab" id="pv">
+    <div class="lab-head"><b>P-V প্রক্রিয়া ল্যাব</b><span class="tag">Q &gt; 0: গ্যাস তাপ পায় · W &gt; 0: গ্যাস কাজ করে · Q = ΔU + W</span></div>
+    <div class="lab-body">
+      <div class="stage">
+        <svg id="pvCyl" viewBox="0 0 360 130" role="img" aria-label="পিস্টনযুক্ত সিলিন্ডারে গ্যাস"></svg>
+        <svg id="pvPlot" viewBox="0 0 360 230" role="img" aria-label="চাপ-আয়তন লেখচিত্র, নিচের ক্ষেত্রফল কাজ"></svg>
+      </div>
+      <div class="controls">
+        <div class="btns" id="pvKind" role="group" aria-label="প্রক্রিয়া">
+          <button class="b on" type="button" data-k="isobaric">সমচাপ</button><button class="b" type="button" data-k="isothermal">সমোষ্ণ</button><button class="b" type="button" data-k="adiabatic">রুদ্ধতাপীয়</button><button class="b" type="button" data-k="isochoric">সম-আয়তন</button>
+        </div>
+        <div class="btns" id="pvGas" role="group" aria-label="গ্যাসের ধরন">
+          <button class="b on" type="button" data-g="mono">এক-পরমাণুক (γ = 5/3)</button><button class="b" type="button" data-g="di">দ্বি-পরমাণুক (γ = 7/5)</button>
+        </div>
+        <div class="ctl"><label for="pvN">মোল সংখ্যা n <output id="pvNo"></output></label><input type="range" id="pvN" min="0.5" max="4" step="0.5" value="1"></div>
+        <div class="ctl"><label for="pvT">আদি তাপমাত্রা T₁ <output id="pvTo"></output></label><input type="range" id="pvT" min="100" max="800" step="10" value="300"></div>
+        <div class="ctl"><label for="pvV">আদি আয়তন V₁ <output id="pvVo"></output></label><input type="range" id="pvV" min="1" max="20" step="1" value="10"></div>
+        <div class="ctl"><label for="pvR"><span id="pvRl">আয়তন অনুপাত V₂/V₁</span> <output id="pvRo"></output></label><input type="range" id="pvR" min="0.2" max="3" step="0.05" value="2"></div>
+        <dl class="readout" id="pvOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <div class="fml small">\(Q=\Delta U+W,\quad \Delta U=nC_V\Delta T,\quad W=\int P\,dV\)</div>
+      <ol id="pvWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="system" data-title="তাপগতীয় ব্যবস্থা ও অবস্থা" data-n="১.১">
+<div class="sec-head"><span class="num">১.১</span><h2>তাপগতীয় ব্যবস্থা ও অবস্থা চলক<span class="en">System, surroundings and state variables</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>তাপগতিবিদ্যা হলো তাপ, কাজ আর শক্তির রূপান্তরের বিজ্ঞান। প্রেশার কুকার, গাড়ির ইঞ্জিন, ফ্রিজ, এমনকি আমাদের শরীর সবই এর নিয়ম মেনে চলে। শুরুতে কয়েকটি শব্দ পরিষ্কার করে নিই।</p>
+<div class="def"><b>তাপগতীয় ব্যবস্থা (System):</b> যে নির্দিষ্ট বস্তু বা অঞ্চল নিয়ে আমরা আলোচনা করি, যেমন সিলিন্ডারের ভেতরের গ্যাস। ব্যবস্থার বাইরের সবকিছু তার <b>পরিবেশ</b> (surroundings), আর দুটোকে আলাদা করে <b>সীমানা</b> (boundary)।</div>
+<div class="tw"><table class="t"><tr><th>ব্যবস্থার ধরন</th><th>ভর বিনিময়</th><th>শক্তি বিনিময়</th><th>উদাহরণ</th></tr>
+<tr><td>মুক্ত (open)</td><td>হয়</td><td>হয়</td><td>খোলা পাত্রে ফুটন্ত পানি</td></tr>
+<tr><td>বদ্ধ (closed)</td><td>হয় না</td><td>হয়</td><td>ঢাকনা আঁটা প্রেশার কুকার, পিস্টন-সিলিন্ডার</td></tr>
+<tr><td>বিচ্ছিন্ন (isolated)</td><td>হয় না</td><td>হয় না</td><td>আদর্শ ফ্লাস্ক (থার্মোস)</td></tr></table></div>
+<h3>অবস্থা চলক ও সাম্যাবস্থা</h3>
+<p>চাপ P, আয়তন V, তাপমাত্রা T আর অন্তঃস্থ শক্তি U জানলে গ্যাসের অবস্থা পুরো জানা হয়ে যায়। এদের বলে <b>অবস্থা চলক</b> (state variables)। এদের মান শুধু বর্তমান অবস্থার ওপর নির্ভর করে, সেখানে কোন পথে পৌঁছানো হলো তার ওপর নয়। আদর্শ গ্যাসে এরা \(PV=nRT\) দিয়ে বাঁধা, যা <a href="/hsc/physics/1st-paper/ideal-gas/#ideal">আদর্শ গ্যাস সমীকরণ</a> অংশে দেখেছ।</p>
+<div class="note"><b>মনে রাখো:</b> তাপ Q আর কাজ W অবস্থা চলক নয়। এরা পথের ওপর নির্ভর করে। একই আদি ও শেষ অবস্থার মধ্যে ভিন্ন পথে গেলে ভিন্ন পরিমাণ তাপ ও কাজ লাগে, কিন্তু ΔU একই থাকে। ওপরের ল্যাবে T₁ আর শেষ তাপমাত্রা একই রেখে প্রক্রিয়া বদলে দেখো।</div>
+<p>ব্যবস্থার সব অংশে চাপ ও তাপমাত্রা সমান হলে এবং সময়ের সাথে না বদলালে ব্যবস্থাটি <b>তাপগতীয় সাম্যাবস্থায়</b> আছে। P-V লেখের প্রতিটি বিন্দু এমন একটি সাম্যাবস্থা।</p>
+</section>
+
+<section class="chap" id="zeroth" data-title="শূন্যতম সূত্র ও তাপমাত্রা" data-n="১.২">
+<div class="sec-head"><span class="num">১.২</span><h2>তাপগতিবিদ্যার শূন্যতম সূত্র<span class="en">Zeroth law and temperature</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>জ্বর মাপার সময় থার্মোমিটার কিছুক্ষণ জিভের নিচে রাখতে হয়। কেন? যতক্ষণ না থার্মোমিটার আর শরীরের মধ্যে তাপের আদান-প্রদান থামে, ততক্ষণ পাঠ ঠিক হয় না। এই "তাপীয় সাম্য" ধারণাই শূন্যতম সূত্রের ভিত্তি।</p>
+<div class="def"><b>শূন্যতম সূত্র:</b> দুটি বস্তু A ও B প্রত্যেকে আলাদাভাবে তৃতীয় একটি বস্তু C-এর সাথে তাপীয় সাম্যে থাকলে A ও B পরস্পরের সাথেও তাপীয় সাম্যে থাকবে।</div>
+<p>এখানে C হলো থার্মোমিটার। সূত্রটি বলে, তাপীয় সাম্যে থাকা সব বস্তুর একটি সাধারণ ধর্ম আছে, যার নাম <b>তাপমাত্রা</b>। তাই তাপমাত্রা হলো সেই রাশি যা ঠিক করে দুটি বস্তু স্পর্শে এলে তাপ কোন দিকে যাবে: বেশি তাপমাত্রা থেকে কম তাপমাত্রার দিকে।</p>
+<p>প্রথম ও দ্বিতীয় সূত্র আবিষ্কারের পরে এই সূত্রটিকে মৌলিক হিসেবে চেনা হয়। কিন্তু বাকি সূত্রগুলো তাপমাত্রার ধারণার ওপর দাঁড়িয়ে আছে, তাই এর নাম দেওয়া হয় "শূন্যতম"।</p>
+<h3>তাপমাত্রার স্কেল</h3>
+<div class="eq">\[\frac{C}{100}=\frac{F-32}{180}=\frac{K-273}{100}\]</div>
+<p>তাপগতিবিদ্যার সব সূত্রে T অবশ্যই কেলভিনে বসাতে হবে। \(T(\text{K})=\theta(^\circ\text{C})+273\)। পরম শূন্য (0 K) এর নিচে কোনো তাপমাত্রা নেই, আর তৃতীয় সূত্র অনুযায়ী সসীম ধাপে 0 K-এ পৌঁছানোও যায় না।</p>
+</section>
+
+<section class="chap" id="energy" data-title="অন্তঃস্থ শক্তি, তাপ ও কাজ" data-n="১.৩">
+<div class="sec-head"><span class="num">১.৩</span><h2>অন্তঃস্থ শক্তি, তাপ ও কাজ<span class="en">Internal energy, heat and work</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>অন্তঃস্থ শক্তি U:</b> কোনো বস্তুর সব অণুর গতিশক্তি ও স্থিতিশক্তির যোগফল। আদর্শ গ্যাসে অণুগুলোর মধ্যে আকর্ষণ নেই, তাই U শুধু গতিশক্তি, এবং তা শুধু তাপমাত্রার ওপর নির্ভর করে।</div>
+<div class="eq">\[U=\frac f2 nRT,\qquad \Delta U=nC_V\Delta T\]</div>
+<p>এখানে f হলো স্বাধীনতার মাত্রা (এক-পরমাণুক গ্যাসে 3, দ্বি-পরমাণুকে 5), n মোল সংখ্যা, \(R=8.314\) J mol⁻¹ K⁻¹। বিস্তারিত দেখো <a href="/hsc/physics/1st-paper/ideal-gas/#dof">স্বাধীনতার মাত্রা ও সমবিভাজন</a> অংশে। ফল: <b>আদর্শ গ্যাসের তাপমাত্রা না বদলালে ΔU = 0।</b></p>
+<h3>তাপ (Heat)</h3>
+<p>তাপমাত্রার পার্থক্যের কারণে যে শক্তি স্থানান্তরিত হয়, তা তাপ Q। চিহ্নের নিয়ম: ব্যবস্থা তাপ <b>গ্রহণ</b> করলে Q ধনাত্মক, <b>বর্জন</b> করলে ঋণাত্মক। একক জুল (J)।</p>
+<h3>গ্যাস কর্তৃক কাজ</h3>
+<p>A ক্ষেত্রফলের পিস্টনকে গ্যাস P চাপে dx দূরত্ব ঠেলে দিলে বল \(F=PA\), আর কাজ \(dW=F\,dx=PA\,dx=P\,dV\)। পুরো প্রক্রিয়ায়</p>
+<div class="eq">\[W=\int_{V_1}^{V_2}P\,dV\]</div>
+<p>অর্থাৎ <b>P-V লেখচিত্রে বক্ররেখার নিচের ক্ষেত্রফলই কাজ।</b> প্রসারণে (V বাড়ে) W ধনাত্মক, গ্যাস কাজ করে; সংকোচনে W ঋণাত্মক, গ্যাসের ওপর কাজ করা হয়। ল্যাবে অনুপাত 1-এর কম করলে ক্ষেত্রফলের রং বদলে যায়, কারণ তখন কাজ ঋণাত্মক।</p>
+<details class="ex"><summary><span class="q">2 × 10⁵ Pa স্থির চাপে একটি গ্যাসের আয়তন 2 L থেকে 5 L হলো। গ্যাস কত কাজ করল?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(P=2\times10^5\) Pa, \(V_1=2\times10^{-3}\) m³, \(V_2=5\times10^{-3}\) m³</div></div>
+<div class="row idea"><b>ধারণা</b><div>চাপ স্থির, তাই P-V লেখ একটি অনুভূমিক রেখা; নিচের ক্ষেত্রফল একটি আয়তক্ষেত্র।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(W=P(V_2-V_1)\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(W=2\times10^5\times(5-2)\times10^{-3}=600\) J</li></ol></div>
+<span class="ans">600 J (গ্যাস কাজ করেছে, তাই ধনাত্মক)</span></div></details>
+</section>
+
+<section class="chap" id="firstlaw" data-title="প্রথম সূত্র" data-n="১.৪">
+<div class="sec-head"><span class="num">১.৪</span><h2>তাপগতিবিদ্যার প্রথম সূত্র<span class="en">First law of thermodynamics</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রেশার কুকারে চুলা যে তাপ দেয়, তার একটা অংশ ভেতরের বাষ্পের তাপমাত্রা (অন্তঃস্থ শক্তি) বাড়ায়, আর বাকিটা সিটির ঢাকনা ঠেলে কাজ করে। শক্তি হারায় না, শুধু ভাগ হয়।</p>
+<div class="def"><b>প্রথম সূত্র:</b> কোনো ব্যবস্থাকে যে তাপ দেওয়া হয়, তা ব্যবস্থার অন্তঃস্থ শক্তি বৃদ্ধি এবং ব্যবস্থা কর্তৃক বাহ্যিক কাজের যোগফলের সমান। এটি তাপের ক্ষেত্রে শক্তির সংরক্ষণ নীতি।</div>
+<div class="eq">\[dQ=dU+dW\qquad\text{বা}\qquad Q=\Delta U+W\]</div>
+<div class="tw"><table class="t"><tr><th>রাশি</th><th>ধনাত্মক যখন</th><th>ঋণাত্মক যখন</th></tr>
+<tr><td>Q</td><td>ব্যবস্থা তাপ গ্রহণ করে</td><td>ব্যবস্থা তাপ বর্জন করে</td></tr>
+<tr><td>W</td><td>ব্যবস্থা কাজ করে (প্রসারণ)</td><td>ব্যবস্থার ওপর কাজ হয় (সংকোচন)</td></tr>
+<tr><td>ΔU</td><td>তাপমাত্রা বাড়ে</td><td>তাপমাত্রা কমে</td></tr></table></div>
+<p class="small">কিছু বইয়ে W-কে "ব্যবস্থার ওপর কৃত কাজ" ধরে \(\Delta U=Q+W\) লেখা হয়। দুটো একই কথা, শুধু W-এর চিহ্ন উল্টো। এই অধ্যায়ে সবসময় W মানে গ্যাস কর্তৃক কাজ।</p>
+<h3>প্রথম সূত্রের দুটি বিশেষ ফল</h3>
+<ul>
+  <li><b>চক্র প্রক্রিয়া:</b> ব্যবস্থা ঘুরে আগের অবস্থায় ফিরলে ΔU = 0, তাই Q = W। ইঞ্জিন প্রতি চক্রে যত নিট তাপ নেয়, ঠিক ততটুকু কাজ দেয়।</li>
+  <li><b>প্রথম প্রকারের চিরগতি যন্ত্র অসম্ভব:</b> তাপ বা অন্য শক্তি না নিয়ে অনবরত কাজ দেবে এমন যন্ত্র বানানো যায় না।</li>
+</ul>
+<details class="ex"><summary><span class="q">একটি গ্যাস 500 J তাপ গ্রহণ করে এবং প্রসারিত হয়ে 200 J কাজ করে। অন্তঃস্থ শক্তির পরিবর্তন কত? গ্যাসটি গরম হলো না ঠান্ডা?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(Q=+500\) J (গ্রহণ), \(W=+200\) J (গ্যাস কাজ করেছে)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\Delta U=Q-W\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\Delta U=500-200=300\) J</li><li>ΔU ধনাত্মক, তাই তাপমাত্রা বেড়েছে।</li></ol></div>
+<span class="ans">ΔU = +300 J, গ্যাস গরম হয়েছে</span></div></details>
+<details class="ex"><summary><span class="q">সাইকেলের পাম্প দ্রুত চাপায় বাতাসের ওপর 60 J কাজ করা হলো এবং বাতাস 15 J তাপ নলের দেয়ালে হারাল। বাতাসের অন্তঃস্থ শক্তির পরিবর্তন কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>গ্যাসের ওপর কাজ, তাই \(W=-60\) J; তাপ বর্জন, তাই \(Q=-15\) J</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\Delta U=Q-W\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\Delta U=-15-(-60)=+45\) J</li></ol></div>
+<span class="ans">+45 J, তাই পাম্পের বাতাস গরম হয়</span></div></details>
+</section>
+
+<section class="chap" id="cpcv" data-title="মোলার আপেক্ষিক তাপ ও γ" data-n="১.৫">
+<div class="sec-head"><span class="num">১.৫</span><h2>মোলার আপেক্ষিক তাপ, Cp − Cv = R<span class="en">Molar specific heats and γ</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>1 mol গ্যাসের তাপমাত্রা 1 K বাড়াতে যে তাপ লাগে, তা মোলার আপেক্ষিক তাপ। গ্যাসে এটা দুই রকম, কারণ গরম করার সময় আয়তন স্থির রাখা হবে না চাপ স্থির রাখা হবে, তার ওপর ফল নির্ভর করে।</p>
+<ul>
+  <li><b>\(C_V\) (স্থির আয়তনে):</b> W = 0, তাই সব তাপ U বাড়ায়: \(Q=nC_V\Delta T=\Delta U\)।</li>
+  <li><b>\(C_P\) (স্থির চাপে):</b> গ্যাস প্রসারিত হয়ে কাজও করে, তাই বেশি তাপ লাগে: \(Q=nC_P\Delta T\)।</li>
+</ul>
+<h3>মেয়ারের সম্পর্ক</h3>
+<p>স্থির চাপে: \(nC_P\Delta T=nC_V\Delta T+P\Delta V\)। আদর্শ গ্যাসে \(P\Delta V=nR\Delta T\), তাই</p>
+<div class="eq">\[C_P-C_V=R,\qquad \gamma=\frac{C_P}{C_V}=1+\frac2f\]</div>
+<div class="tw"><table class="t c"><tr><th>গ্যাস</th><th>f</th><th>\(C_V\)</th><th>\(C_P\)</th><th>γ</th></tr>
+<tr><td>এক-পরমাণুক (He, Ar)</td><td>3</td><td>\(\tfrac32R\) = 12.47</td><td>\(\tfrac52R\) = 20.79</td><td>5/3 ≈ 1.67</td></tr>
+<tr><td>দ্বি-পরমাণুক (O₂, N₂, বায়ু)</td><td>5</td><td>\(\tfrac52R\) = 20.79</td><td>\(\tfrac72R\) = 29.10</td><td>7/5 = 1.40</td></tr>
+<tr><td>বহু-পরমাণুক (CH₄)</td><td>6</td><td>\(3R\) = 24.94</td><td>\(4R\) = 33.26</td><td>4/3 ≈ 1.33</td></tr></table></div>
+<p class="small">মান J mol⁻¹ K⁻¹ এককে। দ্বি-পরমাণুক গ্যাসের মান সাধারণ তাপমাত্রার জন্য; খুব উচ্চ তাপমাত্রায় কম্পন যুক্ত হলে γ কমে যায়। γ সবসময় 1-এর চেয়ে বড়।</p>
+<details class="ex"><summary><span class="q">একটি গ্যাসের \(C_P=29.1\) J mol⁻¹ K⁻¹। এর \(C_V\) ও γ কত? গ্যাসটি কোন ধরনের?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(C_V=C_P-R\), \(\gamma=C_P/C_V\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(C_V=29.1-8.314=20.786\) J mol⁻¹ K⁻¹</li><li>\(\gamma=29.1/20.786=1.40\)</li><li>γ = 1.4 মানে f = 5, অর্থাৎ দ্বি-পরমাণুক গ্যাস (যেমন বায়ু)।</li></ol></div>
+<span class="ans">\(C_V\) ≈ 20.79 J mol⁻¹ K⁻¹, γ = 1.4, দ্বি-পরমাণুক</span></div></details>
+<details class="ex"><summary><span class="q">2 mol হিলিয়াম (এক-পরমাণুক) গ্যাসকে স্থির আয়তনে 300 K থেকে 400 K-এ গরম করতে কত তাপ লাগবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>স্থির আয়তনে W = 0, তাই Q = ΔU = \(nC_V\Delta T\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(C_V=\tfrac32\times8.314=12.471\) J mol⁻¹ K⁻¹</li><li>\(Q=2\times12.471\times100=2494.2\) J</li></ol></div>
+<span class="ans">≈ 2494 J (প্রায় 2.49 kJ)</span></div></details>
+</section>
+
+<section class="chap" id="processes" data-title="চার রকম তাপগতীয় প্রক্রিয়া" data-n="১.৬">
+<div class="sec-head"><span class="num">১.৬</span><h2>সমোষ্ণ, রুদ্ধতাপীয়, সমচাপ ও সম-আয়তন প্রক্রিয়া<span class="en">Isothermal, adiabatic, isobaric, isochoric</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কোন রাশি স্থির থাকে তা দেখে প্রক্রিয়ার নাম ঠিক হয়। প্রতিটিতে প্রথম সূত্র একটু ভিন্ন রূপ নেয়।</p>
+<div class="tw"><table class="t"><tr><th>প্রক্রিয়া</th><th>স্থির</th><th>শর্ত</th><th>প্রথম সূত্র</th></tr>
+<tr><td>সমোষ্ণ (isothermal)</td><td>T</td><td>PV = ধ্রুবক</td><td>ΔU = 0, Q = W</td></tr>
+<tr><td>রুদ্ধতাপীয় (adiabatic)</td><td>Q = 0</td><td>\(PV^\gamma\) = ধ্রুবক</td><td>W = −ΔU</td></tr>
+<tr><td>সমচাপ (isobaric)</td><td>P</td><td>V/T = ধ্রুবক</td><td>Q = ΔU + PΔV</td></tr>
+<tr><td>সম-আয়তন (isochoric)</td><td>V</td><td>P/T = ধ্রুবক</td><td>W = 0, Q = ΔU</td></tr></table></div>
+<h3>সমোষ্ণ প্রক্রিয়া</h3>
+<p>তাপমাত্রা স্থির রাখতে গ্যাসকে একটি বড় তাপাধারের (heat reservoir) সাথে সুপরিবাহী দেয়ালে যুক্ত রেখে খুব ধীরে প্রসারিত বা সংকুচিত করতে হয়। প্রসারণে গ্যাস যত কাজ করে, ঠিক ততটুকু তাপ তাপাধার থেকে নেয়।</p>
+<h3>রুদ্ধতাপীয় প্রক্রিয়া</h3>
+<p>অপরিবাহী দেয়াল বা খুব দ্রুত পরিবর্তনে তাপ আদান-প্রদানের সময় থাকে না, তাই Q = 0। প্রসারণে গ্যাস নিজের অন্তঃস্থ শক্তি খরচ করে কাজ করে, ফলে ঠান্ডা হয় (স্প্রে ক্যান)। সংকোচনে গরম হয় (সাইকেলের পাম্প, ডিজেল ইঞ্জিন)।</p>
+<div class="eq">\[PV^\gamma=\text{ধ্রুবক},\qquad TV^{\gamma-1}=\text{ধ্রুবক},\qquad \frac{T^\gamma}{P^{\gamma-1}}=\text{ধ্রুবক}\]</div>
+<div class="note"><b>লেখচিত্রে পার্থক্য:</b> একই বিন্দু থেকে রুদ্ধতাপীয় রেখা সমোষ্ণ রেখার চেয়ে খাড়া। সমোষ্ণে ঢাল \(-P/V\), রুদ্ধতাপীয়তে \(-\gamma P/V\), আর γ > 1। ল্যাবে "রুদ্ধতাপীয়" বাছলে ড্যাশ দেওয়া সমোষ্ণ রেখাটা তুলনার জন্য দেখা যায়।</div>
+<details class="ex"><summary><span class="q">ডিজেল ইঞ্জিনে 300 K তাপমাত্রার বাতাসকে (γ = 1.4) রুদ্ধতাপীয়ভাবে সংকুচিত করে আয়তন এক-দশমাংশ করা হলো। শেষ তাপমাত্রা ও চাপ আদি চাপের কত গুণ?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(T_1=300\) K, \(V_1/V_2=10\), γ = 1.4</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(T_2=T_1\left(\dfrac{V_1}{V_2}\right)^{\gamma-1}\), \(P_2=P_1\left(\dfrac{V_1}{V_2}\right)^{\gamma}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(10^{0.4}=2.512\), তাই \(T_2=300\times2.512=753.6\) K (প্রায় 480 °C)</li><li>\(10^{1.4}=25.12\), তাই \(P_2=25.12P_1\)</li><li>এত গরম বাতাসে ডিজেল ছিটালে স্পার্ক প্লাগ ছাড়াই জ্বলে ওঠে।</li></ol></div>
+<span class="ans">T₂ ≈ 753.6 K, P₂ ≈ 25.1 গুণ</span></div></details>
+</section>
+
+<section class="chap" id="pvwork" data-title="P-V লেখচিত্রে কাজের হিসাব" data-n="১.৭">
+<div class="sec-head"><span class="num">১.৭</span><h2>P-V লেখচিত্র ও কাজের সূত্র<span class="en">PV diagrams and work in each process</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>\(W=\int P\,dV\) প্রতিটি প্রক্রিয়ায় সমাকলন করলে:</p>
+<div class="eq">\[W_{\text{সমচাপ}}=P(V_2-V_1)=nR(T_2-T_1)\]</div>
+<div class="eq">\[W_{\text{সমোষ্ণ}}=\int_{V_1}^{V_2}\frac{nRT}{V}dV=nRT\ln\frac{V_2}{V_1}=2.303\,nRT\log_{10}\frac{V_2}{V_1}\]</div>
+<div class="eq">\[W_{\text{রুদ্ধতাপীয়}}=\frac{P_1V_1-P_2V_2}{\gamma-1}=\frac{nR(T_1-T_2)}{\gamma-1}=nC_V(T_1-T_2)\]</div>
+<div class="eq">\[W_{\text{সম-আয়তন}}=0\]</div>
+<p><b>চক্রে কাজ:</b> বদ্ধ চক্রে নিট কাজ চক্রের ঘেরা ক্ষেত্রফল। ঘড়ির কাঁটার দিকে ঘুরলে নিট কাজ ধনাত্মক (ইঞ্জিন), উল্টো দিকে ঘুরলে ঋণাত্মক (রেফ্রিজারেটর)।</p>
+<details class="ex"><summary><span class="q">1 mol দ্বি-পরমাণুক আদর্শ গ্যাসকে স্থির চাপে 300 K থেকে 350 K-এ গরম করা হলো। গ্যাস কর্তৃক কাজ, প্রদত্ত তাপ ও অন্তঃস্থ শক্তির পরিবর্তন নির্ণয় কর।</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(W=nR\Delta T\), \(Q=nC_P\Delta T\), \(\Delta U=nC_V\Delta T\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(W=1\times8.314\times50=415.7\) J</li><li>\(Q=1\times\tfrac72\times8.314\times50=1454.95\) J</li><li>\(\Delta U=1\times\tfrac52\times8.314\times50=1039.25\) J</li><li>যাচাই: \(\Delta U+W=1039.25+415.7=1454.95\) J = Q ✓</li></ol></div>
+<span class="ans">W = 415.7 J, Q ≈ 1455 J, ΔU ≈ 1039 J</span></div></details>
+<details class="ex"><summary><span class="q">300 K তাপমাত্রায় 2 mol আদর্শ গ্যাস সমোষ্ণভাবে 10 L থেকে 20 L-এ প্রসারিত হলো। গ্যাস কত কাজ করল এবং কত তাপ নিল?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(W=nRT\ln(V_2/V_1)\), সমোষ্ণে \(Q=W\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(W=2\times8.314\times300\times\ln2=4988.4\times0.6931=3457.7\) J</li><li>ΔU = 0, তাই Q = W = 3457.7 J</li></ol></div>
+<span class="ans">W = Q ≈ 3457.7 J</span></div></details>
+</section>
+
+<section class="chap" id="secondlaw" data-title="প্রত্যাবর্তী প্রক্রিয়া ও দ্বিতীয় সূত্র" data-n="১.৮">
+<div class="sec-head"><span class="num">১.৮</span><h2>প্রত্যাবর্তী-অপ্রত্যাবর্তী প্রক্রিয়া ও দ্বিতীয় সূত্র<span class="en">Reversibility and the second law</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>গরম চায়ের কাপ টেবিলে রাখলে ঠান্ডা হয়, কিন্তু টেবিল থেকে তাপ নিয়ে নিজে নিজে আবার গরম হয় না, যদিও তাতে শক্তির সংরক্ষণ ভাঙত না। প্রথম সূত্র বলে কতটা শক্তি, দ্বিতীয় সূত্র বলে <b>কোন দিকে</b>।</p>
+<h3>প্রত্যাবর্তী ও অপ্রত্যাবর্তী প্রক্রিয়া</h3>
+<div class="tw"><table class="t"><tr><th>প্রত্যাবর্তী (reversible)</th><th>অপ্রত্যাবর্তী (irreversible)</th></tr>
+<tr><td>সম্মুখ ও বিপরীত দিকে চালালে ব্যবস্থা ও পরিবেশ দুটোই আগের অবস্থায় ফেরে</td><td>ফেরানো যায় না, পরিবেশে কিছু পরিবর্তন থেকে যায়</td></tr>
+<tr><td>অসীম ধীরে, প্রতি মুহূর্তে সাম্যাবস্থায়; ঘর্ষণ নেই</td><td>দ্রুত, ঘর্ষণ, অসম তাপমাত্রায় তাপ পরিবহন</td></tr>
+<tr><td>আদর্শ ধারণা (খুব ধীরে সমোষ্ণ প্রসারণ)</td><td>বাস্তবের সব প্রক্রিয়া (চা ঠান্ডা হওয়া, ব্রেক কষা)</td></tr></table></div>
+<h3>দ্বিতীয় সূত্রের দুটি বিবৃতি</h3>
+<div class="def"><b>কেলভিন-প্ল্যাঙ্ক বিবৃতি:</b> এমন কোনো চক্রীয় যন্ত্র তৈরি সম্ভব নয় যা একটি মাত্র তাপাধার থেকে তাপ নিয়ে তার পুরোটাই কাজে রূপান্তর করে। অর্থাৎ কোনো তাপ ইঞ্জিনের দক্ষতা 100% হতে পারে না।</div>
+<div class="def"><b>ক্লসিয়াস বিবৃতি:</b> বাইরে থেকে কাজ না করে কোনো চক্রীয় যন্ত্রের পক্ষে শীতল বস্তু থেকে তাপ নিয়ে উষ্ণ বস্তুতে দেওয়া সম্ভব নয়। তাই ফ্রিজ চালাতে বিদ্যুৎ লাগে।</div>
+<p>দুটি বিবৃতি সমতুল্য: একটি ভাঙা গেলে অন্যটিও ভাঙা যেত। কেলভিন-প্ল্যাঙ্ক বিবৃতি ভাঙে এমন যন্ত্রকে বলে দ্বিতীয় প্রকারের চিরগতি যন্ত্র, যেমন সমুদ্রের পানি থেকে তাপ নিয়ে চলা জাহাজ, যা কখনো বানানো যায় না।</p>
+<h3>তাপ ইঞ্জিন</h3>
+<p>প্রতিটি তাপ ইঞ্জিনের তিন অংশ: উৎস (উচ্চ তাপমাত্রা \(T_1\)), কার্যকরী বস্তু (গ্যাস বা বাষ্প), আর তাপগ্রাহক (নিম্ন তাপমাত্রা \(T_2\))। প্রতি চক্রে উৎস থেকে \(Q_1\) নিয়ে \(W\) কাজ করে, বাকি \(Q_2\) তাপগ্রাহকে ফেলে দেয়।</p>
+<div class="eq">\[W=Q_1-Q_2,\qquad \eta=\frac{W}{Q_1}=1-\frac{Q_2}{Q_1}\]</div>
+<details class="ex"><summary><span class="q">একটি ইঞ্জিন প্রতি চক্রে উৎস থেকে 2000 J তাপ নেয় এবং তাপগ্রাহকে 1400 J তাপ বর্জন করে। দক্ষতা কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(W=2000-1400=600\) J</li><li>\(\eta=600/2000=0.30\)</li></ol></div>
+<span class="ans">30%</span></div></details>
+</section>
+
+<section class="chap" id="carnot" data-title="কার্নো ইঞ্জিন ও দক্ষতা" data-n="১.৯">
+<div class="sec-head"><span class="num">১.৯</span><h2>কার্নো চক্র ও কার্নো ইঞ্জিনের দক্ষতা<span class="en">Carnot cycle and efficiency</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ফরাসি প্রকৌশলী সাদি কার্নো একটি আদর্শ ইঞ্জিনের কথা ভাবেন, যার সব ধাপ প্রত্যাবর্তী। দুটি নির্দিষ্ট তাপমাত্রার মধ্যে চলা কোনো ইঞ্জিন এর চেয়ে বেশি দক্ষ হতে পারে না।</p>
+<h3>চারটি ধাপ</h3>
+<ol class="method">
+  <li><span><b>A → B সমোষ্ণ প্রসারণ</b> \(T_1\) তাপমাত্রায়: গ্যাস উৎস থেকে \(Q_1=nRT_1\ln\dfrac{V_B}{V_A}\) তাপ নেয়।</span></li>
+  <li><span><b>B → C রুদ্ধতাপীয় প্রসারণ:</b> Q = 0, গ্যাস কাজ করে ঠান্ডা হয়ে \(T_2\)-তে নামে।</span></li>
+  <li><span><b>C → D সমোষ্ণ সংকোচন</b> \(T_2\) তাপমাত্রায়: তাপগ্রাহকে \(Q_2=nRT_2\ln\dfrac{V_C}{V_D}\) তাপ বর্জন।</span></li>
+  <li><span><b>D → A রুদ্ধতাপীয় সংকোচন:</b> গ্যাস গরম হয়ে আবার \(T_1\)-এ ফেরে।</span></li>
+</ol>
+<p>দুই রুদ্ধতাপীয় ধাপ থেকে \(V_B/V_A=V_C/V_D\), তাই \(Q_2/Q_1=T_2/T_1\)। ফলে</p>
+<div class="eq">\[\eta_{\text{কার্নো}}=1-\frac{Q_2}{Q_1}=1-\frac{T_2}{T_1}\]</div>
+<div class="note"><b>লক্ষ করো:</b> দক্ষতা শুধু দুই তাপমাত্রার ওপর নির্ভর করে, কার্যকরী বস্তুর ওপর নয়। 100% দক্ষতার জন্য \(T_2=0\) K লাগবে, যা অসম্ভব। আবার \(T_2=T_1\) হলে দক্ষতা শূন্য: একই তাপমাত্রার দুই তাপাধার থেকে কোনো কাজ পাওয়া যায় না। নিচের ল্যাব এই দুটো অবস্থাই নাকচ করে।</div>
+
+<div class="lab" id="cn">
+  <div class="lab-head"><b>কার্নো চক্র ল্যাব</b><span class="tag">1 mol গ্যাস, V_A = 1 L, V_B = 2 L · বাকি দুই বিন্দু রুদ্ধতাপীয় শর্ত থেকে</span></div>
+  <div class="lab-body">
+    <div class="stage">
+      <svg id="cnPV" viewBox="0 0 360 230" role="img" aria-label="কার্নো চক্রের P-V লেখচিত্র"></svg>
+      <svg id="cnFlow" viewBox="0 0 360 170" role="img" aria-label="উৎস থেকে তাপ, কাজ আর তাপগ্রাহকে বর্জিত তাপের প্রবাহ"></svg>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="cnTh">উৎসের তাপমাত্রা T₁ <output id="cnTho"></output></label><input type="range" id="cnTh" min="200" max="1200" step="10" value="500"></div>
+      <div class="ctl"><label for="cnTc">তাপগ্রাহকের তাপমাত্রা T₂ <output id="cnTco"></output></label><input type="range" id="cnTc" min="0" max="1200" step="10" value="300"></div>
+      <div class="btns" id="cnGas" role="group" aria-label="গ্যাসের ধরন">
+        <button class="b on" type="button" data-g="mono">এক-পরমাণুক</button><button class="b" type="button" data-g="di">দ্বি-পরমাণুক</button>
+      </div>
+      <div class="btns"><button class="b" type="button" id="cnCar">গাড়ির ইঞ্জিন (≈ 900 K → 300 K)</button><button class="b" type="button" id="cnPlant">বিদ্যুৎকেন্দ্র (≈ 800 K → 310 K)</button></div>
+      <dl class="readout" id="cnOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <div class="fml small">\(\eta=1-\dfrac{T_2}{T_1},\quad Q_1=nRT_1\ln\dfrac{V_B}{V_A},\quad W=Q_1-Q_2\)</div>
+    <ol id="cnWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q">একটি কার্নো ইঞ্জিন 500 K ও 300 K তাপমাত্রার মধ্যে চলে এবং প্রতি চক্রে উৎস থেকে 1000 J তাপ নেয়। দক্ষতা, প্রতি চক্রে কাজ ও বর্জিত তাপ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\eta=1-T_2/T_1\), \(W=\eta Q_1\), \(Q_2=Q_1-W\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\eta=1-300/500=0.4=40\%\)</li><li>\(W=0.4\times1000=400\) J</li><li>\(Q_2=1000-400=600\) J (যাচাই: \(Q_2/Q_1=0.6=T_2/T_1\) ✓)</li></ol></div>
+<span class="ans">η = 40%, W = 400 J, Q₂ = 600 J</span></div></details>
+<details class="ex"><summary><span class="q">তাপগ্রাহকের তাপমাত্রা 27 °C। কার্নো ইঞ্জিনের দক্ষতা 50% করতে উৎসের তাপমাত্রা কত হতে হবে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(T_2=27+273=300\) K</li><li>\(0.5=1-300/T_1\Rightarrow T_1=300/0.5=600\) K = 327 °C</li></ol></div>
+<span class="ans">600 K (327 °C)</span></div></details>
+</section>
+
+<section class="chap" id="fridge" data-title="রেফ্রিজারেটর ও কার্যসম্পাদন সহগ" data-n="১.১০">
+<div class="sec-head"><span class="num">১.১০</span><h2>রেফ্রিজারেটর ও কার্যসম্পাদন সহগ<span class="en">Refrigerator and coefficient of performance (COP)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>রেফ্রিজারেটর হলো উল্টো দিকে চলা তাপ ইঞ্জিন। কম্প্রেসর W কাজ করে ভেতরের শীতল কক্ষ (\(T_2\)) থেকে \(Q_2\) তাপ টেনে নেয় এবং পেছনের জালির মতো কয়েল দিয়ে ঘরে (\(T_1\)) \(Q_1=Q_2+W\) তাপ ছেড়ে দেয়। এজন্য ফ্রিজের পেছনটা গরম থাকে।</p>
+<div class="def"><b>কার্যসম্পাদন সহগ (COP, K):</b> যত কাজ খরচ হলো, তার তুলনায় শীতল কক্ষ থেকে কত তাপ সরানো গেল।</div>
+<div class="eq">\[K=\frac{Q_2}{W}=\frac{Q_2}{Q_1-Q_2},\qquad K_{\text{কার্নো}}=\frac{T_2}{T_1-T_2}\]</div>
+<p>দক্ষতার মতো K 1-এর চেয়ে কম হওয়ার বাধ্যবাধকতা নেই; ভালো ফ্রিজের K 3 থেকে 6 হতে পারে। ভেতর আর বাইরের তাপমাত্রার পার্থক্য যত বেশি, K তত কম, অর্থাৎ বিদ্যুৎ খরচ তত বেশি। <b>তাপ পাম্প</b> একই যন্ত্র, কিন্তু উদ্দেশ্য ঘর গরম করা: তার সহগ \(Q_1/W=T_1/(T_1-T_2)\)।</p>
+<p class="small">কার্নো ইঞ্জিনের দক্ষতা η আর একই দুই তাপমাত্রার কার্নো ফ্রিজের K-এর সম্পর্ক: \(K=\dfrac{1-\eta}{\eta}\)।</p>
+<details class="ex"><summary><span class="q">একটি আদর্শ ফ্রিজের ভেতর −3 °C এবং ঘরের তাপমাত্রা 27 °C। এর COP কত? ভেতর থেকে 900 J তাপ সরাতে কত কাজ লাগবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(T_2=270\) K, \(T_1=300\) K, \(Q_2=900\) J</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(K=\dfrac{270}{300-270}=\dfrac{270}{30}=9\)</li><li>\(W=Q_2/K=900/9=100\) J</li><li>ঘরে বর্জিত তাপ \(Q_1=900+100=1000\) J</li></ol></div>
+<span class="ans">K = 9, W = 100 J</span></div></details>
+</section>
+
+<section class="chap" id="entropy" data-title="এনট্রপি" data-n="১.১১">
+<div class="sec-head"><span class="num">১.১১</span><h2>এনট্রপি<span class="en">Entropy</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কার্নো চক্রে দেখেছি \(Q_1/T_1=Q_2/T_2\)। অর্থাৎ "তাপ ÷ তাপমাত্রা" রাশিটি প্রত্যাবর্তী চক্রে সংরক্ষিত থাকে। এই রাশির নাম এনট্রপি, প্রতীক S। এটি একটি অবস্থা চলক।</p>
+<div class="eq">\[dS=\frac{dQ}{T},\qquad \Delta S=\int\frac{dQ}{T}\]</div>
+<p>একক J K⁻¹। এনট্রপিকে ব্যবস্থার বিশৃঙ্খলার মাপ ভাবা যায়: বরফ (সাজানো অণু) গলে পানি হলে, বা গ্যাস বড় আয়তনে ছড়িয়ে পড়লে এনট্রপি বাড়ে।</p>
+<h3>কিছু দরকারি ফল</h3>
+<ul>
+  <li><b>অবস্থার পরিবর্তন</b> (গলন, স্ফুটন, স্থির T-তে): \(\Delta S=\dfrac{mL}{T}\)</li>
+  <li><b>তাপমাত্রা বদলালে</b> (আপেক্ষিক তাপ c): \(\Delta S=mc\ln\dfrac{T_2}{T_1}\)</li>
+  <li><b>আদর্শ গ্যাসের সমোষ্ণ প্রসারণ:</b> \(\Delta S=\dfrac QT=nR\ln\dfrac{V_2}{V_1}\)</li>
+  <li><b>প্রত্যাবর্তী রুদ্ধতাপীয় প্রক্রিয়া:</b> dQ = 0, তাই ΔS = 0 (এজন্য একে সম-এনট্রপি প্রক্রিয়াও বলে)।</li>
+</ul>
+<div class="def"><b>দ্বিতীয় সূত্র, এনট্রপির ভাষায়:</b> বিচ্ছিন্ন ব্যবস্থার মোট এনট্রপি কখনো কমে না। প্রত্যাবর্তী প্রক্রিয়ায় স্থির থাকে (ΔS = 0), অপ্রত্যাবর্তী প্রক্রিয়ায় বাড়ে (ΔS > 0)।</div>
+<p>গরম ও ঠান্ডা পানি মেশালে গরম অংশের এনট্রপি যতটা কমে, ঠান্ডা অংশের তার চেয়ে বেশি বাড়ে। কারণ একই তাপ Q কম তাপমাত্রায় ঢুকলে Q/T বড় হয়। তাই মোট এনট্রপি বাড়ে, আর মিশ্রণ নিজে নিজে আলাদা হয় না।</p>
+<details class="ex"><summary><span class="q">0 °C তাপমাত্রার 1 kg বরফ গলে 0 °C-এর পানি হলো। এনট্রপির পরিবর্তন কত? (বরফ গলনের আপেক্ষিক সুপ্ততাপ 3.36 × 10⁵ J kg⁻¹)</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\Delta S=mL/T\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(T=273\) K</li><li>\(\Delta S=\dfrac{1\times3.36\times10^5}{273}=1230.77\) J K⁻¹</li></ol></div>
+<span class="ans">≈ +1231 J K⁻¹ (এনট্রপি বাড়ে)</span></div></details>
+<details class="ex"><summary><span class="q">1 kg পানিকে 300 K থেকে 350 K-এ গরম করলে এনট্রপি কত বাড়ে? (c = 4200 J kg⁻¹ K⁻¹)</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\Delta S=mc\ln(T_2/T_1)\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\ln(350/300)=\ln1.1667=0.15415\)</li><li>\(\Delta S=1\times4200\times0.15415=647.4\) J K⁻¹</li></ol></div>
+<span class="ans">≈ 647.4 J K⁻¹</span></div></details>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বোর্ড-ধাঁচের প্রশ্ন। আগে নিজে চেষ্টা কর, তারপর সমাধান খুলে মিলিয়ে নাও।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> একটি সিলিন্ডারে 300 K তাপমাত্রায় 2 mol এক-পরমাণুক আদর্শ গ্যাস 0.02 m³ আয়তন দখল করে আছে। রাফি গ্যাসটিকে সমোষ্ণভাবে এবং মিতু একই আদি অবস্থা থেকে রুদ্ধতাপীয়ভাবে আয়তন দ্বিগুণ করল। (গ) রাফির ক্ষেত্রে গ্যাস কর্তৃক কাজ নির্ণয় কর। (ঘ) কার ক্ষেত্রে গ্যাস বেশি কাজ করেছে? P-V লেখের সাহায্যে গাণিতিকভাবে বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>এক-পরমাণুক গ্যাসে γ = 5/3, \(C_V=\tfrac32R\)। রুদ্ধতাপীয় প্রসারণে তাপমাত্রা কমে।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(W=nRT\ln\dfrac{V_2}{V_1}=2\times8.314\times300\times\ln2\)</li><li>\(=4988.4\times0.6931=3457.7\) J</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>রুদ্ধতাপীয়তে \(T_2=T_1(V_1/V_2)^{\gamma-1}=300\times2^{-2/3}=300/1.5874=188.99\) K</li><li>\(W=nC_V(T_1-T_2)=2\times12.471\times111.01\approx2768.9\) J</li><li>শেষ চাপ: সমোষ্ণে \(P_1/2\approx1.25\times10^5\) Pa, রুদ্ধতাপীয়তে \(P_1/2^{5/3}\approx0.79\times10^5\) Pa (\(P_1\approx2.49\times10^5\) Pa)</li><li>রুদ্ধতাপীয় রেখা খাড়া বলে প্রতিটি আয়তনে তার চাপ কম, তাই নিচের ক্ষেত্রফল ছোট। 3457.7 J > 2768.9 J, তাই রাফির (সমোষ্ণ) ক্ষেত্রে গ্যাস বেশি কাজ করেছে। সমোষ্ণে তাপাধার তাপ জোগায়, রুদ্ধতাপীয়তে গ্যাস নিজের অন্তঃস্থ শক্তি থেকে কাজ করে।</li></ol></div>
+<span class="ans">(গ) ≈ 3457.7 J (ঘ) সমোষ্ণ প্রসারণে বেশি (রুদ্ধতাপীয়তে ≈ 2769 J)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> একটি কার্নো ইঞ্জিনের উৎসের তাপমাত্রা 227 °C এবং তাপগ্রাহকের তাপমাত্রা 27 °C। দক্ষতা বাড়াতে দুটি প্রস্তাব এল: (১) উৎসের তাপমাত্রা 100 K বাড়ানো, (২) তাপগ্রাহকের তাপমাত্রা 100 K কমানো। (গ) ইঞ্জিনটির দক্ষতা নির্ণয় কর। (ঘ) কোন প্রস্তাবটি দক্ষতা বেশি বাড়াবে? গাণিতিক যুক্তি দাও।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(T_1=500\) K, \(T_2=300\) K</li><li>\(\eta=1-300/500=0.4=40\%\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>প্রস্তাব (১): \(\eta=1-300/600=0.5=50\%\)</li><li>প্রস্তাব (২): \(\eta=1-200/500=0.6=60\%\)</li><li>তাপগ্রাহকের তাপমাত্রা কমানো বেশি কার্যকর। কারণ \(\eta=1-T_2/T_1\)-এ \(T_2\) লবে থাকে; \(T_1\) বাড়ালে ভগ্নাংশ ধীরে কমে, কিন্তু \(T_2\) কমালে সরাসরি কমে।</li></ol></div>
+<span class="ans">(গ) 40% (ঘ) প্রস্তাব (২): 60%, প্রস্তাব (১): 50%</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> একটি আদর্শ (কার্নো) ফ্রিজের ভেতরের তাপমাত্রা −3 °C এবং ঘরের তাপমাত্রা 27 °C। এর কম্প্রেসর 150 W ক্ষমতায় চলে। (গ) ফ্রিজটির কার্যসম্পাদন সহগ নির্ণয় কর। (ঘ) 0 °C তাপমাত্রার 1 kg পানিকে 5 মিনিটে বরফ করা কি এই ফ্রিজের পক্ষে সম্ভব? বিশ্লেষণ কর। (L = 3.36 × 10⁵ J kg⁻¹)</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(T_2=270\) K, \(T_1=300\) K</li><li>\(K=270/(300-270)=9\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>প্রতি সেকেন্ডে সরানো তাপ \(=K\times P=9\times150=1350\) W</li><li>বরফ করতে সরাতে হবে \(Q=mL=3.36\times10^5\) J</li><li>সময় \(=3.36\times10^5/1350=248.9\) s ≈ 4.15 মিনিট</li><li>4.15 মিনিট &lt; 5 মিনিট, তাই আদর্শ ফ্রিজে সম্ভব। তবে বাস্তব ফ্রিজের COP কার্নো মানের চেয়ে অনেক কম, তাই বাস্তবে আরও বেশি সময় লাগবে।</li></ol></div>
+<span class="ans">(গ) K = 9 (ঘ) আদর্শভাবে সম্ভব, ≈ 249 s লাগে</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> 80 °C তাপমাত্রার 0.5 kg পানির সাথে 20 °C তাপমাত্রার 0.5 kg পানি মেশানো হলো। পাত্র ও পরিবেশে তাপ হারায় না। (c = 4200 J kg⁻¹ K⁻¹) (গ) মিশ্রণের চূড়ান্ত তাপমাত্রা নির্ণয় কর। (ঘ) "মোট তাপ সংরক্ষিত, তাই মোট এনট্রপিও অপরিবর্তিত থাকে।" উক্তিটি যাচাই কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>সমান ভর ও একই c, তাই \(T_f=\dfrac{353+293}{2}=323\) K = 50 °C</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>গরম অংশ: \(\Delta S_1=0.5\times4200\times\ln\dfrac{323}{353}=2100\times(-0.08882)=-186.5\) J K⁻¹</li><li>ঠান্ডা অংশ: \(\Delta S_2=2100\times\ln\dfrac{323}{293}=2100\times0.09748=+204.7\) J K⁻¹</li><li>মোট \(\Delta S=-186.5+204.7=+18.2\) J K⁻¹ > 0</li><li>তাপ সংরক্ষিত হলেও এনট্রপি বেড়েছে, কারণ মিশ্রণ একটি অপ্রত্যাবর্তী প্রক্রিয়া। তাই উক্তিটি সঠিক নয়।</li></ol></div>
+<span class="ans">(গ) 323 K (50 °C) (ঘ) সঠিক নয়, মোট এনট্রপি ≈ 18.2 J K⁻¹ বাড়ে</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো (যেমন কার্নো, এনট্রপি)">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">প্রথম সূত্র (first law)</div><div class="eq">\(Q=\Delta U+W\)</div><div class="fw">Q: গৃহীত তাপ, W: গ্যাস কর্তৃক কাজ</div></div>
+<div class="fitem"><div class="fn">অন্তঃস্থ শক্তির পরিবর্তন (internal energy)</div><div class="eq">\(\Delta U=nC_V\Delta T\)</div><div class="fw">আদর্শ গ্যাসে যেকোনো প্রক্রিয়ায়</div></div>
+<div class="fitem"><div class="fn">গ্যাস কর্তৃক কাজ (work)</div><div class="eq">\(W=\int P\,dV\)</div><div class="fw">P-V লেখের নিচের ক্ষেত্রফল</div></div>
+<div class="fitem"><div class="fn">সমচাপ কাজ (isobaric)</div><div class="eq">\(W=P\Delta V=nR\Delta T\)</div><div class="fw">স্থির চাপে</div></div>
+<div class="fitem"><div class="fn">সমোষ্ণ কাজ (isothermal)</div><div class="eq">\(W=nRT\ln\dfrac{V_2}{V_1}\)</div><div class="fw">ΔU = 0, Q = W</div></div>
+<div class="fitem"><div class="fn">রুদ্ধতাপীয় শর্ত (adiabatic)</div><div class="eq">\(PV^\gamma=\text{ধ্রুবক},\ TV^{\gamma-1}=\text{ধ্রুবক}\)</div><div class="fw">Q = 0</div></div>
+<div class="fitem"><div class="fn">রুদ্ধতাপীয় কাজ (adiabatic work)</div><div class="eq">\(W=\dfrac{P_1V_1-P_2V_2}{\gamma-1}\)</div><div class="fw">W = −ΔU</div></div>
+<div class="fitem"><div class="fn">মেয়ারের সম্পর্ক (Mayer)</div><div class="eq">\(C_P-C_V=R,\ \gamma=C_P/C_V\)</div><div class="fw">এক-পরমাণুক γ = 5/3, দ্বি-পরমাণুক γ = 7/5</div></div>
+<div class="fitem"><div class="fn">ইঞ্জিনের দক্ষতা (efficiency)</div><div class="eq">\(\eta=\dfrac{W}{Q_1}=1-\dfrac{Q_2}{Q_1}\)</div><div class="fw">যেকোনো তাপ ইঞ্জিন</div></div>
+<div class="fitem"><div class="fn">কার্নো দক্ষতা (Carnot)</div><div class="eq">\(\eta=1-\dfrac{T_2}{T_1}\)</div><div class="fw">T কেলভিনে, 0 &lt; T₂ &lt; T₁</div></div>
+<div class="fitem"><div class="fn">ফ্রিজের সহগ (COP)</div><div class="eq">\(K=\dfrac{Q_2}{W}=\dfrac{T_2}{T_1-T_2}\)</div><div class="fw">শেষ রূপটি কার্নো ফ্রিজের জন্য</div></div>
+<div class="fitem"><div class="fn">এনট্রপি (entropy)</div><div class="eq">\(\Delta S=\dfrac{Q}{T}\)</div><div class="fw">স্থির তাপমাত্রায় প্রত্যাবর্তী তাপ আদান-প্রদান</div></div>
+<div class="fitem"><div class="fn">উত্তাপনে এনট্রপি (entropy on heating)</div><div class="eq">\(\Delta S=mc\ln\dfrac{T_2}{T_1}\)</div><div class="fw">আপেক্ষিক তাপ c স্থির ধরে</div></div>
+<div class="fitem"><div class="fn">অবস্থা পরিবর্তনে এনট্রপি (phase change)</div><div class="eq">\(\Delta S=\dfrac{mL}{T}\)</div><div class="fw">গলন বা স্ফুটনাঙ্কে</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল, ব্যবহৃত সূত্র আর হিসাব দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/physics/2nd-paper/">← সব অধ্যায়: পদার্থবিজ্ঞান দ্বিতীয় পত্র</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/thermo.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, fmt, p, el, arrow, text, readout, work, bindRange } = Scholar;
+  const T = Thermo;
+  const KIND = { isobaric: 'সমচাপ', isothermal: 'সমোষ্ণ', adiabatic: 'রুদ্ধতাপীয়', isochoric: 'সম-আয়তন' };
+  const pick = (box, attr, cb) => {
+    $$('button', box).forEach(b => b.addEventListener('click', () => {
+      $$('button', box).forEach(o => o.classList.toggle('on', o === b));
+      cb(b.dataset[attr]);
+    }));
+  };
+
+  /* ---------- hero: P-V process lab ---------- */
+  let kind = 'isobaric', gas = 'mono', pr = null;
+  const cyl = $('#pvCyl'), pvPlot = $('#pvPlot');
+  const rnd = T.randoms(7, 104);
+  const dots = Array.from({ length: 26 }, (_, i) => ({ x: rnd[4 * i], y: rnd[4 * i + 1], vx: rnd[4 * i + 2] * 2 - 1, vy: rnd[4 * i + 3] * 2 - 1 }));
+  const CX0 = 40, CX1 = 300, CY0 = 22, CY1 = 92;           // cylinder interior
+  const pistonX = (V, Vmax) => CX0 + 30 + (CX1 - CX0 - 40) * Math.min(1, V / Vmax);
+  let dotEls = [], gasW = 100;
+
+  function drawCylinder() {
+    cyl.textContent = '';
+    const r = pr, Vmax = Math.max(r.V1, r.V2) * 1.05;
+    const x1 = pistonX(r.V1, Vmax), x2 = pistonX(r.V2, Vmax);
+    gasW = x2 - CX0;
+    const hot = Math.min(1, Math.max(0, (r.T2 - 100) / 1400));
+    // walls: insulated (hatched) for adiabatic
+    const wall = kind === 'adiabatic' ? 'stroke:var(--muted);stroke-dasharray:4 3' : 'stroke:var(--ink)';
+    el('rect', { x: CX0, y: CY0, width: gasW, height: CY1 - CY0, style: 'fill:var(--b);fill-opacity:' + (0.08 + 0.32 * hot).toFixed(2) }, cyl);
+    el('path', { d: `M${CX1 + 10},${CY0} H${CX0} V${CY1} H${CX1 + 10}`, fill: 'none', style: wall, 'stroke-width': kind === 'adiabatic' ? 5 : 2.5 }, cyl);
+    if (Math.abs(x2 - x1) > 2) el('line', { x1, y1: CY0 - 6, x2: x1, y2: CY1 + 6, style: 'stroke:var(--muted)', 'stroke-dasharray': '3 3' }, cyl);
+    el('rect', { x: x2, y: CY0 + 2, width: 9, height: CY1 - CY0 - 4, rx: 2, style: 'fill:var(--ink)' }, cyl);
+    el('line', { x1: x2 + 9, y1: (CY0 + CY1) / 2, x2: 350, y2: (CY0 + CY1) / 2, style: 'stroke:var(--ink)', 'stroke-width': 4 }, cyl);
+    if (Math.abs(x2 - x1) > 6) arrow(cyl, x1 + 4, CY0 - 10, x2, CY0 - 10, r.V2 > r.V1 ? '--c' : '--muted', r.V2 > r.V1 ? 'hC' : 'hK');
+    // heat arrows below the cylinder
+    if (Math.abs(r.Q) > 1e-6) {
+      const inward = r.Q > 0, n = Math.min(4, 1 + Math.round(Math.abs(r.Q) / 1500));
+      for (let i = 0; i < n; i++) {
+        const xx = CX0 + 20 + i * 34;
+        if (inward) arrow(cyl, xx, 124, xx, CY1 + 4, '--b', 'hB'); else arrow(cyl, xx, CY1 + 4, xx, 124, '--a', 'hA');
+      }
+      text(cyl, CX0 + 20 + n * 34, 118, inward ? 'Q গ্রহণ' : 'Q বর্জন', inward ? '--b' : '--a', { 'font-size': 12 });
+    } else text(cyl, CX0 + 8, 116, kind === 'adiabatic' ? 'অপরিবাহী দেয়াল: Q = 0' : 'Q = 0', '--muted', { 'font-size': 12 });
+    text(cyl, 4, 16, 'T₂ = ' + fmt(r.T2, 0) + ' K', '--ink', { 'font-size': 12 });
+    dotEls = dots.map(() => el('circle', { r: 3, style: 'fill:var(--b)' }, cyl));
+    placeDots();
+  }
+  function placeDots() {
+    dots.forEach((d, i) => { dotEls[i].setAttribute('cx', (CX0 + 4 + d.x * Math.max(4, gasW - 8)).toFixed(1)); dotEls[i].setAttribute('cy', (CY0 + 4 + d.y * (CY1 - CY0 - 8)).toFixed(1)); });
+  }
+  Scholar.loop(dt => {
+    if (!pr) return true;
+    const sp = 0.25 * Math.sqrt(pr.T2 / 300) * 60 / Math.max(40, gasW);
+    for (const d of dots) {
+      d.x += d.vx * sp * dt * 3; d.y += d.vy * sp * dt * 3 * gasW / 70;
+      if (d.x < 0) { d.x = -d.x; d.vx = -d.vx; } if (d.x > 1) { d.x = 2 - d.x; d.vx = -d.vx; }
+      if (d.y < 0) { d.y = -d.y; d.vy = -d.vy; } if (d.y > 1) { d.y = 2 - d.y; d.vy = -d.vy; }
+      d.x = Math.min(1, Math.max(0, d.x)); d.y = Math.min(1, Math.max(0, d.y));
+    }
+    placeDots();
+    return true;
+  }).start();
+
+  function pvDraw() {
+    const n = +$('#pvN').value, T1 = +$('#pvT').value, VL = +$('#pvV').value, r = +$('#pvR').value;
+    $('#pvRl').textContent = kind === 'isochoric' ? 'তাপমাত্রা অনুপাত T₂/T₁' : 'আয়তন অনুপাত V₂/V₁';
+    pr = T.process(kind, n, T1, VL / 1000, r, gas);
+    if (!pr) return;
+    // plot in litres and kPa
+    const path = pr.path.map(([V, P]) => [V * 1000, P / 1000]);
+    const Vmax = Math.max(pr.V1, pr.V2) * 1000, Pmax = Math.max(pr.P1, pr.P2) / 1000;
+    const expand = pr.W >= 0;
+    const series = [];
+    if (kind === 'adiabatic') series.push({ f: V => V > 0 ? (n * T.R * T1 / (V / 1000)) / 1000 : NaN, color: '--muted', dash: '5 4', width: 1.6 });
+    series.push({ pts: path, color: expand ? '--r' : '--b', fill: kind !== 'isochoric', width: 3 });
+    Scholar.plot(pvPlot, {
+      x: [0, Vmax * 1.15], y: [0, Pmax * 1.2], xl: 'V (L)', yl: 'P (kPa)', series,
+      dots: [{ x: pr.V1 * 1000, y: pr.P1 / 1000, color: '--ink', label: '1' }, { x: pr.V2 * 1000, y: pr.P2 / 1000, color: '--b', label: '2' }]
+    });
+    drawCylinder();
+    readout($('#pvOut'), [
+      ['গ্যাস কর্তৃক কাজ W', fmt(pr.W, 1) + ' J'],
+      ['গৃহীত তাপ Q', fmt(pr.Q, 1) + ' J'],
+      ['ΔU', fmt(pr.dU, 1) + ' J'],
+      ['P₁ → P₂', fmt(pr.P1 / 1000, 1) + ' → ' + fmt(pr.P2 / 1000, 1) + ' kPa'],
+      ['V₁ → V₂', fmt(pr.V1 * 1000, 2) + ' → ' + fmt(pr.V2 * 1000, 2) + ' L'],
+      ['T₁ → T₂', fmt(pr.T1, 0) + ' → ' + fmt(pr.T2, 1) + ' K']
+    ]);
+    const G = pr.gamma, Cv = T.cv(gas), dT = pr.T2 - pr.T1;
+    const st = [['প্রক্রিয়া: ' + KIND[kind] + ', γ = ' + fmt(G, 3) + ', C_V = ' + fmt(Cv, 3) + ' J mol⁻¹ K⁻¹', 'P₁ = nRT₁/V₁ = ' + fmt(pr.P1 / 1000, 1) + ' kPa']];
+    if (kind === 'isobaric') st.push(['চাপ স্থির, তাই V/T স্থির: T₂ = T₁ × V₂/V₁ = ' + fmt(pr.T2, 1) + ' K (মনে রাখো 1 kPa × 1 L = 1 J)', 'W = PΔV = ' + fmt(pr.P1 / 1000, 2) + ' kPa × ' + p((pr.V2 - pr.V1) * 1000, 2) + ' L = ' + fmt(pr.W, 1) + ' J'], ['ΔU = nC_VΔT', '= ' + fmt(n, 1) + ' × ' + fmt(Cv, 3) + ' × ' + p(dT, 1) + ' = ' + fmt(pr.dU, 1) + ' J'], ['প্রথম সূত্র', 'Q = ΔU + W = ' + fmt(pr.dU, 1) + ' + ' + p(pr.W, 1) + ' = ' + fmt(pr.Q, 1) + ' J']);
+    if (kind === 'isothermal') st.push(['T স্থির, তাই ΔU = 0 এবং P₂ = P₁V₁/V₂', 'W = nRT ln(V₂/V₁) = ' + fmt(n, 1) + ' × 8.314 × ' + fmt(T1, 0) + ' × ln ' + fmt(r, 2) + ' = ' + fmt(pr.W, 1) + ' J'], ['প্রথম সূত্র: Q = 0 + W', 'Q = ' + fmt(pr.Q, 1) + ' J']);
+    if (kind === 'adiabatic') st.push(['Q = 0, TV^(γ−1) স্থির', 'T₂ = T₁(V₁/V₂)^(γ−1) = ' + fmt(T1, 0) + ' × ' + fmt(1 / r, 3) + '^' + fmt(G - 1, 3) + ' = ' + fmt(pr.T2, 1) + ' K'], ['ΔU = nC_VΔT', '= ' + fmt(n, 1) + ' × ' + fmt(Cv, 3) + ' × ' + p(dT, 1) + ' = ' + fmt(pr.dU, 1) + ' J'], ['প্রথম সূত্র: 0 = ΔU + W', 'W = −ΔU = ' + fmt(pr.W, 1) + ' J' + (pr.W > 0 ? ' (প্রসারণে গ্যাস ঠান্ডা হয়)' : pr.W < 0 ? ' (সংকোচনে গ্যাস গরম হয়)' : '')]);
+    if (kind === 'isochoric') st.push(['V স্থির, তাই W = 0 এবং P/T স্থির', 'P₂ = P₁ × T₂/T₁ = ' + fmt(pr.P2 / 1000, 1) + ' kPa'], ['Q = ΔU = nC_VΔT', '= ' + fmt(n, 1) + ' × ' + fmt(Cv, 3) + ' × ' + p(dT, 1) + ' = ' + fmt(pr.Q, 1) + ' J']);
+    if (Math.abs(r - 1) < 1e-9) st.push(['অনুপাত 1: অবস্থা বদলায়নি, তাই সব রাশি শূন্য', '']);
+    work($('#pvWork'), st);
+  }
+  pick($('#pvKind'), 'k', k => { kind = k; pvDraw(); });
+  pick($('#pvGas'), 'g', g => { gas = g; pvDraw(); });
+  ['pvN', 'pvT', 'pvV', 'pvR'].map((id, i) => bindRange(id, ['', ' K', ' L', ''][i], pvDraw)).forEach(b => b.upd());
+
+  /* ---------- Carnot lab ---------- */
+  let cgas = 'mono';
+  const cnPV = $('#cnPV'), cnFlow = $('#cnFlow');
+  function flow(Th, Tc, c) {
+    cnFlow.textContent = '';
+    el('rect', { x: 90, y: 6, width: 180, height: 30, rx: 10, style: 'fill:var(--b);fill-opacity:.2;stroke:var(--b)' }, cnFlow);
+    el('rect', { x: 90, y: 134, width: 180, height: 30, rx: 10, style: 'fill:var(--a);fill-opacity:.2;stroke:var(--a)' }, cnFlow);
+    text(cnFlow, 100, 26, 'উৎস T₁ = ' + fmt(Th, 0) + ' K', '--ink', { 'font-size': 12 });
+    text(cnFlow, 100, 154, 'তাপগ্রাহক T₂ = ' + fmt(Tc, 0) + ' K', '--ink', { 'font-size': 12 });
+    el('circle', { cx: 180, cy: 85, r: 24, style: 'fill:var(--sheet);stroke:var(--ink)', 'stroke-width': 2 }, cnFlow);
+    text(cnFlow, 164, 90, 'ইঞ্জিন', '--ink', { 'font-size': 11 });
+    if (!c) { text(cnFlow, 20, 90, 'অবৈধ', '--b'); return; }
+    const w = q => 2 + 14 * q / c.Q1;
+    el('line', { x1: 180, y1: 36, x2: 180, y2: 61, style: 'stroke:var(--b)', 'stroke-width': w(c.Q1) }, cnFlow);
+    el('line', { x1: 180, y1: 109, x2: 180, y2: 134, style: 'stroke:var(--a)', 'stroke-width': w(c.Q2) }, cnFlow);
+    el('line', { x1: 204, y1: 85, x2: 300, y2: 85, style: 'stroke:var(--r)', 'stroke-width': w(c.W) }, cnFlow);
+    text(cnFlow, 188, 54, 'Q₁ = ' + fmt(c.Q1, 0) + ' J', '--b', { 'font-size': 12 });
+    text(cnFlow, 188, 126, 'Q₂ = ' + fmt(c.Q2, 0) + ' J', '--a', { 'font-size': 12 });
+    text(cnFlow, 236, 76, 'W = ' + fmt(c.W, 0) + ' J', '--r', { 'font-size': 12 });
+  }
+  function cnDraw() {
+    const Th = +$('#cnTh').value, Tc = +$('#cnTc').value;
+    const c = T.carnotCycle(Th, Tc, 1, 0.001, 2, cgas);
+    if (!c) {
+      Scholar.plot(cnPV, { x: [0, 5], y: [0, 5000], xl: 'V (L)', yl: 'P (kPa)', series: [] });
+      text(cnPV, 60, 100, Tc <= 0 ? 'T₂ = 0 K সম্ভব নয়' : 'T₂ ≥ T₁: কোনো কাজ পাওয়া যায় না', '--b');
+      flow(Th, Tc, null);
+      readout($('#cnOut'), [['দক্ষতা η', '—'], ['অবস্থা', 'অবৈধ']]);
+      work($('#cnWork'), [[Tc <= 0
+        ? 'তাপগ্রাহক 0 K হলে η = 100% হতো, যা দ্বিতীয় (কেলভিন-প্ল্যাঙ্ক) সূত্র ও তৃতীয় সূত্র দুটোই নিষেধ করে। T₂ বাড়াও।'
+        : 'T₂ ≥ T₁ হলে উৎস থেকে তাপগ্রাহকে তাপ যায় না, তাই ইঞ্জিন চলে না (η ≤ 0)। T₂ কে T₁-এর চেয়ে কম কর।', 'শর্ত: 0 K < T₂ < T₁']]);
+      return;
+    }
+    const L = v => v * 1000, k = v => v / 1000;
+    const series = c.branches.map((b, i) => ({ pts: b.map(([V, P]) => [L(V), k(P)]), color: i % 2 ? '--c' : (i === 0 ? '--b' : '--a'), width: 2.6 }));
+    const lab = [['A', c.A], ['B', c.B], ['C', c.C], ['D', c.D]];
+    Scholar.plot(cnPV, {
+      x: [0, L(c.C.V) * 1.12], y: [0, k(c.A.P) * 1.12], xl: 'V (L)', yl: 'P (kPa)', series,
+      dots: lab.map(([s, q]) => ({ x: L(q.V), y: k(q.P), color: '--ink', r: 3.5, label: s }))
+    });
+    flow(Th, Tc, c);
+    readout($('#cnOut'), [
+      ['দক্ষতা η', fmt(c.eta * 100, 1) + ' %'],
+      ['Q₁ (A→B)', fmt(c.Q1, 1) + ' J'],
+      ['W = Q₁ − Q₂', fmt(c.W, 1) + ' J'],
+      ['Q₂ (C→D)', fmt(c.Q2, 1) + ' J'],
+      ['ফ্রিজ হিসেবে K', fmt(T.copFridge(Th, Tc), 2)],
+      ['ΔS = Q₁/T₁ = Q₂/T₂', fmt(c.dS, 3) + ' J/K']
+    ]);
+    work($('#cnWork'), [
+      ['দক্ষতা শুধু দুই তাপমাত্রার ওপর নির্ভর করে', 'η = 1 − ' + fmt(Tc, 0) + '/' + fmt(Th, 0) + ' = ' + fmt(c.eta, 4)],
+      ['সমোষ্ণ প্রসারণে নেওয়া তাপ (n = 1, V_B/V_A = 2)', 'Q₁ = 8.314 × ' + fmt(Th, 0) + ' × ln 2 = ' + fmt(c.Q1, 1) + ' J'],
+      ['রুদ্ধতাপীয় ধাপ: V_C/V_B = (T₁/T₂)^(1/(γ−1)), γ = ' + fmt(c.gamma, 3), 'V_C = ' + fmt(L(c.C.V), 2) + ' L, V_D = ' + fmt(L(c.D.V), 2) + ' L'],
+      ['বর্জিত তাপ', 'Q₂ = 8.314 × ' + fmt(Tc, 0) + ' × ln(V_C/V_D) = ' + fmt(c.Q2, 1) + ' J'],
+      ['নিট কাজ = চক্রের ঘেরা ক্ষেত্রফল', 'W = ' + fmt(c.Q1, 1) + ' − ' + fmt(c.Q2, 1) + ' = ' + fmt(c.W, 1) + ' J']
+    ]);
+  }
+  pick($('#cnGas'), 'g', g => { cgas = g; cnDraw(); });
+  const cTh = bindRange('cnTh', ' K', cnDraw), cTc = bindRange('cnTc', ' K', cnDraw);
+  const preset = (h, c) => { cTh.inp.value = h; cTc.inp.value = c; cTh.upd(); cTc.upd(); };
+  $('#cnCar').addEventListener('click', () => preset(900, 300));
+  $('#cnPlant').addEventListener('click', () => preset(800, 310));
+  cTh.upd(); cTc.upd();
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    [R`তাপগতিবিদ্যার শূন্যতম সূত্র থেকে কোন রাশির ধারণা পাওয়া যায়?`, ['অন্তঃস্থ শক্তি', 'তাপমাত্রা', 'এনট্রপি', 'কাজ'], 1, R`দুটি বস্তু তৃতীয় একটির সাথে তাপীয় সাম্যে থাকলে পরস্পরের সাথেও সাম্যে থাকে। সাম্যে থাকা বস্তুগুলোর সাধারণ ধর্মটিই তাপমাত্রা।`],
+    [R`একটি গ্যাস 800 J তাপ নিয়ে 300 J কাজ করলে অন্তঃস্থ শক্তির পরিবর্তন কত?`, ['1100 J', '−500 J', '500 J', '300 J'], 2, R`\(\Delta U=Q-W=800-300=500\) J।`],
+    [R`আদর্শ গ্যাসের সমোষ্ণ প্রক্রিয়ায় কোনটি সঠিক?`, ['Q = 0', 'W = 0', 'ΔU = 0', 'ΔP = 0'], 2, R`আদর্শ গ্যাসের U শুধু তাপমাত্রার ওপর নির্ভর করে। T স্থির, তাই ΔU = 0 এবং Q = W।`],
+    [R`রুদ্ধতাপীয় প্রক্রিয়ার শর্ত কোনটি?`, [R`\(PV=\) ধ্রুবক`, R`\(PV^\gamma=\) ধ্রুবক`, R`\(V/T=\) ধ্রুবক`, R`\(P/T=\) ধ্রুবক`], 1, R`Q = 0 শর্তে প্রথম সূত্র ও \(PV=nRT\) মিলিয়ে \(PV^\gamma\) ধ্রুবক পাওয়া যায়। PV = ধ্রুবক হলো সমোষ্ণের শর্ত।`],
+    [R`সম-আয়তন প্রক্রিয়ায় গ্যাসকে 400 J তাপ দিলে গ্যাস কর্তৃক কাজ কত?`, ['400 J', '200 J', '0 J', '−400 J'], 2, R`আয়তন না বদলালে \(W=\int P\,dV=0\)। সব তাপ অন্তঃস্থ শক্তি বাড়ায়: ΔU = 400 J।`],
+    [R`এক-পরমাণুক আদর্শ গ্যাসের γ এর মান কত?`, ['1.33', '1.40', '1.67', '1.00'], 2, R`f = 3, তাই \(\gamma=1+2/f=5/3\approx1.67\)। দ্বি-পরমাণুকে 1.40, বহু-পরমাণুকে 1.33।`],
+    [R`মেয়ারের সম্পর্ক কোনটি?`, [R`\(C_P+C_V=R\)`, R`\(C_P-C_V=R\)`, R`\(C_P/C_V=R\)`, R`\(C_V-C_P=R\)`], 1, R`স্থির চাপে বাড়তি তাপ প্রসারণের কাজ \(P\Delta V=nR\Delta T\) জোগায়, তাই প্রতি মোলে \(C_P\) বড় হয় ঠিক R পরিমাণ।`],
+    [R`P-V লেখচিত্রে বক্ররেখার নিচের ক্ষেত্রফল কী নির্দেশ করে?`, ['অন্তঃস্থ শক্তি', 'গ্যাস কর্তৃক কাজ', 'তাপমাত্রা', 'এনট্রপি'], 1, R`\(W=\int P\,dV\), যা P বনাম V লেখের নিচের ক্ষেত্রফল।`],
+    [R`একই আদি অবস্থা থেকে একই আয়তন প্রসারণে কোনটি বেশি কাজ করে?`, ['রুদ্ধতাপীয়', 'সমোষ্ণ', 'দুটো সমান', 'বলা যায় না'], 1, R`রুদ্ধতাপীয় রেখা খাড়া (ঢাল \(-\gamma P/V\)), তাই প্রতি আয়তনে চাপ কম থাকে এবং নিচের ক্ষেত্রফল ছোট। সমোষ্ণে কাজ বেশি।`],
+    [R`500 K ও 400 K তাপমাত্রার মধ্যে চলা কার্নো ইঞ্জিনের দক্ষতা কত?`, ['80%', '25%', '20%', '50%'], 2, R`\(\eta=1-400/500=0.2=20\%\)।`],
+    [R`কার্নো ইঞ্জিনের দক্ষতা 100% হতে হলে তাপগ্রাহকের তাপমাত্রা কত হতে হবে?`, ['0 °C', '0 K', '273 K', 'উৎসের সমান'], 1, R`\(\eta=1-T_2/T_1=1\) হলে \(T_2=0\) K, যা অর্জন করা যায় না। তাই কোনো ইঞ্জিনই 100% দক্ষ নয়।`],
+    [R`দ্বিতীয় সূত্রের কেলভিন-প্ল্যাঙ্ক বিবৃতি অনুযায়ী কোনটি অসম্ভব?`, ['তাপকে আংশিক কাজে রূপান্তর', 'একটি মাত্র তাপাধার থেকে তাপ নিয়ে পুরোটা কাজে রূপান্তর', 'কাজকে পুরোপুরি তাপে রূপান্তর', 'উষ্ণ থেকে শীতলে তাপ প্রবাহ'], 1, R`চক্রীয় যন্ত্র কিছু তাপ শীতল তাপাধারে বর্জন না করে কাজ দিতে পারে না। কাজ থেকে পুরোপুরি তাপ (ঘর্ষণ) কিন্তু সম্ভব।`],
+    [R`একটি কার্নো ফ্রিজ 250 K ও 300 K তাপমাত্রার মধ্যে চলে। এর COP কত?`, ['5', '6', '0.83', '1.2'], 0, R`\(K=T_2/(T_1-T_2)=250/50=5\)।`],
+    [R`ক্লসিয়াস বিবৃতির সরাসরি প্রয়োগ কোনটিতে দেখা যায়?`, ['ফ্রিজ চালাতে বিদ্যুৎ লাগে', 'বরফ গলে পানি হয়', 'গ্যাস প্রসারিত হলে ঠান্ডা হয়', 'পাম্পে বাতাস গরম হয়'], 0, R`শীতল বস্তু থেকে উষ্ণে তাপ নিতে বাইরে থেকে কাজ করতে হয়। ফ্রিজের কম্প্রেসর সেই কাজ করে।`],
+    [R`এনট্রপির একক কোনটি?`, ['J', 'J K⁻¹', 'J kg⁻¹', 'W K⁻¹'], 1, R`\(\Delta S=Q/T\), তাই একক জুল ÷ কেলভিন = J K⁻¹।`],
+    [R`প্রত্যাবর্তী রুদ্ধতাপীয় প্রক্রিয়ায় এনট্রপির পরিবর্তন কত?`, ['ধনাত্মক', 'ঋণাত্মক', 'শূন্য', 'অসীম'], 2, R`dQ = 0, তাই \(dS=dQ/T=0\)। একে সম-এনট্রপি প্রক্রিয়া বলে।`],
+    [R`গরম ও ঠান্ডা পানি মেশালে মোট এনট্রপি—`, ['কমে', 'বাড়ে', 'অপরিবর্তিত থাকে', 'প্রথমে বাড়ে পরে কমে'], 1, R`একই তাপ কম তাপমাত্রায় ঢুকলে Q/T বড় হয়, তাই ঠান্ডা অংশের লাভ গরম অংশের ক্ষতির চেয়ে বেশি। মিশ্রণ অপ্রত্যাবর্তী, তাই ΔS > 0।`],
+    [R`রুদ্ধতাপীয় প্রসারণে গ্যাসের তাপমাত্রা কমে কেন?`, ['তাপ বর্জন করে বলে', 'অন্তঃস্থ শক্তি খরচ করে কাজ করে বলে', 'চাপ বাড়ে বলে', 'অণুর সংখ্যা কমে বলে'], 1, R`Q = 0, তাই \(W=-\Delta U\)। কাজ ধনাত্মক হলে ΔU ঋণাত্মক, অর্থাৎ তাপমাত্রা কমে।`],
+    [R`2 mol আদর্শ গ্যাস স্থির চাপে 100 K গরম হলে গ্যাস কর্তৃক কাজ কত? (R = 8.314 J mol⁻¹ K⁻¹)`, ['831.4 J', '1662.8 J', '2494.2 J', '415.7 J'], 1, R`\(W=P\Delta V=nR\Delta T=2\times8.314\times100=1662.8\) J।`],
+    [R`একটি ইঞ্জিন প্রতি চক্রে 1200 J তাপ নিয়ে 900 J বর্জন করে। দক্ষতা কত?`, ['75%', '25%', '33%', '50%'], 1, R`\(W=1200-900=300\) J, \(\eta=300/1200=25\%\)।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
