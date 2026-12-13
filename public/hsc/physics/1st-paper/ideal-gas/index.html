@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব · এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র · HSC | Scholar</title>
+<meta name="description" content="গ্যাসের সূত্র, আদর্শ গ্যাস সমীকরণ, গতিতত্ত্ব থেকে চাপ, মূল গড় বর্গবেগ, তাপমাত্রা ও গতিশক্তি, স্বাধীনতার মাত্রা, গড় মুক্ত পথ এবং আর্দ্রতা ও শিশিরাঙ্ক, বাক্সে অণুর সিমুলেশনসহ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/physics/1st-paper/ideal-gas/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব · এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/physics/1st-paper/ideal-gas/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+</head>
+<body data-chapter="hsc/physics/1st-paper/ideal-gas" data-chapter-title="আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব" data-chapter-sub="এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ১০">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/physics/">পদার্থবিজ্ঞান</a><span class="sep">/</span><a href="/hsc/physics/1st-paper/">পদার্থবিজ্ঞান প্রথম পত্র</a><span class="sep">/</span><b aria-current="page">১০. আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ১০</div>
+  <h1>আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব<span class="en">Ideal Gas and Kinetic Theory</span></h1>
+  <p class="lead">বেলুনের ভেতরে কোটি কোটি অণু প্রতি সেকেন্ডে কয়েকশো মিটার বেগে ছুটছে আর দেয়ালে ধাক্কা খাচ্ছে। এই অসংখ্য ছোট ধাক্কার যোগফলই গ্যাসের <b>চাপ</b>, আর অণুগুলো গড়ে কত দ্রুত ছোটে তারই মাপ <b>তাপমাত্রা</b>। নিচের বাক্সে তাপমাত্রা <b style="color:var(--r)">T</b> বাড়িয়ে দেখো অণুগুলো কীভাবে দ্রুত হয়, আর পিস্টন সরিয়ে আয়তন <b style="color:var(--b)">V</b> কমালে দেয়ালে ধাক্কা কীভাবে বাড়ে।</p>
+
+  <div class="lab" id="pb">
+    <div class="lab-head"><b>বাক্সে গ্যাসের অণু ল্যাব</b><span class="tag">প্রতিটি বিন্দু = 1 mmol নাইট্রোজেন · গোলাপি দ্রুত, সবুজ ধীর · একই seed থেকে শুরু, তাই প্রতিবার একই ছবি</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="pbSvg" viewBox="0 0 420 270" role="img" aria-label="পিস্টনসহ বাক্সে ছুটন্ত গ্যাস অণু ও চাপমাপক"></svg></div>
+      <div class="controls">
+        <div class="ctl"><label for="pbT">তাপমাত্রা T <output id="pbTo"></output></label><input type="range" id="pbT" min="100" max="1000" step="10" value="300"></div>
+        <div class="ctl"><label for="pbV">আয়তন V <output id="pbVo"></output></label><input type="range" id="pbV" min="1" max="4" step="0.1" value="2"></div>
+        <div class="ctl"><label for="pbN">অণুর বিন্দু সংখ্যা N <output id="pbNo"></output></label><input type="range" id="pbN" min="10" max="150" step="10" value="60"></div>
+        <div class="btns"><button class="b" type="button" id="pbGo">❚❚ থামাও</button><button class="b" type="button" id="pbSeed">নতুন বিন্যাস</button></div>
+        <dl class="readout" id="pbOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <div class="fml small">\(PV=nRT,\quad c_{rms}=\sqrt{\dfrac{3RT}{M}},\quad \bar E=\tfrac32kT\)</div>
+      <ol id="pbWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="prep" data-title="শুরুর আগে" data-n="শুরু">
+<div class="sec-head"><span class="num">শুরু</span><h2>শুরুর আগে যা লাগবে<span class="en">Before you start</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>এই অধ্যায়ের প্রায় সব অঙ্কে তিনটি জিনিস লাগে:</p>
+<ul>
+  <li><b>পরম তাপমাত্রা:</b> গ্যাসের সূত্রে তাপমাত্রা সবসময় কেলভিনে: \(T=t+273\)। সেলসিয়াসে বসালে উত্তর ভুল হবে, কারণ 0 °C মানে "তাপ নেই" নয়।</li>
+  <li><b>মোল ও অ্যাভোগাড্রো সংখ্যা:</b> 1 mol পদার্থে \(N_A=6.022\times10^{23}\) টি অণু। মোল সংখ্যা \(n=\dfrac{m}{M}=\dfrac{N}{N_A}\), যেখানে M মোলার ভর (kg/mol)।</li>
+  <li><b>চাপের একক:</b> 1 atm = 76 cmHg = \(1.013\times10^5\) Pa। আয়তন 1 L = \(10^{-3}\) m³, 1 cm³ = \(10^{-6}\) m³।</li>
+</ul>
+<h3>অঙ্ক করার পদ্ধতি</h3>
+<ol class="method">
+  <li><span><b>প্রদত্ত</b> রাশি SI এককে লেখো, তাপমাত্রা কেলভিনে।</span></li>
+  <li><span><b>কোনটি স্থির</b> দেখো: তাপমাত্রা (বয়েল), চাপ (চার্লস), আয়তন (চাপের সূত্র), নাকি কিছুই না (সমন্বিত সূত্র বা \(PV=nRT\))।</span></li>
+  <li><span><b>অনুপাতের অঙ্কে</b> একক বাতিল হয়ে যায়, তাই চাপ cmHg বা atm-এ রাখা চলে; কিন্তু \(PV=nRT\) এ R = 8.314 ব্যবহার করলে সব SI এককে চাই।</span></li>
+  <li><span><b>যাচাই:</b> গরম করলে চাপ বা আয়তন বাড়বে, অণুর বেগ বাড়বে; উত্তর কি তাই বলছে?</span></li>
+</ol>
+</section>
+
+<section class="chap" id="laws" data-title="গ্যাসের সূত্রাবলি" data-n="১০.১">
+<div class="sec-head"><span class="num">১০.১</span><h2>গ্যাসের সূত্রাবলি<span class="en">Boyle's, Charles's and pressure laws</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>সাইকেলের পাম্পের মুখ আঙুলে চেপে হাতল ঠেললে ভেতরের বাতাস ছোট জায়গায় আটকে যায় আর চাপ বাড়ে। রোদে রাখা টায়ার ফুলে ওঠে। এই অভিজ্ঞতাগুলোই তিনটি সূত্রে বাঁধা, প্রতিটিতে গ্যাসের ভর নির্দিষ্ট থাকে।</p>
+<div class="def"><b>বয়েলের সূত্র:</b> তাপমাত্রা স্থির থাকলে নির্দিষ্ট ভরের গ্যাসের আয়তন চাপের ব্যস্তানুপাতিক: \(V\propto\dfrac1P\), অর্থাৎ \(PV=\) ধ্রুবক, \(P_1V_1=P_2V_2\)।</div>
+<div class="def"><b>চার্লসের সূত্র:</b> চাপ স্থির থাকলে নির্দিষ্ট ভরের গ্যাসের আয়তন পরম তাপমাত্রার সমানুপাতিক: \(\dfrac{V_1}{T_1}=\dfrac{V_2}{T_2}\)।</div>
+<div class="def"><b>চাপের সূত্র:</b> আয়তন স্থির থাকলে নির্দিষ্ট ভরের গ্যাসের চাপ পরম তাপমাত্রার সমানুপাতিক: \(\dfrac{P_1}{T_1}=\dfrac{P_2}{T_2}\)।</div>
+<p>তিনটি মিলিয়ে <b>সমন্বিত সূত্র</b>: \(\dfrac{P_1V_1}{T_1}=\dfrac{P_2V_2}{T_2}\)। স্থির তাপমাত্রায় P–V লেখচিত্র একটি পরাবৃত্ত (hyperbola), যাকে <b>সমোষ্ণ রেখা</b> (isotherm) বলে; তাপমাত্রা যত বেশি, রেখা তত ওপরে।</p>
+
+<div class="lab" id="gl">
+  <div class="lab-head"><b>P–V সমোষ্ণ রেখা ল্যাব</b><span class="tag">ধূসর ড্যাশ: 200, 400, 600, 800 K এর সমোষ্ণ রেখা · সবুজ বিন্দু: গ্যাসের বর্তমান অবস্থা</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="glSvg" viewBox="0 0 360 230" role="img" aria-label="চাপ-আয়তন লেখচিত্রে সমোষ্ণ রেখা"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="glN">মোল সংখ্যা n <output id="glNo"></output></label><input type="range" id="glN" min="0.05" max="0.5" step="0.05" value="0.1"></div>
+      <div class="ctl"><label for="glT">তাপমাত্রা T <output id="glTo"></output></label><input type="range" id="glT" min="100" max="800" step="10" value="300"></div>
+      <div class="ctl"><label for="glV">আয়তন V <output id="glVo"></output></label><input type="range" id="glV" min="0.5" max="5" step="0.1" value="2"></div>
+      <div class="btns"><button class="b" type="button" id="glHalf">আয়তন অর্ধেক কর (T স্থির)</button><button class="b" type="button" id="glHot">T দ্বিগুণ কর (V স্থির)</button></div>
+      <dl class="readout" id="glOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <div class="fml small">\(P=\dfrac{nRT}{V}\) (V লিটারে বসালে P আসে kPa এ)</div>
+    <ol id="glWork"></ol>
+  </div>
+</div>
+
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">100 kPa চাপে 2 L বাতাসকে স্থির তাপমাত্রায় সংকুচিত করে 0.5 L করা হলো। নতুন চাপ কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(P_1=100\) kPa, \(V_1=2\) L, \(V_2=0.5\) L, T স্থির</div></div>
+<div class="row idea"><b>ধারণা</b><div>তাপমাত্রা স্থির, তাই বয়েলের সূত্র। আয়তন চার ভাগের এক ভাগ হলে চাপ চার গুণ।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(P_1V_1=P_2V_2\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(P_2=\dfrac{100\times2}{0.5}=400\) kPa</li></ol></div>
+<span class="ans">400 kPa</span></div></details>
+<details class="ex"><summary><span class="q">27 °C তাপমাত্রায় একটি গ্যাসের আয়তন 300 cm³। চাপ স্থির রেখে 127 °C এ গরম করলে আয়তন কত হবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(V_1=300\) cm³, \(T_1=27+273=300\) K, \(T_2=127+273=400\) K</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\dfrac{V_1}{T_1}=\dfrac{V_2}{T_2}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(V_2=\dfrac{300\times400}{300}=400\) cm³</li></ol></div>
+<span class="ans">400 cm³ (তাপমাত্রা সেলসিয়াসে প্রায় পাঁচ গুণ হলেও আয়তন মাত্র 4/3 গুণ)</span></div></details>
+<details class="ex"><summary><span class="q">সকালে 27 °C তাপমাত্রায় একটি গাড়ির টায়ারের চাপ 200 kPa। দীর্ঘ পথ চলার পর টায়ারের ভেতরের তাপমাত্রা 47 °C হলো। আয়তন প্রায় স্থির ধরলে চাপ কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(P_1=200\) kPa, \(T_1=300\) K, \(T_2=320\) K</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\dfrac{P_1}{T_1}=\dfrac{P_2}{T_2}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(P_2=\dfrac{200\times320}{300}=213.33\) kPa</li></ol></div>
+<span class="ans">213.33 kPa</span></div></details>
+<details class="ex"><summary><span class="q">27 °C তাপমাত্রা ও 1.5 atm চাপে একটি গ্যাসের আয়তন 600 cm³। প্রমাণ তাপমাত্রা ও চাপে (STP: 273 K, 1 atm) এর আয়তন কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(P_1=1.5\) atm, \(V_1=600\) cm³, \(T_1=300\) K; \(P_2=1\) atm, \(T_2=273\) K</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(V_2=\dfrac{P_1V_1T_2}{T_1P_2}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(V_2=\dfrac{1.5\times600\times273}{300\times1}=819\) cm³</li></ol></div>
+<span class="ans">819 cm³</span></div></details>
+</section>
+
+<section class="chap" id="abszero" data-title="পরম শূন্য ও কেলভিন স্কেল" data-n="১০.২">
+<div class="sec-head"><span class="num">১০.২</span><h2>পরম শূন্য তাপমাত্রা ও কেলভিন স্কেল<span class="en">Absolute zero and the kelvin scale</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>স্থির চাপে গ্যাসকে ঠান্ডা করতে থাকলে প্রতি 1 °C এ আয়তন 0 °C এর আয়তনের প্রায় \(\tfrac{1}{273}\) অংশ কমে: \(V_t=V_0\left(1+\dfrac{t}{273}\right)\)। V–t সরলরেখাটিকে পেছনে বাড়ালে সেটি t-অক্ষকে ছোঁয় −273 °C এ। এই তাপমাত্রায় আদর্শ গ্যাসের আয়তন (এবং অণুর গতিশক্তি) শূন্য হওয়ার কথা, তাই এর চেয়ে কম তাপমাত্রা সম্ভব নয়।</p>
+<div class="def"><b>পরম শূন্য তাপমাত্রা:</b> যে তাপমাত্রায় আদর্শ গ্যাসের অণুগুলোর রৈখিক গতিশক্তি শূন্য হয়ে যায়; এর মান −273.15 °C ≈ −273 °C = 0 K। এখান থেকে মাপা স্কেলই কেলভিন বা পরম স্কেল: \(T=t+273\)।</div>
+<div class="lab" id="cz">
+  <div class="lab-head"><b>পরম শূন্য খোঁজার ল্যাব</b><span class="tag">নীল রেখা: মাপা যায় এমন অংশ · ড্যাশ: পেছনে বাড়ানো অংশ (বাস্তবে গ্যাস আগেই তরল হয়)</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="czSvg" viewBox="0 0 360 220" role="img" aria-label="স্থির চাপে আয়তন বনাম সেলসিয়াস তাপমাত্রা"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="czV">0 °C এ আয়তন V₀ <output id="czVo"></output></label><input type="range" id="czV" min="100" max="500" step="10" value="273"></div>
+      <div class="ctl"><label for="czT">তাপমাত্রা t <output id="czTo"></output></label><input type="range" id="czT" min="-200" max="300" step="1" value="27"></div>
+      <dl class="readout" id="czOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="czWork"></ol></div>
+</div>
+<p class="small">V₀ যা-ই হোক, প্রতিটি রেখা −273 °C এ একই বিন্দুতে মেলে। এ কারণেই পরম শূন্য কোনো নির্দিষ্ট গ্যাসের বৈশিষ্ট্য নয়।</p>
+</section>
+
+<section class="chap" id="ideal" data-title="আদর্শ গ্যাস সমীকরণ" data-n="১০.৩">
+<div class="sec-head"><span class="num">১০.৩</span><h2>আদর্শ গ্যাস সমীকরণ<span class="en">Ideal gas equation</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>সমন্বিত সূত্রে \(\dfrac{PV}{T}\) ধ্রুবক। 1 mol গ্যাসের জন্য এই ধ্রুবক সব গ্যাসে একই, তার নাম <b>মোলার গ্যাস ধ্রুবক</b> R। n মোলের জন্য:</p>
+<div class="eq">\[PV=nRT,\qquad R=8.314\ \text{J mol}^{-1}\text{K}^{-1}\]</div>
+<p>অণুর সংখ্যা N দিয়ে লিখলে \(n=N/N_A\) বসিয়ে \(PV=NkT\), যেখানে \(k=\dfrac{R}{N_A}=1.38\times10^{-23}\) J K⁻¹ হলো <b>বোল্টজম্যান ধ্রুবক</b>, অর্থাৎ প্রতি অণুর গ্যাস ধ্রুবক। আর ভর m = nM হলে ঘনত্ব \(\rho=\dfrac{PM}{RT}\)।</p>
+<div class="def"><b>আদর্শ গ্যাস:</b> যে গ্যাস সব তাপমাত্রা ও চাপে \(PV=nRT\) মেনে চলে। এর অণুর নিজস্ব আয়তন নেই এবং অণুগুলোর মধ্যে আকর্ষণ নেই। বাস্তব গ্যাস নিম্ন চাপ ও উচ্চ তাপমাত্রায় প্রায় আদর্শ আচরণ করে।</div>
+<div class="tw"><table class="t"><tr><th>আদর্শ গ্যাস</th><th>বাস্তব গ্যাস</th></tr>
+<tr><td>অণুর আয়তন নগণ্য</td><td>অণুর নির্দিষ্ট আয়তন আছে, উচ্চ চাপে তা গুরুত্বপূর্ণ</td></tr>
+<tr><td>আন্তঃআণবিক আকর্ষণ নেই</td><td>আকর্ষণ আছে, তাই ঠান্ডা ও চাপে তরল হয়</td></tr>
+<tr><td>সব অবস্থায় \(PV=nRT\)</td><td>নিম্ন চাপ ও উচ্চ তাপমাত্রায় প্রায় \(PV=nRT\)</td></tr></table></div>
+<p>STP তে (273 K, 1 atm) যেকোনো গ্যাসের 1 mol এর আয়তন \(V=\dfrac{RT}{P}=\dfrac{8.314\times273}{1.013\times10^5}\approx22.4\) L।</p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">27 °C তাপমাত্রা ও 1 atm চাপে 10 L বাতাসে কত মোল এবং কতটি অণু আছে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(P=1.013\times10^5\) Pa, \(V=10^{-2}\) m³, \(T=300\) K</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(n=\dfrac{PV}{RT},\ N=nN_A\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(n=\dfrac{1.013\times10^5\times10^{-2}}{8.314\times300}=\dfrac{1013}{2494.2}=0.406\) mol</li><li>\(N=0.406\times6.022\times10^{23}=2.45\times10^{23}\) টি</li></ol></div>
+<span class="ans">0.406 mol, প্রায় 2.45 × 10²³ টি অণু</span></div></details>
+<details class="ex"><summary><span class="q">STP তে অক্সিজেনের ঘনত্ব নির্ণয় কর। (M = 0.032 kg/mol)</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\rho=\dfrac{PM}{RT}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\rho=\dfrac{1.013\times10^5\times0.032}{8.314\times273}=\dfrac{3241.6}{2269.7}=1.43\) kg/m³</li></ol></div>
+<span class="ans">1.43 kg/m³</span></div></details>
+</section>
+
+<section class="chap" id="postulates" data-title="গতিতত্ত্বের স্বীকার্য" data-n="১০.৪">
+<div class="sec-head"><span class="num">১০.৪</span><h2>গ্যাসের গতিতত্ত্বের স্বীকার্য<span class="en">Postulates of kinetic theory</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>গ্যাসের সূত্রগুলো পরীক্ষা থেকে পাওয়া। গতিতত্ত্ব দেখায়, অণুর সাধারণ কিছু ধর্ম ধরে নিলে নিউটনের গতিসূত্র থেকেই এই সূত্রগুলো বেরিয়ে আসে। ধরে নেওয়া হয়:</p>
+<ol class="method">
+  <li><span>প্রতিটি গ্যাস অসংখ্য ক্ষুদ্র, একই রকম অণু দিয়ে গঠিত; একটি গ্যাসের সব অণুর ভর সমান।</span></li>
+  <li><span>অণুগুলোর নিজস্ব আয়তন গ্যাসের মোট আয়তনের তুলনায় নগণ্য।</span></li>
+  <li><span>অণুগুলো সব দিকে এলোমেলোভাবে বিভিন্ন বেগে সরলরেখায় ছোটে; কোনো দিক বিশেষ নয়।</span></li>
+  <li><span>সংঘর্ষের মুহূর্ত ছাড়া অণুগুলোর মধ্যে কোনো আকর্ষণ বা বিকর্ষণ বল নেই।</span></li>
+  <li><span>অণুগুলোর নিজেদের মধ্যে ও দেয়ালের সাথে সংঘর্ষ সম্পূর্ণ স্থিতিস্থাপক, তাই মোট গতিশক্তি সংরক্ষিত।</span></li>
+  <li><span>সংঘর্ষের সময়কাল দুই সংঘর্ষের মধ্যবর্তী সময়ের তুলনায় নগণ্য।</span></li>
+</ol>
+<div class="note"><b>বাক্স ল্যাবের সাথে মিলিয়ে দেখো:</b> ওপরের সিমুলেশনে বিন্দুগুলোর আয়তন নেই, তারা একে অপরকে টানে না, আর দেয়ালে স্থিতিস্থাপকভাবে ফিরে আসে। ঠিক এই স্বীকার্যগুলোই কোড হিসেবে লেখা। সেখানে "সিমুলেশন ÷ তত্ত্ব" অনুপাত 1 এর কাছে থাকে, অর্থাৎ এলোমেলো ধাক্কা গুনেই তত্ত্বের চাপ পাওয়া যায়।</div>
+</section>
+
+<section class="chap" id="kpressure" data-title="অণুর গতি থেকে চাপ" data-n="১০.৫">
+<div class="sec-head"><span class="num">১০.৫</span><h2>অণুর গতি থেকে গ্যাসের চাপ<span class="en">Pressure from molecular motion</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>l বাহুর একটি ঘনকে N টি অণু আছে, প্রতিটির ভর m। একটি অণুর বেগ c, যার x, y, z উপাংশ u, v, w, তাই \(c^2=u^2+v^2+w^2\)।</p>
+<div class="stage"><svg id="kpSvg" viewBox="0 0 360 200" role="img" aria-label="ঘনকের দেয়ালে অণুর ধাক্কা ও ভরবেগের পরিবর্তন">
+  <rect x="40" y="30" width="150" height="150" style="fill:none;stroke:var(--ink)" stroke-width="2"/>
+  <polyline points="40,30 80,10 230,10 190,30" style="fill:none;stroke:var(--muted)" stroke-width="1.5"/>
+  <polyline points="230,10 230,160 190,180" style="fill:none;stroke:var(--muted)" stroke-width="1.5"/>
+  <rect x="186" y="30" width="8" height="150" style="fill:var(--b);opacity:.35"/>
+  <circle cx="140" cy="100" r="7" style="fill:var(--a)"/>
+  <line x1="148" y1="100" x2="180" y2="100" style="stroke:var(--a)" stroke-width="2.6" marker-end="url(#hA)"/>
+  <line x1="132" y1="112" x2="100" y2="112" style="stroke:var(--r)" stroke-width="2.6" marker-end="url(#hR)"/>
+  <text x="152" y="92" class="lbl" style="fill:var(--a)">+mu</text>
+  <text x="92" y="130" class="lbl" style="fill:var(--r)">−mu</text>
+  <text x="200" y="110" class="lbl" style="fill:var(--b)">A দেয়াল</text>
+  <text x="100" y="196" class="lbl" style="fill:var(--muted)">l</text>
+  <text x="250" y="60" class="lbl" style="fill:var(--ink)">প্রতি ধাক্কায়</text>
+  <text x="250" y="80" class="lbl" style="fill:var(--ink)">Δp = 2mu</text>
+  <text x="250" y="110" class="lbl" style="fill:var(--ink)">ধাক্কার ব্যবধান</text>
+  <text x="250" y="130" class="lbl" style="fill:var(--ink)">Δt = 2l/u</text>
+</svg></div>
+<ol class="steps">
+  <li>A দেয়ালে ধাক্কা খেয়ে অণুর বেগ u থেকে −u হয়; দেয়ালকে দেওয়া ভরবেগ \(2mu\)।</li>
+  <li>উল্টো দেয়াল ঘুরে আবার A তে আসতে লাগে \(2l/u\) সময়। তাই প্রতি সেকেন্ডে ভরবেগ দান, অর্থাৎ বল \(=\dfrac{2mu}{2l/u}=\dfrac{mu^2}{l}\)।</li>
+  <li>সব অণুর বল যোগ করে: \(F=\dfrac{m}{l}(u_1^2+u_2^2+\dots+u_N^2)=\dfrac{mN\overline{u^2}}{l}\)।</li>
+  <li>চাপ \(P=\dfrac{F}{l^2}=\dfrac{mN\overline{u^2}}{V}\), কারণ \(l^3=V\)।</li>
+  <li>অণুর গতি এলোমেলো, কোনো দিক বিশেষ নয়: \(\overline{u^2}=\overline{v^2}=\overline{w^2}=\tfrac13\overline{c^2}\)।</li>
+</ol>
+<div class="eq">\[P=\frac13\frac{mN}{V}\overline{c^2}=\frac13\rho\,\overline{c^2}=\frac13\rho\,c_{rms}^2\]</div>
+<p>এখানে \(\rho=mN/V\) গ্যাসের ঘনত্ব আর \(c_{rms}=\sqrt{\overline{c^2}}\) মূল গড় বর্গবেগ। সমীকরণটা বলে: চাপ বাড়ে অণু বেশি থাকলে (ঘনত্ব) এবং দ্রুত ছুটলে (বেগের বর্গ, কারণ দ্রুত অণু জোরে <i>এবং</i> ঘন ঘন ধাক্কা দেয়)।</p>
+<details class="ex"><summary><span class="q">1 atm চাপে হাইড্রোজেনের ঘনত্ব 0.09 kg/m³ হলে এর অণুর মূল গড় বর্গবেগ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(P=\tfrac13\rho c_{rms}^2\Rightarrow c_{rms}=\sqrt{\dfrac{3P}{\rho}}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(c_{rms}=\sqrt{\dfrac{3\times1.013\times10^5}{0.09}}=\sqrt{3.377\times10^6}=1837.57\) m/s</li></ol></div>
+<span class="ans">প্রায় 1838 m/s</span></div></details>
+</section>
+
+<section class="chap" id="rms" data-title="মূল গড় বর্গবেগ ও বেগের বণ্টন" data-n="১০.৬">
+<div class="sec-head"><span class="num">১০.৬</span><h2>মূল গড় বর্গবেগ ও অণুর বেগের বণ্টন<span class="en">rms speed and the Maxwell distribution</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>সব অণুর বেগ সমান নয়। তাই তিন রকম "গড়" ব্যবহার করা হয়। n টি অণুর বেগ \(c_1, c_2, \dots, c_n\) হলে:</p>
+<div class="eq">\[\bar c=\frac{c_1+c_2+\dots+c_n}{n},\qquad c_{rms}=\sqrt{\frac{c_1^2+c_2^2+\dots+c_n^2}{n}}\]</div>
+<p>\(PV=nRT\) আর \(P=\tfrac13\rho c_{rms}^2\) মিলিয়ে (ρ = nM/V) পাই:</p>
+<div class="eq">\[c_{rms}=\sqrt{\frac{3RT}{M}}=\sqrt{\frac{3kT}{m}},\qquad \bar c=\sqrt{\frac{8RT}{\pi M}},\qquad c_{mp}=\sqrt{\frac{2RT}{M}}\]</div>
+<p>এখানে \(c_{mp}\) সম্ভাব্যতম বেগ, অর্থাৎ সবচেয়ে বেশি অণু যে বেগের কাছাকাছি থাকে। সবসময় \(c_{mp}&lt;\bar c&lt;c_{rms}\), অনুপাত প্রায় 1 : 1.13 : 1.22। মূল কথা: <b>\(c_{rms}\propto\sqrt{T}\)</b> এবং <b>\(c_{rms}\propto 1/\sqrt{M}\)</b>। হালকা হাইড্রোজেন একই তাপমাত্রায় অক্সিজেনের চার গুণ দ্রুত।</p>
+
+<div class="lab" id="mx">
+  <div class="lab-head"><b>অণুর বেগ বণ্টন ল্যাব (ম্যাক্সওয়েল)</b><span class="tag">ভরাট বক্ররেখা: নির্বাচিত T · ড্যাশ: 300 K এ একই গ্যাস · বক্ররেখার নিচের মোট ক্ষেত্রফল 1</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="mxSvg" viewBox="0 0 360 230" role="img" aria-label="অণুর বেগের ম্যাক্সওয়েল বণ্টন লেখচিত্র"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="mxG">গ্যাস</label><select id="mxG"><option value="H2">হাইড্রোজেন (H₂)</option><option value="He">হিলিয়াম (He)</option><option value="N2" selected>নাইট্রোজেন (N₂)</option><option value="O2">অক্সিজেন (O₂)</option><option value="CO2">কার্বন ডাইঅক্সাইড (CO₂)</option></select></div>
+      <div class="ctl"><label for="mxT">তাপমাত্রা T <output id="mxTo"></output></label><input type="range" id="mxT" min="50" max="1500" step="10" value="300"></div>
+      <dl class="readout" id="mxOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="mxWork"></ol></div>
+</div>
+<p class="small">বণ্টনের সূত্র \(f(c)=4\pi\left(\dfrac{M}{2\pi RT}\right)^{3/2}c^2e^{-Mc^2/2RT}\) সিলেবাসের বাইরে; লেখচিত্রের আকার আর তিন বেগের ক্রম বুঝলেই চলবে।</p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">27 °C তাপমাত্রায় নাইট্রোজেন অণুর মূল গড় বর্গবেগ, গড় বেগ ও সম্ভাব্যতম বেগ নির্ণয় কর। (M = 0.028 kg/mol)</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(T=300\) K, \(M=0.028\) kg/mol</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(c_{rms}=\sqrt{\dfrac{3\times8.314\times300}{0.028}}=\sqrt{267235.7}=516.95\) m/s</li><li>\(\bar c=\sqrt{\dfrac{8\times8.314\times300}{\pi\times0.028}}=476.27\) m/s</li><li>\(c_{mp}=\sqrt{\dfrac{2\times8.314\times300}{0.028}}=422.09\) m/s</li></ol></div>
+<span class="ans">516.95 m/s, 476.27 m/s, 422.09 m/s</span></div></details>
+<details class="ex"><summary><span class="q">পাঁচটি অণুর বেগ 1, 2, 3, 4 ও 5 km/s। এদের গড় বেগ ও মূল গড় বর্গবেগ নির্ণয় কর।</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>গড় \(=\dfrac{1+2+3+4+5}{5}=3\) km/s</li><li>\(c_{rms}=\sqrt{\dfrac{1+4+9+16+25}{5}}=\sqrt{11}=3.317\) km/s</li></ol></div>
+<span class="ans">3 km/s ও 3.317 km/s (rms সবসময় সাধারণ গড়ের চেয়ে বড় বা সমান)</span></div></details>
+<details class="ex"><summary><span class="q">কোন তাপমাত্রায় অক্সিজেন অণুর মূল গড় বর্গবেগ 27 °C এর মানের দ্বিগুণ হবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>\(c_{rms}\propto\sqrt T\), তাই বেগ দ্বিগুণ করতে পরম তাপমাত্রা চার গুণ লাগবে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\dfrac{T_2}{T_1}=\left(\dfrac{c_2}{c_1}\right)^2=4\)</li><li>\(T_2=4\times300=1200\) K \(=927\) °C</li></ol></div>
+<span class="ans">1200 K বা 927 °C (54 °C নয়!)</span></div></details>
+</section>
+
+<section class="chap" id="ke" data-title="গতিশক্তি ও তাপমাত্রা" data-n="১০.৭">
+<div class="sec-head"><span class="num">১০.৭</span><h2>অণুর গড় গতিশক্তি ও তাপমাত্রা<span class="en">Kinetic energy and temperature</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>\(PV=\tfrac13mN\overline{c^2}\) এবং \(PV=NkT\) তুলনা করলে \(\tfrac13m\overline{c^2}=kT\), অর্থাৎ</p>
+<div class="eq">\[\bar E=\frac12m\,\overline{c^2}=\frac32kT\]</div>
+<p>এটাই তাপমাত্রার আণবিক অর্থ: <b>গ্যাসের পরম তাপমাত্রা তার অণুগুলোর গড় রৈখিক গতিশক্তির সমানুপাতিক</b>। গড় গতিশক্তি অণুর ভর বা গ্যাসের ধরনের ওপর নির্ভর করে না; একই তাপমাত্রায় H₂ আর O₂ অণুর গড় গতিশক্তি সমান, শুধু হালকা H₂ বেশি বেগে ছোটে। n মোল গ্যাসের মোট রৈখিক গতিশক্তি \(E=\tfrac32nRT\)।</p>
+<h3>গতিতত্ত্ব থেকে গ্যাসের সূত্র</h3>
+<ul>
+  <li><b>বয়েল:</b> T স্থির ⇒ \(\overline{c^2}\) স্থির ⇒ \(PV=\tfrac13mN\overline{c^2}=\) ধ্রুবক।</li>
+  <li><b>চার্লস:</b> P স্থির ⇒ \(V=\dfrac{mN\overline{c^2}}{3P}\propto\overline{c^2}\propto T\)।</li>
+  <li><b>অ্যাভোগাড্রো:</b> একই P, V, T তে দুই গ্যাসের \(\tfrac13m_1N_1\overline{c_1^2}=\tfrac13m_2N_2\overline{c_2^2}\) আর গড় গতিশক্তি সমান ⇒ \(N_1=N_2\)।</li>
+  <li><b>ডাল্টনের আংশিক চাপ:</b> মিশ্রণের প্রতিটি গ্যাস নিজের অণু দিয়ে আলাদা ধাক্কা দেয়, তাই মোট চাপ \(P=P_1+P_2+\dots\)।</li>
+</ul>
+<details class="ex"><summary><span class="q">27 °C তাপমাত্রায় একটি গ্যাস অণুর গড় গতিশক্তি এবং 2 mol হিলিয়ামের মোট রৈখিক গতিশক্তি নির্ণয় কর।</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\bar E=\tfrac32kT,\ E=\tfrac32nRT\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\bar E=1.5\times1.38\times10^{-23}\times300=6.21\times10^{-21}\) J</li><li>\(E=1.5\times2\times8.314\times300=7482.6\) J</li></ol></div>
+<span class="ans">6.21 × 10⁻²¹ J (যেকোনো গ্যাসে একই), 7482.6 J</span></div></details>
+</section>
+
+<section class="chap" id="dof" data-title="স্বাধীনতার মাত্রা ও সমবিভাজন" data-n="১০.৮">
+<div class="sec-head"><span class="num">১০.৮</span><h2>স্বাধীনতার মাত্রা ও শক্তির সমবিভাজন<span class="en">Degrees of freedom and equipartition</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>স্বাধীনতার মাত্রা (f):</b> কোনো অণুর অবস্থান ও বিন্যাস সম্পূর্ণ বর্ণনা করতে যতগুলো স্বাধীন রাশি (বা যত স্বাধীন উপায়ে সে শক্তি রাখতে পারে) লাগে।</div>
+<p>যেকোনো অণু x, y, z তিন দিকে সরতে পারে: 3টি রৈখিক মাত্রা। দ্বিপরমাণুক অণু (যেমন O₂) দুটি লম্ব অক্ষের চারদিকে ঘুরতেও পারে (নিজের অক্ষ বরাবর ঘূর্ণন গোনা হয় না): আরও 2টি। সাধারণ তাপমাত্রায় কম্পন ধরা হয় না।</p>
+<div class="tw"><table class="t"><tr><th>অণু</th><th>উদাহরণ</th><th>f</th><th>\(C_V\)</th><th>\(C_P\)</th><th>\(\gamma=C_P/C_V\)</th></tr>
+<tr><td>একপরমাণুক</td><td>He, Ne, Ar</td><td>3</td><td>\(\tfrac32R\)</td><td>\(\tfrac52R\)</td><td>1.67</td></tr>
+<tr><td>দ্বিপরমাণুক</td><td>H₂, N₂, O₂</td><td>5</td><td>\(\tfrac52R\)</td><td>\(\tfrac72R\)</td><td>1.40</td></tr>
+<tr><td>বহুপরমাণুক (অরৈখিক)</td><td>H₂O, CH₄</td><td>6</td><td>\(3R\)</td><td>\(4R\)</td><td>1.33</td></tr></table></div>
+<div class="def"><b>শক্তির সমবিভাজন নীতি:</b> তাপীয় সাম্যাবস্থায় অণুর প্রতিটি স্বাধীনতার মাত্রায় গড়ে \(\tfrac12kT\) শক্তি থাকে।</div>
+<p>তাই f মাত্রার n মোল আদর্শ গ্যাসের অন্তঃস্থ শক্তি \(U=\dfrac f2nRT\), মোলার আপেক্ষিক তাপ \(C_V=\dfrac f2R\), \(C_P=C_V+R\) এবং \(\gamma=1+\dfrac2f\)।</p>
+<details class="ex"><summary><span class="q">300 K তাপমাত্রায় 1 mol অক্সিজেনের অন্তঃস্থ শক্তি এবং γ নির্ণয় কর।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>O₂ দ্বিপরমাণুক, f = 5।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(U=\tfrac52\times1\times8.314\times300=6235.5\) J</li><li>\(\gamma=1+\tfrac25=1.4\)</li></ol></div>
+<span class="ans">6235.5 J, γ = 1.4</span></div></details>
+</section>
+
+<section class="chap" id="mfp" data-title="গড় মুক্ত পথ" data-n="১০.৯">
+<div class="sec-head"><span class="num">১০.৯</span><h2>গড় মুক্ত পথ<span class="en">Mean free path</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>অণু যদি সেকেন্ডে 500 m ছোটে, তাহলে ঘরের এক কোণে আতর খুললে অন্য কোণে গন্ধ পৌঁছাতে মিনিট লাগে কেন? কারণ অণুটি সোজা যায় না; অন্য অণুর সাথে সেকেন্ডে কয়েকশো কোটি বার ধাক্কা খেয়ে আঁকাবাঁকা পথে চলে।</p>
+<div class="def"><b>গড় মুক্ত পথ (λ):</b> পরপর দুটি সংঘর্ষের মধ্যে একটি অণু গড়ে যে দূরত্ব অবাধে অতিক্রম করে।</div>
+<div class="eq">\[\lambda=\frac{1}{\sqrt2\,\pi d^2 n_v}=\frac{kT}{\sqrt2\,\pi d^2P}\]</div>
+<p>এখানে d অণুর ব্যাস, \(n_v=N/V=P/kT\) একক আয়তনে অণুর সংখ্যা। চাপ বাড়লে (অণু ঘন হলে) বা অণু বড় হলে λ কমে; স্থির চাপে তাপমাত্রা বাড়লে λ বাড়ে। প্রতি সেকেন্ডে সংঘর্ষ সংখ্যা \(=\bar c/\lambda\)।</p>
+<div class="lab" id="rw">
+  <div class="lab-head"><b>এলোমেলো পথ ল্যাব</b><span class="tag">একটি অণুর 60টি মুক্ত পথ (seed দিয়ে নির্দিষ্ট) · প্রতিটি দিক বদল একটি সংঘর্ষ · ধাপের দৈর্ঘ্য λ এর অনুপাতে</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="rwSvg" viewBox="0 0 360 220" role="img" aria-label="সংঘর্ষের ফলে একটি অণুর আঁকাবাঁকা পথ"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="rwP">চাপ P <output id="rwPo"></output></label><input type="range" id="rwP" min="10" max="200" step="1" value="101"></div>
+      <div class="ctl"><label for="rwT">তাপমাত্রা T <output id="rwTo"></output></label><input type="range" id="rwT" min="100" max="1000" step="10" value="300"></div>
+      <div class="ctl"><label for="rwD">অণুর ব্যাস d (×10⁻¹⁰ m) <output id="rwDo"></output></label><input type="range" id="rwD" min="1" max="5" step="0.1" value="3.7"></div>
+      <div class="btns"><button class="b" type="button" id="rwNew">নতুন পথ</button></div>
+      <dl class="readout" id="rwOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="rwWork"></ol></div>
+</div>
+<details class="ex"><summary><span class="q">300 K তাপমাত্রা ও 1 atm চাপে নাইট্রোজেন অণুর (d = 3.7 × 10⁻¹⁰ m) গড় মুক্ত পথ নির্ণয় কর।</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\lambda=\dfrac{kT}{\sqrt2\pi d^2P}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(kT=1.38\times10^{-23}\times300=4.14\times10^{-21}\) J</li><li>\(\sqrt2\pi d^2P=1.414\times3.1416\times(3.7\times10^{-10})^2\times1.013\times10^5=6.16\times10^{-14}\)</li><li>\(\lambda=\dfrac{4.14\times10^{-21}}{6.16\times10^{-14}}=6.72\times10^{-8}\) m</li></ol></div>
+<span class="ans">প্রায় 6.72 × 10⁻⁸ m = 67 nm (অণুর ব্যাসের প্রায় 180 গুণ)</span></div></details>
+</section>
+
+<section class="chap" id="humidity" data-title="আর্দ্রতা ও শিশিরাঙ্ক" data-n="১০.১০">
+<div class="sec-head"><span class="num">১০.১০</span><h2>বায়ুর আর্দ্রতা ও শিশিরাঙ্ক<span class="en">Humidity and dew point</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বর্ষাকালে ঘাম শুকাতে চায় না, আবার ফ্রিজ থেকে বের করা ঠান্ডা পানির গ্লাসের গায়ে পানির ফোঁটা জমে। দুটোর পেছনেই বাতাসের জলীয় বাষ্প।</p>
+<div class="def"><b>সম্পৃক্ত বাষ্প:</b> কোনো তাপমাত্রায় নির্দিষ্ট আয়তনের বাতাস সর্বোচ্চ যতটা জলীয় বাষ্প ধরে রাখতে পারে, ততটা থাকলে বাতাস সম্পৃক্ত। তখনকার বাষ্পচাপ <b>সম্পৃক্ত বাষ্পচাপ</b>, যা তাপমাত্রা বাড়লে দ্রুত বাড়ে।</div>
+<div class="def"><b>শিশিরাঙ্ক:</b> যে তাপমাত্রায় ঠান্ডা করলে বাতাসে উপস্থিত জলীয় বাষ্প দিয়েই বাতাস সম্পৃক্ত হয় এবং বাষ্প জমে শিশির হতে শুরু করে।</div>
+<p><b>পরম আর্দ্রতা:</b> একক আয়তন বাতাসে উপস্থিত জলীয় বাষ্পের ভর (kg/m³ বা g/m³)। <b>আপেক্ষিক আর্দ্রতা:</b></p>
+<div class="eq">\[R=\frac{f}{F}\times100\%\]</div>
+<p>এখানে f = শিশিরাঙ্কে সম্পৃক্ত বাষ্পচাপ (= বাতাসে এখন যে বাষ্পচাপ আছে), F = বায়ুর তাপমাত্রায় সম্পৃক্ত বাষ্পচাপ। শিশিরাঙ্ক বায়ুর তাপমাত্রার যত কাছে, আপেক্ষিক আর্দ্রতা তত বেশি; দুটো সমান হলে R = 100%। শিশিরাঙ্ক মাপার যন্ত্রকে আর্দ্রতামাপক যন্ত্র (hygrometer) বলে, যেমন রেনোর আর্দ্রতামাপক বা শুষ্ক-আর্দ্র বাল্ব আর্দ্রতামাপক।</p>
+<div class="lab" id="hm">
+  <div class="lab-head"><b>শিশিরাঙ্ক ল্যাব</b><span class="tag">নীল রেখা: সম্পৃক্ত বাষ্পচাপ (আনুমানিক সূত্র) · বেগুনি f, সবুজ F · গ্লাসের তাপমাত্রা শিশিরাঙ্কের নিচে নামলে ফোঁটা জমে</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="hmSvg" viewBox="0 0 360 230" role="img" aria-label="তাপমাত্রার সাথে সম্পৃক্ত বাষ্পচাপের লেখচিত্র"></svg><svg id="hmGlass" viewBox="0 0 360 120" role="img" aria-label="ঠান্ডা পানির গ্লাসের গায়ে শিশির"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="hmT">বায়ুর তাপমাত্রা t <output id="hmTo"></output></label><input type="range" id="hmT" min="0" max="45" step="1" value="30"></div>
+      <div class="ctl"><label for="hmD">শিশিরাঙ্ক t<sub>d</sub> <output id="hmDo"></output></label><input type="range" id="hmD" min="-10" max="45" step="1" value="20"></div>
+      <div class="ctl"><label for="hmG">গ্লাসের তাপমাত্রা <output id="hmGo"></output></label><input type="range" id="hmG" min="0" max="45" step="1" value="12"></div>
+      <dl class="readout" id="hmOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><div class="fml small">\(R=\dfrac{f}{F}\times100\%\)</div><ol id="hmWork"></ol></div>
+</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">কোনো দিনে শিশিরাঙ্কে সম্পৃক্ত বাষ্পচাপ 17.5 mmHg এবং বায়ুর তাপমাত্রায় সম্পৃক্ত বাষ্পচাপ 31.8 mmHg। আপেক্ষিক আর্দ্রতা কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(R=\dfrac fF\times100\%\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(R=\dfrac{17.5}{31.8}\times100\%=55.03\%\)</li></ol></div>
+<span class="ans">প্রায় 55%</span></div></details>
+<details class="ex"><summary><span class="q">বাতাসে জলীয় বাষ্পের চাপ 14.5 mmHg। 16 °C ও 18 °C এ সম্পৃক্ত বাষ্পচাপ যথাক্রমে 13.6 ও 15.5 mmHg হলে শিশিরাঙ্ক কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>শিশিরাঙ্কে সম্পৃক্ত বাষ্পচাপ = উপস্থিত বাষ্পচাপ = 14.5 mmHg। এটি 16 ও 18 °C এর মাঝে, তাই সরলরৈখিকভাবে মাঝের মান (interpolation) নিই।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(t_d=16+\dfrac{14.5-13.6}{15.5-13.6}\times(18-16)=16+\dfrac{0.9}{1.9}\times2=16.95\) °C</li></ol></div>
+<span class="ans">প্রায় 16.95 °C</span></div></details>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বোর্ড-ধাঁচের প্রশ্ন। আগে নিজে চেষ্টা কর, তারপর সমাধান খুলে মিলিয়ে নাও।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> হাসপাতালের একটি 20 L অক্সিজেন সিলিন্ডারে 27 °C তাপমাত্রায় চাপ 5 atm। কিছু অক্সিজেন ব্যবহারের পর তাপমাত্রা 17 °C এ নেমে চাপ হলো 3 atm। (1 atm = 1.013 × 10⁵ Pa, O₂ এর M = 0.032 kg/mol) (গ) শুরুতে সিলিন্ডারে কত গ্রাম অক্সিজেন ছিল? (ঘ) "সিলিন্ডারের অর্ধেকের বেশি অক্সিজেন ব্যবহার হয়ে গেছে।" উক্তিটি গাণিতিকভাবে যাচাই কর।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>চাপ কমেছে 5 থেকে 3 atm, কিন্তু তাপমাত্রাও কমেছে। তাই শুধু চাপ দেখে বলা যাবে না; দুই অবস্থায় মোল সংখ্যা বের করতে হবে।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(n_1=\dfrac{P_1V}{RT_1}=\dfrac{5\times1.013\times10^5\times0.02}{8.314\times300}=4.061\) mol</li><li>ভর \(=4.061\times0.032=0.12997\) kg \(\approx130\) g</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(n_2=\dfrac{3\times1.013\times10^5\times0.02}{8.314\times290}=2.521\) mol</li><li>ব্যবহৃত \(=4.061-2.521=1.541\) mol, অর্থাৎ \(\dfrac{1.541}{4.061}\times100\%=37.93\%\)</li><li>37.93% &lt; 50%, তাই উক্তিটি সঠিক নয়। চাপ 40% কমলেও তাপমাত্রা কমার কারণে আসলে প্রায় 38% গ্যাস ব্যবহৃত হয়েছে।</li></ol></div>
+<span class="ans">(গ) প্রায় 130 g (ঘ) সঠিক নয়, প্রায় 37.93% ব্যবহৃত</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> একটি পাত্রে হাইড্রোজেন (M = 0.002 kg/mol) এবং আরেকটিতে অক্সিজেন (M = 0.032 kg/mol), দুটিই 27 °C তাপমাত্রায়। (গ) হাইড্রোজেন অণুর মূল গড় বর্গবেগ নির্ণয় কর। (ঘ) "একই তাপমাত্রায় হাইড্রোজেন অণু অক্সিজেন অণুর চার গুণ দ্রুত, কিন্তু দুই অণুর গড় গতিশক্তি সমান।" উক্তিটি বিশ্লেষণ কর এবং কোন তাপমাত্রায় অক্সিজেনের মূল গড় বর্গবেগ 27 °C এর হাইড্রোজেনের সমান হবে তা নির্ণয় কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(c_{H}=\sqrt{\dfrac{3\times8.314\times300}{0.002}}=\sqrt{3741300}=1934.24\) m/s</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(c_{O}=\sqrt{\dfrac{3\times8.314\times300}{0.032}}=483.56\) m/s; অনুপাত \(\dfrac{c_H}{c_O}=\sqrt{\dfrac{32}{2}}=4\)</li><li>গড় গতিশক্তি \(\tfrac32kT\) শুধু T এর ওপর নির্ভর করে, তাই দুটিতেই \(6.21\times10^{-21}\) J। O₂ অণু 16 গুণ ভারী, তাই একই শক্তিতে তার বেগ \(\sqrt{16}=4\) গুণ কম। উক্তিটি সঠিক।</li><li>\(c_O=c_H\) হতে হলে \(T=\dfrac{Mc^2}{3R}=\dfrac{0.032\times1934.24^2}{3\times8.314}=4800\) K</li></ol></div>
+<span class="ans">(গ) 1934.24 m/s (ঘ) উক্তিটি সঠিক; 4800 K</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> শীতের এক দিনে দুপুরে বায়ুর তাপমাত্রা 30 °C এবং শিশিরাঙ্ক 18 °C। রাতে তাপমাত্রা নেমে 16 °C হলো। 16 °C, 18 °C ও 30 °C এ সম্পৃক্ত বাষ্পচাপ যথাক্রমে 13.6, 15.5 ও 31.8 mmHg। (গ) দুপুরের আপেক্ষিক আর্দ্রতা নির্ণয় কর। (ঘ) রাতে ঘাসের ওপর শিশির জমবে কি? বাতাসে বাষ্পচাপের কী পরিবর্তন হবে বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(f=15.5\) mmHg (শিশিরাঙ্ক 18 °C), \(F=31.8\) mmHg (30 °C)</li><li>\(R=\dfrac{15.5}{31.8}\times100\%=48.74\%\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>রাতের তাপমাত্রা 16 °C, যা শিশিরাঙ্ক 18 °C এর চেয়ে কম। 18 °C এ নামতেই বাতাস সম্পৃক্ত হয় (R = 100%)।</li><li>16 °C এ বাতাস সর্বোচ্চ 13.6 mmHg বাষ্পচাপ ধরে রাখতে পারে, অথচ আছে 15.5 mmHg। বাড়তি অংশ (15.5 − 13.6 = 1.9 mmHg এর সমতুল্য বাষ্প) জমে শিশির হবে।</li><li>তাই হ্যাঁ, শিশির জমবে, আর বাতাসের বাষ্পচাপ কমে 13.6 mmHg হবে; নতুন শিশিরাঙ্ক 16 °C।</li></ol></div>
+<span class="ans">(গ) 48.74% (ঘ) হ্যাঁ, বাষ্পচাপ 15.5 থেকে 13.6 mmHg এ নামবে</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> দুটি সমান আয়তনের বদ্ধ পাত্রের একটিতে 2 mol হিলিয়াম, অন্যটিতে 2 mol নাইট্রোজেন, দুটিই 27 °C তাপমাত্রায়। প্রতিটিতে স্থির আয়তনে 500 J তাপ দেওয়া হলো। (গ) শুরুতে হিলিয়ামের অন্তঃস্থ শক্তি নির্ণয় কর। (ঘ) "সমান তাপ পেলে দুই গ্যাসের তাপমাত্রা সমান বাড়বে।" উক্তিটির যথার্থতা যাচাই কর।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>He একপরমাণুক (f = 3), N₂ দ্বিপরমাণুক (f = 5)। স্থির আয়তনে সব তাপ অন্তঃস্থ শক্তি বাড়ায়: \(Q=nC_V\Delta T\)।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(U=\tfrac32nRT=1.5\times2\times8.314\times300=7482.6\) J</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>He: \(C_V=\tfrac32R=12.471\), \(\Delta T=\dfrac{500}{2\times12.471}=20.05\) K</li><li>N₂: \(C_V=\tfrac52R=20.785\), \(\Delta T=\dfrac{500}{2\times20.785}=12.03\) K</li><li>N₂ অণু তাপের একটা অংশ ঘূর্ণন শক্তিতে রাখে, যা তাপমাত্রা বাড়ায় না। তাই উক্তিটি যথার্থ নয়; হিলিয়ামের তাপমাত্রা বেশি বাড়ে।</li></ol></div>
+<span class="ans">(গ) 7482.6 J (ঘ) যথার্থ নয়: He 20.05 K, N₂ 12.03 K বাড়ে</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">কেলভিন রূপান্তর</div><div class="eq">\(T=t+273\)</div><div class="fw">গ্যাসের যেকোনো সূত্রে তাপমাত্রা বসানোর আগে।</div></div>
+<div class="fitem"><div class="fn">বয়েলের সূত্র</div><div class="eq">\(P_1V_1=P_2V_2\)</div><div class="fw">তাপমাত্রা ও ভর স্থির।</div></div>
+<div class="fitem"><div class="fn">চার্লসের সূত্র</div><div class="eq">\(\dfrac{V_1}{T_1}=\dfrac{V_2}{T_2}\)</div><div class="fw">চাপ ও ভর স্থির।</div></div>
+<div class="fitem"><div class="fn">চাপের সূত্র</div><div class="eq">\(\dfrac{P_1}{T_1}=\dfrac{P_2}{T_2}\)</div><div class="fw">আয়তন ও ভর স্থির।</div></div>
+<div class="fitem"><div class="fn">সমন্বিত সূত্র</div><div class="eq">\(\dfrac{P_1V_1}{T_1}=\dfrac{P_2V_2}{T_2}\)</div><div class="fw">ভর স্থির, তিনটিই বদলায়।</div></div>
+<div class="fitem"><div class="fn">আদর্শ গ্যাস সমীকরণ</div><div class="eq">\(PV=nRT=NkT\)</div><div class="fw">মোল বা অণুর সংখ্যা জড়িত হলে; সব SI এককে।</div></div>
+<div class="fitem"><div class="fn">গ্যাসের ঘনত্ব</div><div class="eq">\(\rho=\dfrac{PM}{RT}\)</div><div class="fw">ঘনত্ব বা মোলার ভর চাইলে।</div></div>
+<div class="fitem"><div class="fn">বোল্টজম্যান ধ্রুবক</div><div class="eq">\(k=\dfrac{R}{N_A}=1.38\times10^{-23}\ \text{J K}^{-1}\)</div><div class="fw">প্রতি অণুর হিসাবে।</div></div>
+<div class="fitem"><div class="fn">গতিতত্ত্বে চাপ</div><div class="eq">\(P=\tfrac13\rho\,c_{rms}^2\)</div><div class="fw">চাপ ও ঘনত্ব থেকে বেগ।</div></div>
+<div class="fitem"><div class="fn">মূল গড় বর্গবেগ (rms)</div><div class="eq">\(c_{rms}=\sqrt{\dfrac{3RT}{M}}=\sqrt{\dfrac{3kT}{m}}\)</div><div class="fw">তাপমাত্রা থেকে অণুর বেগ।</div></div>
+<div class="fitem"><div class="fn">গড় ও সম্ভাব্যতম বেগ</div><div class="eq">\(\bar c=\sqrt{\dfrac{8RT}{\pi M}},\ c_{mp}=\sqrt{\dfrac{2RT}{M}}\)</div><div class="fw">\(c_{mp}&lt;\bar c&lt;c_{rms}\)।</div></div>
+<div class="fitem"><div class="fn">কয়েকটি অণুর rms বেগ</div><div class="eq">\(c_{rms}=\sqrt{\dfrac{c_1^2+\dots+c_n^2}{n}}\)</div><div class="fw">আলাদা আলাদা বেগ দেওয়া থাকলে।</div></div>
+<div class="fitem"><div class="fn">অণুর গড় গতিশক্তি</div><div class="eq">\(\bar E=\tfrac32kT,\ E=\tfrac32nRT\)</div><div class="fw">গ্যাসের ধরনের ওপর নির্ভর করে না।</div></div>
+<div class="fitem"><div class="fn">অন্তঃস্থ শক্তি (সমবিভাজন)</div><div class="eq">\(U=\dfrac f2nRT\)</div><div class="fw">f = 3, 5, 6 (এক, দ্বি, বহুপরমাণুক)।</div></div>
+<div class="fitem"><div class="fn">মোলার আপেক্ষিক তাপ ও γ</div><div class="eq">\(C_V=\dfrac f2R,\ C_P=C_V+R,\ \gamma=1+\dfrac2f\)</div><div class="fw">স্বাধীনতার মাত্রা জানা থাকলে।</div></div>
+<div class="fitem"><div class="fn">গড় মুক্ত পথ</div><div class="eq">\(\lambda=\dfrac{1}{\sqrt2\pi d^2n_v}=\dfrac{kT}{\sqrt2\pi d^2P}\)</div><div class="fw">অণুর ব্যাস ও চাপ দেওয়া থাকলে।</div></div>
+<div class="fitem"><div class="fn">আপেক্ষিক আর্দ্রতা</div><div class="eq">\(R=\dfrac fF\times100\%\)</div><div class="fw">f: শিশিরাঙ্কে, F: বায়ুর তাপমাত্রায় সম্পৃক্ত বাষ্পচাপ।</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল, ব্যবহৃত সূত্র আর হিসাব দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/physics/1st-paper/">← সব অধ্যায়: পদার্থবিজ্ঞান প্রথম পত্র</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/ideal-gas.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, bn, fmt, el, text, readout, work, bindRange, plot } = Scholar;
+  const G = IdealGas;
+  const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  // a × 10ⁿ with superscript exponent; '—' for anything not finite
+  function sci(x, d = 2) {
+    if (!Number.isFinite(x)) return '—';
+    if (x === 0) return '0';
+    let e = Math.floor(Math.log10(Math.abs(x))), m = x / Math.pow(10, e);
+    if (Math.abs(+m.toFixed(d)) >= 10) { m /= 10; e++; }
+    return fmt(m, d) + ' × 10' + String(e).split('').map(c => SUP[c]).join('');
+  }
+  const clamp = (x, a, b) => Math.min(Math.max(x, a), b);
+
+  /* ---------- hero: particles in a box ---------- */
+  const pbSvg = $('#pbSvg');
+  const BX = 16, BY = 14, BH = 190, WMAX = 380, SPEED = 40; // picture px/s at 300 K
+  let ps = [], dots = [], seed = 7, acc = { imp: 0, t: 0, hits: 0 }, lastOut = 0;
+  let piston, region, gauge, gaugeTxt;
+  const pbT = bindRange('pbT', ' K', pbUpd), pbV = bindRange('pbV', ' L', pbUpd), pbN = bindRange('pbN', '', () => { pbBuild(); pbUpd(); });
+  const boxW = () => WMAX * (+pbV.inp.value) / 4;
+  const scaleNow = () => SPEED * Math.sqrt((+pbT.inp.value) / 300);
+  function pbBuild() {
+    ps = G.makeParticles(+pbN.inp.value, seed, boxW(), BH);
+    acc = { imp: 0, t: 0, hits: 0 };
+  }
+  function pbScene() {
+    const W = boxW();
+    pbSvg.textContent = '';
+    el('rect', { x: BX, y: BY, width: WMAX, height: BH, style: 'fill:none;stroke:var(--grid-strong)', 'stroke-dasharray': '4 4' }, pbSvg);
+    region = el('rect', { x: BX, y: BY, width: W, height: BH, style: 'fill:var(--a);fill-opacity:.07;stroke:var(--ink)', 'stroke-width': 2 }, pbSvg);
+    piston = el('rect', { x: BX + W, y: BY - 4, width: 8, height: BH + 8, rx: 2, style: 'fill:var(--muted)' }, pbSvg);
+    el('line', { x1: BX + W + 8, y1: BY + BH / 2, x2: 414, y2: BY + BH / 2, style: 'stroke:var(--muted)', 'stroke-width': 4 }, pbSvg);
+    dots = ps.map(() => el('circle', { r: 3.6 }, pbSvg));
+    text(pbSvg, BX, 232, 'চাপ', '--ink');
+    el('rect', { x: 52, y: 220, width: 300, height: 14, rx: 7, style: 'fill:var(--grid)' }, pbSvg);
+    gauge = el('rect', { x: 52, y: 220, width: 2, height: 14, rx: 7, style: 'fill:var(--r)' }, pbSvg);
+    gaugeTxt = text(pbSvg, 360, 232, '', '--ink', { 'font-size': 12 });
+    text(pbSvg, BX, 258, 'ধূসর ড্যাশ: পিস্টনের সর্বোচ্চ অবস্থান (4 L)', '--muted', { 'font-size': 11 });
+    pbPaint();
+  }
+  function pbPaint() {
+    const W = boxW(), sc = scaleNow();
+    ps.forEach((q, i) => {
+      const s2 = q.vx * q.vx + q.vy * q.vy; // mean of s2 is 2
+      const col = s2 > 4 ? '--b' : s2 < 0.6 ? '--r' : '--a';
+      dots[i].setAttribute('cx', (BX + clamp(q.x, 0, W)).toFixed(1));
+      dots[i].setAttribute('cy', (BY + clamp(q.y, 0, BH)).toFixed(1));
+      dots[i].setAttribute('style', 'fill:var(' + col + ')');
+    });
+    return sc;
+  }
+  function pbPhys() {
+    const T = +pbT.inp.value, V = +pbV.inp.value, N = +pbN.inp.value;
+    const n = N / 1000, P = G.pressure(n, T, V / 1000);
+    return { T, V, N, n, P, c: G.vrms(T, G.GASES.N2.M), E: G.meanKE(T) };
+  }
+  function pbUpd() {
+    G.confine(ps, boxW(), BH);
+    acc = { imp: 0, t: 0, hits: 0 };
+    pbScene();
+    const r = pbPhys();
+    const PMAX = G.pressure(0.15, 1000, 0.001);
+    gauge.setAttribute('width', Math.max(2, 300 * r.P / PMAX).toFixed(1));
+    gaugeTxt.setAttribute('x', 360); gaugeTxt.setAttribute('text-anchor', 'start');
+    gaugeTxt.textContent = fmt(r.P / 1000, 0) + ' kPa';
+    pbReadout(null);
+    work($('#pbWork'), [
+      ['প্রতিটি বিন্দু 1 mmol, তাই মোল সংখ্যা', 'n = ' + r.N + ' × 0.001 = ' + fmt(r.n, 3) + ' mol'],
+      ['আয়তন SI এককে', 'V = ' + fmt(r.V, 1) + ' L = ' + fmt(r.V / 1000, 4) + ' m³'],
+      ['আদর্শ গ্যাস সমীকরণ থেকে চাপ', 'P = nRT/V = ' + fmt(r.n, 3) + ' × 8.314 × ' + r.T + ' ÷ ' + fmt(r.V / 1000, 4) + ' = ' + fmt(r.P / 1000, 2) + ' kPa'],
+      ['নাইট্রোজেনের (M = 0.028 kg/mol) মূল গড় বর্গবেগ', 'c_rms = √(3 × 8.314 × ' + r.T + ' ÷ 0.028) = ' + fmt(r.c, 1) + ' m/s'],
+      ['প্রতি অণুর গড় গতিশক্তি, শুধু T এর ওপর নির্ভর করে', 'E = 1.5 × 1.38×10⁻²³ × ' + r.T + ' = ' + sci(r.E) + ' J']
+    ]);
+  }
+  function pbReadout(ratio) {
+    const r = pbPhys();
+    readout($('#pbOut'), [
+      ['চাপ P', fmt(r.P / 1000, 1) + ' kPa'],
+      ['c_rms (N₂)', fmt(r.c, 0) + ' m/s'],
+      ['অণুর গড় গতিশক্তি', sci(r.E) + ' J'],
+      ['দেয়ালে ধাক্কা/সেকেন্ড (ছবিতে)', acc.t > 0.3 ? fmt(acc.hits / acc.t, 0) : '—'],
+      ['সিমুলেশন ÷ তত্ত্ব (চাপ)', ratio === null || !Number.isFinite(ratio) ? 'মাপা হচ্ছে…' : fmt(ratio, 2)]
+    ]);
+  }
+  const pbLoop = Scholar.loop(dt => {
+    if (!(dt > 0)) return;
+    const W = boxW(), sc = scaleNow();
+    const r = G.stepParticles(ps, dt, sc, W, BH);
+    acc.imp += r.impulse; acc.hits += r.hits; acc.t += dt;
+    if (acc.t > 4) { acc.imp /= 2; acc.hits /= 2; acc.t /= 2; }
+    pbPaint();
+    lastOut += dt;
+    if (lastOut > 0.4 && acc.t > 0.8) {
+      lastOut = 0;
+      const measured = acc.imp / (acc.t * 2 * (W + BH)), theory = G.boxPressure2D(ps.length, sc, W, BH);
+      pbReadout(theory > 0 ? measured / theory : null);
+    }
+  });
+  $('#pbGo').addEventListener('click', () => {
+    if (pbLoop.running) { pbLoop.stop(); $('#pbGo').textContent = '▶ চালাও'; }
+    else if (pbLoop.start()) $('#pbGo').textContent = '❚❚ থামাও';
+  });
+  $('#pbSeed').addEventListener('click', () => { seed = (seed * 7 + 3) % 1000; pbBuild(); pbUpd(); });
+  pbT.upd(); pbV.upd(); pbN.upd();
+  if (!pbLoop.start()) $('#pbGo').textContent = '▶ চালাও';
+
+  /* ---------- gas laws: P–V isotherms ---------- */
+  const glN = bindRange('glN', ' mol', glDraw), glT = bindRange('glT', ' K', glDraw), glV = bindRange('glV', ' L', glDraw);
+  function glDraw() {
+    const n = +glN.inp.value, T = +glT.inp.value, V = +glV.inp.value;
+    const P = G.pressure(n, T, V / 1000) / 1000; // kPa
+    const ymax = 1.1 * G.pressure(n, T, 0.5 / 1000) / 1000;
+    const iso = t => (v => (v > 0.05 ? (n * G.R * t) / v : NaN));
+    const series = [200, 400, 600, 800].filter(t => t !== T).map(t => ({ f: iso(t), color: '--muted', width: 1.2, dash: '4 4' }));
+    series.push({ f: iso(T), color: '--a' });
+    plot($('#glSvg'), { x: [0, 5], y: [0, ymax], xl: 'V (L)', yl: 'P (kPa)', series, dots: [{ x: V, y: P, color: '--r' }] });
+    readout($('#glOut'), [
+      ['চাপ P', fmt(P, 1) + ' kPa'],
+      ['PV (এই সমোষ্ণ রেখায় ধ্রুবক)', fmt(P * V, 1) + ' J'],
+      ['অণুর সংখ্যা N', sci(n * G.NA)],
+      ['চাপ (atm এ)', fmt(P * 1000 / G.ATM, 2) + ' atm']
+    ]);
+    work($('#glWork'), [
+      ['আদর্শ গ্যাস সমীকরণ, V লিটারে বসিয়ে', 'P = nRT/V = ' + fmt(n, 2) + ' × 8.314 × ' + T + ' ÷ ' + fmt(V, 1) + ' = ' + fmt(P, 1) + ' kPa'],
+      ['বয়েলের সূত্র: T স্থির রেখে V বদলালে PV বদলায় না', 'PV = nRT = ' + fmt(n * G.R * T, 1) + ' J'],
+      ['অণুর সংখ্যা', 'N = nN_A = ' + fmt(n, 2) + ' × 6.022×10²³ = ' + sci(n * G.NA)]
+    ]);
+  }
+  $('#glHalf').addEventListener('click', () => { glV.inp.value = Math.max(0.5, +glV.inp.value / 2); glV.upd(); });
+  $('#glHot').addEventListener('click', () => { glT.inp.value = Math.min(800, +glT.inp.value * 2); glT.upd(); });
+  glN.upd(); glT.upd(); glV.upd();
+
+  /* ---------- absolute zero: V–t line ---------- */
+  const czV = bindRange('czV', ' cm³', czDraw), czT = bindRange('czT', ' °C', czDraw);
+  function czDraw() {
+    const V0 = +czV.inp.value, t = +czT.inp.value;
+    const V = G.charles(V0, G.T0, G.cToK(t));
+    const line = x => V0 * (1 + x / G.T0);
+    plot($('#czSvg'), {
+      x: [-300, 320], y: [0, V0 * (G.T0 + 320) / G.T0 * 1.05], xl: 't (°C)', yl: 'V (cm³)',
+      series: [{ pts: [[-273, 0], [-200, line(-200)]], color: '--muted', dash: '5 4' }, { pts: [[-200, line(-200)], [320, line(320)]], color: '--a' }],
+      dots: [{ x: t, y: V, color: '--r' }, { x: -273, y: 0, color: '--b', label: '−273 °C' }]
+    });
+    readout($('#czOut'), [['আয়তন V', fmt(V, 1) + ' cm³'], ['পরম তাপমাত্রা T', fmt(G.cToK(t), 0) + ' K'], ['V/T (ধ্রুবক)', fmt(V / G.cToK(t), 3) + ' cm³/K']]);
+    work($('#czWork'), [
+      ['সেলসিয়াসকে কেলভিনে', 'T = ' + fmt(t, 0) + ' + 273 = ' + fmt(G.cToK(t), 0) + ' K'],
+      ['চার্লসের সূত্র: V/T ধ্রুবক', 'V = V₀ × T/273 = ' + fmt(V0, 0) + ' × ' + fmt(G.cToK(t), 0) + ' ÷ 273 = ' + fmt(V, 1) + ' cm³'],
+      ['রেখাটি V = 0 হয় যখন T = 0 K', 't = −273 °C, যেকোনো V₀ এর জন্য']
+    ]);
+  }
+  czV.upd(); czT.upd();
+
+  /* ---------- Maxwell distribution ---------- */
+  const mxT = bindRange('mxT', ' K', mxDraw);
+  $('#mxG').addEventListener('change', mxDraw);
+  function mxDraw() {
+    const key = $('#mxG').value, g = G.GASES[key], T = +mxT.inp.value, M = g.M;
+    const cp = G.vmp(T, M), ca = G.vavg(T, M), cr = G.vrms(T, M);
+    const f = tt => (v => G.maxwell(v, tt, M) * 1000);
+    const xmax = 3.2 * G.vmp(Math.max(T, 300), M);
+    const ymax = 1.15 * Math.max(f(T)(cp), f(300)(G.vmp(300, M)));
+    plot($('#mxSvg'), {
+      x: [0, xmax], y: [0, ymax], xl: 'c (m/s)', yl: 'f ×10⁻³ (s/m)',
+      series: [{ f: f(300), color: '--muted', dash: '4 4', width: 1.4 }, { f: f(T), color: '--a', fill: true }],
+      dots: [{ x: cp, y: f(T)(cp), color: '--b' }, { x: ca, y: f(T)(ca), color: '--c' }, { x: cr, y: f(T)(cr), color: '--r' }]
+    });
+    readout($('#mxOut'), [
+      ['সম্ভাব্যতম c_mp (গোলাপি)', fmt(cp, 0) + ' m/s'],
+      ['গড় c̄ (বেগুনি)', fmt(ca, 0) + ' m/s'],
+      ['মূল গড় বর্গ c_rms (সবুজ)', fmt(cr, 0) + ' m/s'],
+      ['অণুর গড় গতিশক্তি', sci(G.meanKE(T)) + ' J']
+    ]);
+    work($('#mxWork'), [
+      [g.name + ', M = ' + M + ' kg/mol', ''],
+      ['c_rms = √(3RT/M)', '√(3 × 8.314 × ' + T + ' ÷ ' + M + ') = ' + fmt(cr, 1) + ' m/s'],
+      ['c̄ = √(8RT/πM)', fmt(ca, 1) + ' m/s'],
+      ['c_mp = √(2RT/M)', fmt(cp, 1) + ' m/s'],
+      [T > 300 ? 'T বেশি: চূড়া ডানে সরে নিচু ও চওড়া হয় (ক্ষেত্রফল 1-ই থাকে)' : T < 300 ? 'T কম: চূড়া বামে সরে উঁচু ও সরু হয়' : 'এখন দুই বক্ররেখা এক', '']
+    ]);
+  }
+  mxT.upd();
+
+  /* ---------- mean free path: seeded random walk ---------- */
+  let rwSeed = 11;
+  const rwP = bindRange('rwP', ' kPa', rwDraw), rwT = bindRange('rwT', ' K', rwDraw), rwD = bindRange('rwD', '', rwDraw);
+  const LAM0 = G.meanFreePath(3.7e-10, 300, G.ATM);
+  function rwDraw() {
+    const P = +rwP.inp.value * 1000, T = +rwT.inp.value, d = +rwD.inp.value * 1e-10;
+    const lam = G.meanFreePath(d, T, P), nv = P / (G.kB * T), rate = G.collisionRate(d, T, P, G.GASES.N2.M);
+    const len = clamp(18 * lam / LAM0, 3, 80);
+    const pts = G.randomWalk(60, len, rwSeed, 340, 200);
+    const svg = $('#rwSvg'); svg.textContent = '';
+    el('rect', { x: 10, y: 10, width: 340, height: 200, style: 'fill:none;stroke:var(--grid-strong)' }, svg);
+    el('polyline', { points: pts.map(q => (q[0] + 10).toFixed(1) + ',' + (q[1] + 10).toFixed(1)).join(' '), style: 'fill:none;stroke:var(--a)', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }, svg);
+    pts.slice(1, -1).forEach(q => el('circle', { cx: q[0] + 10, cy: q[1] + 10, r: 2, style: 'fill:var(--muted)' }, svg));
+    const s = pts[0], e = pts[pts.length - 1];
+    el('circle', { cx: s[0] + 10, cy: s[1] + 10, r: 5, style: 'fill:var(--b)' }, svg);
+    el('circle', { cx: e[0] + 10, cy: e[1] + 10, r: 5, style: 'fill:var(--r)' }, svg);
+    text(svg, 16, 26, 'গোলাপি: শুরু · সবুজ: 60 সংঘর্ষ পরে', '--muted', { 'font-size': 11 });
+    const lamTxt = lam >= 1e-6 ? fmt(lam * 1e6, 2) + ' µm' : fmt(lam * 1e9, 1) + ' nm';
+    readout($('#rwOut'), [
+      ['গড় মুক্ত পথ λ', lamTxt],
+      ['λ ÷ d', fmt(lam / d, 0) + ' গুণ'],
+      ['একক আয়তনে অণু n_v', sci(nv) + ' m⁻³'],
+      ['সংঘর্ষ/সেকেন্ড (N₂ ভর ধরে)', sci(rate)]
+    ]);
+    work($('#rwWork'), [
+      ['একক আয়তনে অণুর সংখ্যা', 'n_v = P/kT = ' + sci(P) + ' ÷ (1.38×10⁻²³ × ' + T + ') = ' + sci(nv) + ' m⁻³'],
+      ['গড় মুক্ত পথ', 'λ = 1/(√2 π d² n_v) = ' + sci(lam) + ' m'],
+      ['গড় বেগকে λ দিয়ে ভাগ করলে সংঘর্ষ হার', 'c̄/λ = ' + fmt(G.vavg(T, G.GASES.N2.M), 0) + ' ÷ ' + sci(lam) + ' = ' + sci(rate) + ' /s']
+    ]);
+  }
+  $('#rwNew').addEventListener('click', () => { rwSeed++; rwDraw(); });
+  rwP.upd(); rwT.upd(); rwD.upd();
+
+  /* ---------- humidity and dew point ---------- */
+  const hmT = bindRange('hmT', ' °C', hmDraw), hmD = bindRange('hmD', ' °C', hmDraw), hmG = bindRange('hmG', ' °C', hmDraw);
+  function hmDraw() {
+    const t = +hmT.inp.value, tg = +hmG.inp.value;
+    let td = +hmD.inp.value, capped = false;
+    if (td > t) { td = t; hmD.inp.value = t; $('#hmDo').textContent = fmt(t) + ' °C'; capped = true; }
+    const f = G.svp(td), F = G.svp(t), rh = G.relHumidity(f, F);
+    plot($('#hmSvg'), {
+      x: [-10, 45], y: [0, 10.5], xl: 't (°C)', yl: 'বাষ্পচাপ (kPa)',
+      series: [{ f: G.svp, color: '--a' }, { pts: [[td, f], [t, f]], color: '--muted', dash: '4 4', width: 1.4 }, { pts: [[t, f], [t, F]], color: '--r', width: 1.4, dash: '2 3' }],
+      dots: [{ x: td, y: f, color: '--c', label: 'f' }, { x: t, y: F, color: '--r', label: 'F' }]
+    });
+    // glass of cold water
+    const gs = $('#hmGlass'); gs.textContent = '';
+    el('path', { d: 'M150,14 L210,14 L204,108 L156,108 Z', style: 'fill:var(--a);fill-opacity:.10;stroke:var(--ink)', 'stroke-width': 2 }, gs);
+    el('path', { d: 'M152,40 L208,40 L204,108 L156,108 Z', style: 'fill:var(--a);fill-opacity:.25' }, gs);
+    const wet = tg <= td;
+    if (wet) {
+      const r = G.rng(5), k = clamp(Math.round((td - tg) * 2) + 4, 4, 40);
+      for (let i = 0; i < k; i++) { const yy = 20 + r() * 84, side = r() < 0.5; const xx = side ? 150 + (yy - 14) * 6 / 94 - 2 : 210 - (yy - 14) * 6 / 94 + 2; el('circle', { cx: xx.toFixed(1), cy: yy.toFixed(1), r: (1.5 + r() * 2).toFixed(1), style: 'fill:var(--a)' }, gs); }
+    }
+    text(gs, 10, 40, 'গ্লাস: ' + fmt(tg) + ' °C', '--ink');
+    text(gs, 10, 62, wet ? 'গায়ে শিশির জমছে' : 'গ্লাসের গা শুকনো', wet ? '--a' : '--muted');
+    text(gs, 230, 40, 'শিশিরাঙ্ক: ' + fmt(td) + ' °C', '--c');
+    text(gs, 230, 62, 'আর্দ্রতা: ' + fmt(rh, 0) + '%', '--ink');
+    readout($('#hmOut'), [
+      ['f (শিশিরাঙ্কে)', fmt(f, 2) + ' kPa = ' + fmt(f * G.MMHG_PER_KPA, 1) + ' mmHg'],
+      ['F (বায়ুর তাপমাত্রায়)', fmt(F, 2) + ' kPa = ' + fmt(F * G.MMHG_PER_KPA, 1) + ' mmHg'],
+      ['আপেক্ষিক আর্দ্রতা R', fmt(rh, 1) + '%'],
+      ['গ্লাসে শিশির?', wet ? 'হ্যাঁ (গ্লাস ≤ শিশিরাঙ্ক)' : 'না']
+    ]);
+    const steps = [
+      ['শিশিরাঙ্কে সম্পৃক্ত বাষ্পচাপ = বাতাসে এখনকার বাষ্পচাপ', 'f = ' + fmt(f, 3) + ' kPa'],
+      ['বায়ুর তাপমাত্রায় সম্পৃক্ত বাষ্পচাপ', 'F = ' + fmt(F, 3) + ' kPa'],
+      ['আপেক্ষিক আর্দ্রতা', 'R = ' + fmt(f, 3) + ' ÷ ' + fmt(F, 3) + ' × 100% = ' + fmt(rh, 1) + '%']
+    ];
+    if (capped) steps.push(['শিশিরাঙ্ক বায়ুর তাপমাত্রার চেয়ে বেশি হতে পারে না, তাই t_d = t ধরা হলো (R = 100%)', '']);
+    work($('#hmWork'), steps);
+  }
+  hmT.upd(); hmD.upd(); hmG.upd();
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    ['বয়েলের সূত্রে কোন রাশিগুলো স্থির থাকে?', ['চাপ ও ভর', 'তাপমাত্রা ও ভর', 'আয়তন ও তাপমাত্রা', 'চাপ ও আয়তন'], 1, R`বয়েলের সূত্র \(PV=\) ধ্রুবক খাটে কেবল নির্দিষ্ট ভরের গ্যাসের তাপমাত্রা স্থির থাকলে।`],
+    ['স্থির চাপে একটি গ্যাসকে 27 °C থেকে 327 °C এ গরম করলে আয়তন কত গুণ হবে?', ['12.1 গুণ', '2 গুণ', '1.5 গুণ', '4 গুণ'], 1, R`কেলভিনে: 300 K থেকে 600 K। \(V\propto T\), তাই আয়তন 2 গুণ। সেলসিয়াসের অনুপাত (327/27) নেওয়া ভুল।`],
+    ['পরম শূন্য তাপমাত্রা সেলসিয়াস স্কেলে প্রায় কত?', ['0 °C', '−100 °C', '−273 °C', '273 °C'], 2, R`V–t রেখা পেছনে বাড়ালে −273 °C এ আয়তন শূন্য হয়; এটাই 0 K।`],
+    ['মোলার গ্যাস ধ্রুবক R এর মান কোনটি?', [R`\(8.314\ \text{J mol}^{-1}\text{K}^{-1}\)`, R`\(1.38\times10^{-23}\ \text{J K}^{-1}\)`, R`\(6.022\times10^{23}\ \text{mol}^{-1}\)`, R`\(0.0821\ \text{J mol}^{-1}\text{K}^{-1}\)`], 0, R`R = 8.314 J mol⁻¹ K⁻¹। দ্বিতীয়টি বোল্টজম্যান ধ্রুবক k, তৃতীয়টি অ্যাভোগাড্রো সংখ্যা; 0.0821 এর একক L atm mol⁻¹ K⁻¹, J নয়।`],
+    ['বোল্টজম্যান ধ্রুবক k কোনটির সমান?', [R`\(RN_A\)`, R`\(R/N_A\)`, R`\(N_A/R\)`, R`\(R/T\)`], 1, R`\(PV=nRT=\dfrac{N}{N_A}RT=NkT\), তাই \(k=R/N_A\), অর্থাৎ প্রতি অণুর গ্যাস ধ্রুবক।`],
+    ['গ্যাস অণুর মূল গড় বর্গবেগ পরম তাপমাত্রার সাথে কীভাবে সম্পর্কিত?', [R`\(c_{rms}\propto T\)`, R`\(c_{rms}\propto T^2\)`, R`\(c_{rms}\propto\sqrt T\)`, R`\(c_{rms}\propto 1/T\)`], 2, R`\(c_{rms}=\sqrt{3RT/M}\), তাই বেগ \(\sqrt T\) এর সমানুপাতিক।`],
+    ['কোনো গ্যাসের পরম তাপমাত্রা 4 গুণ করলে মূল গড় বর্গবেগ কত গুণ হবে?', ['4 গুণ', '16 গুণ', '2 গুণ', 'অপরিবর্তিত'], 2, R`\(c_{rms}\propto\sqrt T\): \(\sqrt4=2\) গুণ।`],
+    ['একই তাপমাত্রায় হাইড্রোজেন ও অক্সিজেন অণুর মূল গড় বর্গবেগের অনুপাত কত?', ['1 : 4', '4 : 1', '16 : 1', '1 : 1'], 1, R`\(c\propto1/\sqrt M\): \(\sqrt{32/2}=4\), তাই H₂ : O₂ = 4 : 1।`],
+    ['গ্যাস অণুর গড় রৈখিক গতিশক্তি কোনটির ওপর নির্ভর করে?', ['অণুর ভর', 'গ্যাসের চাপ', 'শুধু পরম তাপমাত্রা', 'গ্যাসের আয়তন'], 2, R`\(\bar E=\tfrac32kT\); এতে ভর, চাপ বা আয়তন নেই। একই তাপমাত্রায় সব গ্যাসের অণুর গড় গতিশক্তি সমান।`],
+    ['গ্যাস অণুর তিন রকম বেগের সঠিক ক্রম কোনটি?', [R`\(c_{rms}&lt;\bar c&lt;c_{mp}\)`, R`\(\bar c&lt;c_{mp}&lt;c_{rms}\)`, R`\(c_{mp}&lt;\bar c&lt;c_{rms}\)`, R`তিনটিই সমান`], 2, R`\(c_{mp}:\bar c:c_{rms}=\sqrt2:\sqrt{8/\pi}:\sqrt3\approx1:1.13:1.22\)।`],
+    ['সাধারণ তাপমাত্রায় একটি দ্বিপরমাণুক অণুর স্বাধীনতার মাত্রা কত?', ['3', '5', '6', '7'], 1, R`3টি রৈখিক + 2টি ঘূর্ণন = 5; সাধারণ তাপমাত্রায় কম্পন সক্রিয় হয় না।`],
+    ['একপরমাণুক আদর্শ গ্যাসের γ এর মান কত?', ['1.33', '1.40', '1.67', '2.00'], 2, R`f = 3 হলে \(\gamma=1+2/f=1+2/3=5/3\approx1.67\)।`],
+    ['স্থির তাপমাত্রায় গ্যাসের চাপ দ্বিগুণ করলে গড় মুক্ত পথ কী হবে?', ['দ্বিগুণ', 'অর্ধেক', 'চার গুণ', 'অপরিবর্তিত'], 1, R`\(\lambda=\dfrac{kT}{\sqrt2\pi d^2P}\propto\dfrac1P\); চাপ দ্বিগুণ হলে অণু দ্বিগুণ ঘন, তাই λ অর্ধেক।`],
+    ['শিশিরাঙ্ক বলতে কী বোঝায়?', ['যে তাপমাত্রায় পানি ফোটে', 'যে তাপমাত্রায় বাতাসের উপস্থিত বাষ্প দিয়েই বাতাস সম্পৃক্ত হয়', 'যে তাপমাত্রায় বরফ গলে', 'বাতাসের সর্বোচ্চ তাপমাত্রা'], 1, R`ঠান্ডা করতে করতে যে তাপমাত্রায় উপস্থিত বাষ্পই সম্পৃক্ত বাষ্পচাপের সমান হয় এবং শিশির জমতে শুরু করে।`],
+    ['বায়ুর তাপমাত্রা ও শিশিরাঙ্ক সমান হলে আপেক্ষিক আর্দ্রতা কত?', ['0%', '50%', '100%', 'নির্ণয় করা যায় না'], 2, R`তখন f = F, তাই \(R=\dfrac fF\times100\%=100\%\); বাতাস সম্পৃক্ত।`],
+    ['একই মূল গড় বর্গবেগে গ্যাসের ঘনত্ব দ্বিগুণ হলে চাপ কত হবে?', ['অর্ধেক', 'দ্বিগুণ', 'চার গুণ', 'অপরিবর্তিত'], 1, R`\(P=\tfrac13\rho c_{rms}^2\); \(c_{rms}\) স্থির থাকলে \(P\propto\rho\)।`],
+    ['STP তে 1 mol আদর্শ গ্যাসের আয়তন প্রায় কত?', ['11.2 L', '22.4 L', '24.0 L', '1 L'], 1, R`\(V=RT/P=8.314\times273/1.013\times10^5=0.0224\) m³ = 22.4 L, গ্যাস যা-ই হোক।`],
+    ['বাস্তব গ্যাস কোন অবস্থায় আদর্শ গ্যাসের মতো আচরণ করে?', ['উচ্চ চাপ ও নিম্ন তাপমাত্রা', 'নিম্ন চাপ ও উচ্চ তাপমাত্রা', 'উচ্চ চাপ ও উচ্চ তাপমাত্রা', 'নিম্ন চাপ ও নিম্ন তাপমাত্রা'], 1, R`নিম্ন চাপে অণুগুলো দূরে দূরে থাকে (নিজস্ব আয়তন নগণ্য), উচ্চ তাপমাত্রায় দ্রুত ছোটে (আকর্ষণের প্রভাব নগণ্য)।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
