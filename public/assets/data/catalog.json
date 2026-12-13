@@ -240,7 +240,32 @@
                     { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz" }
                   ]
                 },
-                { "n": 8, "slug": "periodic-motion", "kind": "chapter", "title": "পর্যাবৃত্ত গতি", "en": "Periodic Motion", "status": "soon" },
+                {
+                  "n": 8,
+                  "slug": "periodic-motion",
+                  "kind": "chapter",
+                  "title": "পর্যাবৃত্ত গতি",
+                  "en": "Periodic Motion",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-13",
+                  "sections": 13,
+                  "summary": "পর্যাবৃত্ত ও স্পন্দন গতি, সরল ছন্দিত স্পন্দনের সরণ-বেগ-ত্বরণ, দশা, স্প্রিং-ভর সংস্থা, সরল ও সেকেন্ড দোলক, স্পন্দনের শক্তি, অবমন্দন ও অনুনাদ; সাথে স্প্রিং-ভর লেখচিত্র, বৃত্তের ছায়া ও দশা, দোলক (পৃথিবী/চাঁদ/মঙ্গল), শক্তি এবং অবমন্দন-অনুনাদ ল্যাব।",
+                  "topics": [
+                    { "t": "শুরুর আগে", "a": "prep", "k": "পূর্বজ্ঞান রেডিয়ান অন্তরীকরণ হুকের সূত্র prerequisites radian" },
+                    { "t": "পর্যাবৃত্ত ও স্পন্দন গতি", "a": "periodic", "k": "পর্যাবৃত্ত গতি স্পন্দন দোলন পর্যায়কাল কম্পাঙ্ক বিস্তার periodic oscillatory period frequency amplitude" },
+                    { "t": "সরল ছন্দিত স্পন্দন", "a": "shm", "k": "সরল ছন্দিত স্পন্দন প্রত্যয়নী বল অন্তরক সমীকরণ বৃত্তের ছায়া simple harmonic motion SHM restoring force reference circle" },
+                    { "t": "সরণ, বেগ ও ত্বরণের সমীকরণ", "a": "equations", "k": "সরণ বেগ ত্বরণ সর্বোচ্চ বেগ সমীকরণ displacement velocity acceleration maximum speed" },
+                    { "t": "দশা ও দশা পার্থক্য", "a": "phase", "k": "দশা আদি দশা দশা পার্থক্য phase epoch phase difference" },
+                    { "t": "স্প্রিং-ভর সংস্থা", "a": "spring", "k": "স্প্রিং ধ্রুবক স্প্রিং-ভর খাড়া স্প্রিং শ্রেণি সমান্তরাল spring mass constant series parallel" },
+                    { "t": "সরল দোলক", "a": "pendulum", "k": "সরল দোলক কার্যকর দৈর্ঘ্য ক্ষুদ্র কোণ simple pendulum small angle" },
+                    { "t": "দোলকের সূত্র ও সেকেন্ড দোলক", "a": "seconds", "k": "দোলকের সূত্র সেকেন্ড দোলক দোলক ঘড়ি g নির্ণয় laws of pendulum seconds pendulum clock" },
+                    { "t": "সরল ছন্দিত স্পন্দনে শক্তি", "a": "energy", "k": "বিভব শক্তি গতিশক্তি মোট শক্তি energy potential kinetic SHM" },
+                    { "t": "অবমন্দিত ও প্রণোদিত স্পন্দন, অনুনাদ", "a": "damping", "k": "অবমন্দিত স্পন্দন প্রণোদিত স্পন্দন অনুনাদ সংকট অবমন্দন damped forced oscillation resonance critical damping" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন সমাধান CQ creative question" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র formula sheet" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz" }
+                  ]
+                },
                 { "n": 9, "slug": "waves", "kind": "chapter", "title": "তরঙ্গ", "en": "Waves", "status": "soon" },
                 { "n": 10, "slug": "ideal-gas", "kind": "chapter", "title": "আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব", "en": "Ideal Gas and Kinetic Theory", "status": "soon" }
               ]

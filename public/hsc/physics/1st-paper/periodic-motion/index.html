@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>পর্যাবৃত্ত গতি · এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র · HSC | Scholar</title>
+<meta name="description" content="সরল ছন্দিত স্পন্দন, দশা, স্প্রিং-ভর সংস্থা, সরল ও সেকেন্ড দোলক, স্পন্দনের শক্তি, অবমন্দন ও অনুনাদ: চলমান লেখচিত্র আর দোলক ল্যাবসহ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/physics/1st-paper/periodic-motion/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="পর্যাবৃত্ত গতি · এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/physics/1st-paper/periodic-motion/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+</head>
+<body data-chapter="hsc/physics/1st-paper/periodic-motion" data-chapter-title="পর্যাবৃত্ত গতি" data-chapter-sub="এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ৮">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/physics/">পদার্থবিজ্ঞান</a><span class="sep">/</span><a href="/hsc/physics/1st-paper/">পদার্থবিজ্ঞান প্রথম পত্র</a><span class="sep">/</span><b aria-current="page">৮. পর্যাবৃত্ত গতি</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি পদার্থবিজ্ঞান প্রথম পত্র, অধ্যায় ৮</div>
+  <h1>পর্যাবৃত্ত গতি<span class="en">Periodic Motion</span></h1>
+  <p class="lead">স্প্রিংয়ে বাঁধা একটা ব্লককে মাঝখানে একটা ধাক্কা দিলে সে বারবার একই পথে আসা-যাওয়া করে। কোথায় সে সবচেয়ে দ্রুত, কোথায় থেমে যায়, কোথায় সবচেয়ে জোরে টান খায়? নিচে ভর <b style="color:var(--a)">m</b>, স্প্রিং ধ্রুবক <b style="color:var(--b)">k</b> আর বিস্তার <b style="color:var(--r)">A</b> বদলাও, তারপর "চালাও" চাপো। সরণ, বেগ আর ত্বরণের তিনটি লেখ একসাথে চলবে।</p>
+
+  <div class="lab" id="hl">
+    <div class="lab-head"><b>স্প্রিং-ভর ল্যাব</b><span class="tag">ডানে সরণ ধনাত্মক · t = 0 তে ব্লক মাঝখানে, ডানে চলছে</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="hlSvg" viewBox="0 0 420 380" role="img" aria-label="স্প্রিংয়ে বাঁধা ব্লক এবং সরণ-সময়, বেগ-সময়, ত্বরণ-সময় লেখ"></svg></div>
+      <div class="controls">
+        <div class="ctl"><label for="hlM">ভর m <output id="hlMo"></output></label><input type="range" id="hlM" min="0.1" max="2" step="0.1" value="0.5"></div>
+        <div class="ctl"><label for="hlK">স্প্রিং ধ্রুবক k <output id="hlKo"></output></label><input type="range" id="hlK" min="10" max="200" step="5" value="50"></div>
+        <div class="ctl"><label for="hlA">বিস্তার A <output id="hlAo"></output></label><input type="range" id="hlA" min="0.02" max="0.2" step="0.01" value="0.12"></div>
+        <div class="ctl"><label for="hlT">সময় t <output id="hlTo"></output></label><input type="range" id="hlT" min="0" max="3" step="0.01" value="0.3"></div>
+        <div class="btns"><button class="b" type="button" id="hlGo">▶ চালাও</button></div>
+        <dl class="readout" id="hlOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <div class="fml small">\(\omega=\sqrt{k/m},\quad x=A\sin\omega t,\quad v=A\omega\cos\omega t,\quad a=-\omega^2x\)</div>
+      <ol id="hlWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="prep" data-title="শুরুর আগে" data-n="শুরু">
+<div class="sec-head"><span class="num">শুরু</span><h2>শুরুর আগে যা লাগবে<span class="en">Before you start</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<ul>
+  <li><b>বৃত্তীয় গতি:</b> কৌণিক বেগ \(\omega\), পর্যায়কাল \(T=2\pi/\omega\)। সরল ছন্দিত স্পন্দন আসলে সুষম বৃত্তীয় গতির ছায়া, তাই <a href="/hsc/physics/1st-paper/dynamics/">গতিবিদ্যা</a> অধ্যায়ের বৃত্তীয় গতি অংশটা মনে রাখো।</li>
+  <li><b>নিউটনের দ্বিতীয় সূত্র ও হুকের সূত্র:</b> \(F=ma\), আর স্প্রিংয়ের বল \(F=-kx\)। দেখো <a href="/hsc/physics/1st-paper/newtonian-mechanics/">নিউটনীয় বলবিদ্যা</a>।</li>
+  <li><b>অন্তরীকরণ:</b> \(\frac{d}{dt}\sin\omega t=\omega\cos\omega t\), \(\frac{d}{dt}\cos\omega t=-\omega\sin\omega t\)।</li>
+  <li><b>রেডিয়ান:</b> ক্যালকুলেটর রেডিয়ান মোডে রাখো, কারণ \(\omega t+\delta\) রেডিয়ানে মাপা হয়। \(\pi\) rad = 180°।</li>
+</ul>
+<h3>অঙ্ক করার পদ্ধতি</h3>
+<ol class="method">
+  <li><span><b>প্রদত্ত</b> রাশি SI এককে লেখো (cm কে m, মিনিটকে s)।</span></li>
+  <li><span><b>সমীকরণ মেলাও:</b> \(x=A\sin(\omega t+\delta)\) এর সাথে মিলিয়ে A, ω, δ আলাদা কর।</span></li>
+  <li><span><b>ω বের কর</b>: \(\omega=2\pi/T=2\pi f\), স্প্রিংয়ে \(\sqrt{k/m}\), দোলকে \(\sqrt{g/L}\)।</span></li>
+  <li><span><b>মান বসাও</b>, কোণ রেডিয়ানে রেখে হিসাব কর।</span></li>
+  <li><span><b>যাচাই:</b> \(|x|\le A\), \(|v|\le A\omega\), \(|a|\le A\omega^2\) কি না দেখো।</span></li>
+</ol>
+</section>
+
+<section class="chap" id="periodic" data-title="পর্যাবৃত্ত ও স্পন্দন গতি" data-n="৮.১">
+<div class="sec-head"><span class="num">৮.১</span><h2>পর্যাবৃত্ত ও স্পন্দন গতি<span class="en">Periodic and oscillatory motion</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ঘড়ির কাঁটা, হৃৎস্পন্দন, পৃথিবীর আহ্নিক গতি: সবই নির্দিষ্ট সময় পরপর আগের অবস্থায় ফিরে আসে।</p>
+<div class="def"><b>পর্যাবৃত্ত গতি:</b> যে গতিতে কোনো বস্তু একটি নির্দিষ্ট সময় পরপর একই পথে একই দিকে একই অবস্থা (অবস্থান ও বেগ) ফিরে পায়।</div>
+<div class="def"><b>স্পন্দন বা দোলন গতি:</b> যে পর্যাবৃত্ত গতিতে বস্তু একটি সাম্যাবস্থানের দুই পাশে একই পথে আসা-যাওয়া করে। যেমন দোলকের দোলা, গিটারের তার।</div>
+<p>সব স্পন্দন গতিই পর্যাবৃত্ত, কিন্তু সব পর্যাবৃত্ত গতি স্পন্দন নয়: ঘড়ির কাঁটা ঘোরে, আসা-যাওয়া করে না।</p>
+<div class="tw"><table class="t"><tr><th>রাশি</th><th>অর্থ</th><th>একক</th></tr>
+<tr><td>পর্যায়কাল T</td><td>একটি পূর্ণ স্পন্দনে লাগা সময়</td><td>s</td></tr>
+<tr><td>কম্পাঙ্ক f</td><td>প্রতি সেকেন্ডে পূর্ণ স্পন্দনের সংখ্যা, \(f=1/T\)</td><td>Hz (s⁻¹)</td></tr>
+<tr><td>কৌণিক কম্পাঙ্ক ω</td><td>\(\omega=2\pi f=2\pi/T\)</td><td>rad s⁻¹</td></tr>
+<tr><td>বিস্তার A</td><td>সাম্যাবস্থান থেকে সর্বোচ্চ সরণ</td><td>m</td></tr>
+<tr><td>সরণ x</td><td>কোনো মুহূর্তে সাম্যাবস্থান থেকে দূরত্ব, দিকসহ</td><td>m</td></tr></table></div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি কণা 1 মিনিটে 120টি পূর্ণ স্পন্দন দেয়। এর পর্যায়কাল, কম্পাঙ্ক ও কৌণিক কম্পাঙ্ক কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>N = 120, t = 60 s</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(T=t/N\), \(f=1/T\), \(\omega=2\pi f\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(T=60/120=0.5\) s</li><li>\(f=1/0.5=2\) Hz</li><li>\(\omega=2\pi\times2=4\pi=12.57\) rad/s</li></ol></div>
+<span class="ans">T = 0.5 s, f = 2 Hz, ω = 12.57 rad/s</span></div></details>
+</section>
+
+<section class="chap" id="shm" data-title="সরল ছন্দিত স্পন্দন" data-n="৮.২">
+<div class="sec-head"><span class="num">৮.২</span><h2>সরল ছন্দিত স্পন্দন<span class="en">Simple harmonic motion (SHM)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>স্প্রিং ল্যাবে খেয়াল কর: ব্লক যত ডানে সরে, স্প্রিং তত জোরে বাঁয়ে টানে। এই টানই তাকে মাঝখানে ফেরায়, তাই এর নাম <b>প্রত্যয়নী বল</b> (restoring force)।</p>
+<div class="def"><b>সরল ছন্দিত স্পন্দন:</b> যে স্পন্দনে কণার ত্বরণ সাম্যাবস্থান থেকে সরণের সমানুপাতিক এবং সবসময় সাম্যাবস্থানের দিকে (সরণের বিপরীতে) থাকে।</div>
+<div class="eq">\[F=-kx\;\Rightarrow\; a=-\frac{k}{m}x=-\omega^2x,\qquad \frac{d^2x}{dt^2}+\omega^2x=0\]</div>
+<p>এখানে \(\omega^2=k/m\)। শেষ সমীকরণটিকে সরল ছন্দিত স্পন্দনের অন্তরক সমীকরণ বলে। যে গতি এই সমীকরণ মানে, তার পর্যায়কাল \(T=2\pi/\omega\)।</p>
+<h3>বৈশিষ্ট্য</h3>
+<ul>
+  <li>গতি সরলরৈখিক, একটি নির্দিষ্ট বিন্দুর (সাম্যাবস্থান) দুই পাশে।</li>
+  <li>ত্বরণ ও প্রত্যয়নী বল সরণের সমানুপাতিক, দিক সাম্যাবস্থানের দিকে।</li>
+  <li>সাম্যাবস্থানে বেগ সর্বোচ্চ, ত্বরণ শূন্য; প্রান্তে বেগ শূন্য, ত্বরণ সর্বোচ্চ।</li>
+  <li>ঘর্ষণ না থাকলে মোট যান্ত্রিক শক্তি সংরক্ষিত থাকে, বিস্তার কমে না।</li>
+</ul>
+<h3>বৃত্তের ছায়া<span class="en">Reference circle</span></h3>
+<p>একটি কণা A ব্যাসার্ধের বৃত্তে সুষম কৌণিক বেগ ω তে ঘুরছে। যেকোনো ব্যাসের ওপর তার লম্ব অভিক্ষেপ (ছায়া) ঠিক সরল ছন্দিত স্পন্দন করে, কারণ ছায়ার অবস্থান \(A\sin\theta\) আর \(\theta=\omega t+\delta\)। তাই বৃত্তের কৌণিক বেগই স্পন্দনের কৌণিক কম্পাঙ্ক। পরের দুটি অংশে এই ছবিটা থেকেই সমীকরণ আসবে।</p>
+<div class="note"><b>সাবধান:</b> দোলকের দোলা, স্প্রিংয়ের কাঁপুনি তখনই সরল ছন্দিত যখন বিস্তার ছোট। ঘূর্ণন বা লাফানো বল পর্যাবৃত্ত হলেও সরল ছন্দিত নয়, কারণ তাদের ত্বরণ \(-\omega^2x\) নয়।</div>
+</section>
+
+<section class="chap" id="equations" data-title="সরণ, বেগ ও ত্বরণের সমীকরণ" data-n="৮.৩">
+<div class="sec-head"><span class="num">৮.৩</span><h2>সরণ, বেগ ও ত্বরণের সমীকরণ<span class="en">Displacement, velocity and acceleration</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="eq">\[x=A\sin(\omega t+\delta),\qquad v=\frac{dx}{dt}=A\omega\cos(\omega t+\delta),\qquad a=\frac{dv}{dt}=-\omega^2x\]</div>
+<p>এখানে δ হলো <b>আদি দশা</b> (t = 0 তে দশা)। \(\sin^2+\cos^2=1\) ব্যবহার করে সময় বাদ দিলে পাই:</p>
+<div class="eq">\[v=\pm\,\omega\sqrt{A^2-x^2}\]</div>
+<div class="tw"><table class="t"><tr><th>অবস্থান</th><th>সরণ</th><th>বেগ</th><th>ত্বরণ</th></tr>
+<tr><td>সাম্যাবস্থান</td><td>0</td><td>সর্বোচ্চ \(\pm A\omega\)</td><td>0</td></tr>
+<tr><td>প্রান্ত</td><td>\(\pm A\)</td><td>0</td><td>সর্বোচ্চ \(\mp A\omega^2\)</td></tr></table></div>
+<p>হিরো ল্যাবের তিনটি লেখ দেখো: v-লেখ x-লেখের চেয়ে এক-চতুর্থাংশ পর্যায় আগে (π/2), আর a-লেখ x-লেখের ঠিক উল্টো (π)।</p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি কণার সরণ \(x=0.05\sin(10t+\pi/6)\) m। (ক) বিস্তার, পর্যায়কাল ও কম্পাঙ্ক (খ) সর্বোচ্চ বেগ ও সর্বোচ্চ ত্বরণ (গ) t = 0 তে সরণ ও বেগ নির্ণয় কর।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>\(x=A\sin(\omega t+\delta)\) এর সাথে মিলিয়ে A = 0.05 m, ω = 10 rad/s, δ = π/6।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(T=2\pi/10=0.628\) s, \(f=1/T=1.59\) Hz</li><li>\(v_{max}=A\omega=0.05\times10=0.5\) m/s, \(a_{max}=A\omega^2=0.05\times100=5\) m/s²</li><li>t = 0: \(x=0.05\sin30^\circ=0.025\) m, \(v=0.5\cos30^\circ=0.433\) m/s</li></ol></div>
+<span class="ans">A = 0.05 m, T = 0.628 s, f = 1.59 Hz; 0.5 m/s, 5 m/s²; 0.025 m, 0.433 m/s</span></div></details>
+<details class="ex"><summary><span class="q">0.1 m বিস্তার ও 2 s পর্যায়কালের একটি সরল ছন্দিত স্পন্দকের সরণ 0.06 m হলে তখন বেগ ও ত্বরণ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(v=\omega\sqrt{A^2-x^2}\), \(a=-\omega^2x\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\omega=2\pi/2=\pi\) rad/s</li><li>\(v=\pi\sqrt{0.01-0.0036}=\pi\times0.08=0.251\) m/s</li><li>\(a=-\pi^2\times0.06=-0.592\) m/s² (সাম্যাবস্থানের দিকে)</li></ol></div>
+<span class="ans">v = 0.251 m/s, a = −0.592 m/s²</span></div></details>
+</section>
+
+<section class="chap" id="phase" data-title="দশা ও দশা পার্থক্য" data-n="৮.৪">
+<div class="sec-head"><span class="num">৮.৪</span><h2>দশা ও দশা পার্থক্য<span class="en">Phase and phase difference</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>দশা:</b> কোনো মুহূর্তে স্পন্দনশীল কণার অবস্থা (অবস্থান ও গতির দিক) যে রাশি দিয়ে বোঝানো হয়, \(\theta=\omega t+\delta\)। এক পূর্ণ স্পন্দনে দশা বাড়ে \(2\pi\)।</div>
+<p>একই কম্পাঙ্কের দুটি স্পন্দনের আদি দশা \(\delta_1\) ও \(\delta_2\) হলে দশা পার্থক্য \(\Delta\phi=\delta_2-\delta_1\), যা সময়ের সাথে বদলায় না। \(\Delta\phi=0\) হলে দুটি একই দশায়, \(\pi\) হলে বিপরীত দশায়।</p>
+<div class="eq">\[\text{দশা পার্থক্য}=\frac{2\pi}{T}\times\text{সময় পার্থক্য}\]</div>
+<div class="lab" id="rc">
+  <div class="lab-head"><b>বৃত্তের ছায়া ও দশা ল্যাব</b><span class="tag">T = 4 s · লেখে x কে A এর ভগ্নাংশে দেখানো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="rcSvg" viewBox="0 0 420 230" role="img" aria-label="বৃত্তে ঘোরা দুটি কণা ও তাদের ছায়ার সরণ-সময় লেখ"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="rcD1">কণা ১ এর আদি দশা δ₁ <output id="rcD1o"></output></label><input type="range" id="rcD1" min="0" max="360" step="15" value="0"></div>
+      <div class="ctl"><label for="rcD2">কণা ২ এর আদি দশা δ₂ <output id="rcD2o"></output></label><input type="range" id="rcD2" min="0" max="360" step="15" value="90"></div>
+      <div class="ctl"><label for="rcT">সময় t <output id="rcTo"></output></label><input type="range" id="rcT" min="0" max="4" step="0.02" value="0.5"></div>
+      <div class="btns"><button class="b" type="button" id="rcGo">▶ ঘোরাও</button></div>
+      <dl class="readout" id="rcOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><div class="fml small">\(\theta=\omega t+\delta,\quad x=A\sin\theta\)</div><ol id="rcWork"></ol></div>
+</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">2.4 s পর্যায়কালের একটি কণা সাম্যাবস্থান থেকে যাত্রা শুরু করে। বিস্তারের অর্ধেক দূরত্বে পৌঁছাতে কত সময় লাগবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>সাম্যাবস্থান থেকে শুরু বলে δ = 0, \(x=A\sin\omega t\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(A/2=A\sin\omega t\Rightarrow\omega t=\pi/6\)</li><li>\(t=\dfrac{\pi/6}{2\pi/T}=\dfrac{T}{12}=\dfrac{2.4}{12}=0.2\) s</li></ol></div>
+<span class="ans">0.2 s (T/12; বাকি অর্ধেক যেতে লাগে T/4 − T/12 = T/6)</span></div></details>
+<details class="ex"><summary><span class="q">দুটি কণার সরণ \(x_1=A\sin\omega t\) ও \(x_2=A\cos\omega t\)। এদের দশা পার্থক্য কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(x_2=A\cos\omega t=A\sin(\omega t+\pi/2)\)</li><li>\(\Delta\phi=\pi/2-0=\pi/2\); দ্বিতীয়টি 90° এগিয়ে</li></ol></div>
+<span class="ans">π/2 (90°)</span></div></details>
+</section>
+
+<section class="chap" id="spring" data-title="স্প্রিং-ভর সংস্থা" data-n="৮.৫">
+<div class="sec-head"><span class="num">৮.৫</span><h2>স্প্রিং-ভর সংস্থা<span class="en">Spring–mass system</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ঘর্ষণহীন টেবিলে k স্প্রিং ধ্রুবকের স্প্রিংয়ে m ভরের ব্লক। x সরালে \(F=-kx\), তাই \(ma=-kx\), অর্থাৎ \(a=-(k/m)x\)। এটা সরল ছন্দিত স্পন্দনের শর্ত, যেখানে \(\omega^2=k/m\):</p>
+<div class="eq">\[T=2\pi\sqrt{\frac{m}{k}},\qquad f=\frac{1}{2\pi}\sqrt{\frac{k}{m}}\]</div>
+<p>ভারী ব্লক ধীরে, শক্ত স্প্রিং দ্রুত কাঁপে। বিস্তারের ওপর T নির্ভর করে না। হিরো ল্যাবে A বদলে দেখো: লেখ উঁচু-নিচু হয়, কিন্তু চূড়াগুলোর ফাঁক একই থাকে।</p>
+<h3>খাড়া স্প্রিং</h3>
+<p>ঝোলানো ভর স্প্রিংকে e পরিমাণ টেনে স্থির হলে \(ke=mg\)। এই নতুন সাম্যাবস্থানের চারপাশে কাঁপলে অভিকর্ষ শুধু সাম্যাবস্থান সরায়, পর্যায়কাল বদলায় না:</p>
+<div class="eq">\[T=2\pi\sqrt{\frac{m}{k}}=2\pi\sqrt{\frac{e}{g}}\]</div>
+<h3>স্প্রিংয়ের সংযোগ</h3>
+<div class="tw"><table class="t"><tr><th>সংযোগ</th><th>তুল্য স্প্রিং ধ্রুবক</th><th>কেন</th></tr>
+<tr><td>শ্রেণি (একটার পর একটা)</td><td>\(\dfrac{1}{k_s}=\dfrac{1}{k_1}+\dfrac{1}{k_2}\)</td><td>বল একই, প্রসারণ যোগ হয়</td></tr>
+<tr><td>সমান্তরাল (পাশাপাশি)</td><td>\(k_p=k_1+k_2\)</td><td>প্রসারণ একই, বল যোগ হয়</td></tr></table></div>
+<p class="small">এখানে স্প্রিংয়ের নিজের ভর উপেক্ষা করা হয়েছে।</p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">200 N/m স্প্রিং ধ্রুবকের স্প্রিংয়ে 0.5 kg ভর বেঁধে কাঁপানো হলো। কৌণিক কম্পাঙ্ক ও পর্যায়কাল কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\omega=\sqrt{200/0.5}=\sqrt{400}=20\) rad/s</li><li>\(T=2\pi/20=0.314\) s</li></ol></div>
+<span class="ans">ω = 20 rad/s, T = 0.314 s</span></div></details>
+<details class="ex"><summary><span class="q">একটি স্প্রিংয়ে ভর ঝোলালে স্প্রিং 4.9 cm লম্বা হয়। ভরটিকে একটু টেনে ছাড়লে পর্যায়কাল কত হবে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(T=2\pi\sqrt{e/g}=2\pi\sqrt{0.049/9.8}=2\pi\times0.0707\)</li><li>\(T=0.444\) s</li></ol></div>
+<span class="ans">0.444 s (ভর বা k আলাদা করে না জেনেও)</span></div></details>
+<details class="ex"><summary><span class="q">100 N/m এর দুটি একই রকম স্প্রিং (ক) শ্রেণিতে (খ) সমান্তরালে জুড়ে 1 kg ভর ঝোলানো হলো। দুই ক্ষেত্রে পর্যায়কাল কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>শ্রেণি: \(k_s=\dfrac{100\times100}{200}=50\) N/m, \(T=2\pi\sqrt{1/50}=0.889\) s</li><li>সমান্তরাল: \(k_p=200\) N/m, \(T=2\pi\sqrt{1/200}=0.444\) s</li></ol></div>
+<span class="ans">(ক) 0.889 s (খ) 0.444 s; অনুপাত 2 : 1</span></div></details>
+</section>
+
+<section class="chap" id="pendulum" data-title="সরল দোলক" data-n="৮.৬">
+<div class="sec-head"><span class="num">৮.৬</span><h2>সরল দোলক<span class="en">Simple pendulum</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ভরহীন, অপ্রসারণশীল সুতায় ঝোলানো একটি বিন্দু ভর (বব), যা ঘর্ষণহীনভাবে দুলতে পারে, তাকে আদর্শ সরল দোলক বলে। ঝুলন বিন্দু থেকে ববের ভারকেন্দ্র পর্যন্ত দূরত্ব দোলকের <b>কার্যকর দৈর্ঘ্য</b> L।</p>
+<p>সুতা উল্লম্বের সাথে θ কোণ করলে ববকে ফেরায় ওজনের স্পর্শকীয় উপাংশ \(F=-mg\sin\theta\)। কোণ ছোট হলে \(\sin\theta\approx\theta=x/L\), তাই</p>
+<div class="eq">\[F\approx-\frac{mg}{L}x\;\Rightarrow\;a=-\frac{g}{L}x,\qquad \omega=\sqrt{\frac{g}{L}},\qquad T=2\pi\sqrt{\frac{L}{g}}\]</div>
+<div class="lab" id="pl">
+  <div class="lab-head"><b>দোলক ল্যাব</b><span class="tag">দোলা আসল সমীকরণ \(\ddot\theta=-(g/L)\sin\theta\) দিয়ে চলে</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="plSvg" viewBox="0 0 420 250" role="img" aria-label="দুলতে থাকা সরল দোলক"></svg><svg id="plGraph" viewBox="0 0 420 200" role="img" aria-label="পর্যায়কাল বনাম দৈর্ঘ্য লেখ"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="plL">দৈর্ঘ্য L <output id="plLo"></output></label><input type="range" id="plL" min="0.1" max="3" step="0.05" value="1"></div>
+      <div class="ctl"><label for="plTh">বিস্তার θ₀ <output id="plTho"></output></label><input type="range" id="plTh" min="2" max="80" step="1" value="8"></div>
+      <div class="btns"><button class="b on" type="button" data-g="9.8" aria-pressed="true">পৃথিবী 9.8</button><button class="b" type="button" data-g="1.62" aria-pressed="false">চাঁদ 1.62</button><button class="b" type="button" data-g="3.71" aria-pressed="false">মঙ্গল 3.71</button></div>
+      <div class="btns"><button class="b" type="button" id="plGo">▶ দোলাও</button></div>
+      <p class="note small" id="plWarn" hidden></p>
+      <dl class="readout" id="plOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><div class="fml small">\(T_0=2\pi\sqrt{L/g}\)</div><ol id="plWork"></ol></div>
+</div>
+<div class="note"><b>ক্ষুদ্র কোণের শর্ত:</b> \(T=2\pi\sqrt{L/g}\) সূত্রটি আনুমানিক। θ₀ = 10° এ প্রকৃত পর্যায়কাল মাত্র 0.19% বেশি, কিন্তু 30° এ 1.7% আর 60° এ প্রায় 7.3% বেশি। তাই পরীক্ষাগারে বিস্তার 10°-এর কম রাখা হয়।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">1 m দৈর্ঘ্যের একটি সরল দোলকের পর্যায়কাল পৃথিবীতে (g = 9.8 m/s²) ও চাঁদে (g = 1.62 m/s²) কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>পৃথিবী: \(T=2\pi\sqrt{1/9.8}=2.007\) s</li><li>চাঁদ: \(T=2\pi\sqrt{1/1.62}=4.937\) s</li></ol></div>
+<span class="ans">2.007 s ও 4.937 s; চাঁদে দোলক প্রায় 2.46 গুণ ধীরে দোলে</span></div></details>
+</section>
+
+<section class="chap" id="seconds" data-title="দোলকের সূত্র ও সেকেন্ড দোলক" data-n="৮.৭">
+<div class="sec-head"><span class="num">৮.৭</span><h2>দোলকের সূত্র ও সেকেন্ড দোলক<span class="en">Laws of the pendulum, seconds pendulum</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<ol>
+  <li><b>সমকাল সূত্র:</b> বিস্তার ছোট থাকলে পর্যায়কাল বিস্তারের ওপর নির্ভর করে না।</li>
+  <li><b>দৈর্ঘ্যের সূত্র:</b> g স্থির থাকলে \(T\propto\sqrt{L}\)।</li>
+  <li><b>ত্বরণের সূত্র:</b> L স্থির থাকলে \(T\propto1/\sqrt{g}\)।</li>
+  <li><b>ভরের সূত্র:</b> ববের ভর বা উপাদান বদলালে পর্যায়কাল বদলায় না।</li>
+</ol>
+<div class="def"><b>সেকেন্ড দোলক:</b> যে দোলকের পর্যায়কাল 2 s, অর্থাৎ এক প্রান্ত থেকে অন্য প্রান্তে যেতে 1 s লাগে। \(L=\dfrac{gT^2}{4\pi^2}=\dfrac{g}{\pi^2}\), g = 9.8 m/s² এ প্রায় 0.993 m।</div>
+<h3>দোলক দিয়ে g মাপা</h3>
+<p>\(T^2=\dfrac{4\pi^2}{g}L\), তাই \(T^2\)-L লেখ মূলবিন্দুগামী সরলরেখা, ঢাল \(4\pi^2/g\)। ঢাল মেপে \(g=4\pi^2/\text{ঢাল}\)।</p>
+<h3>দোলক ঘড়ি কেন ধীর বা দ্রুত চলে</h3>
+<ul>
+  <li>গ্রীষ্মে ধাতব দণ্ড প্রসারিত হয়, L বাড়ে, T বাড়ে, তাই ঘড়ি <b>ধীরে</b> চলে (সময় হারায়)।</li>
+  <li>পাহাড়ে বা বিষুবরেখার দিকে g কম, T বাড়ে, ঘড়ি ধীরে চলে। মেরুর দিকে g বেশি, তাই ঘড়ি দ্রুত চলে।</li>
+  <li>ঠিক করতে: ধীর হলে দৈর্ঘ্য কমাও, দ্রুত হলে বাড়াও।</li>
+</ul>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">0.6 m দৈর্ঘ্যের দোলকের পর্যায়কাল 1.55 s মাপা হলো। ওই স্থানে g কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(g=\dfrac{4\pi^2L}{T^2}=\dfrac{39.48\times0.6}{2.4025}\)</li><li>\(g=9.86\) m/s²</li></ol></div>
+<span class="ans">9.86 m/s²</span></div></details>
+<details class="ex"><summary><span class="q">একটি দোলকের দৈর্ঘ্য 21% বাড়ালে পর্যায়কাল শতকরা কত বাড়বে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(T_2/T_1=\sqrt{1.21}=1.1\)</li><li>পর্যায়কাল বাড়ে 10%</li></ol></div>
+<span class="ans">10%</span></div></details>
+</section>
+
+<section class="chap" id="energy" data-title="সরল ছন্দিত স্পন্দনে শক্তি" data-n="৮.৮">
+<div class="sec-head"><span class="num">৮.৮</span><h2>সরল ছন্দিত স্পন্দনে শক্তি<span class="en">Energy in SHM</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>x সরণে স্প্রিংয়ে জমা বিভব শক্তি \(U=\tfrac12kx^2\), আর গতিশক্তি \(K=\tfrac12mv^2=\tfrac12m\omega^2(A^2-x^2)=\tfrac12k(A^2-x^2)\)। যোগ করলে x বাদ পড়ে যায়:</p>
+<div class="eq">\[E=K+U=\tfrac12kA^2=\tfrac12m\omega^2A^2\]</div>
+<p>মোট শক্তি ধ্রুব এবং বিস্তারের বর্গের সমানুপাতিক। প্রান্তে সব শক্তি বিভব, মাঝখানে সব গতিশক্তি। K = U হয় \(x=A/\sqrt2\) তে।</p>
+<div class="lab" id="en">
+  <div class="lab-head"><b>শক্তি ল্যাব</b><span class="tag">নীল: বিভব শক্তি U · লাল: গতিশক্তি K · ধূসর: মোট E</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="enSvg" viewBox="0 0 420 240" role="img" aria-label="সরণের সাথে বিভব ও গতিশক্তির লেখ"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="enK">স্প্রিং ধ্রুবক k <output id="enKo"></output></label><input type="range" id="enK" min="50" max="400" step="10" value="200"></div>
+      <div class="ctl"><label for="enA">বিস্তার A <output id="enAo"></output></label><input type="range" id="enA" min="0.05" max="0.2" step="0.01" value="0.1"></div>
+      <div class="ctl"><label for="enX">অবস্থান x (A এর %) <output id="enXo"></output></label><input type="range" id="enX" min="-100" max="100" step="5" value="50"></div>
+      <dl class="readout" id="enOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><div class="fml small">\(E=\tfrac12kA^2,\quad U=\tfrac12kx^2,\quad K=E-U\)</div><ol id="enWork"></ol></div>
+</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">200 N/m স্প্রিংয়ে বাঁধা একটি ব্লক 0.1 m বিস্তারে কাঁপছে। মোট শক্তি এবং x = 0.05 m এ বিভব ও গতিশক্তি কত? কোথায় K = U?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(E=\tfrac12\times200\times0.1^2=1\) J</li><li>\(U=\tfrac12\times200\times0.05^2=0.25\) J, \(K=1-0.25=0.75\) J</li><li>K = U: \(x=A/\sqrt2=0.0707\) m</li></ol></div>
+<span class="ans">E = 1 J; U = 0.25 J, K = 0.75 J; x = ±0.0707 m</span></div></details>
+</section>
+
+<section class="chap" id="damping" data-title="অবমন্দিত ও প্রণোদিত স্পন্দন, অনুনাদ" data-n="৮.৯">
+<div class="sec-head"><span class="num">৮.৯</span><h2>অবমন্দিত ও প্রণোদিত স্পন্দন, অনুনাদ<span class="en">Damped and forced oscillation, resonance</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বাস্তবে বাতাসের বাধা ও ঘর্ষণ শক্তি কেড়ে নেয়, তাই দোলনা একসময় থেমে যায়। একে <b>অবমন্দিত স্পন্দন</b> (damped oscillation) বলে। বিস্তার মোটামুটি \(A_0e^{-\gamma t}\) হারে কমে, γ হলো অবমন্দন ধ্রুবক।</p>
+<div class="tw"><table class="t"><tr><th>ধরন</th><th>শর্ত</th><th>আচরণ</th><th>উদাহরণ</th></tr>
+<tr><td>লঘু অবমন্দন</td><td>\(\gamma&lt;\omega_0\)</td><td>দোলে, বিস্তার ধীরে কমে</td><td>দোলনা, সুরশলাকা</td></tr>
+<tr><td>সংকট অবমন্দন</td><td>\(\gamma=\omega_0\)</td><td>না দুলে সবচেয়ে দ্রুত সাম্যাবস্থানে ফেরে</td><td>গাড়ির শক অ্যাবজর্বার, গ্যালভানোমিটার</td></tr>
+<tr><td>অতি অবমন্দন</td><td>\(\gamma&gt;\omega_0\)</td><td>না দুলে ধীরে ফেরে</td><td>দরজা বন্ধের হাইড্রলিক যন্ত্র</td></tr></table></div>
+<p><b>প্রণোদিত স্পন্দন</b> (forced oscillation): বাইরে থেকে পর্যাবৃত্ত বল প্রয়োগ করলে বস্তু নিজের স্বাভাবিক কম্পাঙ্কে নয়, চালক বলের কম্পাঙ্কে কাঁপে। চালক কম্পাঙ্ক স্বাভাবিক কম্পাঙ্কের সমান হলে বিস্তার সবচেয়ে বড় হয়; একে <b>অনুনাদ</b> (resonance) বলে। দোলনায় ঠিক তালে ধাক্কা দিলে দোলা বাড়তে থাকে, রেডিওর টিউনিং একই নীতিতে কাজ করে, আর সেনাদল সেতু পার হওয়ার সময় তাল মিলিয়ে পা ফেলে না।</p>
+<div class="lab" id="dm">
+  <div class="lab-head"><b>অবমন্দন ও অনুনাদ ল্যাব</b><span class="tag">স্বাভাবিক কৌণিক কম্পাঙ্ক ω₀ = 5 rad/s</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="dmSvg" viewBox="0 0 420 200" role="img" aria-label="অবমন্দিত স্পন্দনের সরণ-সময় লেখ"></svg><svg id="dmRes" viewBox="0 0 420 200" role="img" aria-label="চালক কম্পাঙ্কের সাথে বিস্তারের অনুনাদ লেখ"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="dmG">অবমন্দন ধ্রুবক γ <output id="dmGo"></output></label><input type="range" id="dmG" min="0" max="10" step="0.25" value="0.75"></div>
+      <div class="ctl"><label for="dmR">চালক কম্পাঙ্ক অনুপাত ω/ω₀ <output id="dmRo"></output></label><input type="range" id="dmR" min="0" max="3" step="0.05" value="0.9"></div>
+      <dl class="readout" id="dmOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><div class="fml small">\(\zeta=\gamma/\omega_0,\quad \dfrac{A}{A_{st}}=\dfrac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}\)</div><ol id="dmWork"></ol></div>
+</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি অবমন্দিত দোলকের বিস্তার প্রতি 5 s এ অর্ধেক হয়। অবমন্দন ধ্রুবক কত এবং 10 s পরে বিস্তার আদির কত অংশ?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(e^{-5\gamma}=\tfrac12\Rightarrow\gamma=\ln2/5=0.139\) s⁻¹</li><li>10 s = দুটি অর্ধায়ু, তাই বিস্তার \(\tfrac12\times\tfrac12=\tfrac14\)</li></ol></div>
+<span class="ans">γ = 0.139 s⁻¹; আদির 1/4</span></div></details>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বোর্ড-ধাঁচের প্রশ্ন। আগে নিজে চেষ্টা কর, তারপর সমাধান খুলে মিলিয়ে নাও।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> ঘর্ষণহীন টেবিলে 80 N/m স্প্রিংয়ে বাঁধা 0.2 kg এর একটি ব্লককে সাম্যাবস্থান থেকে 5 cm টেনে ছেড়ে দেওয়া হলো। (গ) ব্লকের পর্যায়কাল ও সর্বোচ্চ বেগ নির্ণয় কর। (ঘ) "সরণ বিস্তারের অর্ধেক হলে ব্লকের গতিশক্তি বিভব শক্তির তিন গুণ।" উক্তিটি যাচাই কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(\omega=\sqrt{80/0.2}=20\) rad/s, \(T=2\pi/20=0.314\) s</li><li>\(v_{max}=A\omega=0.05\times20=1\) m/s</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(E=\tfrac12\times80\times0.05^2=0.1\) J</li><li>x = 0.025 m এ \(U=\tfrac12\times80\times0.025^2=0.025\) J</li><li>\(K=0.1-0.025=0.075\) J, \(K/U=3\)। সাধারণভাবে \(U=E/4\), \(K=3E/4\)। উক্তিটি সঠিক।</li></ol></div>
+<span class="ans">(গ) 0.314 s, 1 m/s (ঘ) সঠিক, K : U = 3 : 1</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> একজন নভোচারী 1 m দৈর্ঘ্যের একটি সরল দোলক চাঁদে নিয়ে গেলেন (পৃথিবীতে g = 9.8 m/s², চাঁদে 1.62 m/s²)। (গ) পৃথিবীতে দোলকের পর্যায়কাল নির্ণয় কর। (ঘ) চাঁদে পৃথিবীর সমান পর্যায়কাল পেতে দোলকের দৈর্ঘ্য কত করতে হবে? বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(T=2\pi\sqrt{1/9.8}=2.007\) s</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>চাঁদে একই দৈর্ঘ্যে \(T=2\pi\sqrt{1/1.62}=4.937\) s, অর্থাৎ বেশি</li><li>T সমান রাখতে \(L/g\) সমান রাখতে হবে: \(L_m=1\times\dfrac{1.62}{9.8}=0.165\) m</li><li>তাই দৈর্ঘ্য কমিয়ে প্রায় 16.5 cm করতে হবে।</li></ol></div>
+<span class="ans">(গ) 2.007 s (ঘ) 0.165 m</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> সমতলে নির্ভুল সময় দেওয়া একটি সেকেন্ড দোলক ঘড়ি (g = 9.8 m/s²) এমন পাহাড়ে নেওয়া হলো যেখানে g = 9.78 m/s²। (গ) পাহাড়ে দোলকের পর্যায়কাল নির্ণয় কর। (ঘ) ঘড়িটি দিনে কত সময় হারাবে এবং ঠিক করতে দৈর্ঘ্য কতটুকু বদলাতে হবে? বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(L=9.8/\pi^2=0.9929\) m</li><li>\(T'=2\pi\sqrt{0.9929/9.78}=2.0020\) s</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>প্রতিটি দোলনে ঘড়ি 2 s ধরে, কিন্তু লাগে 2.0020 s। দিনে দোলন \(86400/2.0020\), ঘড়ির দেখানো সময় \(86400\times2/2.0020=86311.8\) s</li><li>হারায় প্রায় 88 s, অর্থাৎ দেড় মিনিটের মতো</li><li>ঠিক করতে \(L'=9.78/\pi^2=0.9909\) m, অর্থাৎ দৈর্ঘ্য প্রায় 2.0 mm কমাতে হবে।</li></ol></div>
+<span class="ans">(গ) 2.0020 s (ঘ) দিনে প্রায় 88 s ধীর; দৈর্ঘ্য 2.0 mm কমাতে হবে</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> একটি কণার সরণ \(x_1=0.04\sin(5\pi t+\pi/3)\) m এবং অপর কণার \(x_2=0.04\cos5\pi t\) m। (গ) t = 0.1 s এ প্রথম কণার বেগ নির্ণয় কর। (ঘ) "দ্বিতীয় কণাটি প্রথমটির চেয়ে 30° দশায় এগিয়ে।" উক্তিটির যথার্থতা যাচাই কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>দশা \(=5\pi\times0.1+\pi/3=\pi/2+\pi/3=5\pi/6\)</li><li>\(v=A\omega\cos\theta=0.04\times5\pi\times\cos150^\circ=0.628\times(-0.866)=-0.544\) m/s</li><li>ঋণাত্মক: কণাটি তখন ঋণাত্মক দিকে চলছে</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(x_2=0.04\sin(5\pi t+\pi/2)\), আদি দশা π/2</li><li>\(\Delta\phi=\pi/2-\pi/3=\pi/6=30^\circ\), ধনাত্মক</li><li>তাই দ্বিতীয় কণা 30° এগিয়ে; উক্তিটি যথার্থ।</li></ol></div>
+<span class="ans">(গ) −0.544 m/s (ঘ) যথার্থ, Δφ = π/6</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">পর্যায়কাল, কম্পাঙ্ক</div><div class="eq">\(f=\dfrac1T,\ \omega=2\pi f=\dfrac{2\pi}{T}\)</div><div class="fw">period frequency angular</div></div>
+<div class="fitem"><div class="fn">সরল ছন্দিত স্পন্দনের শর্ত</div><div class="eq">\(a=-\omega^2x,\ \ddot x+\omega^2x=0\)</div><div class="fw">SHM differential equation</div></div>
+<div class="fitem"><div class="fn">সরণ</div><div class="eq">\(x=A\sin(\omega t+\delta)\)</div><div class="fw">displacement, δ আদি দশা</div></div>
+<div class="fitem"><div class="fn">বেগ</div><div class="eq">\(v=A\omega\cos(\omega t+\delta)=\pm\omega\sqrt{A^2-x^2}\)</div><div class="fw">velocity</div></div>
+<div class="fitem"><div class="fn">সর্বোচ্চ বেগ ও ত্বরণ</div><div class="eq">\(v_{max}=A\omega,\ a_{max}=A\omega^2\)</div><div class="fw">maximum speed acceleration</div></div>
+<div class="fitem"><div class="fn">দশা পার্থক্য</div><div class="eq">\(\Delta\phi=\dfrac{2\pi}{T}\Delta t\)</div><div class="fw">phase difference</div></div>
+<div class="fitem"><div class="fn">স্প্রিং-ভর</div><div class="eq">\(T=2\pi\sqrt{m/k}\)</div><div class="fw">spring mass</div></div>
+<div class="fitem"><div class="fn">খাড়া স্প্রিং</div><div class="eq">\(T=2\pi\sqrt{e/g}\)</div><div class="fw">vertical spring extension</div></div>
+<div class="fitem"><div class="fn">স্প্রিংয়ের সংযোগ</div><div class="eq">\(\dfrac1{k_s}=\dfrac1{k_1}+\dfrac1{k_2},\ k_p=k_1+k_2\)</div><div class="fw">series parallel</div></div>
+<div class="fitem"><div class="fn">সরল দোলক</div><div class="eq">\(T=2\pi\sqrt{L/g}\)</div><div class="fw">simple pendulum, ক্ষুদ্র কোণ</div></div>
+<div class="fitem"><div class="fn">সেকেন্ড দোলকের দৈর্ঘ্য</div><div class="eq">\(L=g/\pi^2\approx0.993\text{ m}\)</div><div class="fw">seconds pendulum T = 2 s</div></div>
+<div class="fitem"><div class="fn">দোলক দিয়ে g</div><div class="eq">\(g=4\pi^2L/T^2\)</div><div class="fw">acceleration due to gravity</div></div>
+<div class="fitem"><div class="fn">বিভব ও গতিশক্তি</div><div class="eq">\(U=\tfrac12kx^2,\ K=\tfrac12k(A^2-x^2)\)</div><div class="fw">potential kinetic energy</div></div>
+<div class="fitem"><div class="fn">মোট শক্তি</div><div class="eq">\(E=\tfrac12kA^2=\tfrac12m\omega^2A^2\)</div><div class="fw">total energy</div></div>
+<div class="fitem"><div class="fn">অবমন্দিত বিস্তার</div><div class="eq">\(A=A_0e^{-\gamma t}\)</div><div class="fw">damping envelope</div></div>
+<div class="fitem"><div class="fn">অনুনাদ</div><div class="eq">\(\omega_{চালক}=\omega_0\)</div><div class="fw">resonance</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল আর কেন, তা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/physics/1st-paper/">← সব অধ্যায়: পদার্থবিজ্ঞান প্রথম পত্র</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/periodic.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, p, el, arrow, text, readout, work, bindRange } = Scholar;
+  const P = Periodic;
+  const TAU = 2 * Math.PI;
+  const play = (btn, lp, idle, busy, fallback) => btn.addEventListener('click', () => {
+    if (lp.running) { lp.stop(); btn.textContent = idle; }
+    else if (lp.start()) btn.textContent = busy;
+    else fallback();
+  });
+
+  /* ---------- hero: spring–mass with x–t, v–t, a–t ---------- */
+  const hlSvg = $('#hlSvg');
+  const TW = 3, GX0 = 44, GX1 = 410;
+  const gx = t => GX0 + (t / TW) * (GX1 - GX0);
+  function spring(svg, x1, x2, y) {
+    const n = 12, pts = [[x1, y], [x1 + 6, y]], L = x2 - x1 - 12;
+    for (let i = 0; i < n; i++) pts.push([x1 + 6 + (i + 0.5) * L / n, y + (i % 2 ? 8 : -8)]);
+    pts.push([x2 - 6, y], [x2, y]);
+    el('polyline', { points: pts.map(q => q.join(',')).join(' '), style: 'fill:none;stroke:var(--b)', 'stroke-width': 1.8 }, svg);
+  }
+  function hlPanel(top, bot, max, f, t, now, color, label, unit) {
+    const mid = (top + bot) / 2, half = (bot - top) / 2 * 0.9;
+    const y = v => mid - (max > 0 ? v / max : 0) * half;
+    el('rect', { x: GX0, y: top, width: GX1 - GX0, height: bot - top, style: 'fill:none;stroke:var(--grid-strong)' }, hlSvg);
+    el('line', { x1: GX0, y1: mid, x2: GX1, y2: mid, style: 'stroke:var(--ink)', 'stroke-width': 1 }, hlSvg);
+    const pts = [];
+    for (let i = 0; i <= 500; i++) { const s = (i / 500) * TW; pts.push(gx(s).toFixed(1) + ',' + y(f(s)).toFixed(1)); }
+    el('polyline', { points: pts.join(' '), style: 'fill:none;stroke:var(' + color + ')', 'stroke-width': 2 }, hlSvg);
+    el('line', { x1: gx(t), y1: top, x2: gx(t), y2: bot, style: 'stroke:var(--muted)', 'stroke-dasharray': '3 3' }, hlSvg);
+    el('circle', { cx: gx(t), cy: y(now), r: 4, style: 'fill:var(' + color + ')' }, hlSvg);
+    text(hlSvg, 4, top + 13, label, color);
+    text(hlSvg, 4, top + 27, unit, '--muted', { 'font-size': 10 });
+    text(hlSvg, GX0 + 3, top + 11, '+' + fmt(max, 2), '--muted', { 'font-size': 10 });
+  }
+  function hlDraw() {
+    const m = +$('#hlM').value, k = +$('#hlK').value, A = +$('#hlA').value, t = +$('#hlT').value;
+    const w = P.springOmega(m, k), T = P.springPeriod(m, k), s = P.shm(A, w, 0, t);
+    hlSvg.textContent = '';
+    // spring and block: 1 m on screen = 600 px, equilibrium at x = 210
+    const cx = 210 + s.x * 600;
+    el('line', { x1: 14, y1: 8, x2: 14, y2: 62, style: 'stroke:var(--ink)', 'stroke-width': 3 }, hlSvg);
+    el('line', { x1: 14, y1: 62, x2: 410, y2: 62, style: 'stroke:var(--ink)', 'stroke-width': 1.5 }, hlSvg);
+    el('line', { x1: 210, y1: 6, x2: 210, y2: 66, style: 'stroke:var(--muted)', 'stroke-dasharray': '3 3' }, hlSvg);
+    el('line', { x1: 210 - A * 600, y1: 64, x2: 210 - A * 600, y2: 70, style: 'stroke:var(--r)', 'stroke-width': 2 }, hlSvg);
+    el('line', { x1: 210 + A * 600, y1: 64, x2: 210 + A * 600, y2: 70, style: 'stroke:var(--r)', 'stroke-width': 2 }, hlSvg);
+    spring(hlSvg, 14, cx - 17, 42);
+    el('rect', { x: cx - 17, y: 26, width: 34, height: 34, rx: 4, style: 'fill:var(--a)' }, hlSvg);
+    if (Math.abs(s.a) > 1e-6) arrow(hlSvg, cx, 18, cx - Math.sign(s.x) * Math.min(70, 8 + 55 * Math.abs(s.a) / (A * w * w)), 18, '--r', 'hR');
+    hlPanel(80, 170, A, q => P.shm(A, w, 0, q).x, t, s.x, '--a', 'x', 'm');
+    hlPanel(180, 270, A * w, q => P.shm(A, w, 0, q).v, t, s.v, '--b', 'v', 'm/s');
+    hlPanel(280, 370, A * w * w, q => P.shm(A, w, 0, q).a, t, s.a, '--r', 'a', 'm/s²');
+    text(hlSvg, GX1 - 36, 378, 't (s)', '--muted', { 'font-size': 10 });
+    readout($('#hlOut'), [
+      ['ω', fmt(w, 2) + ' rad/s'], ['পর্যায়কাল T', fmt(T, 3) + ' s'], ['কম্পাঙ্ক f', fmt(1 / T, 2) + ' Hz'],
+      ['সরণ x', fmt(s.x, 3) + ' m'], ['বেগ v', fmt(s.v, 3) + ' m/s'], ['ত্বরণ a', fmt(s.a, 2) + ' m/s²']
+    ]);
+    const where = Math.abs(s.x) > 0.98 * A ? 'প্রান্তের কাছে: বেগ প্রায় শূন্য, ত্বরণ প্রায় সর্বোচ্চ' : Math.abs(s.x) < 0.05 * A ? 'সাম্যাবস্থানের কাছে: বেগ প্রায় সর্বোচ্চ, ত্বরণ প্রায় শূন্য' : 'ত্বরণের দিক সবসময় সরণের উল্টো, মাঝখানের দিকে';
+    work($('#hlWork'), [
+      ['কৌণিক কম্পাঙ্ক ও পর্যায়কাল', 'ω = √(k/m) = √(' + fmt(k) + ' / ' + fmt(m) + ') = ' + fmt(w, 3) + ' rad/s,  T = 2π/ω = ' + fmt(T, 3) + ' s'],
+      ['দশা θ = ωt', 'θ = ' + fmt(w, 3) + ' × ' + fmt(t) + ' = ' + fmt(s.phase, 3) + ' rad'],
+      ['সরণ', 'x = A sin θ = ' + fmt(A) + ' × sin(' + fmt(s.phase, 3) + ') = ' + fmt(s.x, 3) + ' m'],
+      ['বেগ', 'v = Aω cos θ = ' + fmt(A * w, 3) + ' × cos(' + fmt(s.phase, 3) + ') = ' + fmt(s.v, 3) + ' m/s'],
+      ['ত্বরণ', 'a = −ω²x = −' + fmt(w * w, 2) + ' × ' + p(s.x, 3) + ' = ' + fmt(s.a, 2) + ' m/s²'],
+      [where, '']
+    ]);
+  }
+  const hlT = bindRange('hlT', ' s', hlDraw);
+  const hlLoop = Scholar.loop(dt => { hlT.inp.value = ((+hlT.inp.value + dt) % TW).toFixed(2); hlT.upd(); });
+  bindRange('hlM', ' kg', hlDraw).upd(); bindRange('hlK', ' N/m', hlDraw).upd(); bindRange('hlA', ' m', hlDraw).upd(); hlT.upd();
+  play($('#hlGo'), hlLoop, '▶ চালাও', '⏸ থামাও', () => { hlT.inp.value = ((+hlT.inp.value + 0.1) % TW).toFixed(2); hlT.upd(); });
+
+  /* ---------- reference circle and phase ---------- */
+  const rcSvg = $('#rcSvg');
+  const RC_T = 4, RW = 4;
+  function rcDraw() {
+    const d1 = +$('#rcD1').value * Math.PI / 180, d2 = +$('#rcD2').value * Math.PI / 180, t = +$('#rcT').value;
+    const w = P.omegaFromPeriod(RC_T), s1 = P.shm(1, w, d1, t), s2 = P.shm(1, w, d2, t);
+    rcSvg.textContent = '';
+    const cx = 80, cy = 115, R = 70, X0 = 175, X1 = 412;
+    const tx = q => X0 + (q / RW) * (X1 - X0), ty = v => cy - v * R;
+    el('circle', { cx, cy, r: R, style: 'fill:none;stroke:var(--grid-strong)', 'stroke-width': 1.5 }, rcSvg);
+    el('line', { x1: cx, y1: cy - R - 8, x2: cx, y2: cy + R + 8, style: 'stroke:var(--muted)' }, rcSvg);
+    el('line', { x1: X0, y1: cy, x2: X1, y2: cy, style: 'stroke:var(--ink)' }, rcSvg);
+    el('line', { x1: X0, y1: cy - R - 5, x2: X0, y2: cy + R + 5, style: 'stroke:var(--ink)' }, rcSvg);
+    text(rcSvg, X0 + 4, cy - R - 2, '+A', '--muted', { 'font-size': 10 });
+    text(rcSvg, X0 + 4, cy + R + 12, '−A', '--muted', { 'font-size': 10 });
+    for (let q = 1; q <= RW; q++) text(rcSvg, tx(q) - 4, cy + R + 22, bn(q), '--muted', { 'font-size': 10 });
+    text(rcSvg, X1 - 30, cy - 6, 't (s)', '--muted', { 'font-size': 10 });
+    [[s1, d1, '--b'], [s2, d2, '--r']].forEach(([s, d, c]) => {
+      const pts = [];
+      for (let i = 0; i <= 200; i++) { const q = (i / 200) * RW; pts.push(tx(q).toFixed(1) + ',' + ty(P.shm(1, w, d, q).x).toFixed(1)); }
+      el('polyline', { points: pts.join(' '), style: 'fill:none;stroke:var(' + c + ')', 'stroke-width': 2 }, rcSvg);
+      const px = cx + R * Math.cos(s.phase), py = cy - R * Math.sin(s.phase);
+      el('line', { x1: cx, y1: cy, x2: px, y2: py, style: 'stroke:var(' + c + ')', 'stroke-width': 1.5 }, rcSvg);
+      el('line', { x1: px, y1: py, x2: tx(t), y2: ty(s.x), style: 'stroke:var(' + c + ')', 'stroke-dasharray': '3 3', opacity: 0.7 }, rcSvg);
+      el('circle', { cx: px, cy: py, r: 5, style: 'fill:var(' + c + ')' }, rcSvg);
+      el('circle', { cx, cy: ty(s.x), r: 4, style: 'fill:var(' + c + ')' }, rcSvg);
+      el('circle', { cx: tx(t), cy: ty(s.x), r: 4, style: 'fill:var(' + c + ')' }, rcSvg);
+    });
+    text(rcSvg, 6, 16, 'কণা ১', '--b'); text(rcSvg, 6, 32, 'কণা ২', '--r');
+    const dphi = P.phaseDiff(d1, d2), dd = dphi * 180 / Math.PI;
+    const rel = Math.abs(dd) < 1e-6 ? 'একই দশায়' : Math.abs(Math.abs(dd) - 180) < 1e-6 ? 'বিপরীত দশায়' : dd > 0 ? 'কণা ২ এগিয়ে' : 'কণা ২ পিছিয়ে';
+    const ang = th => fmt(((th * 180 / Math.PI) % 360 + 360) % 360, 0) + '°';
+    readout($('#rcOut'), [
+      ['θ₁', ang(s1.phase)], ['θ₂', ang(s2.phase)], ['x₁ / A', fmt(s1.x, 3)], ['x₂ / A', fmt(s2.x, 3)],
+      ['দশা পার্থক্য', fmt(dd, 0) + '°'], ['সম্পর্ক', rel]
+    ]);
+    work($('#rcWork'), [
+      ['ω = 2π/T', 'ω = 2π / ' + RC_T + ' = ' + fmt(w, 3) + ' rad/s'],
+      ['কণা ১ এর দশা ও সরণ', 'θ₁ = ' + fmt(w, 3) + ' × ' + fmt(t) + ' + ' + fmt(d1, 3) + ' = ' + fmt(s1.phase, 3) + ' rad,  x₁ = A sin θ₁ = ' + fmt(s1.x, 3) + 'A'],
+      ['কণা ২ এর দশা ও সরণ', 'θ₂ = ' + fmt(w, 3) + ' × ' + fmt(t) + ' + ' + fmt(d2, 3) + ' = ' + fmt(s2.phase, 3) + ' rad,  x₂ = ' + fmt(s2.x, 3) + 'A'],
+      ['দশা পার্থক্য সময়ে বদলায় না (−180° থেকে 180° এ আনা)', 'Δφ = δ₂ − δ₁ = ' + fmt(dd, 0) + '°,  সময় পার্থক্য = Δφ/ω = ' + fmt(Math.abs(dphi) / w, 2) + ' s'],
+      [rel, '']
+    ]);
+  }
+  const rcT = bindRange('rcT', ' s', rcDraw);
+  bindRange('rcD1', '°', rcDraw).upd(); bindRange('rcD2', '°', rcDraw).upd(); rcT.upd();
+  const rcLoop = Scholar.loop(dt => { rcT.inp.value = ((+rcT.inp.value + dt) % RC_T).toFixed(2); rcT.upd(); });
+  play($('#rcGo'), rcLoop, '▶ ঘোরাও', '⏸ থামাও', () => { rcT.inp.value = ((+rcT.inp.value + 0.5) % RC_T).toFixed(2); rcT.upd(); });
+
+  /* ---------- pendulum ---------- */
+  const plSvg = $('#plSvg');
+  let plG = 9.8, plTh = 0, plOm = 0;
+  const gName = { '9.8': 'পৃথিবী', '1.62': 'চাঁদ', '3.71': 'মঙ্গল' };
+  function plScene() {
+    const L = +$('#plL').value, th0 = +$('#plTh').value * Math.PI / 180;
+    plSvg.textContent = '';
+    const ox = 210, oy = 16, len = 30 + (L / 3) * 190;
+    el('line', { x1: 140, y1: oy, x2: 280, y2: oy, style: 'stroke:var(--ink)', 'stroke-width': 3 }, plSvg);
+    el('line', { x1: ox, y1: oy, x2: ox, y2: oy + len + 14, style: 'stroke:var(--muted)', 'stroke-dasharray': '3 3' }, plSvg);
+    const arc = a => [ox + len * Math.sin(a), oy + len * Math.cos(a)];
+    const [ax1, ay1] = arc(-th0), [ax2, ay2] = arc(th0);
+    el('path', { d: 'M' + ax1 + ',' + ay1 + ' A' + len + ',' + len + ' 0 0 0 ' + ax2 + ',' + ay2, style: 'fill:none;stroke:var(--grid-strong)', 'stroke-dasharray': '4 4' }, plSvg);
+    const [bx, by] = arc(plTh);
+    el('line', { x1: ox, y1: oy, x2: bx, y2: by, style: 'stroke:var(--ink)', 'stroke-width': 1.5 }, plSvg);
+    const fl = 50 * Math.abs(Math.sin(plTh));
+    if (fl > 4) { const sg = -Math.sign(plTh); arrow(plSvg, bx, by, bx + sg * fl * Math.cos(plTh), by - sg * fl * Math.sin(plTh), '--r', 'hR'); }
+    el('circle', { cx: bx, cy: by, r: 11, style: 'fill:var(--a)' }, plSvg);
+    text(plSvg, 6, 40, 'θ = ' + fmt(plTh * 180 / Math.PI, 1) + '°', '--ink');
+    text(plSvg, 6, 58, 'L = ' + fmt(L) + ' m', '--muted', { 'font-size': 11 });
+    if (fl > 4) text(plSvg, 6, 76, 'লাল তীর: mg sinθ', '--r', { 'font-size': 11 });
+  }
+  function plCalc() {
+    const L = +$('#plL').value, th0d = +$('#plTh').value;
+    plTh = th0d * Math.PI / 180; plOm = 0;
+    const T0 = P.pendulumPeriod(L, plG), Te = P.pendulumPeriodExact(L, plG, th0d), err = P.smallAngleError(th0d);
+    Scholar.plot($('#plGraph'), {
+      x: [0, 3], y: [0, Math.ceil(P.pendulumPeriod(3, plG) * 1.1)], xl: 'L (m)', yl: 'T (s)',
+      series: [{ f: q => P.pendulumPeriod(q, plG), color: '--b' }],
+      dots: [{ x: L, y: T0, color: '--a', label: fmt(T0, 2) + ' s' }]
+    });
+    const warn = $('#plWarn');
+    warn.hidden = th0d <= 10;
+    warn.textContent = 'সতর্কতা: θ₀ = ' + fmt(th0d, 0) + '° বড় কোণ। এখানে sin θ ≈ θ খাটে না, প্রকৃত পর্যায়কাল সূত্রের চেয়ে ' + fmt(err, 1) + '% বেশি।';
+    readout($('#plOut'), [
+      ['স্থান', gName[String(plG)] + ', g = ' + fmt(plG) + ' m/s²'],
+      ['T₀ (সূত্র)', fmt(T0, 3) + ' s'], ['প্রকৃত T', fmt(Te, 3) + ' s'], ['পার্থক্য', fmt(err, 2) + '%'],
+      ['কম্পাঙ্ক', fmt(1 / T0, 3) + ' Hz'], ['সেকেন্ড দোলকের দৈর্ঘ্য এখানে', fmt(P.secondsLength(plG), 3) + ' m']
+    ]);
+    work($('#plWork'), [
+      ['ক্ষুদ্র কোণের সূত্র', 'T₀ = 2π√(L/g) = 2π√(' + fmt(L) + ' / ' + fmt(plG) + ') = ' + fmt(T0, 3) + ' s'],
+      ['ববের ভর লাগে না, তাই কোনো ভর স্লাইডার নেই', ''],
+      ['বড় কোণে পূর্ণ সমীকরণ থেকে প্রকৃত পর্যায়কাল', 'T = ' + fmt(Te, 3) + ' s,  বেশি ' + fmt(err, 2) + '%'],
+      ['T = 2 s পেতে দৈর্ঘ্য', 'L = g/π² = ' + fmt(plG) + ' / 9.870 = ' + fmt(P.secondsLength(plG), 3) + ' m']
+    ]);
+    plScene();
+  }
+  const plLoop = Scholar.loop(dt => {
+    const L = +$('#plL').value;
+    for (let i = 0; i < 8; i++) [plTh, plOm] = P.pendulumStep(plTh, plOm, dt / 8, L, plG);
+    plScene();
+  });
+  const plReset = () => { plCalc(); };
+  bindRange('plL', ' m', plReset).upd(); bindRange('plTh', '°', plReset).upd();
+  $$('#pl [data-g]').forEach(b => b.addEventListener('click', () => {
+    plG = +b.dataset.g;
+    $$('#pl [data-g]').forEach(o => { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', o === b); });
+    plCalc();
+  }));
+  play($('#plGo'), plLoop, '▶ দোলাও', '⏸ থামাও', () => { plTh = -plTh; plScene(); });
+
+  /* ---------- energy ---------- */
+  function enDraw() {
+    const k = +$('#enK').value, A = +$('#enA').value, pct = +$('#enX').value, x = A * pct / 100;
+    const e = P.energy(k, A, x);
+    Scholar.plot($('#enSvg'), {
+      x: [-0.2, 0.2], y: [0, e.E * 1.15], xl: 'x (m)', yl: 'শক্তি (J)',
+      series: [
+        { f: q => (Math.abs(q) <= A + 1e-9 ? e.E : NaN), color: '--muted', dash: '5 4', width: 1.6 },
+        { f: q => (Math.abs(q) <= A + 1e-9 ? P.energy(k, A, q).U : NaN), color: '--b' },
+        { f: q => (Math.abs(q) <= A + 1e-9 ? P.energy(k, A, q).K : NaN), color: '--r' }
+      ],
+      dots: [{ x, y: e.U, color: '--b', label: 'U' }, { x, y: e.K, color: '--r', label: 'K' }]
+    });
+    const pc = v => (e.E > 0 ? fmt(v / e.E * 100, 0) : '0') + '%';
+    readout($('#enOut'), [
+      ['x', fmt(x, 3) + ' m'], ['মোট E', fmt(e.E, 3) + ' J'], ['বিভব U', fmt(e.U, 3) + ' J (' + pc(e.U) + ')'], ['গতি K', fmt(e.K, 3) + ' J (' + pc(e.K) + ')'],
+      ['K = U যেখানে', '±' + fmt(P.xWhereKisNtimesU(A, 1), 3) + ' m']
+    ]);
+    work($('#enWork'), [
+      ['মোট শক্তি', 'E = ½kA² = ½ × ' + fmt(k) + ' × ' + fmt(A) + '² = ' + fmt(e.E, 3) + ' J'],
+      ['বিভব শক্তি', 'U = ½kx² = ½ × ' + fmt(k) + ' × ' + p(x, 3) + '² = ' + fmt(e.U, 3) + ' J'],
+      ['গতিশক্তি', 'K = E − U = ' + fmt(e.E, 3) + ' − ' + fmt(e.U, 3) + ' = ' + fmt(e.K, 3) + ' J'],
+      [pct === 0 ? 'সাম্যাবস্থান: সব শক্তি গতিশক্তি' : Math.abs(pct) === 100 ? 'প্রান্ত: সব শক্তি বিভব শক্তি' : 'U ও K এর যোগফল সবখানে একই', '']
+    ]);
+  }
+  bindRange('enK', ' N/m', enDraw).upd(); bindRange('enA', ' m', enDraw).upd(); bindRange('enX', '%', enDraw).upd();
+
+  /* ---------- damping and resonance ---------- */
+  const W0 = 5, RMAX = 6;
+  function dmDraw() {
+    const g = +$('#dmG').value, r = +$('#dmR').value, z = g / W0;
+    const d = P.damped(1, W0, g, 0);
+    const ser = [{ f: q => P.damped(1, W0, g, q).x, color: '--a' }];
+    if (d.type === 'under' && g > 0) ser.push({ f: q => P.envelope(1, g, q), color: '--muted', dash: '4 4', width: 1.3 }, { f: q => -P.envelope(1, g, q), color: '--muted', dash: '4 4', width: 1.3 });
+    Scholar.plot($('#dmSvg'), { x: [0, 6], y: [-1.1, 1.1], xl: 't (s)', yl: 'x / A₀', series: ser });
+    const ratio = P.resonanceRatio(r, z), big = !Number.isFinite(ratio) || ratio > RMAX;
+    Scholar.plot($('#dmRes'), {
+      x: [0, 3], y: [0, RMAX], xl: 'ω/ω₀', yl: 'A / A_st',
+      series: [{ pts: [[1, 0], [1, RMAX]], color: '--muted', dash: '4 4', width: 1.2 }, { f: q => Math.min(P.resonanceRatio(q, z), RMAX), color: '--r', n: 300 }],
+      dots: [{ x: r, y: Math.min(Number.isFinite(ratio) ? ratio : RMAX, RMAX), color: '--a' }]
+    });
+    const type = { under: 'লঘু অবমন্দন (দোলে)', critical: 'সংকট অবমন্দন', over: 'অতি অবমন্দন' }[d.type];
+    const ratioTxt = !Number.isFinite(ratio) || ratio > 1e3 ? 'অসীমের দিকে (অবমন্দন শূন্য)' : fmt(ratio, 2) + (big ? ' (লেখের বাইরে)' : '');
+    const peak = P.resonancePeak(z);
+    readout($('#dmOut'), [
+      ['ধরন', g === 0 ? 'অবমন্দন নেই' : type], ['ζ = γ/ω₀', fmt(z, 2)], ['বিস্তার অনুপাত', ratioTxt],
+      ['শিখর যে অনুপাতে', peak > 0 ? fmt(peak, 3) : 'শিখর নেই']
+    ]);
+    const steps = [
+      ['অবমন্দনের ধরন', 'γ = ' + fmt(g) + ' s⁻¹, ω₀ = ' + W0 + ' rad/s → ' + (g < W0 ? 'γ &lt; ω₀' : g === W0 ? 'γ = ω₀' : 'γ &gt; ω₀')]
+    ];
+    if (d.type === 'under') steps.push(['অবমন্দিত কৌণিক কম্পাঙ্ক', "ω' = √(ω₀² − γ²) = √(" + W0 * W0 + ' − ' + fmt(g * g) + ') = ' + fmt(d.wd, 3) + ' rad/s']);
+    steps.push(['চালক বলে বিস্তার (স্থির বলের তুলনায়)', 'A/A_st = 1/√((1 − ' + fmt(r) + '²)² + (2 × ' + fmt(z) + ' × ' + fmt(r) + ')²) = ' + ratioTxt]);
+    steps.push([Math.abs(r - 1) < 0.051 ? 'চালক কম্পাঙ্ক স্বাভাবিক কম্পাঙ্কের প্রায় সমান: অনুনাদ' : 'অবমন্দন বাড়ালে অনুনাদের শিখর নিচু ও চওড়া হয়', '']);
+    work($('#dmWork'), steps);
+  }
+  bindRange('dmG', ' s⁻¹', dmDraw).upd(); bindRange('dmR', '', dmDraw).upd();
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    ['সরল ছন্দিত স্পন্দনে কণার ত্বরণ—', ['সরণের সমানুপাতিক ও সরণের বিপরীতমুখী', 'সরণের ব্যস্তানুপাতিক', 'বেগের সমানুপাতিক', 'সবসময় ধ্রুব'], 0, R`সংজ্ঞা অনুযায়ী \(a=-\omega^2x\): মান সরণের সমানুপাতিক, ঋণাত্মক চিহ্ন বোঝায় দিক সাম্যাবস্থানের দিকে।`],
+    ['সাম্যাবস্থান অতিক্রমের সময় সরল ছন্দিত স্পন্দকের—', ['বেগ শূন্য, ত্বরণ সর্বোচ্চ', 'বেগ সর্বোচ্চ, ত্বরণ শূন্য', 'বেগ ও ত্বরণ দুটোই সর্বোচ্চ', 'বেগ ও ত্বরণ দুটোই শূন্য'], 1, R`x = 0 তে \(a=-\omega^2x=0\) এবং \(v=\omega\sqrt{A^2-0}=A\omega\), সর্বোচ্চ। প্রান্তে ঠিক উল্টো।`],
+    [R`\(x=0.05\sin20t\) সমীকরণের স্পন্দনের পর্যায়কাল—`, ['0.314 s', '20 s', '0.05 s', '3.14 s'], 0, R`ω = 20 rad/s, তাই \(T=2\pi/20=0.314\) s। 0.05 হলো বিস্তার।`],
+    ['স্প্রিংয়ে ঝোলানো ভর 4 গুণ করলে পর্যায়কাল—', ['4 গুণ হয়', 'অর্ধেক হয়', 'দ্বিগুণ হয়', 'একই থাকে'], 2, R`\(T=2\pi\sqrt{m/k}\propto\sqrt m\), তাই \(\sqrt4=2\) গুণ।`],
+    ['একটি সরল দোলকের দৈর্ঘ্য 21% বাড়ালে পর্যায়কাল বাড়ে—', ['21%', '10%', '42%', '4.6%'], 1, R`\(T\propto\sqrt L\): \(\sqrt{1.21}=1.1\), অর্থাৎ 10% বৃদ্ধি।`],
+    ['সেকেন্ড দোলকের পর্যায়কাল—', ['1 s', '2 s', '0.5 s', '4 s'], 1, 'এক প্রান্ত থেকে অন্য প্রান্তে যেতে 1 s, তাই পূর্ণ দোলনে (গিয়ে ফিরে আসা) 2 s।'],
+    ['g = 9.8 m/s² হলে সেকেন্ড দোলকের দৈর্ঘ্য প্রায়—', ['0.248 m', '0.993 m', '1.98 m', '9.8 m'], 1, R`\(L=gT^2/4\pi^2=9.8\times4/39.48=0.993\) m।`],
+    ['একটি দোলক পৃথিবী থেকে চাঁদে নিলে (g প্রায় ছয় ভাগের এক) পর্যায়কাল হয় প্রায়—', ['6 গুণ', '1/6 গুণ', '2.45 গুণ', 'একই'], 2, R`\(T\propto1/\sqrt g\): g ছয় ভাগের এক হলে T হয় \(\sqrt6\approx2.45\) গুণ।`],
+    ['সরল দোলকের ববের ভর দ্বিগুণ করলে পর্যায়কাল—', ['দ্বিগুণ হয়', 'অর্ধেক হয়', '√2 গুণ হয়', 'অপরিবর্তিত থাকে'], 3, R`প্রত্যয়নী বল ও জড়তা দুটোই m এর সমানুপাতিক, তাই m বাদ যায়: \(T=2\pi\sqrt{L/g}\)।`],
+    ['সরণ বিস্তারের অর্ধেক হলে গতিশক্তি ও বিভব শক্তির অনুপাত—', ['1 : 1', '1 : 3', '3 : 1', '2 : 1'], 2, R`\(U=\tfrac12k(A/2)^2=E/4\), \(K=E-E/4=3E/4\), তাই K : U = 3 : 1।`],
+    ['সরল ছন্দিত স্পন্দনে মোট শক্তি বিস্তারের—', ['সমানুপাতিক', 'বর্গের সমানুপাতিক', 'বর্গমূলের সমানুপাতিক', 'ওপর নির্ভর করে না'], 1, R`\(E=\tfrac12kA^2\), তাই বিস্তার দ্বিগুণ হলে শক্তি চার গুণ।`],
+    ['সরল ছন্দিত স্পন্দনে সরণ ও বেগের দশা পার্থক্য—', ['0', 'π/4', 'π/2', 'π'], 2, R`\(v=A\omega\cos\theta=A\omega\sin(\theta+\pi/2)\), তাই বেগ সরণের চেয়ে π/2 এগিয়ে।`],
+    ['সরল ছন্দিত স্পন্দনে সরণ ও ত্বরণের দশা পার্থক্য—', ['0', 'π/2', 'π', '2π'], 2, R`\(a=-\omega^2x\): ঋণাত্মক চিহ্ন মানে সবসময় উল্টো দিকে, অর্থাৎ π দশা পার্থক্য।`],
+    ['k স্প্রিং ধ্রুবকের দুটি একই স্প্রিং শ্রেণিতে জুড়লে তুল্য স্প্রিং ধ্রুবক—', ['2k', 'k', 'k/2', 'k/4'], 2, R`\(1/k_s=1/k+1/k=2/k\Rightarrow k_s=k/2\)। একই বলে প্রসারণ দ্বিগুণ হয়।`],
+    ['অনুনাদ ঘটে যখন—', ['চালক কম্পাঙ্ক স্বাভাবিক কম্পাঙ্কের সমান হয়', 'অবমন্দন খুব বেশি হয়', 'বিস্তার শূন্য হয়', 'চালক কম্পাঙ্ক শূন্য হয়'], 0, 'স্বাভাবিক কম্পাঙ্কের তালে বল দিলে প্রতিবার শক্তি যোগ হয়, ফলে বিস্তার সবচেয়ে বড় হয়।'],
+    ['গাড়ির শক অ্যাবজর্বারে কাঙ্ক্ষিত অবমন্দন—', ['শূন্য অবমন্দন', 'লঘু অবমন্দন', 'প্রায় সংকট অবমন্দন', 'অনুনাদ'], 2, 'সংকট অবমন্দনে গাড়ি না দুলে সবচেয়ে দ্রুত স্থির হয়। লঘু অবমন্দনে গাড়ি অনেকক্ষণ দুলত।'],
+    ['গ্রীষ্মকালে একটি দোলক ঘড়ি—', ['দ্রুত চলে', 'ধীরে চলে', 'ঠিক সময় দেয়', 'থেমে যায়'], 1, 'তাপে দণ্ড প্রসারিত হয়, L বাড়ে, তাই T বাড়ে। প্রতিটি দোলনে বেশি সময় লাগে, ঘড়ি সময় হারায়।'],
+    ['বিস্তার 0.1 m ও কৌণিক কম্পাঙ্ক 10 rad/s হলে সর্বোচ্চ বেগ—', ['0.01 m/s', '1 m/s', '10 m/s', '100 m/s'], 1, R`\(v_{max}=A\omega=0.1\times10=1\) m/s। \(A\omega^2=10\) m/s² হলো সর্বোচ্চ ত্বরণ।`],
+    ['প্রণোদিত স্পন্দনে স্থির অবস্থায় বস্তু কাঁপে—', ['নিজের স্বাভাবিক কম্পাঙ্কে', 'চালক বলের কম্পাঙ্কে', 'দুই কম্পাঙ্কের গড়ে', 'শূন্য কম্পাঙ্কে'], 1, 'শুরুর ক্ষণস্থায়ী অংশ অবমন্দনে মিলিয়ে গেলে বস্তু চালক বলের তালেই কাঁপে; বিস্তার নির্ভর করে দুই কম্পাঙ্ক কত কাছাকাছি তার ওপর।']
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
