@@ -356,7 +356,34 @@
                     { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
                   ]
                 },
-                { "n": 2, "slug": "static-electricity", "kind": "chapter", "title": "স্থির তড়িৎ", "en": "Static Electricity", "status": "soon" },
+                {
+                  "n": 2,
+                  "slug": "static-electricity",
+                  "kind": "chapter",
+                  "title": "স্থির তড়িৎ",
+                  "en": "Static Electricity",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-13",
+                  "sections": 15,
+                  "summary": "আধান ও এর ধর্ম, কুলম্বের সূত্র, তড়িৎ ক্ষেত্র ও বলরেখা, বিভব ও বিভব শক্তি, দ্বিমেরু, গাউসের সূত্র, ধারক, ধারকের সমবায়, সঞ্চিত শক্তি ও পরাবৈদ্যুতিক মাধ্যম, সাথে ১–৩টি আধানের বলরেখা ল্যাব, গাউসীয় তল ল্যাব ও ধারক সমবায় ক্যালকুলেটর।",
+                  "topics": [
+                    { "t": "শুরুর আগে যা লাগবে", "a": "prep", "k": "পূর্বজ্ঞান ভেক্টর বল prerequisites vector force" },
+                    { "t": "তড়িৎ আধান ও এর ধর্ম", "a": "charge", "k": "আধান কুলম্ব কোয়ান্টায়ন সংরক্ষণ charge quantization conservation coulomb" },
+                    { "t": "কুলম্বের সূত্র", "a": "coulomb", "k": "কুলম্বের সূত্র বল পরাবৈদ্যুতিক ধ্রুবক Coulomb's law force permittivity" },
+                    { "t": "তড়িৎ ক্ষেত্র ও প্রাবল্য", "a": "field", "k": "তড়িৎ ক্ষেত্র প্রাবল্য E = F/q electric field intensity" },
+                    { "t": "তড়িৎ বলরেখা", "a": "lines", "k": "বলরেখা field lines electric lines of force" },
+                    { "t": "বিভব, বিভব পার্থক্য ও বিভব শক্তি", "a": "potential", "k": "বিভব বিভব পার্থক্য বিভব শক্তি ভোল্ট potential difference potential energy volt" },
+                    { "t": "তড়িৎ দ্বিমেরু", "a": "dipole", "k": "দ্বিমেরু দ্বিমেরু ভ্রামক dipole moment torque" },
+                    { "t": "তড়িৎ ফ্লাক্স ও গাউসের সূত্র", "a": "gauss", "k": "ফ্লাক্স গাউসের সূত্র গোলীয় খোলক flux Gauss's law spherical shell" },
+                    { "t": "ধারক ও ধারকত্ব", "a": "capacitor", "k": "ধারক ধারকত্ব ফ্যারাড সমান্তরাল পাত capacitor capacitance farad parallel plate" },
+                    { "t": "ধারকের শ্রেণি ও সমান্তরাল সমবায়", "a": "combination", "k": "শ্রেণি সমবায় সমান্তরাল সমবায় series parallel combination capacitors" },
+                    { "t": "ধারকে সঞ্চিত শক্তি", "a": "energy", "k": "সঞ্চিত শক্তি শক্তি ঘনত্ব stored energy energy density" },
+                    { "t": "পরাবৈদ্যুতিক মাধ্যম ও ধারক", "a": "dielectric", "k": "পরাবৈদ্যুতিক ধ্রুবক মাধ্যম dielectric constant medium" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন সমাধান creative questions CQ solutions" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্রাবলি সূত্র তালিকা formula sheet electrostatics formulas" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
+                  ]
+                },
                 { "n": 3, "slug": "current-electricity", "kind": "chapter", "title": "চল তড়িৎ", "en": "Current Electricity", "status": "soon" },
                 { "n": 4, "slug": "magnetic-effects-of-current", "kind": "chapter", "title": "তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব", "en": "Magnetic Effects of Current and Magnetism", "status": "soon" },
                 { "n": 5, "slug": "electromagnetic-induction", "kind": "chapter", "title": "তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ", "en": "Electromagnetic Induction and Alternating Current", "status": "soon" },
