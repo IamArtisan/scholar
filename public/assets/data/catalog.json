@@ -293,7 +293,33 @@
                     { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন অনুশীলন MCQ quiz practice" }
                   ]
                 },
-                { "n": 10, "slug": "ideal-gas", "kind": "chapter", "title": "আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব", "en": "Ideal Gas and Kinetic Theory", "status": "soon" }
+                {
+                  "n": 10,
+                  "slug": "ideal-gas",
+                  "kind": "chapter",
+                  "title": "আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব",
+                  "en": "Ideal Gas and Kinetic Theory",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-13",
+                  "sections": 14,
+                  "summary": "বয়েল, চার্লস ও চাপের সূত্র, পরম শূন্য, আদর্শ গ্যাস সমীকরণ, গতিতত্ত্ব থেকে চাপ, মূল গড় বর্গবেগ ও ম্যাক্সওয়েল বণ্টন, গতিশক্তি ও তাপমাত্রা, স্বাধীনতার মাত্রা, গড় মুক্ত পথ এবং আর্দ্রতা ও শিশিরাঙ্ক; সাথে বাক্সে অণুর সিমুলেশন, P–V সমোষ্ণ রেখা, পরম শূন্য, বেগ বণ্টন, এলোমেলো পথ ও শিশিরাঙ্ক ল্যাব।",
+                  "topics": [
+                    { "t": "শুরুর আগে", "a": "prep", "k": "কেলভিন মোল অ্যাভোগাড্রো সংখ্যা চাপের একক atm kelvin mole Avogadro" },
+                    { "t": "গ্যাসের সূত্রাবলি", "a": "laws", "k": "বয়েলের সূত্র চার্লসের সূত্র চাপের সূত্র সমন্বিত সূত্র সমোষ্ণ রেখা Boyle Charles pressure law combined gas law isotherm" },
+                    { "t": "পরম শূন্য ও কেলভিন স্কেল", "a": "abszero", "k": "পরম শূন্য তাপমাত্রা কেলভিন স্কেল −273 absolute zero kelvin scale" },
+                    { "t": "আদর্শ গ্যাস সমীকরণ", "a": "ideal", "k": "আদর্শ গ্যাস সমীকরণ PV=nRT মোলার গ্যাস ধ্রুবক বোল্টজম্যান ধ্রুবক বাস্তব গ্যাস ideal gas equation Boltzmann constant real gas STP" },
+                    { "t": "গতিতত্ত্বের স্বীকার্য", "a": "postulates", "k": "গ্যাসের গতিতত্ত্ব স্বীকার্য kinetic theory postulates assumptions" },
+                    { "t": "অণুর গতি থেকে চাপ", "a": "kpressure", "k": "গ্যাসের চাপ P=⅓ρc² ভরবেগ পরিবর্তন kinetic pressure molecular motion" },
+                    { "t": "মূল গড় বর্গবেগ ও বেগের বণ্টন", "a": "rms", "k": "মূল গড় বর্গবেগ গড় বেগ সম্ভাব্যতম বেগ ম্যাক্সওয়েল বণ্টন rms speed mean speed most probable speed Maxwell distribution" },
+                    { "t": "গতিশক্তি ও তাপমাত্রা", "a": "ke", "k": "গড় গতিশক্তি তাপমাত্রা 3/2kT অ্যাভোগাড্রো ডাল্টন mean kinetic energy temperature Dalton" },
+                    { "t": "স্বাধীনতার মাত্রা ও সমবিভাজন", "a": "dof", "k": "স্বাধীনতার মাত্রা শক্তির সমবিভাজন অন্তঃস্থ শক্তি আপেক্ষিক তাপ γ degrees of freedom equipartition internal energy Cv Cp gamma" },
+                    { "t": "গড় মুক্ত পথ", "a": "mfp", "k": "গড় মুক্ত পথ সংঘর্ষ এলোমেলো পথ mean free path collision random walk" },
+                    { "t": "আর্দ্রতা ও শিশিরাঙ্ক", "a": "humidity", "k": "আপেক্ষিক আর্দ্রতা পরম আর্দ্রতা শিশিরাঙ্ক সম্পৃক্ত বাষ্পচাপ আর্দ্রতামাপক humidity dew point saturated vapour pressure hygrometer" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ সমাধান creative questions" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র তালিকা formula sheet" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ quiz" }
+                  ]
+                }
               ]
             },
             {
