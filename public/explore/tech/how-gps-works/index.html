@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>জিপিএস কীভাবে কাজ করে · জেনে রাখো প্রযুক্তি · Explore | Scholar</title>
+<meta name="description" content="জিপিএস সহজ ভাষায়: সংকেতের সময় থেকে দূরত্ব, তিন বৃত্তের ছেদে অবস্থান (ট্রাইল্যাটারেশন), ঘড়ির ভুল ও চতুর্থ উপগ্রহ, উপগ্রহের কক্ষপথ, আপেক্ষিকতার সংশোধন আর নির্ভুলতা, টেনে-সরানো ল্যাব আর অনুশীলনসহ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/explore/tech/how-gps-works/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="জিপিএস কীভাবে কাজ করে · জেনে রাখো প্রযুক্তি · Explore">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/explore/tech/how-gps-works/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+</head>
+<body data-chapter="explore/tech/how-gps-works" data-chapter-title="জিপিএস কীভাবে কাজ করে" data-chapter-sub="জেনে রাখো প্রযুক্তি, অধ্যায় ১">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/explore/">জেনে রাখো</a><span class="sep">/</span><a href="/explore/tech/">প্রযুক্তি</a><span class="sep">/</span><b aria-current="page">১. জিপিএস কীভাবে কাজ করে</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">জেনে রাখো প্রযুক্তি, অধ্যায় ১</div>
+  <h1>জিপিএস কীভাবে কাজ করে<span class="en">How GPS works</span></h1>
+  <p class="lead">ফোনের ম্যাপে নীল বিন্দুটা জানে তুমি কোথায়, অথচ ফোন আকাশে কিছুই পাঠায় না। সে শুধু কান পেতে শোনে: প্রায় ২০ হাজার কিলোমিটার ওপরের কয়েকটা উপগ্রহ অনবরত বলছে “আমি কোথায়, আর এখন ঠিক কটা বাজে”। সংকেত পৌঁছাতে কতক্ষণ লাগল, সেটা থেকেই দূরত্ব, আর কয়েকটা দূরত্ব মিলিয়ে অবস্থান। নিচে ▶ চেপে দেখো সংকেতের ঢেউ কীভাবে ফোনে এসে মেলে।</p>
+
+  <div class="lab" id="hl">
+    <div class="lab-head"><b>আকাশ থেকে সময়ের সংকেত</b><span class="tag"><span style="color:var(--a)">●</span> ক <span style="color:var(--b)">●</span> খ <span style="color:var(--c)">●</span> গ · দূরত্ব আসল অনুপাতে, ভূপৃষ্ঠ সমতল ধরা</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="hSvg" viewBox="0 0 420 260" role="img" aria-label="তিনটি উপগ্রহ থেকে সংকেতের ঢেউ ছড়িয়ে ফোনে পৌঁছায়; তিন দূরত্ব-বৃত্ত ফোনের জায়গায় মেলে"></svg></div>
+      <div class="controls">
+        <div class="ctl"><label for="hP">ফোনের অবস্থান (মাঝখান থেকে) <output id="hPo"></output></label><input type="range" id="hP" min="-10000" max="10000" step="500" value="-3000"></div>
+        <div class="btns"><button class="b" type="button" id="hGo">▶ সংকেত পাঠাও</button></div>
+        <dl class="readout" id="hOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <div class="fml small">\(d=c\,\Delta t\), \(c\approx 3\times10^{8}\ \text{m/s}=299{,}792\ \text{km/s}\)</div>
+      <ol id="hWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="timing" data-title="সময় শুনে দূরত্ব" data-n="১">
+<div class="sec-head"><span class="num">১</span><h2>সময় শুনে দূরত্ব<span class="en">Distance from signal travel time</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বিদ্যুৎ চমকানোর পর মনে মনে গুনেছ কখনো, বাজ পড়ার শব্দ আসতে কত সেকেন্ড লাগে? শব্দ সেকেন্ডে প্রায় 340 m যায়, তাই ৩ সেকেন্ড পরে শব্দ এলে বাজ পড়েছে প্রায় 1 km দূরে। জিপিএস (GPS, Global Positioning System) ঠিক এই কৌশল খাটায়, শুধু শব্দের জায়গায় বেতার তরঙ্গ, যার বেগ আলোর বেগের সমান।</p>
+<p>জিপিএসের তিনটি অংশ:</p>
+<ul>
+<li><b>মহাকাশ অংশ:</b> প্রায় ৩০টির মতো সচল উপগ্রহ। প্রতিটিতে পারমাণবিক ঘড়ি, আর প্রতিটি অনবরত সম্প্রচার করে “আমি কোন উপগ্রহ, এই মুহূর্তে আমি কোথায়, আর বার্তাটা ঠিক কখন পাঠালাম”।</li>
+<li><b>নিয়ন্ত্রণ অংশ:</b> পৃথিবীর নানা জায়গায় ভূকেন্দ্র, যারা উপগ্রহের কক্ষপথ আর ঘড়ি নজরে রাখে এবং দরকারে সংশোধনী পাঠায়।</li>
+<li><b>ব্যবহারকারী অংশ:</b> তোমার ফোন, গাড়ির নেভিগেটর বা ঘড়ির গ্রাহক যন্ত্র (receiver)। এটা শুধু শোনে, কিছু পাঠায় না। তাই যত মানুষই ব্যবহার করুক, জিপিএসে ভিড় হয় না।</li>
+</ul>
+<div class="def"><b>মূল সূত্র:</b> সংকেত পাঠানোর সময় \(t_{\text{send}}\), পৌঁছানোর সময় \(t_{\text{recv}}\) হলে যাত্রাকাল \(\Delta t=t_{\text{recv}}-t_{\text{send}}\) এবং উপগ্রহের দূরত্ব
+\[d=c\,\Delta t\]
+এখানে \(c=299{,}792{,}458\ \text{m/s}\) (শূন্যস্থানে আলো ও বেতার তরঙ্গের বেগ), \(d\) মিটারে, \(\Delta t\) সেকেন্ডে।</div>
+<p>আলো এত দ্রুত যে সময়ের খুব ছোট ভুলও দূরত্বে বড় ভুল হয়ে যায়:</p>
+<div class="tw"><table class="t"><tr><th>সময়ের ভুল \(\Delta t\)</th><th>দূরত্বের ভুল \(c\,\Delta t\)</th><th>কেমন বড়</th></tr>
+<tr><td>1 ns (ন্যানোসেকেন্ড)</td><td>≈ 0.3 m</td><td>এক বিঘত</td></tr>
+<tr><td>1 µs (মাইক্রোসেকেন্ড)</td><td>≈ 300 m</td><td>তিনটা ফুটবল মাঠ</td></tr>
+<tr><td>1 ms (মিলিসেকেন্ড)</td><td>≈ 300 km</td><td>ঢাকা থেকে প্রায় চট্টগ্রাম</td></tr>
+<tr><td>67 ms</td><td>≈ 20,000 km</td><td>মাথার ওপরের জিপিএস উপগ্রহ</td></tr></table></div>
+<p>তাই জিপিএস আসলে একটা সময় মাপার যন্ত্র। অবস্থান বের হয় নিখুঁত সময় থেকে।</p>
+
+<details class="ex"><summary><span class="q">একটি জিপিএস উপগ্রহ ঠিক মাথার ওপরে, ভূপৃষ্ঠ থেকে 20,200 km উঁচুতে। সংকেত ফোনে পৌঁছাতে কত সময় লাগবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(d=20{,}200\ \text{km}=2.02\times10^{7}\ \text{m}\), \(c=2.998\times10^{8}\ \text{m/s}\)</div></div>
+<div class="row idea"><b>ধারণা</b><div>সংকেত সমবেগে চলে, তাই সময় = দূরত্ব ÷ বেগ।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\Delta t=\dfrac{d}{c}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\Delta t=\dfrac{2.02\times10^{7}}{2.998\times10^{8}}=0.0674\ \text{s}\)</li><li>মিলিসেকেন্ডে: \(0.0674\times1000=67.4\ \text{ms}\)</li></ol></div>
+<span class="ans">প্রায় 0.0674 s, অর্থাৎ 67.4 ms (এক সেকেন্ডের ১৫ ভাগের ১ ভাগ)</span></div></details>
+</section>
+
+<section class="chap" id="trilateration" data-title="তিন বৃত্তের ছেদ (ট্রাইল্যাটারেশন)" data-n="২">
+<div class="sec-head"><span class="num">২</span><h2>তিন বৃত্তের ছেদ<span class="en">Trilateration</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>শুধু দূরত্ব জানলে কীভাবে জায়গা বের হয়? একটা মানচিত্রে (দুই মাত্রায়) ভাবো:</p>
+<ul>
+<li><b>এক উপগ্রহ, দূরত্ব \(r_1\):</b> তুমি আছ উপগ্রহকে কেন্দ্র করে \(r_1\) ব্যাসার্ধের বৃত্তের কোথাও। জায়গা অসংখ্য।</li>
+<li><b>দুই উপগ্রহ:</b> দুটি বৃত্ত সাধারণত দুটি বিন্দুতে ছেদ করে। সম্ভাব্য জায়গা দুটি।</li>
+<li><b>তিন উপগ্রহ:</b> তৃতীয় বৃত্ত ওই দুটির মধ্যে একটিকেই ছোঁয়। জায়গা একটি।</li>
+</ul>
+<p>শুধু দূরত্ব দিয়ে এভাবে অবস্থান বের করাকে বলে <b>ট্রাইল্যাটারেশন (trilateration)</b>। কোণ মেপে অবস্থান বের করা হলো ট্রায়াঙ্গুলেশন (triangulation); জিপিএস কোণ মাপে না, শুধু দূরত্ব।</p>
+<p>আসল পৃথিবী ত্রিমাত্রিক, তাই বৃত্তের বদলে গোলক। তিনটি গোলক দুটি বিন্দুতে মেলে; তার একটি সাধারণত মহাকাশের কোথাও বা অসম্ভব জায়গায় পড়ে, তাই সেটা বাদ যায়।</p>
+<div class="def"><b>হিসাবের কৌশল:</b> উপগ্রহ \(i\)-এর অবস্থান \((x_i,y_i)\) আর দূরত্ব \(r_i\) হলে
+\[(x-x_i)^2+(y-y_i)^2=r_i^2,\qquad i=1,2,3\]
+দ্বিতীয় ও তৃতীয় সমীকরণ থেকে প্রথমটা বিয়োগ করলে \(x^2\) আর \(y^2\) কেটে যায়, থাকে দুটি সরলরেখা:
+\[2(x_i-x_1)\,x+2(y_i-y_1)\,y=(x_i^2+y_i^2)-(x_1^2+y_1^2)-(r_i^2-r_1^2)\]
+দুই রেখার ছেদবিন্দুই অবস্থান। উপগ্রহ তিনটি এক রেখায় থাকলে রেখা দুটি সমান্তরাল হয়ে যায়, তখন উত্তর মেলে না।</div>
+
+<details class="ex"><summary><span class="q">মানচিত্রে উপগ্রহ ক (0, 0), খ (60, 0) আর গ (30, 100) km বিন্দুতে। গ্রাহক এদের দূরত্ব মাপল যথাক্রমে 50 km, 50 km ও 60 km। গ্রাহক কোথায়?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\((x_1,y_1)=(0,0)\), \(r_1=50\); \((x_2,y_2)=(60,0)\), \(r_2=50\); \((x_3,y_3)=(30,100)\), \(r_3=60\)</div></div>
+<div class="row idea"><b>ধারণা</b><div>বৃত্তের সমীকরণ বিয়োগ করে দুটি সরলরেখা বানাও, তারপর ছেদবিন্দু বের করো।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(2(x_i-x_1)x+2(y_i-y_1)y=(x_i^2+y_i^2)-(x_1^2+y_1^2)-(r_i^2-r_1^2)\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>খ থেকে ক বিয়োগ: \(120x+0\cdot y=3600-0-(2500-2500)=3600\Rightarrow x=30\)</li><li>গ থেকে ক বিয়োগ: \(60x+200y=(900+10000)-(3600-2500)=9800\)</li><li>\(x=30\) বসাও: \(1800+200y=9800\Rightarrow y=40\)</li><li>যাচাই: ক থেকে \(\sqrt{30^2+40^2}=50\) ✓, গ থেকে \(\sqrt{0^2+60^2}=60\) ✓</li></ol></div>
+<span class="ans">গ্রাহক (30, 40) km বিন্দুতে</span></div></details>
+</section>
+
+<section class="chap" id="lab" data-title="ল্যাব: উপগ্রহ টেনে অবস্থান খোঁজো" data-n="৩">
+<div class="sec-head"><span class="num">৩</span><h2>ল্যাব: উপগ্রহ টেনে অবস্থান খোঁজো<span class="en">Trilateration lab</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>এটা সমতলের একটা খেলনা মডেল: উপগ্রহ আর গ্রাহক একই মানচিত্রে, একক কিলোমিটার। রঙিন বিন্দু তিনটি (উপগ্রহ) আর কালো ফোনটি (গ্রাহকের আসল জায়গা) আঙুল বা মাউসে টেনে সরাও; কিবোর্ডে Tab দিয়ে বেছে তীর-চাবিতেও সরানো যায়। স্লাইডারে ফোনের ঘড়ির ভুল বাড়াও: সব বৃত্ত একসাথে বড় হয়ে যায়, আর তারা এক বিন্দুতে মেলে না।</p>
+<div class="lab" id="tl">
+  <div class="lab-head"><b>ট্রাইল্যাটারেশন ল্যাব</b><span class="tag">মানচিত্র 100 km × 75 km · <span style="color:var(--bad)">✕</span> ঘড়িকে নিখুঁত ধরে উত্তর · <span style="color:var(--r)">●</span> ঘড়ির ভুল শুধরে উত্তর</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="tSvg" viewBox="0 0 400 300" role="img" aria-label="তিন উপগ্রহ, তাদের দূরত্ব-বৃত্ত, গ্রাহকের আসল ও হিসাব করা অবস্থান"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="tB">ফোনের ঘড়ির ভুল Δt <output id="tBo"></output></label><input type="range" id="tB" min="0" max="40" step="1" value="10"></div>
+      <div class="btns"><button class="b" type="button" id="tFix" aria-pressed="false">ঘড়ি শুধরাও</button></div>
+      <div class="btns"><button class="b" type="button" data-pre="good">ছড়ানো উপগ্রহ</button><button class="b" type="button" data-pre="bad">কাছাকাছি উপগ্রহ</button><button class="b" type="button" data-pre="line">এক রেখায়</button></div>
+      <dl class="readout" id="tOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <div class="fml small">\(\rho_i=d_i+s,\ s=c\,\Delta t\); \((x-x_i)^2+(y-y_i)^2=(\rho_i-s)^2\)</div>
+    <ol id="tWork"></ol>
+  </div>
+</div>
+<div class="note"><b>খেলে দেখো:</b> ঘড়ির ভুল 0 করো, তিন বৃত্ত ঠিক ফোনের ওপর মিলবে। এবার 30 µs করো: বৃত্তগুলো ফুলে যায়, লাল ✕ সরে যায়। “ঘড়ি শুধরাও” চাপো, বৃত্তগুলো একই পরিমাণে ছোট হয়ে আবার ফোনে মেলে, আর হিসাব থেকেই ঘড়ির ভুলটা বেরিয়ে আসে। তারপর “কাছাকাছি উপগ্রহ” চেপে DOP কত বড় হয় দেখো, আর “এক রেখায়” চাপলে উত্তরই মেলে না।</div>
+</section>
+
+<section class="chap" id="clock" data-title="ঘড়ির ভুল ও চতুর্থ উপগ্রহ" data-n="৪">
+<div class="sec-head"><span class="num">৪</span><h2>ঘড়ির ভুল ও চতুর্থ উপগ্রহ<span class="en">Receiver clock bias and the fourth satellite</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>উপগ্রহে কয়েক কোটি টাকার পারমাণবিক ঘড়ি, কিন্তু ফোনে সস্তা কোয়ার্টজ ঘড়ি, যা সহজেই কয়েক মাইক্রোসেকেন্ড, এমনকি মিলিসেকেন্ড এগিয়ে-পিছিয়ে থাকে। আর আগেই দেখেছি, 1 µs ভুল মানে 300 m ভুল।</p>
+<p>বাঁচার পথটা খুব সুন্দর: ফোনের ঘড়ি যতটুকু ভুল, <b>সব উপগ্রহের বেলায় ঠিক ততটুকুই</b> ভুল। তাই প্রতিটি মাপা দূরত্বে একই বাড়তি অংশ \(s=c\,\Delta t_r\) ঢুকে থাকে। এমন ভুলমেশানো দূরত্বকে বলে <b>ছদ্ম-দূরত্ব (pseudorange)</b>:</p>
+<div class="def"><b>ছদ্ম-দূরত্ব:</b>
+\[\rho_i=d_i+c\,\Delta t_r\]
+\(\rho_i\) = উপগ্রহ \(i\)-এর মাপা দূরত্ব, \(d_i\) = আসল দূরত্ব, \(\Delta t_r\) = গ্রাহকের ঘড়ির ভুল। ঘড়ির ভুলকেও একটা অজানা রাশি ধরে নিলে ত্রিমাত্রিক জগতে অজানা চারটি: \(x, y, z, \Delta t_r\)। চারটি অজানার জন্য চারটি সমীকরণ, অর্থাৎ অন্তত <b>চারটি উপগ্রহ</b> লাগে।</div>
+<div class="tw"><table class="t"><tr><th>জগৎ</th><th>অজানা</th><th>ন্যূনতম উপগ্রহ</th></tr>
+<tr><td>সরলরেখা (১ মাত্রা)</td><td>\(x,\ \Delta t_r\)</td><td>2</td></tr>
+<tr><td>সমতল (২ মাত্রা, ওপরের ল্যাব)</td><td>\(x,\ y,\ \Delta t_r\)</td><td>3</td></tr>
+<tr><td>আসল পৃথিবী (৩ মাত্রা)</td><td>\(x,\ y,\ z,\ \Delta t_r\)</td><td>4</td></tr></table></div>
+<p>বোনাস হিসেবে গ্রাহক নিজের ঘড়ির ভুলও জেনে যায়, তাই জিপিএস দুনিয়ার সবচেয়ে নির্ভুল সময়ের উৎসগুলোর একটি। মোবাইল টাওয়ার, বিদ্যুৎ গ্রিড আর ব্যাংকের লেনদেনেও জিপিএসের সময় ব্যবহার হয়।</p>
+
+<details class="ex"><summary><span class="q">একটা সোজা রাস্তায় উপগ্রহ ক আছে 0 km দাগে, উপগ্রহ খ 100 km দাগে; গ্রাহক এদের মাঝে কোথাও। গ্রাহক মাপল ছদ্ম-দূরত্ব ক থেকে 43 km আর খ থেকে 63 km। দুটোতেই একই ঘড়ির ভুল আছে। গ্রাহক কোথায়, আর ঘড়ি কতটা ভুল?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(\rho_1=43\ \text{km}\), \(\rho_2=63\ \text{km}\), ক 0 km-এ, খ 100 km-এ</div></div>
+<div class="row idea"><b>ধারণা</b><div>অজানা দুটি: অবস্থান \(x\) আর ঘড়ির ভুলের দূরত্ব \(s\)। সমীকরণও দুটি।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\rho_i=d_i+s\), \(\Delta t_r=s/c\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>ক থেকে: \(x+s=43\); খ থেকে: \((100-x)+s=63\)</li><li>যোগ করো: \(100+2s=106\Rightarrow s=3\ \text{km}\)</li><li>তাহলে \(x=43-3=40\ \text{km}\)</li><li>\(\Delta t_r=\dfrac{3000\ \text{m}}{3\times10^{8}\ \text{m/s}}=1\times10^{-5}\ \text{s}=10\ \mu\text{s}\)</li><li>যাচাই: \(40+3=43\) ✓, \(60+3=63\) ✓</li></ol></div>
+<span class="ans">গ্রাহক 40 km দাগে; ঘড়ি প্রায় 10 µs এগিয়ে (দূরত্বে 3 km বাড়তি)</span></div></details>
+
+<details class="ex"><summary><span class="q">গ্রাহকের ঘড়ি মাত্র 1 ms ভুল, আর সেটা শোধরানো হলো না। প্রতিটি দূরত্বে কত ভুল হবে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\text{ভুল}=c\,\Delta t\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(3\times10^{8}\times1\times10^{-3}=3\times10^{5}\ \text{m}\)</li></ol></div>
+<span class="ans">প্রায় 300 km; চতুর্থ উপগ্রহ ছাড়া এই ভুল ধরার উপায় নেই</span></div></details>
+</section>
+
+<section class="chap" id="orbit" data-title="উপগ্রহ কোথায় থাকে" data-n="৫">
+<div class="sec-head"><span class="num">৫</span><h2>উপগ্রহ কোথায় থাকে<span class="en">The GPS constellation and its orbits</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>জিপিএস উপগ্রহগুলো ভূপৃষ্ঠ থেকে প্রায় 20,200 km উঁচুতে, ছয়টি আলাদা কক্ষতলে (প্রতিটি বিষুবরেখার সাথে প্রায় 55° হেলানো) সাজানো। এমনভাবে ছড়ানো যে পৃথিবীর যেকোনো খোলা জায়গা থেকে যেকোনো সময় অন্তত চারটি, সাধারণত ছয়-আটটি বা তারও বেশি উপগ্রহ দেখা যায়।</p>
+<p>উপগ্রহ কেন পড়ে যায় না, আর কত বেগে ঘোরে, তা আসে মহাকর্ষ থেকে: মহাকর্ষ বলই কেন্দ্রমুখী বল জোগায়। বিস্তারিত পাবে <a href="/hsc/physics/1st-paper/gravitation/#satellite">মহাকর্ষ ও অভিকর্ষ অধ্যায়ের কৃত্রিম উপগ্রহ অংশে</a>।</p>
+<div class="def"><b>বৃত্তাকার কক্ষপথ:</b> \(\dfrac{GMm}{r^2}=\dfrac{mv^2}{r}\) থেকে
+\[v=\sqrt{\frac{GM}{r}},\qquad T=\frac{2\pi r}{v}\]
+\(r\) = পৃথিবীর কেন্দ্র থেকে দূরত্ব = পৃথিবীর ব্যাসার্ধ \(R\) + উচ্চতা \(h\); \(GM=3.986\times10^{14}\ \text{m}^3/\text{s}^2\) (পৃথিবীর জন্য); \(v\) = কক্ষীয় বেগ; \(T\) = পর্যায়কাল।</div>
+<div class="tw"><table class="t"><tr><th>কক্ষপথ</th><th>উচ্চতা</th><th>বেগ</th><th>পর্যায়কাল</th></tr>
+<tr><td>আন্তর্জাতিক মহাকাশ স্টেশন</td><td>≈ 400 km</td><td>≈ 7.7 km/s</td><td>≈ 92 মিনিট</td></tr>
+<tr><td>জিপিএস</td><td>≈ 20,200 km</td><td>≈ 3.9 km/s</td><td>≈ 12 ঘণ্টা</td></tr>
+<tr><td>ভূস্থির (যেমন যোগাযোগ উপগ্রহ)</td><td>≈ 35,800 km</td><td>≈ 3.1 km/s</td><td>≈ 24 ঘণ্টা</td></tr></table></div>
+<p>জিপিএস উপগ্রহ দিনে প্রায় দুবার পৃথিবী ঘোরে, তাই প্রতিদিন প্রায় একই সাজে আকাশে ফেরে (প্রতিদিন প্রায় ৪ মিনিট আগে)। ভূস্থির উপগ্রহ ব্যবহার হয় না কারণ সেগুলো সব বিষুবরেখার ওপর এক সারিতে থাকে; মেরু অঞ্চল থেকে প্রায় দেখাই যায় না, আর এক সারির উপগ্রহে জ্যামিতিও খারাপ (ল্যাবের “এক রেখায়” মনে করো)।</p>
+
+<details class="ex"><summary><span class="q">একটি জিপিএস উপগ্রহ পৃথিবীর কেন্দ্র থেকে 26,560 km দূরে বৃত্তাকার কক্ষপথে ঘোরে। এর বেগ ও পর্যায়কাল কত? (\(GM=3.986\times10^{14}\ \text{m}^3/\text{s}^2\))</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(r=2.656\times10^{7}\ \text{m}\)</div></div>
+<div class="row idea"><b>ধারণা</b><div>মহাকর্ষ বল = কেন্দ্রমুখী বল।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(v=\sqrt{GM/r}\), \(T=2\pi r/v\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(v=\sqrt{\dfrac{3.986\times10^{14}}{2.656\times10^{7}}}=\sqrt{1.5008\times10^{7}}=3874\ \text{m/s}\)</li><li>\(T=\dfrac{2\pi\times2.656\times10^{7}}{3874}=43{,}078\ \text{s}\)</li><li>ঘণ্টায়: \(43078/3600=11.97\ \text{h}\)</li></ol></div>
+<span class="ans">বেগ প্রায় 3.87 km/s, পর্যায়কাল প্রায় 11.97 ঘণ্টা (প্রায় 11 ঘণ্টা 58 মিনিট)</span></div></details>
+</section>
+
+<section class="chap" id="relativity" data-title="আপেক্ষিকতা কেন লাগে" data-n="৬">
+<div class="sec-head"><span class="num">৬</span><h2>আপেক্ষিকতা কেন লাগে<span class="en">Relativity and satellite clocks</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>আইনস্টাইনের তত্ত্ব শুধু বইয়ের জিনিস নয়, তোমার পকেটের ফোনও এর ওপর নির্ভর করে। উপগ্রহের ঘড়ি আর মাটির ঘড়ি দুটি কারণে আলাদা হারে চলে:</p>
+<ul>
+<li><b>মহাকর্ষের প্রভাব (সাধারণ আপেক্ষিকতা):</b> যেখানে মহাকর্ষ দুর্বল, সেখানে ঘড়ি দ্রুত চলে। উপগ্রহ অনেক উঁচুতে, তাই তার ঘড়ি দিনে প্রায় <b>45 µs এগিয়ে</b> যায়।</li>
+<li><b>গতির প্রভাব (বিশেষ আপেক্ষিকতা):</b> দ্রুত চলমান ঘড়ি ধীরে চলে। প্রায় 3.9 km/s বেগের জন্য দিনে প্রায় <b>7 µs পিছিয়ে</b> পড়ে।</li>
+</ul>
+<div class="def"><b>প্রতি সেকেন্ডে ভগ্নাংশ পার্থক্য</b> (দুর্বল মহাকর্ষ ও কম বেগের আসন্ন মান; মাটির ঘড়ির তুলনায়):
+\[\frac{\Delta f}{f}\Big|_{\text{মহাকর্ষ}}\approx\frac{GM}{c^2}\left(\frac{1}{R}-\frac{1}{r}\right),\qquad \frac{\Delta f}{f}\Big|_{\text{গতি}}\approx-\frac{v^2}{2c^2}\]
+দিনের হিসাবে গুণ করো 86,400 s দিয়ে। এখানে \(R\) = পৃথিবীর ব্যাসার্ধ, \(r\) = কক্ষপথের ব্যাসার্ধ, \(v\) = কক্ষীয় বেগ। (মাটির ঘড়ির নিজের ঘূর্ণন-বেগ এখানে উপেক্ষা করা হয়েছে।)</div>
+<p>মোট মিলিয়ে উপগ্রহের ঘড়ি দিনে প্রায় 38 µs এগিয়ে যায়। শুধরানো না হলে দিনে দূরত্বে ভুল জমত \(c\times38\ \mu\text{s}\approx11\ \text{km}\)! তাই উৎক্ষেপণের আগেই উপগ্রহের ঘড়ি সামান্য ধীর করে রাখা হয়, আর বাকি ছোটখাটো সংশোধন গ্রাহক নিজেই করে নেয়।</p>
+
+<div class="lab" id="rl">
+  <div class="lab-head"><b>আপেক্ষিকতা ল্যাব</b><span class="tag">উচ্চতা 0–40,000 km · <span style="color:var(--b)">■</span> মহাকর্ষ <span style="color:var(--a)">■</span> গতি <span style="color:var(--ink)">■</span> মোট (µs/দিন)</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="rSvg" viewBox="0 0 400 260" role="img" aria-label="উচ্চতার সাথে উপগ্রহের ঘড়ি দিনে কত মাইক্রোসেকেন্ড এগোয় বা পিছায় তার লেখচিত্র"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="rH">কক্ষপথের উচ্চতা h <output id="rHo"></output></label><input type="range" id="rH" min="0" max="40000" step="100" value="20200"></div>
+      <div class="btns"><button class="b" type="button" data-h="400">মহাকাশ স্টেশন</button><button class="b" type="button" data-h="20200">জিপিএস</button><button class="b" type="button" data-h="35800">ভূস্থির</button></div>
+      <dl class="readout" id="rOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <div class="fml small">\(r=R+h\), \(v=\sqrt{GM/r}\), দিনে পার্থক্য \(=\Delta f/f\times86400\ \text{s}\)</div>
+    <ol id="rWork"></ol>
+  </div>
+</div>
+<div class="note"><b>খেলে দেখো:</b> “মহাকাশ স্টেশন” চাপো: সেখানে গতির প্রভাব বড়, তাই মোট ঋণাত্মক, ঘড়ি পিছিয়ে পড়ে। উচ্চতা বাড়াতে থাকো; প্রায় 3,200 km উচ্চতায় (\(r=1.5R\)) দুই প্রভাব কাটাকাটি হয়ে মোট শূন্য। জিপিএসের উচ্চতায় মহাকর্ষের প্রভাবই জেতে।</div>
+
+<details class="ex"><summary><span class="q">জিপিএস উপগ্রহের ঘড়ি দিনে মহাকর্ষের জন্য প্রায় 45.7 µs এগোয় আর গতির জন্য প্রায় 7.2 µs পিছায়। মোট কত এগোয়, আর সংশোধন না করলে এক দিনে দূরত্বে কত ভুল জমবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>মহাকর্ষে \(+45.7\ \mu\text{s}\), গতিতে \(-7.2\ \mu\text{s}\) (প্রতি দিন)</div></div>
+<div class="row idea"><b>ধারণা</b><div>দুই প্রভাব যোগ করে মোট সময়ের ভুল; তারপর \(c\) দিয়ে গুণ করে দূরত্বের ভুল।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\Delta t=\Delta t_{\text{মহাকর্ষ}}+\Delta t_{\text{গতি}}\), ভুল \(=c\,\Delta t\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\Delta t=45.7-7.2=38.5\ \mu\text{s}\)</li><li>ভুল \(=3\times10^{8}\times38.5\times10^{-6}=11{,}550\ \text{m}\)</li></ol></div>
+<span class="ans">দিনে প্রায় 38.5 µs এগোয়; শুধরানো না হলে দিনে প্রায় 11.5 km ভুল জমত</span></div></details>
+</section>
+
+<section class="chap" id="accuracy" data-title="নির্ভুলতা ও বাস্তব জীবন" data-n="৭">
+<div class="sec-head"><span class="num">৭</span><h2>নির্ভুলতা ও বাস্তব জীবন<span class="en">Accuracy, error sources and everyday GPS</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>খোলা আকাশের নিচে একটা সাধারণ ফোনের জিপিএস মোটামুটি কয়েক মিটার (প্রায় ৩ থেকে ১০ m) পর্যন্ত নির্ভুল। কেন এর চেয়ে ভালো নয়?</p>
+<ul>
+<li><b>বায়ুমণ্ডল:</b> আয়নমণ্ডল (ionosphere) আর নিচের বায়ুস্তরে সংকেত সামান্য ধীর হয়ে যায়, তাই দূরত্ব একটু বেশি মনে হয়। দুই ভিন্ন কম্পাঙ্কের সংকেত (যেমন L1 ও L5) মিলিয়ে নতুন ফোন এই ভুলের বেশিটা কাটিয়ে দেয়।</li>
+<li><b>প্রতিফলন (multipath):</b> উঁচু দালানের গায়ে লেগে সংকেত ঘুরপথে আসে, পথ লম্বা হয়, দূরত্ব বেশি দেখায়। তাই মতিঝিলের মতো দালানঘেরা জায়গায় নীল বিন্দু লাফায়।</li>
+<li><b>বাধা:</b> ছাদ, সুড়ঙ্গ, ঘন গাছপালা সংকেত আটকে দেয়। ঘরের ভিতরে জিপিএস দুর্বল।</li>
+<li><b>উপগ্রহের জ্যামিতি (DOP):</b> উপগ্রহগুলো আকাশে ছড়িয়ে থাকলে বৃত্তগুলো প্রায় আড়াআড়ি কাটে, ভুল কম। কাছাকাছি থাকলে বৃত্তগুলো প্রায় পাশাপাশি চলে, একটু ভুলেই ছেদবিন্দু অনেক সরে যায়।</li>
+</ul>
+<div class="def"><b>জ্যামিতির গুণক (Dilution of Precision, DOP):</b>
+\[\sigma_{\text{অবস্থান}}\approx \text{DOP}\times\sigma_{\text{দূরত্ব}}\]
+\(\sigma_{\text{দূরত্ব}}\) = প্রতিটি দূরত্বে আনুমানিক ভুল, \(\sigma_{\text{অবস্থান}}\) = অবস্থানে আনুমানিক ভুল। DOP 1–2 হলে চমৎকার, 5-এর বেশি হলে দুর্বল।</div>
+<p><b>একসাথে অনেক ব্যবস্থা:</b> জিপিএস যুক্তরাষ্ট্রের। এমন আরও আছে: রাশিয়ার GLONASS, ইউরোপের Galileo, চীনের BeiDou, আর আঞ্চলিক ভারতের NavIC ও জাপানের QZSS। সবগুলোকে একসাথে বলে GNSS। আধুনিক ফোন কয়েকটি ব্যবস্থার উপগ্রহ একসাথে শোনে, তাই বেশি উপগ্রহ, ভালো জ্যামিতি।</p>
+<p><b>ইন্টারনেট ছাড়া কি চলে?</b> হ্যাঁ, অবস্থান বের করতে ইন্টারনেট লাগে না, কারণ গ্রাহক শুধু শোনে। তবে মানচিত্রের ছবি নামাতে ডেটা লাগে, আর মোবাইল নেটওয়ার্ক থেকে উপগ্রহের তথ্য আগেভাগে নিয়ে ফোন দ্রুত অবস্থান ধরে (A-GPS)। তোমার অবস্থান অন্য কেউ জানে কেবল তখন, যখন কোনো অ্যাপ সেটা নিজে পাঠায়; তাই অ্যাপের লোকেশন অনুমতি ভেবেচিন্তে দাও।</p>
+<p><b>অক্ষাংশ-দ্রাঘিমাংশ:</b> জিপিএস অবস্থান দেয় অক্ষাংশ ও দ্রাঘিমাংশে। পৃথিবীর পরিধি প্রায় 40,000 km, তাই 1° অক্ষাংশ ≈ 40,000 ÷ 360 ≈ 111 km। দ্রাঘিমাংশের রেখাগুলো মেরুর দিকে কাছে আসে, তাই 1° দ্রাঘিমাংশ = 111 km × cos(অক্ষাংশ)।</p>
+
+<details class="ex"><summary><span class="q">ঢাকার অক্ষাংশ প্রায় 23.8° উত্তর। ঢাকায় 1° দ্রাঘিমাংশ কত কিলোমিটার? আর ফোন যদি অক্ষাংশ দশমিকের পর ৫ ঘর (0.00001°) পর্যন্ত দেখায়, তা কত মিটারের সমান?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(R=6371\ \text{km}\), অক্ষাংশ \(\varphi=23.8^\circ\)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(1^\circ\text{ অক্ষাংশ}=\dfrac{2\pi R}{360}\), \(1^\circ\text{ দ্রাঘিমাংশ}=\dfrac{2\pi R}{360}\cos\varphi\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\dfrac{2\pi\times6371}{360}=111.19\ \text{km}\)</li><li>\(111.19\times\cos23.8^\circ=111.19\times0.915=101.7\ \text{km}\)</li><li>\(0.00001^\circ\) অক্ষাংশ \(=111{,}195\ \text{m}\times0.00001=1.1\ \text{m}\)</li></ol></div>
+<span class="ans">ঢাকায় 1° দ্রাঘিমাংশ ≈ 101.7 km; 0.00001° অক্ষাংশ ≈ 1.1 m</span></div></details>
+
+<details class="ex"><summary><span class="q">প্রতিটি দূরত্বে আনুমানিক ভুল 3 m। শহরের রাস্তায় DOP 1.5, আর দালানঘেরা গলিতে (যেখানে আকাশের ছোট্ট একটা ফালি দেখা যায়) DOP 6। দুই জায়গায় অবস্থানের আনুমানিক ভুল কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\sigma_{\text{অবস্থান}}\approx\text{DOP}\times\sigma_{\text{দূরত্ব}}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>খোলা রাস্তা: \(1.5\times3=4.5\ \text{m}\)</li><li>গলি: \(6\times3=18\ \text{m}\)</li></ol></div>
+<span class="ans">প্রায় 4.5 m বনাম 18 m; একই গ্রাহক, শুধু উপগ্রহের জ্যামিতি আলাদা</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p class="small">\(c=2.998\times10^{8}\ \text{m/s}\), \(GM=3.986\times10^{14}\ \text{m}^3/\text{s}^2\), \(R=6371\ \text{km}\), এক দিন \(=86400\ \text{s}\)।</p>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">সময় থেকে দূরত্ব (range)</div><div class="eq">\(d=c\,\Delta t,\quad \Delta t=d/c\)</div><div class="fw">সংকেতের যাত্রাকাল থেকে উপগ্রহের দূরত্ব</div></div>
+<div class="fitem"><div class="fn">ঘড়ির ভুল থেকে দূরত্বের ভুল (clock error)</div><div class="eq">\(\text{ভুল}=c\,\Delta t;\ 1\ \mu\text{s}\approx300\ \text{m},\ 1\ \text{ns}\approx30\ \text{cm}\)</div><div class="fw">ঘড়ি কতটা ভুল হলে দূরত্ব কতটা ভুল</div></div>
+<div class="fitem"><div class="fn">দূরত্ব-বৃত্ত (trilateration)</div><div class="eq">\((x-x_i)^2+(y-y_i)^2=r_i^2\)</div><div class="fw">প্রতিটি উপগ্রহের জন্য একটি; তিনটির ছেদে অবস্থান (সমতলে)</div></div>
+<div class="fitem"><div class="fn">বৃত্ত বিয়োগে সরলরেখা (linearise)</div><div class="eq">\(2(x_i-x_1)x+2(y_i-y_1)y=(x_i^2+y_i^2)-(x_1^2+y_1^2)-(r_i^2-r_1^2)\)</div><div class="fw">দুই রেখার ছেদবিন্দুই অবস্থান</div></div>
+<div class="fitem"><div class="fn">ছদ্ম-দূরত্ব (pseudorange)</div><div class="eq">\(\rho_i=d_i+c\,\Delta t_r\)</div><div class="fw">মাপা দূরত্বে গ্রাহকের ঘড়ির একই ভুল মেশানো; ৩ মাত্রায় ৪ উপগ্রহ লাগে</div></div>
+<div class="fitem"><div class="fn">কক্ষীয় বেগ ও পর্যায়কাল (orbit)</div><div class="eq">\(v=\sqrt{GM/r},\quad T=2\pi r/v,\quad r=R+h\)</div><div class="fw">বৃত্তাকার কক্ষপথে উপগ্রহ</div></div>
+<div class="fitem"><div class="fn">মহাকর্ষে ঘড়ির হার (general relativity)</div><div class="eq">\(\Delta f/f\approx\dfrac{GM}{c^2}\left(\dfrac1R-\dfrac1r\right)\)</div><div class="fw">উঁচুতে ঘড়ি দ্রুত চলে; জিপিএসে দিনে ≈ +45.7 µs</div></div>
+<div class="fitem"><div class="fn">গতিতে ঘড়ির হার (special relativity)</div><div class="eq">\(\Delta f/f\approx-\dfrac{v^2}{2c^2}\)</div><div class="fw">চলমান ঘড়ি ধীরে চলে; জিপিএসে দিনে ≈ −7.2 µs</div></div>
+<div class="fitem"><div class="fn">দুই প্রভাব সমান (balance radius)</div><div class="eq">\(r=1.5R\)</div><div class="fw">এই কক্ষপথে মোট পার্থক্য শূন্য (উচ্চতা ≈ 3,200 km)</div></div>
+<div class="fitem"><div class="fn">জ্যামিতির গুণক (DOP)</div><div class="eq">\(\sigma_{\text{অবস্থান}}\approx\text{DOP}\times\sigma_{\text{দূরত্ব}}\)</div><div class="fw">উপগ্রহ যত ছড়ানো, DOP তত ছোট</div></div>
+<div class="fitem"><div class="fn">অক্ষাংশ ও দ্রাঘিমাংশ থেকে দূরত্ব (latitude, longitude)</div><div class="eq">\(1^\circ\text{ অক্ষাংশ}=\dfrac{2\pi R}{360}\approx111\ \text{km},\quad 1^\circ\text{ দ্রাঘিমাংশ}\approx111\cos\varphi\ \text{km}\)</div><div class="fw">মানচিত্রের ডিগ্রিকে মিটারে রূপান্তর</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল, ব্যবহৃত সূত্র আর হিসাব দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/explore/tech/">← সব অধ্যায়: প্রযুক্তি</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/gps.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, el, text, readout, work, bindRange, plot, loop } = Scholar;
+  const G = window.Gps;
+  const CKM = G.C / 1000; // km/s
+  const COLS = ['--a', '--b', '--c'], NAMES = ['ক', 'খ', 'গ'];
+  // number with thousands commas, minus sign, '—' for missing values
+  const grp = (n, d = 0) => {
+    if (n == null || !Number.isFinite(n)) return '—';
+    if (Math.abs(n) < 0.5 * Math.pow(10, -d)) n = 0;
+    const [i, f] = Math.abs(n).toFixed(d).split('.');
+    return (n < 0 ? '−' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f ? '.' + f : '');
+  };
+  function satIcon(svg, x, y, col, label) {
+    el('rect', { x: x - 14, y: y - 3, width: 8, height: 6, style: 'fill:var(' + col + ');opacity:.55' }, svg);
+    el('rect', { x: x + 6, y: y - 3, width: 8, height: 6, style: 'fill:var(' + col + ');opacity:.55' }, svg);
+    el('circle', { cx: x, cy: y, r: 6, style: 'fill:var(' + col + ')' }, svg);
+    if (label) text(svg, x - 4, y - 10, label, col, { 'font-size': 13 });
+  }
+  function phoneIcon(svg, x, y, col) {
+    el('rect', { x: x - 5, y: y - 9, width: 10, height: 17, rx: 2, style: 'fill:var(--paper);stroke:var(' + col + ')', 'stroke-width': 2 }, svg);
+    el('line', { x1: x - 2, y1: y + 5, x2: x + 2, y2: y + 5, style: 'stroke:var(' + col + ')', 'stroke-width': 1.5 }, svg);
+  }
+
+  /* ---------- hero: signal rings meet at the phone ---------- */
+  const hSvg = $('#hSvg'), HK = 0.0092, HX = x => 210 + x * HK, HY = y => 228 - y * HK;
+  const HS = [{ x: -14000, y: 19800 }, { x: 1500, y: 21200 }, { x: 15500, y: 19000 }]; // km
+  let hTau = null; // simulated seconds since all three broadcast (null = finished picture)
+  function hDraw() {
+    const px = +$('#hP').value, ph = { x: px, y: 0 };
+    const d = HS.map(s => Math.hypot(s.x - ph.x, s.y - ph.y)); // km
+    const dt = d.map(v => G.delay(v * 1000));                   // s
+    hSvg.textContent = '';
+    el('rect', { x: 0, y: 228, width: 420, height: 32, style: 'fill:var(--r);opacity:.16' }, hSvg);
+    el('line', { x1: 0, y1: 228, x2: 420, y2: 228, class: 'axis' }, hSvg);
+    text(hSvg, 8, 250, 'ভূপৃষ্ঠ', '--muted', { 'font-size': 12 });
+    HS.forEach((s, i) => {
+      const reached = hTau == null || hTau >= dt[i];
+      const rad = (hTau == null ? d[i] : Math.min(CKM * hTau, d[i] * 1.15)) * HK;
+      if (rad > 0.5) el('circle', { cx: HX(s.x), cy: HY(s.y), r: rad, fill: 'none', style: 'stroke:var(' + COLS[i] + ')', 'stroke-width': reached ? 2 : 1.6, 'stroke-dasharray': reached ? '' : '5 4', opacity: reached ? 0.9 : 0.6 }, hSvg);
+      if (reached) el('line', { x1: HX(s.x), y1: HY(s.y), x2: HX(px), y2: HY(0), style: 'stroke:var(' + COLS[i] + ')', 'stroke-width': 1, 'stroke-dasharray': '2 4', opacity: 0.8 }, hSvg);
+    });
+    HS.forEach((s, i) => satIcon(hSvg, HX(s.x), HY(s.y), COLS[i], NAMES[i]));
+    phoneIcon(hSvg, HX(px), 219, '--ink');
+    if (hTau != null) text(hSvg, 300, 250, 't = ' + fmt(hTau * 1000, 1) + ' ms', '--ink', { 'font-size': 13 });
+    const rows = HS.map((s, i) => ['উপগ্রহ ' + NAMES[i], (hTau == null || hTau >= dt[i] ? fmt(dt[i] * 1000, 2) + ' ms → ' + grp(d[i]) + ' km' : 'সংকেত পথে…')]);
+    readout($('#hOut'), rows);
+    const steps = HS.map((s, i) => ['উপগ্রহ ' + NAMES[i] + '-এর সংকেত আসতে লাগল ' + fmt(dt[i] * 1000, 2) + ' ms', 'd = cΔt = 299,792 × ' + fmt(dt[i], 5) + ' = ' + grp(d[i]) + ' km']);
+    steps.push(['তিন বৃত্ত শুধু ফোনের জায়গায় মেলে: সেটাই অবস্থান', '']);
+    work($('#hWork'), steps);
+    return dt;
+  }
+  const hStop = () => { hLoop.reset(); hTau = null; $('#hGo').textContent = '▶ সংকেত পাঠাও'; };
+  const hLoop = loop((dt, t) => {
+    hTau = t * 0.03; // 1 real second shows 30 ms of signal travel
+    const del = hDraw();
+    if (hTau > Math.max(...del) + 0.006) { hStop(); hDraw(); return false; }
+  });
+  bindRange('hP', ' km', () => { hStop(); hDraw(); }).upd();
+  $('#hGo').addEventListener('click', () => {
+    if (hLoop.running) { hStop(); hDraw(); return; }
+    hLoop.reset();
+    if (hLoop.start()) { hTau = 0; $('#hGo').textContent = '❚❚ থামাও'; hDraw(); } else { hTau = null; hDraw(); }
+  });
+
+  /* ---------- trilateration lab ---------- */
+  const tSvg = $('#tSvg'), TS = 4, TX = x => x * TS, TY = y => 300 - y * TS, TW = 100, TH = 75;
+  const PRE = {
+    good: { sats: [[15, 60], [85, 62], [50, 8]], rx: [45, 40] },
+    bad: { sats: [[38, 66], [50, 70], [62, 66]], rx: [50, 15] },
+    line: { sats: [[10, 10], [50, 40], [90, 70]], rx: [70, 25] }
+  };
+  const tl = { sats: [], rx: null, fix: false };
+  const setPre = k => { tl.sats = PRE[k].sats.map(([x, y]) => ({ x, y })); tl.rx = { x: PRE[k].rx[0], y: PRE[k].rx[1] }; };
+  setPre('good');
+  const inMap = q => q && q.x > -30 && q.x < TW + 30 && q.y > -30 && q.y < TH + 30;
+  const pt = q => '(' + fmt(q.x, 1) + ', ' + fmt(q.y, 1) + ')';
+  function handle(k, x, y, label) {
+    const g = el('g', { class: 'handle', tabindex: 0, role: 'button', 'data-k': k, 'aria-label': label }, tSvg);
+    el('circle', { cx: x, cy: y, r: 16, class: 'ring', fill: 'transparent', stroke: 'none' }, g);
+    return g;
+  }
+  function tDraw() {
+    const us = +$('#tB').value, s = CKM * us * 1e-6; // km
+    const sats = tl.sats, rx = tl.rx;
+    const d = sats.map(q => Math.hypot(q.x - rx.x, q.y - rx.y));
+    const rho = G.pseudoranges(sats, rx, s);
+    const naive = G.trilaterate(sats, rho), sol = G.solveWithClock(sats, rho), dp = G.dop(sats, rx, true);
+    tSvg.textContent = '';
+    sats.forEach((q, i) => {
+      const r = tl.fix && sol ? Math.max(0, rho[i] - sol.s) : Math.max(0, rho[i]);
+      if (r > 0.05) el('circle', { cx: TX(q.x), cy: TY(q.y), r: r * TS, fill: 'none', style: 'stroke:var(' + COLS[i] + ')', 'stroke-width': 2, opacity: 0.85 }, tSvg);
+      if (tl.fix && sol && sol.alt) { const ra = Math.max(0, rho[i] - sol.alt.s); if (ra > 0.05) el('circle', { cx: TX(q.x), cy: TY(q.y), r: ra * TS, fill: 'none', style: 'stroke:var(' + COLS[i] + ')', 'stroke-width': 1, 'stroke-dasharray': '3 4', opacity: 0.35 }, tSvg); }
+    });
+    if (naive && inMap(naive)) {
+      const x = TX(naive.x), y = TY(naive.y);
+      el('path', { d: 'M' + (x - 6) + ',' + (y - 6) + 'L' + (x + 6) + ',' + (y + 6) + 'M' + (x + 6) + ',' + (y - 6) + 'L' + (x - 6) + ',' + (y + 6), style: 'stroke:var(--bad)', 'stroke-width': 3, 'stroke-linecap': 'round' }, tSvg);
+    }
+    if (tl.fix && sol && inMap(sol)) el('circle', { cx: TX(sol.x), cy: TY(sol.y), r: 6, style: 'fill:var(--r)', opacity: 0.9 }, tSvg);
+    if (tl.fix && sol && sol.alt && inMap(sol.alt)) el('circle', { cx: TX(sol.alt.x), cy: TY(sol.alt.y), r: 5, fill: 'none', style: 'stroke:var(--r)', 'stroke-width': 2, 'stroke-dasharray': '2 2' }, tSvg);
+    const hr = handle('rx', TX(rx.x), TY(rx.y), 'গ্রাহক (ফোন), তীর-চাবিতে সরাও');
+    phoneIcon(hr, TX(rx.x), TY(rx.y), '--ink');
+    sats.forEach((q, i) => { const g = handle(String(i), TX(q.x), TY(q.y), 'উপগ্রহ ' + NAMES[i] + ', তীর-চাবিতে সরাও'); satIcon(g, TX(q.x), TY(q.y), COLS[i], NAMES[i]); });
+
+    const errN = naive ? Math.hypot(naive.x - rx.x, naive.y - rx.y) : null;
+    const errF = sol ? Math.hypot(sol.x - rx.x, sol.y - rx.y) : null;
+    readout($('#tOut'), [
+      ['আসল দূরত্ব d (km)', d.map(v => fmt(v, 1)).join(', ')],
+      ['মাপা দূরত্ব ρ (km)', rho.map(v => fmt(v, 1)).join(', ')],
+      ['ঘড়ি নিখুঁত ধরে', naive ? pt(naive) + ', ভুল ' + fmt(errN, 1) + ' km' : 'উত্তর নেই'],
+      ['ঘড়ি শুধরে', !tl.fix ? 'বোতাম চাপো' : sol ? pt(sol) + ', ঘড়ির ভুল ' + fmt(sol.s / CKM * 1e6, 1) + ' µs' : 'উত্তর নেই'],
+      ['DOP', dp == null ? '—' : fmt(dp, 2)]
+    ]);
+    const steps = [['ঘড়ির ভুলে প্রতিটি দূরত্বে একই বাড়তি অংশ s যোগ হয়', 's = cΔt = 299,792 km/s × ' + fmt(us, 0) + ' µs = ' + fmt(s, 2) + ' km; ρ = d + s = ' + rho.map(v => fmt(v, 2)).join(', ') + ' km']];
+    const ln = G.lines(sats, rho), eq = l => fmt(l.a, 1) + 'x + ' + fmt(l.b, 1) + 'y = ' + fmt(l.k, 1);
+    steps.push(['বৃত্ত ক-এর সমীকরণ বৃত্ত খ ও গ থেকে বিয়োগ করলে দুটি সরলরেখা', eq(ln[0]) + ';  ' + eq(ln[1])]);
+    if (naive) steps.push(['দুই রেখার ছেদ (ঘড়িকে নিখুঁত ধরে)', '(x, y) = ' + pt(naive) + '; আসল ' + pt(rx) + ' থেকে ' + fmt(errN, 2) + ' km দূরে' + (inMap(naive) ? '' : ' (মানচিত্রের বাইরে)')]);
+    else steps.push(['রেখা দুটি সমান্তরাল: উপগ্রহ তিনটি এক রেখায়। তখন ওই রেখার দুই পাশে আয়নার মতো দুটি বিন্দু সমান মানায়, তাই একটিমাত্র উত্তর বাছা যায় না', '']);
+    if (!tl.fix) steps.push(['“ঘড়ি শুধরাও” চাপলে s-কেও অজানা ধরে সমাধান হবে', '']);
+    else if (sol) {
+      steps.push(['এবার s-ও অজানা: তিন সমীকরণ (x − xᵢ)² + (y − yᵢ)² = (ρᵢ − s)², তিন অজানা x, y, s', 's = ' + fmt(sol.s, 2) + ' km → Δt = s/c = ' + fmt(sol.s / CKM * 1e6, 2) + ' µs; (x, y) = ' + pt(sol) + ', ভুল ' + fmt(errF, 2) + ' km']);
+      if (sol.alt) steps.push(['আরেকটি সমাধানও মেলে (ফিকে বৃত্ত ও ফাঁপা বিন্দু); বাস্তবে বাড়তি উপগ্রহ দিয়ে ভুলটা বাদ যায়', 'অন্য সমাধান ' + pt(sol.alt) + ', s = ' + fmt(sol.alt.s, 2) + ' km']);
+    } else steps.push(['এই জ্যামিতিতে x, y, s একসাথে বের করা যায় না (উপগ্রহ এক রেখায় বা সমাধান নেই)', '']);
+    steps.push(dp == null ? ['DOP নেই: উপগ্রহ এক রেখায় বা ফোন ঠিক উপগ্রহের ওপর, অবস্থান নির্ধারণ অসম্ভব', '']
+      : ['জ্যামিতির গুণক DOP = ' + fmt(dp, 2), 'দূরত্বে 1 km ভুল হলে অবস্থানে প্রায় ' + fmt(G.posError(dp, 1), 2) + ' km ভুল']);
+    work($('#tWork'), steps);
+  }
+  let drag = null;
+  const clampPt = (x, y) => ({ x: Math.max(0, Math.min(TW, Math.round(x))), y: Math.max(0, Math.min(TH, Math.round(y))) });
+  const getP = k => (k === 'rx' ? tl.rx : tl.sats[+k]);
+  const setP = (k, v) => { if (k === 'rx') tl.rx = v; else tl.sats[+k] = v; };
+  tSvg.addEventListener('pointerdown', e => {
+    const h = e.target.closest('.handle'); if (!h) return;
+    drag = h.dataset.k; tSvg.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  tSvg.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const P = tSvg.createSVGPoint(); P.x = e.clientX; P.y = e.clientY;
+    const q = P.matrixTransform(tSvg.getScreenCTM().inverse());
+    setP(drag, clampPt(q.x / TS, (300 - q.y) / TS)); tDraw();
+  });
+  const endDrag = () => { if (drag) { const k = drag; drag = null; const h = tSvg.querySelector('.handle[data-k="' + k + '"]'); if (h) h.focus({ preventScroll: true }); } };
+  tSvg.addEventListener('pointerup', endDrag);
+  tSvg.addEventListener('pointercancel', endDrag);
+  tSvg.addEventListener('keydown', e => {
+    const h = e.target.closest('.handle'); if (!h) return;
+    const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    if (!m) return;
+    e.preventDefault();
+    const k = h.dataset.k, v = getP(k);
+    setP(k, clampPt(v.x + m[0], v.y + m[1])); tDraw();
+    tSvg.querySelector('.handle[data-k="' + k + '"]').focus();
+  });
+  $('#tFix').addEventListener('click', () => {
+    tl.fix = !tl.fix;
+    $('#tFix').classList.toggle('on', tl.fix); $('#tFix').setAttribute('aria-pressed', String(tl.fix));
+    tDraw();
+  });
+  $$('#tl [data-pre]').forEach(b => b.addEventListener('click', () => { setPre(b.dataset.pre); tDraw(); }));
+  bindRange('tB', ' µs', tDraw).upd();
+
+  /* ---------- relativity lab ---------- */
+  const rSvg = $('#rSvg');
+  const at = hk => G.driftPerDay(G.RE + hk * 1e6); // hk = altitude in thousands of km
+  function rDraw() {
+    const h = +$('#rH').value, r = G.RE + h * 1000, o = G.orbit(r), q = G.driftPerDay(r);
+    const hb = (G.balanceRadius() - G.RE) / 1e6;
+    plot(rSvg, {
+      x: [0, 40], y: [-35, 55], xl: 'উচ্চতা (হাজার km)', yl: 'µs/দিন',
+      series: [{ f: x => at(x).gr, color: '--b' }, { f: x => at(x).sr, color: '--a' }, { f: x => at(x).net, color: '--ink', width: 3 }],
+      dots: [{ x: h / 1000, y: q.gr, color: '--b' }, { x: h / 1000, y: q.sr, color: '--a' }, { x: h / 1000, y: q.net, color: '--ink', r: 5.5, label: (q.net >= 0 ? '+' : '') + fmt(q.net, 1) }, { x: hb, y: 0, color: '--muted', r: 3.5 }]
+    });
+    readout($('#rOut'), [
+      ['কক্ষীয় বেগ v', fmt(o.v / 1000, 2) + ' km/s'],
+      ['পর্যায়কাল T', fmt(o.T / 3600, 2) + ' ঘণ্টা'],
+      ['মহাকর্ষের প্রভাব', '+' + fmt(q.gr, 2) + ' µs/দিন'],
+      ['গতির প্রভাব', fmt(q.sr, 2) + ' µs/দিন'],
+      ['মোট', (q.net > 0.005 ? '+' : '') + fmt(q.net, 2) + ' µs/দিন'],
+      ['শুধরানো না হলে দূরত্বে ভুল', grp(q.error / 1000, 2) + ' km/দিন']
+    ]);
+    const steps = [
+      ['কেন্দ্র থেকে দূরত্ব', 'r = R + h = 6,371 + ' + grp(h) + ' = ' + grp(r / 1000) + ' km'],
+      ['কক্ষীয় বেগ', 'v = √(GM/r) = √(3.986×10¹⁴ / ' + fmt(r / 1e6, 3) + '×10⁶) = ' + grp(o.v) + ' m/s'],
+      ['মহাকর্ষ: উঁচুতে ঘড়ি দ্রুত', 'GM/c² × (1/R − 1/r) × 86400 s = +' + fmt(q.gr, 2) + ' µs'],
+      ['গতি: চলমান ঘড়ি ধীর', '−v²/(2c²) × 86400 s = ' + fmt(q.sr, 2) + ' µs'],
+      ['মোট আর দূরত্বের ভুল', fmt(q.gr, 2) + ' + (' + fmt(q.sr, 2) + ') = ' + fmt(q.net, 2) + ' µs → c × ' + fmt(Math.abs(q.net), 2) + ' µs = ' + grp(q.error / 1000, 2) + ' km']
+    ];
+    if (h === 0) steps.push(['h = 0 একটি কাল্পনিক কক্ষপথ (মাটি ঘেঁষে, বাতাস বাদ দিয়ে): মহাকর্ষের প্রভাব শূন্য, শুধু গতির প্রভাব', '']);
+    else if (Math.abs(q.net) < 0.5) steps.push(['প্রায় r = 1.5R: দুই প্রভাব প্রায় কাটাকাটি', '']);
+    work($('#rWork'), steps);
+  }
+  const rH = bindRange('rH', ' km', rDraw);
+  $$('#rl [data-h]').forEach(b => b.addEventListener('click', () => { $('#rH').value = b.dataset.h; rH.upd(); }));
+  rH.upd();
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    ['ফোনের জিপিএস গ্রাহক অবস্থান বের করতে কী করে?', ['শুধু উপগ্রহের সংকেত শোনে, কিছু পাঠায় না', 'উপগ্রহে সংকেত পাঠিয়ে প্রতিধ্বনি শোনে', 'মোবাইল টাওয়ারকে অবস্থান জিজ্ঞেস করে', 'উপগ্রহের দিকের কোণ মাপে'], 0, R`গ্রাহক শুধু শোনে: প্রতিটি উপগ্রহ জানায় সে কোথায় আর কখন বার্তা পাঠাল। পৌঁছানোর সময়ের পার্থক্য থেকে \(d=c\,\Delta t\)। কিছু পাঠায় না বলেই যত মানুষই ব্যবহার করুক জিপিএসে ভিড় হয় না।`],
+    ['একটি উপগ্রহের সংকেত আসতে 0.07 s লাগলে উপগ্রহটি প্রায় কত দূরে?', ['2,100 km', '21,000 km', '2,10,000 km', '4,300 km'], 1, R`\(d=c\,\Delta t=3\times10^{5}\ \text{km/s}\times0.07\ \text{s}=21{,}000\ \text{km}\)। জিপিএস উপগ্রহের দূরত্ব এমনই।`],
+    ['গ্রাহকের ঘড়ি 1 µs ভুল হলে প্রতিটি দূরত্বে প্রায় কত ভুল হয়?', ['3 m', '30 m', '3 km', '300 m'], 3, R`\(c\,\Delta t=3\times10^{8}\times10^{-6}=300\ \text{m}\)। এজন্যই জিপিএসে সময় এত নিখুঁত হতে হয়।`],
+    ['শুধু দূরত্ব মেপে অবস্থান বের করার পদ্ধতির নাম কী?', ['ট্রায়াঙ্গুলেশন', 'প্রতিসরণ', 'ট্রাইল্যাটারেশন', 'ডপলার'], 2, R`ট্রাইল্যাটারেশনে শুধু দূরত্ব লাগে; ট্রায়াঙ্গুলেশনে কোণ মাপা হয়। জিপিএস কোণ মাপে না।`],
+    ['সমতলে (২ মাত্রা) ঘড়ি নিখুঁত হলে দুটি উপগ্রহের দূরত্ব-বৃত্ত সাধারণত কয়টি বিন্দুতে ছেদ করে?', ['দুটি', 'একটি', 'তিনটি', 'অসংখ্য'], 0, R`দুটি বৃত্ত সাধারণত দুটি বিন্দুতে কাটে; কোনটি ঠিক, তা বাছতে তৃতীয় উপগ্রহ লাগে।`],
+    ['ত্রিমাত্রিক জগতে গ্রাহকের ঘড়ির ভুলসহ অবস্থান বের করতে অন্তত কয়টি উপগ্রহ লাগে?', ['২টি', '৩টি', '৪টি', '৬টি'], 2, R`অজানা চারটি: \(x, y, z\) আর ঘড়ির ভুল \(\Delta t_r\)। চার অজানার জন্য চারটি সমীকরণ, তাই চারটি উপগ্রহ।`],
+    ['মাপা দূরত্বকে “ছদ্ম-দূরত্ব” (pseudorange) বলা হয় কেন?', ['উপগ্রহ মিথ্যা তথ্য পাঠায় বলে', 'এটা আলোর বদলে শব্দে মাপা হয় বলে', 'দূরত্বটা কাল্পনিক বলে', 'এতে গ্রাহকের ঘড়ির ভুলজনিত একই বাড়তি অংশ মিশে থাকে বলে'], 3, R`\(\rho_i=d_i+c\,\Delta t_r\)। প্রতিটি উপগ্রহের বেলায় একই \(c\,\Delta t_r\) যোগ হয়, তাই একে আরেকটি অজানা ধরে সমাধান করা যায়।`],
+    ['জিপিএস উপগ্রহগুলো ভূপৃষ্ঠ থেকে প্রায় কত উঁচুতে থাকে?', ['400 km', '20,200 km', '2,000 km', '3,84,000 km'], 1, R`প্রায় 20,200 km। 400 km হলো মহাকাশ স্টেশনের উচ্চতা, আর 3,84,000 km চাঁদের দূরত্ব।`],
+    ['জিপিএস উপগ্রহের পর্যায়কাল প্রায় কত?', ['12 ঘণ্টা', '90 মিনিট', '24 ঘণ্টা', '27 দিন'], 0, R`\(r\approx26{,}560\ \text{km}\) হলে \(v=\sqrt{GM/r}\approx3.87\ \text{km/s}\), \(T=2\pi r/v\approx43{,}000\ \text{s}\approx12\ \text{ঘণ্টা}\)। 24 ঘণ্টা ভূস্থির উপগ্রহের।`],
+    ['শুধু মহাকর্ষের প্রভাব (সাধারণ আপেক্ষিকতা) ধরলে উপগ্রহের ঘড়ি মাটির ঘড়ির তুলনায় কেমন চলে?', ['ধীরে চলে', 'থেমে যায়', 'সমান চলে', 'দ্রুত চলে'], 3, R`উঁচুতে মহাকর্ষ দুর্বল, সেখানে ঘড়ি দ্রুত চলে: জিপিএসে দিনে প্রায় +45.7 µs। গতির প্রভাব উল্টো দিকে (প্রায় −7.2 µs)।`],
+    ['দুই প্রভাব মিলিয়ে জিপিএস উপগ্রহের ঘড়ি দিনে প্রায় কত এগোয়?', ['7 µs', '38 µs', '45 µs', '1 ms'], 1, R`\(+45.7-7.2\approx+38.5\ \mu\text{s}\) প্রতি দিন। শুধু একটি প্রভাব নিলে 45 বা 7 আসত।`],
+    ['আপেক্ষিকতার সংশোধন না করলে এক দিনে দূরত্বে প্রায় কত ভুল জমত?', ['11 m', '110 m', '11 km', '1,100 km'], 2, R`\(c\times38.5\ \mu\text{s}=3\times10^{8}\times38.5\times10^{-6}\approx11{,}500\ \text{m}\approx11\ \text{km}\)।`],
+    ['আকাশের একই দিকে কাছাকাছি থাকা উপগ্রহ থেকে অবস্থান মাপলে কী হয়?', ['DOP বড় হয়, ছোট ভুলেই অবস্থান অনেক সরে যায়', 'DOP ছোট হয়, নির্ভুলতা বাড়ে', 'ঘড়ির ভুল শূন্য হয়ে যায়', 'কোনো প্রভাব নেই'], 0, R`কাছাকাছি উপগ্রহের বৃত্তগুলো প্রায় পাশাপাশি চলে, ছেদবিন্দু ঝাপসা হয়। \(\sigma_{\text{অবস্থান}}\approx\text{DOP}\times\sigma_{\text{দূরত্ব}}\), তাই DOP বড় মানে ভুল বড়।`],
+    ['দালানঘেরা এলাকায় জিপিএসের নীল বিন্দু লাফায় মূলত কেন?', ['উপগ্রহ বন্ধ হয়ে যায়', 'ফোনের ব্যাটারি কমে যায়', 'দালান উপগ্রহের ঘড়ি বদলে দেয়', 'সংকেত দালানে প্রতিফলিত হয়ে ঘুরপথে আসে, দূরত্ব বেশি দেখায়'], 3, R`একে multipath বলে: ঘুরপথে আসা সংকেতের যাত্রাকাল বেশি, তাই \(d=c\,\Delta t\) বেশি আসে। তার ওপর আকাশের অল্প অংশ দেখা যায় বলে DOP-ও বড় হয়।`],
+    ['ইন্টারনেট বন্ধ থাকলে ফোনের জিপিএস কি অবস্থান বের করতে পারে?', ['না, জিপিএস পুরোটাই ইন্টারনেটনির্ভর', 'শুধু রাতে পারে', 'হ্যাঁ, গ্রাহক শুধু উপগ্রহের সংকেত শোনে; তবে মানচিত্রের ছবি নামাতে ডেটা লাগে', 'শুধু মোবাইল টাওয়ারের কাছে পারে'], 2, R`অবস্থান হিসাবের জন্য উপগ্রহের সংকেতই যথেষ্ট। ডেটা থাকলে A-GPS দ্রুত শুরু করতে সাহায্য করে, আর মানচিত্র দেখাতে লাগে।`],
+    ['পৃথিবীর পরিধি প্রায় 40,000 km হলে 1° অক্ষাংশ প্রায় কত দূরত্ব?', ['11 km', '111 km', '360 km', '1,111 km'], 1, R`\(40000\div360\approx111\ \text{km}\)। দ্রাঘিমাংশে এটা \(\cos(\text{অক্ষাংশ})\) গুণ ছোট হয়।`],
+    ['কোন কক্ষপথ-ব্যাসার্ধে উপগ্রহের ঘড়িতে মহাকর্ষ ও গতির প্রভাব সমান হয়ে মোট পার্থক্য শূন্য হয়? (R = পৃথিবীর ব্যাসার্ধ)', ['r = 1.5R', 'r = R', 'r = 2R', 'r = 4.2R'], 0, R`\(\dfrac{GM}{c^2}\left(\dfrac1R-\dfrac1r\right)=\dfrac{v^2}{2c^2}=\dfrac{GM}{2c^2r}\) থেকে \(\dfrac1R=\dfrac{3}{2r}\), অর্থাৎ \(r=1.5R\) (উচ্চতা প্রায় 3,200 km)।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
