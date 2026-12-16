@@ -411,7 +411,32 @@
                     { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
                   ]
                 },
-                { "n": 4, "slug": "magnetic-effects-of-current", "kind": "chapter", "title": "তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব", "en": "Magnetic Effects of Current and Magnetism", "status": "soon" },
+                {
+                  "n": 4,
+                  "slug": "magnetic-effects-of-current",
+                  "kind": "chapter",
+                  "title": "তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব",
+                  "en": "Magnetic Effects of Current and Magnetism",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-16",
+                  "sections": 13,
+                  "summary": "বায়ো-সাভার সূত্র, সোজা তার, বৃত্তাকার কুণ্ডলী ও সলিনয়েডের চৌম্বক ক্ষেত্র, অ্যাম্পিয়ারের সূত্র, চলমান আধান ও তড়িৎবাহী তারের ওপর বল, সমান্তরাল তারের পারস্পরিক বল, সাইক্লোট্রন, চল কুণ্ডলী গ্যালভানোমিটার, ভূচুম্বকত্ব এবং চৌম্বক পদার্থ, সাথে চৌম্বক ক্ষেত্রে আধানের বৃত্তাকার/হেলিক্স পথ ল্যাব ও তার/কুণ্ডলী/সলিনয়েডের B ক্যালকুলেটর।",
+                  "topics": [
+                    { "t": "শুরুর আগে যা লাগবে", "a": "prep", "k": "পূর্বজ্ঞান চৌম্বক ক্ষেত্র ভেক্টর গুণন prerequisites magnetic field cross product" },
+                    { "t": "বায়ো-সাভার সূত্র", "a": "biot", "k": "বায়ো-সাভার সূত্র প্রবাহ উপাদান চৌম্বক প্রবেশ্যতা Biot-Savart law current element permeability" },
+                    { "t": "সোজা তার, বৃত্তাকার কুণ্ডলী ও সলিনয়েড", "a": "fields", "k": "সোজা তার বৃত্তাকার কুণ্ডলী সলিনয়েড টরয়েড ডান হাতের নিয়ম straight wire circular loop solenoid toroid right hand rule" },
+                    { "t": "অ্যাম্পিয়ারের সূত্র", "a": "ampere", "k": "অ্যাম্পিয়ারের বর্তনী সূত্র রেখা সমাকল Ampere's circuital law line integral" },
+                    { "t": "চলমান আধানের ওপর বল", "a": "lorentz", "k": "লরেন্টজ বল চলমান আধান বৃত্তাকার পথ হেলিক্স পিচ Lorentz force moving charge circular helical path pitch" },
+                    { "t": "তড়িৎবাহী তারের ওপর বল", "a": "force", "k": "তড়িৎবাহী তারের ওপর বল সমান্তরাল তার আকর্ষণ বিকর্ষণ অ্যাম্পিয়ারের সংজ্ঞা Fleming force on conductor parallel wires ampere definition" },
+                    { "t": "সাইক্লোট্রন", "a": "cyclotron", "k": "সাইক্লোট্রন কম্পাঙ্ক পর্যায়কাল ডি গতিশক্তি cyclotron frequency period dees kinetic energy" },
+                    { "t": "চল কুণ্ডলী গ্যালভানোমিটার", "a": "galvanometer", "k": "চল কুণ্ডলী গ্যালভানোমিটার টর্ক সুবেদিতা moving coil galvanometer torque sensitivity" },
+                    { "t": "ভূচুম্বকত্ব", "a": "earth", "k": "ভূচুম্বকত্ব বিচ্যুতি বিনতি অনুভূমিক উপাংশ earth's magnetism declination dip inclination horizontal component" },
+                    { "t": "চৌম্বক পদার্থ", "a": "materials", "k": "ডায়াচৌম্বক প্যারাচৌম্বক ফেরোচৌম্বক চৌম্বক প্রবণতা হিস্টেরেসিস diamagnetic paramagnetic ferromagnetic susceptibility hysteresis" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন সমাধান creative questions CQ solutions" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্রাবলি সূত্র তালিকা formula sheet magnetism formulas" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
+                  ]
+                },
                 { "n": 5, "slug": "electromagnetic-induction", "kind": "chapter", "title": "তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ", "en": "Electromagnetic Induction and Alternating Current", "status": "soon" },
                 { "n": 6, "slug": "geometrical-optics", "kind": "chapter", "title": "জ্যামিতিক আলোকবিজ্ঞান", "en": "Geometrical Optics", "status": "soon" },
                 { "n": 7, "slug": "physical-optics", "kind": "chapter", "title": "ভৌত আলোকবিজ্ঞান", "en": "Physical Optics", "status": "soon" },
