@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>চল তড়িৎ · এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র · HSC | Scholar</title>
+<meta name="description" content="তড়িৎ প্রবাহ, তাড়ন বেগ, ওহমের সূত্র, আপেক্ষিক রোধ, রোধের সমবায়, তড়িচ্চালক শক্তি, কার্শফের সূত্র, হুইটস্টোন ও মিটার ব্রিজ, পোটেনশিওমিটার এবং তড়িৎ ক্ষমতা, সাথে বর্তনী ও ব্রিজ ল্যাব।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/physics/2nd-paper/current-electricity/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="চল তড়িৎ · এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/physics/2nd-paper/current-electricity/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+</head>
+<body data-chapter="hsc/physics/2nd-paper/current-electricity" data-chapter-title="চল তড়িৎ" data-chapter-sub="এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ৩">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/physics/">পদার্থবিজ্ঞান</a><span class="sep">/</span><a href="/hsc/physics/2nd-paper/">পদার্থবিজ্ঞান দ্বিতীয় পত্র</a><span class="sep">/</span><b aria-current="page">৩. চল তড়িৎ</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ৩</div>
+  <h1>চল তড়িৎ<span class="en">Current Electricity</span></h1>
+  <p class="lead">টর্চের ব্যাটারি কেন একসময় ফুরিয়ে যায়? দুটি বাল্ব পাশাপাশি জুড়লে আলো বাড়ে না কমে? নিচের বর্তনীতে ব্যাটারির তড়িচ্চালক শক্তি <b style="color:var(--a)">E</b>, তার অভ্যন্তরীণ রোধ <b style="color:var(--r)">r</b> আর তিনটি রোধ বদলাও, সাজাও শ্রেণিতে বা সমান্তরালে। তারের ওপর চলমান দাগগুলো প্রবাহ দেখায়: যত দ্রুত, প্রবাহ তত বেশি। প্রতিটি রোধের প্রবাহ, বিভব পার্থক্য আর ক্ষমতা সাথে সাথে হিসাব হবে।</p>
+
+  <div class="lab" id="cb">
+    <div class="lab-head"><b>বর্তনী নির্মাতা ল্যাব</b><span class="tag">প্রচলিত প্রবাহ: ব্যাটারির + প্রান্ত থেকে বাইরের বর্তনী হয়ে − প্রান্তে</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="cbSvg" viewBox="0 0 420 300" role="img" aria-label="ব্যাটারি, সুইচ ও তিনটি রোধসহ বর্তনী"></svg></div>
+      <div class="controls">
+        <div class="btns"><button class="b on" type="button" data-mode="series">শ্রেণি</button><button class="b" type="button" data-mode="parallel">সমান্তরাল</button><button class="b" type="button" data-mode="mixed">মিশ্র: R₁ + (R₂ ∥ R₃)</button></div>
+        <div class="ctl"><label for="cbE">তড়িচ্চালক শক্তি E <output id="cbEo"></output></label><input type="range" id="cbE" min="0" max="24" step="0.5" value="12"></div>
+        <div class="ctl"><label for="cbr">অভ্যন্তরীণ রোধ r <output id="cbro"></output></label><input type="range" id="cbr" min="0" max="5" step="0.1" value="1"></div>
+        <div class="ctl"><label for="cbR1">R₁ <output id="cbR1o"></output></label><input type="range" id="cbR1" min="0" max="50" step="1" value="2"></div>
+        <div class="ctl"><label for="cbR2">R₂ <output id="cbR2o"></output></label><input type="range" id="cbR2" min="0" max="50" step="1" value="3"></div>
+        <div class="ctl"><label for="cbR3">R₃ <output id="cbR3o"></output></label><input type="range" id="cbR3" min="0" max="50" step="1" value="6"></div>
+        <div class="btns"><button class="b" type="button" id="cbSw">সুইচ খোলো</button><button class="b" type="button" id="cbShort">শর্ট সার্কিট (সব R = 0)</button></div>
+        <dl class="readout" id="cbOut"></dl>
+      </div>
+    </div>
+    <div class="tw"><table class="t" id="cbTab"></table></div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <div class="fml small">\(I=\dfrac{E}{R+r},\quad V=IR=E-Ir,\quad P=I^2R\)</div>
+      <ol id="cbWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="prep" data-title="শুরুর আগে" data-n="শুরু">
+<div class="sec-head"><span class="num">শুরু</span><h2>শুরুর আগে যা লাগবে<span class="en">Before you start</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<ul>
+  <li><b>আধান ও বিভব:</b> আধানের একক কুলম্ব (C), ইলেকট্রনের আধান \(e=1.6\times10^{-19}\) C। দুই বিন্দুর বিভব পার্থক্য V হলে q আধান সরাতে কাজ \(W=qV\)। দরকার হলে <a href="/hsc/physics/2nd-paper/static-electricity/#potential">স্থির তড়িতের বিভব অংশ</a> দেখে নাও।</li>
+  <li><b>বর্তনীর প্রতীক:</b> কোষের লম্বা দাগ + প্রান্ত, ছোট দাগ − প্রান্ত। আঁকাবাঁকা রেখা রোধ, বৃত্তে G গ্যালভানোমিটার, A অ্যামিটার (শ্রেণিতে বসে), V ভোল্টমিটার (সমান্তরালে বসে)।</li>
+  <li><b>একক রূপান্তর:</b> 1 mm² = 10⁻⁶ m², 1 cm = 10⁻² m, 1 kWh = 3.6 × 10⁶ J।</li>
+</ul>
+<h3>অঙ্ক করার পদ্ধতি</h3>
+<ol class="method">
+  <li><span><b>বর্তনী আঁকো</b> এবং প্রতিটি শাখায় প্রবাহের একটা দিক ধরে নাও।</span></li>
+  <li><span><b>সরল কর:</b> শ্রেণি আর সমান্তরাল অংশগুলোকে তুল্য রোধে নামিয়ে আনো।</span></li>
+  <li><span><b>মোট প্রবাহ</b> বের কর \(I=E/(R+r)\), তারপর পেছনে ফিরে প্রতিটি শাখার প্রবাহ ও বিভব।</span></li>
+  <li><span>সরল করা না গেলে <b>কার্শফের সূত্র</b> লাগাও।</span></li>
+  <li><span><b>যাচাই:</b> জংশনে ঢোকা প্রবাহ = বের হওয়া প্রবাহ, আর মোট ক্ষমতা \(EI\) = সব রোধের ক্ষমতার যোগফল।</span></li>
+</ol>
+</section>
+
+<section class="chap" id="current" data-title="তড়িৎ প্রবাহ ও তাড়ন বেগ" data-n="৩.১">
+<div class="sec-head"><span class="num">৩.১</span><h2>তড়িৎ প্রবাহ ও তাড়ন বেগ<span class="en">Electric current and drift velocity</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>পানির পাইপে যেমন প্রতি সেকেন্ডে কত লিটার পানি যায় তা দিয়ে স্রোত মাপি, তারে তেমনি প্রতি সেকেন্ডে কত কুলম্ব আধান যায় তা-ই তড়িৎ প্রবাহ।</p>
+<div class="def"><b>তড়িৎ প্রবাহ:</b> পরিবাহীর যেকোনো প্রস্থচ্ছেদের মধ্য দিয়ে একক সময়ে প্রবাহিত আধানের পরিমাণ। \(I=\dfrac{Q}{t}\), একক অ্যাম্পিয়ার (A) = C s⁻¹।</div>
+<p>প্রবাহের দিক ধরা হয় ধনাত্মক আধান যেদিকে যেত সেদিকে (প্রচলিত প্রবাহ)। ধাতুতে আসলে ইলেকট্রন চলে উল্টো দিকে।</p>
+<h3>তাড়ন বেগ<span class="en">Drift velocity</span></h3>
+<p>বিভব পার্থক্য না থাকলে মুক্ত ইলেকট্রন এলোমেলো ছোটে, গড় সরণ শূন্য। তড়িৎ ক্ষেত্র দিলে এলোমেলো গতির ওপর ক্ষেত্রের বিপরীতে একটা ধীর গড় সরণ যোগ হয়। এই গড় বেগই <b>তাড়ন বেগ</b> \(v_d\)।</p>
+<div class="eq">\[I=nAev_d\qquad\Rightarrow\qquad v_d=\frac{I}{nAe}\]</div>
+<p>এখানে n = প্রতি m³-এ মুক্ত ইলেকট্রনের সংখ্যা, A = প্রস্থচ্ছেদের ক্ষেত্রফল, e = ইলেকট্রনের আধান। একক ক্ষেত্রফলে প্রবাহকে বলে <b>প্রবাহ ঘনত্ব</b> \(J=I/A=nev_d\)।</p>
+<div class="note"><b>মজার ব্যাপার:</b> তাড়ন বেগ মাত্র মিলিমিটার প্রতি সেকেন্ডের ঘরে, অথচ সুইচ টিপলেই বাতি জ্বলে। কারণ তড়িৎ ক্ষেত্র তারের ভেতর প্রায় আলোর বেগে ছড়ায়, আর তারের সব জায়গার ইলেকট্রন একসাথে চলতে শুরু করে।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি তারে 5 মিনিট ধরে 2 A প্রবাহ চলল। কত আধান এবং কতগুলো ইলেকট্রন প্রবাহিত হলো?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(I=2\) A, \(t=5\times60=300\) s</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(Q=It\), \(N=Q/e\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(Q=2\times300=600\) C</li><li>\(N=\dfrac{600}{1.6\times10^{-19}}=3.75\times10^{21}\)টি</li></ol></div>
+<span class="ans">600 C, 3.75 × 10²¹টি ইলেকট্রন</span></div></details>
+<details class="ex"><summary><span class="q">1 mm² প্রস্থচ্ছেদের একটি তামার তারে 1.6 A প্রবাহ চলছে। তামায় \(n=8.5\times10^{28}\) m⁻³ হলে তাড়ন বেগ কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(I=1.6\) A, \(A=10^{-6}\) m², \(n=8.5\times10^{28}\) m⁻³</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(v_d=\dfrac{I}{nAe}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(nAe=8.5\times10^{28}\times10^{-6}\times1.6\times10^{-19}=1.36\times10^{4}\)</li><li>\(v_d=\dfrac{1.6}{1.36\times10^{4}}=1.18\times10^{-4}\) m/s</li></ol></div>
+<span class="ans">প্রায় 1.18 × 10⁻⁴ m/s, অর্থাৎ সেকেন্ডে মাত্র 0.12 mm</span></div></details>
+</section>
+
+<section class="chap" id="ohm" data-title="ওহমের সূত্র ও রোধ" data-n="৩.২">
+<div class="sec-head"><span class="num">৩.২</span><h2>ওহমের সূত্র ও রোধ<span class="en">Ohm's law and resistance</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>ওহমের সূত্র:</b> তাপমাত্রা ও অন্যান্য ভৌত অবস্থা স্থির থাকলে কোনো পরিবাহীর মধ্য দিয়ে প্রবাহিত তড়িৎ প্রবাহ তার দুই প্রান্তের বিভব পার্থক্যের সমানুপাতিক। \(V\propto I\Rightarrow V=IR\)।</div>
+<p>সমানুপাতিক ধ্রুবক R হলো পরিবাহীর <b>রোধ</b>, একক ওহম (Ω): কোনো পরিবাহীর দুই প্রান্তে 1 V বিভব পার্থক্যে 1 A প্রবাহ চললে তার রোধ 1 Ω। রোধের বিপরীত রাশি <b>পরিবাহিতা</b> (conductance) \(G=1/R\), একক সিমেন্স (S)।</p>
+<div class="tw"><table class="t"><tr><th>ওহমীয় পরিবাহী</th><th>অ-ওহমীয় পরিবাহী</th></tr>
+<tr><td>I-V লেখ মূলবিন্দুগামী সরলরেখা</td><td>I-V লেখ বাঁকা বা দিকভেদে আলাদা</td></tr>
+<tr><td>উদাহরণ: ধাতব তার (স্থির তাপমাত্রায়)</td><td>উদাহরণ: ডায়োড, ফিলামেন্ট বাল্ব, অর্ধপরিবাহী</td></tr></table></div>
+<p>I-V লেখের ঢাল \(=I/V=1/R\)। তাই যে লেখ বেশি খাড়া, তার রোধ কম।</p>
+<details class="ex"><summary><span class="q">একটি হিটারের দুই প্রান্তে 12 V দিলে 0.5 A প্রবাহ চলে। এর রোধ কত? 6 V দিলে প্রবাহ কত হবে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(R=V/I\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(R=12/0.5=24\) Ω</li><li>রোধ একই থাকলে \(I=6/24=0.25\) A</li></ol></div>
+<span class="ans">24 Ω, 0.25 A</span></div></details>
+</section>
+
+<section class="chap" id="resistivity" data-title="আপেক্ষিক রোধ ও তাপমাত্রা" data-n="৩.৩">
+<div class="sec-head"><span class="num">৩.৩</span><h2>আপেক্ষিক রোধ ও তাপমাত্রার প্রভাব<span class="en">Resistivity and temperature</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>সরু পাইপে পানি চলতে কষ্ট হয়, লম্বা পাইপে আরও বেশি। তারও তাই: রোধ দৈর্ঘ্যের সমানুপাতিক, প্রস্থচ্ছেদের ব্যস্তানুপাতিক।</p>
+<div class="eq">\[R=\rho\frac{L}{A}\qquad\Rightarrow\qquad\rho=\frac{RA}{L}\]</div>
+<div class="def"><b>আপেক্ষিক রোধ (রোধকত্ব) ρ:</b> একক দৈর্ঘ্য ও একক প্রস্থচ্ছেদের ক্ষেত্রফলবিশিষ্ট পরিবাহীর রোধ। একক Ω m। এটি শুধু উপাদান ও তাপমাত্রার ওপর নির্ভর করে, আকারের ওপর নয়। এর বিপরীত রাশি পরিবাহকত্ব (conductivity) \(\sigma=1/\rho\)।</div>
+<div class="tw"><table class="t"><tr><th>উপাদান</th><th>ρ (Ω m, প্রায়, 20 °C)</th><th>α (°C⁻¹, প্রায়)</th></tr>
+<tr><td>রুপা</td><td>1.6 × 10⁻⁸</td><td>0.0038</td></tr>
+<tr><td>তামা</td><td>1.7 × 10⁻⁸</td><td>0.0039</td></tr>
+<tr><td>টাংস্টেন</td><td>5.6 × 10⁻⁸</td><td>0.0045</td></tr>
+<tr><td>কনস্ট্যান্টান</td><td>4.9 × 10⁻⁷</td><td>প্রায় 0</td></tr>
+<tr><td>নাইক্রোম</td><td>1.1 × 10⁻⁶</td><td>0.0004</td></tr>
+<tr><td>কার্বন</td><td>3.5 × 10⁻⁵</td><td>−0.0005</td></tr></table></div>
+<p class="small">তারকে টেনে দৈর্ঘ্য n গুণ করলে আয়তন একই থাকে, তাই প্রস্থচ্ছেদ 1/n গুণ হয় এবং রোধ \(n^2\) গুণ হয়।</p>
+<h3>রোধের ওপর তাপমাত্রার প্রভাব<span class="en">Temperature coefficient</span></h3>
+<p>ধাতু গরম হলে আয়নগুলো বেশি কাঁপে, ইলেকট্রন বেশি ধাক্কা খায়, রোধ বাড়ে। সীমিত পাল্লায় এই বৃদ্ধি প্রায় রৈখিক:</p>
+<div class="eq">\[R_t=R_0(1+\alpha t),\qquad \alpha=\frac{R_2-R_1}{R_1t_2-R_2t_1}\]</div>
+<p>এখানে \(R_0\) = 0 °C এ রোধ, \(R_t\) = t °C এ রোধ, α = <b>রোধের উষ্ণতা সহগ</b>। ধাতুর α ধনাত্মক; কার্বন ও অর্ধপরিবাহীর α ঋণাত্মক, অর্থাৎ গরমে রোধ কমে। কনস্ট্যান্টান, ম্যাঙ্গানিনের α প্রায় শূন্য, তাই মানক রোধ বানাতে এগুলো ব্যবহৃত হয়।</p>
+<div class="lab" id="rt">
+  <div class="lab-head"><b>রোধ-তাপমাত্রা লেখচিত্র</b><span class="tag">\(R_t=R_0(1+\alpha t)\)</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="rtSvg" viewBox="0 0 360 220" role="img" aria-label="তাপমাত্রার সাথে রোধের লেখচিত্র"></svg></div>
+    <div class="controls">
+      <div class="btns" id="rtMat"><button class="b on" type="button" data-a="0.0039">তামা</button><button class="b" type="button" data-a="0.0045">টাংস্টেন</button><button class="b" type="button" data-a="0.0004">নাইক্রোম</button><button class="b" type="button" data-a="-0.0005">কার্বন</button></div>
+      <div class="ctl"><label for="rtR0">0 °C এ রোধ R₀ <output id="rtR0o"></output></label><input type="range" id="rtR0" min="1" max="100" step="1" value="10"></div>
+      <div class="ctl"><label for="rtT">তাপমাত্রা t <output id="rtTo"></output></label><input type="range" id="rtT" min="0" max="300" step="5" value="100"></div>
+      <dl class="readout" id="rtOut"></dl>
+    </div>
+  </div>
+</div>
+<details class="ex"><summary><span class="q">2 m লম্বা ও 0.5 mm ব্যাসের একটি তামার তারের রোধ কত? (ρ = 1.7 × 10⁻⁸ Ω m)</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(L=2\) m, \(r=0.25\times10^{-3}\) m</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(R=\rho L/A\), \(A=\pi r^2\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(A=\pi(0.25\times10^{-3})^2=1.963\times10^{-7}\) m²</li><li>\(R=\dfrac{1.7\times10^{-8}\times2}{1.963\times10^{-7}}=0.173\) Ω</li></ol></div>
+<span class="ans">প্রায় 0.173 Ω</span></div></details>
+<details class="ex"><summary><span class="q">একটি কুণ্ডলীর রোধ 20 °C এ 10 Ω এবং 70 °C এ 12 Ω। রোধের উষ্ণতা সহগ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\alpha=\dfrac{R_2-R_1}{R_1t_2-R_2t_1}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\alpha=\dfrac{12-10}{10\times70-12\times20}=\dfrac{2}{460}\)</li><li>\(\alpha=4.35\times10^{-3}\) °C⁻¹</li></ol></div>
+<span class="ans">4.35 × 10⁻³ °C⁻¹</span></div></details>
+</section>
+
+<section class="chap" id="combination" data-title="রোধের সমবায়" data-n="৩.৪">
+<div class="sec-head"><span class="num">৩.৪</span><h2>রোধের শ্রেণি ও সমান্তরাল সমবায়<span class="en">Series and parallel resistors</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="tw"><table class="t"><tr><th></th><th>শ্রেণি সমবায়</th><th>সমান্তরাল সমবায়</th></tr>
+<tr><td>যা একই থাকে</td><td>প্রবাহ I</td><td>বিভব পার্থক্য V</td></tr>
+<tr><td>যা ভাগ হয়</td><td>বিভব: \(V=V_1+V_2+V_3\)</td><td>প্রবাহ: \(I=I_1+I_2+I_3\)</td></tr>
+<tr><td>তুল্য রোধ</td><td>\(R_s=R_1+R_2+R_3\)</td><td>\(\dfrac1{R_p}=\dfrac1{R_1}+\dfrac1{R_2}+\dfrac1{R_3}\)</td></tr>
+<tr><td>তুল্য রোধের আকার</td><td>সবচেয়ে বড়টির চেয়েও বড়</td><td>সবচেয়ে ছোটটির চেয়েও ছোট</td></tr></table></div>
+<p><b>প্রমাণের মূল ভাবনা:</b> শ্রেণিতে \(V=IR_1+IR_2+IR_3=I(R_1+R_2+R_3)\)। সমান্তরালে \(I=\dfrac V{R_1}+\dfrac V{R_2}+\dfrac V{R_3}=V\left(\dfrac1{R_1}+\dfrac1{R_2}+\dfrac1{R_3}\right)\)।</p>
+<p>দুটি রোধ সমান্তরালে থাকলে \(R_p=\dfrac{R_1R_2}{R_1+R_2}\) এবং প্রবাহ বিভাজন \(I_1=I\dfrac{R_2}{R_1+R_2}\): ছোট রোধে বেশি প্রবাহ। n টি সমান রোধ R সমান্তরালে থাকলে \(R_p=R/n\)।</p>
+<div class="note"><b>বাড়ির ওয়্যারিং কেন সমান্তরাল?</b> প্রতিটি যন্ত্র পুরো সরবরাহ বিভব পায়, আর একটি নষ্ট হলে বাকিগুলো চলে। হিরো ল্যাবে "সমান্তরাল" চেপে একটি R শূন্য করে দেখো: শূন্য রোধের শাখা পুরো প্রবাহ টেনে নেয়, বাকি শাখায় প্রবাহ শূন্য। এটাই শর্ট সার্কিট।</div>
+<details class="ex"><summary><span class="q">2 Ω, 3 Ω ও 6 Ω রোধ শ্রেণিতে ও সমান্তরালে যুক্ত করলে তুল্য রোধ কত? 4 Ω রোধের সাথে (6 Ω ∥ 3 Ω) শ্রেণিতে থাকলে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>শ্রেণি: \(2+3+6=11\) Ω</li><li>সমান্তরাল: \(\dfrac1{R_p}=\dfrac12+\dfrac13+\dfrac16=1\Rightarrow R_p=1\) Ω</li><li>\(6\parallel3=\dfrac{18}{9}=2\) Ω, তাই \(4+2=6\) Ω</li></ol></div>
+<span class="ans">11 Ω, 1 Ω, 6 Ω</span></div></details>
+</section>
+
+<section class="chap" id="emf" data-title="তড়িচ্চালক শক্তি ও অভ্যন্তরীণ রোধ" data-n="৩.৫">
+<div class="sec-head"><span class="num">৩.৫</span><h2>তড়িচ্চালক শক্তি ও অভ্যন্তরীণ রোধ<span class="en">EMF and internal resistance</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>তড়িচ্চালক শক্তি (EMF) E:</b> একক ধনাত্মক আধানকে কোষের ভেতরসহ সম্পূর্ণ বর্তনী একবার ঘুরিয়ে আনতে কোষ যে কাজ করে (রাসায়নিক শক্তি থেকে)। একক ভোল্ট। খোলা বর্তনীতে কোষের দুই প্রান্তের বিভব পার্থক্যই E।</div>
+<p>কোষের ভেতরের তড়িৎবিশ্লেষ্য ও পাতও প্রবাহে বাধা দেয়: এটাই <b>অভ্যন্তরীণ রোধ</b> r। বাইরের রোধ R জুড়লে</p>
+<div class="eq">\[I=\frac{E}{R+r},\qquad V=IR=E-Ir\]</div>
+<p>V হলো <b>প্রান্তীয় বিভব পার্থক্য</b>, আর \(Ir\) হলো কোষের ভেতরে <b>হারানো বিভব</b> (lost volts)। প্রবাহ যত বেশি, প্রান্তীয় বিভব তত কম। তাই গাড়ি স্টার্ট দেওয়ার সময় হেডলাইট একটু নিভু নিভু হয়।</p>
+<ul>
+  <li><b>খোলা বর্তনী</b> (R → ∞, I = 0): V = E।</li>
+  <li><b>শর্ট সার্কিট</b> (R = 0): \(I=E/r\), V = 0। r = 0 হলে (আদর্শ কোষ) প্রবাহের কোনো সসীম মান নেই; বাস্তবে তার পুড়ে যায় বা ফিউজ কাটে। ল্যাবে r = 0 আর সব R = 0 করে দেখো।</li>
+</ul>
+<h3>কোষের সমবায়<span class="en">Combination of cells</span></h3>
+<div class="tw"><table class="t"><tr><th>সমবায়</th><th>প্রবাহ</th><th>কখন সুবিধা</th></tr>
+<tr><td>n টি শ্রেণিতে</td><td>\(I=\dfrac{nE}{R+nr}\)</td><td>R ≫ r হলে</td></tr>
+<tr><td>m টি সমান্তরালে</td><td>\(I=\dfrac{E}{R+r/m}\)</td><td>R ≪ r হলে</td></tr>
+<tr><td>মিশ্র: m সারি, প্রতি সারিতে n টি</td><td>\(I=\dfrac{nE}{R+nr/m}\)</td><td>\(R=nr/m\) হলে প্রবাহ সর্বোচ্চ</td></tr></table></div>
+<details class="ex"><summary><span class="q">12 V তড়িচ্চালক শক্তি ও 1 Ω অভ্যন্তরীণ রোধের একটি ব্যাটারি 5 Ω রোধের সাথে যুক্ত। প্রবাহ, প্রান্তীয় বিভব ও হারানো বিভব কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(I=\dfrac{12}{5+1}=2\) A</li><li>\(V=IR=2\times5=10\) V</li><li>হারানো বিভব \(Ir=2\times1=2\) V (যাচাই: 10 + 2 = 12)</li></ol></div>
+<span class="ans">2 A, 10 V, 2 V</span></div></details>
+<details class="ex"><summary><span class="q">একটি কোষের খোলা বর্তনীতে বিভব 1.5 V। 4 Ω রোধ জুড়লে প্রান্তীয় বিভব 1.2 V হয়। অভ্যন্তরীণ রোধ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(r=R\dfrac{E-V}{V}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(I=V/R=1.2/4=0.3\) A</li><li>\(r=\dfrac{E-V}{I}=\dfrac{0.3}{0.3}=1\) Ω</li></ol></div>
+<span class="ans">1 Ω</span></div></details>
+<details class="ex"><summary><span class="q">1.5 V ও 0.5 Ω এর 4টি কোষ শ্রেণিতে যুক্ত করে 10 Ω রোধে লাগানো হলো। প্রবাহ কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>মোট E = 4 × 1.5 = 6 V, মোট r = 4 × 0.5 = 2 Ω</li><li>\(I=\dfrac{6}{10+2}=0.5\) A</li></ol></div>
+<span class="ans">0.5 A</span></div></details>
+</section>
+
+<section class="chap" id="kirchhoff" data-title="কার্শফের সূত্র" data-n="৩.৬">
+<div class="sec-head"><span class="num">৩.৬</span><h2>কার্শফের সূত্র<span class="en">Kirchhoff's laws</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>দুটি ব্যাটারি দুই শাখায় থাকলে শ্রেণি-সমান্তরাল দিয়ে সরল করা যায় না। তখন দুটি সূত্র লাগে।</p>
+<div class="def"><b>প্রথম সূত্র (জংশন সূত্র):</b> কোনো সংযোগ বিন্দুতে মিলিত প্রবাহগুলোর বীজগাণিতিক যোগফল শূন্য: \(\sum I=0\)। ঢোকা প্রবাহ = বের হওয়া প্রবাহ। এটি <b>আধানের সংরক্ষণ</b>।</div>
+<div class="def"><b>দ্বিতীয় সূত্র (লুপ সূত্র):</b> যেকোনো বদ্ধ লুপে তড়িচ্চালক শক্তিগুলোর বীজগাণিতিক যোগফল = রোধগুলোতে বিভব পতনের যোগফল: \(\sum E=\sum IR\)। এটি <b>শক্তির সংরক্ষণ</b>।</div>
+<h3>চিহ্নের নিয়ম</h3>
+<ul>
+  <li>লুপে ঘোরার দিকে প্রবাহ চললে রোধে \(+IR\), উল্টো হলে \(-IR\)।</li>
+  <li>কোষের − থেকে + প্রান্তে গেলে \(+E\), + থেকে − এ গেলে \(-E\)।</li>
+  <li>উত্তরে প্রবাহ ঋণাত্মক এলে শুধু বুঝবে আসল দিক ধরা দিকের উল্টো।</li>
+</ul>
+<details class="ex"><summary><span class="q">6 V কোষ (শাখায় মোট রোধ 2 Ω) এবং 4 V কোষ (শাখায় মোট রোধ 4 Ω) সমান্তরালে একই দিকে মুখ করে একটি 4 Ω রোধকে চালাচ্ছে। প্রতিটি শাখার প্রবাহ কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ওপরের জংশনের বিভব V ধরো (নিচের তার 0)। তিন শাখার প্রবাহ: \(I_1=(6-V)/2\), \(I_2=(4-V)/4\), \(I_3=V/4\), আর জংশন সূত্রে \(I_1+I_2=I_3\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\dfrac{6-V}{2}+\dfrac{4-V}{4}=\dfrac V4\Rightarrow 12-2V+4-V=V\Rightarrow V=4\) V</li><li>\(I_1=(6-4)/2=1\) A, \(I_2=(4-4)/4=0\), \(I_3=4/4=1\) A</li><li>লুপ সূত্রে যাচাই (প্রথম লুপ): \(6=1\times2+1\times4\) ✓</li></ol></div>
+<span class="ans">I₁ = 1 A, I₂ = 0 (4 V কোষে কোনো প্রবাহ নেই), I₃ = 1 A</span></div></details>
+</section>
+
+<section class="chap" id="wheatstone" data-title="হুইটস্টোন ব্রিজ" data-n="৩.৭">
+<div class="sec-head"><span class="num">৩.৭</span><h2>হুইটস্টোন ব্রিজ<span class="en">Wheatstone bridge</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>চারটি রোধ P, Q, R, S একটি চতুর্ভুজের চার বাহুতে। A ও C কোণে কোষ, B ও D কোণে গ্যালভানোমিটার G। B ও D এর বিভব সমান হলে G-এ কোনো প্রবাহ যায় না: ব্রিজ <b>সাম্যাবস্থায়</b>।</p>
+<div class="eq">\[\text{সাম্যাবস্থার শর্ত:}\qquad\frac PQ=\frac RS\]</div>
+<p><b>প্রমাণ:</b> \(I_g=0\) হলে P ও Q তে একই প্রবাহ \(I_1\), R ও S তে একই প্রবাহ \(I_2\)। \(V_B=V_D\) মানে \(I_1P=I_2R\) এবং \(I_1Q=I_2S\)। ভাগ করলে \(P/Q=R/S\)।</p>
+<p class="small">সাম্যাবস্থা কোষের তড়িচ্চালক শক্তি বা গ্যালভানোমিটারের রোধের ওপর নির্ভর করে না, তাই কোষ আর G অদলবদল করলেও সাম্য থাকে। সূক্ষ্মতা সবচেয়ে ভালো যখন চার বাহুর রোধ কাছাকাছি।</p>
+
+<div class="lab" id="br">
+  <div class="lab-head"><b>ব্রিজ সাম্যাবস্থা ল্যাব</b><span class="tag">E = 2 V, G = 50 Ω · কাঁটা শূন্যে এলেই সাম্য</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="brSvg" viewBox="0 0 400 300" role="img" aria-label="হুইটস্টোন বা মিটার ব্রিজ ও গ্যালভানোমিটারের কাঁটা"></svg></div>
+    <div class="controls">
+      <div class="btns" id="brMode"><button class="b on" type="button" data-m="w">হুইটস্টোন ব্রিজ</button><button class="b" type="button" data-m="m">মিটার ব্রিজ</button></div>
+      <div id="brW">
+        <div class="ctl"><label for="brP">P <output id="brPo"></output></label><input type="range" id="brP" min="0" max="50" step="1" value="10"></div>
+        <div class="ctl"><label for="brQ">Q <output id="brQo"></output></label><input type="range" id="brQ" min="0" max="50" step="1" value="20"></div>
+        <div class="ctl"><label for="brR">R <output id="brRo"></output></label><input type="range" id="brR" min="0" max="50" step="1" value="15"></div>
+        <div class="ctl"><label for="brS">S (অজানা ধরো) <output id="brSo"></output></label><input type="range" id="brS" min="0" max="50" step="1" value="24"></div>
+      </div>
+      <div id="brM" hidden>
+        <div class="btns" id="brX"><button class="b on" type="button" data-x="2.5">অজানা ক</button><button class="b" type="button" data-x="6">অজানা খ</button><button class="b" type="button" data-x="12">অজানা গ</button></div>
+        <div class="ctl"><label for="brK">জানা রোধ R <output id="brKo"></output></label><input type="range" id="brK" min="1" max="20" step="1" value="5"></div>
+        <div class="ctl"><label for="brL">জকির অবস্থান l <output id="brLo"></output></label><input type="range" id="brL" min="0" max="100" step="0.5" value="50"></div>
+      </div>
+      <dl class="readout" id="brOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <ol id="brWork"></ol>
+  </div>
+</div>
+<details class="ex"><summary><span class="q">হুইটস্টোন ব্রিজের তিন বাহুতে P = 10 Ω, Q = 20 Ω, R = 15 Ω। সাম্যাবস্থায় চতুর্থ বাহু S কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(S=\dfrac{QR}{P}=\dfrac{20\times15}{10}=30\) Ω</li></ol></div>
+<span class="ans">30 Ω</span></div></details>
+</section>
+
+<section class="chap" id="metre" data-title="মিটার ব্রিজ" data-n="৩.৮">
+<div class="sec-head"><span class="num">৩.৮</span><h2>মিটার ব্রিজ<span class="en">Metre bridge</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>মিটার ব্রিজ হুইটস্টোন ব্রিজেরই ব্যবহারিক রূপ। 1 m লম্বা সুষম তার (সাধারণত কনস্ট্যান্টান বা ম্যাঙ্গানিন) একটি মিটার স্কেলের ওপর টানা থাকে। বাঁ ফাঁকে অজানা রোধ X, ডান ফাঁকে জানা রোধ R। জকি (jockey) তারের ওপর সরিয়ে যে বিন্দুতে G-এর বিক্ষেপ শূন্য হয়, সেটাই <b>নিস্পন্দ বিন্দু</b> (null point)।</p>
+<p>তার সুষম বলে তারের অংশের রোধ তার দৈর্ঘ্যের সমানুপাতিক। নিস্পন্দ বিন্দু বাঁ প্রান্ত থেকে l cm দূরে হলে</p>
+<div class="eq">\[\frac XR=\frac{l}{100-l}\qquad\Rightarrow\qquad X=R\,\frac{l}{100-l}\]</div>
+<p>ওপরের ল্যাবে "মিটার ব্রিজ" চেপে জকি সরাও এবং নিস্পন্দ বিন্দু খুঁজে অজানা রোধ বের কর। X ও R অদলবদল করে আবার মাপলে প্রান্ত-ত্রুটি (end error) অনেকটা কাটে; নিস্পন্দ বিন্দু মাঝামাঝি (40–60 cm) রাখলে ভুল কম।</p>
+<details class="ex"><summary><span class="q">মিটার ব্রিজের ডান ফাঁকে 4 Ω রোধ রাখলে বাঁ প্রান্ত থেকে 40 cm এ নিস্পন্দ বিন্দু পাওয়া গেল। অজানা রোধ কত? রোধ দুটি অদলবদল করলে নিস্পন্দ বিন্দু কোথায় হবে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(X=4\times\dfrac{40}{60}=2.67\) Ω</li><li>অদলবদলে বাঁ ফাঁকে 4 Ω, তাই \(l'=100-40=60\) cm</li></ol></div>
+<span class="ans">2.67 Ω, 60 cm</span></div></details>
+</section>
+
+<section class="chap" id="potentiometer" data-title="পোটেনশিওমিটার" data-n="৩.৯">
+<div class="sec-head"><span class="num">৩.৯</span><h2>পোটেনশিওমিটার<span class="en">Potentiometer</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>সাধারণ ভোল্টমিটার নিজে একটু প্রবাহ টানে, তাই কোষের তড়িচ্চালক শক্তি ঠিকঠাক মাপতে পারে না। পোটেনশিওমিটার নিস্পন্দ পদ্ধতিতে মাপে: সাম্যাবস্থায় পরীক্ষাধীন কোষ থেকে কোনো প্রবাহই আসে না।</p>
+<p>একটি চালক কোষ (driver cell) লম্বা সুষম তারে স্থির প্রবাহ পাঠায়, ফলে তার বরাবর বিভব সুষমভাবে পড়ে। একক দৈর্ঘ্যে বিভব পতনই <b>বিভব নতি</b> k (V m⁻¹):</p>
+<div class="eq">\[k=\frac{V_{\text{wire}}}{L},\qquad E=kl\]</div>
+<ul>
+  <li><b>দুটি কোষের তড়িচ্চালক শক্তির তুলনা:</b> \(\dfrac{E_1}{E_2}=\dfrac{l_1}{l_2}\)</li>
+  <li><b>কোষের অভ্যন্তরীণ রোধ:</b> কোষ খোলা অবস্থায় সাম্য দৈর্ঘ্য \(l_1\), কোষের সাথে R সমান্তরালে জুড়লে \(l_2\): \(r=R\dfrac{l_1-l_2}{l_2}\)</li>
+</ul>
+<p class="small">শর্ত: চালক কোষের তড়িচ্চালক শক্তি পরীক্ষাধীন কোষের চেয়ে বেশি হতে হবে, নইলে তারে সাম্য বিন্দু মিলবে না। তার যত লম্বা, k তত কম, সূক্ষ্মতা তত বেশি।</p>
+<details class="ex"><summary><span class="q">1.5 V কোষের সাম্য দৈর্ঘ্য 60 cm, অন্য একটি কোষের 40 cm। দ্বিতীয় কোষের তড়িচ্চালক শক্তি কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(E_2=E_1\dfrac{l_2}{l_1}=1.5\times\dfrac{40}{60}=1.0\) V</li></ol></div>
+<span class="ans">1.0 V</span></div></details>
+<details class="ex"><summary><span class="q">একটি কোষের সাম্য দৈর্ঘ্য খোলা অবস্থায় 75 cm, আর 8 Ω রোধ সমান্তরালে জুড়লে 60 cm। অভ্যন্তরীণ রোধ কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(r=8\times\dfrac{75-60}{60}=2\) Ω</li></ol></div>
+<span class="ans">2 Ω</span></div></details>
+</section>
+
+<section class="chap" id="power" data-title="তড়িৎ শক্তি ও ক্ষমতা" data-n="৩.১০">
+<div class="sec-head"><span class="num">৩.১০</span><h2>তড়িৎ শক্তি ও ক্ষমতা<span class="en">Electrical energy and power</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>V বিভব পার্থক্যে Q আধান সরাতে কাজ \(W=VQ=VIt\)। রোধে এই শক্তি তাপ হয়ে যায় (জুলের তাপীয় ক্রিয়া):</p>
+<div class="eq">\[W=VIt=I^2Rt=\frac{V^2}{R}t,\qquad P=\frac Wt=VI=I^2R=\frac{V^2}R\]</div>
+<div class="def"><b>জুলের সূত্র:</b> রোধে উৎপন্ন তাপ \(H=I^2Rt\) জুল, প্রবাহের বর্গ, রোধ ও সময়ের সমানুপাতিক। ক্যালরিতে \(H=I^2Rt/J\), যেখানে \(J=4.2\) J/cal।</div>
+<ul>
+  <li><b>বাণিজ্যিক একক:</b> 1 কিলোওয়াট-ঘণ্টা (kWh, "ইউনিট") = 1000 W × 3600 s = 3.6 × 10⁶ J। বিদ্যুৎ বিল এই এককে হয়।</li>
+  <li><b>নির্ধারিত মান (rating):</b> "220 V, 60 W" বাতির রোধ \(R=V^2/P\) প্রায় স্থির ধরে অন্য বিভবে ক্ষমতা \(P'=V'^2/R\)।</li>
+  <li><b>সর্বোচ্চ ক্ষমতা উপপাদ্য:</b> বাইরের রোধ R অভ্যন্তরীণ রোধ r এর সমান হলে R-এ ক্ষমতা সর্বোচ্চ, \(P_{\max}=E^2/4r\); তখন দক্ষতা মাত্র 50%। হিরো ল্যাবে শ্রেণি মোডে মোট R বদলে দেখো।</li>
+  <li><b>দক্ষতা:</b> \(\eta=\dfrac{\text{বাইরের ক্ষমতা}}{\text{মোট ক্ষমতা}}=\dfrac VE=\dfrac{R}{R+r}\)</li>
+</ul>
+<details class="ex"><summary><span class="q">একটি 100 W বাতি প্রতিদিন 5 ঘণ্টা জ্বলে। 30 দিনে কত ইউনিট খরচ হয়? প্রতি ইউনিট প্রায় ৳8 ধরলে বিল কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(W=\dfrac{100\times5\times30}{1000}=15\) kWh</li><li>বিল \(\approx15\times8=120\) টাকা</li></ol></div>
+<span class="ans">15 ইউনিট, প্রায় ৳120</span></div></details>
+<details class="ex"><summary><span class="q">"220 V, 60 W" একটি বাতি 110 V এ চালালে ক্ষমতা কত হবে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(R=\dfrac{220^2}{60}=806.67\) Ω</li><li>\(P'=\dfrac{110^2}{806.67}=15\) W (বিভব অর্ধেক, ক্ষমতা এক-চতুর্থাংশ)</li></ol></div>
+<span class="ans">15 W</span></div></details>
+<details class="ex"><summary><span class="q">10 Ω রোধে 2 A প্রবাহ 1 মিনিট চললে কত তাপ উৎপন্ন হয়?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(H=I^2Rt=4\times10\times60=2400\) J</li><li>\(=2400/4.2=571.4\) cal</li></ol></div>
+<span class="ans">2400 J ≈ 571.4 cal</span></div></details>
+<details class="ex"><summary><span class="q">12 V ও 2 Ω অভ্যন্তরীণ রোধের ব্যাটারি থেকে বাইরের রোধে সর্বোচ্চ কত ক্ষমতা পাওয়া সম্ভব?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>R = r = 2 Ω হলে, \(P_{\max}=\dfrac{12^2}{4\times2}=18\) W</li></ol></div>
+<span class="ans">18 W (R = 2 Ω এ)</span></div></details>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বোর্ড-ধাঁচের প্রশ্ন। আগে নিজে চেষ্টা কর, তারপর সমাধান খুলে মিলিয়ে নাও।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> 12 V তড়িচ্চালক শক্তি ও 1 Ω অভ্যন্তরীণ রোধের একটি ব্যাটারির সাথে 2 Ω রোধ শ্রেণিতে এবং তার পরে 3 Ω ও 6 Ω রোধ পরস্পর সমান্তরালে যুক্ত। (গ) ব্যাটারি থেকে মোট প্রবাহ ও প্রান্তীয় বিভব পার্থক্য নির্ণয় কর। (ঘ) তিনটি রোধকেই শ্রেণিতে সাজালে বাইরের বর্তনীতে ক্ষমতা বাড়বে না কমবে? গাণিতিকভাবে বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(3\parallel6=2\) Ω, বাইরের রোধ \(=2+2=4\) Ω</li><li>\(I=\dfrac{12}{4+1}=2.4\) A</li><li>\(V=E-Ir=12-2.4=9.6\) V</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>প্রথম বিন্যাসে \(P=IV=2.4\times9.6=23.04\) W</li><li>শ্রেণিতে \(R=11\) Ω, \(I=12/12=1\) A, \(P=1^2\times11=11\) W</li><li>ক্ষমতা 23.04 W থেকে কমে 11 W হবে। কারণ 4 Ω রোধ r = 1 Ω এর বেশি কাছে, তাই সর্বোচ্চ ক্ষমতা উপপাদ্য অনুযায়ী প্রথম বিন্যাসেই বেশি ক্ষমতা পাওয়া যায়।</li></ol></div>
+<span class="ans">(গ) 2.4 A, 9.6 V (ঘ) কমবে: 23.04 W থেকে 11 W</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> একটি হুইটস্টোন ব্রিজে P = 5 Ω, Q = 10 Ω, R = 8 Ω, S = 12 Ω। A ও C বিন্দুতে 2 V এর একটি আদর্শ কোষ এবং B ও D বিন্দুতে 50 Ω রোধের গ্যালভানোমিটার যুক্ত। (গ) গ্যালভানোমিটার খুলে নিলে B ও D বিন্দুর বিভব পার্থক্য নির্ণয় কর। (ঘ) S এর সাথে সমান্তরালে একটি রোধ জুড়ে ব্রিজটিকে সাম্যাবস্থায় আনা সম্ভব কি? যুক্তি দাও।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>C বিন্দুর বিভব শূন্য ধরো। G না থাকলে P–Q একটি বিভব বিভাজক, R–S আরেকটি।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(V_B=2\times\dfrac{10}{15}=1.333\) V</li><li>\(V_D=2\times\dfrac{12}{20}=1.2\) V</li><li>\(V_B-V_D=0.133\) V (গ্যালভানোমিটার জুড়লে প্রবাহ প্রায় 2.29 mA, B থেকে D)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>সাম্যাবস্থায় দরকার \(S'=\dfrac{QR}{P}=\dfrac{10\times8}{5}=16\) Ω</li><li>সমান্তরালে রোধ জুড়লে তুল্য রোধ 12 Ω এর চেয়েও কমে, তাই কখনো 16 Ω হবে না</li><li>সম্ভব নয়। বরং S এর সাথে শ্রেণিতে 4 Ω জুড়লে ব্রিজ সাম্যাবস্থায় আসবে।</li></ol></div>
+<span class="ans">(গ) 0.133 V (ঘ) সম্ভব নয়; শ্রেণিতে 4 Ω লাগবে</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> 50 cm লম্বা ও 0.4 mm ব্যাসের একটি তার মিটার ব্রিজের বাঁ ফাঁকে এবং ডান ফাঁকে 3 Ω রোধ রাখা হলো। বাঁ প্রান্ত থেকে 40 cm এ নিস্পন্দ বিন্দু পাওয়া গেল। (গ) তারটির রোধ নির্ণয় কর। (ঘ) তারটি কনস্ট্যান্টান (ρ ≈ 4.9 × 10⁻⁷ Ω m) না নাইক্রোম (ρ ≈ 1.1 × 10⁻⁶ Ω m) দিয়ে তৈরি? গাণিতিকভাবে যাচাই কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(X=3\times\dfrac{40}{60}=2\) Ω</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(A=\pi(0.2\times10^{-3})^2=1.257\times10^{-7}\) m²</li><li>\(\rho=\dfrac{RA}{L}=\dfrac{2\times1.257\times10^{-7}}{0.5}=5.03\times10^{-7}\) Ω m</li><li>মানটি কনস্ট্যান্টানের কাছাকাছি, নাইক্রোমের প্রায় অর্ধেক। তাই তারটি কনস্ট্যান্টানের।</li></ol></div>
+<span class="ans">(গ) 2 Ω (ঘ) ρ ≈ 5.03 × 10⁻⁷ Ω m, কনস্ট্যান্টান</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> একটি বাসায় 220 V সরবরাহে প্রতিদিন একটি 1000 W ইস্ত্রি 1 ঘণ্টা, তিনটি 75 W পাখা 8 ঘণ্টা এবং পাঁচটি 10 W LED বাতি 6 ঘণ্টা চলে। (গ) ইস্ত্রির মধ্য দিয়ে প্রবাহ ও এর রোধ নির্ণয় কর। (ঘ) পরিবারটি মাসে (30 দিন) 100 ইউনিটের মধ্যে বিদ্যুৎ খরচ রাখতে চায়। এটি সম্ভব কি? বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(I=P/V=1000/220=4.55\) A</li><li>\(R=V^2/P=48400/1000=48.4\) Ω</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>ইস্ত্রি: \(1000\times1\times30/1000=30\) kWh</li><li>পাখা: \(3\times75\times8\times30/1000=54\) kWh</li><li>বাতি: \(5\times10\times6\times30/1000=9\) kWh</li><li>মোট 93 ইউনিট, যা 100 এর কম। তাই সম্ভব; পাখাই সবচেয়ে বেশি খরচ করে, তাই সাশ্রয় করতে হলে পাখার সময় কমানো সবচেয়ে কার্যকর।</li></ol></div>
+<span class="ans">(গ) 4.55 A, 48.4 Ω (ঘ) সম্ভব, মাসে 93 ইউনিট</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৫.</b> একটি বর্তনীতে 12 V কোষ (শাখার মোট রোধ 2 Ω) ও 6 V কোষ (শাখার মোট রোধ 3 Ω) উভয়ের + প্রান্ত একই সংযোগ বিন্দুতে যুক্ত, আর ঐ বিন্দু থেকে 6 Ω রোধ হয়ে দুই কোষের − প্রান্তে ফেরে। (গ) 6 Ω রোধে প্রবাহ নির্ণয় কর। (ঘ) "দুটি কোষই বর্তনীতে শক্তি সরবরাহ করছে।" উক্তিটি যাচাই কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>সংযোগ বিন্দুর বিভব V: \(\dfrac{12-V}{2}+\dfrac{6-V}{3}=\dfrac V6\)</li><li>6 দিয়ে গুণ করে: \(36-3V+12-2V=V\Rightarrow V=8\) V</li><li>\(I_3=8/6=1.33\) A</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(I_1=(12-8)/2=2\) A, \(I_2=(6-8)/3=-0.67\) A</li><li>\(I_2\) ঋণাত্মক, অর্থাৎ 6 V কোষে প্রবাহ + প্রান্ত দিয়ে ঢুকছে: কোষটি চার্জ হচ্ছে, শক্তি নিচ্ছে</li><li>জংশন যাচাই: \(2-0.67=1.33\) ✓। তাই উক্তিটি সঠিক নয়; শুধু 12 V কোষ শক্তি সরবরাহ করছে।</li></ol></div>
+<span class="ans">(গ) 1.33 A (ঘ) সঠিক নয়, 6 V কোষটি 0.67 A এ চার্জ হচ্ছে</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">তড়িৎ প্রবাহ</div><div class="eq">\(I=Q/t\)</div><div class="fw">আধান ও সময় থেকে প্রবাহ</div></div>
+<div class="fitem"><div class="fn">তাড়ন বেগ</div><div class="eq">\(I=nAev_d\)</div><div class="fw">ইলেকট্রনের গড় সরণ বেগ; প্রবাহ ঘনত্ব \(J=I/A\)</div></div>
+<div class="fitem"><div class="fn">ওহমের সূত্র</div><div class="eq">\(V=IR\)</div><div class="fw">স্থির তাপমাত্রায় ধাতব পরিবাহী</div></div>
+<div class="fitem"><div class="fn">আপেক্ষিক রোধ</div><div class="eq">\(R=\rho L/A\)</div><div class="fw">তারের মাপ থেকে রোধ; পরিবাহকত্ব \(\sigma=1/\rho\)</div></div>
+<div class="fitem"><div class="fn">রোধের উষ্ণতা সহগ</div><div class="eq">\(R_t=R_0(1+\alpha t)\)</div><div class="fw">\(\alpha=\dfrac{R_2-R_1}{R_1t_2-R_2t_1}\)</div></div>
+<div class="fitem"><div class="fn">শ্রেণি সমবায়</div><div class="eq">\(R_s=R_1+R_2+\dots\)</div><div class="fw">একই প্রবাহ, বিভব ভাগ হয়</div></div>
+<div class="fitem"><div class="fn">সমান্তরাল সমবায়</div><div class="eq">\(1/R_p=1/R_1+1/R_2+\dots\)</div><div class="fw">একই বিভব, প্রবাহ ভাগ হয়</div></div>
+<div class="fitem"><div class="fn">অভ্যন্তরীণ রোধসহ প্রবাহ</div><div class="eq">\(I=E/(R+r),\ V=E-Ir\)</div><div class="fw">প্রান্তীয় বিভব ও হারানো বিভব</div></div>
+<div class="fitem"><div class="fn">কোষের মিশ্র সমবায়</div><div class="eq">\(I=nE/(R+nr/m)\)</div><div class="fw">m সারি, প্রতিটিতে n কোষ</div></div>
+<div class="fitem"><div class="fn">কার্শফের সূত্র</div><div class="eq">\(\sum I=0,\ \sum E=\sum IR\)</div><div class="fw">জংশন ও লুপ সূত্র</div></div>
+<div class="fitem"><div class="fn">হুইটস্টোন ব্রিজ</div><div class="eq">\(P/Q=R/S\)</div><div class="fw">সাম্যাবস্থায় গ্যালভানোমিটারে প্রবাহ শূন্য</div></div>
+<div class="fitem"><div class="fn">মিটার ব্রিজ</div><div class="eq">\(X=R\,l/(100-l)\)</div><div class="fw">l = নিস্পন্দ বিন্দুর দূরত্ব (cm)</div></div>
+<div class="fitem"><div class="fn">পোটেনশিওমিটার</div><div class="eq">\(E_1/E_2=l_1/l_2,\ r=R(l_1-l_2)/l_2\)</div><div class="fw">তড়িচ্চালক শক্তির তুলনা ও অভ্যন্তরীণ রোধ</div></div>
+<div class="fitem"><div class="fn">তড়িৎ ক্ষমতা</div><div class="eq">\(P=VI=I^2R=V^2/R\)</div><div class="fw">শক্তি \(W=Pt\), 1 kWh = 3.6 × 10⁶ J</div></div>
+<div class="fitem"><div class="fn">জুলের তাপ</div><div class="eq">\(H=I^2Rt\)</div><div class="fw">ক্যালরিতে 4.2 দিয়ে ভাগ</div></div>
+<div class="fitem"><div class="fn">সর্বোচ্চ ক্ষমতা</div><div class="eq">\(P_{\max}=E^2/4r\)</div><div class="fw">যখন R = r, দক্ষতা 50%</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল আর কেন, তা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/physics/2nd-paper/">← সব অধ্যায়: পদার্থবিজ্ঞান দ্বিতীয় পত্র</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/circuits.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, p, el, text, readout, work, bindRange } = Scholar;
+  const C = Circuits;
+  const f = (n, d = 2) => (n === null || n === undefined || !Number.isFinite(n) ? '—' : fmt(n, d));
+
+  /* ---------- zig-zag resistor between x-24 and x+24 at height y ---------- */
+  function zig(svg, cx, cy, glow) {
+    if (glow > 0.01) el('circle', { cx, cy, r: 22, style: 'fill:var(--r);opacity:' + Math.min(0.55, glow).toFixed(2) }, svg);
+    let d = 'M' + (cx - 24) + ',' + cy;
+    for (let i = 0; i < 6; i++) d += 'L' + (cx - 20 + i * 8) + ',' + (cy + (i % 2 ? 7 : -7));
+    d += 'L' + (cx + 24) + ',' + cy;
+    el('rect', { x: cx - 25, y: cy - 9, width: 50, height: 18, style: 'fill:var(--paper)' }, svg);
+    el('path', { d, fill: 'none', style: 'stroke:var(--ink)', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, svg);
+  }
+
+  /* ---------- circuit builder (hero) ---------- */
+  const cbSvg = $('#cbSvg');
+  let mode = 'series', open = false;
+  let flows = [];
+  function cbDraw() {
+    const E = +$('#cbE').value, r = +$('#cbr').value;
+    const R = [+$('#cbR1').value, +$('#cbR2').value, +$('#cbR3').value];
+    const c = C.circuit({ E, r, R, mode, open });
+    cbSvg.innerHTML = '';
+    flows = [];
+    const maxP = c && c.parts ? Math.max(1, ...c.parts.map(q => q.P || 0)) : 1;
+    const wire = (d, I) => {
+      el('path', { d, fill: 'none', style: 'stroke:var(--ink)', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, cbSvg);
+      const fl = el('path', { d, fill: 'none', style: 'stroke:var(' + (c.ideal ? '--r' : '--a') + ')', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-dasharray': '1 13' }, cbSvg);
+      const sp = c.ideal ? 160 : I > 1e-9 ? Math.min(150, 45 * Math.sqrt(I)) : 0;
+      if (sp === 0) fl.style.opacity = 0;
+      flows.push({ fl, sp, off: 0 });
+    };
+    const lab = (x, y, s, col) => text(cbSvg, x, y, s, col || '--ink', { 'font-size': 12, 'text-anchor': 'middle' });
+    const I = c.I, P = c.parts;
+    const glow = i => (P[i].P ? P[i].P / maxP * 0.5 : 0);
+    let spots;
+    if (mode === 'series') {
+      wire('M40,140 L40,50 L380,50 L380,250 L230,250', I);
+      wire('M190,250 L40,250 L40,160', I);
+      spots = [[130, 50], [210, 50], [290, 50]];
+    } else if (mode === 'parallel') {
+      wire('M40,140 L40,50 L130,50', I);
+      wire('M130,50 L330,50', P[0].I);
+      wire('M130,50 L130,110 L330,110 L330,50', P[1].I);
+      wire('M130,110 L130,170 L330,170 L330,110', P[2].I);
+      wire('M330,50 L380,50 L380,250 L230,250', I);
+      wire('M190,250 L40,250 L40,160', I);
+      spots = [[230, 50], [230, 110], [230, 170]];
+    } else {
+      wire('M40,140 L40,50 L170,50', I);
+      wire('M170,50 L330,50', P[1].I);
+      wire('M170,50 L170,130 L330,130 L330,50', P[2].I);
+      wire('M330,50 L380,50 L380,250 L230,250', I);
+      wire('M190,250 L40,250 L40,160', I);
+      spots = [[100, 50], [250, 50], [250, 130]];
+    }
+    spots.forEach(([x, y], i) => {
+      zig(cbSvg, x, y, open || c.ideal ? 0 : glow(i));
+      lab(x, y - 14, 'R' + '₁₂₃'[i] + ' = ' + fmt(R[i], 0) + ' Ω');
+      lab(x, y + 24, open || c.ideal ? '' : f(P[i].I) + ' A', '--a');
+    });
+    // battery: long plate (+) on top
+    el('rect', { x: 22, y: 138, width: 36, height: 24, style: 'fill:var(--paper)' }, cbSvg);
+    el('line', { x1: 24, y1: 142, x2: 56, y2: 142, style: 'stroke:var(--ink)', 'stroke-width': 3 }, cbSvg);
+    el('line', { x1: 32, y1: 156, x2: 48, y2: 156, style: 'stroke:var(--ink)', 'stroke-width': 5 }, cbSvg);
+    el('line', { x1: 40, y1: 142, x2: 40, y2: 140, style: 'stroke:var(--ink)' }, cbSvg);
+    text(cbSvg, 60, 137, '+', '--ink', { 'font-size': 14 });
+    text(cbSvg, 60, 172, 'E = ' + fmt(E, 1) + ' V', '--a', { 'font-size': 12 });
+    text(cbSvg, 60, 187, 'r = ' + fmt(r, 1) + ' Ω', '--r', { 'font-size': 12 });
+    // switch on the bottom wire
+    el('circle', { cx: 190, cy: 250, r: 3.5, style: 'fill:var(--ink)' }, cbSvg);
+    el('circle', { cx: 230, cy: 250, r: 3.5, style: 'fill:var(--ink)' }, cbSvg);
+    if (open) el('line', { x1: 190, y1: 250, x2: 224, y2: 228, style: 'stroke:var(--ink)', 'stroke-width': 2.4 }, cbSvg);
+    else el('line', { x1: 190, y1: 250, x2: 230, y2: 250, style: 'stroke:var(--ink)', 'stroke-width': 2.4 }, cbSvg);
+    lab(210, 272, open ? 'সুইচ খোলা' : 'সুইচ বন্ধ', '--muted');
+    // status
+    let status = open ? 'খোলা বর্তনী: I = 0, V = E' : c.ideal ? 'আদর্শ শর্ট সার্কিট! প্রবাহের সসীম মান নেই' : c.short ? 'শর্ট সার্কিট: I = E/r' : '';
+    if (status) text(cbSvg, 210, 290, status, c.ideal || c.short ? '--r' : '--muted', { 'font-size': 12, 'text-anchor': 'middle' });
+
+    readout($('#cbOut'), [
+      ['বাইরের তুল্য রোধ R', f(c.Rext) + ' Ω'],
+      ['মোট প্রবাহ I', f(c.I, 3) + ' A'],
+      ['প্রান্তীয় বিভব V', f(c.V) + ' V'],
+      ['হারানো বিভব Ir', f(c.lost) + ' V'],
+      ['কোষের মোট ক্ষমতা EI', f(c.Ptotal) + ' W'],
+      ['বাইরের ক্ষমতা', f(c.Pext) + ' W'],
+      ['দক্ষতা V/E', c.eta === null ? '—' : fmt(c.eta * 100, 1) + '%']
+    ]);
+    $('#cbTab').innerHTML = '<tr><th>রোধ</th><th>R (Ω)</th><th>I (A)</th><th>V (V)</th><th>P (W)</th></tr>' +
+      P.map((q, i) => '<tr><td>R' + '₁₂₃'[i] + '</td><td>' + fmt(q.R, 0) + '</td><td>' + f(q.I, 3) + '</td><td>' + f(q.V) + '</td><td>' + f(q.P) + '</td></tr>').join('');
+
+    const eq = mode === 'series' ? 'R₁ + R₂ + R₃ = ' + R.map(x => fmt(x, 0)).join(' + ')
+      : mode === 'parallel' ? '1/R = Σ 1/Rᵢ (কোনো R = 0 হলে শর্ট)'
+      : 'R₁ + R₂R₃/(R₂ + R₃) = ' + fmt(R[0], 0) + ' + ' + f(C.parallel([R[1], R[2]])) ;
+    const steps = [['বাইরের তুল্য রোধ', eq + ' = ' + f(c.Rext) + ' Ω']];
+    if (open) steps.push(['সুইচ খোলা, বর্তনী সম্পূর্ণ নয়', 'I = 0, তাই Ir = 0 এবং V = E = ' + fmt(E) + ' V']);
+    else if (c.ideal) steps.push(['R + r = 0', 'I = E/(R + r) = ' + fmt(E) + '/0: কোনো সসীম মান নেই। বাস্তবে তারের রোধ বা ফিউজ প্রবাহ থামায়। r বাড়াও।']);
+    else {
+      steps.push(['মোট প্রবাহ', 'I = E/(R + r) = ' + fmt(E) + '/(' + f(c.Rext) + ' + ' + fmt(r) + ') = ' + f(c.I, 3) + ' A']);
+      steps.push(['প্রান্তীয় বিভব', 'V = E − Ir = ' + fmt(E) + ' − ' + f(c.I, 3) + ' × ' + fmt(r) + ' = ' + f(c.V) + ' V']);
+      if (mode === 'parallel') steps.push(['প্রতিটি শাখায় একই V, প্রবাহ I = V/R', P.map((q, i) => 'I' + '₁₂₃'[i] + ' = ' + f(q.I, 3)).join(', ') + ' A']);
+      if (mode === 'mixed') steps.push(['R₁ এ পুরো I; R₂ ও R₃ এ একই বিভব ' + f(P[1].V) + ' V', 'I₂ = ' + f(P[1].I, 3) + ' A, I₃ = ' + f(P[2].I, 3) + ' A (যোগফল = I)']);
+      steps.push(['শক্তির হিসাব', 'EI = ' + f(c.Ptotal) + ' W = I²r (' + f(c.Pint) + ') + বাইরের ' + f(c.Pext) + ' W']);
+    }
+    work($('#cbWork'), steps);
+    if (Scholar.typeset) Scholar.typeset([$('#cbWork')]);
+  }
+  ['cbE', 'cbr', 'cbR1', 'cbR2', 'cbR3'].forEach(id => bindRange(id, id === 'cbE' ? ' V' : ' Ω', cbDraw).upd());
+  $$('#cb [data-mode]').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.mode;
+    $$('#cb [data-mode]').forEach(x => x.classList.toggle('on', x === b));
+    cbDraw();
+  }));
+  $('#cbSw').addEventListener('click', () => { open = !open; $('#cbSw').textContent = open ? 'সুইচ বন্ধ কর' : 'সুইচ খোলো'; cbDraw(); });
+  $('#cbShort').addEventListener('click', () => {
+    ['cbR1', 'cbR2', 'cbR3'].forEach(id => { $('#' + id).value = 0; $('#' + id + 'o').textContent = '0 Ω'; });
+    cbDraw();
+  });
+  const flowLoop = Scholar.loop(dt => {
+    for (const q of flows) { q.off -= q.sp * dt; q.fl.setAttribute('stroke-dashoffset', q.off.toFixed(1)); }
+  });
+  flowLoop.start();
+
+  /* ---------- resistance vs temperature ---------- */
+  let alpha = 0.0039;
+  function rtDraw() {
+    const R0 = +$('#rtR0').value, t = +$('#rtT').value;
+    const Rt = C.rAtTemp(R0, alpha, t);
+    const top = Math.max(R0 * (1 + Math.max(alpha, 0) * 300), R0) * 1.1;
+    Scholar.plot($('#rtSvg'), {
+      x: [0, 300], y: [0, top], xl: 't (°C)', yl: 'R (Ω)',
+      series: [{ f: x => C.rAtTemp(R0, alpha, x), color: '--a' }],
+      dots: [{ x: t, y: Rt, color: '--r', label: f(Rt) + ' Ω' }]
+    });
+    readout($('#rtOut'), [
+      ['α', fmt(alpha * 1000, 2) + ' × 10⁻³ °C⁻¹'],
+      ['Rₜ = R₀(1 + αt)', fmt(R0, 0) + '(1 + ' + p(alpha, 4) + ' × ' + fmt(t, 0) + ') = ' + f(Rt) + ' Ω'],
+      ['পরিবর্তন', f(Rt - R0) + ' Ω']
+    ]);
+  }
+  bindRange('rtR0', ' Ω', rtDraw).upd();
+  bindRange('rtT', ' °C', rtDraw).upd();
+  $$('#rtMat .b').forEach(b => b.addEventListener('click', () => {
+    alpha = +b.dataset.a;
+    $$('#rtMat .b').forEach(x => x.classList.toggle('on', x === b));
+    rtDraw();
+  }));
+
+  /* ---------- Wheatstone / metre bridge ---------- */
+  const brSvg = $('#brSvg');
+  let bm = 'w', Xu = 2.5;
+  function needle(cx, cy, Ig) {
+    el('circle', { cx, cy, r: 26, style: 'fill:var(--paper);stroke:var(--ink)', 'stroke-width': 2 }, brSvg);
+    for (const a of [-60, -30, 0, 30, 60]) {
+      const rad = a * Math.PI / 180;
+      el('line', { x1: cx + 18 * Math.sin(rad), y1: cy - 18 * Math.cos(rad), x2: cx + 23 * Math.sin(rad), y2: cy - 23 * Math.cos(rad), style: 'stroke:var(--muted)' }, brSvg);
+    }
+    const a = 65 * Math.tanh((Ig || 0) * 1000 / 2) * Math.PI / 180;
+    const zero = Math.abs(Ig || 0) < 1e-4;
+    el('line', { x1: cx, y1: cy + 8, x2: cx + 20 * Math.sin(a), y2: cy + 8 - 26 * Math.cos(a), style: 'stroke:var(' + (zero ? '--c' : '--r') + ')', 'stroke-width': 2.6, 'stroke-linecap': 'round' }, brSvg);
+    text(brSvg, cx, cy + 20, 'G', '--ink', { 'font-size': 12, 'text-anchor': 'middle' });
+  }
+  const line = (x1, y1, x2, y2, w) => el('line', { x1, y1, x2, y2, style: 'stroke:var(--ink)', 'stroke-width': w || 2.2 }, brSvg);
+  function cell(cx, cy) {
+    el('rect', { x: cx - 10, y: cy - 14, width: 20, height: 28, style: 'fill:var(--paper)' }, brSvg);
+    line(cx - 6, cy - 14, cx - 6, cy + 14, 3); line(cx + 6, cy - 8, cx + 6, cy + 8, 5);
+    text(brSvg, cx, cy + 28, 'E = 2 V', '--a', { 'font-size': 11, 'text-anchor': 'middle' });
+  }
+  function brDraw() {
+    brSvg.innerHTML = '';
+    let res, steps, rows;
+    if (bm === 'w') {
+      const P = +$('#brP').value, Q = +$('#brQ').value, R = +$('#brR').value, S = +$('#brS').value;
+      res = C.wheatstone(P, Q, R, S);
+      const A = [50, 150], B = [200, 50], Cc = [350, 150], D = [200, 250];
+      line(...A, ...B); line(...B, ...Cc); line(...A, ...D); line(...D, ...Cc);
+      line(200, 50, 200, 124); line(200, 176, 200, 250);
+      line(50, 150, 50, 288); line(50, 288, 350, 288); line(350, 288, 350, 150);
+      cell(200, 288);
+      [[A, B, 'P', P], [B, Cc, 'Q', Q], [A, D, 'R', R], [D, Cc, 'S', S]].forEach(([u, v, n, val]) => {
+        const mx = (u[0] + v[0]) / 2, my = (u[1] + v[1]) / 2;
+        el('circle', { cx: mx, cy: my, r: 17, style: 'fill:var(--paper);stroke:var(--b)', 'stroke-width': 2 }, brSvg);
+        text(brSvg, mx, my + 4, n, '--b', { 'font-size': 13, 'text-anchor': 'middle' });
+        text(brSvg, mx + (mx < 200 ? -22 : 22), my + (my < 150 ? -12 : 22), fmt(val, 0) + ' Ω', '--ink', { 'font-size': 12, 'text-anchor': mx < 200 ? 'end' : 'start' });
+      });
+      [['A', A, -14, 4], ['B', B, 0, -8], ['C', Cc, 14, 4], ['D', D, 0, 18]].forEach(([n, q, dx, dy]) => text(brSvg, q[0] + dx, q[1] + dy, n, '--muted', { 'font-size': 12, 'text-anchor': 'middle' }));
+      if (res) needle(200, 150, res.Ig);
+      const need = C.bridgeUnknown(P, Q, R);
+      rows = [
+        ['অবস্থা', !res ? 'অবৈধ: P + Q বা R + S শূন্য' : res.balanced ? 'সাম্যাবস্থা ✓' : 'সাম্য নেই'],
+        ['V_B − V_D', res ? f(res.Vth, 4) + ' V' : '—'],
+        ['গ্যালভানোমিটার প্রবাহ', res ? f(res.Ig * 1000, 3) + ' mA' : '—'],
+        ['সাম্যের জন্য S = QR/P', need === null ? '— (P = 0)' : f(need) + ' Ω']
+      ];
+      steps = res ? [
+        ['B বিন্দুর বিভব (C = 0 ধরে)', 'V_B = E·Q/(P + Q) = 2 × ' + fmt(Q, 0) + '/' + fmt(P + Q, 0) + ' = ' + f(2 * Q / (P + Q), 4) + ' V'],
+        ['D বিন্দুর বিভব', 'V_D = E·S/(R + S) = 2 × ' + fmt(S, 0) + '/' + fmt(R + S, 0) + ' = ' + f(2 * S / (R + S), 4) + ' V'],
+        ['গ্যালভানোমিটারে প্রবাহ', 'I_g = (V_B − V_D)/(R_th + G) = ' + f(res.Vth, 4) + '/(' + f(res.Rth) + ' + 50) = ' + f(res.Ig * 1000, 3) + ' mA'],
+        ['সাম্যের শর্ত P/Q = R/S', 'PS = ' + fmt(P * S, 0) + ', QR = ' + fmt(Q * R, 0) + (res.balanced ? ' : সমান, তাই I_g = 0' : ' : অসমান')]
+      ] : [['P + Q এবং R + S দুটোই শূন্যের বেশি হতে হবে', 'নইলে কোষ শর্ট হয়ে যায়; একটি রোধ বাড়াও']];
+    } else {
+      const R = +$('#brK').value, l = +$('#brL').value;
+      res = C.metreBridge(Xu, R, l);
+      const xw = v => 40 + v * 3.2;
+      line(40, 60, 40, 200, 4); line(360, 60, 360, 200, 4); line(40, 60, 360, 60, 4);
+      zig(brSvg, 120, 60, 0); zig(brSvg, 280, 60, 0);
+      text(brSvg, 120, 40, 'X = ?', '--r', { 'font-size': 13, 'text-anchor': 'middle' });
+      text(brSvg, 280, 40, 'R = ' + fmt(R, 0) + ' Ω', '--b', { 'font-size': 13, 'text-anchor': 'middle' });
+      el('line', { x1: 40, y1: 200, x2: 360, y2: 200, style: 'stroke:var(--c)', 'stroke-width': 3 }, brSvg);
+      for (let v = 0; v <= 100; v += 10) {
+        line(xw(v), 200, xw(v), v % 50 ? 206 : 210, 1);
+        if (v % 20 === 0) text(brSvg, xw(v), 224, bn(v), '--muted', { 'font-size': 10, 'text-anchor': 'middle' });
+      }
+      line(200, 60, 200, 92); needle(200, 118, res.Ig);
+      line(200, 144, xw(l), 196, 1.6);
+      el('path', { d: 'M' + xw(l) + ',198 l-5,-10 h10 z', style: 'fill:var(--a)' }, brSvg);
+      text(brSvg, xw(l), 186 - 4, 'l = ' + fmt(l, 1), '--a', { 'font-size': 11, 'text-anchor': l > 50 ? 'end' : 'start' });
+      line(40, 200, 40, 270); line(40, 270, 360, 270); line(360, 270, 360, 200);
+      cell(200, 270);
+      const lb = C.balancePoint(Xu, R);
+      const near0 = Math.abs(l - lb) <= 0.25;
+      const est = C.metreX(R, l);
+      rows = [
+        ['জকি', 'l = ' + fmt(l, 1) + ' cm'],
+        ['গ্যালভানোমিটার প্রবাহ', f(res.Ig * 1000, 3) + ' mA'],
+        ['অবস্থা', near0 ? 'নিস্পন্দ বিন্দু পাওয়া গেছে ✓' : res.Ig > 0 ? 'কাঁটা ডানে: জকি ডানে সরাও' : 'কাঁটা বামে: জকি বামে সরাও'],
+        ['এই l ধরে X', est === null ? '— (l = 0 বা 100)' : f(est, 3) + ' Ω']
+      ];
+      steps = [
+        ['বাঁ ও ডান তারের অংশের রোধ (তার সুষম)', 'R_l ∝ l = ' + fmt(l, 1) + ' cm, R_(100−l) ∝ ' + fmt(100 - l, 1) + ' cm'],
+        ['নিস্পন্দ বিন্দুতে', 'X/R = l/(100 − l) ⇒ X = R·l/(100 − l)'],
+        [near0 ? 'সাম্য পাওয়া গেছে, তাই' : 'এখনো সাম্য নয়; এই l বসালে', est === null ? 'l = 0 বা 100 হলে হর বা লব শূন্য, X পাওয়া যায় না' : 'X = ' + fmt(R, 0) + ' × ' + fmt(l, 1) + '/' + fmt(100 - l, 1) + ' = ' + f(est, 3) + ' Ω']
+      ];
+    }
+    readout($('#brOut'), rows);
+    work($('#brWork'), steps);
+  }
+  ['brP', 'brQ', 'brR', 'brS', 'brK'].forEach(id => bindRange(id, ' Ω', brDraw).upd());
+  bindRange('brL', ' cm', brDraw).upd();
+  $$('#brMode .b').forEach(b => b.addEventListener('click', () => {
+    bm = b.dataset.m;
+    $$('#brMode .b').forEach(x => x.classList.toggle('on', x === b));
+    $('#brW').hidden = bm !== 'w'; $('#brM').hidden = bm !== 'm';
+    brDraw();
+  }));
+  $$('#brX .b').forEach(b => b.addEventListener('click', () => {
+    Xu = +b.dataset.x;
+    $$('#brX .b').forEach(x => x.classList.toggle('on', x === b));
+    brDraw();
+  }));
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    [R`তড়িৎ প্রবাহের SI একক কোনটি?`, ['ভোল্ট', 'অ্যাম্পিয়ার', 'কুলম্ব', 'ওহম'], 1, R`\(I=Q/t\), তাই একক C s⁻¹ = অ্যাম্পিয়ার। কুলম্ব আধানের, ভোল্ট বিভবের, ওহম রোধের একক।`],
+    [R`একটি তারে 3 A প্রবাহ 20 s চললে কত আধান প্রবাহিত হয়?`, ['0.15 C', '6.67 C', '23 C', '60 C'], 3, R`\(Q=It=3\times20=60\) C।`],
+    [R`তারের প্রবাহ একই রেখে প্রস্থচ্ছেদের ক্ষেত্রফল দ্বিগুণ করলে তাড়ন বেগ কী হবে?`, ['দ্বিগুণ', 'অর্ধেক', 'চারগুণ', 'অপরিবর্তিত'], 1, R`\(v_d=I/(nAe)\): I, n, e স্থির থাকলে \(v_d\propto1/A\), তাই অর্ধেক।`],
+    [R`একটি তারকে টেনে দৈর্ঘ্য দ্বিগুণ করা হলো (আয়তন স্থির)। নতুন রোধ আগের কত গুণ?`, ['2 গুণ', '4 গুণ', '½ গুণ', 'অপরিবর্তিত'], 1, R`দৈর্ঘ্য 2 গুণ হলে প্রস্থচ্ছেদ ½ গুণ, তাই \(R=\rho L/A\) হয় \(2\times2=4\) গুণ।`],
+    [R`আপেক্ষিক রোধ কোনটির ওপর নির্ভর করে?`, ['তারের দৈর্ঘ্য', 'প্রস্থচ্ছেদের ক্ষেত্রফল', 'উপাদান ও তাপমাত্রা', 'প্রবাহের মান'], 2, R`ρ উপাদানের নিজস্ব ধর্ম; আকার বদলালে R বদলায় কিন্তু ρ বদলায় না। তাপমাত্রায় অবশ্য ρ বদলায়।`],
+    [R`তাপমাত্রা বাড়লে কার্বনের রোধ কী হয়?`, ['বাড়ে', 'কমে', 'অপরিবর্তিত', 'প্রথমে বাড়ে পরে কমে'], 1, R`কার্বন ও অর্ধপরিবাহীর রোধের উষ্ণতা সহগ ঋণাত্মক। তাপে বেশি আধান বাহক মুক্ত হয়, তাই রোধ কমে।`],
+    [R`মানক রোধ তৈরিতে ম্যাঙ্গানিন বা কনস্ট্যান্টান ব্যবহার করা হয় কারণ এদের`, ['রোধ খুব কম', 'রোধের উষ্ণতা সহগ প্রায় শূন্য', 'গলনাঙ্ক কম', 'আপেক্ষিক রোধ শূন্য'], 1, R`α প্রায় শূন্য বলে তাপমাত্রা বদলালেও রোধ প্রায় স্থির থাকে, তাই মাপজোকে নির্ভরযোগ্য।`],
+    [R`4 Ω এর তিনটি রোধ সমান্তরালে থাকলে তুল্য রোধ কত?`, ['12 Ω', '4 Ω', '1.33 Ω', '0.75 Ω'], 2, R`n টি সমান রোধ সমান্তরালে: \(R_p=R/n=4/3=1.33\) Ω।`],
+    [R`সমান্তরাল সমবায়ের প্রতিটি রোধে কোন রাশিটি একই থাকে?`, ['প্রবাহ', 'বিভব পার্থক্য', 'ক্ষমতা', 'রোধ'], 1, R`সব শাখা একই দুই বিন্দুতে যুক্ত, তাই প্রতিটির দুই প্রান্তে একই বিভব পার্থক্য। প্রবাহ রোধ অনুযায়ী ভাগ হয়।`],
+    [R`E = 6 V ও r = 1 Ω এর কোষ 2 Ω রোধে যুক্ত। প্রান্তীয় বিভব পার্থক্য কত?`, ['6 V', '4 V', '2 V', '3 V'], 1, R`\(I=6/(2+1)=2\) A, \(V=IR=2\times2=4\) V (অথবা \(E-Ir=6-2=4\) V)।`],
+    [R`কোষের দুই প্রান্ত সরাসরি মোটা তার দিয়ে যুক্ত করলে (R ≈ 0) প্রবাহ কত হয়?`, ['শূন্য', 'E/r', 'Er', 'অসীম, যেকোনো কোষে'], 1, R`\(I=E/(R+r)\) এ R = 0 বসালে \(I=E/r\)। অভ্যন্তরীণ রোধই প্রবাহকে সসীম রাখে; r খুব কম হলে প্রবাহ বিপজ্জনক রকম বড় হয়।`],
+    [R`কার্শফের প্রথম সূত্র কোন সংরক্ষণ নীতির ওপর প্রতিষ্ঠিত?`, ['শক্তি', 'ভরবেগ', 'আধান', 'ভর'], 2, R`জংশনে আধান জমে না বা সৃষ্টি হয় না, তাই ঢোকা প্রবাহ = বের হওয়া প্রবাহ। দ্বিতীয় সূত্র শক্তির সংরক্ষণ।`],
+    [R`হুইটস্টোন ব্রিজে P = 2 Ω, Q = 4 Ω, R = 6 Ω। সাম্যাবস্থায় S কত?`, ['3 Ω', '8 Ω', '12 Ω', '1.33 Ω'], 2, R`\(P/Q=R/S\Rightarrow S=QR/P=4\times6/2=12\) Ω।`],
+    [R`মিটার ব্রিজে বাঁ ফাঁকে X ও ডান ফাঁকে 6 Ω রাখলে নিস্পন্দ বিন্দু 25 cm এ পাওয়া গেল। X কত?`, ['2 Ω', '18 Ω', '1.5 Ω', '4.5 Ω'], 0, R`\(X=R\,l/(100-l)=6\times25/75=2\) Ω।`],
+    [R`পোটেনশিওমিটার ভোল্টমিটারের চেয়ে তড়িচ্চালক শক্তি নির্ভুলভাবে মাপে কারণ`, ['এর তার লম্বা', 'সাম্যাবস্থায় পরীক্ষাধীন কোষ থেকে কোনো প্রবাহ নেয় না', 'এতে গ্যালভানোমিটার থাকে', 'এর রোধ শূন্য'], 1, R`নিস্পন্দ অবস্থায় কোষে প্রবাহ শূন্য, তাই \(Ir\) হারানো বিভব নেই এবং পুরো E মাপা হয়। ভোল্টমিটার কিছু প্রবাহ টানে।`],
+    [R`1 kWh সমান কত জুল?`, ['1000 J', '3600 J', '3.6 × 10⁶ J', '3.6 × 10⁵ J'], 2, R`\(1000\ \text{W}\times3600\ \text{s}=3.6\times10^6\) J।`],
+    [R`"220 V, 100 W" বাতির রোধ কত?`, ['2.2 Ω', '484 Ω', '22000 Ω', '0.45 Ω'], 1, R`\(R=V^2/P=220^2/100=48400/100=484\) Ω।`],
+    [R`E তড়িচ্চালক শক্তি ও r অভ্যন্তরীণ রোধের কোষ থেকে বাইরের রোধে সর্বোচ্চ ক্ষমতা পাওয়ার শর্ত কী?`, ['R = 0', 'R = r', 'R = 2r', 'R ≫ r'], 1, R`\(P=E^2R/(R+r)^2\) কে R এর সাপেক্ষে অন্তরীকরণ করে শূন্য বসালে R = r, তখন \(P_{\max}=E^2/4r\)।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
