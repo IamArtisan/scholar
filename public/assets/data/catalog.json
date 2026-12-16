@@ -384,7 +384,33 @@
                     { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
                   ]
                 },
-                { "n": 3, "slug": "current-electricity", "kind": "chapter", "title": "চল তড়িৎ", "en": "Current Electricity", "status": "soon" },
+                {
+                  "n": 3,
+                  "slug": "current-electricity",
+                  "kind": "chapter",
+                  "title": "চল তড়িৎ",
+                  "en": "Current Electricity",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-16",
+                  "sections": 14,
+                  "summary": "তড়িৎ প্রবাহ ও তাড়ন বেগ, ওহমের সূত্র, আপেক্ষিক রোধ ও তাপমাত্রার প্রভাব, রোধের শ্রেণি ও সমান্তরাল সমবায়, তড়িচ্চালক শক্তি ও অভ্যন্তরীণ রোধ, কার্শফের সূত্র, হুইটস্টোন ব্রিজ, মিটার ব্রিজ, পোটেনশিওমিটার এবং তড়িৎ শক্তি ও ক্ষমতা, সাথে শ্রেণি/সমান্তরাল বর্তনী নির্মাতা ল্যাব, রোধ-তাপমাত্রা লেখচিত্র ও হুইটস্টোন/মিটার ব্রিজ সাম্যাবস্থা ল্যাব।",
+                  "topics": [
+                    { "t": "শুরুর আগে যা লাগবে", "a": "prep", "k": "পূর্বজ্ঞান আধান বিভব prerequisites charge potential" },
+                    { "t": "তড়িৎ প্রবাহ ও তাড়ন বেগ", "a": "current", "k": "তড়িৎ প্রবাহ অ্যাম্পিয়ার তাড়ন বেগ প্রবাহ ঘনত্ব current ampere drift velocity current density" },
+                    { "t": "ওহমের সূত্র ও রোধ", "a": "ohm", "k": "ওহমের সূত্র রোধ ওহম I-V লেখ Ohm's law resistance ohm" },
+                    { "t": "আপেক্ষিক রোধ ও তাপমাত্রার প্রভাব", "a": "resistivity", "k": "আপেক্ষিক রোধ রোধকত্ব পরিবাহিতা রোধের উষ্ণতা সহগ resistivity conductivity temperature coefficient" },
+                    { "t": "রোধের শ্রেণি ও সমান্তরাল সমবায়", "a": "combination", "k": "শ্রেণি সমবায় সমান্তরাল সমবায় তুল্য রোধ series parallel equivalent resistance" },
+                    { "t": "তড়িচ্চালক শক্তি ও অভ্যন্তরীণ রোধ", "a": "emf", "k": "তড়িচ্চালক শক্তি অভ্যন্তরীণ রোধ প্রান্তীয় বিভব পার্থক্য কোষের সমবায় emf internal resistance terminal voltage cells" },
+                    { "t": "কার্শফের সূত্র", "a": "kirchhoff", "k": "কার্শফের সূত্র জংশন সূত্র লুপ সূত্র Kirchhoff's laws junction loop" },
+                    { "t": "হুইটস্টোন ব্রিজ", "a": "wheatstone", "k": "হুইটস্টোন ব্রিজ সাম্যাবস্থা গ্যালভানোমিটার Wheatstone bridge balance galvanometer" },
+                    { "t": "মিটার ব্রিজ", "a": "metre", "k": "মিটার ব্রিজ অজানা রোধ নিস্পন্দ বিন্দু metre bridge unknown resistance null point" },
+                    { "t": "পোটেনশিওমিটার", "a": "potentiometer", "k": "পোটেনশিওমিটার বিভব নতি তড়িচ্চালক শক্তির তুলনা potentiometer potential gradient compare emf" },
+                    { "t": "তড়িৎ শক্তি ও ক্ষমতা", "a": "power", "k": "তড়িৎ শক্তি ক্ষমতা জুলের সূত্র কিলোওয়াট-ঘণ্টা সর্বোচ্চ ক্ষমতা electrical energy power Joule heating kWh maximum power" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন সমাধান creative questions CQ solutions" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্রাবলি সূত্র তালিকা formula sheet current electricity formulas" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
+                  ]
+                },
                 { "n": 4, "slug": "magnetic-effects-of-current", "kind": "chapter", "title": "তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব", "en": "Magnetic Effects of Current and Magnetism", "status": "soon" },
                 { "n": 5, "slug": "electromagnetic-induction", "kind": "chapter", "title": "তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ", "en": "Electromagnetic Induction and Alternating Current", "status": "soon" },
                 { "n": 6, "slug": "geometrical-optics", "kind": "chapter", "title": "জ্যামিতিক আলোকবিজ্ঞান", "en": "Geometrical Optics", "status": "soon" },
