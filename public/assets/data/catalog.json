@@ -39,7 +39,31 @@
                 { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz" }
               ]
             },
-            { "n": 2, "slug": "motion", "kind": "chapter", "title": "গতি", "en": "Motion", "status": "soon" },
+            {
+              "n": 2,
+              "slug": "motion",
+              "kind": "chapter",
+              "title": "গতি",
+              "en": "Motion",
+              "status": "auto-published",
+              "publishedAt": "2026-12-24",
+              "sections": 12,
+              "summary": "স্থিতি ও গতি, গতির প্রকারভেদ, দূরত্ব ও সরণ, দ্রুতি ও বেগ, ত্বরণ, গতির সমীকরণ, লেখচিত্র ও পড়ন্ত বস্তু। রঙের ফোঁটায় গতি, মাঠে হাঁটা, তিনটি দিয়ে দুটি বের করার সমীকরণ ল্যাব, বাসের লেখচিত্র আর লোহার বল বনাম পালক, সাথে ৪টি সৃজনশীল প্রশ্ন ও ২০টি MCQ।",
+              "topics": [
+                { "t": "স্থিতি ও গতি", "a": "rest", "k": "প্রসঙ্গ বিন্দু আপেক্ষিক পরম স্থিতি rest motion reference point relative SSC" },
+                { "t": "বিভিন্ন প্রকার গতি", "a": "types", "k": "সরলরৈখিক চলন ঘূর্ণন পর্যায়বৃত্ত স্পন্দন গতি linear translational rotational periodic vibratory" },
+                { "t": "স্কেলার ও ভেক্টর রাশি", "a": "scalar", "k": "স্কেলার ভেক্টর অদিক সদিক scalar vector" },
+                { "t": "দূরত্ব ও সরণ", "a": "displacement", "k": "দূরত্ব সরণ distance displacement" },
+                { "t": "দ্রুতি ও বেগ", "a": "velocity", "k": "গড় দ্রুতি গড় বেগ তাৎক্ষণিক সমবেগ speed velocity average instantaneous uniform" },
+                { "t": "ত্বরণ ও মন্দন", "a": "acceleration", "k": "ত্বরণ মন্দন সমত্বরণ acceleration retardation deceleration" },
+                { "t": "গতির সমীকরণ", "a": "equations", "k": "v=u+at s=ut+½at² v²=u²+2as গতির সমীকরণ calculator equations of motion solver" },
+                { "t": "লেখচিত্রে গতি", "a": "graphs", "k": "দূরত্ব-সময় বেগ-সময় লেখচিত্র ঢাল ক্ষেত্রফল distance-time velocity-time graph slope area" },
+                { "t": "পড়ন্ত বস্তু", "a": "freefall", "k": "পড়ন্ত বস্তুর সূত্র গ্যালিলিও অভিকর্ষজ ত্বরণ g পালক free fall Galileo gravity feather moon" },
+                { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র formula sheet" },
+                { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative question" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz" }
+              ]
+            },
             { "n": 3, "slug": "force", "kind": "chapter", "title": "বল", "en": "Force", "status": "soon" },
             { "n": 4, "slug": "work-power-energy", "kind": "chapter", "title": "কাজ, ক্ষমতা ও শক্তি", "en": "Work, Power and Energy", "status": "soon" },
             { "n": 5, "slug": "states-of-matter-and-pressure", "kind": "chapter", "title": "পদার্থের অবস্থা ও চাপ", "en": "States of Matter and Pressure", "status": "soon" },
