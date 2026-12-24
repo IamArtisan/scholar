@@ -40,7 +40,31 @@
               ]
             },
             { "n": 2, "slug": "motion", "kind": "chapter", "title": "গতি", "en": "Motion", "status": "soon" },
-            { "n": 3, "slug": "force", "kind": "chapter", "title": "বল", "en": "Force", "status": "soon" },
+            {
+              "n": 3,
+              "slug": "force",
+              "kind": "chapter",
+              "title": "বল",
+              "en": "Force",
+              "status": "auto-published",
+              "publishedAt": "2026-12-24",
+              "sections": 12,
+              "summary": "জড়তা, নিউটনের তিনটি গতিসূত্র, মৌলিক বল, সাম্য ও অসাম্য বল, ভরবেগ, সংঘর্ষ, মহাকর্ষ ও ওজন, ঘর্ষণ। চার তলে চাকতি, দুই গাড়ির সংঘর্ষ, সিটবেল্ট, চার জগতে ওজন আর বাক্স ঠেলার ল্যাব, সাথে ৪টি সৃজনশীল প্রশ্ন ও ২০টি MCQ।",
+              "topics": [
+                { "t": "জড়তা ও প্রথম সূত্র", "a": "inertia", "k": "জড়তা স্থিতি জড়তা গতি জড়তা বল নিউটনের প্রথম সূত্র inertia first law force SSC" },
+                { "t": "মৌলিক বল", "a": "fundamental", "k": "মৌলিক বল মহাকর্ষ বিদ্যুৎচৌম্বকীয় তাড়িতচৌম্বক সবল দুর্বল নিউক্লীয় স্পর্শ বল fundamental forces" },
+                { "t": "সাম্য ও অসাম্য বল", "a": "balanced", "k": "সাম্য বল অসাম্য বল লব্ধি বল balanced unbalanced net force" },
+                { "t": "ভরবেগ", "a": "momentum", "k": "ভরবেগ momentum" },
+                { "t": "সংঘর্ষ ও ভরবেগের সংরক্ষণ", "a": "collision", "k": "সংঘর্ষ ভরবেগের সংরক্ষণ স্থিতিস্থাপক পশ্চাৎ বেগ collision conservation recoil" },
+                { "t": "দ্বিতীয় সূত্র", "a": "second-law", "k": "নিউটনের দ্বিতীয় সূত্র নিরাপদ ভ্রমণ সিটবেল্ট F=ma second law seat belt" },
+                { "t": "মহাকর্ষ বল ও ওজন", "a": "gravity", "k": "মহাকর্ষ অভিকর্ষ ওজন ভর gravity weight mass g" },
+                { "t": "তৃতীয় সূত্র", "a": "third-law", "k": "নিউটনের তৃতীয় সূত্র ক্রিয়া প্রতিক্রিয়া third law action reaction rocket" },
+                { "t": "ঘর্ষণ বল", "a": "friction", "k": "ঘর্ষণ স্থিতি ঘর্ষণ গতি ঘর্ষণ আবর্ত ঘর্ষণ প্রবাহী ঘর্ষণ ঘর্ষণ সহগ friction coefficient" },
+                { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র formula sheet" },
+                { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative question" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz" }
+              ]
+            },
             { "n": 4, "slug": "work-power-energy", "kind": "chapter", "title": "কাজ, ক্ষমতা ও শক্তি", "en": "Work, Power and Energy", "status": "soon" },
             { "n": 5, "slug": "states-of-matter-and-pressure", "kind": "chapter", "title": "পদার্থের অবস্থা ও চাপ", "en": "States of Matter and Pressure", "status": "soon" },
             { "n": 6, "slug": "effect-of-heat-on-matter", "kind": "chapter", "title": "বস্তুর উপর তাপের প্রভাব", "en": "Effect of Heat on Matter", "status": "soon" },
@@ -540,10 +564,113 @@
                     { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
                   ]
                 },
-                { "n": 8, "slug": "modern-physics", "kind": "chapter", "title": "আধুনিক পদার্থবিজ্ঞানের সূচনা", "en": "Introduction to Modern Physics", "status": "soon" },
-                { "n": 9, "slug": "atomic-and-nuclear-physics", "kind": "chapter", "title": "পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান", "en": "Atomic Model and Nuclear Physics", "status": "soon" },
-                { "n": 10, "slug": "semiconductors-and-electronics", "kind": "chapter", "title": "সেমিকন্ডাক্টর ও ইলেকট্রনিক্স", "en": "Semiconductors and Electronics", "status": "soon" },
-                { "n": 11, "slug": "astronomy", "kind": "chapter", "title": "জ্যোতির্বিজ্ঞান", "en": "Astronomy", "status": "soon" }
+                {
+                  "n": 8,
+                  "slug": "modern-physics",
+                  "kind": "chapter",
+                  "title": "আধুনিক পদার্থবিজ্ঞানের সূচনা",
+                  "en": "Introduction to Modern Physics",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-24",
+                  "sections": 14,
+                  "summary": "আইনস্টাইনের বিশেষ আপেক্ষিকতা (কাল দীর্ঘায়ন, দৈর্ঘ্য সংকোচন, ভর-শক্তি), প্ল্যাঙ্কের ফোটন, ফটোতড়িৎ ক্রিয়া, এক্স-রে ও কম্পটন ক্রিয়া, ডি ব্রগলি তরঙ্গ এবং অনিশ্চয়তা নীতি, সাথে ফটোতড়িৎ, আলোক ঘড়ি, কম্পটন ও ইলেকট্রনের দ্বি-চিড় ল্যাব।",
+                  "topics": [
+                    { "t": "শুরুর আগে যা লাগবে", "a": "prep", "k": "পূর্বজ্ঞান একক ইলেকট্রন ভোল্ট ধ্রুবক prerequisites electron volt constants" },
+                    { "t": "প্রসঙ্গ কাঠামো ও আইনস্টাইনের স্বীকার্য", "a": "frames", "k": "জড় কাঠামো অজড় কাঠামো গ্যালিলীয় রূপান্তর মাইকেলসন মর্লি ইথার স্বীকার্য inertial frame Galilean Michelson Morley postulates special relativity" },
+                    { "t": "কাল দীর্ঘায়ন", "a": "time", "k": "কাল দীর্ঘায়ন সময় প্রসারণ আলোক ঘড়ি যমজ মিউয়ন time dilation light clock twin muon Lorentz factor" },
+                    { "t": "দৈর্ঘ্য সংকোচন", "a": "length", "k": "দৈর্ঘ্য সংকোচন length contraction proper length" },
+                    { "t": "লরেন্টজ রূপান্তর ও বেগের যোগ", "a": "lorentz", "k": "লরেন্টজ রূপান্তর আপেক্ষিক বেগ Lorentz transformation velocity addition" },
+                    { "t": "ভর ও শক্তির সম্পর্ক", "a": "mass", "k": "ভরের আপেক্ষিকতা ভর শক্তি E=mc² স্থির শক্তি relativistic mass energy rest energy" },
+                    { "t": "প্ল্যাঙ্কের তত্ত্ব ও ফোটন", "a": "photon", "k": "কৃষ্ণবস্তু প্ল্যাঙ্ক কোয়ান্টাম ফোটন ভরবেগ blackbody Planck quantum photon energy momentum" },
+                    { "t": "ফটোতড়িৎ ক্রিয়া", "a": "photoelectric", "k": "ফটোতড়িৎ আলোক তড়িৎ ক্রিয়া সূচন কম্পাঙ্ক কার্যাপেক্ষক নিবৃত্তি বিভব photoelectric effect threshold work function stopping potential Einstein" },
+                    { "t": "এক্স-রে ও কম্পটন ক্রিয়া", "a": "compton", "k": "এক্স-রে কম্পটন ক্রিয়া বিক্ষেপণ X-ray Compton effect scattering" },
+                    { "t": "ডি ব্রগলির বস্তু তরঙ্গ", "a": "debroglie", "k": "ডি ব্রগলি বস্তু তরঙ্গ ইলেকট্রন অপবর্তন de Broglie matter wave electron diffraction duality" },
+                    { "t": "হাইজেনবার্গের অনিশ্চয়তা নীতি", "a": "uncertainty", "k": "হাইজেনবার্গ অনিশ্চয়তা নীতি Heisenberg uncertainty principle" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন সমাধান creative questions CQ solutions" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্রাবলি সূত্র তালিকা formula sheet modern physics formulas" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
+                  ]
+                },
+                {
+                  "n": 9,
+                  "slug": "atomic-and-nuclear-physics",
+                  "kind": "chapter",
+                  "title": "পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান",
+                  "en": "Atomic Model and Nuclear Physics",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-24",
+                  "sections": 13,
+                  "summary": "রাদারফোর্ডের বিক্ষেপণ পরীক্ষা, বোরের পরমাণু মডেল, হাইড্রোজেন বর্ণালি, নিউক্লিয়াসের গঠন, ভর ত্রুটি ও বন্ধন শক্তি, তেজস্ক্রিয়তা, অর্ধায়ু, ফিশন ও ফিউশন, সাথে বোর পরমাণু, আলফা বিক্ষেপণ, বন্ধন শক্তি, ইউরেনিয়াম শ্রেণি, ক্ষয় ও শৃঙ্খল বিক্রিয়া ল্যাব।",
+                  "topics": [
+                    { "t": "শুরুর আগে যা লাগবে", "a": "prep", "k": "পূর্বজ্ঞান কুলম্ব ফোটন একক prerequisites photon units eV" },
+                    { "t": "থমসন থেকে রাদারফোর্ড", "a": "rutherford", "k": "রাদারফোর্ড থমসন আলফা কণা বিক্ষেপণ নিকটতম দূরত্ব Rutherford scattering closest approach" },
+                    { "t": "বোরের পরমাণু মডেল", "a": "bohr", "k": "বোর মডেল স্বীকার্য কক্ষপথ শক্তিস্তর আয়নীকরণ Bohr model energy level ionisation" },
+                    { "t": "হাইড্রোজেন বর্ণালি", "a": "spectra", "k": "হাইড্রোজেন বর্ণালি রিডবার্গ লাইম্যান বামার প্যাশেন hydrogen spectrum Rydberg Lyman Balmer" },
+                    { "t": "নিউক্লিয়াসের গঠন", "a": "nucleus", "k": "নিউক্লিয়াস নিউক্লিয়ন আইসোটোপ আইসোবার ব্যাসার্ধ ঘনত্ব nucleus isotope isobar radius density" },
+                    { "t": "ভর ত্রুটি ও বন্ধন শক্তি", "a": "binding", "k": "ভর ত্রুটি বন্ধন শক্তি mass defect binding energy per nucleon" },
+                    { "t": "তেজস্ক্রিয়তা", "a": "radioactivity", "k": "তেজস্ক্রিয়তা আলফা বিটা গামা ইউরেনিয়াম শ্রেণি radioactivity alpha beta gamma decay series" },
+                    { "t": "ক্ষয় সূত্র ও অর্ধায়ু", "a": "decay", "k": "ক্ষয় সূত্র অর্ধায়ু গড় আয়ু সক্রিয়তা কার্বন ডেটিং half-life decay constant mean life activity carbon dating" },
+                    { "t": "নিউক্লিয় ফিশন ও ফিউশন", "a": "reactions", "k": "ফিশন ফিউশন শৃঙ্খল বিক্রিয়া চুল্লি রূপপুর fission fusion chain reaction reactor" },
+                    { "t": "ব্যবহার, নিরাপত্তা ও যাচাই", "a": "compare", "k": "তেজস্ক্রিয়তার ব্যবহার নিরাপত্তা uses of radioactivity safety" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন সমাধান creative questions CQ solutions" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্রাবলি সূত্র তালিকা formula sheet atomic nuclear formulas" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
+                  ]
+                },
+                {
+                  "n": 10,
+                  "slug": "semiconductors-and-electronics",
+                  "kind": "chapter",
+                  "title": "সেমিকন্ডাক্টর ও ইলেকট্রনিক্স",
+                  "en": "Semiconductors and Electronics",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-24",
+                  "sections": 14,
+                  "summary": "শক্তি ব্যান্ড, ডোপিং, p-n জাংশন, ডায়োডের I-V লেখ, রেকটিফায়ার, জেনার ও LED, ট্রানজিস্টর বিবর্ধক ও সুইচ, সংখ্যা পদ্ধতি এবং লজিক গেট, সাথে ডায়োড, শক্তি ব্যান্ড, রেকটিফায়ার, ট্রানজিস্টর, বিট ও লজিক গেট ল্যাব।",
+                  "topics": [
+                    { "t": "শুরুর আগে যা লাগবে", "a": "prep", "k": "পূর্বজ্ঞান ওহমের সূত্র যোজন ইলেকট্রন prerequisites Ohm's law" },
+                    { "t": "শক্তি ব্যান্ড", "a": "bands", "k": "শক্তি ব্যান্ড যোজন পরিবহন নিষিদ্ধ ব্যবধান পরিবাহী অন্তরক energy band gap valence conduction" },
+                    { "t": "অন্তর্জাত ও বহির্জাত সেমিকন্ডাক্টর", "a": "doping", "k": "অন্তর্জাত বহির্জাত ডোপিং হোল n-টাইপ p-টাইপ দাতা গ্রহীতা intrinsic extrinsic doping donor acceptor" },
+                    { "t": "p-n জাংশন ও ডিপ্লেশন স্তর", "a": "junction", "k": "p-n জাংশন ডিপ্লেশন স্তর বিভব প্রাচীর সম্মুখী বিমুখী ঝোঁক pn junction depletion layer bias" },
+                    { "t": "ডায়োডের I-V বৈশিষ্ট্য লেখ", "a": "diode", "k": "ডায়োড বৈশিষ্ট্য লেখ নি-ভোল্টেজ গতীয় রোধ diode characteristics knee voltage" },
+                    { "t": "রেকটিফায়ার", "a": "rectifier", "k": "রেকটিফায়ার একমুখীকারক অর্ধতরঙ্গ পূর্ণতরঙ্গ সেতু rectifier half wave full wave bridge filter" },
+                    { "t": "জেনার, LED, ফটোডায়োড ও সৌরকোষ", "a": "special", "k": "জেনার ডায়োড এলইডি ফটোডায়োড সৌরকোষ Zener LED photodiode solar cell" },
+                    { "t": "ট্রানজিস্টর", "a": "transistor", "k": "ট্রানজিস্টর নিঃসারক পীঠ সংগ্রাহক আলফা বিটা transistor emitter base collector alpha beta npn pnp" },
+                    { "t": "বিবর্ধক ও সুইচ", "a": "amplifier", "k": "বিবর্ধক সুইচ সম্পৃক্ত ভার রেখা amplifier switch saturation cut-off load line common emitter" },
+                    { "t": "সংখ্যা পদ্ধতি", "a": "numbers", "k": "সংখ্যা পদ্ধতি বাইনারি অক্টাল হেক্সাডেসিমাল number system binary octal hexadecimal" },
+                    { "t": "লজিক গেট", "a": "logic", "k": "লজিক গেট সত্যক সারণি সর্বজনীন গেট ডি মরগ্যান logic gate AND OR NOT NAND NOR XOR truth table De Morgan" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন সমাধান creative questions CQ solutions" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্রাবলি সূত্র তালিকা formula sheet semiconductor electronics formulas" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
+                  ]
+                },
+                {
+                  "n": 11,
+                  "slug": "astronomy",
+                  "kind": "chapter",
+                  "title": "জ্যোতির্বিজ্ঞান",
+                  "en": "Astronomy",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-24",
+                  "sections": 14,
+                  "summary": "খগোলক, দূরত্বের একক ও লম্বন, কেপলারের সূত্র, তারার রং ও দীপ্তি, এইচআর চিত্র, তারার জীবনচক্র, কৃষ্ণ গহ্বর, গ্যালাক্সি, লোহিত সরণ, হাবলের সূত্র ও মহাবিস্ফোরণ, সাথে তারা বানানোর ল্যাব, আকাশ-গম্বুজ, লম্বন, কক্ষপথ সিমুলেটর, তারার জীবনপথ, লোহিত সরণ ও প্রসারিত মহাবিশ্ব ল্যাব।",
+                  "topics": [
+                    { "t": "শুরুর আগে যা লাগবে", "a": "prep", "k": "ধ্রুবক সূর্যের ভর একক prerequisites constants" },
+                    { "t": "খগোলক", "a": "sky", "k": "খগোলক সুবিন্দু খ-মেরু খ-বিষুব বিষুবলম্ব বিষুবাংশ ধ্রুবতারা ক্রান্তিবৃত্ত celestial sphere declination right ascension zenith ecliptic pole star" },
+                    { "t": "দূরত্ব মাপা ও লম্বন", "a": "distance", "k": "লম্বন পারসেক আলোকবর্ষ জ্যোতির্বিদ্যা একক parallax parsec light year AU" },
+                    { "t": "কেপলারের সূত্র ও কক্ষপথ", "a": "orbits", "k": "কেপলার উপবৃত্ত অনুসূর অপসূর পর্যায়কাল ধূমকেতু Kepler orbit ellipse perihelion aphelion Halley comet" },
+                    { "t": "তারার রং, দীপ্তি ও প্রভা", "a": "starlight", "k": "ভীনের সূত্র স্টেফান বোলৎসম্যান দীপ্তি প্রভা Wien Stefan Boltzmann luminosity magnitude brightness" },
+                    { "t": "এইচআর চিত্র", "a": "hrd", "k": "এইচআর চিত্র প্রধান ক্রম লোহিত দানব শ্বেত বামন বর্ণালি শ্রেণি HR diagram Hertzsprung Russell main sequence spectral class" },
+                    { "t": "তারার জীবনচক্র", "a": "life", "k": "তারার জন্ম মৃত্যু সুপারনোভা নিউট্রন তারা পালসার চন্দ্রশেখর সীমা stellar evolution supernova neutron star pulsar Chandrasekhar limit" },
+                    { "t": "কৃষ্ণ গহ্বর", "a": "blackhole", "k": "কৃষ্ণ গহ্বর কৃষ্ণবিবর ব্ল্যাক হোল সোয়ার্জশিল্ড ব্যাসার্ধ ঘটনা দিগন্ত black hole Schwarzschild radius event horizon" },
+                    { "t": "গ্যালাক্সি ও গুপ্ত পদার্থ", "a": "galaxies", "k": "গ্যালাক্সি ছায়াপথ আকাশগঙ্গা গুপ্ত পদার্থ galaxy Milky Way dark matter spiral" },
+                    { "t": "লোহিত সরণ ও হাবলের সূত্র", "a": "hubble", "k": "লোহিত সরণ নীল সরণ হাবলের সূত্র মহাবিশ্বের প্রসারণ redshift blueshift Hubble law expansion age of universe" },
+                    { "t": "মহাবিস্ফোরণ", "a": "bigbang", "k": "মহাবিস্ফোরণ বিগ ব্যাং পটভূমি বিকিরণ গুপ্ত শক্তি দূরবীক্ষণ Big Bang CMB dark energy telescope" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন সমাধান creative questions CQ solutions" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্রাবলি সূত্র তালিকা formula sheet astronomy formulas" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
+                  ]
+                }
               ]
             }
           ]
@@ -806,7 +933,29 @@
           "en": "Computing",
           "desc": "কম্পিউটার কীভাবে ভাবে",
           "children": [
-            { "n": 1, "slug": "binary-and-logic", "kind": "chapter", "title": "বাইনারি সংখ্যা ও লজিক গেট", "en": "Binary numbers and logic gates", "status": "soon" }
+            {
+              "n": 1,
+              "slug": "binary-and-logic",
+              "kind": "chapter",
+              "title": "বাইনারি সংখ্যা ও লজিক গেট",
+              "en": "Binary numbers and logic gates",
+              "status": "auto-published",
+              "publishedAt": "2026-12-24",
+              "sections": 10,
+              "summary": "বিট ও স্থানীয় মান, দশমিক-বাইনারি-হেক্স রূপান্তর, বাইনারি যোগ, লজিক গেট ও সত্যক সারণি, ডি মরগান, হাফ ও ফুল অ্যাডার, সাথে আট বাতির সংখ্যা, ভাগের সিঁড়ি, গেট বসানোর ল্যাব, শুধু NAND দিয়ে গেট বানানো, ৪ বিটের যোগ-যন্ত্র এবং ১৮টি MCQ।",
+              "topics": [
+                { "t": "কেন শুধু 0 আর 1", "a": "idea", "k": "বিট বাইট বাইনারি কী ভিত্তি স্থানীয় মান bit byte binary base place value MSB LSB" },
+                { "t": "ল্যাব: এক পদ্ধতি থেকে আরেকটিতে", "a": "convert", "k": "দশমিক বাইনারি অক্টাল হেক্সাডেসিমেল রূপান্তর binary decimal octal hexadecimal conversion converter" },
+                { "t": "বাইনারি যোগ", "a": "addition", "k": "বাইনারি যোগ ক্যারি binary addition carry" },
+                { "t": "লজিক গেট", "a": "gates", "k": "লজিক গেইট সত্যক সারণি বুলিয়ান AND OR NOT NAND NOR XOR XNOR logic gate truth table Boolean" },
+                { "t": "ল্যাব: নিজের বর্তনী বানাও", "a": "build", "k": "বর্তনী গেট বসাও প্যারিটি gate builder circuit simulator parity" },
+                { "t": "এক গেটেই সব", "a": "nand", "k": "সার্বজনীন গেট ডি মরগান উপপাদ্য universal gate NAND De Morgan" },
+                { "t": "ল্যাব: গেট যখন যোগ করে", "a": "adder", "k": "হাফ অ্যাডার ফুল অ্যাডার ওভারফ্লো half adder full adder ripple carry overflow" },
+                { "t": "ফোনের ভেতরে কোথায়", "a": "inside", "k": "ট্রানজিস্টর ইউনিকোড পিক্সেল transistor Unicode UTF-8 ASCII pixel KB KiB Boole Shannon" },
+                { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র সূত্রাবলি formula sheet logic formulas" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "MCQ বহুনির্বাচনি অনুশীলন quiz practice" }
+              ]
+            }
           ]
         }
       ]
