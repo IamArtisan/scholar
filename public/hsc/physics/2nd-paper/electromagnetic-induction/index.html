@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ · এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র · HSC | Scholar</title>
+<meta name="description" content="ফ্যারাডে ও লেঞ্জের সূত্র, গতীয় তড়িচ্চালক শক্তি, স্বকীয় ও পারস্পরিক আবেশ, ট্রান্সফরমার, জেনারেটর, পরিবর্তী প্রবাহের rms মান ও R-L-C বর্তনী, ইন্টারঅ্যাকটিভ ল্যাব, সমাধান ও MCQ সহ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/physics/2nd-paper/electromagnetic-induction/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ · এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/physics/2nd-paper/electromagnetic-induction/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+.hero h1{font-size:clamp(44px,8vw,84px);line-height:1.1}
+.stage svg{touch-action:pan-y}
+.stage svg+svg{border-top:1px solid var(--rule)}
+.diagram{background:var(--sheet);border-radius:20px;padding:10px;margin:14px 0}
+.diagram svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+</style>
+</head>
+<body data-chapter="hsc/physics/2nd-paper/electromagnetic-induction" data-chapter-title="তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ" data-chapter-sub="এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ৫">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/physics/">পদার্থবিজ্ঞান</a><span class="sep">/</span><a href="/hsc/physics/2nd-paper/">পদার্থবিজ্ঞান দ্বিতীয় পত্র</a><span class="sep">/</span><b aria-current="page">৫. তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ৫</div>
+  <h1>তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ<span class="en">Electromagnetic Induction and AC</span></h1>
+  <p class="lead">কোনো ব্যাটারি নেই, তবু কুণ্ডলীর ভেতর দিয়ে চুম্বক নাড়ালেই কাঁটা নড়ে ওঠে। চুম্বক থামলে কাঁটাও শূন্যে ফেরে। চুম্বকটি আঙুল বা মাউস দিয়ে টেনে দেখো, তারপর জোরে, আস্তে আর উল্টো দিকে চালিয়ে দেখো কী বদলায়।</p>
+
+  <div class="lab" id="mg">
+    <div class="lab-head"><b>চুম্বক ও কুণ্ডলী ল্যাব</b><span class="tag">চুম্বক টানো বা ▶ চাপো · ১০ গুণ ধীরে দেখানো</span></div>
+    <div class="lab-body">
+      <div class="stage">
+        <svg id="mgSvg" viewBox="0 0 420 262" role="img" aria-label="কুণ্ডলীর ভেতর দিয়ে চলা দণ্ড চুম্বক ও গ্যালভানোমিটার"></svg>
+        <svg id="mgPhi" viewBox="0 0 420 150" role="img" aria-label="চুম্বকের অবস্থানের সাথে চৌম্বক ফ্লাক্সের লেখচিত্র"></svg>
+        <svg id="mgEmf" viewBox="0 0 420 170" role="img" aria-label="চুম্বকের অবস্থানের সাথে আবিষ্ট তড়িচ্চালক শক্তির লেখচিত্র"></svg>
+      </div>
+      <div class="controls">
+        <div class="btns"><button class="b" type="button" id="mgGo">▶ চালাও</button><button class="b" type="button" id="mgFlip">মেরু উল্টাও</button><button class="b" type="button" id="mgStop">v = 0</button></div>
+        <div class="ctl"><label for="mgX">চুম্বকের অবস্থান x <output id="mgXo"></output></label><input type="range" id="mgX" min="-12" max="12" step="0.1" value="-5"></div>
+        <div class="ctl"><label for="mgV">চুম্বকের বেগ v <output id="mgVo"></output></label><input type="range" id="mgV" min="-2" max="2" step="0.1" value="1"></div>
+        <div class="ctl"><label for="mgN">পাকসংখ্যা N <output id="mgNo"></output></label><input type="range" id="mgN" min="10" max="500" step="10" value="200"></div>
+        <div class="ctl"><label for="mgM">চুম্বকের জোর (চৌম্বক ভ্রামক) <output id="mgMo"></output></label><input type="range" id="mgM" min="0" max="2" step="0.1" value="1"></div>
+        <dl class="readout" id="mgOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <div class="fml small">\(\varepsilon=-N\dfrac{\Delta\Phi}{\Delta t}\)</div>
+      <ol id="mgWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="prep" data-title="শুরুর আগে" data-n="শুরু">
+<div class="sec-head"><span class="num">শুরু</span><h2>শুরুর আগে যা লাগবে<span class="en">Before you start</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<ul>
+  <li><b>চৌম্বক ক্ষেত্র ও বল:</b> \(F=qvB\sin\theta\) এবং \(F=BIL\sin\theta\)। দরকার হলে <a href="/hsc/physics/2nd-paper/magnetic-effects-of-current/#lorentz">চৌম্বক ক্রিয়া অধ্যায়</a> দেখে নাও।</li>
+  <li><b>তড়িচ্চালক শক্তি, রোধ, ক্ষমতা:</b> \(I=\varepsilon/R\), \(P=VI=I^2R\)। <a href="/hsc/physics/2nd-paper/current-electricity/">চল তড়িৎ</a> অধ্যায়ে আছে।</li>
+  <li><b>ধারক:</b> \(Q=CV\)। <a href="/hsc/physics/2nd-paper/static-electricity/">স্থির তড়িৎ</a> অধ্যায়ে আছে।</li>
+  <li><b>সাইন তরঙ্গ:</b> \(y=A\sin\omega t\), \(\omega=2\pi f\), দশা পার্থক্য। <a href="/hsc/physics/1st-paper/periodic-motion/">পর্যাবৃত্ত গতি</a>র সাথে হুবহু মিল।</li>
+</ul>
+<h3>অঙ্ক করার পদ্ধতি</h3>
+<ol class="method">
+  <li><span><b>ফ্লাক্স লেখো:</b> শুরুতে আর শেষে \(\Phi=BA\cos\theta\) কত, আলাদা করে বের কর।</span></li>
+  <li><span><b>কী বদলাচ্ছে দেখো:</b> B, A, নাকি θ? যেটাই বদলাক, দরকার শুধু \(\Delta\Phi/\Delta t\)।</span></li>
+  <li><span><b>দিক:</b> লেঞ্জের সূত্র দিয়ে আলাদা করে ঠিক কর; মান বের করার সময় চিহ্ন নিয়ে ভাবতে হয় না।</span></li>
+  <li><span><b>AC-তে শীর্ষ নাকি rms:</b> মিটার ও যন্ত্রের গায়ে লেখা মান rms, সমীকরণের সামনের সংখ্যাটি শীর্ষ মান।</span></li>
+</ol>
+</section>
+
+<section class="chap" id="flux" data-title="চৌম্বক ফ্লাক্স" data-n="৫.১">
+<div class="sec-head"><span class="num">৫.১</span><h2>চৌম্বক ফ্লাক্স<span class="en">Magnetic flux</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি জানালা দিয়ে কতটা বৃষ্টি ঢুকবে, তা তিনটি জিনিসে ঠিক হয়: বৃষ্টির জোর, জানালার মাপ, আর জানালাটি কতটা হেলানো। চৌম্বক ক্ষেত্ররেখার বেলায় ঠিক এই হিসাবটাই <b>চৌম্বক ফ্লাক্স</b>।</p>
+<div class="def">\[\Phi=\vec B\cdot\vec A=BA\cos\theta\]
+এখানে \(\theta\) হলো \(\vec B\) ও তলের <b>অভিলম্বের</b> মধ্যবর্তী কোণ। একক ওয়েবার (Wb); 1 Wb = 1 T m²।</div>
+<ul>
+  <li>তল ক্ষেত্রের লম্ব হলে \(\theta=0^\circ\), ফ্লাক্স সর্বোচ্চ \(BA\)।</li>
+  <li>তল ক্ষেত্রের সমান্তরাল হলে \(\theta=90^\circ\), ফ্লাক্স শূন্য।</li>
+  <li>N পাকের কুণ্ডলীতে মোট জড়িত ফ্লাক্স \(N\Phi\)।</li>
+</ul>
+<div class="note"><b>সাবধান:</b> প্রশ্নে "তলের সাথে 30° কোণে" বলা থাকলে অভিলম্বের সাথে কোণ 60°। সূত্রে বসবে 60°।</div>
+<details class="ex"><summary><span class="q">0.05 m² ক্ষেত্রফলের একটি কুণ্ডলীর তল 0.4 T চৌম্বক ক্ষেত্রের সাথে 30° কোণে আছে। প্রতি পাকে ফ্লাক্স কত?</span></summary><div class="sol">
+<div class="row idea"><b>ভাবনা</b><div>তলের সাথে 30°, তাই অভিলম্বের সাথে \(\theta=90^\circ-30^\circ=60^\circ\)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\Phi=BA\cos\theta\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\Phi=0.4\times0.05\times\cos60^\circ=0.01\) Wb</li></ol></div>
+<span class="ans">0.01 Wb</span></div></details>
+</section>
+
+<section class="chap" id="faraday" data-title="ফ্যারাডের সূত্র" data-n="৫.২">
+<div class="sec-head"><span class="num">৫.২</span><h2>ফ্যারাডের সূত্র<span class="en">Faraday's laws of induction</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ওপরের ল্যাবে দেখেছ, চুম্বক কুণ্ডলীর ঠিক মাঝখানে থাকলে ফ্লাক্স সবচেয়ে বেশি, অথচ তখন কাঁটা শূন্যে। ফ্লাক্স <b>কত</b>, সেটা আসল কথা নয়; ফ্লাক্স <b>কত দ্রুত বদলাচ্ছে</b>, সেটাই আসল।</p>
+<div class="def"><b>প্রথম সূত্র:</b> কোনো বদ্ধ কুণ্ডলীতে জড়িত চৌম্বক ফ্লাক্স বদলালে সেখানে তড়িচ্চালক শক্তি আবিষ্ট হয়, এবং যতক্ষণ বদলায় ততক্ষণই থাকে।<br><b>দ্বিতীয় সূত্র:</b> আবিষ্ট তড়িচ্চালক শক্তির মান ফ্লাক্স পরিবর্তনের হারের সমানুপাতিক।
+\[\varepsilon=-N\frac{d\Phi}{dt}\]
+ঋণাত্মক চিহ্নটি দিক বোঝায় (লেঞ্জের সূত্র, পরের অংশ)।</div>
+<p>\(\Phi=BA\cos\theta\) বলে ফ্লাক্স বদলানোর উপায় তিনটি:</p>
+<div class="tw"><table class="t"><tr><th>কী বদলায়</th><th>কীভাবে</th><th>কোথায় কাজে লাগে</th></tr>
+<tr><td>B</td><td>চুম্বক কাছে বা দূরে নেওয়া, পাশের কুণ্ডলীর প্রবাহ বদলানো</td><td>ট্রান্সফরমার, ইন্ডাকশন চুলা, তারহীন চার্জার</td></tr>
+<tr><td>A</td><td>রেলের ওপর দণ্ড সরিয়ে বর্তনী বড়-ছোট করা</td><td>গতীয় তড়িচ্চালক শক্তি</td></tr>
+<tr><td>θ</td><td>ক্ষেত্রের মধ্যে কুণ্ডলী ঘোরানো</td><td>জেনারেটর</td></tr></table></div>
+<p>কুণ্ডলীর রোধ R হলে আবিষ্ট প্রবাহ \(I=\varepsilon/R\), আর মোট প্রবাহিত আধান</p>
+<div class="def">\[q=I\,\Delta t=\frac{N\,\Delta\Phi}{R}\]
+লক্ষ কর, এতে সময় নেই। চুম্বক দ্রুত নিলে প্রবাহ বেশি কিন্তু সময় কম; মোট আধান একই।</div>
+<details class="ex"><summary><span class="q">200 পাকের একটি কুণ্ডলীতে প্রতি পাকের ফ্লাক্স 0.1 s-এ 0.06 Wb থেকে কমে 0.02 Wb হলো। কুণ্ডলীর রোধ 40 Ω হলে আবিষ্ট তড়িচ্চালক শক্তি, প্রবাহ ও প্রবাহিত আধান কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(|\varepsilon|=N\Delta\Phi/\Delta t\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\varepsilon=-200\times\dfrac{0.02-0.06}{0.1}=80\) V</li><li>\(I=80/40=2\) A</li><li>\(q=N\Delta\Phi/R=200\times0.04/40=0.2\) C (মিলিয়ে দেখো: \(2\times0.1=0.2\) C)</li></ol></div>
+<span class="ans">80 V, 2 A, 0.2 C</span></div></details>
+<details class="ex"><summary><span class="q">এক পাকের একটি কুণ্ডলীতে ফ্লাক্স \(\Phi=(5t^2+3t+2)\) mWb, t সেকেন্ডে। t = 2 s সময়ে আবিষ্ট তড়িচ্চালক শক্তির মান কত?</span></summary><div class="sol">
+<div class="row idea"><b>ভাবনা</b><div>ফ্লাক্স সমান হারে বদলাচ্ছে না, তাই অন্তরীকরণ করে ওই মুহূর্তের হার নিতে হবে</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\dfrac{d\Phi}{dt}=(10t+3)\) mWb/s</li><li>t = 2 s: \(|\varepsilon|=10\times2+3=23\) mV</li></ol></div>
+<span class="ans">23 mV</span></div></details>
+</section>
+
+<section class="chap" id="lenz" data-title="লেঞ্জের সূত্র" data-n="৫.৩">
+<div class="sec-head"><span class="num">৫.৩</span><h2>লেঞ্জের সূত্র ও এডি প্রবাহ<span class="en">Lenz's law and eddy currents</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>লেঞ্জের সূত্র:</b> আবিষ্ট প্রবাহের দিক এমন হয় যে, যে পরিবর্তনের কারণে তার সৃষ্টি, সে সেই পরিবর্তনকেই বাধা দেয়।</div>
+<p>মনে রাখার সহজ উপায়: কুণ্ডলী যেন পরিবর্তন অপছন্দ করে। চুম্বক আসতে চাইলে ঠেলে দেয়, যেতে চাইলে টেনে ধরে।</p>
+<h3>কেন এমন হতেই হবে?</h3>
+<p>উল্টোটা ভাবো: চুম্বকের উত্তর মেরু এগোতেই কুণ্ডলী যদি তাকে আকর্ষণ করত, চুম্বক নিজে থেকেই আরও জোরে ছুটত, প্রবাহ আরও বাড়ত, আর বিনা পরিশ্রমে শক্তি তৈরি হতে থাকত। সেটা শক্তির সংরক্ষণ সূত্রের বিরোধী। বাস্তবে বাধার বিরুদ্ধে আমরা যে কাজ করি, সেটাই তড়িৎ শক্তিতে বদলায়।</p>
+<h3>নিজে মেলাও</h3>
+<p>চুম্বকটি কুণ্ডলীর বাঁ দিকে আছে। প্রতিটি ঘটনায় কুণ্ডলীর <b>চুম্বকের দিকের মুখে</b> কোন মেরু তৈরি হবে?</p>
+<div class="sort" id="lzSort"></div>
+<p class="small"><span id="lzScore">০/০ সঠিক</span></p>
+<h3>এডি প্রবাহ <span class="en">Eddy current</span></h3>
+<p>কুণ্ডলীর বদলে একটা আস্ত ধাতুর পাতে ফ্লাক্স বদলালে পাতের ভেতরেই ঘূর্ণির মতো বদ্ধ পথে প্রবাহ চলে। একে <b>এডি প্রবাহ</b> বা ঘূর্ণি প্রবাহ বলে।</p>
+<ul>
+  <li><b>কাজে লাগে:</b> ইন্ডাকশন চুলা, ট্রেনের চৌম্বক ব্রেক, ধাতু শনাক্তকারী যন্ত্র।</li>
+  <li><b>ক্ষতি করে:</b> ট্রান্সফরমার ও মোটরের কোর গরম করে শক্তি নষ্ট করে। তাই কোর আস্ত না বানিয়ে অন্তরক লাগানো পাতলা পাত স্তরে স্তরে সাজানো হয়।</li>
+</ul>
+<div class="note"><b>বাড়িতে দেখো:</b> শক্তিশালী ছোট চুম্বক তামা বা অ্যালুমিনিয়ামের নলের ভেতর ছাড়লে অনেক ধীরে পড়ে, যদিও এসব ধাতু চুম্বকে আটকায় না। নলে আবিষ্ট এডি প্রবাহ পতনকে বাধা দেয়।</div>
+</section>
+
+<section class="chap" id="motional" data-title="গতীয় তড়িচ্চালক শক্তি" data-n="৫.৪">
+<div class="sec-head"><span class="num">৫.৪</span><h2>গতীয় তড়িচ্চালক শক্তি<span class="en">Motional emf</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>দুটি সমান্তরাল রেলের ওপর একটি পরিবাহী দণ্ড ডান দিকে সরছে। চৌম্বক ক্ষেত্র পাতার ভেতরের দিকে (× চিহ্ন)। দণ্ড সরলে বর্তনীর ক্ষেত্রফল বাড়ে, তাই ফ্লাক্সও বাড়ে।</p>
+<div class="diagram"><svg viewBox="0 0 440 210" role="img" aria-label="চৌম্বক ক্ষেত্রে রেলের ওপর v বেগে ডানে চলা দণ্ড; দণ্ডে প্রবাহ ওপর দিকে, চৌম্বক বল বাঁ দিকে">
+  <g id="rlX" style="fill:var(--muted)"></g>
+  <path d="M60 40H400M60 170H400M60 40V80M60 130V170" fill="none" style="stroke:var(--ink)" stroke-width="3"/>
+  <rect x="50" y="80" width="20" height="50" fill="none" style="stroke:var(--ink)" stroke-width="2.5"/><text x="28" y="110" class="lbl" style="fill:var(--ink)">R</text>
+  <line x1="270" y1="32" x2="270" y2="178" style="stroke:var(--a)" stroke-width="8" stroke-linecap="round"/>
+  <line x1="280" y1="105" x2="345" y2="105" style="stroke:var(--r)" stroke-width="3" marker-end="url(#hR)"/><text x="352" y="110" class="lbl" style="fill:var(--r)">v</text>
+  <line x1="260" y1="105" x2="205" y2="105" style="stroke:var(--b)" stroke-width="3" marker-end="url(#hB)"/><text x="186" y="110" class="lbl" style="fill:var(--b)">F</text>
+  <line x1="286" y1="160" x2="286" y2="125" style="stroke:var(--c)" stroke-width="3" marker-end="url(#hC)"/><text x="294" y="150" class="lbl" style="fill:var(--c)">I</text>
+  <line x1="190" y1="28" x2="140" y2="28" style="stroke:var(--c)" stroke-width="3" marker-end="url(#hC)"/><text x="196" y="32" class="lbl" style="fill:var(--c)">I</text>
+  <line x1="108" y1="44" x2="108" y2="166" style="stroke:var(--muted)" stroke-width="1.5" marker-start="url(#hK)" marker-end="url(#hK)"/><text x="116" y="110" class="lbl" style="fill:var(--muted)">l</text>
+</svg></div>
+<div class="def">\(\Delta t\) সময়ে ক্ষেত্রফল বাড়ে \(l\,v\,\Delta t\), তাই
+\[\varepsilon=\frac{B\,l\,v\,\Delta t}{\Delta t}=Blv\]
+বেগ ক্ষেত্রের সাথে θ কোণ করলে \(\varepsilon=Blv\sin\theta\)।</div>
+<p><b>ফ্লেমিংয়ের ডান হাতের নিয়ম:</b> ডান হাতের বুড়ো আঙুল গতির দিকে, তর্জনী ক্ষেত্রের দিকে রাখলে মধ্যমা আবিষ্ট প্রবাহের দিক দেখায়। (মোটরে বাম হাত, জেনারেটরে ডান হাত।)</p>
+<h3>শক্তি আসে কোথা থেকে?</h3>
+<p>দণ্ডে প্রবাহ চললেই তার ওপর চৌম্বক বল \(F=BIl\) গতির উল্টো দিকে কাজ করে। সমবেগে চালাতে তোমাকে ঠিক ততটা বলে টানতে হয়, আর সেই যান্ত্রিক ক্ষমতা \(Fv\) পুরোটাই রোধে তাপ \(I^2R\) হয়।</p>
+<details class="ex"><summary><span class="q">0.5 T ক্ষেত্রে 0.4 m দূরত্বের দুই রেলের ওপর একটি দণ্ড 6 m/s বেগে চলছে। বর্তনীর রোধ 2 Ω। তড়িচ্চালক শক্তি, প্রবাহ, দণ্ড টানার বল ও ক্ষমতা কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\varepsilon=Blv=0.5\times0.4\times6=1.2\) V</li><li>\(I=1.2/2=0.6\) A</li><li>\(F=BIl=0.5\times0.6\times0.4=0.12\) N</li><li>\(P=Fv=0.12\times6=0.72\) W, আর \(I^2R=0.36\times2=0.72\) W, দুটি সমান</li></ol></div>
+<span class="ans">1.2 V, 0.6 A, 0.12 N, 0.72 W</span></div></details>
+<details class="ex"><summary><span class="q">50 m ডানাবিশিষ্ট একটি বিমান 250 m/s বেগে অনুভূমিকভাবে উড়ছে। ভূচৌম্বক ক্ষেত্রের উল্লম্ব উপাংশ \(4\times10^{-5}\) T হলে দুই ডানার প্রান্তের বিভব পার্থক্য কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\varepsilon=Blv=4\times10^{-5}\times50\times250=0.5\) V</li></ol></div>
+<span class="ans">0.5 V</span></div></details>
+<details class="ex"><summary><span class="q">1 m লম্বা একটি পরিবাহী দণ্ড এক প্রান্তকে কেন্দ্র করে 0.5 T ক্ষেত্রের লম্ব তলে সেকেন্ডে 10 বার ঘোরে। দুই প্রান্তের মধ্যে আবিষ্ট তড়িচ্চালক শক্তি কত?</span></summary><div class="sol">
+<div class="row idea"><b>ভাবনা</b><div>দণ্ডের এক প্রান্ত স্থির, অন্য প্রান্তের বেগ \(\omega l\); গড় বেগ \(\omega l/2\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\omega=2\pi\times10=62.83\) rad/s</li><li>\(\varepsilon=\tfrac12B\omega l^2=0.5\times0.5\times62.83\times1^2=15.7\) V</li></ol></div>
+<span class="ans">15.7 V</span></div></details>
+</section>
+
+<section class="chap" id="self" data-title="স্বকীয় আবেশ" data-n="৫.৫">
+<div class="sec-head"><span class="num">৫.৫</span><h2>স্বকীয় আবেশ<span class="en">Self induction</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কুণ্ডলীতে প্রবাহ চললে তার নিজের ফ্লাক্স নিজের ভেতর দিয়েই যায়। প্রবাহ বদলালে সেই ফ্লাক্সও বদলায়, আর কুণ্ডলী নিজের মধ্যেই তড়িচ্চালক শক্তি আবিষ্ট করে প্রবাহের পরিবর্তনকে বাধা দেয়। এটা অনেকটা ভরের জড়তার মতো: ভারী জিনিস যেমন হঠাৎ চলতে বা থামতে চায় না, আবেশকে প্রবাহও তেমনি হঠাৎ বাড়তে বা কমতে পারে না।</p>
+<div class="def">\[N\Phi=LI,\qquad\varepsilon=-L\frac{dI}{dt},\qquad U=\tfrac12LI^2\]
+L হলো <b>স্বকীয় আবেশ গুণাঙ্ক</b>, একক হেনরি (H)। প্রবাহ সেকেন্ডে 1 A হারে বদলালে 1 V আবিষ্ট হলে L = 1 H।</div>
+<p>দীর্ঘ সলিনয়েডের ভেতর \(B=\mu_0NI/l\), তাই</p>
+<div class="def">\[L=\frac{N\,B\,A}{I}=\frac{\mu_0N^2A}{l}\]
+পাকসংখ্যা দ্বিগুণ করলে L চার গুণ। ভেতরে লোহার কোর দিলে L আরও \(\mu_r\) গুণ।</div>
+<div class="note"><b>চেনা উদাহরণ:</b> ফ্যান বা মোটরের সুইচ বন্ধ করার সময় মাঝে মাঝে ছোট স্ফুলিঙ্গ দেখা যায়। প্রবাহ এক মুহূর্তে শূন্য হতে চায় বলে \(dI/dt\) বিশাল, আবিষ্ট ভোল্টেজও বিশাল।</div>
+<details class="ex"><summary><span class="q">500 পাকের কুণ্ডলীতে 2 A প্রবাহে প্রতি পাকে \(4\times10^{-3}\) Wb ফ্লাক্স জড়িত হয়। স্বকীয় আবেশ গুণাঙ্ক কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(L=\dfrac{N\Phi}{I}=\dfrac{500\times4\times10^{-3}}{2}=1\) H</li></ol></div>
+<span class="ans">1 H</span></div></details>
+<details class="ex"><summary><span class="q">0.5 H আবেশকে 4 A প্রবাহ 0.05 s-এ শূন্য হলো। আবিষ্ট তড়িচ্চালক শক্তি ও আগে জমা থাকা শক্তি কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\varepsilon=-0.5\times\dfrac{0-4}{0.05}=40\) V, আগের প্রবাহের দিকেই (প্রবাহ ধরে রাখতে চায়)</li><li>\(U=\tfrac12\times0.5\times4^2=4\) J</li></ol></div>
+<span class="ans">40 V, 4 J</span></div></details>
+<details class="ex"><summary><span class="q">0.5 m লম্বা, 10 cm² প্রস্থচ্ছেদের বায়ু-কোর সলিনয়েডে 1000 পাক আছে। L কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(A=10\times10^{-4}=10^{-3}\) m²</li><li>\(L=\dfrac{4\pi\times10^{-7}\times1000^2\times10^{-3}}{0.5}=2.51\times10^{-3}\) H</li></ol></div>
+<span class="ans">2.51 mH</span></div></details>
+</section>
+
+<section class="chap" id="mutual" data-title="পারস্পরিক আবেশ" data-n="৫.৬">
+<div class="sec-head"><span class="num">৫.৬</span><h2>পারস্পরিক আবেশ<span class="en">Mutual induction</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>পাশাপাশি দুটি কুণ্ডলীর একটিতে (মুখ্য) প্রবাহ বদলালে অন্যটিতে (গৌণ) তড়িচ্চালক শক্তি আবিষ্ট হয়, যদিও দুটির মধ্যে কোনো তারের সংযোগ নেই। তারহীন চার্জার ঠিক এভাবেই চলে।</p>
+<div class="def">\[N_2\Phi_2=MI_1,\qquad\varepsilon_2=-M\frac{dI_1}{dt}\]
+M হলো <b>পারস্পরিক আবেশ গুণাঙ্ক</b>, একক হেনরি (H)। একই সলিনয়েডের ওপর জড়ানো দুই কুণ্ডলীর জন্য \(M=\mu_0N_1N_2A/l\)।</div>
+<p>M নির্ভর করে দুই কুণ্ডলীর পাকসংখ্যা, আকার, দূরত্ব, পরস্পরের দিকের কোণ আর কোরের পদার্থের ওপর। প্রবাহের ওপর নয়।</p>
+<details class="ex"><summary><span class="q">দুটি কুণ্ডলীর পারস্পরিক আবেশ গুণাঙ্ক 0.2 H। মুখ্য কুণ্ডলীর প্রবাহ 0.02 s-এ 5 A থেকে 1 A হলে গৌণ কুণ্ডলীতে তড়িচ্চালক শক্তি কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\varepsilon_2=-0.2\times\dfrac{1-5}{0.02}=40\) V</li></ol></div>
+<span class="ans">40 V</span></div></details>
+<details class="ex"><summary><span class="q">আগের 0.5 m লম্বা, 10 cm², 1000 পাকের সলিনয়েডের ওপর আরও 200 পাক জড়ানো হলো। M কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(M=\dfrac{4\pi\times10^{-7}\times1000\times200\times10^{-3}}{0.5}=5.03\times10^{-4}\) H</li></ol></div>
+<span class="ans">0.503 mH</span></div></details>
+</section>
+
+<section class="chap" id="transformer" data-title="ট্রান্সফরমার" data-n="৫.৭">
+<div class="sec-head"><span class="num">৫.৭</span><h2>ট্রান্সফরমার<span class="en">Transformer</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একই লোহার কোরে জড়ানো দুটি কুণ্ডলী। মুখ্য কুণ্ডলীর পরিবর্তী প্রবাহ কোরে বদলাতে থাকা ফ্লাক্স তৈরি করে, আর সেই একই ফ্লাক্স গৌণ কুণ্ডলীর প্রতিটি পাকেও যায়। তাই <b>প্রতি পাকে ভোল্টেজ দুই দিকেই সমান</b>; যেদিকে পাক বেশি, সেদিকে ভোল্টেজ বেশি।</p>
+<div class="def">\[\frac{V_s}{V_p}=\frac{N_s}{N_p},\qquad\text{আদর্শ হলে }V_pI_p=V_sI_s,\qquad\eta=\frac{V_sI_s}{V_pI_p}\times100\%\]
+\(N_s&gt;N_p\) হলে <b>আরোহী</b> (step-up), \(N_s&lt;N_p\) হলে <b>অবরোহী</b> (step-down)।</div>
+
+<div class="lab" id="tr">
+  <div class="lab-head"><b>ট্রান্সফরমার ক্যালকুলেটর</b><span class="tag">পাকসংখ্যা বদলাও, তারপর DC দিয়ে দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="trSvg" viewBox="0 0 420 270" role="img" aria-label="মুখ্য ও গৌণ কুণ্ডলীসহ ট্রান্সফরমার"></svg></div>
+    <div class="controls">
+      <div class="btns" id="trMode"><button class="b on" type="button" data-m="ac">AC</button><button class="b" type="button" data-m="dc">DC (ব্যাটারি)</button></div>
+      <div class="btns"><button class="b" type="button" id="trChg">চার্জার</button><button class="b" type="button" id="trUp">১০ গুণ আরোহী</button></div>
+      <div class="ctl"><label for="trV">মুখ্য ভোল্টেজ Vp <output id="trVo"></output></label><input type="range" id="trV" min="0" max="400" step="10" value="220"></div>
+      <div class="ctl"><label for="trP">মুখ্য পাকসংখ্যা Np <output id="trPo"></output></label><input type="range" id="trP" min="10" max="2000" step="10" value="1000"></div>
+      <div class="ctl"><label for="trS">গৌণ পাকসংখ্যা Ns <output id="trSo"></output></label><input type="range" id="trS" min="10" max="2000" step="10" value="500"></div>
+      <div class="ctl"><label for="trR">গৌণ দিকের লোড R <output id="trRo"></output></label><input type="range" id="trR" min="10" max="1000" step="10" value="110"></div>
+      <div class="ctl"><label for="trE">কর্মদক্ষতা η <output id="trEo"></output></label><input type="range" id="trE" min="50" max="100" step="1" value="100"></div>
+      <dl class="readout" id="trOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="trWork"></ol></div>
+</div>
+
+<h3>দূরে বিদ্যুৎ পাঠাতে এত উচ্চ ভোল্টেজ কেন?</h3>
+<p>লাইনে তাপ হিসেবে নষ্ট হয় \(I^2R\)। একই ক্ষমতা \(P=VI\) পাঠাতে V বাড়ালে I কমে, আর ক্ষতি কমে বর্গের হারে। ভোল্টেজ ১০ গুণ করলে ক্ষতি ১০০ ভাগের এক ভাগ। তাই কেন্দ্রে আরোহী আর এলাকায় অবরোহী ট্রান্সফরমার বসে।</p>
+<h3>শক্তি কোথায় নষ্ট হয়?</h3>
+<ul>
+  <li><b>তামার ক্ষতি:</b> তারের রোধে \(I^2R\) তাপ। প্রতিকার: মোটা তার।</li>
+  <li><b>এডি প্রবাহ:</b> কোরে ঘূর্ণি প্রবাহ। প্রতিকার: স্তরে স্তরে সাজানো (laminated) কোর।</li>
+  <li><b>হিস্টেরেসিস:</b> কোর বারবার উল্টো দিকে চুম্বকিত হওয়া। প্রতিকার: নরম লোহা।</li>
+  <li><b>ফ্লাক্স ক্ষরণ:</b> সব ফ্লাক্স গৌণ কুণ্ডলীতে না পৌঁছানো।</li>
+</ul>
+<details class="ex"><summary><span class="q">একটি আদর্শ ট্রান্সফরমারের মুখ্য কুণ্ডলীতে 2000 পাক ও 220 V। গৌণ দিকে 11 V ও 2 A দরকার। গৌণ পাকসংখ্যা ও মুখ্য প্রবাহ কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(N_s=N_p\dfrac{V_s}{V_p}=2000\times\dfrac{11}{220}=100\)</li><li>\(I_p=\dfrac{V_sI_s}{V_p}=\dfrac{11\times2}{220}=0.1\) A</li></ol></div>
+<span class="ans">100 পাক, 0.1 A</span></div></details>
+<details class="ex"><summary><span class="q">একটি ট্রান্সফরমার 220 V থেকে 0.3 A নেয় এবং 12 V-এ 5 A দেয়। কর্মদক্ষতা কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>প্রদত্ত ক্ষমতা \(220\times0.3=66\) W, প্রাপ্ত ক্ষমতা \(12\times5=60\) W</li><li>\(\eta=60/66=0.909\)</li></ol></div>
+<span class="ans">90.9%</span></div></details>
+<details class="ex"><summary><span class="q">2 Ω রোধের লাইনে 10 kW ক্ষমতা পাঠানো হবে। 250 V ও 5000 V-এ পাঠালে লাইনে ক্ষতি কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>250 V: \(I=10000/250=40\) A, ক্ষতি \(40^2\times2=3200\) W (৩২%)</li><li>5000 V: \(I=2\) A, ক্ষতি \(2^2\times2=8\) W (০.০৮%)</li></ol></div>
+<span class="ans">3200 W বনাম 8 W</span></div></details>
+</section>
+
+<section class="chap" id="generator" data-title="AC জেনারেটর" data-n="৫.৮">
+<div class="sec-head"><span class="num">৫.৮</span><h2>AC জেনারেটর<span class="en">AC generator</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>চৌম্বক ক্ষেত্রে কুণ্ডলী ঘোরালে θ বদলায়, তাই ফ্লাক্স একবার বাড়ে একবার কমে, আর তড়িচ্চালক শক্তির দিকও প্রতি আধা পাকে উল্টে যায়। বাষ্প, পানি বা বাতাস যা দিয়েই ঘোরানো হোক, বিদ্যুৎকেন্দ্রের মূল কথা এটুকুই।</p>
+<div class="def">\(t=0\)-তে তল ক্ষেত্রের লম্ব ধরলে \(\Phi=BA\cos\omega t\), তাই
+\[\varepsilon=-N\frac{d\Phi}{dt}=\varepsilon_0\sin\omega t,\qquad\varepsilon_0=NBA\omega\]</div>
+
+<div class="lab" id="gn">
+  <div class="lab-head"><b>জেনারেটর ল্যাব</b><span class="tag">কুণ্ডলীটি প্রান্ত থেকে দেখা · সময় অনেক ধীরে</span></div>
+  <div class="lab-body">
+    <div class="stage">
+      <svg id="gnSvg" viewBox="0 0 420 220" role="img" aria-label="দুই মেরুর মাঝে ঘূর্ণায়মান কুণ্ডলীর প্রান্তদৃশ্য"></svg>
+      <svg id="gnPlot" viewBox="0 0 420 200" role="img" aria-label="সময়ের সাথে তড়িচ্চালক শক্তি ও ফ্লাক্সের লেখচিত্র"></svg>
+    </div>
+    <div class="controls">
+      <div class="btns"><button class="b" type="button" id="gnGo">▶ ঘোরাও</button></div>
+      <div class="ctl"><label for="gnT">সময় t <output id="gnTo"></output></label><input type="range" id="gnT" min="0" max="40" step="0.1" value="3"></div>
+      <div class="ctl"><label for="gnF">কম্পাঙ্ক f <output id="gnFo"></output></label><input type="range" id="gnF" min="0" max="60" step="5" value="50"></div>
+      <div class="ctl"><label for="gnN">পাকসংখ্যা N <output id="gnNo"></output></label><input type="range" id="gnN" min="1" max="200" step="1" value="100"></div>
+      <div class="ctl"><label for="gnB">চৌম্বক ক্ষেত্র B <output id="gnBo"></output></label><input type="range" id="gnB" min="0" max="1" step="0.05" value="0.5"></div>
+      <div class="ctl"><label for="gnA">ক্ষেত্রফল A <output id="gnAo"></output></label><input type="range" id="gnA" min="10" max="500" step="10" value="200"></div>
+      <dl class="readout" id="gnOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="gnWork"></ol></div>
+</div>
+<ul>
+  <li>তল ক্ষেত্রের <b>লম্ব</b>: ফ্লাক্স সর্বোচ্চ, কিন্তু সেই মুহূর্তে বদলাচ্ছে না, তাই \(\varepsilon=0\)।</li>
+  <li>তল ক্ষেত্রের <b>সমান্তরাল</b>: ফ্লাক্স শূন্য, কিন্তু সবচেয়ে দ্রুত বদলাচ্ছে, তাই \(\varepsilon=\varepsilon_0\)।</li>
+  <li>AC জেনারেটরে থাকে স্লিপ রিং। তার বদলে কমুটেটর লাগালে বাইরের বর্তনীতে প্রবাহ একমুখী হয়, সেটাই DC জেনারেটর।</li>
+</ul>
+<details class="ex"><summary><span class="q">100 পাকের 200 cm² ক্ষেত্রফলের একটি কুণ্ডলী 0.5 T ক্ষেত্রে সেকেন্ডে 50 বার ঘোরে। সর্বোচ্চ তড়িচ্চালক শক্তি কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\omega=2\pi\times50=314.16\) rad/s, \(A=200\times10^{-4}=0.02\) m²</li><li>\(\varepsilon_0=NBA\omega=100\times0.5\times0.02\times314.16=314\) V</li></ol></div>
+<span class="ans">প্রায় 314 V (rms প্রায় 222 V, বাসার লাইনের কাছাকাছি)</span></div></details>
+</section>
+
+<section class="chap" id="ac" data-title="শীর্ষ মান ও rms মান" data-n="৫.৯">
+<div class="sec-head"><span class="num">৫.৯</span><h2>পরিবর্তী প্রবাহ: শীর্ষ মান, গড় মান ও rms মান<span class="en">Peak, mean and rms values</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বাসার লাইনের ভোল্টেজ সেকেন্ডে ৫০ বার পুরো চক্র ঘুরে আসে। এক চক্রের গড় শূন্য, অথচ বাতি জ্বলে, হিটার গরম হয়। তাহলে "220 V" কথাটার মানে কী? নিচে দুটি একই রকম বাতি আছে, একটিতে AC, অন্যটিতে DC। <b>DC ভোল্টেজ বদলে দুটির উজ্জ্বলতা সমান কর।</b></p>
+
+<div class="lab" id="rm">
+  <div class="lab-head"><b>rms খুঁজে বের কর</b><span class="tag">দুই বাতির রোধ সমান, 484 Ω</span></div>
+  <div class="lab-body">
+    <div class="stage">
+      <svg id="rmSvg" viewBox="0 0 420 150" role="img" aria-label="AC ও DC-তে জ্বলা দুটি বাতি"></svg>
+      <svg id="rmPlot" viewBox="0 0 420 220" role="img" aria-label="AC ভোল্টেজের লেখচিত্রে শীর্ষ মান ও rms মান"></svg>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="rmP">AC শীর্ষ মান V₀ <output id="rmPo"></output></label><input type="range" id="rmP" min="0" max="400" step="1" value="311"></div>
+      <div class="ctl"><label for="rmD">DC ভোল্টেজ <output id="rmDo"></output></label><input type="range" id="rmD" min="0" max="400" step="1" value="100"></div>
+      <div class="btns"><button class="b" type="button" id="rmFit">উত্তর দেখাও</button><button class="b" type="button" id="rmSq" aria-pressed="false">v² লেখচিত্র</button></div>
+      <dl class="readout" id="rmOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="rmWork"></ol></div>
+</div>
+
+<div class="def"><b>মূল গড় বর্গ মান (rms):</b> যে স্থির (DC) ভোল্টেজ একই রোধে একই হারে তাপ দেয়, সেটাই পরিবর্তী ভোল্টেজের rms বা কার্যকর মান। \(\sin^2\)-এর এক চক্রের গড় \(\tfrac12\), তাই
+\[V_{rms}=\frac{V_0}{\sqrt2}=0.707V_0,\qquad I_{rms}=\frac{I_0}{\sqrt2}\]
+অর্ধচক্রের গড় মান \(V_{av}=\dfrac{2V_0}{\pi}=0.637V_0\); পূর্ণচক্রের গড় শূন্য।</div>
+<ul>
+  <li>AC ভোল্টমিটার ও অ্যামিটার rms মান দেখায়। 220 V লাইনের শীর্ষ মান \(220\sqrt2\approx311\) V।</li>
+  <li>\(v=V_0\sin\omega t\)-এ সামনের সংখ্যাটি শীর্ষ মান, t-এর সহগ \(\omega=2\pi f\)।</li>
+</ul>
+<details class="ex"><summary><span class="q">একটি পরিবর্তী ভোল্টেজ \(v=311\sin314t\) (SI এককে)। rms মান, কম্পাঙ্ক ও অর্ধচক্রের গড় মান কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(V_{rms}=311/\sqrt2=219.9\) V</li><li>\(f=314/2\pi=49.97\approx50\) Hz</li><li>\(V_{av}=2\times311/\pi=198\) V</li></ol></div>
+<span class="ans">প্রায় 220 V, 50 Hz, 198 V</span></div></details>
+<details class="ex"><summary><span class="q">50 Hz, 311 V শীর্ষ মানের ভোল্টেজ শূন্য থেকে শুরু হলে \(\tfrac{1}{600}\) s পরে মান কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\omega t=2\pi\times50\times\tfrac{1}{600}=\tfrac{\pi}{6}=30^\circ\)</li><li>\(v=311\times\sin30^\circ=155.5\) V</li></ol></div>
+<span class="ans">155.5 V</span></div></details>
+<details class="ex"><summary><span class="q">220 V, 100 W বাতির ভেতর দিয়ে প্রবাহের rms ও শীর্ষ মান কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(I_{rms}=P/V=100/220=0.455\) A</li><li>\(I_0=\sqrt2\times0.4545=0.643\) A</li></ol></div>
+<span class="ans">0.455 A, 0.643 A</span></div></details>
+</section>
+
+<section class="chap" id="reactance" data-title="R, L, C ও প্রতিবন্ধকতা" data-n="৫.১০">
+<div class="sec-head"><span class="num">৫.১০</span><h2>AC বর্তনীতে রোধক, আবেশক ও ধারক<span class="en">Reactance, impedance and resonance</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>রোধক AC-DC দুটোতেই একই রকম বাধা দেয়। আবেশক আর ধারকের বাধা কিন্তু কম্পাঙ্কের ওপর নির্ভর করে, আর তারা প্রবাহকে ভোল্টেজের থেকে আগে বা পরে সরিয়ে দেয়।</p>
+<div class="tw"><table class="t"><tr><th>উপাদান</th><th>বাধা</th><th>দশা</th><th>f = 0 (DC) হলে</th></tr>
+<tr><td>রোধক R</td><td>\(R\)</td><td>প্রবাহ ও ভোল্টেজ একই দশায়</td><td>একই</td></tr>
+<tr><td>আবেশক L</td><td>\(X_L=\omega L=2\pi fL\)</td><td>প্রবাহ ভোল্টেজের 90° পেছনে</td><td>কোনো বাধা নেই</td></tr>
+<tr><td>ধারক C</td><td>\(X_C=\dfrac{1}{\omega C}=\dfrac{1}{2\pi fC}\)</td><td>প্রবাহ ভোল্টেজের 90° সামনে</td><td>প্রবাহ বন্ধ</td></tr></table></div>
+<p>\(X_L\)-কে আবেশী প্রতিক্রিয়তা আর \(X_C\)-কে ধারকীয় প্রতিক্রিয়তা (reactance) বলে; একক ওহম।</p>
+<div class="def"><b>শ্রেণি R-L-C বর্তনী:</b> \(V_L\) ও \(V_C\) পরস্পর বিপরীতমুখী, দুটিই \(V_R\)-এর লম্ব। ভেক্টরের মতো যোগ করলে <b>প্রতিবন্ধকতা</b> (impedance)
+\[Z=\sqrt{R^2+(X_L-X_C)^2},\qquad I=\frac VZ,\qquad\tan\phi=\frac{X_L-X_C}{R}\]
+গড় ক্ষমতা \(P=V_{rms}I_{rms}\cos\phi=I_{rms}^2R\); \(\cos\phi=R/Z\) হলো ক্ষমতা গুণাঙ্ক।</div>
+
+<div class="lab" id="lc">
+  <div class="lab-head"><b>R-L-C বর্তনী ল্যাব</b><span class="tag">কম্পাঙ্ক বদলে অনুনাদ খোঁজো</span></div>
+  <div class="lab-body">
+    <div class="stage">
+      <svg id="lcWave" viewBox="0 0 420 180" role="img" aria-label="ভোল্টেজ ও প্রবাহের তরঙ্গ"></svg>
+      <svg id="lcPh" viewBox="0 0 420 200" role="img" aria-label="ভোল্টেজগুলোর ফেজর চিত্র"></svg>
+      <svg id="lcRes" viewBox="0 0 420 180" role="img" aria-label="কম্পাঙ্কের সাথে প্রবাহের লেখচিত্র"></svg>
+    </div>
+    <div class="controls">
+      <div class="btns" id="lcMode"><button class="b" type="button" data-m="R">R</button><button class="b" type="button" data-m="RL">R-L</button><button class="b" type="button" data-m="RC">R-C</button><button class="b on" type="button" data-m="RLC">R-L-C</button></div>
+      <div class="ctl"><label for="lcV">ভোল্টেজ V (rms) <output id="lcVo"></output></label><input type="range" id="lcV" min="0" max="240" step="10" value="220"></div>
+      <div class="ctl"><label for="lcF">কম্পাঙ্ক f <output id="lcFo"></output></label><input type="range" id="lcF" min="0" max="200" step="0.1" value="50"></div>
+      <div class="ctl"><label for="lcR">রোধ R <output id="lcRo"></output></label><input type="range" id="lcR" min="0" max="200" step="1" value="40"></div>
+      <div class="ctl"><label for="lcL">আবেশ L <output id="lcLo"></output></label><input type="range" id="lcL" min="0" max="1000" step="10" value="200"></div>
+      <div class="ctl"><label for="lcC">ধারকত্ব C <output id="lcCo"></output></label><input type="range" id="lcC" min="10" max="500" step="5" value="100"></div>
+      <div class="btns"><button class="b" type="button" id="lcGo">অনুনাদে যাও</button></div>
+      <dl class="readout" id="lcOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="lcWork"></ol></div>
+</div>
+
+<h3>অনুনাদ <span class="en">Resonance</span></h3>
+<p>কম্পাঙ্ক বাড়ালে \(X_L\) বাড়ে, \(X_C\) কমে। যে কম্পাঙ্কে দুটি সমান, সেখানে পরস্পরকে কাটাকাটি করে, \(Z=R\) সর্বনিম্ন আর প্রবাহ সর্বোচ্চ হয়।</p>
+<div class="def">\[f_0=\frac{1}{2\pi\sqrt{LC}}\]
+রেডিওর চাকা ঘুরিয়ে স্টেশন ধরা মানে বর্তনীর \(f_0\)-কে ওই স্টেশনের কম্পাঙ্কের সমান করা।</div>
+<details class="ex"><summary><span class="q">220 V, 50 Hz লাইনে আলাদাভাবে (ক) 0.1 H আবেশক ও (খ) 100 µF ধারক লাগালে প্রবাহ কত? (রোধ নগণ্য)</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(X_L=2\pi\times50\times0.1=31.4\) Ω, \(I=220/31.4=7.0\) A</li><li>\(X_C=\dfrac{1}{2\pi\times50\times10^{-4}}=31.8\) Ω, \(I=220/31.8=6.91\) A</li></ol></div>
+<span class="ans">(ক) 7.0 A (খ) 6.91 A</span></div></details>
+<details class="ex"><summary><span class="q">220 V, 50 Hz লাইনে R = 40 Ω, L = 0.2 H ও C = 100 µF শ্রেণিতে যুক্ত। প্রতিবন্ধকতা, প্রবাহ, দশা পার্থক্য ও ক্ষমতা কত? কোন কম্পাঙ্কে অনুনাদ হবে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(X_L=62.8\) Ω, \(X_C=31.8\) Ω, \(X_L-X_C=31.0\) Ω</li><li>\(Z=\sqrt{40^2+31.0^2}=50.6\) Ω, \(I=220/50.6=4.35\) A</li><li>\(\phi=\tan^{-1}(31.0/40)=37.8^\circ\), প্রবাহ ভোল্টেজের পেছনে</li><li>\(P=I^2R=4.347^2\times40\approx756\) W</li><li>\(f_0=\dfrac{1}{2\pi\sqrt{0.2\times10^{-4}}}=35.6\) Hz, তখন \(I=220/40=5.5\) A</li></ol></div>
+<span class="ans">50.6 Ω, 4.35 A, 37.8°, 756 W; 35.6 Hz</span></div></details>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বোর্ড-ধাঁচের প্রশ্ন। আগে নিজে চেষ্টা কর, তারপর সমাধান মিলিয়ে নাও।</p>
+<details class="ex"><summary><span class="q"><b>১.</b> 50 পাকের 200 cm² ক্ষেত্রফলের একটি কুণ্ডলীর তল 0.6 T সুষম ক্ষেত্রের লম্বভাবে রাখা। কুণ্ডলীর রোধ 5 Ω। (গ) 0.2 s-এ ক্ষেত্রটি শূন্য করা হলে গড় আবিষ্ট তড়িচ্চালক শক্তি কত? (ঘ) ক্ষেত্র ঠিক রেখে একই সময়ে কুণ্ডলীটি 180° ঘোরালে বেশি আধান প্রবাহিত হবে কি? বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(\Phi=BA=0.6\times0.02=0.012\) Wb</li><li>\(\varepsilon=50\times\dfrac{0.012}{0.2}=3\) V</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>ক্ষেত্র শূন্য করলে \(\Delta\Phi=0.012\) Wb, \(q=\dfrac{50\times0.012}{5}=0.12\) C</li><li>180° ঘোরালে ফ্লাক্স \(+0.012\) থেকে \(-0.012\) Wb, তাই \(\Delta\Phi=0.024\) Wb</li><li>\(\varepsilon=50\times0.024/0.2=6\) V, \(q=50\times0.024/5=0.24\) C</li></ol></div>
+<span class="ans">(গ) 3 V (ঘ) হ্যাঁ, দ্বিগুণ: 0.24 C বনাম 0.12 C</span></div></details>
+<details class="ex"><summary><span class="q"><b>২.</b> 0.8 T উল্লম্ব ক্ষেত্রে 0.5 m দূরত্বের দুটি মসৃণ অনুভূমিক রেলের ওপর একটি দণ্ড 5 m/s সমবেগে টানা হচ্ছে। রেলের এক প্রান্তে 4 Ω রোধ। (গ) বর্তনীর প্রবাহ কত? (ঘ) দণ্ডের বেগ দ্বিগুণ করলে টানার বল ও ক্ষমতা উভয়ই দ্বিগুণ হবে কি?</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(\varepsilon=Blv=0.8\times0.5\times5=2\) V</li><li>\(I=2/4=0.5\) A</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>5 m/s: \(F=BIl=0.8\times0.5\times0.5=0.2\) N, \(P=Fv=1\) W</li><li>10 m/s: \(\varepsilon=4\) V, \(I=1\) A, \(F=0.4\) N, \(P=4\) W</li><li>\(F=B^2l^2v/R\propto v\), কিন্তু \(P=B^2l^2v^2/R\propto v^2\)</li></ol></div>
+<span class="ans">(গ) 0.5 A (ঘ) না: বল দ্বিগুণ, ক্ষমতা চার গুণ</span></div></details>
+<details class="ex"><summary><span class="q"><b>৩.</b> একটি ছোট বিদ্যুৎকেন্দ্র 220 V-এ 44 kW উৎপন্ন করে। গ্রামে যাওয়ার লাইনের রোধ 0.1 Ω। কেন্দ্রে 200 পাকের মুখ্য কুণ্ডলীর একটি আদর্শ ট্রান্সফরমার আছে, যা ভোল্টেজ 11 kV করে। (গ) গৌণ কুণ্ডলীর পাকসংখ্যা কত? (ঘ) ট্রান্সফরমার ব্যবহার করা কতটা যুক্তিযুক্ত, লাইনের ক্ষতি তুলনা করে দেখাও।</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(N_s=200\times\dfrac{11000}{220}=10000\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>220 V-এ: \(I=44000/220=200\) A, ক্ষতি \(200^2\times0.1=4000\) W</li><li>11 kV-এ: \(I=44000/11000=4\) A, ক্ষতি \(4^2\times0.1=1.6\) W</li><li>ভোল্টেজ ৫০ গুণ, তাই ক্ষতি \(50^2=2500\) ভাগের এক ভাগ</li></ol></div>
+<span class="ans">(গ) 10000 পাক (ঘ) খুবই যুক্তিযুক্ত: 4000 W-এর জায়গায় 1.6 W</span></div></details>
+<details class="ex"><summary><span class="q"><b>৪.</b> 200 পাকের 100 cm² ক্ষেত্রফলের একটি কুণ্ডলী 0.35 T ক্ষেত্রে 50 Hz কম্পাঙ্কে ঘুরছে। এর সাথে 30 Ω রোধক ও 0.1 H আবেশক শ্রেণিতে যুক্ত (কুণ্ডলীর নিজের রোধ ও আবেশ নগণ্য)। (গ) উৎপন্ন তড়িচ্চালক শক্তির rms মান কত? (ঘ) বর্তনীতে উপযুক্ত মানের একটি ধারক শ্রেণিতে যোগ করে প্রবাহ 40%-এর বেশি বাড়ানো সম্ভব কি?</span></summary><div class="sol">
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(\varepsilon_0=NBA\omega=200\times0.35\times0.01\times314.16=219.9\) V</li><li>\(\varepsilon_{rms}=219.9/\sqrt2=155.5\) V</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(X_L=314.16\times0.1=31.4\) Ω, \(Z=\sqrt{30^2+31.42^2}=43.44\) Ω, \(I=155.5/43.44=3.58\) A</li><li>প্রবাহ সবচেয়ে বেশি হয় অনুনাদে, \(X_C=X_L\): \(C=\dfrac{1}{\omega^2L}=\dfrac{1}{314.16^2\times0.1}=1.013\times10^{-4}\) F</li><li>তখন \(Z=R=30\) Ω, \(I=155.5/30=5.18\) A</li><li>প্রবাহ বাড়ে \(\dfrac{43.44}{30}=1.448\) গুণ, অর্থাৎ 44.8%</li></ol></div>
+<span class="ans">(গ) 155.5 V (ঘ) হ্যাঁ, প্রায় 101 µF ধারকে 44.8% বাড়ে</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো" aria-label="সূত্র খোঁজো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">চৌম্বক ফ্লাক্স magnetic flux</div><div class="eq">\(\Phi=BA\cos\theta\)</div><div class="fw">θ অভিলম্বের সাথে কোণ</div></div>
+<div class="fitem"><div class="fn">ফ্যারাডের সূত্র Faraday</div><div class="eq">\(\varepsilon=-N\frac{d\Phi}{dt}\)</div><div class="fw">আবিষ্ট তড়িচ্চালক শক্তি</div></div>
+<div class="fitem"><div class="fn">আবিষ্ট আধান induced charge</div><div class="eq">\(q=\frac{N\Delta\Phi}{R}\)</div><div class="fw">সময়ের ওপর নির্ভর করে না</div></div>
+<div class="fitem"><div class="fn">গতীয় তড়িচ্চালক শক্তি motional emf</div><div class="eq">\(\varepsilon=Blv\sin\theta\)</div><div class="fw">ক্ষেত্রে চলমান দণ্ড</div></div>
+<div class="fitem"><div class="fn">ঘূর্ণায়মান দণ্ড rotating rod</div><div class="eq">\(\varepsilon=\frac12B\omega l^2\)</div><div class="fw">এক প্রান্ত স্থির</div></div>
+<div class="fitem"><div class="fn">স্বকীয় আবেশ self induction</div><div class="eq">\(L=\frac{N\Phi}{I},\ \varepsilon=-L\frac{dI}{dt}\)</div><div class="fw">একক হেনরি (H)</div></div>
+<div class="fitem"><div class="fn">আবেশকে সঞ্চিত শক্তি energy</div><div class="eq">\(U=\frac12LI^2\)</div><div class="fw">চৌম্বক ক্ষেত্রে জমা</div></div>
+<div class="fitem"><div class="fn">সলিনয়েডের L solenoid</div><div class="eq">\(L=\frac{\mu_0N^2A}{l}\)</div><div class="fw">দীর্ঘ, বায়ু-কোর</div></div>
+<div class="fitem"><div class="fn">পারস্পরিক আবেশ mutual induction</div><div class="eq">\(\varepsilon_2=-M\frac{dI_1}{dt},\ M=\frac{\mu_0N_1N_2A}{l}\)</div><div class="fw">মুখ্য থেকে গৌণ কুণ্ডলী</div></div>
+<div class="fitem"><div class="fn">ট্রান্সফরমার transformer</div><div class="eq">\(\frac{V_s}{V_p}=\frac{N_s}{N_p}=\frac{I_p}{I_s}\)</div><div class="fw">প্রবাহের অনুপাতটি আদর্শ ট্রান্সফরমারে</div></div>
+<div class="fitem"><div class="fn">লাইনের ক্ষতি line loss</div><div class="eq">\(P_{loss}=\left(\frac PV\right)^2R\)</div><div class="fw">ভোল্টেজ বাড়ালে কমে</div></div>
+<div class="fitem"><div class="fn">AC জেনারেটর generator</div><div class="eq">\(\varepsilon=NBA\omega\sin\omega t\)</div><div class="fw">শীর্ষ মান NBAω</div></div>
+<div class="fitem"><div class="fn">rms মান root mean square</div><div class="eq">\(V_{rms}=\frac{V_0}{\sqrt2},\ I_{rms}=\frac{I_0}{\sqrt2}\)</div><div class="fw">কার্যকর মান, সাইন তরঙ্গে</div></div>
+<div class="fitem"><div class="fn">অর্ধচক্রের গড় mean value</div><div class="eq">\(V_{av}=\frac{2V_0}{\pi}\)</div><div class="fw">পূর্ণচক্রে শূন্য</div></div>
+<div class="fitem"><div class="fn">প্রতিক্রিয়তা reactance</div><div class="eq">\(X_L=2\pi fL,\ X_C=\frac{1}{2\pi fC}\)</div><div class="fw">আবেশক ও ধারক</div></div>
+<div class="fitem"><div class="fn">প্রতিবন্ধকতা impedance</div><div class="eq">\(Z=\sqrt{R^2+(X_L-X_C)^2}\)</div><div class="fw">শ্রেণি R-L-C</div></div>
+<div class="fitem"><div class="fn">দশা ও ক্ষমতা phase power</div><div class="eq">\(\tan\phi=\frac{X_L-X_C}{R},\ P=VI\cos\phi\)</div><div class="fw">V ও I rms মান</div></div>
+<div class="fitem"><div class="fn">অনুনাদ কম্পাঙ্ক resonance</div><div class="eq">\(f_0=\frac{1}{2\pi\sqrt{LC}}\)</div><div class="fw">দুই প্রতিক্রিয়তা সমান, প্রবাহ সর্বোচ্চ</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল, ব্যবহৃত সূত্র আর হিসাব দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/physics/2nd-paper/">← সব অধ্যায়: পদার্থবিজ্ঞান দ্বিতীয় পত্র</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/induction.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, fmt, el, arrow, text, readout, work, bindRange, plot } = Scholar;
+  const I = Induction;
+  const set = (id, v) => { const e = $('#' + id); e.value = v; e.dispatchEvent(new Event('input')); };
+  const signed = (x, d) => (x > 0 ? '+' : '') + fmt(x, d);
+  // smallest axis limit from a fixed ladder, so the curve visibly grows and shrinks between steps
+  const axis = v => { const m = Math.pow(10, Math.floor(Math.log10(Math.max(v, 1e-3)))); return [1, 2, 5, 10].map(k => k * m).find(k => k >= v * 1.02) || 20 * m; };
+  const toggle = (btn, anim, on, off) => { if (anim.running) { anim.stop(); btn.textContent = off; } else if (anim.start()) btn.textContent = on; };
+
+  /* ---------- hero: magnet through a coil ---------- */
+  const RC = 0.04, XM = 0.12, SLOW = 10, PX = 1250; // coil radius (m), travel limit (m), slow-motion factor, px per metre
+  const mg = { x: -0.05, pole: 1, dragV: null, off: 0, lastX: 0, lastT: 0 };
+  const mgSvg = $('#mgSvg');
+  const mgRead = () => ({ v: mg.dragV !== null ? mg.dragV : +$('#mgV').value, N: +$('#mgN').value, m: mg.pole * $('#mgM').value });
+  function coilArc(k, front) {
+    const cx = 210 + k * 13;
+    el('path', { d: 'M' + cx + ',45 A15,55 0 0 ' + (front ? 0 : 1) + ' ' + cx + ',155', fill: 'none', style: 'stroke:var(--c)', 'stroke-width': front ? 4 : 3, opacity: front ? 1 : 0.45 }, mgSvg);
+  }
+  function mgDraw() {
+    const { v, N, m } = mgRead();
+    const r = I.magnetCoil(mg.x, v, N, m, RC);
+    const emV = r.emf * 1000, still = Math.abs(emV) < 0.005;
+    mgSvg.textContent = '';
+    for (let k = -2; k <= 2; k++) coilArc(k, false);
+    const mx = 210 + mg.x * PX, L = mg.pole > 0;
+    const g = el('g', { style: 'cursor:grab' }, mgSvg);
+    el('rect', { x: mx - 42, y: 82, width: 42, height: 36, rx: 4, style: 'fill:var(' + (L ? '--a' : '--b') + ')' }, g);
+    el('rect', { x: mx, y: 82, width: 42, height: 36, rx: 4, style: 'fill:var(' + (L ? '--b' : '--a') + ')' }, g);
+    for (let k = -2; k <= 2; k++) coilArc(k, true);
+    // pole letters go on top, so the coil never hides them
+    [[mx - 21, L ? 'S' : 'N'], [mx + 21, L ? 'N' : 'S']].forEach(([x, s]) => {
+      el('circle', { cx: x, cy: 100, r: 10, style: 'fill:var(--paper)' }, mgSvg);
+      text(mgSvg, x, 104.5, s, '--ink', { 'text-anchor': 'middle', 'pointer-events': 'none' });
+    });
+    if (v) arrow(mgSvg, mx, 68, mx + (v > 0 ? 1 : -1) * (14 + 16 * Math.abs(v)), 68, '--r', 'hR');
+    // current on the near side of the coil: down when the induced field points right (emf > 0)
+    if (!still) for (const k of [-2, 0, 2]) { const x = 195 + k * 13, d = emV > 0 ? 1 : -1; arrow(mgSvg, x, 100 - 14 * d, x, 100 + 14 * d, '--ink', 'hK', { 'stroke-width': 1.6 }); }
+    // galvanometer
+    el('path', { d: 'M184,155 V205 H172 M236,155 V205 H248', fill: 'none', style: 'stroke:var(--c)', 'stroke-width': 2 }, mgSvg);
+    el('circle', { cx: 210, cy: 215, r: 40, style: 'fill:var(--paper);stroke:var(--ink)', 'stroke-width': 2 }, mgSvg);
+    for (const a of [-60, -30, 0, 30, 60]) { const q = a * Math.PI / 180; el('line', { x1: 210 + 32 * Math.sin(q), y1: 232 - 42 * Math.cos(q), x2: 210 + 36 * Math.sin(q), y2: 232 - 47 * Math.cos(q), style: 'stroke:var(--muted)', 'stroke-width': 1.5 }, mgSvg); }
+    const a = 60 * emV / (Math.abs(emV) + 60) * Math.PI / 180;
+    el('line', { x1: 210, y1: 236, x2: 210 + 38 * Math.sin(a), y2: 236 - 42 * Math.cos(a), style: 'stroke:var(--b)', 'stroke-width': 2.6, 'stroke-linecap': 'round' }, mgSvg);
+    el('circle', { cx: 210, cy: 236, r: 4, style: 'fill:var(--ink)' }, mgSvg);
+    text(mgSvg, 10, 24, mg.dragV !== null ? 'হাতে টানছ' : mgAnim.running ? 'চলছে' : 'এক মুহূর্তের ছবি', '--muted');
+    // which way the coil pushes the magnet
+    let say = 'আবেশ নেই', pole = '—';
+    if (!still) {
+      const coming = mg.x * v < 0;
+      say = coming ? 'চুম্বক আসছে, কুণ্ডলী বিকর্ষণ করে' : 'চুম্বক যাচ্ছে, কুণ্ডলী আকর্ষণ করে';
+      pole = emV > 0 ? 'বাঁ মুখ S, ডান মুখ N' : 'বাঁ মুখ N, ডান মুখ S';
+    } else if (m === 0) say = 'চুম্বকের জোর শূন্য';
+    else if (v === 0) say = 'চুম্বক স্থির, ফ্লাক্স বদলাচ্ছে না';
+    else say = 'ঠিক মাঝখানে: ফ্লাক্স সর্বোচ্চ, কিন্তু বদলাচ্ছে না';
+    readout($('#mgOut'), [['প্রতি পাকে ফ্লাক্স Φ', fmt(r.phi * 1e6, 2) + ' µWb'], ['আবিষ্ট ε', signed(emV, 1) + ' mV'], ['এই বেগে সর্বোচ্চ ε', fmt(r.peak * 1000, 1) + ' mV'], ['কুণ্ডলীর মেরু', pole], ['লেঞ্জ', say]]);
+    const xs = []; for (let i = 0; i <= 160; i++) xs.push(-XM + 2 * XM * i / 160);
+    const pm = axis(Math.abs(I.magnetCoil(0, 0, N, m, RC).phi) * 1e6), em = axis(r.peak * 1000);
+    plot($('#mgPhi'), { x: [-12, 12], y: [m < 0 ? -pm : 0, m < 0 ? 0 : pm], xl: 'x (cm)', yl: 'Φ (µWb)', series: [{ pts: xs.map(x => [x * 100, I.magnetCoil(x, v, N, m, RC).phi * 1e6]), color: '--a' }], dots: [{ x: mg.x * 100, y: r.phi * 1e6, color: '--r' }] });
+    plot($('#mgEmf'), { x: [-12, 12], y: [-em, em], xl: 'x (cm)', yl: 'ε (mV)', series: [{ pts: xs.map(x => [x * 100, I.magnetCoil(x, v, N, m, RC).emf * 1000]), color: '--b' }], dots: [{ x: mg.x * 100, y: emV, color: '--r' }] });
+    // ΔΦ/Δt over 0.1 ms centred on this instant
+    const h = 5e-5, p1 = I.magnetCoil(mg.x - v * h, v, N, m, RC).phi, p2 = I.magnetCoil(mg.x + v * h, v, N, m, RC).phi;
+    work($('#mgWork'), [
+      ['এই মুহূর্ত ঘিরে 0.1 ms সময়ে চুম্বক সরে', 'v Δt = ' + fmt(v, 2) + ' × 0.1 ms = ' + fmt(v * 0.1, 3) + ' mm'],
+      ['ততক্ষণে প্রতি পাকে ফ্লাক্স বদলায়', 'ΔΦ = ' + fmt(p2 * 1e6, 4) + ' − ' + (p1 < 0 ? '(' + fmt(p1 * 1e6, 4) + ')' : fmt(p1 * 1e6, 4)) + ' = ' + fmt((p2 - p1) * 1e6, 4) + ' µWb'],
+      ['N দিয়ে গুণ, সময় দিয়ে ভাগ, চিহ্ন উল্টো', 'ε = −' + N + ' × (' + fmt((p2 - p1) * 1e6, 4) + ' × 10⁻⁶) / (10⁻⁴) = ' + fmt(I.faradayEmf(N, p1, p2, 2 * h) * 1000, 1) + ' mV']
+    ]);
+  }
+  const mgSync = () => { $('#mgX').value = mg.x * 100; $('#mgXo').textContent = fmt(mg.x * 100, 1) + ' cm'; mgDraw(); };
+  const mgAnim = Scholar.loop(dt => {
+    if (mg.dragV !== null) { if (performance.now() - mg.lastT > 90 && mg.dragV) { mg.dragV = 0; mgDraw(); } return; }
+    const v = +$('#mgV').value;
+    mg.x += v * dt / SLOW;
+    if (mg.x > XM) mg.x = -XM; else if (mg.x < -XM) mg.x = XM;
+    mgSync();
+  });
+  $('#mgGo').addEventListener('click', e => { mg.dragV = null; if (!mgAnim.running && +$('#mgV').value === 0) set('mgV', 1); toggle(e.currentTarget, mgAnim, '⏸ থামাও', '▶ চালাও'); mgDraw(); });
+  $('#mgFlip').addEventListener('click', () => { mg.pole *= -1; mgDraw(); });
+  $('#mgStop').addEventListener('click', () => { mg.dragV = null; set('mgV', 0); });
+  [['mgX', ' cm', () => { mg.dragV = null; mg.x = $('#mgX').value / 100; mgDraw(); }], ['mgV', ' m/s', () => { mg.dragV = null; mgDraw(); }], ['mgN', '', mgDraw], ['mgM', ' A m²', mgDraw]].forEach(([id, u, fn]) => bindRange(id, u, fn).upd());
+  const svgX = e => { const b = mgSvg.getBoundingClientRect(); return (e.clientX - b.left) / b.width * 420; };
+  let idle = 0;
+  mgSvg.addEventListener('pointerdown', e => {
+    const x = svgX(e); if (Math.abs(x - (210 + mg.x * PX)) > 60) return;
+    if (mgAnim.running) { mgAnim.stop(); $('#mgGo').textContent = '▶ চালাও'; }
+    mgSvg.setPointerCapture(e.pointerId); mg.off = x - mg.x * PX; mg.dragV = 0; mg.lastX = mg.x; mg.lastT = performance.now(); mgDraw();
+  });
+  mgSvg.addEventListener('pointermove', e => {
+    if (!mgSvg.hasPointerCapture(e.pointerId)) return;
+    const now = performance.now(), x = Math.min(Math.max((svgX(e) - mg.off) / PX, -XM), XM), dt = (now - mg.lastT) / 1000;
+    if (dt < 0.008) return;
+    // hand speed in the lab's slow-motion time, smoothed and kept inside the slider range
+    mg.dragV = Math.min(Math.max(0.5 * mg.dragV + 0.5 * SLOW * (x - mg.lastX) / dt, -2), 2);
+    mg.x = x; mg.lastX = x; mg.lastT = now; mgSync();
+    clearTimeout(idle); idle = setTimeout(() => { if (mg.dragV) { mg.dragV = 0; mgDraw(); } }, 90);
+  });
+  const mgDrop = () => { if (mg.dragV !== null) { mg.dragV = 0; mgDraw(); } };
+  mgSvg.addEventListener('pointerup', mgDrop); mgSvg.addEventListener('pointercancel', mgDrop);
+
+  /* ---------- Lenz sort game ---------- */
+  Scholar.sortGame($('#lzSort'), $('#lzScore'), [
+    ['চুম্বকের N মেরু কুণ্ডলীর দিকে এগোচ্ছে', 'N', 'আসাকে বাধা দিতে বিকর্ষণ চাই, তাই সামনের মুখও N।'],
+    ['চুম্বকের N মেরু কুণ্ডলী থেকে দূরে সরছে', 'S', 'যাওয়াকে বাধা দিতে আকর্ষণ চাই, তাই সামনের মুখ S।'],
+    ['চুম্বকের S মেরু কুণ্ডলীর দিকে এগোচ্ছে', 'S', 'S-কে বিকর্ষণ করতে সামনের মুখ S।'],
+    ['চুম্বকের S মেরু কুণ্ডলী থেকে দূরে সরছে', 'N', 'S-কে টেনে ধরতে সামনের মুখ N।'],
+    ['N মেরু সামনে রেখে চুম্বক কুণ্ডলীর ভেতরে স্থির', '0', 'ফ্লাক্স আছে, কিন্তু বদলাচ্ছে না, তাই প্রবাহও নেই।'],
+    ['চুম্বকের N মেরু কুণ্ডলীর দিকে মুখ করে স্থির, কুণ্ডলীই চুম্বকের দিকে এগোচ্ছে', 'N', 'আপেক্ষিক গতিই আসল; কাছে আসা মানে বিকর্ষণ, তাই N।']
+  ], [['N', 'N'], ['S', 'S'], ['0', 'কোনোটিই নয়']]);
+
+  /* ---------- rail diagram: field into the page ---------- */
+  for (let x = 130; x <= 400; x += 45) for (const y of [62, 105, 148]) { if (x === 265 || (y === 105 && x > 130 && x < 400) || (x === 310 && y === 148)) continue; text($('#rlX'), x + 6, y + 5, '×', '--muted', { opacity: 0.7 }); }
+
+  /* ---------- transformer ---------- */
+  let trAc = true;
+  function trDraw() {
+    const Vp = +$('#trV').value, Np = +$('#trP').value, Ns = +$('#trS').value, RL = +$('#trR').value, eff = $('#trE').value / 100;
+    const r = I.transformer({ Vp, Np, Ns, RL, eff, ac: trAc });
+    const svg = $('#trSvg'); svg.textContent = '';
+    el('path', { d: 'M130,40 H290 V220 H130 Z M165,75 V185 H255 V75 Z', 'fill-rule': 'evenodd', style: 'fill:var(--grid-strong)' }, svg);
+    if (trAc && Vp) el('rect', { x: 147, y: 57, width: 126, height: 146, rx: 8, fill: 'none', style: 'stroke:var(--r)', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, svg);
+    const turns = n => Math.max(2, Math.round(2 + 14 * Math.sqrt(n / 2000)));
+    const coil = (cx, n, color) => { const t = turns(n), dy = 98 / t; for (let i = 0; i < t; i++) el('path', { d: 'M' + (cx - 23) + ',' + (84 + dy * i).toFixed(1) + ' q23,9 46,3', fill: 'none', style: 'stroke:var(' + color + ')', 'stroke-width': 3.2, 'stroke-linecap': 'round' }, svg); };
+    coil(147, Np, '--a'); coil(273, Ns, '--b');
+    el('path', { d: 'M124,84 H50 V112 M124,176 H50 V148', fill: 'none', style: 'stroke:var(--a)', 'stroke-width': 2 }, svg);
+    el('circle', { cx: 50, cy: 130, r: 18, style: 'fill:var(--paper);stroke:var(--a)', 'stroke-width': 2 }, svg);
+    text(svg, 50, 136, trAc ? '~' : '=', '--a', { 'text-anchor': 'middle', style: 'fill:var(--a);font-size:20px' });
+    el('path', { d: 'M296,84 H370 V108 M296,176 H370 V152', fill: 'none', style: 'stroke:var(--b)', 'stroke-width': 2 }, svg);
+    el('rect', { x: 361, y: 108, width: 18, height: 44, style: 'fill:var(--paper);stroke:var(--b)', 'stroke-width': 2 }, svg);
+    text(svg, 12, 60, fmt(Vp, 0) + ' V', '--a'); text(svg, 408, 60, fmt(r.Vs, 1) + ' V', '--b', { 'text-anchor': 'end' });
+    text(svg, 12, 208, fmt(Np, 0) + ' পাক', '--a'); text(svg, 408, 208, fmt(Ns, 0) + ' পাক', '--b', { 'text-anchor': 'end' });
+    text(svg, 210, 134, trAc ? { up: 'আরোহী', down: 'অবরোহী', same: 'সমান পাক' }[r.kind] : 'ফ্লাক্স স্থির', '--ink', { 'text-anchor': 'middle' });
+    text(svg, 210, 246, trAc ? 'সবুজ রেখা: কোরে বদলাতে থাকা ফ্লাক্স' : 'ফ্লাক্স বদলায় না, গৌণে কিছু আবিষ্ট হয় না', '--muted', { 'text-anchor': 'middle' });
+    if (!trAc) {
+      readout($('#trOut'), [['গৌণ ভোল্টেজ Vs', '0 V'], ['গৌণ প্রবাহ Is', '0 A'], ['মুখ্য প্রবাহ', 'শুধু তারের রোধে সীমিত']]);
+      work($('#trWork'), [['DC-তে সুইচ দেওয়ার মুহূর্তটুকু বাদে প্রবাহ স্থির, তাই ফ্লাক্সও স্থির', 'dΦ/dt = 0, অতএব Vs = 0'], ['মুখ্য কুণ্ডলীতে বাধা দেওয়ার বিপরীত তড়িচ্চালক শক্তিও থাকে না', 'শুধু তারের অল্প রোধ বাধা দেয়, তাই বেশি প্রবাহে কুণ্ডলী পুড়ে যেতে পারে']]);
+      return;
+    }
+    readout($('#trOut'), [['গৌণ ভোল্টেজ Vs', fmt(r.Vs, 2) + ' V'], ['গৌণ প্রবাহ Is', fmt(r.Is, 3) + ' A'], ['মুখ্য প্রবাহ Ip', fmt(r.Ip, 3) + ' A'], ['প্রাপ্ত ক্ষমতা', fmt(r.Pout, 2) + ' W'], ['নষ্ট ক্ষমতা', fmt(r.loss, 2) + ' W']]);
+    work($('#trWork'), [
+      ['প্রতি পাকে ভোল্টেজ দুই দিকেই সমান', 'Vp/Np = ' + fmt(Vp, 0) + '/' + fmt(Np, 0) + ' = ' + fmt(Vp / Np, 4) + ' V'],
+      ['গৌণ দিকের সব পাক মিলে', 'Vs = ' + fmt(Vp, 0) + ' × ' + fmt(Ns, 0) + '/' + fmt(Np, 0) + ' = ' + fmt(r.Vs, 2) + ' V'],
+      ['লোডে প্রবাহ ও ক্ষমতা', 'Is = ' + fmt(r.Vs, 2) + '/' + fmt(RL, 0) + ' = ' + fmt(r.Is, 3) + ' A, P = Vs × Is = ' + fmt(r.Pout, 2) + ' W'],
+      ['উৎস থেকে নিতে হয়', Vp ? 'Ip = P/(η Vp) = ' + fmt(r.Pout, 2) + '/(' + fmt(eff, 2) + ' × ' + fmt(Vp, 0) + ') = ' + fmt(r.Ip, 3) + ' A' : 'Vp = 0, তাই কোনো প্রবাহ নেই']
+    ]);
+  }
+  [['trV', ' V'], ['trP', ''], ['trS', ''], ['trR', ' Ω'], ['trE', '%']].forEach(([id, u]) => bindRange(id, u, trDraw).upd());
+  $$('#trMode .b').forEach(b => b.addEventListener('click', () => { $$('#trMode .b').forEach(x => x.classList.toggle('on', x === b)); trAc = b.dataset.m === 'ac'; trDraw(); }));
+  $('#trChg').addEventListener('click', () => { set('trV', 220); set('trP', 2000); set('trS', 50); set('trR', 10); });
+  $('#trUp').addEventListener('click', () => { set('trV', 220); set('trP', 100); set('trS', 1000); set('trR', 1000); });
+
+  /* ---------- generator ---------- */
+  const gn = { t: 3 }; // ms
+  function gnDraw() {
+    const f = +$('#gnF').value, N = +$('#gnN').value, B = +$('#gnB').value, cm2 = +$('#gnA').value, A = cm2 * 1e-4;
+    const r = I.generator(N, B, A, f, gn.t / 1000), svg = $('#gnSvg'); svg.textContent = '';
+    const th = r.omega * gn.t / 1000, cx = 210, cy = 110, h = 34 + 46 * Math.sqrt(cm2 / 500);
+    el('rect', { x: 0, y: 30, width: 62, height: 160, rx: 6, style: 'fill:var(--b)' }, svg); text(svg, 31, 115, 'N', '--on-a', { 'text-anchor': 'middle' });
+    el('rect', { x: 358, y: 30, width: 62, height: 160, rx: 6, style: 'fill:var(--a)' }, svg); text(svg, 389, 115, 'S', '--on-a', { 'text-anchor': 'middle' });
+    if (B > 0) for (let y = 40; y <= 180; y += 28) arrow(svg, 70, y, 350, y, '--muted', 'hK', { 'stroke-width': 0.6 + 1.4 * B, opacity: 0.45 });
+    // normal n = (cos θ, sin θ); the coil's plane is seen edge-on along (−sin θ, cos θ)
+    const n = [Math.cos(th), -Math.sin(th)], s = [-Math.sin(th), -Math.cos(th)];
+    el('circle', { cx, cy, r: h, fill: 'none', style: 'stroke:var(--grid-strong)', 'stroke-dasharray': '3 5' }, svg);
+    el('line', { x1: cx + h * s[0], y1: cy + h * s[1], x2: cx - h * s[0], y2: cy - h * s[1], style: 'stroke:var(--c)', 'stroke-width': 5 }, svg);
+    arrow(svg, cx, cy, cx + 48 * n[0], cy + 48 * n[1], '--r', 'hR'); text(svg, cx + 58 * n[0] - 4, cy + 58 * n[1] + 5, 'n', '--r');
+    const on = Math.abs(r.emf) > 1e-6 * Math.max(r.E0, 1e-9) && r.E0 > 0;
+    for (const e of [1, -1]) {
+      const x = cx + e * h * s[0], y = cy + e * h * s[1], out = on && e * r.emf > 0;
+      el('circle', { cx: x, cy: y, r: 9, style: 'fill:var(--paper);stroke:var(--c)', 'stroke-width': 2.4 }, svg);
+      if (on) text(svg, x, y + 5, out ? '•' : '×', '--c', { 'text-anchor': 'middle' });
+    }
+    text(svg, 210, 214, '• প্রবাহ তোমার দিকে, × পাতার ভেতরে', '--muted', { 'text-anchor': 'middle' });
+    const m = axis(r.E0), at = t => I.generator(N, B, A, f, t / 1000), pk = B * A || 1;
+    plot($('#gnPlot'), { x: [0, 40], y: [-m, m], xl: 't (ms)', yl: 'ε (V)', series: [{ f: t => at(t).phi / pk * m * 0.8, color: '--r', dash: '5 5', width: 1.6 }, { f: t => at(t).emf, color: '--b' }], dots: [{ x: gn.t, y: r.emf, color: '--b' }] });
+    readout($('#gnOut'), [['শীর্ষ মান ε₀', fmt(r.E0, 1) + ' V'], ['rms মান', fmt(r.Erms, 1) + ' V'], ['পর্যায়কাল T', r.T === null ? '— (ঘুরছে না)' : fmt(r.T * 1000, 1) + ' ms'], ['এখন ε', fmt(r.emf, 1) + ' V'], ['এখন Φ (এক পাকে)', fmt(r.phi * 1000, 2) + ' mWb'], ['রেখা', 'গোলাপি ε, সবুজ Φ (মাপ মেলানো)']]);
+    const deg = th * 180 / Math.PI;
+    work($('#gnWork'), f === 0 ? [['কুণ্ডলী ঘুরছে না, ফ্লাক্স স্থির', 'ω = 0, তাই ε = 0']] : [
+      ['কৌণিক কম্পাঙ্ক', 'ω = 2πf = 2π × ' + fmt(f, 0) + ' = ' + fmt(r.omega, 2) + ' rad/s'],
+      ['শীর্ষ মান', 'ε₀ = NBAω = ' + fmt(N, 0) + ' × ' + fmt(B, 2) + ' × ' + fmt(A, 4) + ' × ' + fmt(r.omega, 2) + ' = ' + fmt(r.E0, 1) + ' V'],
+      ['এই মুহূর্তে কোণ', 'ωt = ' + fmt(deg, 1) + '°'],
+      ['এই মুহূর্তের মান', 'ε = ' + fmt(r.E0, 1) + ' × sin ' + fmt(deg, 1) + '° = ' + fmt(r.emf, 1) + ' V']
+    ]);
+  }
+  [['gnT', ' ms', () => { gn.t = +$('#gnT').value; gnDraw(); }], ['gnF', ' Hz', gnDraw], ['gnN', '', gnDraw], ['gnB', ' T', gnDraw], ['gnA', ' cm²', gnDraw]].forEach(([id, u, fn]) => bindRange(id, u, fn).upd());
+  const gnAnim = Scholar.loop(dt => { gn.t = (gn.t + dt * 8) % 40; $('#gnT').value = gn.t; $('#gnTo').textContent = fmt(gn.t, 1) + ' ms'; gnDraw(); });
+  $('#gnGo').addEventListener('click', e => toggle(e.currentTarget, gnAnim, '⏸ থামাও', '▶ ঘোরাও'));
+
+  /* ---------- rms: match a DC lamp to an AC lamp ---------- */
+  const LAMP = 484; let sq = false;
+  function rmDraw() {
+    const V0 = +$('#rmP').value, D = +$('#rmD').value, s = I.acSummary(V0);
+    const Pa = s.rms * s.rms / LAMP, Pd = D * D / LAMP, svg = $('#rmSvg'); svg.textContent = '';
+    const lamp = (x, P, name) => {
+      const b = Math.min(P / 170, 1);
+      el('circle', { cx: x, cy: 62, r: 34 + 22 * b, style: 'fill:var(--hl)', opacity: 0.35 * b }, svg);
+      el('circle', { cx: x, cy: 62, r: 30, style: 'fill:var(--paper)' }, svg);
+      el('circle', { cx: x, cy: 62, r: 30, style: 'fill:var(--hl);stroke:var(--ink)', 'stroke-width': 2, 'fill-opacity': b }, svg);
+      el('rect', { x: x - 11, y: 91, width: 22, height: 14, rx: 3, style: 'fill:var(--muted)' }, svg);
+      text(svg, x, 136, name + ': ' + fmt(P, 1) + ' W', '--ink', { 'text-anchor': 'middle' });
+    };
+    lamp(115, Pa, 'AC'); lamp(305, Pd, 'DC');
+    const same = Math.abs(D - s.rms) <= 1.5;
+    text(svg, 210, 68, same ? '=' : Pa > Pd ? '>' : '<', same ? '--good' : '--ink', { 'text-anchor': 'middle', style: 'fill:var(' + (same ? '--good' : '--ink') + ');font-size:28px' });
+    const w = t => I.acValue(V0, 50, t / 1000);
+    if (sq) {
+      const m = axis(V0 * V0 / 1000);
+      plot($('#rmPlot'), { x: [0, 40], y: [0, m], xl: 't (ms)', yl: 'v² (×1000 V²)', series: [{ f: t => w(t) ** 2 / 1000, color: '--b', fill: true }, { f: () => V0 * V0 / 2000, color: '--r', dash: '6 4' }], dots: [] });
+    } else {
+      const m = axis(Math.max(V0, D));
+      plot($('#rmPlot'), { x: [0, 40], y: [-m, m], xl: 't (ms)', yl: 'v (V)', series: [{ f: w, color: '--b' }, { f: () => D, color: '--a' }, ...(same ? [{ f: () => s.rms, color: '--r', dash: '6 4' }] : [])], dots: [] });
+    }
+    readout($('#rmOut'), [['AC বাতির গড় ক্ষমতা', fmt(Pa, 1) + ' W'], ['DC বাতির ক্ষমতা', fmt(Pd, 1) + ' W'], ['DC ÷ শীর্ষ মান', V0 ? fmt(D / V0, 3) : '—'], ['ফল', V0 === 0 && D === 0 ? 'দুটিই নেভানো' : same ? 'মিলে গেছে! এটাই rms মান' : Pa > Pd ? 'AC বাতি বেশি উজ্জ্বল' : 'DC বাতি বেশি উজ্জ্বল']]);
+    work($('#rmWork'), sq ? [
+      ['v² কখনো ঋণাত্মক নয়, আর ঠিক 0 থেকে V₀²-এর মাঝামাঝি দোলে', 'V₀² = ' + fmt(V0 * V0, 0) + ' V²'],
+      ['তাই v²-এর গড় (সবুজ রেখা)', 'V₀²/2 = ' + fmt(V0 * V0 / 2, 0) + ' V²'],
+      ['গড়ের বর্গমূল', 'Vrms = √' + fmt(V0 * V0 / 2, 0) + ' = ' + fmt(s.rms, 1) + ' V']
+    ] : [
+      ['AC বাতির গড় ক্ষমতা', 'P = V₀²/(2R) = ' + fmt(V0, 0) + '²/(2 × 484) = ' + fmt(Pa, 1) + ' W'],
+      ['DC বাতির ক্ষমতা', 'P = V²/R = ' + fmt(D, 0) + '²/484 = ' + fmt(Pd, 1) + ' W'],
+      same ? ['দুটি সমান হয় যখন', 'V = V₀/√2 = ' + fmt(V0, 0) + '/1.414 = ' + fmt(s.rms, 1) + ' V'] : ['দুটি সমান করতে DC ভোল্টেজ ' + (Pa > Pd ? 'বাড়াও' : 'কমাও'), '']
+    ]);
+  }
+  ['rmP', 'rmD'].forEach(id => bindRange(id, ' V', rmDraw).upd());
+  $('#rmFit').addEventListener('click', () => set('rmD', Math.round(I.acSummary(+$('#rmP').value).rms)));
+  $('#rmSq').addEventListener('click', e => { sq = !sq; e.currentTarget.classList.toggle('on', sq); e.currentTarget.setAttribute('aria-pressed', sq); rmDraw(); });
+
+  /* ---------- series R-L-C ---------- */
+  let lcMode = 'RLC';
+  function lcDraw() {
+    const V = +$('#lcV').value, f = +$('#lcF').value, R = +$('#lcR').value, hasL = lcMode.includes('L'), hasC = lcMode.includes('C');
+    const L = hasL ? $('#lcL').value / 1000 : null, C = hasC ? $('#lcC').value * 1e-6 : null;
+    $('#lcL').disabled = !hasL; $('#lcC').disabled = !hasC;
+    const at = x => I.series({ V, f: x, R, L, C }), r = at(f), f0 = hasL && hasC ? I.resonance(L, C) : null;
+    $('#lcGo').disabled = !(f0 && f0 <= 200);
+    const o = x => fmt(x, 1) + ' Ω';
+    // waves over two periods; the current is drawn at 70% height so both stay visible
+    const T = f > 0 ? 1000 / f : 20, ph = r.phiDeg === null ? 0 : r.phiDeg * Math.PI / 180;
+    plot($('#lcWave'), { x: [0, 2 * T], y: [-1.2, 1.7], xl: 't (ms)', yl: 'নীল v, গোলাপি i (মাপ মেলানো)', series: [
+      { f: t => V === 0 ? 0 : f > 0 ? Math.sin(2 * Math.PI * t / T) : 1, color: '--a' },
+      { f: t => r.I === null ? NaN : r.I === 0 ? 0 : f > 0 ? 0.7 * Math.sin(2 * Math.PI * t / T - ph) : 0.7, color: '--b' }] });
+    // phasors
+    const svg = $('#lcPh'); svg.textContent = '';
+    if (r.state === 'ok' && V > 0) {
+      const top = Math.max(r.VL, 0), bot = Math.max(r.VC, 0), k = Math.min(165 / Math.max(top + bot, 1e-6), 280 / Math.max(r.VR, 1e-6), 0.8);
+      const ox = 70, oy = 18 + (164 - k * (top + bot)) / 2 + k * top, vx = r.VR * k, vy = (r.VL - r.VC) * k;
+      if (vx > 3 && Math.abs(vy) > 3) el('path', { d: 'M' + (ox + vx) + ',' + oy + ' V' + (oy - vy) + ' H' + ox, fill: 'none', style: 'stroke:var(--grid-strong)', 'stroke-dasharray': '4 4', 'stroke-width': 1.6 }, svg);
+      if (r.VL * k > 1) { arrow(svg, ox, oy, ox, oy - r.VL * k, '--c', 'hC'); text(svg, ox - 32, oy - r.VL * k + 14, 'VL', '--c'); }
+      if (r.VC * k > 1) { arrow(svg, ox, oy, ox, oy + r.VC * k, '--b', 'hB'); text(svg, ox - 32, oy + r.VC * k, 'VC', '--b'); }
+      if (vx > 1) { arrow(svg, ox, oy, ox + vx, oy, '--r', 'hR'); text(svg, ox + vx + 6, oy + 14, 'VR', '--r'); }
+      arrow(svg, ox, oy, ox + vx, oy - vy, '--a', 'hA', { 'stroke-width': 3.4 }); text(svg, ox + vx + 6, oy - vy - 5, 'V', '--a');
+    } else text(svg, 210, 100, V === 0 ? 'V = 0' : r.state === 'blocked' ? 'DC: ধারক প্রবাহ আটকে রাখে' : 'Z = 0: আদর্শ শর্ট সার্কিট', '--ink', { 'text-anchor': 'middle' });
+    // current against frequency
+    const pts = []; for (let i = 0; i <= 400; i++) { const c = at(i / 2); pts.push([i / 2, c.I === null ? NaN : c.I]); }
+    let top = Math.max(...pts.map(q => q[1]).filter(Number.isFinite), 0.1);
+    if (R < 5) top = Math.min(top, V / 5 || 0.1); // with little or no R the peak has no sensible height
+    plot($('#lcRes'), { x: [0, 200], y: [0, axis(top)], xl: 'f (Hz)', yl: 'I (A)', series: [{ pts, color: '--b' }], dots: r.I === null ? [] : [{ x: f, y: Math.min(r.I, axis(top)), color: '--r' }] });
+    const rel = r.phiDeg === null ? '—' : Math.abs(r.phiDeg) < 0.05 ? '0° (একই দশায়)' : fmt(Math.abs(r.phiDeg), 1) + '°, i ' + (r.phiDeg > 0 ? 'পেছনে' : 'সামনে');
+    readout($('#lcOut'), [...(hasL ? [['X<sub>L</sub>', o(r.XL)]] : []), ...(hasC ? [['X<sub>C</sub>', r.XC === null ? 'প্রবাহ বন্ধ (DC)' : o(r.XC)]] : []), ['প্রতিবন্ধকতা Z', r.Z === null ? 'প্রবাহ বন্ধ (DC)' : o(r.Z)], ['প্রবাহ I (rms)', r.I === null ? 'সীমাহীন (শর্ট)' : fmt(r.I, 3) + ' A'], ['দশা φ', rel], ['গড় ক্ষমতা P', r.P === null ? '—' : fmt(r.P, 1) + ' W'], ...(f0 ? [['অনুনাদ f₀', fmt(f0, 1) + ' Hz']] : [])]);
+    const st = [];
+    if (hasL) st.push(['আবেশকের বাধা', 'X<sub>L</sub> = 2πfL = 2π × ' + fmt(f, 1) + ' × ' + fmt(L, 2) + ' = ' + o(r.XL)]);
+    if (r.state === 'blocked') st.push(['f = 0 মানে স্থির ভোল্টেজ; ধারক একবার চার্জ হলে আর প্রবাহ চলে না', 'I = 0']);
+    else {
+      if (hasC) st.push(['ধারকের বাধা', 'X<sub>C</sub> = 1/(2πfC) = 1/(2π × ' + fmt(f, 1) + ' × ' + fmt(C * 1e6, 0) + ' × 10⁻⁶) = ' + o(r.XC)]);
+      st.push(['প্রতিবন্ধকতা', 'Z = √(' + fmt(R, 0) + '² + ' + Scholar.p(r.X, 1) + '²) = ' + o(r.Z)]);
+      if (r.state === 'short') st.push(['কোনো বাধাই নেই', 'বাস্তবে তারের রোধ প্রবাহকে সীমিত করে; এভাবে কখনো সংযোগ দিও না']);
+      else {
+        st.push(['প্রবাহ', 'I = V/Z = ' + fmt(V, 0) + '/' + fmt(r.Z, 1) + ' = ' + fmt(r.I, 3) + ' A']);
+        st.push(['ক্ষমতা কেবল রোধেই খরচ হয়', 'P = I²R = ' + fmt(r.I, 3) + '² × ' + fmt(R, 0) + ' = ' + fmt(r.P, 1) + ' W']);
+      }
+    }
+    work($('#lcWork'), st);
+  }
+  [['lcV', ' V'], ['lcF', ' Hz'], ['lcR', ' Ω'], ['lcL', ' mH'], ['lcC', ' µF']].forEach(([id, u]) => bindRange(id, u, lcDraw).upd());
+  $$('#lcMode .b').forEach(b => b.addEventListener('click', () => { $$('#lcMode .b').forEach(x => x.classList.toggle('on', x === b)); lcMode = b.dataset.m; lcDraw(); }));
+  $('#lcGo').addEventListener('click', () => set('lcF', I.resonance($('#lcL').value / 1000, $('#lcC').value * 1e-6).toFixed(1)));
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    [R`চৌম্বক ফ্লাক্সের একক কোনটি?`, ['টেসলা', 'হেনরি', 'ওয়েবার', 'ফ্যারাড'], 2, R`\(\Phi=BA\), একক T m² = ওয়েবার (Wb)। টেসলা B-এর, হেনরি L-এর, ফ্যারাড C-এর একক।`],
+    [R`কুণ্ডলীর তল চৌম্বক ক্ষেত্রের সমান্তরাল হলে ফ্লাক্স কত?`, ['শূন্য', R`\(BA\)`, R`\(BA/2\)`, 'অসীম'], 0, R`তল সমান্তরাল মানে অভিলম্ব ক্ষেত্রের সাথে 90° কোণে; \(\cos90^\circ=0\)।`],
+    [R`আবিষ্ট তড়িচ্চালক শক্তি কিসের সমানুপাতিক?`, ['ফ্লাক্সের মানের', 'ফ্লাক্স পরিবর্তনের হারের', 'কুণ্ডলীর রোধের', 'মোট সময়ের'], 1, R`\(\varepsilon=-N\,d\Phi/dt\)। ফ্লাক্স অনেক বড় হলেও স্থির থাকলে \(\varepsilon=0\)।`],
+    [R`100 পাকের কুণ্ডলীতে 0.5 s-এ প্রতি পাকের ফ্লাক্স 0.01 Wb থেকে 0.03 Wb হলো। আবিষ্ট তড়িচ্চালক শক্তির মান কত?`, ['0.04 V', '1 V', '2 V', '4 V'], 3, R`\(|\varepsilon|=100\times\dfrac{0.03-0.01}{0.5}=4\) V।`],
+    [R`লেঞ্জের সূত্র কোন সংরক্ষণ সূত্রের ফল?`, ['আধান', 'ভরবেগ', 'শক্তি', 'ভর'], 2, R`আবিষ্ট প্রবাহ বাধা না দিয়ে সাহায্য করলে বিনা কাজে শক্তি তৈরি হতো, যা শক্তির সংরক্ষণ সূত্রের বিরোধী।`],
+    [R`একটি চুম্বকের দক্ষিণ মেরু কুণ্ডলী থেকে দূরে সরানো হচ্ছে। কুণ্ডলীর চুম্বকমুখী পাশে কী তৈরি হবে?`, ['উত্তর মেরু', 'দক্ষিণ মেরু', 'কোনো মেরু নয়', 'পর্যায়ক্রমে দুটিই'], 0, R`দূরে সরাকে বাধা দিতে কুণ্ডলী চুম্বককে টানবে; S মেরুকে টানতে N মেরু লাগে।`],
+    [R`একই কুণ্ডলীতে একই ফ্লাক্স পরিবর্তন অর্ধেক সময়ে ঘটালে মোট প্রবাহিত আধান কী হবে?`, ['দ্বিগুণ', 'অর্ধেক', 'চার গুণ', 'অপরিবর্তিত'], 3, R`\(q=N\Delta\Phi/R\), এতে সময় নেই। প্রবাহ দ্বিগুণ হয়, কিন্তু চলে অর্ধেক সময়।`],
+    [R`0.2 T ক্ষেত্রে লম্বভাবে 0.5 m দণ্ড 10 m/s বেগে চললে দুই প্রান্তের বিভব পার্থক্য কত?`, ['0.1 V', '1 V', '10 V', '100 V'], 1, R`\(\varepsilon=Blv=0.2\times0.5\times10=1\) V।`],
+    [R`জেনারেটরে আবিষ্ট প্রবাহের দিক জানতে কোন নিয়ম ব্যবহার করা হয়?`, ['ফ্লেমিংয়ের ডান হাতের নিয়ম', 'ফ্লেমিংয়ের বাম হাতের নিয়ম', 'অ্যাম্পিয়ারের সন্তরণ নিয়ম', 'কার্শফের নিয়ম'], 0, R`গতি থেকে প্রবাহ (জেনারেটর) হলে ডান হাত; প্রবাহ থেকে বল (মোটর) হলে বাম হাত।`],
+    [R`সলিনয়েডের পাকসংখ্যা দ্বিগুণ করলে (দৈর্ঘ্য ও প্রস্থচ্ছেদ একই) স্বকীয় আবেশ গুণাঙ্ক কত গুণ হয়?`, ['২ গুণ', '৪ গুণ', '৮ গুণ', 'অপরিবর্তিত'], 1, R`\(L=\mu_0N^2A/l\), \(L\propto N^2\); তাই \(2^2=4\) গুণ।`],
+    [R`2 H আবেশকে 0.1 s-এ প্রবাহ 0 থেকে 3 A হলে আবিষ্ট তড়িচ্চালক শক্তির মান কত?`, ['0.6 V', '6 V', '60 V', '600 V'], 2, R`\(|\varepsilon|=L\,\Delta I/\Delta t=2\times3/0.1=60\) V।`],
+    [R`ট্রান্সফরমারের মুখ্য কুণ্ডলীতে 12 V ব্যাটারি লাগিয়ে রাখলে গৌণ কুণ্ডলীতে স্থায়ীভাবে কত ভোল্টেজ পাওয়া যাবে?`, ['পাকের অনুপাতে বেশি', 'পাকের অনুপাতে কম', '12 V', 'শূন্য'], 3, R`স্থির প্রবাহে ফ্লাক্স বদলায় না, \(d\Phi/dt=0\)। ট্রান্সফরমার শুধু AC-তে চলে।`],
+    [R`220 V লাইনে মুখ্য 1100 পাক ও গৌণ 60 পাকের আদর্শ ট্রান্সফরমারের গৌণ ভোল্টেজ কত?`, ['12 V', '24 V', '60 V', '4033 V'], 0, R`\(V_s=220\times\dfrac{60}{1100}=12\) V। পাক কম, তাই অবরোহী।`],
+    [R`ট্রান্সফরমারের কোর পাতলা পাত স্তরে স্তরে সাজিয়ে বানানো হয় কেন?`, ['ওজন কমাতে', 'এডি প্রবাহ কমাতে', 'পাকসংখ্যা বাড়াতে', 'ভোল্টেজ স্থির রাখতে'], 1, R`পাতের মাঝের অন্তরক স্তর বড় ঘূর্ণি প্রবাহের পথ কেটে দেয়, ফলে তাপক্ষয় কমে।`],
+    [R`AC জেনারেটরে তড়িচ্চালক শক্তি কখন সর্বোচ্চ?`, ['তল ক্ষেত্রের লম্ব হলে', 'তল ক্ষেত্রের সাথে 45° হলে', 'তল ক্ষেত্রের সমান্তরাল হলে', 'সব অবস্থানে সমান'], 2, R`তল সমান্তরাল হলে ফ্লাক্স শূন্য, কিন্তু সবচেয়ে দ্রুত বদলায়; \(\varepsilon=\varepsilon_0\sin90^\circ\)।`],
+    [R`জেনারেটরের ঘূর্ণন বেগ দ্বিগুণ করলে কী হয়?`, ['শুধু কম্পাঙ্ক দ্বিগুণ', 'শুধু শীর্ষ মান দ্বিগুণ', 'কিছুই বদলায় না', 'কম্পাঙ্ক ও শীর্ষ মান দুটিই দ্বিগুণ'], 3, R`\(\omega\) দ্বিগুণ, তাই \(f=\omega/2\pi\) ও \(\varepsilon_0=NBA\omega\) দুটিই দ্বিগুণ।`],
+    [R`বাসার 220 V AC লাইনের শীর্ষ মান প্রায় কত?`, ['156 V', '220 V', '311 V', '440 V'], 2, R`220 V হলো rms মান; \(V_0=220\sqrt2\approx311\) V।`],
+    [R`পূর্ণ এক চক্রে সাইন আকৃতির পরিবর্তী প্রবাহের গড় মান কত?`, ['শূন্য', R`\(0.637I_0\)`, R`\(0.707I_0\)`, R`\(I_0\)`], 0, R`ধনাত্মক ও ঋণাত্মক অর্ধ সমান, তাই গড় শূন্য। \(0.637I_0\) অর্ধচক্রের গড়, \(0.707I_0\) rms মান।`],
+    [R`কম্পাঙ্ক বাড়ালে ধারকের প্রতিক্রিয়তা \(X_C\) কী হয়?`, ['বাড়ে', 'কমে', 'অপরিবর্তিত থাকে', 'শূন্য হয়ে যায়'], 1, R`\(X_C=\dfrac{1}{2\pi fC}\), তাই \(X_C\propto1/f\)। আবেশকের বেলায় উল্টো, \(X_L\propto f\)।`],
+    [R`একটি বর্তনীতে R = 3 Ω, \(X_L\) = 4 Ω শ্রেণিতে যুক্ত। প্রতিবন্ধকতা কত?`, ['1 Ω', '7 Ω', '12 Ω', '5 Ω'], 3, R`\(Z=\sqrt{3^2+4^2}=5\) Ω। সরাসরি যোগ (7 Ω) হয় না, কারণ দুটির ভোল্টেজে 90° দশা পার্থক্য।`],
+    [R`শ্রেণি R-L-C বর্তনীতে অনুনাদের সময় কোনটি ঠিক?`, ['প্রতিবন্ধকতা সর্বোচ্চ', 'প্রবাহ সর্বনিম্ন', R`\(Z=R\) এবং প্রবাহ সর্বোচ্চ`, 'ক্ষমতা গুণাঙ্ক শূন্য'], 2, R`\(X_L=X_C\) বলে \(Z=R\) সর্বনিম্ন, প্রবাহ সর্বোচ্চ, \(\cos\phi=1\)।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
