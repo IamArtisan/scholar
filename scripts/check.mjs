@@ -3,6 +3,7 @@
 //   - each published chapter: page exists, topic anchors exist, section count matches, <body data-chapter> matches
 //   - every internal link and #anchor in public/**/*.html points at something that exists
 //   - no raw "<" + letter inside \( \) or \[ \] maths (the browser would read it as a tag)
+//   - Bengali inside maths is wrapped in \text{}, where chapter.js can shape it
 // Usage: node scripts/check.mjs   (run `npm run build` first so browse pages are fresh)
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
@@ -118,6 +119,8 @@ for (const file of files) {
   }
   for (const m of noScript.matchAll(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g)) {
     if (/<[A-Za-z!\/?]/.test(m[0])) err(`${rel}:${lineOf(noScript, m.index)}`, `write "<" as "&lt;" inside maths: ${m[0].slice(0, 60)}`);
+    // Outside \text{} MathJax makes every Bengali letter its own symbol, which splits conjuncts and vowel signs.
+    if (/[\u0980-\u09ff]/.test(m[0].replace(/\\text(?:bf|it|rm)?\{[^{}]*\}/g, ''))) err(`${rel}:${lineOf(noScript, m.index)}`, `put Bengali inside \\text{} in maths: ${m[0].slice(0, 60)}`);
   }
 }
 

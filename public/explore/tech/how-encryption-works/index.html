@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>এনক্রিপশন কীভাবে কাজ করে · জেনে রাখো প্রযুক্তি · Explore | Scholar</title>
+<meta name="description" content="এনক্রিপশন সহজ ভাষায়: সিজার সাইফার ও তা ভাঙা, XOR ও AES, রং মিশিয়ে চাবি-বিনিময়, পাবলিক কী ও ছোট সংখ্যায় RSA, হ্যাশ, পাসওয়ার্ডের শক্তি আর HTTPS, চাকা-ঘোরানো ল্যাব আর অনুশীলনসহ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/explore/tech/how-encryption-works/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="এনক্রিপশন কীভাবে কাজ করে · জেনে রাখো প্রযুক্তি · Explore">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/explore/tech/how-encryption-works/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+.txt,.three select{width:100%;min-width:0;font-family:var(--mono);font-size:16px;padding:7px 12px;border:2px solid transparent;border-radius:12px;background:var(--paper);color:var(--ink)}
+.txt:focus,.three select:focus{outline:none;border-color:var(--a)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-weight:500}
+.big{font-family:var(--mono);font-size:24px;font-weight:600;line-height:1.4;overflow-wrap:anywhere;color:var(--b)}
+.big mark{background:var(--hl);color:var(--hl-ink);border-radius:6px;padding:0 3px}
+.msg{font-family:var(--mono);font-size:15px;line-height:1.6;overflow-wrap:anywhere;background:var(--paper);border-radius:12px;padding:8px 12px}
+.hx{font-family:var(--mono);font-size:13.5px;overflow-wrap:anywhere}
+#xSvg .handle{cursor:pointer}
+.handle:focus-visible .fr{stroke:var(--ink);stroke-width:2.5}
+</style>
+</head>
+<body data-chapter="explore/tech/how-encryption-works" data-chapter-title="এনক্রিপশন কীভাবে কাজ করে" data-chapter-sub="জেনে রাখো প্রযুক্তি, অধ্যায় ৩">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/explore/">জেনে রাখো</a><span class="sep">/</span><a href="/explore/tech/">প্রযুক্তি</a><span class="sep">/</span><b aria-current="page">৩. এনক্রিপশন কীভাবে কাজ করে</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">জেনে রাখো প্রযুক্তি, অধ্যায় ৩</div>
+  <h1>এনক্রিপশন কীভাবে কাজ করে<span class="en">How encryption works</span></h1>
+  <p class="lead">দুই হাজার বছর আগে জুলিয়াস সিজার সেনাপতিদের চিঠি লিখতেন অক্ষর সরিয়ে: A-এর জায়গায় D, B-এর জায়গায় E। চিঠি শত্রুর হাতে পড়লেও পড়া যেত না, যদি না জানা থাকে কত ঘর সরানো। এই “কত ঘর” সংখ্যাটাই চাবি। নিচের চাকাটা ঘুরিয়ে নিজের বার্তা লুকাও, তারপর দেখো তোমার ফোনের তালা-চিহ্নের পেছনেও একই ভাবনা কীভাবে কাজ করে।</p>
+
+  <div class="lab" id="cl">
+    <div class="lab-head"><b>সিজারের চাকা</b><span class="tag"><span style="color:var(--a)">●</span> বাইরে আসল অক্ষর · <span style="color:var(--b)">●</span> ভেতরে গোপন অক্ষর · ভেতরের চাকা টেনে ঘোরাও</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="cSvg" viewBox="0 0 360 360" role="img" aria-label="দুটি অক্ষর-চাকা; ভেতরের চাকা চাবির সমান ঘর ঘোরানো"></svg></div>
+      <div class="controls">
+        <div class="ctl"><label for="cT">বার্তা (ইংরেজি অক্ষরে)</label><input class="txt" type="text" id="cT" maxlength="40" value="HELLO" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+        <div class="ctl"><label for="cK">চাবি k <output id="cKo"></output></label><input type="range" id="cK" min="0" max="25" step="1" value="3"></div>
+        <div class="btns"><button class="b" type="button" id="cMode" aria-pressed="false">উল্টো দিক: খোলো</button><button class="b" type="button" id="cGo">▶ অক্ষর ধরে দেখাও</button></div>
+        <div class="big" id="cBig" aria-live="polite"></div>
+        <dl class="readout" id="cOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <div class="fml small">\(C=(P+k)\bmod 26\), \(P=(C-k)\bmod 26\); A = 0, B = 1, …, Z = 25</div>
+      <ol id="cWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="idea" data-title="চাবি, তালা আর আড়িপাতা" data-n="১">
+<div class="sec-head"><span class="num">১</span><h2>চাবি, তালা আর আড়িপাতা<span class="en">Plaintext, ciphertext and keys</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>রিমা সজীবকে একটা বার্তা পাঠাবে। বার্তাটা যাবে ওয়াই-ফাই রাউটার, মোবাইল টাওয়ার, সমুদ্রের নিচের তার আর অচেনা অনেক কম্পিউটারের ভেতর দিয়ে। পোস্টকার্ডের মতো: পথে যে হাতে নেবে সে-ই পড়তে পারে। এনক্রিপশন পোস্টকার্ডটাকে তালাবন্ধ বাক্সে ভরে দেয়।</p>
+<ul>
+<li><b>প্লেইনটেক্সট (plaintext):</b> আসল, পড়ার মতো বার্তা।</li>
+<li><b>সাইফারটেক্সট (ciphertext):</b> এলোমেলো করা বার্তা, দেখলে অর্থ বোঝা যায় না।</li>
+<li><b>চাবি (key):</b> একটা গোপন সংখ্যা, যা ঠিক করে দেয় এলোমেলোটা কীভাবে হবে।</li>
+<li><b>এনক্রিপশন (encryption):</b> চাবি দিয়ে প্লেইনটেক্সটকে সাইফারটেক্সট বানানো। <b>ডিক্রিপশন (decryption)</b> তার উল্টো।</li>
+</ul>
+<div class="def"><b>মূল সম্পর্ক:</b> এনক্রিপশন \(E\), ডিক্রিপশন \(D\), চাবি \(k\), বার্তা \(m\), সাইফারটেক্সট \(c\) হলে
+\[c=E_k(m),\qquad D_k(c)=m\]
+ঠিক চাবি দিলে হুবহু আসল বার্তা ফেরে, ভুল চাবি দিলে আবর্জনা।</div>
+<p><b>গোপন থাকে চাবি, পদ্ধতি নয়।</b> ভালো তালা কীভাবে তৈরি, তা সবাই জানলেও চাবি ছাড়া খোলা যায় না। এনক্রিপশনেও তা-ই: AES বা RSA-এর নিয়ম বইয়ে ছাপা আছে, সারা দুনিয়ার গবেষকেরা সেগুলো ভাঙার চেষ্টা করেছেন। এই নীতির নাম <b>কার্কহফসের নীতি (Kerckhoffs's principle)</b>।</p>
+</section>
+
+<section class="chap" id="caesar" data-title="সিজার সাইফার ও তা ভাঙা" data-n="২">
+<div class="sec-head"><span class="num">২</span><h2>সিজার সাইফার ও তা ভাঙা<span class="en">The Caesar cipher and how it breaks</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>A থেকে Z অক্ষরগুলোকে 0 থেকে 25 সংখ্যা দাও। চাবি \(k\) হলে প্রতিটি অক্ষর \(k\) ঘর সামনে যায়। Z পেরোলে ঘড়ির কাঁটার মতো আবার A থেকে শুরু। এই “ঘুরে আসা” হিসাবকে বলে <b>মডুলার পাটিগণিত (modular arithmetic)</b>: \(a\bmod n\) মানে \(a\)-কে \(n\) দিয়ে ভাগ করলে যে ভাগশেষ থাকে।</p>
+<div class="def"><b>সিজার সাইফার:</b>
+\[C=(P+k)\bmod 26,\qquad P=(C-k)\bmod 26\]
+\(P\) = আসল অক্ষরের সংখ্যা, \(C\) = গোপন অক্ষরের সংখ্যা, \(k\) = চাবি (0 থেকে 25)।</div>
+
+<details class="ex"><summary><span class="q">চাবি \(k=3\) দিয়ে “XYZ” শব্দটি এনক্রিপ্ট করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>X = 23, Y = 24, Z = 25; \(k=3\)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(C=(P+k)\bmod 26\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>X: \((23+3)\bmod26=26\bmod26=0\Rightarrow\) A</li><li>Y: \((24+3)\bmod26=27\bmod26=1\Rightarrow\) B</li><li>Z: \((25+3)\bmod26=28\bmod26=2\Rightarrow\) C</li></ol></div>
+<span class="ans">ABC</span></div></details>
+
+<details class="ex"><summary><span class="q">“PHHW” বার্তাটি \(k=3\) চাবিতে লুকানো। আসল শব্দ কী?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>খোলার সময় 3 ঘর পিছিয়ে যাও।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(P=(C-k)\bmod 26\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>P: \(15-3=12\Rightarrow\) M</li><li>H: \(7-3=4\Rightarrow\) E (দুবার)</li><li>W: \(22-3=19\Rightarrow\) T</li></ol></div>
+<span class="ans">MEET</span></div></details>
+
+<h3>ভাঙা কত সহজ?</h3>
+<p>দুটি দুর্বলতা আছে। <b>এক,</b> কাজের চাবি মাত্র 25টি (\(k=0\) কিছুই বদলায় না); সবগুলো একে একে চেষ্টা করলেই হয়। একে বলে <b>ব্রুট ফোর্স (brute force)</b>। <b>দুই,</b> একই অক্ষর সবসময় একই অক্ষরে বদলায়, তাই ভাষার ছাপ থেকে যায়। ইংরেজিতে E সবচেয়ে বেশি আসে; সাইফারটেক্সটে যে অক্ষর সবচেয়ে বেশি, সে সম্ভবত E। নবম শতকে বাগদাদের পণ্ডিত আল-কিন্দি এই <b>ঘনসংখ্যা বিশ্লেষণ (frequency analysis)</b> লিখে গেছেন।</p>
+<div class="lab" id="kl">
+  <div class="lab-head"><b>কোড ভাঙার ল্যাব</b><span class="tag"><span style="color:var(--a)">■</span> এই বার্তার অক্ষর · <span style="color:var(--b)">●</span> সাধারণ ইংরেজির অক্ষর</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="kSvg" viewBox="0 0 420 230" role="img" aria-label="চাবি প্রয়োগের পর অক্ষরগুলোর শতকরা হার, সাধারণ ইংরেজির সাথে তুলনা"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="kK">চাবি আন্দাজ করো <output id="kKo"></output></label><input type="range" id="kK" min="0" max="25" step="1" value="0"></div>
+      <div class="btns"><button class="b" type="button" id="kGo">▶ সব চাবি চেষ্টা করো</button><button class="b" type="button" id="kNew">আরেকটা বার্তা</button></div>
+      <dl class="readout" id="kOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>এই চাবিতে বার্তা দাঁড়ায়</h6>
+    <div class="msg" id="kMsg"></div>
+    <ol id="kWork"></ol>
+  </div>
+</div>
+<div class="note"><b>খেলে দেখো:</b> স্লাইডার টেনে নীল দণ্ডগুলোকে গোলাপি বিন্দুর সাথে মেলাও। যে চাবিতে মিলে যায়, সেখানেই বার্তা পড়া যায়। বার্তা খুব ছোট হলে (যেমন এক-দুই শব্দ) ঘনসংখ্যা দিয়ে নিশ্চিত হওয়া যায় না, তখন ব্রুট ফোর্সই ভরসা।</div>
+</section>
+
+<section class="chap" id="symmetric" data-title="এক চাবির তালা: XOR ও AES" data-n="৩">
+<div class="sec-head"><span class="num">৩</span><h2>এক চাবির তালা: XOR ও AES<span class="en">Symmetric encryption</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>যে তালায় বন্ধ করা আর খোলা, দুটোতেই <b>একই চাবি</b> লাগে, তাকে বলে <b>প্রতিসম এনক্রিপশন (symmetric encryption)</b>। সিজার সাইফারও তা-ই। কম্পিউটারে সব তথ্য আসলে 0 আর 1, তাই সেখানে অক্ষর সরানোর বদলে বিট উল্টানো হয়, <b>XOR</b> (চিহ্ন \(\oplus\)) দিয়ে: দুটি বিট আলাদা হলে 1, একই হলে 0।</p>
+<div class="tw"><table class="t c"><tr><th>বার্তার বিট \(m\)</th><th>চাবির বিট \(k\)</th><th>\(c=m\oplus k\)</th><th>মানে</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>যেমন ছিল</td></tr><tr><td>1</td><td>0</td><td>1</td><td>যেমন ছিল</td></tr><tr><td>0</td><td>1</td><td>1</td><td>উল্টে গেল</td></tr><tr><td>1</td><td>1</td><td>0</td><td>উল্টে গেল</td></tr></table></div>
+<p>চাবির বিট 1 হলে বার্তার বিট উল্টে যায়। দুবার উল্টালে আগের জায়গায় ফেরে, তাই একই চাবি আবার লাগালেই বার্তা খুলে যায়:</p>
+<div class="def"><b>XOR এনক্রিপশন:</b>
+\[c=m\oplus k,\qquad c\oplus k=(m\oplus k)\oplus k=m\]
+\(m\) = বার্তার বিট, \(k\) = চাবির বিট, \(c\) = সাইফারটেক্সটের বিট।</div>
+<div class="lab" id="xl">
+  <div class="lab-head"><b>XOR ল্যাব</b><span class="tag">চাবির ঘরে চাপ দিয়ে 0/1 বদলাও</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="xSvg" viewBox="0 0 400 250" role="group" aria-label="বার্তা, চাবি, সাইফারটেক্সট ও ফিরে পাওয়া বার্তার আটটি করে বিট"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="xM">অক্ষর <output id="xMo"></output></label><input type="range" id="xM" min="65" max="90" step="1" value="75"></div>
+      <div class="btns"><button class="b" type="button" data-key="0">চাবি সব 0</button><button class="b" type="button" data-key="255">চাবি সব 1</button><button class="b" type="button" id="xNext">অন্য চাবি</button></div>
+      <dl class="readout" id="xOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <ol id="xWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q">K অক্ষরের কোড 75 = 01001011। চাবি 10110010 হলে সাইফারটেক্সট কত? আবার চাবি লাগালে কী হয়?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(c=m\oplus k\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(01001011\oplus10110010=11111001\) (দশমিকে 249)</li><li>\(11111001\oplus10110010=01001011\) (দশমিকে 75)</li></ol></div>
+<span class="ans">সাইফারটেক্সট 11111001; আবার চাবি লাগালে K ফেরে</span></div></details>
+
+<p><b>আসল জগতে AES:</b> চাবিটা যদি পুরোপুরি এলোমেলো, বার্তার সমান লম্বা আর মাত্র একবার ব্যবহৃত হয়, তাহলে XOR সাইফার তাত্ত্বিকভাবেও ভাঙা যায় না (one-time pad)। কিন্তু একই চাবি দুবার লাগালেই \(c_1\oplus c_2=m_1\oplus m_2\), অর্থাৎ চাবি কেটে গিয়ে দুই বার্তার সম্পর্ক ফাঁস। তাই ফোন, ওয়েবসাইট, ব্যাংক ব্যবহার করে <b>AES</b>: ছোট্ট একটা চাবি (128 বা 256 বিট) দিয়ে প্রতি 16 বাইট বার্তাকে অনেক দফায় বদলানো আর মেশানো হয়।</p>
+<div class="tw"><table class="t"><tr><th>তালা</th><th>চাবির সংখ্যা</th><th>সেকেন্ডে \(10^{12}\)টি চেষ্টায় সব শেষ হতে</th></tr>
+<tr><td>সিজার</td><td>25</td><td>চোখের পলকের আগেই</td></tr>
+<tr><td>DES (1977), 56 বিট</td><td>\(2^{56}\approx7.2\times10^{16}\)</td><td>প্রায় 20 ঘণ্টা (তাই এখন বাতিল)</td></tr>
+<tr><td>AES-128</td><td>\(2^{128}\approx3.4\times10^{38}\)</td><td>প্রায় \(1.1\times10^{19}\) বছর</td></tr>
+<tr><td>AES-256</td><td>\(2^{256}\approx1.2\times10^{77}\)</td><td>কল্পনার বাইরে</td></tr></table></div>
+<p>মহাবিশ্বের বয়স প্রায় \(1.4\times10^{10}\) বছর। চাবিতে প্রতি 1 বিট বাড়লে কাজ দ্বিগুণ হয়, এটাই এনক্রিপশনের আসল শক্তি।</p>
+</section>
+
+<section class="chap" id="exchange" data-title="চাবি পাঠাব কীভাবে" data-n="৪">
+<div class="sec-head"><span class="num">৪</span><h2>চাবি পাঠাব কীভাবে<span class="en">Diffie–Hellman key exchange</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>এক চাবির তালায় একটা ঝামেলা: রিমা আর সজীবের একই চাবি চাই, কিন্তু চাবিটা পাঠাতে গেলে আড়িপাতা লোকও দেখে ফেলবে। সবার চোখের সামনে কথা বলে কি গোপন চাবি বানানো যায়? যায়, আর রং মেশানো দিয়ে সেটা বোঝা সহজ:</p>
+<ul>
+<li>দুজনে প্রকাশ্যে একটা সাধারণ রং ঠিক করে (হলুদ)।</li>
+<li>প্রত্যেকে নিজের একটা গোপন রং বাছে, আর হলুদের সাথে মিশিয়ে <b>মিশ্রণটা</b> পাঠায়।</li>
+<li>অন্যের মিশ্রণে নিজের গোপন রং মেশালে দুজনেরই একই শেষ রং আসে।</li>
+</ul>
+<p>আড়িপাতা লোক হলুদ আর দুটো মিশ্রণ দেখে, কিন্তু মেশানো রং থেকে আলাদা করা কঠিন। সংখ্যায় এই “মেশানো” হলো ঘাত নিয়ে ভাগশেষ। 1976 সালে ডিফি ও হেলম্যান এটি প্রকাশ করেন।</p>
+<div class="def"><b>ডিফি–হেলম্যান (Diffie–Hellman):</b> প্রকাশ্য মৌলিক সংখ্যা \(p\) ও ভিত্তি \(g\); রিমার গোপন সংখ্যা \(a\), সজীবের \(b\)।
+\[A=g^a\bmod p,\qquad B=g^b\bmod p\]
+\[s=B^a\bmod p=A^b\bmod p=g^{ab}\bmod p\]
+\(A, B\) প্রকাশ্যে পাঠানো হয়; \(s\) দুজনের একই গোপন চাবি।</div>
+<div class="lab" id="dl">
+  <div class="lab-head"><b>রং ও সংখ্যার চাবি-বিনিময়</b><span class="tag">প্রকাশ্য: p = 23, g = 5 · রং শুধু উপমা, আসল হিসাব সংখ্যায়</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="dSvg" viewBox="0 0 400 330" role="img" aria-label="রিমা ও সজীব প্রকাশ্য রঙে নিজের গোপন রং মিশিয়ে বিনিময় করে একই শেষ রং পায়"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="dA">রিমার গোপন a <output id="dAo"></output></label><input type="range" id="dA" min="1" max="21" step="1" value="6"></div>
+      <div class="ctl"><label for="dB">সজীবের গোপন b <output id="dBo"></output></label><input type="range" id="dB" min="1" max="21" step="1" value="15"></div>
+      <div class="btns"><button class="b" type="button" id="dEve" aria-pressed="false">আড়িপাতা লোকের চোখে</button></div>
+      <dl class="readout" id="dOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <ol id="dWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q">\(p=23,\ g=5\)। রিমার গোপন সংখ্যা 6, সজীবের 15। দুজন কী পাঠাবে, আর একই গোপন চাবি কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(A=g^a\bmod p,\ B=g^b\bmod p,\ s=B^a\bmod p=A^b\bmod p\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(A=5^6\bmod23=15625\bmod23=8\)</li><li>\(B=5^{15}\bmod23=19\)</li><li>রিমা: \(s=19^6\bmod23=2\)</li><li>সজীব: \(s=8^{15}\bmod23=2\)</li></ol></div>
+<span class="ans">রিমা পাঠায় 8, সজীব পাঠায় 19; গোপন চাবি 2</span></div></details>
+<div class="note"><b>একটা ফাঁক:</b> ডিফি–হেলম্যান বলে না ওপারে <i>আসলেই</i> সজীব আছে কি না। কেউ মাঝখানে বসে দুই দিকের সাথে আলাদা চাবি বানাতে পারে (man-in-the-middle)। পরিচয় প্রমাণের জন্য দরকার ডিজিটাল স্বাক্ষর, যা ৬ নম্বর অংশের শেষে আছে।</div>
+</section>
+
+<section class="chap" id="public" data-title="দুই চাবির তালা" data-n="৫">
+<div class="sec-head"><span class="num">৫</span><h2>দুই চাবির তালা<span class="en">Public-key encryption</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>এবার অন্য একটা কৌশল। সজীব অনেকগুলো <b>খোলা তালা</b> বানিয়ে সবাইকে বিলিয়ে দিল, কিন্তু চাবি রাখল শুধু নিজের কাছে। যে কেউ বার্তা বাক্সে ভরে তালা টিপে বন্ধ করতে পারে। বন্ধ হওয়ার পর খুলতে পারে কেবল সজীব, এমনকি যে বন্ধ করল সে-ও নয়।</p>
+<ul>
+<li><b>পাবলিক কী (public key):</b> খোলা তালা। সবাইকে দেওয়া যায়, ওয়েবসাইটেও লিখে রাখা যায়।</li>
+<li><b>প্রাইভেট কী (private key):</b> তালার চাবি। কখনো কাউকে দেওয়া যায় না।</li>
+</ul>
+<p>এ জন্য দরকার এমন হিসাব, যা সামনে করা সহজ কিন্তু উল্টো করা কঠিন: <b>একমুখী ফাংশন (one-way function)</b>। যেমন \(19\times23=437\) গুণ করা সহজ। কিন্তু শুধু 437 দেখে 19 আর 23 খুঁজতে একটার পর একটা ভাগ করে দেখতে হয়। সংখ্যা দুটি কয়েকশো অঙ্কের হলে এই খোঁজা কার্যত অসম্ভব।</p>
+<div class="tw"><table class="t"><tr><th></th><th>প্রতিসম (AES)</th><th>পাবলিক কী (RSA)</th></tr>
+<tr><td>চাবি</td><td>একটি, দুজনেরই গোপন</td><td>দুটি: একটি প্রকাশ্য, একটি গোপন</td></tr>
+<tr><td>গতি</td><td>খুব দ্রুত, বড় ফাইল চলে</td><td>অনেক ধীর, ছোট তথ্যের জন্য</td></tr>
+<tr><td>সমস্যা</td><td>চাবি পৌঁছানো</td><td>পাবলিক কী আসলেই কার, তা নিশ্চিত করা</td></tr>
+<tr><td>সাধারণ চাবির মাপ</td><td>128 বা 256 বিট</td><td>2048 বিট বা বেশি</td></tr></table></div>
+<p>বাস্তবে দুটো একসাথে চলে: পাবলিক কী কৌশলে একটা ছোট গোপন চাবি ঠিক হয়, তারপর আসল তথ্য যায় দ্রুত AES-এ।</p>
+</section>
+
+<section class="chap" id="rsa" data-title="ল্যাব: ছোট সংখ্যায় RSA" data-n="৬">
+<div class="sec-head"><span class="num">৬</span><h2>ল্যাব: ছোট সংখ্যায় RSA<span class="en">Toy RSA and digital signatures</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>RSA (1977, রিভেস্ট, শামির ও অ্যাডলম্যান) সবচেয়ে পরিচিত পাবলিক কী পদ্ধতি। চাবি বানানোর ধাপ:</p>
+<ol class="method">
+<li><span>দুটি আলাদা মৌলিক সংখ্যা \(p\) ও \(q\) নাও। \(n=pq\)</span></li>
+<li><span>\(\varphi=(p-1)(q-1)\) বের করো</span></li>
+<li><span>\(e\) বাছো, যেন \(1\lt e\lt\varphi\) এবং \(\gcd(e,\varphi)=1\) (কোনো সাধারণ উৎপাদক নেই)</span></li>
+<li><span>\(d\) বের করো, যেন \(e\,d\bmod\varphi=1\)</span></li>
+</ol>
+<div class="def"><b>RSA:</b> পাবলিক কী \((n,e)\), প্রাইভেট কী \(d\); বার্তা একটি সংখ্যা \(m\), \(0\le m\lt n\)।
+\[c=m^e\bmod n,\qquad m=c^d\bmod n\]</div>
+<div class="lab" id="rl">
+  <div class="lab-head"><b>খেলনা RSA</b><span class="tag"><span style="color:var(--a)">●</span> প্রতিটি m কোন c হয় · <span style="color:var(--b)">●</span> তোমার বার্তা</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="rFlow" viewBox="0 0 400 92" role="img" aria-label="বার্তা পাবলিক কী দিয়ে বন্ধ হয়ে প্রাইভেট কী দিয়ে খোলে"></svg><svg id="rSvg" viewBox="0 0 400 230" role="img" aria-label="প্রতিটি বার্তা m-এর জন্য সাইফারটেক্সট c-এর বিন্দুচিত্র"></svg></div>
+    <div class="controls">
+      <div class="three">
+        <label>p<select id="rP"></select></label><label>q<select id="rQ"></select></label><label>e<select id="rE"></select></label>
+      </div>
+      <div class="ctl"><label for="rM">বার্তা m <output id="rMo"></output></label><input type="range" id="rM" min="0" max="32" step="1" value="4"></div>
+      <div class="btns"><button class="b" type="button" id="rHack" aria-pressed="false">আড়িপাতা লোক: n ভাঙো</button></div>
+      <dl class="readout" id="rOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <ol id="rWork"></ol>
+  </div>
+</div>
+<div class="note"><b>খেলে দেখো:</b> বিন্দুগুলো প্রায় এলোমেলো ছড়ানো, তাই \(c\) দেখে \(m\) আন্দাজ করা যায় না। তবু প্রতিটি \(m\)-এর জন্য \(c\) আলাদা, তাই খোলা সবসময় সম্ভব। এবার \(p=q\) নাও, বা \(p=7,\ q=11,\ e=3\) নাও: চাবি তৈরি হবে না, কারণটা লেখা থাকবে।</div>
+
+<details class="ex"><summary><span class="q">\(p=3,\ q=11,\ e=3\)। প্রাইভেট কী বের করো, তারপর \(m=4\) এনক্রিপ্ট ও ডিক্রিপ্ট করো।</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(n=3\times11=33\), \(\varphi=2\times10=20\)</li><li>\(3d\bmod20=1\Rightarrow d=7\), কারণ \(3\times7=21=20+1\)</li><li>এনক্রিপ্ট: \(c=4^3\bmod33=64\bmod33=31\)</li><li>ডিক্রিপ্ট: \(31^2\bmod33=4\), \(31^4\bmod33=4^2=16\)</li><li>\(31^7=31^4\cdot31^2\cdot31\Rightarrow16\times4\times31=1984\), \(1984\bmod33=4\)</li></ol></div>
+<span class="ans">\(d=7\), \(c=31\), খুললে আবার 4</span></div></details>
+
+<details class="ex"><summary><span class="q">\(p=5,\ q=11,\ e=3\) হলে \(d\) কত? \(m=7\) পাঠালে \(c\) কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(n=55\), \(\varphi=4\times10=40\)</li><li>\(3\times27=81=2\times40+1\Rightarrow d=27\)</li><li>\(c=7^3\bmod55=343\bmod55=13\)</li><li>যাচাই: \(13^{27}\bmod55=7\) ✓</li></ol></div>
+<span class="ans">\(d=27\), \(c=13\)</span></div></details>
+
+<h3>উল্টো করলে স্বাক্ষর<span class="en">Digital signature</span></h3>
+<p>সজীব যদি নিজের <b>প্রাইভেট কী</b> দিয়ে কিছু বদলে দেয়, তাহলে সবাই তার <b>পাবলিক কী</b> দিয়ে মিলিয়ে দেখতে পারে। প্রাইভেট কী শুধু সজীবের কাছে, তাই মিলে গেলে প্রমাণ হয় এটা সজীবেরই কাজ আর পথে বদলায়নি। এটাই ডিজিটাল স্বাক্ষর: \(s=m^d\bmod n\), যাচাই \(s^e\bmod n=m\)। বাস্তবে পুরো বার্তার বদলে তার হ্যাশে সই করা হয়।</p>
+<details class="ex"><summary><span class="q">\(n=33,\ e=3,\ d=7\)। সজীব \(m=5\)-এ সই করল। স্বাক্ষর কত, আর রিমা কীভাবে যাচাই করবে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>স্বাক্ষর: \(s=5^7\bmod33=78125\bmod33=14\)</li><li>যাচাই: \(14^3\bmod33=2744\bmod33=5\) ✓</li><li>কেউ বার্তা বদলে 6 করলে \(14^3\bmod33=5\ne6\), ধরা পড়ে যায়</li></ol></div>
+<span class="ans">স্বাক্ষর 14; পাবলিক কী দিয়ে 5 ফেরে, তাই সই আসল</span></div></details>
+<p class="small">এখানকার সংখ্যা শুধু শেখার জন্য, এক মুহূর্তে ভাঙা যায়। আসল RSA-তে \(n\) অন্তত 2048 বিট (প্রায় 617 অঙ্ক), আর এনক্রিপ্ট করার আগে বার্তায় এলোমেলো প্যাডিং মেশানো হয়।</p>
+</section>
+
+<section class="chap" id="hash" data-title="হ্যাশ: তথ্যের আঙুলের ছাপ" data-n="৭">
+<div class="sec-head"><span class="num">৭</span><h2>হ্যাশ: তথ্যের আঙুলের ছাপ<span class="en">Hashing</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ফল ব্লেন্ড করে জুস বানানো যায়, জুস থেকে ফল ফেরানো যায় না। <b>হ্যাশ ফাংশন (hash function)</b> তেমনই: যেকোনো মাপের তথ্য থেকে একটা নির্দিষ্ট মাপের ছাপ বানায়। এখানে কোনো চাবি নেই, খোলারও উপায় নেই। তাই <b>হ্যাশ এনক্রিপশন নয়</b>।</p>
+<ul>
+<li>একই তথ্যে সবসময় একই হ্যাশ।</li>
+<li>তথ্য একটুও বদলালে হ্যাশ পুরো বদলে যায় (<b>avalanche effect</b>), গড়ে অর্ধেক বিট উল্টে যায়।</li>
+<li>ভালো হ্যাশে, হ্যাশ দেখে আসল তথ্য বের করা বা একই হ্যাশের দুটি তথ্য খুঁজে পাওয়া কার্যত অসম্ভব।</li>
+</ul>
+<div class="lab" id="hl">
+  <div class="lab-head"><b>হ্যাশের ঝড়</b><span class="tag"><span style="color:var(--b)">■</span> যে বিটগুলো আলাদা · 32 বিটের খেলনা হ্যাশ</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="hSvg" viewBox="0 0 400 230" role="img" aria-label="দুই বার্তার হ্যাশের 32টি করে বিট, আলাদা বিটগুলো রঙিন"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="hOne">প্রথম বার্তা</label><input class="txt" type="text" id="hOne" maxlength="60" value="১০০ টাকা দাও" autocomplete="off" spellcheck="false"></div>
+      <div class="ctl"><label for="hTwo">দ্বিতীয় বার্তা</label><input class="txt" type="text" id="hTwo" maxlength="60" value="৯০০ টাকা দাও" autocomplete="off" spellcheck="false"></div>
+      <div class="btns"><button class="b" type="button" id="hSame">দুটো একই করো</button><button class="b" type="button" id="hDot">শেষে একটা ! দাও</button></div>
+      <dl class="readout" id="hOut"></dl>
+    </div>
+  </div>
+</div>
+<p>আসল জগতে ব্যবহার হয় <b>SHA-256</b>, যার ছাপ 256 বিট (64টি হেক্স অঙ্ক)। মাত্র একটা অক্ষর বড় হাতের করলে কী হয় দেখো:</p>
+<div class="tw"><table class="t"><tr><th>বার্তা</th><th>SHA-256</th></tr>
+<tr><td>hello</td><td class="hx">2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824</td></tr>
+<tr><td>Hello</td><td class="hx">185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969</td></tr></table></div>
+<p><b>কোথায় লাগে:</b> ডাউনলোড করা ফাইল অক্ষত কি না মেলাতে, ডিজিটাল স্বাক্ষরে, আর পাসওয়ার্ড রাখতে। ভালো ওয়েবসাইট তোমার পাসওয়ার্ড জমা রাখে না, রাখে তার হ্যাশ। লগইনের সময় আবার হ্যাশ করে মিলিয়ে দেখে।</p>
+<p><b>লবণ (salt):</b> দুজনের পাসওয়ার্ড একই হলে হ্যাশও একই হতো, আর হ্যাকার আগে থেকে তৈরি তালিকার সাথে মিলিয়ে ফেলত। তাই প্রত্যেকের পাসওয়ার্ডের সাথে আলাদা এলোমেলো সংখ্যা (salt) জুড়ে হ্যাশ করা হয়। সেই সাথে ব্যবহার হয় ইচ্ছে করে ধীর হ্যাশ (bcrypt, Argon2), যেন প্রতিটি আন্দাজে সময় লাগে।</p>
+</section>
+
+<section class="chap" id="password" data-title="ল্যাব: পাসওয়ার্ড কত শক্ত" data-n="৮">
+<div class="sec-head"><span class="num">৮</span><h2>ল্যাব: পাসওয়ার্ড কত শক্ত<span class="en">Password strength</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>সবচেয়ে শক্ত তালাও দুর্বল চাবিতে খুলে যায়। প্রতিটি ঘরে \(N\) রকম অক্ষর বসতে পারলে \(L\) ঘরের এলোমেলো পাসওয়ার্ড হতে পারে \(N^L\) রকম।</p>
+<div class="def"><b>পাসওয়ার্ডের শক্তি:</b>
+\[M=N^L,\qquad H=L\log_2N,\qquad t_{\text{avg}}=\frac{N^L}{2R}\]
+\(M\) = মোট সম্ভাবনা, \(N\) = অক্ষরের রকম, \(L\) = দৈর্ঘ্য, \(H\) = শক্তি (বিটে), \(R\) = সেকেন্ডে কতবার চেষ্টা, \(t_{\text{avg}}\) = গড় সময়। গড়ে অর্ধেক চেষ্টাতেই মিলে যায়, তাই 2 দিয়ে ভাগ।</div>
+<div class="lab" id="pl">
+  <div class="lab-head"><b>ভাঙতে কত সময় লাগে</b><span class="tag">সময়ের স্কেল লগারিদমিক · এখানে আসল পাসওয়ার্ড লিখতে হয় না</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="pSvg" viewBox="0 0 400 210" role="img" aria-label="পাসওয়ার্ড ভাঙার গড় সময়, সেকেন্ড থেকে মহাবিশ্বের বয়স পর্যন্ত স্কেলে"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="pL">দৈর্ঘ্য L <output id="pLo"></output></label><input type="range" id="pL" min="1" max="24" step="1" value="8"></div>
+      <div class="ctl"><label for="pR">সেকেন্ডে চেষ্টা R <output id="pRo"></output></label><input type="range" id="pR" min="1" max="12" step="1" value="10"></div>
+      <div class="btns" id="pSets">
+        <button class="b on" type="button" aria-pressed="true" data-n="26">a–z</button><button class="b" type="button" aria-pressed="false" data-n="26">A–Z</button><button class="b" type="button" aria-pressed="false" data-n="10">0–9</button><button class="b" type="button" aria-pressed="false" data-n="33">!@# (33)</button>
+      </div>
+      <dl class="readout" id="pOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <ol id="pWork"></ol>
+  </div>
+</div>
+<div class="note"><b>সাবধান:</b> এই হিসাব খাটে শুধু <b>এলোমেলো</b> পাসওয়ার্ডে। “bangladesh1971” লম্বা হলেও দুর্বল, কারণ হ্যাকার আগে অভিধানের শব্দ, নাম, জন্মতারিখ আর ফাঁস হওয়া পাসওয়ার্ড চেষ্টা করে। অনলাইনে লগইনের পাতায় চেষ্টা ধীর (R ছোট), কিন্তু হ্যাশ চুরি হলে নিজের কম্পিউটারে R বিশাল।</div>
+
+<details class="ex"><summary><span class="q">৮টি এলোমেলো ছোট হাতের অক্ষরের পাসওয়ার্ড। হ্যাকার সেকেন্ডে \(10^{10}\)টি চেষ্টা করে। সব চেষ্টা করতে ও গড়ে কত সময় লাগবে? ১২টি এলোমেলো অক্ষর-সংখ্যা (\(N=62\)) হলে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>সব চেষ্টা: \(t=N^L/R\); গড়ে: \(t_{\text{avg}}=N^L/2R\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(26^8=208{,}827{,}064{,}576\approx2.09\times10^{11}\)</li><li>সব: \(2.09\times10^{11}/10^{10}=20.9\ \text{s}\); গড়ে \(10.4\ \text{s}\)</li><li>\(62^{12}\approx3.23\times10^{21}\)</li><li>সব: \(3.23\times10^{11}\ \text{s}\approx10{,}200\) বছর; গড়ে প্রায় \(5{,}100\) বছর</li></ol></div>
+<span class="ans">প্রথমটি 21 সেকেন্ডেই শেষ; দ্বিতীয়টি প্রায় 10,200 বছর</span></div></details>
+<ul>
+<li>লম্বা পাসওয়ার্ড জটিল পাসওয়ার্ডের চেয়ে কাজের। এলোমেলো কয়েকটা শব্দ জুড়ে নাও, যেমন চার-পাঁচটা সম্পর্কহীন শব্দ।</li>
+<li>প্রতিটি সাইটে আলাদা পাসওয়ার্ড রাখো; মনে রাখার কাজ পাসওয়ার্ড ম্যানেজারকে দাও।</li>
+<li>দুই ধাপের যাচাই (2FA) চালু রাখো। OTP বা PIN কাউকে বলো না, ব্যাংকের লোক পরিচয় দিলেও না।</li>
+</ul>
+</section>
+
+<section class="chap" id="https" data-title="সব মিলিয়ে: HTTPS" data-n="৯">
+<div class="sec-head"><span class="num">৯</span><h2>সব মিলিয়ে: HTTPS<span class="en">HTTPS and everyday encryption</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ঠিকানার শুরুতে <span class="mono">https://</span> থাকলে তোমার ব্রাউজার আর ওয়েবসাইটের মাঝের কথা এনক্রিপ্ট করা। সংযোগের শুরুতে এক পলকে এই কাজগুলো হয় (TLS handshake, সহজ করে বলা):</p>
+<ol class="method">
+<li><span><b>চাবি-বিনিময়:</b> ব্রাউজার ও সাইট ডিফি–হেলম্যানের মতো কৌশলে একটা নতুন গোপন চাবি বানায়।</span></li>
+<li><span><b>পরিচয়:</b> সাইট তার <b>সার্টিফিকেট</b> দেখায়, যেখানে সাইটের নাম আর পাবলিক কী লেখা। সার্টিফিকেটে সই করা থাকে এমন প্রতিষ্ঠানের, যাকে ব্রাউজার আগে থেকেই বিশ্বাস করে।</span></li>
+<li><span><b>প্রমাণ:</b> সাইট নিজের প্রাইভেট কী দিয়ে এই কথোপকথনের হ্যাশে সই করে। ব্রাউজার পাবলিক কী দিয়ে মিলিয়ে দেখে।</span></li>
+<li><span><b>আসল কথা:</b> এরপর সব তথ্য যায় দ্রুত প্রতিসম এনক্রিপশনে (যেমন AES)।</span></li>
+</ol>
+<div class="note"><b>তালা-চিহ্ন যা বলে না:</b> HTTPS মানে পথে কেউ পড়তে পারছে না, আর তুমি ঠিকানায় লেখা সাইটেই আছ। সাইটের <i>মালিক সৎ</i> কি না, তা বলে না। প্রতারকেরাও HTTPS ব্যবহার করে, তাই ঠিকানার বানান দেখে নাও।</div>
+<p><b>এন্ড-টু-এন্ড এনক্রিপশন (end-to-end encryption):</b> HTTPS-এ সাইট নিজে তোমার তথ্য পড়তে পারে। WhatsApp বা Signal-এর বার্তায় চাবি থাকে শুধু দুই প্রান্তের ফোনে, মাঝের সার্ভার বার্তা বয়ে নেয় কিন্তু পড়তে পারে না। তবে কে কাকে কখন লিখল, এমন তথ্য সার্ভার জানতে পারে।</p>
+<p><b>ভবিষ্যৎ:</b> যথেষ্ট বড় কোয়ান্টাম কম্পিউটার RSA আর ডিফি–হেলম্যান ভেঙে ফেলতে পারবে। এমন কম্পিউটার এখনো নেই, তবু নতুন ধরনের (post-quantum) পদ্ধতির মান ঠিক হয়ে গেছে, আর তা চালু হতে শুরু করেছে।</p>
+<h3>কোনটা কোথায়?</h3>
+<p>প্রতিটি কাজে মূলত কোন কৌশলটা লাগে, বেছে নাও। <span class="small" id="sScore">০/০ সঠিক</span></p>
+<div class="sort" id="sBox"></div>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p class="small">\(a\bmod n\) = \(a\)-কে \(n\) দিয়ে ভাগ করলে ভাগশেষ (সবসময় 0 থেকে \(n-1\))।</p>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো" aria-label="সূত্র খোঁজো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">সিজার সাইফার (Caesar)</div><div class="eq">\(C=(P+k)\bmod26\)<br>\(P=(C-k)\bmod26\)</div><div class="fw">A = 0 … Z = 25; কাজের চাবি 25টি</div></div>
+<div class="fitem"><div class="fn">XOR এনক্রিপশন</div><div class="eq">\(c=m\oplus k,\quad c\oplus k=m\)</div><div class="fw">একই চাবি দুবার লাগালে বার্তা ফেরে</div></div>
+<div class="fitem"><div class="fn">চাবির সংখ্যা (key space)</div><div class="eq">\(2^b\)</div><div class="fw">\(b\) বিটের চাবি; 1 বিট বাড়লে ব্রুট ফোর্সের কাজ দ্বিগুণ</div></div>
+<div class="fitem"><div class="fn">ডিফি–হেলম্যান (Diffie–Hellman)</div><div class="eq">\(A=g^a\bmod p\), \(B=g^b\bmod p\)<br>\(s=g^{ab}\bmod p\)</div><div class="fw">প্রকাশ্যে কথা বলে একই গোপন চাবি</div></div>
+<div class="fitem"><div class="fn">RSA চাবি তৈরি (key generation)</div><div class="eq">\(n=pq\), \(\varphi=(p-1)(q-1)\)<br>\(ed\bmod\varphi=1\)</div><div class="fw">\(p\ne q\) মৌলিক; \(\gcd(e,\varphi)=1\)</div></div>
+<div class="fitem"><div class="fn">RSA এনক্রিপশন ও ডিক্রিপশন</div><div class="eq">\(c=m^e\bmod n,\quad m=c^d\bmod n\)</div><div class="fw">পাবলিক কী দিয়ে বন্ধ, প্রাইভেট কী দিয়ে খোলা; \(0\le m\lt n\)</div></div>
+<div class="fitem"><div class="fn">ডিজিটাল স্বাক্ষর (signature)</div><div class="eq">\(s=m^d\bmod n,\quad s^e\bmod n=m\)</div><div class="fw">প্রাইভেট কী দিয়ে সই, পাবলিক কী দিয়ে যাচাই</div></div>
+<div class="fitem"><div class="fn">পাসওয়ার্ডের শক্তি (password strength)</div><div class="eq">\(M=N^L\), \(H=L\log_2N\)</div><div class="fw">\(M\) সম্ভাবনা, \(H\) বিটে শক্তি; \(N\) অক্ষরের রকম, \(L\) দৈর্ঘ্য</div></div>
+<div class="fitem"><div class="fn">আন্দাজের সময় (brute-force time)</div><div class="eq">\(t_{\text{max}}=N^L/R\), \(t_{\text{avg}}=N^L/2R\)</div><div class="fw">\(R\) = সেকেন্ডে কতবার চেষ্টা; সব চেষ্টা ও গড় সময়</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল আর কারণ দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/explore/tech/">← সব অধ্যায়: প্রযুক্তি</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/cipher.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, el, arrow, text, readout, work, bindRange, plot, loop, sortGame, deg } = Scholar;
+  const C = window.Cipher;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const LET = i => String.fromCharCode(65 + i);
+  const grp = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const sup = n => String(n).replace(/[-0-9]/g, c => (c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]));
+  // 1234567 as 1,234,567; anything from 10 million up as 3.4 × 10³⁸
+  const big = n => {
+    if (n < 1e7) return n < 100 ? fmt(n, 1) : grp(n);
+    const [m, e] = n.toExponential(2).split('e');
+    return (m === '1.00' ? '' : +m + ' × ') + '10' + sup(+e);
+  };
+  const press = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); };
+
+  /* ---------- hero: Caesar wheel ---------- */
+  const cSvg = $('#cSvg'), STEP = 360 / 26;
+  let cOpen = false, cPos = -1; // decrypt mode; index of the letter being shown (-1 = first letter)
+  const at = (r, i) => [180 + r * Math.sin(i * STEP * deg), 180 - r * Math.cos(i * STEP * deg)];
+  const letterSpots = s => Array.from(s).map((ch, i) => (/[A-Za-z]/.test(ch) ? i : -1)).filter(i => i >= 0);
+  function cDraw() {
+    const k = +$('#cK').value, src = $('#cT').value, out = C.caesar(src, cOpen ? -k : k);
+    const inp = Array.from(src), res = Array.from(out), spots = letterSpots(src);
+    const cur = cPos >= 0 ? cPos : (spots.length ? spots[0] : -1);
+    // the plain letter sits on the outer ring in both modes
+    const plain = cur >= 0 ? (cOpen ? res[cur] : inp[cur]).toUpperCase().charCodeAt(0) - 65 : -1;
+    cSvg.textContent = '';
+    el('circle', { cx: 180, cy: 180, r: 168, style: 'fill:var(--sky)' }, cSvg);
+    const ring = el('g', { class: 'handle' }, cSvg);
+    el('circle', { cx: 180, cy: 180, r: 128, style: 'fill:var(--rose)' }, ring);
+    if (plain >= 0) {
+      const [x1, y1] = at(166, plain - 0.5), [x2, y2] = at(166, plain + 0.5);
+      el('path', { d: 'M180,180L' + x1 + ',' + y1 + 'A166,166 0 0 1 ' + x2 + ',' + y2 + 'Z', style: 'fill:var(--hl)' }, ring);
+    }
+    for (let i = 0; i < 26; i++) {
+      const [x, y] = at(148, i), [u, v] = at(108, i), on = i === plain;
+      el('text', { x, y: y + 6, 'text-anchor': 'middle', 'font-size': 17, class: 'lbl', style: 'font-size:17px;fill:var(' + (on ? '--hl-ink' : '--a') + ')', text: LET(i) }, cSvg);
+      el('text', { x: u, y: v + 6, 'text-anchor': 'middle', class: 'lbl', style: 'font-size:17px;fill:var(' + (on ? '--hl-ink' : '--b') + ')', text: LET((i + k) % 26) }, ring);
+    }
+    el('circle', { cx: 180, cy: 180, r: 80, style: 'fill:var(--paper)' }, ring);
+    text(cSvg, 180, 172, 'চাবি', '--muted', { 'text-anchor': 'middle' });
+    el('text', { x: 180, y: 206, 'text-anchor': 'middle', style: 'font:800 34px var(--mono);fill:var(--ink)', text: k }, cSvg);
+    $('#cBig').innerHTML = res.length ? res.map((ch, i) => (i === cur ? '<mark>' + esc(ch) + '</mark>' : esc(ch))).join('') : '…';
+    readout($('#cOut'), [[cOpen ? 'গোপন বার্তা' : 'আসল বার্তা', esc(src) || '—'], [cOpen ? 'আসল বার্তা' : 'গোপন বার্তা', esc(out) || '—']]);
+    const steps = spots.slice(0, 6).map(i => {
+      const a = inp[i].toUpperCase().charCodeAt(0) - 65, s = cOpen ? a - k : a + k, r = C.mod(s, 26);
+      const wrap = s === r ? '' : s > 25 ? ' → ' + s + ' − 26 = ' + r : ' → −' + -s + ' + 26 = ' + r;
+      return [inp[i] + ' = ' + a, a + (cOpen ? ' − ' : ' + ') + k + ' = ' + (s < 0 ? '−' + -s : s) + wrap + ' → ' + LET(r)];
+    });
+    if (spots.length > 6) steps.push(['বাকি অক্ষরগুলোও একইভাবে', '']);
+    if (!spots.length) steps.push(['বার্তায় অন্তত একটা ইংরেজি অক্ষর লেখো; অন্য চিহ্ন আর বাংলা অক্ষর বদলায় না', '']);
+    if (k === 0) steps.push(['k = 0 হলে কিছুই বদলায় না: এটা কোনো তালাই নয়', '']);
+    if (k === 13) steps.push(['k = 13 বিশেষ: দুবার করলে 26 ঘর, অর্থাৎ একই কাজে বন্ধও হয়, খোলেও (ROT13)', '']);
+    work($('#cWork'), steps);
+  }
+  const cStop = () => { cLoop.reset(); cPos = -1; $('#cGo').textContent = '▶ অক্ষর ধরে দেখাও'; };
+  const cLoop = loop((dt, t) => {
+    const spots = letterSpots($('#cT').value), i = Math.floor(t / 0.7);
+    if (i >= spots.length) { cStop(); cDraw(); return false; }
+    if (spots[i] !== cPos) { cPos = spots[i]; cDraw(); }
+  });
+  const cK = bindRange('cK', '', () => { cStop(); cDraw(); });
+  $('#cT').addEventListener('input', () => { cStop(); cDraw(); });
+  $('#cMode').addEventListener('click', () => {
+    // carry the result over, so switching direction shows the message coming back
+    $('#cT').value = C.caesar($('#cT').value, cOpen ? -$('#cK').value : +$('#cK').value);
+    cOpen = !cOpen; press($('#cMode'), cOpen); cStop(); cDraw();
+  });
+  $('#cGo').addEventListener('click', () => {
+    if (cLoop.running) { cStop(); cDraw(); return; }
+    cStop();
+    if (cLoop.start()) $('#cGo').textContent = '❚❚ থামাও';
+  });
+  let spin = null;
+  const angleAt = e => {
+    const P = cSvg.createSVGPoint(); P.x = e.clientX; P.y = e.clientY;
+    const q = P.matrixTransform(cSvg.getScreenCTM().inverse());
+    return Math.atan2(q.y - 180, q.x - 180) / deg;
+  };
+  cSvg.addEventListener('pointerdown', e => {
+    if (!e.target.closest('.handle')) return;
+    spin = { from: angleAt(e), k: +$('#cK').value }; cSvg.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  cSvg.addEventListener('pointermove', e => {
+    if (!spin) return;
+    const k = C.mod(spin.k - Math.round((angleAt(e) - spin.from) / STEP), 26);
+    if (k !== +$('#cK').value) { $('#cK').value = k; cK.upd(); }
+  });
+  ['pointerup', 'pointercancel'].forEach(t => cSvg.addEventListener(t, () => { spin = null; }));
+  cK.upd();
+
+  /* ---------- crack the Caesar cipher ---------- */
+  const SECRETS = [
+    { k: 7, m: 'MEET ME NEAR THE RIVER AFTER THE EVENING PRAYER AND BRING THE LETTERS' },
+    { k: 19, m: 'THE TREASURE IS HIDDEN UNDER THE OLD BANYAN TREE BEHIND THE SCHOOL' },
+    { k: 11, m: 'NEVER SHARE YOUR SECRET CODE WITH ANYONE EVEN IF THEY SOUND FRIENDLY' }
+  ];
+  const kSvg = $('#kSvg');
+  let kNow = 0, kSweep = false;
+  function kDraw() {
+    const s = SECRETS[kNow], cipher = C.caesar(s.m, s.k), k = +$('#kK').value, r = C.crackCaesar(cipher), row = r.rows[k];
+    const cnt = C.letterCounts(row.text), n = cnt.reduce((a, b) => a + b, 0), hit = k === r.key;
+    const X = i => 14 + i * 15.2, Y = v => 200 - v * 7.6;
+    kSvg.textContent = '';
+    el('line', { x1: 8, y1: 200, x2: 412, y2: 200, class: 'axis' }, kSvg);
+    for (let i = 0; i < 26; i++) {
+      const v = Math.min(cnt[i] / n * 100, 25);
+      if (v) el('rect', { x: X(i) - 5, y: Y(v), width: 10, height: 200 - Y(v), rx: 2, style: 'fill:var(' + (hit ? '--r' : '--a') + ');opacity:.75' }, kSvg);
+      el('circle', { cx: X(i), cy: Y(C.ENGLISH[i]), r: 3.5, style: 'fill:var(--b)' }, kSvg);
+      el('text', { x: X(i), y: 216, 'text-anchor': 'middle', class: 'tick', text: LET(i) }, kSvg);
+    }
+    $('#kMsg').textContent = row.text;
+    readout($('#kOut'), [
+      ['সাইফারটেক্সট', cipher.slice(0, 14) + '…'],
+      ['ইংরেজি থেকে দূরত্ব', fmt(row.score, 0)],
+      ['ফল', hit ? '<span style="color:var(--good)">মিলে গেছে!</span>' : 'এখনো আবর্জনা']
+    ]);
+    work($('#kWork'), [
+      ['প্রতিটি অক্ষর ' + k + ' ঘর পেছাও', cipher.slice(0, 9) + '… → ' + row.text.slice(0, 9) + '…'],
+      ['দণ্ড আর বিন্দু যত দূরে, “দূরত্ব” (কাই-বর্গ, χ²) তত বড়; ঠিক চাবিতে সবচেয়ে ছোট', 'χ² = Σ (পাওয়া − প্রত্যাশিত)² / প্রত্যাশিত = ' + fmt(row.score, 1)]
+    ]);
+  }
+  const kLoop = loop((dt, t) => {
+    const i = Math.floor(t / 0.18);
+    if (i > 25) { kFinish(); return false; }
+    if (i !== +$('#kK').value) { $('#kK').value = i; kSweep = true; kR.upd(); kSweep = false; }
+  });
+  const kStop = () => { kLoop.reset(); $('#kGo').textContent = '▶ সব চাবি চেষ্টা করো'; };
+  function kFinish() {
+    kStop();
+    const s = SECRETS[kNow];
+    $('#kK').value = C.crackCaesar(C.caesar(s.m, s.k)).key; kR.upd();
+  }
+  const kR = bindRange('kK', '', () => { if (!kSweep) kStop(); kDraw(); });
+  $('#kGo').addEventListener('click', () => {
+    if (kLoop.running) { kStop(); return; }
+    kStop();
+    if (kLoop.start()) $('#kGo').textContent = '❚❚ থামাও'; else kFinish();
+  });
+  $('#kNew').addEventListener('click', () => { kNow = (kNow + 1) % SECRETS.length; $('#kK').value = 0; kR.upd(); });
+  kR.upd();
+
+  /* ---------- XOR lab ---------- */
+  const xSvg = $('#xSvg');
+  const KEYS = [0b10110010, 0b01011100, 0b11100111, 0b00010101];
+  let xKey = KEYS[0], xAt = 0;
+  function xDraw() {
+    const m = +$('#xM').value, c = C.xor(m, xKey), back = C.xor(c, xKey);
+    $('#xMo').textContent = String.fromCharCode(m);
+    const kb = C.bits(xKey, 8);
+    xSvg.textContent = '';
+    const rows = [['বার্তা m', C.bits(m, 8), '--a'], ['চাবি k', kb, '--c'], ['গোপন c', C.bits(c, 8), '--b'], ['c ⊕ k', C.bits(back, 8), '--r']];
+    rows.forEach(([name, bs, col], r) => {
+      const y = 14 + r * 60;
+      text(xSvg, 6, y + 24, name, col);
+      bs.forEach((b, i) => {
+        const x = 92 + i * 38, isKey = r === 1;
+        const g = el('g', isKey ? { class: 'handle', tabindex: 0, role: 'button', 'data-bit': i, 'aria-label': 'চাবির বিট ' + bn(i + 1) + ', এখন ' + bn(b) } : {}, xSvg);
+        el('rect', { x, y, width: 34, height: 38, rx: 8, style: b ? 'fill:var(' + col + ')' : 'fill:var(--paper);stroke:var(' + col + ')', 'stroke-width': 2 }, g);
+        el('text', { x: x + 17, y: y + 25, 'text-anchor': 'middle', style: 'font:600 17px var(--mono);fill:var(' + (b ? '--paper' : '--ink') + ')', text: b }, g);
+        if (isKey) el('rect', { class: 'fr', x: x - 2, y: y - 2, width: 38, height: 42, rx: 10, fill: 'none' }, g);
+        if (r === 1 && kb[i]) el('text', { x: x + 17, y: y + 53, 'text-anchor': 'middle', class: 'tick', text: '↕' }, xSvg);
+      });
+    });
+    const str = n => C.bits(n, 8).join(''), flips = kb.reduce((a, b) => a + b, 0);
+    readout($('#xOut'), [['বার্তা', String.fromCharCode(m) + ' = ' + m], ['চাবি', str(xKey) + ' = ' + xKey], ['সাইফারটেক্সট', str(c) + ' = ' + c], ['খোলার পর', String.fromCharCode(back) + ' = ' + back]]);
+    const steps = [
+      ['বন্ধ করা: চাবির যে ঘরে 1, সেখানে বিট উল্টায় (এখানে ' + flips + 'টি)', str(m) + ' ⊕ ' + str(xKey) + ' = ' + str(c)],
+      ['খোলা: একই চাবি আবার', str(c) + ' ⊕ ' + str(xKey) + ' = ' + str(back)]
+    ];
+    if (xKey === 0) steps.push(['চাবির সব বিট 0: বার্তা একদম বদলায়নি, তালা খোলাই আছে', '']);
+    if (xKey === 255) steps.push(['চাবির সব বিট 1: প্রতিটি বিট উল্টে গেছে', '']);
+    work($('#xWork'), steps);
+  }
+  const flip = g => { const i = +g.dataset.bit; xKey = C.xor(xKey, 1 << (7 - i)); xDraw(); $('[data-bit="' + i + '"]', xSvg).focus({ preventScroll: true }); };
+  xSvg.addEventListener('click', e => { const g = e.target.closest('.handle'); if (g) flip(g); });
+  xSvg.addEventListener('keydown', e => { const g = e.target.closest('.handle'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(g); } });
+  $('#xM').addEventListener('input', xDraw);
+  $$('#xl [data-key]').forEach(b => b.addEventListener('click', () => { xKey = +b.dataset.key; xDraw(); }));
+  $('#xNext').addEventListener('click', () => { xAt = (xAt + 1) % KEYS.length; xKey = KEYS[xAt]; xDraw(); });
+  xDraw();
+
+  /* ---------- Diffie–Hellman with paint ---------- */
+  const dSvg = $('#dSvg'), P = 23, G = 5, YELLOW = [250, 214, 70];
+  let dEve = false;
+  // each secret number gets its own hue
+  const paint = i => { const h = (i - 1) / 21 * 360, f = n => { const q = (n + h / 30) % 12; return Math.round(255 * (0.5 - 0.4 * Math.max(-1, Math.min(q - 3, 9 - q, 1)))); }; return [f(0), f(8), f(4)]; };
+  const css = c => 'rgb(' + c.join(',') + ')';
+  function dDraw() {
+    const a = +$('#dA').value, b = +$('#dB').value, r = C.diffieHellman(P, G, a, b), pa = paint(a), pb = paint(b);
+    const mA = C.mixPaint([YELLOW, pa]), mB = C.mixPaint([YELLOW, pb]), end = C.mixPaint([YELLOW, pa, pb]);
+    dSvg.textContent = '';
+    el('rect', { x: 132, y: 0, width: 136, height: 330, style: 'fill:var(--butter);opacity:.5' }, dSvg);
+    text(dSvg, 66, 20, 'রিমা', '--a', { 'text-anchor': 'middle' });
+    text(dSvg, 200, 20, 'সবাই দেখে', '--muted', { 'text-anchor': 'middle' });
+    text(dSvg, 334, 20, 'সজীব', '--b', { 'text-anchor': 'middle' });
+    const pot = (x, y, col, label, secret) => {
+      const hide = secret && dEve;
+      el('circle', { cx: x, cy: y, r: 23, style: hide ? 'fill:var(--sheet);stroke:var(--muted)' : 'fill:' + css(col) + ';stroke:var(--ink)', 'stroke-width': 1.5, 'stroke-dasharray': hide ? '4 4' : '' }, dSvg);
+      if (hide) el('text', { x, y: y + 8, 'text-anchor': 'middle', style: 'font:800 22px var(--mono);fill:var(--muted)', text: '?' }, dSvg);
+      text(dSvg, x, y + 40, hide ? label.split(' = ')[0] + ' = ?' : label, '--ink', { 'text-anchor': 'middle' });
+    };
+    const ln = (x1, y1, x2, y2, col, mk) => arrow(dSvg, x1, y1, x2, y2, col, mk, { 'stroke-width': 1.8, opacity: 0.75 });
+    ln(66, 128, 146, 160, '--a', 'hA'); ln(334, 128, 254, 160, '--b', 'hB');
+    ln(228, 216, 97, 261, '--b', 'hB'); ln(172, 216, 303, 261, '--a', 'hA');
+    pot(200, 60, YELLOW, 'g = ' + G + ', p = ' + P);
+    pot(66, 82, pa, 'a = ' + a, true); pot(334, 82, pb, 'b = ' + b, true);
+    pot(170, 168, mA, 'A = ' + r.A); pot(230, 168, mB, 'B = ' + r.B);
+    pot(66, 270, end, 's = ' + r.sA, true); pot(334, 270, end, 's = ' + r.sB, true);
+    text(dSvg, 200, 285, dEve ? 's কত?' : 'একই রং,', '--ink', { 'text-anchor': 'middle' });
+    text(dSvg, 200, 303, dEve ? '' : 'একই চাবি', '--ink', { 'text-anchor': 'middle' });
+    readout($('#dOut'), [['রিমা পাঠায় A', r.A], ['সজীব পাঠায় B', r.B], ['গোপন চাবি s', dEve ? '?' : r.sA]]);
+    const E = x => sup(x);
+    if (dEve) {
+      const x = C.discreteLog(G, r.A, P);
+      work($('#dWork'), [
+        ['আড়িপাতা লোক জানে শুধু এগুলো', 'p = 23, g = 5, A = ' + r.A + ', B = ' + r.B],
+        ['তাকে এমন x খুঁজতে হবে যেন 5ˣ mod 23 = ' + r.A + '। একটা একটা করে চেষ্টা: x = 1, 2, 3 …', x + ' নম্বর চেষ্টায় মিলল: 5' + E(x) + ' mod 23 = ' + r.A],
+        ['23-এর মতো ছোট p-তে এটা সহজ। আসল p দুই হাজার বা তার বেশি বিটের, তখন এই খোঁজা কার্যত অসম্ভব', '']
+      ]);
+    } else {
+      const steps = [
+        ['রিমা পাঠায়', 'A = 5' + E(a) + ' mod 23 = ' + r.A], ['সজীব পাঠায়', 'B = 5' + E(b) + ' mod 23 = ' + r.B],
+        ['রিমা সজীবের B-তে নিজের a মেশায়', 's = ' + r.B + E(a) + ' mod 23 = ' + r.sA], ['সজীব রিমার A-তে নিজের b মেশায়', 's = ' + r.A + E(b) + ' mod 23 = ' + r.sB]
+      ];
+      if (r.sA === 1) steps.push(['s = 1 খুব দুর্বল চাবি; ছোট p-তে এমন হয়, আসল পদ্ধতিতে এগুলো এড়ানো হয়', '']);
+      work($('#dWork'), steps);
+    }
+  }
+  const dA = bindRange('dA', '', dDraw), dB = bindRange('dB', '', dDraw);
+  $('#dEve').addEventListener('click', () => { dEve = !dEve; press($('#dEve'), dEve); dDraw(); });
+  dA.upd(); dB.upd();
+
+  /* ---------- toy RSA ---------- */
+  const rP = $('#rP'), rQ = $('#rQ'), rE = $('#rE'), rM = $('#rM');
+  const opts = (sel, list, v) => { sel.innerHTML = list.map(x => '<option' + (x === v ? ' selected' : '') + '>' + x + '</option>').join(''); };
+  const PR = [3, 5, 7, 11, 13, 17, 19, 23];
+  opts(rP, PR, 3); opts(rQ, PR, 11); opts(rE, [3, 5, 7, 11, 13, 17], 3);
+  let rHack = false;
+  // "31¹=31, 31²→4, 31⁴→16" style lines for m^e mod n
+  function powLines(b, e, n, name) {
+    const rows = C.squares(b, e, n), used = rows.filter(r => r.used);
+    return [
+      [name + ': বারবার বর্গ করে ভাগশেষ নাও', rows.map(r => b + sup(r.pow) + ' → ' + r.val).join(',  ')],
+      [e + ' = ' + used.map(r => r.pow).join(' + ') + ', তাই ওই ঘরগুলো গুণ', used.map(r => r.val).join(' × ') + ' mod ' + n + ' = ' + C.modPow(b, e, n)]
+    ];
+  }
+  function lock(x, y, open, col) {
+    el('path', { d: 'M' + (x - 8) + ',' + y + 'v-8a8,8 0 0 1 16,0' + (open ? '' : 'v8'), fill: 'none', style: 'stroke:var(' + col + ')', 'stroke-width': 3.5, 'stroke-linecap': 'round' }, $('#rFlow'));
+    el('rect', { x: x - 13, y, width: 26, height: 20, rx: 4, style: 'fill:var(' + col + ')' }, $('#rFlow'));
+  }
+  function rDraw() {
+    const p = +rP.value, q = +rQ.value, e = +rE.value, k = C.rsaKeys(p, q, e), f = $('#rFlow'), s = $('#rSvg');
+    if (k.n && +rM.max !== k.n - 1) rM.max = k.n - 1; // the browser pulls m back into range
+    const m = +rM.value, n = k.n;
+    $('#rMo').textContent = n ? m + ' / ' + (n - 1) : m;
+    rM.disabled = !!k.error;
+    f.textContent = '';
+    const box = (x, label, val, col) => {
+      el('rect', { x, y: 22, width: 66, height: 48, rx: 12, style: 'fill:var(--paper);stroke:var(' + col + ')', 'stroke-width': 2 }, f);
+      text(f, x + 33, 15, label, col, { 'text-anchor': 'middle' });
+      el('text', { x: x + 33, y: 54, 'text-anchor': 'middle', style: 'font:600 21px var(--mono);fill:var(--ink)', text: val }, f);
+    };
+    const c = k.error ? null : C.rsa(m, e, n), back = k.error ? null : C.rsa(c, k.d, n);
+    arrow(f, 74, 46, 162, 46, '--muted', 'hK'); arrow(f, 238, 46, 326, 46, '--muted', 'hK');
+    box(6, 'বার্তা m', k.error ? '–' : m, '--a'); box(168, 'গোপন c', k.error ? '–' : c, '--b'); box(330, 'ফেরত m', k.error ? '–' : back, '--r');
+    lock(116, 28, true, '--c'); lock(280, 28, false, '--c');
+    text(f, 118, 84, 'e = ' + e, '--c', { 'text-anchor': 'middle' }); text(f, 282, 84, k.error ? 'd নেই' : 'd = ' + k.d, '--c', { 'text-anchor': 'middle' });
+    if (k.error) {
+      s.textContent = '';
+      const why = { same: ['p আর q আলাদা হতে হবে', 'p = q হলে n = p², বর্গমূল নিলেই p বেরিয়ে যায়, আর φ-এর সূত্রটাও খাটে না'],
+        range: ['e অবশ্যই φ-এর চেয়ে ছোট হবে', 'φ = ' + k.phi + ', কিন্তু e = ' + e],
+        coprime: ['e আর φ-এর সাধারণ উৎপাদক আছে', 'gcd(' + e + ', ' + k.phi + ') = ' + k.common + ' ≠ 1, তাই কোনো d নেই যেন e·d mod φ = 1'] }[k.error];
+      el('text', { x: 200, y: 105, 'text-anchor': 'middle', style: 'font:700 17px var(--body);fill:var(--bad)', text: 'এই সংখ্যায় চাবি হয় না' }, s);
+      el('text', { x: 200, y: 132, 'text-anchor': 'middle', style: 'font:500 15px var(--body);fill:var(--muted)', text: why[0] }, s);
+      readout($('#rOut'), [['চাবি', 'তৈরি হয়নি'], ['কারণ', why[0]]]);
+      work($('#rWork'), [why, ['অন্য p, q বা e বেছে নাও', '']]);
+      return;
+    }
+    const dots = [];
+    for (let i = 0; i < n; i++) if (i !== m) dots.push({ x: i, y: C.rsa(i, e, n), r: n > 150 ? 1.8 : 3 });
+    dots.push({ x: m, y: c, r: 6, color: '--b' });
+    plot(s, { x: [0, n - 1], y: [0, n - 1], xl: 'm', yl: 'c', dots });
+    readout($('#rOut'), [['পাবলিক কী (n, e)', '(' + n + ', ' + e + ')'], ['φ', k.phi], ['প্রাইভেট কী d', k.d], ['c = mᵉ mod n', c], ['cᵈ mod n', back]]);
+    const steps = [
+      ['চাবি তৈরি', 'n = ' + p + ' × ' + q + ' = ' + n + ',  φ = ' + (p - 1) + ' × ' + (q - 1) + ' = ' + k.phi],
+      ['e·d mod φ = 1 হতে হবে', e + ' × ' + k.d + ' = ' + e * k.d + ' = ' + (e * k.d - 1) / k.phi + ' × ' + k.phi + ' + 1 → d = ' + k.d],
+      ...powLines(m, e, n, 'বন্ধ করা, c = ' + m + sup(e) + ' mod ' + n), ...powLines(c, k.d, n, 'খোলা, m = ' + c + sup(k.d) + ' mod ' + n)
+    ];
+    if (c === m) steps.push(['এই m-এর c একই রয়ে গেছে! 0, 1 আর n − 1 সবসময় এমন করে, ছোট n-এ আরও কয়েকটা। তাই আসল RSA-তে আগে এলোমেলো প্যাডিং মেশানো হয়', '']);
+    if (k.d === e) steps.push(['এখানে d আর e একই হয়ে গেছে, অর্থাৎ পাবলিক কী-ই প্রাইভেট কী! ছোট সংখ্যার বিপদ', '']);
+    if (rHack) {
+      const g = C.factor(n);
+      steps.push(['আড়িপাতা লোক শুধু n = ' + n + ' জানে। 2, 3, 4 … দিয়ে ভাগ করে দেখে', g.tries + ' বার চেষ্টায়: ' + n + ' = ' + g.p + ' × ' + g.q]);
+      steps.push(['p, q জানা মানে φ আর d-ও জানা। তালা ভাঙা শেষ', 'φ = ' + k.phi + ' → d = ' + k.d]);
+      steps.push(['আসল n 617 অঙ্কের; সেটাকে উৎপাদকে ভাঙার মতো দ্রুত উপায় সাধারণ কম্পিউটারে কারও জানা নেই', '']);
+    }
+    work($('#rWork'), steps);
+  }
+  [rP, rQ, rE].forEach(x => x.addEventListener('change', rDraw));
+  rM.addEventListener('input', rDraw);
+  $('#rHack').addEventListener('click', () => { rHack = !rHack; press($('#rHack'), rHack); rDraw(); });
+  rDraw();
+
+  /* ---------- hash avalanche ---------- */
+  const hSvg = $('#hSvg');
+  function hDraw() {
+    const s = [$('#hOne').value, $('#hTwo').value], h = s.map(C.toyHash), d = C.bitDiff(h[0], h[1]), x = C.bits(C.xor(h[0], h[1]), 32);
+    hSvg.textContent = '';
+    h.forEach((v, r) => {
+      const y0 = 14 + r * 110;
+      text(hSvg, 14, y0 + 12, (r ? 'দ্বিতীয়: ' : 'প্রথম: ') + C.hex(v), r ? '--b' : '--a');
+      C.bits(v, 32).forEach((b, i) => {
+        const cx = 14 + (i % 16) * 23.4, y = y0 + 22 + Math.floor(i / 16) * 32, diff = x[i];
+        el('rect', { x: cx, y, width: 21, height: 27, rx: 5, style: 'fill:var(' + (diff ? '--b' : '--chip') + ')' }, hSvg);
+        el('text', { x: cx + 10.5, y: y + 19, 'text-anchor': 'middle', style: 'font:600 14px var(--mono);fill:var(' + (diff ? '--paper' : '--ink') + ')', text: b }, hSvg);
+      });
+    });
+    readout($('#hOut'), [
+      ['আলাদা বিট', d + ' / 32 (' + fmt(d / 32 * 100, 0) + '%)'],
+      ['ফল', s[0] === s[1] ? 'বার্তা একই, হ্যাশও একই' : d ? 'বার্তা আলাদা, হ্যাশও আলাদা' : 'সংঘর্ষ! আলাদা বার্তা, একই হ্যাশ']
+    ]);
+  }
+  ['#hOne', '#hTwo'].forEach(i => $(i).addEventListener('input', hDraw));
+  $('#hSame').addEventListener('click', () => { $('#hTwo').value = $('#hOne').value; hDraw(); });
+  $('#hDot').addEventListener('click', () => { $('#hTwo').value = $('#hOne').value.slice(0, 59) + '!'; hDraw(); });
+  hDraw();
+
+  /* ---------- password strength ---------- */
+  const pSvg = $('#pSvg');
+  const UNIT = { 'µs': 'মাইক্রোসেকেন্ড', ms: 'মিলিসেকেন্ড', s: 'সেকেন্ড', min: 'মিনিট', h: 'ঘণ্টা', day: 'দিন', year: 'বছর' };
+  const dur = s => { if (s < 1e-6) return '1 মাইক্রোসেকেন্ডের কম'; const u = C.timeUnit(s); return big(u.value) + ' ' + UNIT[u.unit]; };
+  function pDraw() {
+    const L = +$('#pL').value, R = Math.pow(10, +$('#pR').value);
+    const N = $$('#pSets .on').reduce((s, b) => s + +b.dataset.n, 0), k = C.keyspace(N, L), t = k && C.searchTime(k.count, R);
+    $('#pRo').textContent = '10' + sup($('#pR').value);
+    const X = s => 16 + (Math.min(32, Math.max(-6, Math.log10(s))) + 6) / 38 * 368;
+    pSvg.textContent = '';
+    const col = !t || t.average < 86400 ? '--bad' : t.average < 100 * C.YEAR ? '--c' : '--good';
+    el('rect', { x: 16, y: 96, width: 368, height: 16, rx: 8, style: 'fill:var(--chip)' }, pSvg);
+    if (t) el('rect', { x: 16, y: 96, width: Math.max(8, X(t.average) - 16), height: 16, rx: 8, style: 'fill:var(' + col + ')' }, pSvg);
+    [[1, '1 সেকেন্ড', 0], [86400, '1 দিন', 1], [C.YEAR, '1 বছর', 0], [80 * C.YEAR, 'মানুষের জীবন', 2], [C.UNIVERSE, 'মহাবিশ্বের বয়স', 0]].forEach(([s, name, low]) => {
+      el('line', { x1: X(s), y1: 92, x2: X(s), y2: 122 + low * 24, class: 'axis' }, pSvg);
+      el('text', { x: X(s), y: 136 + low * 24, 'text-anchor': 'middle', style: 'font:500 13px var(--body);fill:var(--muted)', text: name }, pSvg);
+    });
+    el('text', { x: 200, y: 36, 'text-anchor': 'middle', style: 'font:500 14px var(--body);fill:var(--muted)', text: 'গড়ে ভাঙতে লাগবে' }, pSvg);
+    el('text', { x: 200, y: 66, 'text-anchor': 'middle', style: 'font:800 24px var(--display);fill:var(' + col + ')', text: t ? dur(t.average) : '—' }, pSvg);
+    if (!t) {
+      readout($('#pOut'), [['অক্ষরের রকম N', '0']]);
+      work($('#pWork'), [['অন্তত এক ধরনের অক্ষর বেছে নাও', '']]);
+      return;
+    }
+    readout($('#pOut'), [['অক্ষরের রকম N', N], ['সম্ভাবনা Nᴸ', big(k.count)], ['শক্তি H', fmt(k.bits, 1) + ' বিট'], ['সব চেষ্টা করতে', dur(t.all)], ['গড়ে', dur(t.average)]]);
+    work($('#pWork'), [
+      ['মোট সম্ভাবনা', N + sup(L) + ' = ' + big(k.count)],
+      ['বিটে শক্তি', L + ' × log₂' + N + ' = ' + L + ' × ' + fmt(Math.log2(N), 2) + ' = ' + fmt(k.bits, 1) + ' বিট'],
+      ['গড় সময়', big(k.count) + ' / (2 × 10' + sup($('#pR').value) + ') s = ' + dur(t.average)],
+      ['আর এক ঘর বাড়ালে সময় ' + N + ' গুণ হবে', dur(t.average) + ' → ' + dur(t.average * N)]
+    ]);
+  }
+  $('#pR').addEventListener('input', pDraw);
+  $$('#pSets button').forEach(b => b.addEventListener('click', () => { press(b, !b.classList.contains('on')); pDraw(); }));
+  bindRange('pL', ' ঘর', pDraw).upd();
+
+  /* ---------- sort game ---------- */
+  sortGame($('#sBox'), $('#sScore'), [
+    ['ভিডিও কলের বিশাল তথ্য দ্রুত লুকানো', 'sym', 'বড় তথ্যে প্রতিসম পদ্ধতি (AES) দ্রুত।'],
+    ['ওয়েবসাইট প্রমাণ করে সে-ই আসল', 'pub', 'প্রাইভেট কী দিয়ে সই, পাবলিক কী দিয়ে যাচাই।'],
+    ['ডাউনলোড করা ফাইল অক্ষত কি না দেখা', 'hash', 'ফাইল একটু বদলালেও হ্যাশ পুরো বদলে যায়।'],
+    ['ওয়েবসাইটে পাসওয়ার্ড জমা রাখা', 'hash', 'আসল পাসওয়ার্ড নয়, salt-সহ হ্যাশ রাখা হয়; ফেরানোর দরকারই নেই।'],
+    ['অচেনা কাউকে আগে চাবি না দিয়েই গোপন বার্তা পাওয়া', 'pub', 'পাবলিক কী সবাইকে দেওয়া যায়, খোলে শুধু প্রাইভেট কী।'],
+    ['নিজের ফোনের মেমোরি তালাবন্ধ রাখা', 'sym', 'বন্ধ করা আর খোলা একই যন্ত্রে, তাই একটা চাবিই যথেষ্ট।']
+  ], [['sym', 'প্রতিসম'], ['pub', 'পাবলিক কী'], ['hash', 'হ্যাশ']]);
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    ['এনক্রিপশনের পর যে এলোমেলো বার্তা পাওয়া যায়, তার নাম কী?', ['প্লেইনটেক্সট', 'সাইফারটেক্সট', 'পাবলিক কী', 'সার্টিফিকেট'], 1, 'আসল বার্তা প্লেইনটেক্সট; চাবি দিয়ে এলোমেলো করার পর সেটা সাইফারটেক্সট। ঠিক চাবি দিলে আবার প্লেইনটেক্সট ফেরে।'],
+    [R`সিজার সাইফারে \(k=4\) হলে Y কোন অক্ষর হবে?`, ['U', 'B', 'D', 'C'], 3, R`Y = 24। \((24+4)\bmod26=28\bmod26=2\), অর্থাৎ C। Z পেরিয়ে আবার A থেকে গোনা হয়।`],
+    ['সিজার সাইফার আজ কেন নিরাপদ নয়?', ['কাজের চাবি মাত্র 25টি, সব চেষ্টা করা যায়', 'এটি শুধু লাতিন ভাষায় চলে', 'এতে কোনো চাবি নেই', 'সাইফারটেক্সট অনেক লম্বা হয়ে যায়'], 0, '25টি চাবি হাতে-কলমেই চেষ্টা করা যায়। তার ওপর একই অক্ষর সবসময় একই অক্ষরে বদলায় বলে ঘনসংখ্যা বিশ্লেষণেও ভাঙে।'],
+    ['লম্বা একটা ইংরেজি বার্তার সিজার সাইফারে H সবচেয়ে বেশি এসেছে। চাবি সম্ভবত কত?', ['7', '8', '3', '5'], 2, R`ইংরেজিতে সবচেয়ে বেশি আসে E (= 4)। H = 7, তাই \(k=7-4=3\)। ছোট বার্তায় এই অনুমান ভুল হতে পারে।`],
+    [R`\(1101\oplus1011\) কত?`, ['1001', '0110', '1111', '0010'], 1, R`ঘরে ঘরে মেলাও: 1,1 → 0; 1,0 → 1; 0,1 → 1; 1,1 → 0। বিট আলাদা হলেই 1, তাই 0110।`],
+    ['XOR সাইফারে সাইফারটেক্সটে একই চাবি আবার লাগালে কী হয়?', ['আসল বার্তা ফিরে আসে', 'আরও শক্ত সাইফার হয়', 'সব বিট 0 হয়ে যায়', 'চাবিটা বেরিয়ে আসে'], 0, R`\((m\oplus k)\oplus k=m\)। চাবির 1 বিট উল্টে দেয়; দুবার উল্টালে আগের অবস্থা।`],
+    ['চাবির দৈর্ঘ্য 1 বিট বাড়ালে ব্রুট ফোর্সের কাজ কত হয়?', ['1 বাড়ে', '10 গুণ', '2 গুণ', 'একই থাকে'], 2, R`\(b\) বিটে চাবি \(2^b\)টি। \(2^{b+1}=2\times2^b\), তাই প্রতি বিটে কাজ দ্বিগুণ।`],
+    ['প্রতিসম (symmetric) এনক্রিপশনের প্রধান অসুবিধা কী?', ['খুব ধীর', 'বড় ফাইলে চলে না', 'বার্তা আর খোলা যায় না', 'একই চাবি নিরাপদে দুজনের কাছে পৌঁছানো'], 3, 'প্রতিসম পদ্ধতি দ্রুত আর শক্ত, কিন্তু দুজনের একই গোপন চাবি লাগে। চাবি পৌঁছানোর সমস্যাই মেটায় ডিফি–হেলম্যান ও পাবলিক কী পদ্ধতি।'],
+    [R`ডিফি–হেলম্যানে \(p=23,\ g=5\), রিমার গোপন সংখ্যা \(a=3\)। সে কোন সংখ্যাটা পাঠাবে?`, ['15', '10', '8', '3'], 1, R`\(A=5^3\bmod23=125\bmod23=10\), কারণ \(125=5\times23+10\)। গোপন 3 নিজে কখনো পাঠানো হয় না।`],
+    ['রং মেশানোর উপমায় আড়িপাতা লোক কোনটা দেখতে পায় না?', ['প্রকাশ্য হলুদ রং', 'রিমার পাঠানো মিশ্রণ', 'সজীবের পাঠানো মিশ্রণ', 'দুজনের শেষ রং'], 3, 'হলুদ আর দুটি মিশ্রণ প্রকাশ্যে যায়। শেষ রং বানাতে কারও একটা গোপন রং লাগে, যা কখনো পাঠানো হয় না।'],
+    ['সজীবকে গোপন বার্তা পাঠাতে রিমা কোন চাবি দিয়ে এনক্রিপ্ট করবে?', ['সজীবের পাবলিক কী', 'সজীবের প্রাইভেট কী', 'রিমার প্রাইভেট কী', 'রিমার পাবলিক কী'], 0, 'সজীবের পাবলিক কী হলো তার বিলানো খোলা তালা। বন্ধ হলে খোলে শুধু সজীবের প্রাইভেট কী।'],
+    [R`RSA-তে \(p=5,\ q=7\) হলে \(\varphi\) কত?`, ['35', '12', '24', '30'], 2, R`\(\varphi=(p-1)(q-1)=4\times6=24\)। আর \(n=pq=35\)।`],
+    [R`\(\varphi=20,\ e=3\) হলে \(d\) কত?`, ['17', '7', '6', '13'], 1, R`\(3d\bmod20=1\) চাই। \(3\times7=21=20+1\), তাই \(d=7\)।`],
+    ['RSA-এর নিরাপত্তা কিসের ওপর দাঁড়িয়ে?', ['পদ্ধতিটা গোপন রাখার ওপর', 'মৌলিক সংখ্যা অল্প কয়েকটি বলে', 'গুণ করা কঠিন বলে', 'বড় n-কে উৎপাদকে ভাঙা কঠিন বলে'], 3, R`পদ্ধতি সবার জানা, \(n\)-ও প্রকাশ্য। কিন্তু \(n\) থেকে \(p, q\) বের করতে না পারলে \(\varphi\) আর \(d\) পাওয়া যায় না।`],
+    ['হ্যাশ আর এনক্রিপশনের মূল পার্থক্য কী?', ['হ্যাশ একমুখী, ফেরানো যায় না', 'হ্যাশে দুটি চাবি লাগে', 'হ্যাশ বার্তার চেয়ে সবসময় লম্বা', 'কোনো পার্থক্য নেই'], 0, 'এনক্রিপশন চাবি দিয়ে খোলা যায়। হ্যাশে চাবি নেই, খোলাও যায় না; এটা শুধু তথ্যের নির্দিষ্ট মাপের ছাপ।'],
+    ['পাসওয়ার্ডের হ্যাশে salt যোগ করা হয় কেন?', ['পাসওয়ার্ড ফেরত পাওয়ার জন্য', 'হ্যাশ ছোট করার জন্য', 'একই পাসওয়ার্ডের হ্যাশও যেন আলাদা হয়', 'লগইন দ্রুত করার জন্য'], 2, 'প্রত্যেকের salt আলাদা, তাই একই পাসওয়ার্ডেও হ্যাশ আলাদা। আগে থেকে বানানো হ্যাশের তালিকা তখন আর কাজে লাগে না।'],
+    ['ছোট হাতের অক্ষরের (26 রকম) এলোমেলো পাসওয়ার্ডে 2 ঘর বাড়ালে ভাঙার সময় কত গুণ হয়?', ['2', '676', '52', '28'], 1, R`সম্ভাবনা \(26^L\)। 2 ঘর বাড়লে \(26^2=676\) গুণ। তাই দৈর্ঘ্যই সবচেয়ে বড় শক্তি।`],
+    ['একটা সাইটের ঠিকানায় https আছে। এতে কী নিশ্চিত হওয়া যায়?', ['সাইটের মালিক সৎ', 'সাইটে ভাইরাস নেই', 'সাইট সরকার অনুমোদিত', 'পথে কেউ তথ্য পড়তে বা বদলাতে পারছে না'], 3, 'HTTPS সংযোগটাকে নিরাপদ করে, মালিকের সততা নয়। প্রতারণার সাইটেও HTTPS থাকে, তাই ঠিকানার বানান মিলিয়ে নাও।']
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
