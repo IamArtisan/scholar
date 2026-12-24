@@ -277,3 +277,22 @@ Once a module is approved, change its catalog status from `auto-published` to `v
   - The toy hash is FNV-1a with a mixing step, not a secure hash. The two printed SHA-256 values are real and checked by a test.
   - Simplified on purpose: the HTTPS handshake (TLS 1.3 in four steps), AES internals, RSA padding. Paint is only an analogy.
   - Facts to recheck over time: 2048-bit RSA as the usual minimum, no quantum computer able to break RSA yet, post-quantum rollout. The page names no factoring record, because it changed in 2026.
+
+### জ্যামিতিক আলোকবিজ্ঞান (Geometrical Optics), HSC Physics 2nd paper, Chapter 6
+- **Date and route:** 2026-12-24 · [/hsc/physics/2nd-paper/geometrical-optics/](https://scholar.iamartisan.dev/hsc/physics/2nd-paper/geometrical-optics/)
+- **Track and topic:** HSC পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ৬: ফার্মাটের নীতি ও প্রতিফলন, স্নেলের সূত্র ও আপাত গভীরতা, সংকট কোণ ও পূর্ণ অভ্যন্তরীণ প্রতিফলন, গোলীয় দর্পণ, পাতলা লেন্স, লেন্স প্রস্তুতকারকের সূত্র, ক্ষমতা ও সমবায়, প্রিজম, বিচ্ছুরণ, অণুবীক্ষণ ও দূরবীক্ষণ যন্ত্র. 14 sections, 4 board-style CQs, 20-item formula sheet, 20 MCQs with explanations, 6-item real/virtual sort game.
+- **Status:** `auto-published`, `publishedAt: 2026-12-24`
+- **Interactive visuals added:**
+  - রশ্মিচিত্র ল্যাব (hero): convex/concave lens and concave/convex mirror; object distance u 0 to 60 cm (drag the object or use the slider), |f| 5 to 20 cm, object height 1 to 6 cm; presets for beyond 2F, at 2F, between F and 2F, at F and inside F. Three construction rays, dashed back-extensions for virtual images, live v, m, nature and worked steps.
+  - ফার্মাটের নীতি ল্যাব: crossing point x 0 to 8 m, lower medium μ 1 to 2.5; optical-path curve with its minimum, and sin i against μ sin r.
+  - প্রতিসরণ ল্যাব: μ₁ and μ₂ 1 to 2.5, i 0 to 90°; water, glass and diamond presets; total internal reflection; reflected and refracted rays fade by intensity.
+  - লেন্স বানানোর ল্যাব: five lens shapes, |r₁| and |r₂| 5 to 60 cm, lens μ 1.3 to 1.9, surrounding μ 1 to 1.7.
+  - প্রিজম ল্যাব: A 20 to 75°, μ 1.3 to 1.8, i₁ 0 to 90°; δ against i₁ graph with the minimum marked; white-light mode with seven colours.
+  - দুই লেন্সের যন্ত্র: telescope (fₒ 20 to 100 cm, fₑ 2 to 20 cm) and compound microscope (fₒ 0.5 to 2 cm, fₑ 2 to 8 cm, vₒ 10 to 25 cm), final image at infinity or at 25 cm.
+- **Formulas and worked examples:** least optical path, μ₁ sin i = μ₂ sin r, μ = c/v, apparent depth, sin θc = μ₂/μ₁, R = h/√(μ² − 1), f = r/2, 1/u + 1/v = 1/f, m = −v/u, μ₁/u + μ₂/v = (μ₂ − μ₁)/r, lens maker's formula with a surrounding medium, P = 1/f, P = P₁ + P₂, A = r₁ + r₂, δ = i₁ + i₂ − A, minimum deviation, thin prism, dispersive power, magnification and length of the simple microscope, compound microscope and telescope. 17 worked examples and 4 CQs. Library `public/assets/js/lib/geometrical-optics.js`, 16 tests in `tests/geometrical-optics.test.mjs` covering every printed answer and all six labs' slider ranges.
+- **Review notes and edge cases to spot-check:**
+  - Sign convention to confirm against the NCTB book: "real is positive" with m = −v/u (negative means inverted). Radii are positive when the centre of curvature is on the far side, giving (1/r₁ − 1/r₂); a note on the page explains the (1/r₁ + 1/r₂) form some books use.
+  - Edge cases: object at F shows "বিম্ব অসীমে"; u = 0 shows the image at the lens or mirror with m = 1; lens μ equal to the medium's μ gives "আলো সোজা চলে যায়"; a prism ray trapped by total internal reflection shows "নেই" for i₂ and δ. No Infinity or NaN is printed.
+  - Terms to check: ফার্মাটের নীতি, আলোকীয় পথ, আপাত গভীরতা, সংকট কোণ, লেন্স প্রস্তুতকারকের সূত্র, ডাইঅপ্টার, ন্যূনতম বিচ্যুতি, বিচ্ছুরণ ক্ষমতা, অভিলক্ষ্য, অভিনেত্র, নভো-দূরবীক্ষণ, বীক্ষণ কোণ, মেনিস্কাস. Section numbers 6.1 to 6.10 are this page's own numbering.
+  - Illustrative values: the white-light mode assumes ω = 0.03 and draws the colour spread 4 times too large (stated on the page; the readout shows the true angle). In the ray diagram, height is drawn on a larger scale than distance.
+  - Beyond the core syllabus, kept light: the reflected-light percentage (Fresnel) in the refraction lab, and the curved mirror lab, which revises SSC material.
