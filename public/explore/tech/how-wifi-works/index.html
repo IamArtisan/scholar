@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ওয়াই-ফাই কীভাবে কাজ করে · জেনে রাখো প্রযুক্তি · Explore | Scholar</title>
+<meta name="description" content="ওয়াই-ফাই সহজ ভাষায়: বেতার তরঙ্গে তথ্য বসানো, দূরত্ব ও দেয়ালে সংকেত কমা, 2.4 GHz বনাম 5 GHz, চ্যানেল, গতি আর রাউটার বসানোর সেরা জায়গা, টেনে-সরানো ল্যাব আর অনুশীলনসহ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/explore/tech/how-wifi-works/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="ওয়াই-ফাই কীভাবে কাজ করে · জেনে রাখো প্রযুক্তি · Explore">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/explore/tech/how-wifi-works/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+</head>
+<body data-chapter="explore/tech/how-wifi-works" data-chapter-title="ওয়াই-ফাই কীভাবে কাজ করে" data-chapter-sub="জেনে রাখো প্রযুক্তি, অধ্যায় ২">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/explore/">জেনে রাখো</a><span class="sep">/</span><a href="/explore/tech/">প্রযুক্তি</a><span class="sep">/</span><b aria-current="page">২. ওয়াই-ফাই কীভাবে কাজ করে</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">জেনে রাখো প্রযুক্তি, অধ্যায় ২</div>
+  <h1>ওয়াই-ফাই কীভাবে কাজ করে<span class="en">How Wi-Fi works</span></h1>
+  <p class="lead">রাউটারের পাশে ভিডিও চলে তরতর করে, অথচ দুই দেয়াল পেরোলেই গোল চাকা ঘোরে। রাউটার আসলে একটা বাতির মতো: চারদিকে বেতার তরঙ্গ ছড়ায়, যা চোখে দেখা যায় না। যত দূরে যাও আর যত দেয়াল পেরোও, “আলো” তত ম্লান। নিচে ফোনটা দূরে সরাও, মাঝখানে দেয়াল বসাও, আর 2.4 GHz থেকে 5 GHz-এ বদলে দেখো কী হয়।</p>
+
+  <div class="lab" id="hl">
+    <div class="lab-head"><b>রাউটার থেকে ফোন</b><span class="tag">ইটের দেয়াল · রাউটারের ক্ষমতা 100 mW · ঢেউগুলো প্রতীকী, আসল মাপে নয়</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="hSvg" viewBox="0 0 420 240" role="img" aria-label="রাউটার থেকে ঢেউ ছড়িয়ে দেয়াল পেরিয়ে ফোনে যাচ্ছে; প্রতিটি দেয়ালের পর ঢেউ ম্লান হয়"></svg></div>
+      <div class="controls">
+        <div class="ctl"><label for="hD">দূরত্ব <output id="hDo"></output></label><input type="range" id="hD" min="1" max="30" step="1" value="8"></div>
+        <div class="ctl"><label for="hW">মাঝখানে দেয়াল <output id="hWo"></output></label><input type="range" id="hW" min="0" max="4" step="1" value="1"></div>
+        <div class="btns"><button class="b" type="button" data-hb="g2" aria-pressed="false">2.4 GHz</button><button class="b on" type="button" data-hb="g5" aria-pressed="true">5 GHz</button><button class="b" type="button" id="hGo">▶ ঢেউ চালাও</button></div>
+        <dl class="readout" id="hOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <div class="fml small">পৌঁছানো সংকেত = রাউটারের ক্ষমতা − দূরত্বের ক্ষতি − দেয়ালের ক্ষতি</div>
+      <ol id="hWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="radio" data-title="ওয়াই-ফাই মানে বেতার তরঙ্গ" data-n="১">
+<div class="sec-head"><span class="num">১</span><h2>ওয়াই-ফাই মানে বেতার তরঙ্গ<span class="en">Wi-Fi is radio</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>এফএম রেডিও, মোবাইল ফোন, ব্লুটুথ আর ওয়াই-ফাই, সবাই একই জিনিস ব্যবহার করে: <b>বেতার তরঙ্গ (radio wave)</b>। এটা আলোর মতোই তাড়িতচৌম্বক তরঙ্গ, আলোর বেগেই চলে, শুধু তরঙ্গদৈর্ঘ্য অনেক বড় বলে চোখে ধরা পড়ে না।</p>
+<p>রাউটারের অ্যান্টেনায় ইলেকট্রন সেকেন্ডে কয়েকশ কোটি বার এদিক-ওদিক দোলে, তাতে তরঙ্গ ছড়ায়। সেই তরঙ্গ ফোনের অ্যান্টেনার ইলেকট্রনকে একই ছন্দে দোলায়, আর ফোন সেই দোলন পড়ে। ফোনও একইভাবে উত্তর পাঠায়। জিপিএসে ফোন শুধু শোনে, কিন্তু ওয়াই-ফাইয়ে দুপক্ষই কথা বলে।</p>
+<div class="def"><b>তরঙ্গের মূল সূত্র:</b>
+\[c=f\lambda\quad\Rightarrow\quad\lambda=\frac{c}{f}\]
+\(c=3\times10^{8}\ \text{m/s}\) (আলোর বেগ), \(f\) = কম্পাঙ্ক (Hz), \(\lambda\) = তরঙ্গদৈর্ঘ্য (m)। \(1\ \text{GHz}=10^{9}\ \text{Hz}\)। তরঙ্গের রাশিগুলো ঝালিয়ে নিতে দেখো <a href="/hsc/physics/1st-paper/waves/#terms">তরঙ্গ অধ্যায়ের v = fλ অংশ</a>।</div>
+<div class="tw"><table class="t"><tr><th>তরঙ্গ</th><th>কম্পাঙ্ক</th><th>তরঙ্গদৈর্ঘ্য</th><th>কেমন বড়</th></tr>
+<tr><td>এফএম রেডিও</td><td>≈ 100 MHz</td><td>≈ 3 m</td><td>একটা ঘরের সমান</td></tr>
+<tr><td>ওয়াই-ফাই 2.4 GHz</td><td>≈ 2.4 GHz</td><td>≈ 12 cm</td><td>হাতের তালুর মতো</td></tr>
+<tr><td>ওয়াই-ফাই 5 GHz</td><td>≈ 5.2 GHz</td><td>≈ 6 cm</td><td>একটা দেশলাই বাক্সের মতো</td></tr>
+<tr><td>দৃশ্যমান আলো (সবুজ)</td><td>≈ 5.5 × 10¹⁴ Hz</td><td>≈ 0.00055 mm</td><td>চুলের চেয়ে অনেক সরু</td></tr></table></div>
+<div class="note"><b>ওয়াই-ফাই আর ইন্টারনেট এক জিনিস নয়।</b> ওয়াই-ফাই হলো ফোন থেকে রাউটার পর্যন্ত শেষ কয়েক মিটারের তারহীন পথ। রাউটার থেকে বাইরের দুনিয়ায় যায় তার বা ফাইবার। তাই লাইন কাটা গেলে ফোনে ওয়াই-ফাই দাগ পুরো দেখালেও ইন্টারনেট চলে না।</div>
+
+<details class="ex"><summary><span class="q">ওয়াই-ফাইয়ের ৬ নম্বর চ্যানেলের কম্পাঙ্ক 2.437 GHz, আর ৩৬ নম্বর চ্যানেলের 5.18 GHz। কার তরঙ্গদৈর্ঘ্য কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(f_1=2.437\times10^{9}\ \text{Hz}\), \(f_2=5.18\times10^{9}\ \text{Hz}\), \(c=2.998\times10^{8}\ \text{m/s}\)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\lambda=\dfrac{c}{f}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\lambda_1=\dfrac{2.998\times10^{8}}{2.437\times10^{9}}=0.123\ \text{m}\)</li><li>\(\lambda_2=\dfrac{2.998\times10^{8}}{5.18\times10^{9}}=0.0579\ \text{m}\)</li></ol></div>
+<span class="ans">12.3 cm ও 5.79 cm; কম্পাঙ্ক বাড়লে ঢেউ ছোট হয়</span></div></details>
+</section>
+
+<section class="chap" id="data" data-title="ঢেউয়ের গায়ে তথ্য" data-n="২">
+<div class="sec-head"><span class="num">২</span><h2>ঢেউয়ের গায়ে তথ্য<span class="en">Putting bits on a wave</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ছবি, গান, মেসেজ, সবই ফোনের ভিতরে 0 আর 1-এর সারি (bit)। একটানা একই ঢেউ কোনো খবর বয় না; খবর দিতে ঢেউয়ের কিছু একটা বদলাতে হয়। এই বদলানোর নাম <b>মডুলেশন (modulation)</b>।</p>
+<p>সহজ একটা উপায় ঢেউয়ের <b>দশা (phase)</b> বদলানো, মানে ঢেউটা কোন জায়গা থেকে শুরু হবে তা ঠিক করা। দুপক্ষ আগেই ঠিক করে নেয়: স্বাভাবিক শুরু মানে 0, উল্টো শুরু (180°) মানে 1। ঢেউয়ের প্রতিটি টুকরোকে বলে <b>প্রতীক (symbol)</b>।</p>
+
+<div class="lab" id="bl">
+  <div class="lab-head"><b>অক্ষর থেকে ঢেউ</b><span class="tag">প্রতি টুকরোয় দুটি ঢেউ আঁকা; আসলে থাকে হাজার হাজার</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="bSvg" viewBox="0 0 420 190" role="img" aria-label="অক্ষরের বিটগুলো ঢেউয়ের দশা বদলে পাঠানো হচ্ছে"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="bC">অক্ষর <output id="bCo"></output></label><input type="range" id="bC" min="65" max="90" step="1" value="87"></div>
+      <div class="btns"><button class="b on" type="button" data-bp="1" aria-pressed="true">প্রতীকে ১ বিট</button><button class="b" type="button" data-bp="2" aria-pressed="false">প্রতীকে ২ বিট</button></div>
+      <dl class="readout" id="bOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="bWork"></ol></div>
+</div>
+<p>দুই রকম দশার বদলে চার রকম দশা নিলে প্রতি টুকরোয় দুই বিট ধরে, একই অক্ষর অর্ধেক সময়ে যায়। দশার সঙ্গে ঢেউয়ের উচ্চতা (বিস্তার) বদলালে আরও বেশি রকম প্রতীক বানানো যায়; এর নাম QAM।</p>
+<div class="def"><b>প্রতীকে কত বিট:</b>
+\[b=\log_2 M\]
+\(M\) = কত রকম আলাদা প্রতীক, \(b\) = প্রতি প্রতীকে বিট। 64 রকম হলে (64-QAM) \(b=6\), 256 রকম হলে \(b=8\)।</div>
+<p>তাহলে লাখ লাখ রকম প্রতীক নিলেই তো হয়? না। রকম যত বাড়ে, পাশাপাশি দুটি প্রতীকের তফাত তত সূক্ষ্ম হয়। সংকেত দুর্বল হলে <b>গোলমাল (noise)</b> সেই তফাত মুছে দেয়। তাই রাউটার আর ফোন মিলে প্রতি মুহূর্তে ঠিক করে: সংকেত ভালো হলে সূক্ষ্ম প্রতীক, খারাপ হলে মোটা দাগের প্রতীক। দূরে গেলে নেট ধীর হওয়ার আসল কারণ এটাই।</p>
+</section>
+
+<section class="chap" id="distance" data-title="দূরত্বে সংকেত কমে কেন" data-n="৩">
+<div class="sec-head"><span class="num">৩</span><h2>দূরত্বে সংকেত কমে কেন<span class="en">Distance, the inverse square and decibels</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটা বেলুন ফোলাও: রবার একই থাকে, কিন্তু বড় গোলকে ছড়িয়ে পাতলা হয়ে যায়। রাউটারের শক্তিও তেমনি। \(d\) দূরত্বে সেটা \(4\pi d^2\) ক্ষেত্রফলের গোলকে ছড়িয়ে পড়ে, তাই দূরত্ব দ্বিগুণ হলে ফোনের ভাগে পড়ে চার ভাগের এক ভাগ।</p>
+<div class="def"><b>বিপরীত বর্গ সূত্র:</b>
+\[P\propto\frac{1}{d^2},\qquad\frac{P_2}{P_1}=\left(\frac{d_1}{d_2}\right)^2\]
+\(P_1, P_2\) = \(d_1, d_2\) দূরত্বে পাওয়া ক্ষমতা। এটা খোলা জায়গার হিসাব।</div>
+<p>রাউটার ছাড়ে প্রায় 100 mW, আর ফোনে পৌঁছায় তার কোটি কোটি ভাগের এক ভাগ। এত ছোট-বড় সংখ্যা সামলাতে ব্যবহার হয় <b>ডেসিবেল (dB)</b>। এখানে গুণ হয়ে যায় যোগ, ভাগ হয়ে যায় বিয়োগ।</p>
+<div class="def"><b>dBm:</b> 1 mW-এর তুলনায় ক্ষমতা
+\[P_{\text{dBm}}=10\log_{10}\!\left(\frac{P}{1\ \text{mW}}\right),\qquad P=10^{P_{\text{dBm}}/10}\ \text{mW}\]
+3 dB কমা মানে প্রায় অর্ধেক, 10 dB কমা মানে ঠিক দশ ভাগের এক ভাগ, আর দূরত্ব দ্বিগুণ হলে কমে প্রায় 6 dB। ফোনে সংকেতের এই মানকে বলে RSSI। এটা ঋণাত্মক, আর শূন্যের যত কাছে তত ভালো।</div>
+<div class="tw"><table class="t"><tr><th>RSSI</th><th>আসল ক্ষমতা</th><th>মোটামুটি অভিজ্ঞতা</th></tr>
+<tr><td>−55 dBm বা বেশি</td><td>3 nW বা বেশি</td><td>চমৎকার</td></tr>
+<tr><td>−55 থেকে −67 dBm</td><td>≈ 3 থেকে 0.2 nW</td><td>ভালো, ভিডিও কলও মসৃণ</td></tr>
+<tr><td>−67 থেকে −75 dBm</td><td>≈ 0.2 থেকে 0.03 nW</td><td>চলে, মাঝে মাঝে আটকায়</td></tr>
+<tr><td>−75 থেকে −82 dBm</td><td>≈ 0.03 থেকে 0.006 nW</td><td>খুব দুর্বল</td></tr>
+<tr><td>−82 dBm-এর নিচে</td><td>আরও কম</td><td>সংযোগ টেকে না</td></tr></table></div>
+<p>উচ্চ কম্পাঙ্কের ছোট অ্যান্টেনা তরঙ্গের কম অংশ ধরতে পারে। তাই একই দূরত্বে 5 GHz-এ পাওয়া সংকেত 2.4 GHz-এর চেয়ে প্রায় 6.5 dB কম হয়। দুটো প্রভাব একসাথে ধরে:</p>
+<div class="def"><b>খোলা জায়গায় পথের ক্ষতি (free-space path loss):</b>
+\[L=20\log_{10}\!\left(\frac{4\pi d f}{c}\right)\ \text{dB}\]
+\(d\) = দূরত্ব (m), \(f\) = কম্পাঙ্ক (Hz)।</div>
+
+<details class="ex"><summary><span class="q">রাউটার থেকে 2 m দূরে বসে ছিলে, উঠে 6 m দূরে গেলে। মাঝে দেয়াল নেই। সংকেতের ক্ষমতা কত ভাগ হলো, আর কত dB কমল?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(d_1=2\ \text{m}\), \(d_2=6\ \text{m}\)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\dfrac{P_2}{P_1}=\left(\dfrac{d_1}{d_2}\right)^2\), পরিবর্তন \(=10\log_{10}\dfrac{P_2}{P_1}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\dfrac{P_2}{P_1}=\left(\dfrac{2}{6}\right)^2=\dfrac19\)</li><li>\(10\log_{10}\dfrac19=-9.54\ \text{dB}\)</li></ol></div>
+<span class="ans">নয় ভাগের এক ভাগ, অর্থাৎ 9.54 dB কম</span></div></details>
+
+<details class="ex"><summary><span class="q">রাউটার 100 mW ছাড়ছে, আর ফোন দেখাচ্ছে −67 dBm। রাউটারের ক্ষমতা dBm-এ কত? ফোন আসলে কত ওয়াট পাচ্ছে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(P_{\text{dBm}}=10\log_{10}P_{\text{mW}}\), \(P_{\text{mW}}=10^{P_{\text{dBm}}/10}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(10\log_{10}100=20\ \text{dBm}\)</li><li>\(10^{-6.7}=2.0\times10^{-7}\ \text{mW}=2.0\times10^{-10}\ \text{W}\)</li></ol></div>
+<span class="ans">20 dBm; ফোন পায় প্রায় 0.2 nW, তাতেই ভিডিও কল চলে</span></div></details>
+</section>
+
+<section class="chap" id="walls" data-title="দেয়াল ও দুই ব্যান্ড" data-n="৪">
+<div class="sec-head"><span class="num">৪</span><h2>দেয়াল ও দুই ব্যান্ড<span class="en">Walls, and 2.4 GHz against 5 GHz</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>আলো কাচ পেরোয়, দেয়াল পেরোয় না। ওয়াই-ফাই দেয়াল পেরোয়, তবে প্রতিটি দেয়ালে কিছু শক্তি শোষিত হয়, কিছু ফিরে যায়। সাধারণত কম্পাঙ্ক বেশি হলে ক্ষতিও বেশি।</p>
+<div class="tw"><table class="t"><tr><th>বাধা</th><th>2.4 GHz-এ ক্ষতি</th><th>5 GHz-এ ক্ষতি</th></tr>
+<tr><td>কাঠের দরজা</td><td>≈ 3 dB</td><td>≈ 5 dB</td></tr>
+<tr><td>ইটের পাতলা দেয়াল (প্রায় 5 ইঞ্চি)</td><td>≈ 9 dB</td><td>≈ 15 dB</td></tr>
+<tr><td>কংক্রিটের দেয়াল (প্রায় 4 ইঞ্চি)</td><td>≈ 18 dB</td><td>≈ 28 dB</td></tr></table></div>
+<p class="small">এগুলো মোটামুটি মান। পুরুত্ব, ভেজা ভাব আর ভিতরের রড অনুযায়ী অনেক কমবেশি হয়; রডওয়ালা মোটা ঢালাইয়ে ক্ষতি আরও বেশি। আয়না, আলমারি বা ফ্রিজের মতো ধাতব জিনিস তরঙ্গ প্রায় পুরোটাই ফিরিয়ে দেয়।</p>
+<div class="def"><b>সংকেতের হিসাব (link budget):</b>
+\[P_{\text{ফোন}}=P_{\text{রাউটার}}-L-nW\]
+সব dB এককে: \(L\) = পথের ক্ষতি, \(n\) = দেয়ালের সংখ্যা, \(W\) = একটি দেয়ালের ক্ষতি।</div>
+<div class="tw"><table class="t"><tr><th></th><th>2.4 GHz</th><th>5 GHz</th></tr>
+<tr><td>দেয়াল পেরোনো</td><td>ভালো</td><td>দুর্বল</td></tr>
+<tr><td>কাছ থেকে গতি</td><td>মাঝারি (চ্যানেল সাধারণত 20 MHz চওড়া)</td><td>অনেক বেশি (80 MHz বা আরও চওড়া চ্যানেল)</td></tr>
+<tr><td>ভিড়</td><td>বেশি: পাশের বাসার রাউটার, ব্লুটুথ, মাইক্রোওয়েভ ওভেন</td><td>কম, চ্যানেলও অনেক</td></tr>
+<tr><td>কখন ভালো</td><td>দূরের ঘর, স্মার্ট বাল্ব</td><td>একই ঘরে ভিডিও, গেম, বড় ফাইল</td></tr></table></div>
+<p>ওয়াই-ফাই 6E আর 7 রাউটার এর সঙ্গে 6 GHz-ও ব্যবহার করতে পারে। সেখানে জায়গা আরও বেশি, তবে দেয়ালে আরও দুর্বল। কোন দেশে কোন অংশ ব্যবহার করা যাবে, তা সেই দেশের নিয়ন্ত্রক সংস্থা ঠিক করে।</p>
+
+<div class="lab" id="vl">
+  <div class="lab-head"><b>কোন ব্যান্ড জেতে?</b><span class="tag"><span style="color:var(--b)">●</span> 2.4 GHz (20 MHz) <span style="color:var(--a)">●</span> 5 GHz (80 MHz) · এক অ্যান্টেনার সর্বোচ্চ সংযোগ-গতি</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="vSvg" viewBox="0 0 400 260" role="img" aria-label="দূরত্ব বাড়লে দুই ব্যান্ডের সংযোগ-গতি ধাপে ধাপে কমে"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="vD">দূরত্ব <output id="vDo"></output></label><input type="range" id="vD" min="1" max="40" step="1" value="8"></div>
+      <div class="ctl"><label for="vW">দেয়াল <output id="vWo"></output></label><input type="range" id="vW" min="0" max="4" step="1" value="2"></div>
+      <div class="btns" data-mat="v"><button class="b" type="button" data-m="wood">কাঠ</button><button class="b" type="button" data-m="brick">ইট</button><button class="b" type="button" data-m="concrete">কংক্রিট</button></div>
+      <dl class="readout" id="vOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="vWork"></ol></div>
+</div>
+<div class="note"><b>খেলে দেখো:</b> দেয়াল 0 করো: পুরো 40 m জুড়েই 5 GHz এগিয়ে। এবার ইটের দেয়াল 2 করো: কাছে 5 GHz জেতে, কিন্তু কয়েক মিটার পরেই 2.4 GHz এগিয়ে যায়। কংক্রিটের দেয়াল 2 দিলে 5 GHz 1 m দূরেও টেকে না।</div>
+
+<details class="ex"><summary><span class="q">রাউটার 20 dBm ছাড়ে। ফোন 8 m দূরে, মাঝে দুটি ইটের দেয়াল। 2.4 GHz (2.437 GHz) আর 5 GHz (5.18 GHz) ব্যান্ডে ফোন কত সংকেত পাবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(d=8\ \text{m}\), \(n=2\); \(W=9\ \text{dB}\) (2.4 GHz) ও \(15\ \text{dB}\) (5 GHz)</div></div>
+<div class="row idea"><b>ধারণা</b><div>dB-তে ক্ষতিগুলো শুধু বিয়োগ করলেই হয়।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(P=20-20\log_{10}\dfrac{4\pi df}{c}-nW\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>2.4 GHz: \(L=58.2\ \text{dB}\), তাই \(P=20-58.2-18=-56.2\ \text{dBm}\)</li><li>5 GHz: \(L=64.8\ \text{dB}\), তাই \(P=20-64.8-30=-74.8\ \text{dBm}\)</li></ol></div>
+<span class="ans">−56.2 dBm (ভালো) বনাম −74.8 dBm (দুর্বল); এখানে 2.4 GHz-ই জেতে</span></div></details>
+</section>
+
+<section class="chap" id="plan" data-title="ল্যাব: রাউটার কোথায় বসাবে" data-n="৫">
+<div class="sec-head"><span class="num">৫</span><h2>ল্যাব: রাউটার কোথায় বসাবে<span class="en">Router placement heat map</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>এটা 12 m × 9 m একটা ফ্ল্যাটের নকশা। রাউটার আর ফোন আঙুল বা মাউসে টেনে সরাও; কিবোর্ডে Tab দিয়ে বেছে তীর-চাবিতেও সরানো যায়। প্রতিটি ঘরের রং বলে সেখানে সংকেত কেমন। লক্ষ্য: পুরো বাসায় অন্তত “ভালো” সংকেত (−67 dBm বা বেশি)।</p>
+<div class="lab" id="pl">
+  <div class="lab-head"><b>সংকেতের মানচিত্র</b><span class="tag" id="pKey"></span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="pSvg" viewBox="0 0 400 300" role="group" aria-label="ফ্ল্যাটের নকশায় সংকেতের রঙিন মানচিত্র, রাউটার ও ফোন টেনে সরানো যায়"></svg></div>
+    <div class="controls">
+      <div class="btns"><button class="b" type="button" data-pb="g2" aria-pressed="false">2.4 GHz</button><button class="b on" type="button" data-pb="g5" aria-pressed="true">5 GHz</button></div>
+      <div class="btns" data-mat="p"><button class="b" type="button" data-m="wood">কাঠ</button><button class="b" type="button" data-m="brick">ইট</button><button class="b" type="button" data-m="concrete">কংক্রিট</button></div>
+      <div class="btns"><button class="b" type="button" data-pr="0.75,0.75">রাউটার কোণে</button><button class="b" type="button" data-pr="5.5,3.75">রাউটার মাঝখানে</button></div>
+      <dl class="readout" id="pOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>ফোনের জায়গায় হিসাব</h6><ol id="pWork"></ol></div>
+</div>
+<div class="note"><b>খেলে দেখো:</b> “রাউটার কোণে” চেপে “ভালো সংকেত পায়” আর “সবচেয়ে দুর্বল কোণে” লেখা দুটি দেখো, তারপর “রাউটার মাঝখানে” চাপো। যন্ত্র একই, শুধু জায়গা বদলেছে। এবার দেয়াল কংক্রিট করে আবার তুলনা করো: তফাত অনেক বড়। শেষে 5 GHz থেকে 2.4 GHz-এ বদলে দেখো।</div>
+<p class="small">মডেলটি সরল: শুধু সোজা পথ আর দেয়াল ধরা হয়েছে। বাস্তবে প্রতিফলনে তরঙ্গ দরজা দিয়ে ঘুরেও আসে, আবার আসবাব, মানুষ আর ফোনের ছোট অ্যান্টেনায় আরও কিছুটা কমে। তাই আসল মান 5 থেকে 15 dB এদিক-ওদিক হতে পারে।</p>
+</section>
+
+<section class="chap" id="channels" data-title="চ্যানেল ও প্রতিবেশীর রাউটার" data-n="৬">
+<div class="sec-head"><span class="num">৬</span><h2>চ্যানেল ও প্রতিবেশীর রাউটার<span class="en">Channels and interference</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>2.4 GHz ব্যান্ডটা একটা সরু রাস্তা, যাতে ১৩টি চ্যানেলের দাগ কাটা। কিন্তু পাশাপাশি দুই চ্যানেলের মাঝখানের ব্যবধান মাত্র 5 MHz, অথচ একটা ওয়াই-ফাই সংকেত নিজেই প্রায় 20 MHz চওড়া। ফলে কাছাকাছি নম্বরের চ্যানেল একে অপরের গায়ে উঠে পড়ে।</p>
+<div class="def"><b>চ্যানেলের কম্পাঙ্ক (2.4 GHz, চ্যানেল ১–১৩):</b>
+\[f_n=2407+5n\ \text{MHz}\]
+\[\text{মিশে থাকা অংশ}=1-\frac{|f_a-f_b|}{20\ \text{MHz}}\quad(\text{ঋণাত্মক হলে }0)\]</div>
+<div class="lab" id="cl">
+  <div class="lab-head"><b>চ্যানেল বাছাই</b><span class="tag"><span style="color:var(--a)">●</span> তোমার <span style="color:var(--b)">●</span> প্রতিবেশী ১ <span style="color:var(--c)">●</span> প্রতিবেশী ২</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="cSvg" viewBox="0 0 420 200" role="img" aria-label="তিনটি রাউটারের চ্যানেল কম্পাঙ্ক রেখায় কোথায় মিশছে"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="cA">তোমার চ্যানেল <output id="cAo"></output></label><input type="range" id="cA" min="1" max="13" step="1" value="3"></div>
+      <div class="ctl"><label for="cB">প্রতিবেশী ১ <output id="cBo"></output></label><input type="range" id="cB" min="1" max="13" step="1" value="1"></div>
+      <div class="ctl"><label for="cC">প্রতিবেশী ২ <output id="cCo"></output></label><input type="range" id="cC" min="1" max="13" step="1" value="6"></div>
+      <div class="btns"><button class="b" type="button" id="cBest">সেরা চ্যানেল বসাও</button></div>
+      <dl class="readout" id="cOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="cWork"></ol></div>
+</div>
+<p>১, ৬ আর ১১ একে অপর থেকে 25 MHz দূরে, তাই তারা একটুও মেশে না। এজন্যই 2.4 GHz-এ সবাই এই তিনটি চ্যানেল বাছতে বলে।</p>
+<p>মজার ব্যাপার, আধাআধি মেশার চেয়ে <b>একই চ্যানেলে</b> থাকা প্রায়ই ভালো। একই চ্যানেলে দুই রাউটার একে অপরের কথা বুঝতে পারে, তাই পালা করে পাঠায়। আধাআধি মিশলে অন্যের কথা শুধু গোলমাল হয়ে ঢোকে।</p>
+
+<details class="ex"><summary><span class="q">তোমার রাউটার ৩ নম্বর চ্যানেলে, প্রতিবেশীর ৬ নম্বরে। দুটির কেন্দ্র কম্পাঙ্ক কত, আর কতটা অংশ মিশে আছে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(f_n=2407+5n\), মিশে থাকা অংশ \(=1-\dfrac{|f_a-f_b|}{20}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(f_3=2407+15=2422\ \text{MHz}\), \(f_6=2407+30=2437\ \text{MHz}\)</li><li>ব্যবধান \(=15\ \text{MHz}\)</li><li>\(1-\dfrac{15}{20}=0.25\)</li></ol></div>
+<span class="ans">2422 ও 2437 MHz; চ্যানেলের ২৫% মিশে আছে</span></div></details>
+</section>
+
+<section class="chap" id="speed" data-title="গতি আসে কোথা থেকে" data-n="৭">
+<div class="sec-head"><span class="num">৭</span><h2>গতি আসে কোথা থেকে<span class="en">Where the speed comes from, and sharing it</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ওয়াই-ফাই একটা ঢেউয়ে সব তথ্য পাঠায় না। চ্যানেলটাকে অনেকগুলো সরু ফালিতে (subcarrier) ভাগ করে, প্রতিটি ফালি একসাথে নিজের প্রতীক পাঠায়। কৌশলটার নাম <b>OFDM</b>। এক গাড়ির রাস্তার বদলে যেন ৫২ লেনের মহাসড়ক।</p>
+<div class="def"><b>সংযোগ-গতি (link rate):</b>
+\[R=\frac{N\times b\times r}{T}\]
+\(N\) = তথ্যবাহী ফালির সংখ্যা, \(b\) = প্রতি প্রতীকে বিট, \(r\) = কোডিং হার (কত অংশ আসল তথ্য; বাকিটা ভুল শুধরাতে লাগে), \(T\) = এক প্রতীকের সময়।</div>
+<p>গতি বাড়ানোর পথ তাই তিনটি: চ্যানেল চওড়া করো (\(N\) বাড়ে), সংকেত ভালো করো (\(b\) বাড়ে), বা একাধিক অ্যান্টেনায় আলাদা আলাদা তথ্য একসাথে পাঠাও (MIMO; দুই অ্যান্টেনায় প্রায় দ্বিগুণ)।</p>
+
+<details class="ex"><summary><span class="q">20 MHz চ্যানেলে 52টি তথ্যবাহী ফালি, 64-QAM (6 বিট), কোডিং হার 5/6, প্রতীকের সময় 4 µs। এক অ্যান্টেনায় সংযোগ-গতি কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(N=52\), \(b=6\), \(r=\frac56\), \(T=4\times10^{-6}\ \text{s}\)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(R=\dfrac{Nbr}{T}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>এক প্রতীকে আসল তথ্য: \(52\times6\times\frac56=260\) বিট</li><li>\(R=\dfrac{260}{4\times10^{-6}}=65\times10^{6}\ \text{bit/s}\)</li></ol></div>
+<span class="ans">65 Mbps; 80 MHz চ্যানেলে 234 ফালি ও 8 বিট হলে একই হিসাবে 390 Mbps</span></div></details>
+
+<h3>গতির একটা প্রাকৃতিক সীমা আছে</h3>
+<p>ক্লদ শ্যানন ১৯৪৮ সালে দেখান, গোলমালের মধ্যে যত চালাক কৌশলই নাও, একটা সীমার বেশি গতিতে নির্ভুল তথ্য পাঠানো যায় না:</p>
+<div class="def"><b>শ্যাননের সীমা:</b>
+\[C=B\log_2(1+\text{SNR})\]
+\(C\) = সর্বোচ্চ গতি (bit/s), \(B\) = চ্যানেলের প্রস্থ (Hz), SNR = সংকেত ও গোলমালের ক্ষমতার অনুপাত (dB নয়, সরাসরি গুণ)।</div>
+
+<details class="ex"><summary><span class="q">20 MHz চওড়া চ্যানেলে সংকেত গোলমালের চেয়ে 30 dB বেশি। এক অ্যান্টেনায় তাত্ত্বিক সর্বোচ্চ গতি কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(B=20\times10^{6}\ \text{Hz}\), SNR \(=30\ \text{dB}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>অনুপাতে: \(10^{30/10}=1000\)</li><li>\(\log_2(1+1000)=9.967\)</li><li>\(C=20\times10^{6}\times9.967=199.3\times10^{6}\ \text{bit/s}\)</li></ol></div>
+<span class="ans">প্রায় 199 Mbps; বাস্তব যন্ত্র এর নিচেই থাকে</span></div></details>
+
+<h3>সবাই মিলে একটাই বাতাস</h3>
+<p>এক চ্যানেলে একসাথে সাধারণত একজনই কথা বলে, বাকিরা পালার অপেক্ষায় থাকে। দূরের ধীর ফোনটা একই পরিমাণ তথ্য পাঠাতে অনেক বেশি সময় নেয়, আর ততক্ষণ বাকিরা বসে থাকে। তাই একটা দুর্বল সংকেতের যন্ত্র সবার গতি কমিয়ে দিতে পারে।</p>
+<div class="def"><b>পালা করে সমান তথ্য পাঠালে প্রত্যেকের গতি:</b>
+\[R_{\text{প্রত্যেকে}}=\frac{1}{\dfrac1{R_1}+\dfrac1{R_2}+\cdots}\]
+\(R_1, R_2,\dots\) = প্রতিটি যন্ত্রের একা থাকলে সংযোগ-গতি। এটা সরল হিসাব; নতুন রাউটার সময় ভাগ করে দিয়ে এই ক্ষতি কমায়।</div>
+
+<details class="ex"><summary><span class="q">রাউটারের পাশে একটি ল্যাপটপ 65 Mbps গতিতে যুক্ত। দূরের ঘরে একটি ফোন যুক্ত মাত্র 6.5 Mbps-এ। দুজনেই একসাথে সমান আকারের ফাইল নামাচ্ছে। কে কত গতি পাবে? ফোনটিও 65 Mbps-এ থাকলে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(R=\dfrac{1}{1/R_1+1/R_2}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\dfrac{1}{65}+\dfrac{1}{6.5}=0.01538+0.15385=0.16923\)</li><li>\(R=\dfrac{1}{0.16923}=5.91\ \text{Mbps}\)</li><li>দুজনেই 65 হলে: \(\dfrac{1}{2/65}=32.5\ \text{Mbps}\)</li></ol></div>
+<span class="ans">প্রত্যেকে মাত্র 5.91 Mbps; দুজনেই কাছে থাকলে 32.5 Mbps করে</span></div></details>
+<p class="small">রাউটারের বাক্সে লেখা গতি সংযোগ-গতির যোগফল। অপেক্ষা, প্রাপ্তিস্বীকার আর শিরোনামের তথ্যে সময় যায় বলে আসল ডাউনলোড সাধারণত তার অর্ধেকের কাছাকাছি হয়। আর ইন্টারনেট প্যাকেজ 20 Mbps হলে ওয়াই-ফাই যত দ্রুতই হোক, বাইরের গতি 20 Mbps-ই।</p>
+</section>
+
+<section class="chap" id="everyday" data-title="বাসায় ভালো ও নিরাপদ ওয়াই-ফাই" data-n="৮">
+<div class="sec-head"><span class="num">৮</span><h2>বাসায় ভালো ও নিরাপদ ওয়াই-ফাই<span class="en">Better, safer Wi-Fi at home</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<ol class="method">
+<li><div><b>মাঝখানে, উঁচুতে, খোলা জায়গায়।</b> কোণে, মেঝেতে, টিভির পেছনে বা স্টিলের আলমারির পাশে নয়।</div></li>
+<li><div><b>কাছে 5 GHz, দূরে 2.4 GHz।</b> অনেক রাউটার নিজেই বেছে দেয়; না দিলে দুটির আলাদা নাম দাও।</div></li>
+<li><div><b>2.4 GHz-এ চ্যানেল ১, ৬ বা ১১।</b> আশপাশে যেটায় ভিড় কম।</div></li>
+<li><div><b>বড় বাসায় আরেকটা অ্যাক্সেস পয়েন্ট।</b> তার টেনে বসাতে পারলে সবচেয়ে ভালো। তারহীন রিপিটার একই চ্যানেলে শুনে আবার বলে, তাই গতি প্রায় অর্ধেক হয়ে যেতে পারে।</div></li>
+<li><div><b>WPA2 বা WPA3 আর লম্বা পাসওয়ার্ড।</b> বেতার তরঙ্গ দেয়াল মানে না, তাই বাইরের লোকও শুনতে পারে। এনক্রিপশন থাকলে শুনলেও বুঝতে পারে না। রাউটারের অ্যাডমিন পাসওয়ার্ডও বদলাও।</div></li>
+</ol>
+<div class="note"><b>খোলা ওয়াই-ফাইয়ে সাবধান:</b> দোকান বা স্টেশনের পাসওয়ার্ডহীন ওয়াই-ফাই সাধারণত এনক্রিপ্ট করা থাকে না। ব্যাংকিং বা পাসওয়ার্ড দেওয়ার কাজ মোবাইল ডেটায় করো, আর ব্রাউজারে ঠিকানার শুরুতে https আছে কি না দেখো।</div>
+<h3>ওয়াই-ফাই কি শরীরের ক্ষতি করে?</h3>
+<p>পরমাণু থেকে ইলেকট্রন ছিঁড়ে নিতে (আয়নিত করতে) একেকটি ফোটনের প্রায় 10 eV শক্তি লাগে। ওয়াই-ফাই ফোটনের শক্তি</p>
+<div class="eq">\[E=hf=4.136\times10^{-15}\ \text{eV·s}\times2.437\times10^{9}\ \text{Hz}\approx1.0\times10^{-5}\ \text{eV}\]</div>
+<p>মানে দরকারের প্রায় দশ লাখ ভাগের এক ভাগ। তাই এক্স-রের মতো DNA ভাঙার ক্ষমতা এর নেই। এর জানা প্রভাব হলো সামান্য গরম করা, আর রাউটারের 0.1 W ক্ষমতা চারদিকে ছড়িয়ে গিয়ে সেটাও নগণ্য হয়ে যায়। মাইক্রোওয়েভ ওভেনও প্রায় 2.45 GHz-এ চলে, কিন্তু সেখানে প্রায় 1000 W একটা বন্ধ ধাতব বাক্সে আটকে রাখা হয়।</p>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">তরঙ্গদৈর্ঘ্য (wavelength)</div><div class="eq">\(\lambda=c/f\)</div><div class="fw">2.4 GHz-এ ≈ 12 cm, 5 GHz-এ ≈ 6 cm</div></div>
+<div class="fitem"><div class="fn">প্রতীকে বিট (bits per symbol)</div><div class="eq">\(b=\log_2 M\)</div><div class="fw">M রকম আলাদা প্রতীক থাকলে</div></div>
+<div class="fitem"><div class="fn">বিপরীত বর্গ (inverse square)</div><div class="eq">\(P_2/P_1=(d_1/d_2)^2\)</div><div class="fw">দূরত্ব দ্বিগুণে ক্ষমতা এক-চতুর্থাংশ, প্রায় −6 dB</div></div>
+<div class="fitem"><div class="fn">dBm ও mW (decibel)</div><div class="eq">\(P_{\text{dBm}}=10\log_{10}P_{\text{mW}}\)</div><div class="fw">100 mW = 20 dBm, 1 mW = 0 dBm</div></div>
+<div class="fitem"><div class="fn">পথের ক্ষতি (free-space path loss)</div><div class="eq">\(L=20\log_{10}(4\pi df/c)\)</div><div class="fw">খোলা জায়গায়, dB এককে</div></div>
+<div class="fitem"><div class="fn">সংকেতের হিসাব (link budget)</div><div class="eq">\(P_{\text{ফোন}}=P_{\text{রাউটার}}-L-nW\)</div><div class="fw">n দেয়াল, প্রতিটিতে W dB ক্ষতি</div></div>
+<div class="fitem"><div class="fn">চ্যানেলের কম্পাঙ্ক (2.4 GHz channel)</div><div class="eq">\(f_n=2407+5n\ \text{MHz}\)</div><div class="fw">চ্যানেল ১ থেকে ১৩; ১, ৬, ১১ মেশে না</div></div>
+<div class="fitem"><div class="fn">সংযোগ-গতি (OFDM link rate)</div><div class="eq">\(R=Nbr/T\)</div><div class="fw">ফালি × বিট × কোডিং হার ÷ প্রতীকের সময়</div></div>
+<div class="fitem"><div class="fn">শ্যাননের সীমা (Shannon limit)</div><div class="eq">\(C=B\log_2(1+\text{SNR})\)</div><div class="fw">গোলমালের মধ্যে সর্বোচ্চ সম্ভব গতি</div></div>
+<div class="fitem"><div class="fn">ভাগাভাগির গতি (shared airtime)</div><div class="eq">\(R=\dfrac{1}{\sum 1/R_i}\)</div><div class="fw">পালা করে সমান তথ্য পাঠালে প্রত্যেকে</div></div>
+<div class="fitem"><div class="fn">ফোটনের শক্তি (photon energy)</div><div class="eq">\(E=hf\)</div><div class="fw">ওয়াই-ফাইয়ে ≈ 10⁻⁵ eV, আয়নিত করতে লাগে ≈ 10 eV</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল, কারণ আর হিসাব দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/explore/tech/how-gps-works/">← আগের অধ্যায়: জিপিএস</a> · <a href="/explore/tech/">সব অধ্যায়: প্রযুক্তি</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/wifi.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, deg, el, text, readout, work, bindRange, plot, loop } = Scholar;
+  const W = window.Wifi;
+  const BN = { g2: '2.4 GHz', g5: '5 GHz' };
+  const LV = ['সংযোগ নেই', 'খুব দুর্বল', 'মাঝারি', 'ভালো', 'চমৎকার'];
+  const LC = ['--bad', '--b', '--hl', '--r', '--r'], LO = [0.75, 0.4, 0.55, 0.35, 0.75]; // colour and opacity per level
+  const rate = r => (r > 0 ? fmt(r, 1) + ' Mbps' : 'সংযোগ নেই');
+  // power in the friendliest unit
+  function watts(dbm) {
+    let w = W.dbmToMw(dbm) / 1000;
+    for (const u of ['W', 'mW', 'µW', 'nW', 'pW', 'fW']) { if (w >= 1) return fmt(w, w < 10 ? 2 : 1) + ' ' + u; w *= 1000; }
+    return '1 fW-এর কম';
+  }
+  // a row of buttons where one is on
+  function pick(btns, key, start, fn) {
+    const set = v => btns.forEach(b => { const on = b.dataset[key] === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    btns.forEach(b => b.addEventListener('click', () => { set(b.dataset[key]); fn(b.dataset[key]); }));
+    set(start);
+  }
+  function bars(svg, x, y, lv) {
+    for (let i = 0; i < 4; i++) el('rect', { x: x + i * 8, y: y - 6 - i * 5, width: 6, height: 6 + i * 5, rx: 1.5, style: 'fill:var(' + (i < lv ? (lv > 2 ? '--good' : '--b') : '--grid-strong') + ')' }, svg);
+  }
+  function phoneIcon(svg, x, y, col) {
+    el('rect', { x: x - 6, y: y - 11, width: 12, height: 21, rx: 2.5, style: 'fill:var(--paper);stroke:var(' + col + ')', 'stroke-width': 2 }, svg);
+    el('line', { x1: x - 2, y1: y + 6, x2: x + 2, y2: y + 6, style: 'stroke:var(' + col + ')', 'stroke-width': 1.5 }, svg);
+  }
+  function routerIcon(svg, x, y) {
+    for (const s of [-7, 7]) el('line', { x1: x + s, y1: y - 3, x2: x + s * 1.3, y2: y - 15, style: 'stroke:var(--ink)', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, svg);
+    el('rect', { x: x - 12, y: y - 4, width: 24, height: 10, rx: 3, style: 'fill:var(--ink)' }, svg);
+    el('circle', { cx: x - 6, cy: y + 1, r: 1.6, style: 'fill:var(--hl)' }, svg);
+  }
+  // the link-budget steps shared by the hero and the floor plan
+  function budget(band, s, n) {
+    const f = W.BANDS[band].f;
+    return [
+      ['রাউটার ছাড়ে', '100 mW = 20 dBm'],
+      ['দূরত্বের ক্ষতি', 'L = 20 log₁₀(4π × ' + fmt(Math.max(s.d, W.D0), 2) + ' × ' + fmt(f / 1e9, 3) + '×10⁹ / 3×10⁸) = ' + fmt(s.fspl, 1) + ' dB'],
+      ['দেয়ালের ক্ষতি', n + ' × ' + fmt(n ? s.walls / n : s.one, 0) + ' = ' + fmt(s.walls, 0) + ' dB'],
+      ['ফোনে পৌঁছায়', '20 − ' + fmt(s.fspl, 1) + ' − ' + fmt(s.walls, 0) + ' = ' + fmt(s.rssi, 1) + ' dBm']
+    ];
+  }
+
+  /* ---------- hero: waves fade with distance and walls ---------- */
+  const hSvg = $('#hSvg'), HX0 = 34, HK = 12, HY = 120; // 12 px per metre
+  let hBand = 'g5', hShift = 0;
+  function hDraw() {
+    const d = +$('#hD').value, n = +$('#hW').value, s = Object.assign({ d, one: W.wallLoss(hBand, 'brick') }, W.received(hBand, d, n, 'brick'));
+    const lv = W.level(s.rssi), px = HX0 + d * HK, wallAt = i => d * (i + 1) / (n + 1);
+    hSvg.textContent = '';
+    const gap = hBand === 'g2' ? 26 : 13;
+    for (let r = 10 + hShift * gap; r < 390; r += gap) {
+      const m = r / HK, k = Array.from({ length: n }, (_, i) => wallAt(i)).filter(w => w < m).length;
+      const op = Math.max(0.05, Math.min(1, (W.received(hBand, m, k, 'brick').rssi + 95) / 70));
+      const h = Math.min(1.1, 95 / r); // keep the arc inside the picture
+      const a = Math.asin(Math.min(1, h));
+      el('path', { d: 'M' + (HX0 + r * Math.cos(a)).toFixed(1) + ',' + (HY - r * Math.sin(a)).toFixed(1) + 'A' + r + ',' + r + ' 0 0 1 ' + (HX0 + r * Math.cos(a)).toFixed(1) + ',' + (HY + r * Math.sin(a)).toFixed(1), fill: 'none', style: 'stroke:var(' + (hBand === 'g2' ? '--b' : '--a') + ')', 'stroke-width': 2.4, opacity: op.toFixed(3) }, hSvg);
+    }
+    for (let i = 0; i < n; i++) {
+      const x = HX0 + wallAt(i) * HK;
+      el('rect', { x: x - 3, y: 18, width: 6, height: 184, style: 'fill:var(--ink);opacity:.75' }, hSvg);
+    }
+    routerIcon(hSvg, HX0 - 12, HY);
+    el('circle', { cx: px, cy: HY, r: 19, style: 'fill:var(--paper);opacity:.85' }, hSvg);
+    phoneIcon(hSvg, px, HY, '--ink');
+    el('line', { x1: HX0, y1: 218, x2: px, y2: 218, class: 'axis' }, hSvg);
+    text(hSvg, (HX0 + px) / 2, 234, d + ' m', '--muted', { 'text-anchor': 'middle' });
+    bars(hSvg, 380, 36, lv);
+    readout($('#hOut'), [['RSSI', fmt(s.rssi, 1) + ' dBm'], ['আসল ক্ষমতা', watts(s.rssi)], ['সংকেত', LV[lv]], ['এক অ্যান্টেনার গতি', rate(W.linkRate(hBand, s.rssi))]]);
+    const steps = budget(hBand, s, n);
+    steps.push(['এই সংকেতে সর্বোচ্চ সংযোগ-গতি', rate(W.linkRate(hBand, s.rssi))]);
+    work($('#hWork'), steps);
+  }
+  const hLoop = loop((dt, t) => { hShift = (t * 1.2) % 1; hDraw(); });
+  bindRange('hD', ' m', hDraw).upd();
+  bindRange('hW', 'টি', hDraw).upd();
+  pick($$('#hl [data-hb]'), 'hb', hBand, v => { hBand = v; hDraw(); });
+  $('#hGo').addEventListener('click', () => {
+    if (hLoop.running) hLoop.stop(); else hLoop.start();
+    $('#hGo').textContent = hLoop.running ? '❚❚ থামাও' : '▶ ঢেউ চালাও';
+  });
+
+  /* ---------- letter to wave ---------- */
+  const bSvg = $('#bSvg');
+  let bPer = 1;
+  function bDraw() {
+    const ch = String.fromCharCode(+$('#bC').value), bits = W.charBits(ch), sy = W.phases(bits, bPer);
+    $('#bCo').textContent = ch;
+    bSvg.textContent = '';
+    const w = 48, x0 = 18, y = 105, cols = { 0: '--a', 180: '--b', 45: '--a', 135: '--b', 225: '--c', 315: '--r' };
+    el('line', { x1: x0, y1: y, x2: x0 + 8 * w, y2: y, class: 'axis' }, bSvg);
+    sy.forEach((q, i) => {
+      const xa = x0 + i * w; let p = '';
+      for (let k = 0; k <= 48; k++) p += (k ? 'L' : 'M') + (xa + k).toFixed(1) + ',' + (y - 38 * Math.sin((k / 48) * 4 * Math.PI + q.phase * deg)).toFixed(1);
+      el('path', { d: p, fill: 'none', style: 'stroke:var(' + cols[q.phase] + ')', 'stroke-width': 2.6 }, bSvg);
+      el('line', { x1: xa, y1: 42, x2: xa, y2: 168, class: 'grid' }, bSvg);
+      text(bSvg, xa + w / 2, 34, q.bits, cols[q.phase], { 'text-anchor': 'middle', 'font-size': 17 });
+      text(bSvg, xa + w / 2, 172, q.phase + '°', '--muted', { 'text-anchor': 'middle', 'font-size': 12 });
+    });
+    readout($('#bOut'), [['বিট', bits], ['প্রতীক লাগল', bn(sy.length) + 'টি'], ['দশার রকম', bn(Math.pow(2, bPer)) + ' রকম']]);
+    work($('#bWork'), [
+      ['“' + ch + '” অক্ষরের ASCII নম্বর ' + ch.charCodeAt(0) + ', দ্বিমিক সংখ্যায়', ch.charCodeAt(0) + ' = ' + bits],
+      ['প্রতি প্রতীকে ' + bn(bPer) + ' বিট, তাই প্রতীক লাগে', '8 ÷ ' + bPer + ' = ' + sy.length],
+      ['প্রতিটি প্রতীকের দশা', sy.map(q => q.bits + '→' + q.phase + '°').join(', ')]
+    ]);
+  }
+  $('#bC').addEventListener('input', bDraw);
+  pick($$('#bl [data-bp]'), 'bp', '1', v => { bPer = +v; bDraw(); });
+  bDraw();
+
+  /* ---------- 2.4 against 5 GHz ---------- */
+  const vSvg = $('#vSvg');
+  let vMat = 'brick';
+  function vDraw() {
+    const d = +$('#vD').value, n = +$('#vW').value;
+    const at = (b, x) => W.received(b, x, n, vMat).rssi, sp = (b, x) => W.linkRate(b, at(b, x));
+    plot(vSvg, {
+      x: [1, 40], y: [0, 400], xl: 'দূরত্ব (m)', yl: 'Mbps',
+      series: [{ f: x => sp('g2', x), color: '--b', n: 780 }, { f: x => sp('g5', x), color: '--a', n: 780 }],
+      dots: [{ x: d, y: sp('g2', d), color: '--b', r: 5.5 }, { x: d, y: sp('g5', d), color: '--a', r: 5.5 }]
+    });
+    const r2 = sp('g2', d), r5 = sp('g5', d);
+    const win = !r2 && !r5 ? 'কেউ না, সংযোগ নেই' : r5 > r2 ? '5 GHz' : r2 > r5 ? '2.4 GHz' : 'সমান';
+    readout($('#vOut'), [['2.4 GHz', fmt(at('g2', d), 1) + ' dBm, ' + rate(r2)], ['5 GHz', fmt(at('g5', d), 1) + ' dBm, ' + rate(r5)], ['এগিয়ে', win]]);
+    const line = b => { const s = W.received(b, d, n, vMat); return '20 − ' + fmt(s.fspl, 1) + ' − ' + n + ' × ' + W.wallLoss(b, vMat) + ' = ' + fmt(s.rssi, 1) + ' dBm'; };
+    work($('#vWork'), [['2.4 GHz-এর সংকেত', line('g2')], ['5 GHz-এর সংকেত', line('g5')],
+      ['প্রতিটি গতির জন্য ন্যূনতম সংকেত লাগে; 2.4 GHz-এ অন্তত −82 dBm, চওড়া 5 GHz চ্যানেলে অন্তত −76 dBm', '2.4 GHz: ' + rate(r2) + ';  5 GHz: ' + rate(r5)]]);
+  }
+  bindRange('vD', ' m', vDraw).upd();
+  bindRange('vW', 'টি', vDraw).upd();
+  pick($$('[data-mat="v"] button'), 'm', vMat, v => { vMat = v; vDraw(); });
+
+  /* ---------- floor plan ---------- */
+  const pSvg = $('#pSvg'), PK = 400 / W.PLAN.w, STEP = 0.5;
+  const pl = { router: { x: 0.75, y: 0.75 }, phone: { x: 10.5, y: 7.5 }, band: 'g5', mat: 'brick' };
+  $('#pKey').innerHTML = [4, 3, 2, 1, 0].map(l => '<span style="display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;background:var(' + LC[l] + ');opacity:' + LO[l] + '"></span> ' + LV[l]).join(' &nbsp;');
+  const gCells = el('g', {}, pSvg), cells = W.heatmap(pl.router, pl.band, pl.mat, STEP).cells.map(c =>
+    el('rect', { x: (c.x - STEP / 2) * PK, y: (c.y - STEP / 2) * PK, width: STEP * PK + 0.3, height: STEP * PK + 0.3 }, gCells));
+  const gWalls = el('g', {}, pSvg);
+  W.PLAN.walls.forEach(([a, b, c, d]) => el('line', { x1: a * PK, y1: b * PK, x2: c * PK, y2: d * PK, style: 'stroke:var(--ink)', 'stroke-width': 5, 'stroke-linecap': 'round' }, gWalls));
+  [[2.5, 2.7, 'বসার ঘর'], [8.6, 2.2, 'খাবার ঘর'], [2.5, 8.2, 'শোবার ঘর'], [7.1, 8.2, 'রান্নাঘর'], [10.6, 5.75, 'পড়ার ঘর']].forEach(([x, y, s]) => text(gWalls, x * PK, y * PK, s, '--ink', { 'text-anchor': 'middle', 'font-size': 13 }));
+  const gTop = el('g', {}, pSvg);
+  function handle(k, x, y, label) {
+    const g = el('g', { class: 'handle', tabindex: 0, role: 'button', 'data-k': k, 'aria-label': label }, gTop);
+    el('circle', { cx: x, cy: y, r: 18, class: 'ring', style: 'fill:var(--paper);opacity:.9', stroke: 'none' }, g);
+    return g;
+  }
+  function pDraw() {
+    const h = W.heatmap(pl.router, pl.band, pl.mat, STEP), s = W.signalAt(pl.router, pl.phone, pl.band, pl.mat);
+    s.one = W.wallLoss(pl.band, pl.mat);
+    h.cells.forEach((c, i) => { const l = W.level(c.rssi); cells[i].setAttribute('style', 'fill:var(' + LC[l] + ');opacity:' + LO[l]); });
+    gTop.textContent = '';
+    el('line', { x1: pl.router.x * PK, y1: pl.router.y * PK, x2: pl.phone.x * PK, y2: pl.phone.y * PK, style: 'stroke:var(--ink)', 'stroke-width': 1.6, 'stroke-dasharray': '5 5' }, gTop);
+    routerIcon(handle('router', pl.router.x * PK, pl.router.y * PK, 'রাউটার, তীর-চাবিতে সরাও'), pl.router.x * PK, pl.router.y * PK + 4);
+    phoneIcon(handle('phone', pl.phone.x * PK, pl.phone.y * PK, 'ফোন, তীর-চাবিতে সরাও'), pl.phone.x * PK, pl.phone.y * PK, '--ink');
+    readout($('#pOut'), [
+      ['ভালো সংকেত পায়', fmt(h.coverage * 100, 0) + '% জায়গা'],
+      ['সবচেয়ে দুর্বল কোণে', fmt(h.worst, 0) + ' dBm'],
+      ['ফোনের দূরত্ব', fmt(s.d, 1) + ' m, ' + bn(s.n) + 'টি দেয়াল'],
+      ['ফোনে সংকেত', fmt(s.rssi, 1) + ' dBm'],
+      ['ফোনের গতি', rate(W.linkRate(pl.band, s.rssi))]
+    ]);
+    const steps = budget(pl.band, s, s.n);
+    if (s.d < W.D0) steps.push(['1 m-এর কাছে সূত্রটা খাটে না, তাই অন্তত 1 m ধরা হয়েছে', '']);
+    work($('#pWork'), steps);
+  }
+  const move = (k, x, y) => { pl[k] = { x: Math.max(0.25, Math.min(W.PLAN.w - 0.25, Math.round(x * 4) / 4)), y: Math.max(0.25, Math.min(W.PLAN.h - 0.25, Math.round(y * 4) / 4)) }; pDraw(); };
+  const refocus = k => { const h = pSvg.querySelector('.handle[data-k="' + k + '"]'); if (h) h.focus({ preventScroll: true }); };
+  let drag = null;
+  pSvg.addEventListener('pointerdown', e => {
+    const h = e.target.closest('.handle'); if (!h) return;
+    drag = h.dataset.k; pSvg.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  pSvg.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const P = pSvg.createSVGPoint(); P.x = e.clientX; P.y = e.clientY;
+    const q = P.matrixTransform(pSvg.getScreenCTM().inverse());
+    move(drag, q.x / PK, q.y / PK);
+  });
+  const endDrag = () => { if (drag) { const k = drag; drag = null; refocus(k); } };
+  pSvg.addEventListener('pointerup', endDrag);
+  pSvg.addEventListener('pointercancel', endDrag);
+  pSvg.addEventListener('keydown', e => {
+    const h = e.target.closest('.handle'); if (!h) return;
+    const m = { ArrowLeft: [-0.25, 0], ArrowRight: [0.25, 0], ArrowUp: [0, -0.25], ArrowDown: [0, 0.25] }[e.key];
+    if (!m) return;
+    e.preventDefault();
+    const k = h.dataset.k;
+    move(k, pl[k].x + m[0], pl[k].y + m[1]); refocus(k);
+  });
+  pick($$('#pl [data-pb]'), 'pb', pl.band, v => { pl.band = v; pDraw(); });
+  pick($$('[data-mat="p"] button'), 'm', pl.mat, v => { pl.mat = v; pDraw(); });
+  $$('#pl [data-pr]').forEach(b => b.addEventListener('click', () => { const [x, y] = b.dataset.pr.split(',').map(Number); move('router', x, y); }));
+  pDraw();
+
+  /* ---------- channels ---------- */
+  const cSvg = $('#cSvg'), CX = f => 14 + (f - 2400) * 4.6; // 2400 to 2485 MHz
+  function cDraw() {
+    const [a, b, c] = ['cA', 'cB', 'cC'].map(i => +$('#' + i).value);
+    cSvg.textContent = '';
+    const base = 160;
+    el('line', { x1: 8, y1: base, x2: 412, y2: base, class: 'axis' }, cSvg);
+    for (let n = 1; n <= 13; n++) {
+      const x = CX(W.channelMHz(n));
+      el('line', { x1: x, y1: base, x2: x, y2: base + 5, class: 'axis' }, cSvg);
+      el('text', { x, y: base + 19, class: 'tick', 'text-anchor': 'middle', text: bn(n) }, cSvg);
+    }
+    el('text', { x: 210, y: 197, class: 'tick', 'text-anchor': 'middle', text: 'চ্যানেল নম্বর' }, cSvg);
+    [[c, '--c', 84], [b, '--b', 104], [a, '--a', 128]].forEach(([n, col, h]) => {
+      const m = W.channelMHz(n), l = CX(m - 10), r = CX(m + 10);
+      el('path', { d: 'M' + l + ',' + base + 'L' + (l + 5) + ',' + (base - h) + 'L' + (r - 5) + ',' + (base - h) + 'L' + r + ',' + base + 'Z', style: 'fill:var(' + col + ');fill-opacity:.22;stroke:var(' + col + ')', 'stroke-width': 2 }, cSvg);
+    });
+    const ob = W.overlap(a, b), oc = W.overlap(a, c), say = o => (o === 1 ? 'একই চ্যানেল, পালা করে চলবে' : o > 0 ? fmt(o * 100, 0) + '% মিশেছে, গোলমাল' : 'মেশেনি');
+    const best = W.bestChannel([b, c]);
+    readout($('#cOut'), [['প্রতিবেশী ১', say(ob)], ['প্রতিবেশী ২', say(oc)], ['১, ৬, ১১-এর সেরা', 'চ্যানেল ' + bn(best)]]);
+    const ln = (n, o) => ['প্রতিবেশীর চ্যানেল ' + bn(n) + ' থেকে ব্যবধান', '|' + W.channelMHz(a) + ' − ' + W.channelMHz(n) + '| = ' + Math.abs(W.channelMHz(a) - W.channelMHz(n)) + ' MHz → মিশে থাকা অংশ ' + fmt(o * 100, 0) + '%'];
+    work($('#cWork'), [['তোমার কেন্দ্র কম্পাঙ্ক', 'f = 2407 + 5 × ' + a + ' = ' + W.channelMHz(a) + ' MHz'], ln(b, ob), ln(c, oc)]);
+    return best;
+  }
+  const cs = ['cA', 'cB', 'cC'].map(i => bindRange(i, '', cDraw));
+  cs.forEach(c => c.upd());
+  $('#cBest').addEventListener('click', () => { $('#cA').value = cDraw(); cs[0].upd(); });
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    ['ওয়াই-ফাই তথ্য পাঠায় কীসের মাধ্যমে?', ['শব্দ তরঙ্গ', 'বেতার তরঙ্গ', 'অবলোহিত আলো', 'চুম্বকের টান'], 1, R`ওয়াই-ফাই বেতার তরঙ্গ, অর্থাৎ তাড়িতচৌম্বক তরঙ্গ, যা আলোর বেগে চলে। টিভির রিমোট অবলোহিত আলো ব্যবহার করে, তাই সেটা দেয়াল পেরোয় না।`],
+    ['কম্পাঙ্ক 2.4 GHz থেকে বেড়ে 4.8 GHz হলে তরঙ্গদৈর্ঘ্য কী হবে?', ['অর্ধেক', 'দ্বিগুণ', 'একই', 'চার ভাগের এক ভাগ'], 0, R`\(\lambda=c/f\), আর \(c\) স্থির। কম্পাঙ্ক দ্বিগুণ হলে তরঙ্গদৈর্ঘ্য অর্ধেক।`],
+    ['ঢেউয়ের দশা বা বিস্তার বদলে তথ্য বসানোর নাম কী?', ['প্রতিসরণ', 'এনক্রিপশন', 'মডুলেশন', 'অনুনাদ'], 2, R`মডুলেশনে ঢেউয়ের কোনো বৈশিষ্ট্য বিট অনুযায়ী বদলানো হয়। এনক্রিপশন তথ্যকে গোপন করে, সেটা আলাদা কাজ।`],
+    ['256 রকম আলাদা প্রতীক থাকলে প্রতি প্রতীকে কত বিট যায়?', ['256', '16', '6', '8'], 3, R`\(b=\log_2 256=8\), কারণ \(2^8=256\)।`],
+    ['খোলা মাঠে রাউটার থেকে দূরত্ব দ্বিগুণ করলে পাওয়া ক্ষমতা কত হবে?', ['অর্ধেক', 'চার ভাগের এক ভাগ', 'আট ভাগের এক ভাগ', 'একই'], 1, R`\(P\propto1/d^2\), তাই \((1/2)^2=1/4\)। ডেসিবেলে প্রায় \(-6\ \text{dB}\)।`],
+    ['কোন RSSI মানটি সবচেয়ে শক্তিশালী সংকেত বোঝায়?', ['−45 dBm', '−60 dBm', '−75 dBm', '−90 dBm'], 0, R`মানগুলো ঋণাত্মক, শূন্যের যত কাছে তত বেশি ক্ষমতা। \(-45\ \text{dBm}\) হলো \(-90\ \text{dBm}\)-এর \(10^{4.5}\approx31{,}600\) গুণ।`],
+    ['সংকেত 20 dB কমলে ক্ষমতা কত ভাগ হয়?', ['২ ভাগের ১ ভাগ', '২০ ভাগের ১ ভাগ', '১০ ভাগের ১ ভাগ', '১০০ ভাগের ১ ভাগ'], 3, R`প্রতি 10 dB-তে দশ ভাগের এক ভাগ। তাই 20 dB-তে \(10^{-20/10}=1/100\)।`],
+    ['দুই দেয়াল পেরিয়ে দূরের ঘরে 5 GHz প্রায় ধরে না, অথচ 2.4 GHz ধরে। প্রধান কারণ কী?', ['5 GHz তরঙ্গ ধীরে চলে', '2.4 GHz-এ রাউটার বেশি বিদ্যুৎ টানে', '5 GHz সাধারণত দেয়ালে বেশি ক্ষতি হয়', '5 GHz শুধু দিনে কাজ করে'], 2, R`সব বেতার তরঙ্গ একই বেগে চলে। কিন্তু ইটের একটি দেয়ালে 2.4 GHz হারায় প্রায় 9 dB, 5 GHz প্রায় 15 dB। দুই দেয়ালে তফাত দাঁড়ায় প্রায় 12 dB, আর পথের ক্ষতিতেও 5 GHz প্রায় 6.5 dB পিছিয়ে।`],
+    ['রাউটার 20 dBm ছাড়ে, পথের ক্ষতি 60 dB, দেয়ালে ক্ষতি 15 dB। ফোন কত পায়?', ['−55 dBm', '95 dBm', '−75 dBm', '−35 dBm'], 0, R`\(20-60-15=-55\ \text{dBm}\)। ডেসিবেলে ক্ষতি শুধু বিয়োগ করতে হয়।`],
+    ['2.4 GHz-এ কোন তিনটি চ্যানেল একে অপরের সঙ্গে মেশে না?', ['১, ২, ৩', '১, ৪, ৭', '৩, ৬, ৯', '১, ৬, ১১'], 3, R`পাঁচ নম্বর ব্যবধান মানে \(5\times5=25\ \text{MHz}\), যা 20 MHz চওড়া সংকেতের চেয়ে বেশি। তিন নম্বর ব্যবধানে মাত্র 15 MHz, তাই মিশে যায়।`],
+    ['2.4 GHz ব্যান্ডের ১১ নম্বর চ্যানেলের কেন্দ্র কম্পাঙ্ক কত?', ['2411 MHz', '2462 MHz', '2437 MHz', '2511 MHz'], 1, R`\(f_{11}=2407+5\times11=2462\ \text{MHz}\)।`],
+    ['ভরা ওয়াই-ফাই দাগ, তবু ওয়েবসাইট খোলে না। সবচেয়ে সম্ভাব্য কারণ কোনটি?', ['ফোনের অ্যান্টেনা নষ্ট', 'দেয়াল খুব মোটা', 'রাউটার থেকে বাইরের ইন্টারনেট লাইনে সমস্যা', 'তরঙ্গদৈর্ঘ্য বদলে গেছে'], 2, R`দাগ দেখায় শুধু ফোন থেকে রাউটার পর্যন্ত সংকেত। এরপরের পথ, মানে ইন্টারনেট সংযোগ, আলাদা জিনিস।`],
+    ['ফোন দূরে নিলে সংযোগ-গতি কমে কেন?', ['তরঙ্গের বেগ কমে যায়', 'দুর্বল সংকেতে গোলমাল এড়াতে প্রতি প্রতীকে কম বিট পাঠাতে হয়', 'কম্পাঙ্ক কমে যায়', 'রাউটার ঘুমিয়ে পড়ে'], 1, R`সূক্ষ্ম প্রতীক চিনতে সংকেত গোলমালের চেয়ে অনেক জোরালো হতে হয়। দুর্বল হলে মোটা দাগের প্রতীক, তাই \(b\) আর গতি দুটোই কমে।`],
+    ['দুটি যন্ত্র 60 Mbps ও 30 Mbps-এ যুক্ত, পালা করে সমান তথ্য পাঠায়। প্রত্যেকে কত গতি পায়?', ['20 Mbps', '45 Mbps', '90 Mbps', '30 Mbps'], 0, R`\(\dfrac{1}{1/60+1/30}=\dfrac{1}{3/60}=20\ \text{Mbps}\)। ধীর যন্ত্রটি বেশি সময় দখল করে, তাই দ্রুত যন্ত্রও ধীর হয়ে যায়।`],
+    ['শ্যাননের সীমা অনুযায়ী SNR একই রেখে চ্যানেল চার গুণ চওড়া করলে সর্বোচ্চ গতি কত গুণ হয়?', ['২ গুণ', '১৬ গুণ', 'বদলায় না', '৪ গুণ'], 3, R`\(C=B\log_2(1+\text{SNR})\), \(C\propto B\)। এজন্যই 80 MHz চ্যানেলের 5 GHz কাছ থেকে এত দ্রুত।`],
+    ['রাউটার বসানোর সবচেয়ে ভালো জায়গা কোনটি?', ['স্টিলের আলমারির ভিতরে', 'বাসার মাঝামাঝি, উঁচু খোলা তাকে', 'এক কোণের মেঝেতে', 'ফ্রিজের পেছনে'], 1, R`মাঝখানে রাখলে সব ঘরের দূরত্ব আর দেয়ালের সংখ্যা দুটোই কমে। ধাতু তরঙ্গ ফিরিয়ে দেয়, তাই আলমারি আর ফ্রিজ এড়াও।`],
+    ['ওয়াই-ফাই তরঙ্গ এক্স-রের মতো পরমাণু আয়নিত করতে পারে না কেন?', ['রাউটার দূরে থাকে বলে', 'তরঙ্গটা খুব ধীর বলে', 'প্রতিটি ফোটনের শক্তি খুব কম বলে', 'দেয়াল শুষে নেয় বলে'], 2, R`\(E=hf\approx10^{-5}\ \text{eV}\), আর আয়নিত করতে লাগে প্রায় 10 eV। তরঙ্গ যত জোরালোই হোক, একেকটি ফোটনের শক্তি কম্পাঙ্কেই ঠিক হয়।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>

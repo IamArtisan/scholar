@@ -568,7 +568,29 @@
                 { "t": "MCQ অনুশীলন", "a": "mcq", "k": "MCQ বহুনির্বাচনি অনুশীলন quiz practice" }
               ]
             },
-            { "n": 2, "slug": "how-wifi-works", "kind": "chapter", "title": "ওয়াই-ফাই কীভাবে কাজ করে", "en": "How Wi-Fi works", "status": "soon" },
+            {
+              "n": 2,
+              "slug": "how-wifi-works",
+              "kind": "chapter",
+              "title": "ওয়াই-ফাই কীভাবে কাজ করে",
+              "en": "How Wi-Fi works",
+              "status": "auto-published",
+              "publishedAt": "2026-12-24",
+              "sections": 10,
+              "summary": "ওয়াই-ফাই কীভাবে কাজ করে: বেতার তরঙ্গ, ঢেউয়ে তথ্য বসানো, দূরত্ব ও দেয়ালে সংকেত কমা, 2.4 GHz বনাম 5 GHz, চ্যানেল, গতি আর নিরাপত্তা, সাথে রাউটার-ফোন হিরো, অক্ষর থেকে ঢেউ, ব্যান্ড তুলনা, রাউটার বসানোর মানচিত্র ও চ্যানেল ল্যাব এবং ১৭টি MCQ।",
+              "topics": [
+                { "t": "ওয়াই-ফাই মানে বেতার তরঙ্গ", "a": "radio", "k": "ওয়াই-ফাই কী বেতার তরঙ্গ তরঙ্গদৈর্ঘ্য কম্পাঙ্ক WiFi Wi-Fi radio wave wavelength frequency router" },
+                { "t": "ঢেউয়ের গায়ে তথ্য", "a": "data", "k": "মডুলেশন দশা বিট প্রতীক modulation phase bits symbol QAM BPSK QPSK" },
+                { "t": "দূরত্বে সংকেত কমে কেন", "a": "distance", "k": "বিপরীত বর্গ ডেসিবেল সংকেত দূরত্ব inverse square dBm RSSI signal strength path loss" },
+                { "t": "দেয়াল ও দুই ব্যান্ড", "a": "walls", "k": "দেয়াল ইট কংক্রিট ২.৪ ৫ গিগাহার্টজ 2.4 GHz 5 GHz wall loss band link budget" },
+                { "t": "ল্যাব: রাউটার কোথায় বসাবে", "a": "plan", "k": "ল্যাব রাউটার বসানো ঘর নকশা router placement heat map floor plan coverage" },
+                { "t": "চ্যানেল ও প্রতিবেশীর রাউটার", "a": "channels", "k": "চ্যানেল প্রতিবেশী গোলমাল channel 1 6 11 interference overlap" },
+                { "t": "গতি আসে কোথা থেকে", "a": "speed", "k": "গতি এমবিপিএস শ্যানন OFDM Mbps speed Shannon MIMO airtime sharing slow wifi" },
+                { "t": "বাসায় ভালো ও নিরাপদ ওয়াই-ফাই", "a": "everyday", "k": "পাসওয়ার্ড নিরাপত্তা বিকিরণ ক্ষতি WPA2 WPA3 security password radiation health repeater" },
+                { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র সূত্রাবলি formula sheet Wi-Fi formulas" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "MCQ বহুনির্বাচনি অনুশীলন quiz practice" }
+              ]
+            },
             { "n": 3, "slug": "how-encryption-works", "kind": "chapter", "title": "এনক্রিপশন কীভাবে কাজ করে", "en": "How encryption works", "status": "soon" },
             { "n": 4, "slug": "how-the-internet-works", "kind": "chapter", "title": "ইন্টারনেট কীভাবে কাজ করে", "en": "How the internet works", "status": "soon" }
           ]
