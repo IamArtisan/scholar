@@ -215,3 +215,25 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 - **Interactive visuals added:** (1) চৌম্বক ক্ষেত্রে আধানের পথ (hero): q −3…+3 e (step 1, 0 allowed), m 1–20 proton masses, v 0–10 × 10⁶ m/s (0.5), B 0–2 T (0.05), θ 0–180° (5); oblique 3D view with B to the right, draws circle (θ = 90°), helix or straight line, animated particle (Scholar.loop), live F, r, T, f, pitch and sense of rotation plus step-by-step work panel; one-tap θ = 90° button. Helix drawing caps the displayed pitch/radius ratio at 5 (readout shows the true pitch). (2) B ক্যালকুলেটর: modes straight wire / loop centre / solenoid, I 0–20 A, r/R/L 0–20 cm, N 1–200; B-vs-distance curve with Scholar.plot, readout in T, µT and multiples of Earth's field.
 - **Formulas and worked examples:** dB = (μ₀/4π) I dl sinθ/r², B = μ₀I/2πr, μ₀NI/2R, μ₀nI, μ₀NI/2πr (toroid), ∮B·dl = μ₀I, F = |q|vB sinθ, r = mv sinθ/|q|B, T = 2πm/|q|B, pitch = v cosθ T, F = BIL sinθ, F/l = μ₀I₁I₂/2πd, cyclotron f = qB/2πm and K = q²B²R²/2m, galvanometer NBIA = kφ, H = B cosδ, V = B sinδ, μr = 1 + χ. 11 worked examples and 3 CQs; library `Magnetism` with 15 deterministic node tests covering every printed answer and both labs' slider sweeps.
 - **Review notes and edge cases to spot-check:** B = 0 or q = 0: motion returns kind "line" with r/T/pitch null, page shows "সরলরেখা"; θ = 0°/180° gives F = 0 and a straight path (r = 0); v = 0 shows a stationary particle; r = 0 in the calculator returns null and shows "অসংজ্ঞায়িত (দূরত্ব 0)" with no Infinity. Sense of rotation text assumes viewing along B. Approximate values: Earth's field ≈ 5 × 10⁻⁵ T, fridge magnet ≈ 0.01 T, m_p = 1.67 × 10⁻²⁷ kg, m_e = 9.1 × 10⁻³¹ kg. Terms to check: চৌম্বক প্রবেশ্যতা, প্রবাহ উপাদান, বিচ্যুতি, বিনতি/নতি, চৌম্বক প্রবণতা, অরীয় ক্ষেত্র, প্রত্যয়নী টর্ক, ডি (dees). Ampere definition is the classical (pre-2019) one, labelled "প্রচলিত সংজ্ঞা"; toroid and hysteresis go slightly beyond the core syllabus.
+
+## Week of 2026-12-21
+
+### সম্ভাবনা (Probability in daily life), Explore · Everyday math, Chapter 1
+- **Date and route:** 2026-12-24 · [/explore/math/probability/](https://scholar.iamartisan.dev/explore/math/probability/)
+- **Track and topic:** জেনে রাখো (general knowledge) · দৈনন্দিন গণিত. First module of this subject, written for any reader, and a bridge to HSC Higher Math 2nd paper Chapter 10. 9 sections: what probability means, the law of large numbers, a two-dice lab, addition/multiplication/"at least one" rules, the birthday paradox, conditional probability with a medical test, everyday decisions and expected value, a formula sheet and 17 MCQs.
+- **Status:** `auto-published`, `publishedAt: 2026-12-24`
+- **Interactive visuals added:**
+  - Hero simulator: coin, die (6 / even / 5 or 6) or spinner (red share 0 to 100%, step 5), 0 to 5000 throws by +1, +10, +100, +1000 or play. Shows the last result, counts against theory, and the running share with its usual 95% range.
+  - Two-dice lab: 36-cell sample space and sum bars, sum 1 to 13, modes exactly / at least / at most, plus 360 simulated throws drawn over the bars.
+  - "At least once" lab: p 0 to 100%, n 0 to 50.
+  - Birthday lab: 1 to 100 people, a 365-day calendar of a random class with matches highlighted, and the probability curve.
+  - Medical-test tree for 1000 people: prevalence 0 to 50% (step 0.5), detection rate 50 to 100%, false-positive rate 0 to 50%, with a bar showing who the positives really are.
+  - Sort game: independent or dependent events, 6 items.
+- **Formulas and worked examples:** P(E) = n(E)/n(S), P(E') = 1 − P(E), p ± 1.96√(p(1−p)/n), P(A∪B) = P(A) + P(B) − P(A∩B), P(A∩B) = P(A)P(B) and P(A)P(B|A), 1 − (1−p)^n, P(A|B) = P(A∩B)/P(B), birthday product, n(n−1)/2 pairs, E = Σxᵢpᵢ. 9 worked examples. Library `Probability` with 18 deterministic tests in `tests/probability.test.mjs` covering the formulas, printed answers, seeded runs and slider ranges.
+- **Review notes and edge cases to spot-check:**
+  - All randomness is seeded, so a page reload shows the same first throws. "নতুন করে শুরু", "নতুন ক্লাস" and "360 বার ছোড়ো" move to the next seed.
+  - 0 throws shows "এখনো নেই"; a spinner at 0% or 100% red is called an impossible or certain event; sums 1 and 13 do the same in the dice lab. If nobody tests positive (prevalence 0, false positives 0) the conditional probability shows "বলা যায় না".
+  - The disease and test numbers (1%, 90%, 10%) and the lottery prizes are made up for illustration, and the page says so for the test. The second-test figure (45%) assumes the two tests are independent.
+  - The birthday lab assumes 365 equally likely days and leaves out 29 February. The 95% range is the normal approximation, which is rough for small n.
+  - The three-days-of-rain example treats days as independent. The page notes that real weather isn't.
+  - Terms to check: নমুনাক্ষেত্র, নমুনা বিন্দু, দৈব পরীক্ষা, সমসম্ভাব্য, পূরক ঘটনা, বর্জনশীল ঘটনা, স্বাধীন ও নির্ভরশীল (অধীন) ঘটনা, শর্তাধীন সম্ভাবনা, পরীক্ষালব্ধ ও তাত্ত্বিক সম্ভাবনা, প্রত্যাশিত মান, বৃহৎ সংখ্যার সূত্র, জুয়াড়ির ভ্রান্তি.

@@ -580,7 +580,28 @@
           "en": "Everyday math",
           "desc": "সম্ভাবনা, অনুপাত আর সংখ্যার খেলা",
           "children": [
-            { "n": 1, "slug": "probability", "kind": "chapter", "title": "সম্ভাবনা", "en": "Probability in daily life", "status": "soon" }
+            {
+              "n": 1,
+              "slug": "probability",
+              "kind": "chapter",
+              "title": "সম্ভাবনা",
+              "en": "Probability in daily life",
+              "status": "auto-published",
+              "publishedAt": "2026-12-24",
+              "sections": 9,
+              "summary": "সম্ভাবনা কী, বৃহৎ সংখ্যার সূত্র, যোগ ও গুণ সূত্র, জন্মদিনের ধাঁধা, শর্তাধীন সম্ভাবনা আর প্রত্যাশিত মান, সাথে মুদ্রা-ছক্কা-স্পিনার সিমুলেটর, দুই ছক্কার ল্যাব, জন্মদিন ল্যাব, সম্ভাবনা-বৃক্ষ এবং ১৭টি MCQ।",
+              "topics": [
+                { "t": "সম্ভাবনা কী", "a": "basics", "k": "সম্ভাবনা নমুনাক্ষেত্র নমুনা বিন্দু ঘটনা দৈব পরীক্ষা সমসম্ভাব্য পূরক ঘটনা probability sample space event complement" },
+                { "t": "বৃহৎ সংখ্যার সূত্র", "a": "lln", "k": "বৃহৎ সংখ্যার সূত্র পরীক্ষালব্ধ তাত্ত্বিক মুদ্রা জুয়াড়ির ভ্রান্তি law of large numbers coin toss gambler's fallacy" },
+                { "t": "ল্যাব: দুই ছক্কার যোগফল", "a": "lab", "k": "ছক্কা যোগফল লুডু ল্যাব two dice sum lab" },
+                { "t": "অথবা, এবং, কমপক্ষে একবার", "a": "rules", "k": "যোগ সূত্র গুণ সূত্র বর্জনশীল স্বাধীন নির্ভরশীল অধীন ঘটনা addition multiplication rule independent mutually exclusive at least one" },
+                { "t": "জন্মদিনের ধাঁধা", "a": "birthday", "k": "জন্মদিন মিল জোড়া birthday paradox problem 23 pairs" },
+                { "t": "শর্তাধীন সম্ভাবনা", "a": "conditional", "k": "শর্তাধীন সম্ভাবনা মেডিকেল টেস্ট পজিটিভ সম্ভাবনা-বৃক্ষ conditional probability Bayes false positive tree" },
+                { "t": "রোজকার সিদ্ধান্তে সম্ভাবনা", "a": "daily", "k": "আবহাওয়া বৃষ্টি বিমা লটারি প্রত্যাশিত মান expected value lottery insurance weather forecast" },
+                { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র formula sheet" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ quiz" }
+              ]
+            }
           ]
         },
         {
