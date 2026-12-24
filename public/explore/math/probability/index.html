@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>সম্ভাবনা · জেনে রাখো দৈনন্দিন গণিত · Explore | Scholar</title>
+<meta name="description" content="সম্ভাবনা সহজ ভাষায়: মুদ্রা, ছক্কা ও স্পিনার ছুড়ে বৃহৎ সংখ্যার সূত্র, দুই ছক্কার যোগফল, জন্মদিনের ধাঁধা, শর্তাধীন সম্ভাবনা, প্রত্যাশিত মান, ইন্টারঅ্যাকটিভ ল্যাব আর অনুশীলনসহ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/explore/math/probability/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="সম্ভাবনা · জেনে রাখো দৈনন্দিন গণিত · Explore">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/explore/math/probability/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+</head>
+<body data-chapter="explore/math/probability" data-chapter-title="সম্ভাবনা" data-chapter-sub="জেনে রাখো দৈনন্দিন গণিত, অধ্যায় ১">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/explore/">জেনে রাখো</a><span class="sep">/</span><a href="/explore/math/">দৈনন্দিন গণিত</a><span class="sep">/</span><b aria-current="page">১. সম্ভাবনা</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hI, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hI" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--ink)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+
+<header class="hero">
+  <div class="eyebrow">জেনে রাখো দৈনন্দিন গণিত, অধ্যায় ১</div>
+  <h1>সম্ভাবনা<span class="en">Probability</span></h1>
+  <p class="lead">একটা মুদ্রা ছুড়লে হেড না টেল, কেউ বলতে পারে না। কিন্তু হাজারবার ছুড়লে হেড যে প্রায় অর্ধেক হবে, তা প্রায় নিশ্চিত। একটা ঘটনা এলোমেলো, অনেকগুলো মিলে নিয়ম মানে। নিচে ▶ চেপে দেখো, লাফালাফি করা নীল রেখাটা কীভাবে ধীরে ধীরে সবুজ রেখার গায়ে এসে শান্ত হয়।</p>
+
+  <div class="lab" id="hs">
+    <div class="lab-head"><b>ছুড়ে দেখো</b><span class="tag"><span style="color:var(--a)">■</span> যা পেলে <span style="color:var(--r)">■</span> তাত্ত্বিক সম্ভাবনা · সর্বোচ্চ 5000 বার</span></div>
+    <div class="lab-body">
+      <div class="stage">
+        <svg id="hsObj" viewBox="0 0 420 140" role="img" aria-label="শেষ ফলাফল এবং প্রতিটি ফলাফল কতবার এসেছে তার স্তম্ভচিত্র"></svg>
+        <svg id="hsRun" viewBox="0 0 420 220" role="img" aria-label="চেষ্টার সংখ্যা বাড়ার সাথে সফলতার অনুপাতের লেখচিত্র"></svg>
+      </div>
+      <div class="controls">
+        <div class="btns" id="hsExp" role="group" aria-label="কী দিয়ে পরীক্ষা">
+          <button class="b on" type="button" data-v="coin" aria-pressed="true">মুদ্রা</button><button class="b" type="button" data-v="die" aria-pressed="false">ছক্কা</button><button class="b" type="button" data-v="spin" aria-pressed="false">স্পিনার</button>
+        </div>
+        <div class="btns" id="hsHit" role="group" aria-label="ছক্কায় কোন ঘটনা গুনব" hidden>
+          <button class="b on" type="button" data-v="six" aria-pressed="true">6 উঠবে</button><button class="b" type="button" data-v="even" aria-pressed="false">জোড়</button><button class="b" type="button" data-v="high" aria-pressed="false">5 বা 6</button>
+        </div>
+        <div class="ctl" id="hsPw" hidden><label for="hsP">স্পিনারে লাল অংশ <output id="hsPo"></output></label><input type="range" id="hsP" min="0" max="100" step="5" value="25"></div>
+        <div class="btns" id="hsAdd" role="group" aria-label="আরও কতবার">
+          <button class="b" type="button" data-v="1">+1</button><button class="b" type="button" data-v="10">+10</button><button class="b" type="button" data-v="100">+100</button><button class="b" type="button" data-v="1000">+1000</button>
+        </div>
+        <div class="btns"><button class="b" type="button" id="hsGo">▶ চালাও</button><button class="b" type="button" id="hsNew">নতুন করে শুরু</button></div>
+        <dl class="readout" id="hsOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <div class="fml small">পরীক্ষালব্ধ সম্ভাবনা = যতবার ঘটল ÷ মোট চেষ্টা</div>
+      <ol id="hsWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="basics" data-title="সম্ভাবনা কী" data-n="১">
+<div class="sec-head"><span class="num">১</span><h2>সম্ভাবনা কী<span class="en">What probability means</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>"আজ বৃষ্টি হতে পারে", "লটারি জেতা কঠিন", এমন কথা আমরা রোজ বলি। <b>সম্ভাবনা</b> এই "হতে পারে"-কে একটা সংখ্যা দেয়: 0 মানে কখনো ঘটবে না, 1 মানে অবশ্যই ঘটবে, আর মাঝামাঝি সব মান তার মধ্যে।</p>
+<div class="def"><b>চারটি শব্দ:</b> যে পরীক্ষার ফল আগে থেকে বলা যায় না, তা <b>দৈব পরীক্ষা</b> (random experiment), যেমন ছক্কা ছোড়া। তার সব সম্ভাব্য ফলাফলের সেট হলো <b>নমুনাক্ষেত্র</b> (S), ছক্কায় \(\{1,2,3,4,5,6\}\)। প্রতিটি ফলাফল একটি <b>নমুনা বিন্দু</b>। আর নমুনাক্ষেত্রের যে অংশটা নিয়ে আমরা আগ্রহী, সেটা <b>ঘটনা</b> (E), যেমন "জোড় সংখ্যা" \(=\{2,4,6\}\)।</div>
+<p>সব ফলাফল <b>সমসম্ভাব্য</b> হলে, মানে কোনোটির সুযোগ অন্যটির চেয়ে বেশি না হলে, শুধু গুনলেই চলে:</p>
+<div class="eq">\[P(E)=\frac{n(E)}{n(S)},\qquad 0\le P(E)\le 1\]</div>
+<p class="small">\(n(E)\) = অনুকূল ফলাফলের সংখ্যা, \(n(S)\) = মোট ফলাফলের সংখ্যা।</p>
+<div class="tw"><table class="t"><tr><th>ঘটনা (একটি ছক্কা)</th><th>অনুকূল ফলাফল</th><th>সম্ভাবনা</th></tr>
+<tr><td>7 উঠবে (অসম্ভব ঘটনা)</td><td>নেই</td><td>0</td></tr>
+<tr><td>6 উঠবে</td><td>6</td><td>1/6 ≈ 16.7%</td></tr>
+<tr><td>জোড় সংখ্যা উঠবে</td><td>2, 4, 6</td><td>3/6 = 50%</td></tr>
+<tr><td>7-এর ছোট উঠবে (নিশ্চিত ঘটনা)</td><td>1 থেকে 6 সব</td><td>6/6 = 1</td></tr></table></div>
+<p>ঘটনাটি <b>না ঘটার</b> সম্ভাবনা হলো <b>পূরক ঘটনা</b>-র সম্ভাবনা। দুটো মিলে সব সময় 1:</p>
+<div class="eq">\[P(E')=1-P(E)\]</div>
+<div class="note"><b>সাবধান:</b> "হয় ঘটবে, নয় ঘটবে না, তাই সম্ভাবনা 50%" কথাটা ভুল। দুটো ফল থাকলেই সেগুলো সমসম্ভাব্য হয় না। লটারিতেও ফল দুটো, জেতা আর হারা, কিন্তু জেতার সম্ভাবনা 50% নয়।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি বয়ামে 4টি লাল, 5টি সবুজ ও 1টি হলুদ চকলেট আছে। না দেখে একটি তুললে লাল হওয়ার সম্ভাবনা কত? লাল না হওয়ার সম্ভাবনা কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>অনুকূল \(n(E)=4\), মোট \(n(S)=4+5+1=10\)</div></div>
+<div class="row idea"><b>ধারণা</b><div>না দেখে তুললে প্রতিটি চকলেট সমসম্ভাব্য, তাই গুনলেই হবে।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(P(E)=\dfrac{n(E)}{n(S)}\), \(P(E')=1-P(E)\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>লাল: \(P(E)=\dfrac{4}{10}=\dfrac{2}{5}=0.4\)</li><li>লাল নয়: \(P(E')=1-0.4=0.6\)</li></ol></div>
+<span class="ans">লাল 2/5 (40%), লাল নয় 3/5 (60%)</span></div></details>
+</section>
+
+<section class="chap" id="lln" data-title="বৃহৎ সংখ্যার সূত্র" data-n="২">
+<div class="sec-head"><span class="num">২</span><h2>বৃহৎ সংখ্যার সূত্র<span class="en">The law of large numbers</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>উপরের পরীক্ষায় 10 বার মুদ্রা ছুড়লে 7টা হেড আসা অবাক করা কিছু নয়। কিন্তু 1000 বারে 700টা হেড প্রায় অসম্ভব। চেষ্টা যত বাড়ে, <b>পরীক্ষালব্ধ সম্ভাবনা</b> (যা সত্যি ঘটল তার অনুপাত) <b>তাত্ত্বিক সম্ভাবনা</b>-র তত কাছে আসে। এটাই <b>বৃহৎ সংখ্যার সূত্র</b>।</p>
+<div class="tw"><table class="t"><tr><th>কতবার ছুড়লে</th><th>হেড 40% থেকে 60%-এর মধ্যে থাকার সম্ভাবনা</th></tr>
+<tr><td>10</td><td>65.6%</td></tr>
+<tr><td>100</td><td>96.5%</td></tr>
+<tr><td>1000</td><td>99.9999%-এরও বেশি</td></tr></table></div>
+<p>লেখচিত্রের ধূসর ড্যাশ রেখা দুটো স্বাভাবিক ওঠানামার সীমা। প্রায় 95% ক্ষেত্রে অনুপাত এর ভেতরে থাকে:</p>
+<div class="eq">\[p\pm1.96\sqrt{\frac{p(1-p)}{n}}\]</div>
+<p class="small">p = তাত্ত্বিক সম্ভাবনা, n = চেষ্টার সংখ্যা। ওঠানামা \(\sqrt n\)-এর ব্যস্তানুপাতিক, তাই ওঠানামা অর্ধেক করতে 4 গুণ চেষ্টা লাগে। n খুব ছোট হলে, বা p মান 0 কিংবা 1-এর কাছে হলে সূত্রটি মোটামুটি অনুমান দেয়।</p>
+<div class="note"><b>জুয়াড়ির ভ্রান্তি (Gambler's fallacy):</b> পরপর 5 বার হেড এলেও পরের বার টেলের সম্ভাবনা সেই 1/2-ই। মুদ্রার কোনো স্মৃতি নেই। বৃহৎ সংখ্যার সূত্র আগের হেডগুলোকে "শোধ" করে না, হাজারটা নতুন ফলের ভিড়ে সেগুলোর প্রভাব শুধু ফিকে হয়ে যায়।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি মুদ্রা 100 বার ছুড়ে 58 বার হেড এল। মুদ্রাটি কি পক্ষপাতদুষ্ট, মানে একদিকে বেশি পড়ে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(n=100\), হেড 58, নিরপেক্ষ মুদ্রায় \(p=0.5\)</div></div>
+<div class="row idea"><b>ধারণা</b><div>দেখো 58% স্বাভাবিক ওঠানামার সীমার ভেতরে পড়ে কি না।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(p\pm1.96\sqrt{\dfrac{p(1-p)}{n}}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>পরীক্ষালব্ধ সম্ভাবনা \(=58/100=0.58\)</li><li>\(1.96\sqrt{\dfrac{0.5\times0.5}{100}}=1.96\times0.05=0.098\)</li><li>সীমা: 0.402 থেকে 0.598, আর 0.58 এর ভেতরেই আছে</li></ol></div>
+<span class="ans">এই ফল থেকে পক্ষপাতদুষ্ট বলা যায় না; নিশ্চিত হতে আরও অনেকবার ছুড়তে হবে</span></div></details>
+</section>
+
+<section class="chap" id="lab" data-title="ল্যাব: দুই ছক্কার যোগফল" data-n="৩">
+<div class="sec-head"><span class="num">৩</span><h2>দুই ছক্কার ল্যাব<span class="en">Sums of two dice</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>লুডুতে দুটো ছক্কা একসাথে ছুড়লে মোট \(6\times6=36\)টি সমসম্ভাব্য ফলাফল। কিন্তু যোগফলগুলো সমসম্ভাব্য নয়: 2 আসে শুধু (1,1) থেকে, অথচ 7 আসে ছয়ভাবে। নিচের ছকে যে ঘরগুলো রঙিন, সেগুলোই তোমার ঘটনার অনুকূল ফলাফল।</p>
+<div class="lab" id="dd">
+  <div class="lab-head"><b>36 ঘরের নমুনাক্ষেত্র</b><span class="tag">যোগফল 1 থেকে 13</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="ddSvg" viewBox="0 0 400 400" role="img" aria-label="দুই ছক্কার 36টি ফলাফলের ছক এবং প্রতিটি যোগফলের স্তম্ভচিত্র"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="ddS">যোগফল <output id="ddSo"></output></label><input type="range" id="ddS" min="1" max="13" step="1" value="7"></div>
+      <div class="btns" id="ddM" role="group" aria-label="কেমন শর্ত">
+        <button class="b on" type="button" data-v="exact" aria-pressed="true">ঠিক এত</button><button class="b" type="button" data-v="min" aria-pressed="false">কমপক্ষে</button><button class="b" type="button" data-v="max" aria-pressed="false">সর্বোচ্চ</button>
+      </div>
+      <div class="btns"><button class="b" type="button" id="ddGo">360 বার ছোড়ো</button></div>
+      <dl class="readout" id="ddOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <ol id="ddWork"></ol>
+  </div>
+</div>
+<div class="note"><b>খেলে দেখো:</b> যোগফল 1 করে "ঠিক এত" রাখো, কোনো ঘর রঙিন হবে না: অসম্ভব ঘটনা। এবার "কমপক্ষে" চাপো, সব ঘর রঙিন: নিশ্চিত ঘটনা। তারপর 360 বার ছুড়ে দেখো বেগুনি বিন্দুগুলো স্তম্ভের মাথার কত কাছে পড়ে।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">দুটি ছক্কা একসাথে ছুড়লে যোগফল কমপক্ষে 10 হওয়ার সম্ভাবনা কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(n(S)=36\), ঘটনা: যোগফল 10, 11 বা 12</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>যোগফল 10: (4,6), (5,5), (6,4), মোট 3টি</li><li>যোগফল 11: (5,6), (6,5), মোট 2টি</li><li>যোগফল 12: (6,6), মোট 1টি</li><li>\(P=\dfrac{3+2+1}{36}=\dfrac{6}{36}=\dfrac16\)</li></ol></div>
+<span class="ans">1/6, প্রায় 16.7%</span></div></details>
+</section>
+
+<section class="chap" id="rules" data-title="অথবা, এবং, কমপক্ষে একবার" data-n="৪">
+<div class="sec-head"><span class="num">৪</span><h2>অথবা, এবং, কমপক্ষে একবার<span class="en">Addition, multiplication and "at least one"</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p><b>"অথবা" মানে যোগ।</b> A অথবা B ঘটার সম্ভাবনা বের করতে দুটো যোগ করো, তবে যা দুই জায়গাতেই গোনা হয়েছে তা একবার বাদ দাও:</p>
+<div class="eq">\[P(A\cup B)=P(A)+P(B)-P(A\cap B)\]</div>
+<p>দুটো ঘটনা একসাথে ঘটতে না পারলে তারা <b>বর্জনশীল ঘটনা</b> (mutually exclusive), তখন \(P(A\cap B)=0\)। যেমন এক ছক্কায় 5 অথবা 6: \(\frac16+\frac16=\frac13\)।</p>
+<p><b>"এবং" মানে গুণ।</b> একটির ফল অন্যটিকে প্রভাবিত না করলে তারা <b>স্বাধীন ঘটনা</b> (independent):</p>
+<div class="eq">\[P(A\cap B)=P(A)\times P(B)\]</div>
+<p class="small">সূত্রটি এই রূপে শুধু স্বাধীন ঘটনার জন্য।</p>
+<p>যেমন মুদ্রায় হেড এবং ছক্কায় 6: \(\frac12\times\frac16=\frac1{12}\)।</p>
+<p><b>"কমপক্ষে একবার" মানে উল্টো দিক থেকে হিসাব।</b> একবার, দুবার, তিনবার আলাদা করে না গুনে "একবারও না" বের করে 1 থেকে বাদ দাও:</p>
+<div class="eq">\[P=1-(1-p)^n\]</div>
+<div class="lab" id="al">
+  <div class="lab-head"><b>কমপক্ষে একবার ল্যাব</b><span class="tag">প্রতিবারের সম্ভাবনা p · স্বাধীন n বার</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="alSvg" viewBox="0 0 400 250" role="img" aria-label="চেষ্টা বাড়ার সাথে কমপক্ষে একবার ঘটার সম্ভাবনার লেখচিত্র"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="alP">প্রতিবার ঘটার সম্ভাবনা p <output id="alPo"></output></label><input type="range" id="alP" min="0" max="100" step="1" value="10"></div>
+      <div class="ctl"><label for="alN">কতবার চেষ্টা n <output id="alNo"></output></label><input type="range" id="alN" min="0" max="50" step="1" value="10"></div>
+      <dl class="readout" id="alOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <ol id="alWork"></ol>
+  </div>
+</div>
+<h3>যাচাই করো: স্বাধীন, না নির্ভরশীল?</h3>
+<p>প্রথম ঘটনা জানলে দ্বিতীয়টার সম্ভাবনা কি বদলায়? বদলালে তারা <b>নির্ভরশীল</b> বা অধীন ঘটনা (dependent)।</p>
+<div class="sort" id="sort"></div>
+<p class="small"><span id="sortScore">শুরু করো</span></p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি ছক্কা 4 বার ছুড়লে কমপক্ষে একবার 6 ওঠার সম্ভাবনা কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(p=\frac16\), \(n=4\)</div></div>
+<div class="row idea"><b>ধারণা</b><div>\(4\times\frac16\) নয়! তাহলে 6 বারে সম্ভাবনা 1 হয়ে যেত, অথচ 6 বারেও 6 না উঠতে পারে।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(1-(1-p)^n\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>একবারও 6 না ওঠা: \(\left(\frac56\right)^4=\frac{625}{1296}=0.4823\)</li><li>কমপক্ষে একবার: \(1-0.4823=0.5177\)</li></ol></div>
+<span class="ans">প্রায় 51.8%, অর্ধেকের সামান্য বেশি</span></div></details>
+<details class="ex"><summary><span class="q">আগামী 3 দিনের প্রতিদিন বৃষ্টির সম্ভাবনা 30%। দিনগুলো স্বাধীন ধরলে অন্তত একদিন বৃষ্টি হওয়ার সম্ভাবনা কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(p=0.3\), \(n=3\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>তিন দিনই শুকনা: \((0.7)^3=0.343\)</li><li>অন্তত একদিন বৃষ্টি: \(1-0.343=0.657\)</li></ol></div>
+<span class="ans">প্রায় 65.7%, 90% নয়</span>
+<p class="small">আসলে পরপর দিনের আবহাওয়া পুরোপুরি স্বাধীন নয়, তাই এটি একটি সরল অনুমান।</p></div></details>
+</section>
+
+<section class="chap" id="birthday" data-title="জন্মদিনের ধাঁধা" data-n="৫">
+<div class="sec-head"><span class="num">৫</span><h2>জন্মদিনের ধাঁধা<span class="en">The birthday paradox</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটা ক্লাসে কতজন থাকলে অন্তত দুজনের জন্মদিন মিলে যাওয়ার সম্ভাবনা অর্ধেকের বেশি হয়? বছরে 365 দিন, তাই অনেকে বলে 183। আসল উত্তর মাত্র <b>23</b>। নিচে "নতুন ক্লাস" চেপে চেপে দেখো, কতবার গোলাপি ঘর, মানে মিলে যাওয়া জন্মদিন, দেখা যায়।</p>
+<div class="lab" id="bd">
+  <div class="lab-head"><b>জন্মদিন ল্যাব</b><span class="tag"><span style="color:var(--a)">■</span> একজনের জন্মদিন <span style="color:var(--b)">■</span> মিলে গেছে</span></div>
+  <div class="lab-body">
+    <div class="stage">
+      <svg id="bdCal" viewBox="0 0 400 172" role="img" aria-label="365 দিনের ক্যালেন্ডারে ক্লাসের সবার জন্মদিন"></svg>
+      <svg id="bdSvg" viewBox="0 0 400 220" role="img" aria-label="মানুষের সংখ্যা বাড়ার সাথে জন্মদিন মেলার সম্ভাবনার লেখচিত্র"></svg>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="bdN">কতজন মানুষ <output id="bdNo"></output></label><input type="range" id="bdN" min="1" max="100" step="1" value="23"></div>
+      <div class="btns"><button class="b" type="button" id="bdGo">নতুন ক্লাস</button></div>
+      <dl class="readout" id="bdOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <ol id="bdWork"></ol>
+  </div>
+</div>
+<p><b>কেন এত কম?</b> কারণ তুলনাটা "আমার সাথে কার মেলে" নয়, "যে কারও সাথে যে কারও মেলে"। 23 জনে জোড়া হয় \(\frac{23\times22}{2}=253\)টি, আর প্রতিটি জোড়াই মিলে যাওয়ার একটা সুযোগ। কিন্তু ঠিক <b>তোমার</b> জন্মদিনের সাথে মেলার সম্ভাবনা 23 জনের ক্লাসে মাত্র 5.9%।</p>
+<div class="eq">\[P=1-\frac{365}{365}\times\frac{364}{365}\times\cdots\times\frac{365-n+1}{365}\]</div>
+<div class="tw"><table class="t"><tr><th>মানুষ (n)</th><th>জোড়ার সংখ্যা</th><th>কোনো দুজনের মেলার সম্ভাবনা</th></tr>
+<tr><td>10</td><td>45</td><td>11.7%</td></tr>
+<tr><td>23</td><td>253</td><td>50.7%</td></tr>
+<tr><td>30</td><td>435</td><td>70.6%</td></tr>
+<tr><td>50</td><td>1225</td><td>97.0%</td></tr>
+<tr><td>70</td><td>2415</td><td>99.9%</td></tr></table></div>
+<p class="small">এখানে ধরা হয়েছে বছরের 365 দিনের প্রতিটিতে জন্মের সম্ভাবনা সমান, 29 ফেব্রুয়ারি বাদ। বাস্তবে কিছু দিনে জন্ম বেশি হয়, তাতে মেলার সম্ভাবনা সামান্য বাড়ে।</p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">5 জন বন্ধুর মধ্যে অন্তত দুজনের জন্মদিন মেলার সম্ভাবনা কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>"কমপক্ষে" দেখলেই উল্টো দিক: আগে বের করো সবার জন্মদিন আলাদা হওয়ার সম্ভাবনা।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>সবাই আলাদা: \(\dfrac{365\times364\times363\times362\times361}{365^5}=0.9729\)</li><li>অন্তত একটি মিল: \(1-0.9729=0.0271\)</li></ol></div>
+<span class="ans">প্রায় 2.7%</span></div></details>
+</section>
+
+<section class="chap" id="conditional" data-title="শর্তাধীন সম্ভাবনা" data-n="৬">
+<div class="sec-head"><span class="num">৬</span><h2>শর্তাধীন সম্ভাবনা: টেস্ট পজিটিভ মানেই কি রোগ?<span class="en">Conditional probability</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>নতুন তথ্য পেলে সম্ভাবনা বদলায়। B ঘটেছে জানা থাকলে A ঘটার সম্ভাবনাকে বলে <b>শর্তাধীন সম্ভাবনা</b>, লেখা হয় \(P(A\mid B)\)। তখন নমুনাক্ষেত্র ছোট হয়ে শুধু B হয়ে যায়:</p>
+<div class="eq">\[P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(B)\neq0\]</div>
+<p>ধরো একটা রোগ আছে 1% মানুষের। টেস্টটি 90% রোগীকে ঠিকঠাক ধরে, আর সুস্থ মানুষের 10%-কে ভুল করে পজিটিভ দেখায়। কারও ফল পজিটিভ এলে তার সত্যিই রোগ থাকার সম্ভাবনা কত? অনেকেই বলে 90%। 1000 জন মানুষকে দুই ভাগ করে দেখো।</p>
+<div class="lab" id="tr">
+  <div class="lab-head"><b>1000 জনের সম্ভাবনা-বৃক্ষ</b><span class="tag">শাখা যত মোটা, মানুষ তত বেশি</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="trSvg" viewBox="0 0 400 330" role="img" aria-label="রোগী ও সুস্থ মানুষের টেস্ট ফলাফলের সম্ভাবনা-বৃক্ষ এবং পজিটিভদের মধ্যে রোগীর ভাগ"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="trV">কত শতাংশের রোগ আছে <output id="trVo"></output></label><input type="range" id="trV" min="0" max="50" step="0.5" value="1"></div>
+      <div class="ctl"><label for="trS">রোগীকে ঠিক ধরে <output id="trSo"></output></label><input type="range" id="trS" min="50" max="100" step="1" value="90"></div>
+      <div class="ctl"><label for="trF">সুস্থকে ভুল পজিটিভ দেখায় <output id="trFo"></output></label><input type="range" id="trF" min="0" max="50" step="1" value="10"></div>
+      <dl class="readout" id="trOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <ol id="trWork"></ol>
+  </div>
+</div>
+<p>উত্তর মাত্র 8.3%! টেস্টটি খারাপ বলে নয়, রোগটি বিরল বলে। 990 জন সুস্থ মানুষের 10% মানেই 99টি ভুল পজিটিভ, যা 9 জন আসল রোগীকে ঢেকে দেয়। স্লাইডারে রোগের হার 20% করলে একই টেস্টে উত্তর লাফিয়ে 69% হয়।</p>
+<p>তাই ডাক্তার পজিটিভ ফলের পর প্রায়ই আরেকটি টেস্ট দেন। প্রথম পজিটিভের পর সম্ভাবনা 8.3%; দ্বিতীয় একটি স্বাধীন টেস্টও পজিটিভ হলে তা দাঁড়ায় 45%।</p>
+<div class="note"><b>মনে রেখো:</b> "রোগ থাকলে পজিটিভ আসার সম্ভাবনা" আর "পজিটিভ এলে রোগ থাকার সম্ভাবনা" এক জিনিস নয়। উপরের সংখ্যাগুলো বোঝানোর জন্য বানানো, কোনো আসল টেস্টের নয়। নিজের টেস্টের ফল নিয়ে প্রশ্ন থাকলে ডাক্তারের সাথে কথা বলো।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি ছক্কা ছোড়া হয়েছে, জানা গেল সংখ্যাটি 3-এর বড়। সংখ্যাটি জোড় হওয়ার সম্ভাবনা কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(A=\{2,4,6\}\), \(B=\{4,5,6\}\), তাই \(A\cap B=\{4,6\}\)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(P(A\cap B)=\frac26\), \(P(B)=\frac36\)</li><li>\(P(A\mid B)=\dfrac{2/6}{3/6}=\dfrac23\)</li></ol></div>
+<span class="ans">2/3; তথ্যটি জানার আগে ছিল 1/2</span></div></details>
+<details class="ex"><summary><span class="q">থলেতে 3টি লাল ও 2টি নীল বল। পরপর দুটি বল তোলা হলো, প্রথমটি ফেরত না রেখে। দুটোই লাল হওয়ার সম্ভাবনা কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>প্রথমটি লাল হলে থলেতে থাকে 2টি লাল, মোট 4টি। দ্বিতীয় সম্ভাবনাটি তাই শর্তাধীন।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(P(A\cap B)=P(A)\times P(B\mid A)\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>প্রথমটি লাল: \(P(A)=\frac35\); প্রথমটি লাল হলে দ্বিতীয়টিও লাল: \(P(B\mid A)=\frac24\)</li><li>\(\frac35\times\frac24=\frac{6}{20}=\frac{3}{10}\)</li></ol></div>
+<span class="ans">3/10; ফেরত রেখে তুললে হতো 9/25</span></div></details>
+</section>
+
+<section class="chap" id="daily" data-title="রোজকার সিদ্ধান্তে সম্ভাবনা" data-n="৭">
+<div class="sec-head"><span class="num">৭</span><h2>রোজকার সিদ্ধান্তে সম্ভাবনা<span class="en">Everyday decisions and expected value</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<ul>
+  <li><b>আবহাওয়ার পূর্বাভাস:</b> "বৃষ্টির সম্ভাবনা 70%" মানে দিনের 70% সময় বৃষ্টি হবে, তা নয়। মানে হলো, এমন পূর্বাভাস দেওয়া 10টি দিনের মধ্যে প্রায় 7টিতে বৃষ্টি হয়। তাই একদিন বৃষ্টি না হলেই পূর্বাভাস ভুল প্রমাণ হয় না।</li>
+  <li><b>বিমা (Insurance):</b> কার দুর্ঘটনা হবে কোম্পানি জানে না, কিন্তু লাখো গ্রাহকের মধ্যে মোট কতজনের হবে, তা বৃহৎ সংখ্যার সূত্রে ভালোই আন্দাজ করতে পারে।</li>
+  <li><b>লটারি:</b> জেতার গল্প খবরে আসে, লাখো হারার গল্প আসে না। তাই জেতার সম্ভাবনাকে আসলের চেয়ে বড় মনে হয়।</li>
+</ul>
+<p>অনিশ্চিত লাভ-ক্ষতি তুলনা করার মাপকাঠি <b>প্রত্যাশিত মান</b> (expected value): বহুবার করলে গড়ে প্রতিবারে কত পাওয়া যেত। প্রতিটি ফলাফলকে তার সম্ভাবনা দিয়ে গুণ করে যোগ করো:</p>
+<div class="eq">\[E=x_1p_1+x_2p_2+\cdots+x_kp_k\]</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি লটারিতে 10,000টি টিকিট, প্রতিটি ৳20। পুরস্কার 1টি ৳50,000 এবং 10টি ৳1,000। একটি টিকিটে গড়ে লাভ না ক্ষতি?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(p_1=\dfrac{1}{10000}\), \(p_2=\dfrac{10}{10000}\)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(E=x_1p_1+x_2p_2\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(50000\times\dfrac{1}{10000}=5\)</li><li>\(1000\times\dfrac{10}{10000}=1\)</li><li>গড় পুরস্কার \(E=5+1=6\) টাকা, টিকিটের দাম ৳20</li><li>\(6-20=-14\)</li></ol></div>
+<span class="ans">প্রতি টিকিটে গড়ে ৳14 ক্ষতি</span></div></details>
+<div class="note"><b>যে তিনটি প্রশ্ন সব সময় করবে:</b> মোট কতগুলোর মধ্যে? (শুধু "5 জন জিতেছে" যথেষ্ট নয়।) নমুনা কত বড়? (10 জনের জরিপ অনেক দোলে।) কোন শর্তে? (সবার মধ্যে, নাকি শুধু পজিটিভদের মধ্যে?)</div>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="৮">
+<div class="sec-head"><span class="num">৮</span><h2>সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" aria-label="সূত্র খোঁজো" placeholder="সূত্রের নাম লেখো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">সম্ভাবনা (classical probability)</div><div class="eq">\(P(E)=\dfrac{n(E)}{n(S)}\)</div><div class="fw">সব ফলাফল সমসম্ভাব্য হলে</div></div>
+<div class="fitem"><div class="fn">পূরক ঘটনা (complement)</div><div class="eq">\(P(E')=1-P(E)\)</div><div class="fw">না ঘটার সম্ভাবনা</div></div>
+<div class="fitem"><div class="fn">পরীক্ষালব্ধ সম্ভাবনা (experimental)</div><div class="eq">\(P\approx\dfrac{m}{n}\)</div><div class="fw">n বার চেষ্টায় m বার ঘটলে; চেষ্টা বাড়লে তাত্ত্বিক মানের কাছে আসে</div></div>
+<div class="fitem"><div class="fn">স্বাভাবিক ওঠানামা (95%)</div><div class="eq">\(p\pm1.96\sqrt{\dfrac{p(1-p)}{n}}\)</div><div class="fw">n = চেষ্টার সংখ্যা</div></div>
+<div class="fitem"><div class="fn">যোগ সূত্র: অথবা (addition rule)</div><div class="eq">\(P(A\cup B)=P(A)+P(B)-P(A\cap B)\)</div><div class="fw">বর্জনশীল হলে শেষ পদ শূন্য</div></div>
+<div class="fitem"><div class="fn">গুণ সূত্র: এবং (স্বাধীন ঘটনা)</div><div class="eq">\(P(A\cap B)=P(A)P(B)\)</div><div class="fw">একটি অন্যটিকে প্রভাবিত না করলে</div></div>
+<div class="fitem"><div class="fn">গুণ সূত্র (নির্ভরশীল ঘটনা)</div><div class="eq">\(P(A\cap B)=P(A)P(B\mid A)\)</div><div class="fw">যেমন ফেরত না রেখে বল তোলা</div></div>
+<div class="fitem"><div class="fn">কমপক্ষে একবার (at least one)</div><div class="eq">\(1-(1-p)^n\)</div><div class="fw">স্বাধীন n বার চেষ্টায়</div></div>
+<div class="fitem"><div class="fn">শর্তাধীন সম্ভাবনা (conditional)</div><div class="eq">\(P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}\)</div><div class="fw">B ঘটেছে জানা থাকলে; \(P(B)\neq0\)</div></div>
+<div class="fitem"><div class="fn">জন্মদিনের মিল (birthday)</div><div class="eq">\(1-\dfrac{365\cdot364\cdots(365-n+1)}{365^n}\)</div><div class="fw">n জনের মধ্যে অন্তত দুজন</div></div>
+<div class="fitem"><div class="fn">জোড়ার সংখ্যা (pairs)</div><div class="eq">\(\dfrac{n(n-1)}{2}\)</div><div class="fw">n জনে কতটি জোড়া হয়</div></div>
+<div class="fitem"><div class="fn">প্রত্যাশিত মান (expected value)</div><div class="eq">\(E=\sum x_ip_i\)</div><div class="fw">বহুবারের গড় ফল</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>নিজেকে যাচাই করো<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল আর কেন, তা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/explore/math/">← সব অধ্যায়: দৈনন্দিন গণিত</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/probability.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, el, text, readout, work, bindRange, plot, loop } = Scholar;
+  const L = window.Probability;
+  const pct = (x, d = 1) => fmt(x * 100, d) + '%';
+  // like pct, but a value that only rounds to 0% or 100% says so
+  const near = x => (x > 0 && x < 0.0005 ? '0.1%-এর কম' : x < 1 && x > 0.9995 ? '99.9%-এর বেশি' : pct(x));
+  // a row of buttons where one is on; calls fn with its data-v
+  function choose(sel, fn) {
+    $(sel).addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      $$('button', $(sel)).forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+      fn(b.dataset.v);
+    });
+  }
+
+  /* ---------- hero: coin, die, spinner ---------- */
+  const MAX = 5000, HITS = { six: [5], even: [1, 3, 5], high: [4, 5] }, HITNAME = { six: '6', even: 'জোড়', high: '5 বা 6' };
+  const PIPS = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [-1, 0], [-1, 1], [1, -1], [1, 0], [1, 1]] };
+  const hs = { exp: 'coin', hit: 'six', n: 10, seed: 1 };
+  function hsSetup() {
+    const red = +$('#hsP').value / 100;
+    if (hs.exp === 'coin') return { w: L.experiments.coin, hits: [0], names: ['হেড', 'টেল'], goal: 'হেড' };
+    if (hs.exp === 'die') return { w: L.experiments.die, hits: HITS[hs.hit], names: ['1', '2', '3', '4', '5', '6'], goal: HITNAME[hs.hit] };
+    return { w: [red, 1 - red], hits: [0], names: ['লাল', 'সাদা'], goal: 'লাল' };
+  }
+  function hsObject(svg, c, s) {
+    const cx = 66, cy = 66, R = 44;
+    if (hs.exp === 'coin') {
+      const head = s.last !== 1;
+      el('circle', { cx, cy, r: R, style: 'fill:var(' + (s.last === null ? '--chip' : head ? '--hl' : '--sheet') + ');stroke:var(--ink)', 'stroke-width': 2.5 }, svg);
+      el('circle', { cx, cy, r: R - 8, fill: 'none', style: 'stroke:var(' + (head && s.last !== null ? '--hl-ink' : '--muted') + ')', 'stroke-dasharray': '2 4' }, svg);
+      text(svg, cx, cy + 7, s.last === null ? '?' : c.names[s.last], head && s.last !== null ? '--hl-ink' : '--ink', { 'text-anchor': 'middle', style: 'font-size:20px;fill:var(' + (head && s.last !== null ? '--hl-ink' : '--ink') + ')' });
+    } else if (hs.exp === 'die') {
+      el('rect', { x: cx - 40, y: cy - 40, width: 80, height: 80, rx: 16, style: 'fill:var(--paper);stroke:var(--ink)', 'stroke-width': 2.5 }, svg);
+      if (s.last === null) text(svg, cx, cy + 7, '?', '--ink', { 'text-anchor': 'middle' });
+      else for (const [x, y] of PIPS[s.last + 1]) el('circle', { cx: cx + x * 22, cy: cy + y * 22, r: 7, style: 'fill:var(' + (c.hits.includes(s.last) ? '--a' : '--ink') + ')' }, svg);
+    } else {
+      const share = c.w[0], pt = u => [cx + R * Math.sin(2 * Math.PI * u), cy - R * Math.cos(2 * Math.PI * u)];
+      el('circle', { cx, cy, r: R, style: 'fill:var(' + (share >= 1 ? '--b' : '--paper') + ');stroke:var(--ink)', 'stroke-width': 2.5 }, svg);
+      if (share > 0 && share < 1) { const e = pt(share); el('path', { d: 'M' + cx + ',' + cy + 'L' + cx + ',' + (cy - R) + 'A' + R + ',' + R + ' 0 ' + (share > 0.5 ? 1 : 0) + ' 1 ' + e[0].toFixed(2) + ',' + e[1].toFixed(2) + 'Z', style: 'fill:var(--b)' }, svg); }
+      const q = pt(s.lastU === null ? 0 : s.lastU);
+      Scholar.arrow(svg, cx, cy, cx + (q[0] - cx) * 0.86, cy + (q[1] - cy) * 0.86, '--ink', 'hI');
+      el('circle', { cx, cy, r: 5, style: 'fill:var(--ink)' }, svg);
+    }
+    text(svg, cx, 132, s.n ? 'চেষ্টা ' + s.n : 'এখনো ছোড়োনি', '--muted', { 'text-anchor': 'middle' });
+  }
+  function hsBars(svg, c, s) {
+    const x0 = 136, x1 = 410, base = 112, H = 84, k = c.w.length, slot = (x1 - x0) / k, bw = Math.min(56, slot * 0.66);
+    const top = Math.max(...c.w, ...(s.n ? s.counts.map(v => v / s.n) : [0])) * 1.05;
+    el('line', { x1: x0, y1: base, x2: x1, y2: base, class: 'axis' }, svg);
+    c.names.forEach((nm, i) => {
+      const cx = x0 + slot * (i + 0.5), f = s.n ? s.counts[i] / s.n : 0, h = f / top * H, ey = base - c.w[i] / top * H;
+      el('rect', { x: cx - bw / 2, y: base - h, width: bw, height: h, rx: 3, style: 'fill:var(' + (c.hits.includes(i) ? '--a' : '--muted') + ')', opacity: c.hits.includes(i) ? 1 : 0.45 }, svg);
+      el('line', { x1: cx - bw / 2 - 4, y1: ey, x2: cx + bw / 2 + 4, y2: ey, style: 'stroke:var(--r)', 'stroke-width': 2.4 }, svg);
+      text(svg, cx, Math.min(base - h, ey) - 6, String(s.counts[i]), '--ink', { 'text-anchor': 'middle' });
+      text(svg, cx, base + 17, nm, '--muted', { 'text-anchor': 'middle' });
+    });
+  }
+  function hsDraw() {
+    const c = hsSetup(), s = L.simulate(c.w, c.hits, hs.n, hs.seed), p = L.chance(c.w, c.hits), n = hs.n;
+    const o = $('#hsObj'); o.textContent = '';
+    hsObject(o, c, s); hsBars(o, c, s);
+    const xm = Math.max(20, n), step = Math.max(1, Math.floor(n / 300)), pts = [], lo = [], hi = [];
+    for (let k = 1; k <= n; k += k < 60 ? 1 : step) pts.push([k, s.running[k - 1]]);
+    if (n) pts.push([n, s.freq]);
+    for (let j = 0; j <= 160; j++) { const k = 1 + (xm - 1) * Math.pow(j / 160, 2), b = L.band(p, k); lo.push([k, b.lo]); hi.push([k, b.hi]); }
+    plot($('#hsRun'), { x: [0, xm], y: [0, 1], xl: 'চেষ্টার সংখ্যা', yl: c.goal + '-এর অনুপাত',
+      series: [{ pts: lo, color: '--muted', width: 1.3, dash: '4 4' }, { pts: hi, color: '--muted', width: 1.3, dash: '4 4' }, { pts: [[0, p], [xm, p]], color: '--r', width: 2 }, { pts, color: '--a' }],
+      dots: n ? [{ x: n, y: s.freq, color: '--a' }] : [] });
+    readout($('#hsOut'), [
+      ['মোট চেষ্টা', String(n)],
+      [c.goal + ' এসেছে', s.hitCount + ' বার'],
+      ['পরীক্ষালব্ধ', n ? pct(s.freq, 2) : 'এখনো নেই'],
+      ['তাত্ত্বিক', pct(p, 2)],
+      ['পার্থক্য', n ? fmt(Math.abs(s.freq - p) * 100, 2) + ' শতাংশ বিন্দু' : 'এখনো নেই']
+    ]);
+    const steps = [];
+    if (hs.exp === 'spin') steps.push(['তাত্ত্বিক সম্ভাবনা = লাল অংশের ভাগ', 'P(লাল) = ' + fmt(p, 2)]);
+    else { const q = L.classical(c.hits.length, c.w.length); steps.push(['তাত্ত্বিক সম্ভাবনা = অনুকূল / মোট', 'P(' + c.goal + ') = ' + c.hits.length + '/' + c.w.length + ' = ' + fmt(q.p, 4)]); }
+    if (!n) steps.push(['এখনো একবারও ছোড়া হয়নি, তাই পরীক্ষালব্ধ সম্ভাবনা নেই', '']);
+    else {
+      steps.push(['পরীক্ষালব্ধ সম্ভাবনা', s.hitCount + ' / ' + n + ' = ' + fmt(s.freq, 4)]);
+      const b = L.band(p, n);
+      if (p === 0) steps.push(['লাল অংশ নেই: অসম্ভব ঘটনা, একবারও ঘটবে না', '']);
+      else if (p === 1) steps.push(['পুরোটাই লাল: নিশ্চিত ঘটনা, প্রতিবারই ঘটবে', '']);
+      else steps.push([n + ' বারে স্বাভাবিক ওঠানামার সীমা (প্রায় 95% ক্ষেত্রে)', fmt(p, 4) + ' ± ' + fmt(b.half, 4) + ' → ' + fmt(b.lo, 3) + ' থেকে ' + fmt(b.hi, 3)]);
+    }
+    work($('#hsWork'), steps);
+    $$('#hsAdd button').forEach(b => { b.disabled = n >= MAX; });
+  }
+  const hsLabel = () => { $('#hsGo').textContent = hsLoop.running ? '❚❚ থামাও' : '▶ চালাও'; };
+  const hsLoop = loop(() => {
+    hs.n = Math.min(MAX, hs.n + Math.max(1, Math.floor(hs.n / 45)));
+    hsDraw();
+    if (hs.n >= MAX) { $('#hsGo').textContent = '▶ চালাও'; return false; }
+  });
+  const hsRestart = n => { hsLoop.stop(); hs.n = n; hs.seed++; hsLabel(); hsDraw(); };
+  choose('#hsExp', v => { hs.exp = v; $('#hsHit').hidden = v !== 'die'; $('#hsPw').hidden = v !== 'spin'; hsRestart(10); });
+  choose('#hsHit', v => { hs.hit = v; hsDraw(); });
+  const hsP = bindRange('hsP', '%', hsDraw);
+  $('#hsAdd').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; hsLoop.stop(); hsLabel(); hs.n = Math.min(MAX, hs.n + +b.dataset.v); hsDraw(); });
+  $('#hsNew').addEventListener('click', () => hsRestart(0));
+  $('#hsGo').addEventListener('click', () => {
+    if (hsLoop.running) { hsLoop.stop(); hsLabel(); return; }
+    if (hs.n >= MAX) { hs.n = 0; hs.seed++; }
+    if (hsLoop.start()) hsLabel(); else { hs.n = MAX; hsDraw(); } // reduced motion: jump to the end state
+  });
+  hsP.upd();
+
+  /* ---------- two dice ---------- */
+  const dd = { mode: 'exact', seed: 0, throws: null }, DN = 360;
+  const MODE = { exact: 'ঠিক', min: 'কমপক্ষে', max: 'সর্বোচ্চ' };
+  function ddDraw() {
+    const svg = $('#ddSvg'), s = +$('#ddS').value, r = L.twoDice(s, dd.mode);
+    svg.textContent = '';
+    const cw = 54, ch = 32, gx = 50, gy = 30;
+    for (let i = 1; i <= 6; i++) {
+      text(svg, gx + (i - 0.5) * cw, 21, String(i), '--muted', { 'text-anchor': 'middle' });
+      text(svg, 32, gy + (i - 0.5) * ch + 5, String(i), '--muted', { 'text-anchor': 'middle' });
+      for (let j = 1; j <= 6; j++) {
+        const on = L.sumMatches(i + j, s, dd.mode);
+        el('rect', { x: gx + (j - 1) * cw + 2, y: gy + (i - 1) * ch + 2, width: cw - 4, height: ch - 4, rx: 7, style: 'fill:var(' + (on ? '--a' : '--sheet') + ')' }, svg);
+        text(svg, gx + (j - 0.5) * cw, gy + (i - 0.5) * ch + 5, String(i + j), on ? '--on-a' : '--muted', { 'text-anchor': 'middle' });
+      }
+    }
+    const base = 374, H = 116, slot = 29.4, scale = Math.max(6 / 36, ...(dd.throws || [0]).map(v => v / DN));
+    for (let k = 2; k <= 12; k++) {
+      const w = L.waysForSum(k), h = w / 36 / scale * H, x = gx + (k - 1.5) * slot, on = L.sumMatches(k, s, dd.mode);
+      el('rect', { x: x - 11, y: base - h, width: 22, height: h, rx: 3, style: 'fill:var(' + (on ? '--a' : '--grid-strong') + ')' }, svg);
+      text(svg, x, base + 17, String(k), '--muted', { 'text-anchor': 'middle' });
+      if (dd.throws) el('circle', { cx: x, cy: base - dd.throws[k] / DN / scale * H, r: 4.5, style: 'fill:var(--c);stroke:var(--paper)', 'stroke-width': 1.5 }, svg);
+    }
+    el('line', { x1: gx, y1: base, x2: 376, y2: base, class: 'axis' }, svg);
+    let seen = 0;
+    if (dd.throws) dd.throws.forEach((v, k) => { if (k >= 2 && L.sumMatches(k, s, dd.mode)) seen += v; });
+    readout($('#ddOut'), [
+      ['অনুকূল ঘর', r.ways + ' / 36'],
+      ['সম্ভাবনা', (r.d === 1 ? String(r.n) : r.n + '/' + r.d) + ' = ' + pct(r.p, 2)],
+      ['না ঘটার সম্ভাবনা', pct(L.complement(r.p), 2)],
+      ['360 বারে আশা', fmt(r.p * DN, 1) + ' বার'],
+      ['360 বারে পেলে', dd.throws ? seen + ' বার (' + pct(seen / DN, 1) + ')' : 'এখনো ছোড়োনি']
+    ]);
+    const steps = [['মোট সমসম্ভাব্য ফলাফল', '6 × 6 = 36'],
+      ['যোগফল ' + MODE[dd.mode] + ' ' + s + ': অনুকূল ঘর', dd.mode === 'exact' || r.ways === 0 || r.ways === 36 ? 'n(E) = ' + r.ways
+        : 'n(E) = ' + [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(k => L.sumMatches(k, s, dd.mode)).map(k => L.waysForSum(k)).join(' + ') + ' = ' + r.ways],
+      ['সম্ভাবনা', 'P(E) = ' + r.ways + '/36 = ' + fmt(r.p, 4)]];
+    if (r.ways === 0) steps.push(['কোনো অনুকূল ফলাফল নেই: অসম্ভব ঘটনা', '']);
+    if (r.ways === 36) steps.push(['সব ফলাফলই অনুকূল: নিশ্চিত ঘটনা', '']);
+    work($('#ddWork'), steps);
+  }
+  const ddS = bindRange('ddS', '', ddDraw);
+  choose('#ddM', v => { dd.mode = v; ddDraw(); });
+  $('#ddGo').addEventListener('click', () => { dd.throws = L.throwTwoDice(DN, ++dd.seed); ddDraw(); });
+  ddS.upd();
+
+  /* ---------- at least one ---------- */
+  function alDraw() {
+    const p = +$('#alP').value / 100, n = +$('#alN').value, P = L.atLeastOne(p, n), half = L.triesNeeded(p, 0.5);
+    const pts = []; for (let k = 0; k <= 50; k++) pts.push([k, L.atLeastOne(p, k) * 100]);
+    plot($('#alSvg'), { x: [0, 50], y: [0, 100], xl: 'চেষ্টা n', yl: 'সম্ভাবনা (%)',
+      series: [{ pts: [[0, 50], [50, 50]], color: '--muted', width: 1.3, dash: '5 5' }, { pts, color: '--a', fill: true }],
+      dots: [{ x: n, y: P * 100, color: '--b', r: 6 }] });
+    readout($('#alOut'), [
+      ['কমপক্ষে একবার', near(P)],
+      ['একবারও না', near(L.complement(P))],
+      ['গড়ে কতবার ঘটবে', fmt(n * p, 2) + ' বার'],
+      ['50% ছুঁতে লাগে', half === null ? 'কখনো না' : half + ' বার চেষ্টা']
+    ]);
+    const steps = [['একবারে না ঘটার সম্ভাবনা', '1 − p = 1 − ' + fmt(p, 2) + ' = ' + fmt(1 - p, 2)]];
+    if (n === 0) steps.push(['কোনো চেষ্টাই হয়নি, তাই ঘটার সম্ভাবনা 0', '']);
+    else {
+      steps.push([n + ' বারের একবারও না ঘটা', '(' + fmt(1 - p, 2) + ')^' + n + ' = ' + fmt(1 - P, 4)]);
+      steps.push(['কমপক্ষে একবার', '1 − ' + fmt(1 - P, 4) + ' = ' + fmt(P, 4)]);
+      if (p > 0 && p < 1 && n > 1) steps.push(['শুধু গুণ করলে ভুল হতো', 'n × p = ' + n + ' × ' + fmt(p, 2) + ' = ' + fmt(n * p, 2) + (n * p > 1 ? ' (1-এর বেশি, অসম্ভব)' : '')]);
+    }
+    work($('#alWork'), steps);
+  }
+  const alP = bindRange('alP', '%', alDraw), alN = bindRange('alN', ' বার', alDraw);
+  alP.upd(); alN.upd();
+
+  Scholar.sortGame($('#sort'), $('#sortScore'), [
+    ['মুদ্রায় হেড, তারপর ছক্কায় 6', 'ind', 'মুদ্রার ফল ছক্কার ওপর কোনো প্রভাব ফেলে না।'],
+    ['থলে থেকে লাল বল তুলে ফেরত না রেখে আবার লাল', 'dep', 'প্রথম বল সরে যাওয়ায় থলের ভেতরের অনুপাত বদলে গেছে।'],
+    ['থলে থেকে লাল বল তুলে ফেরত রেখে আবার লাল', 'ind', 'ফেরত রাখলে থলে আগের মতোই থাকে, তাই সম্ভাবনা বদলায় না।'],
+    ['আকাশে ঘন কালো মেঘ, আর বৃষ্টি হওয়া', 'dep', 'মেঘ দেখলে বৃষ্টির সম্ভাবনা বেড়ে যায়।'],
+    ['গতবার ছক্কায় 6 উঠেছে, এবারও 6', 'ind', 'ছক্কার স্মৃতি নেই, প্রতিবার সম্ভাবনা 1/6।'],
+    ['রাস্তায় যানজট, আর স্কুলে দেরি হওয়া', 'dep', 'যানজট থাকলে দেরি হওয়ার সম্ভাবনা বাড়ে।']
+  ], [['ind', 'স্বাধীন'], ['dep', 'নির্ভরশীল']]);
+
+  /* ---------- birthdays ---------- */
+  const MON = ['জানু', 'ফেব', 'মার্চ', 'এপ্রি', 'মে', 'জুন', 'জুলা', 'আগ', 'সেপ্ট', 'অক্টো', 'নভে', 'ডিসে'];
+  let bdSeed = 1;
+  function bdDraw() {
+    const n = +$('#bdN').value, r = L.randomBirthdays(n, bdSeed), P = L.birthday(n), cal = $('#bdCal');
+    cal.textContent = '';
+    const has = new Set(r.days), dup = new Set(r.shared);
+    for (let d = 0; d < 365; d++) {
+      const [m, day] = L.dayToDate(d);
+      el('rect', { x: 46 + (day - 1) * 11.2, y: 8 + m * 13, width: 9.2, height: 10.5, rx: 2.5, style: 'fill:var(' + (dup.has(d) ? '--b' : has.has(d) ? '--a' : '--grid-strong') + ')', opacity: has.has(d) ? 1 : 0.55 }, cal);
+    }
+    MON.forEach((m, i) => el('text', { x: 40, y: 17 + i * 13, class: 'tick', 'text-anchor': 'end', text: m }, cal));
+    const pts = []; for (let k = 1; k <= 100; k++) pts.push([k, L.birthday(k) * 100]);
+    plot($('#bdSvg'), { x: [0, 100], y: [0, 100], xl: 'মানুষের সংখ্যা', yl: 'সম্ভাবনা (%)',
+      series: [{ pts: [[0, 50], [100, 50]], color: '--muted', width: 1.3, dash: '5 5' }, { pts, color: '--a', fill: true }],
+      dots: [{ x: n, y: P * 100, color: '--b', r: 6 }] });
+    const dates = r.shared.map(d => { const [m, day] = L.dayToDate(d); return day + ' ' + MON[m]; });
+    readout($('#bdOut'), [
+      ['কোনো দুজনের মিল', near(P)],
+      ['জোড়ার সংখ্যা', String(L.pairs(n))],
+      ['তোমার সাথে কারও মিল', near(L.birthdayYours(n))],
+      ['এই ক্লাসে', dates.length ? 'মিলেছে: ' + dates.slice(0, 3).join(', ') + (dates.length > 3 ? ' ও আরও ' + (dates.length - 3) + 'টি' : '') : 'কারও মেলেনি']
+    ]);
+    const steps = [];
+    if (n === 1) steps.push(['একজন মানুষের কোনো জোড়া নেই, তাই মিলের সম্ভাবনা 0', '']);
+    else {
+      const f = []; for (let k = 0; k < Math.min(n, 3); k++) f.push((365 - k) + '/365');
+      steps.push(['সবার জন্মদিন আলাদা হওয়া', f.join(' × ') + (n > 4 ? ' × …' : '') + (n > 3 ? ' × ' + (365 - n + 1) + '/365' : '') + ' = ' + (1 - P < 0.00005 ? '0.0001-এর কম' : fmt(1 - P, 4))]);
+      steps.push(['অন্তত একটি মিল', '1 − P(সবাই আলাদা) = ' + near(P)]);
+      steps.push(['কতটি জোড়া মিলিয়ে দেখা হচ্ছে', n + ' × ' + (n - 1) + ' / 2 = ' + L.pairs(n)]);
+    }
+    work($('#bdWork'), steps);
+  }
+  const bdN = bindRange('bdN', ' জন', bdDraw);
+  $('#bdGo').addEventListener('click', () => { bdSeed++; bdDraw(); });
+  bdN.upd();
+
+  /* ---------- medical-test tree ---------- */
+  function trDraw() {
+    const v = +$('#trV').value, s = +$('#trS').value, f = +$('#trF').value, t = L.testTree(v, s, f), svg = $('#trSvg');
+    svg.textContent = '';
+    const h = x => fmt(x, 1);
+    const w = x => (x <= 0 ? 0 : 1.5 + x / 1000 * 26);
+    const branch = (x1, y1, x2, y2, val, col) => { if (val > 0) el('path', { d: 'M' + x1 + ',' + y1 + 'C' + x1 + ',' + (y1 + y2) / 2 + ' ' + x2 + ',' + (y1 + y2) / 2 + ' ' + x2 + ',' + y2, fill: 'none', style: 'stroke:var(' + col + ')', 'stroke-width': w(val), opacity: 0.45 }, svg); };
+    branch(200, 40, 105, 108, t.ill, '--b'); branch(200, 40, 295, 108, t.well, '--r');
+    branch(105, 138, 55, 200, t.tp, '--b'); branch(105, 138, 152, 200, t.fn, '--muted');
+    branch(295, 138, 248, 200, t.fp, '--c'); branch(295, 138, 345, 200, t.tn, '--muted');
+    const box = (x, y, ww, top, val, col) => {
+      el('rect', { x: x - ww / 2, y, width: ww, height: 42, rx: 11, style: 'fill:var(--paper);stroke:var(' + col + ')', 'stroke-width': 2 }, svg);
+      text(svg, x, y + 17, top, '--ink', { 'text-anchor': 'middle' });
+      text(svg, x, y + 34, h(val) + ' জন', col === '--muted' ? '--ink' : col, { 'text-anchor': 'middle' });
+    };
+    box(200, 4, 96, 'সবাই', 1000, '--muted');
+    box(105, 100, 104, 'রোগ আছে', t.ill, '--b'); box(295, 100, 104, 'সুস্থ', t.well, '--r');
+    box(55, 196, 90, 'পজিটিভ', t.tp, '--b'); box(152, 196, 90, 'নেগেটিভ', t.fn, '--muted');
+    box(248, 196, 90, 'পজিটিভ', t.fp, '--c'); box(345, 196, 90, 'নেগেটিভ', t.tn, '--muted');
+    text(svg, 12, 264, 'যাদের ফল পজিটিভ, তাদের মধ্যে:', '--ink');
+    if (t.ppv === null) text(svg, 200, 296, 'কারও ফল পজিটিভ নয়', '--muted', { 'text-anchor': 'middle' });
+    else {
+      const W = 376, a = W * t.ppv;
+      if (a > 0) el('rect', { x: 12, y: 274, width: a, height: 26, style: 'fill:var(--b)' }, svg);
+      if (a < W) el('rect', { x: 12 + a, y: 274, width: W - a, height: 26, style: 'fill:var(--c)', opacity: 0.55 }, svg);
+      text(svg, 12, 319, 'রোগী ' + pct(t.ppv), '--b'); text(svg, 388, 319, 'সুস্থ ' + pct(1 - t.ppv), '--c', { 'text-anchor': 'end' });
+    }
+    const none = 'বলা যায় না';
+    readout($('#trOut'), [
+      ['মোট পজিটিভ', h(t.positive) + ' জন'],
+      ['পজিটিভ হলে রোগ থাকার সম্ভাবনা', t.ppv === null ? none : pct(t.ppv)],
+      ['নেগেটিভ হলে সুস্থ থাকার সম্ভাবনা', t.npv === null ? none : near(t.npv)]
+    ]);
+    const steps = [
+      ['1000 জনে রোগী ও সুস্থ', '1000 × ' + fmt(v, 1) + '% = ' + h(t.ill) + ',  বাকি ' + h(t.well)],
+      ['রোগীদের মধ্যে পজিটিভ', h(t.ill) + ' × ' + s + '% = ' + h(t.tp)],
+      ['সুস্থদের মধ্যে ভুল পজিটিভ', h(t.well) + ' × ' + f + '% = ' + h(t.fp)]];
+    if (t.ppv === null) steps.push(['কেউই পজিটিভ নয়, মানে শর্তটি কখনো ঘটে না, তাই শর্তাধীন সম্ভাবনা সংজ্ঞায়িত নয়', '']);
+    else steps.push(['P(রোগ | পজিটিভ) = রোগী পজিটিভ / মোট পজিটিভ', h(t.tp) + ' / (' + h(t.tp) + ' + ' + h(t.fp) + ') = ' + fmt(t.ppv, 4)]);
+    work($('#trWork'), steps);
+  }
+  const trs = ['trV', 'trS', 'trF'].map(id => bindRange(id, '%', trDraw));
+  trs.forEach(r => r.upd());
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    ['একটি ছক্কা একবার ছুড়লে জোড় সংখ্যা ওঠার সম্ভাবনা কত?', ['1/6', '1/3', '1/2', '2/3'], 2, R`অনুকূল ফলাফল 2, 4, 6, মোট 3টি। তাই \(P=\frac36=\frac12\)।`],
+    ['নিচের কোনটি কোনো ঘটনার সম্ভাবনা হতে পারে না?', ['0', '0.35', '1', '1.2'], 3, R`সম্ভাবনা সব সময় \(0\le P\le1\)। 0 মানে অসম্ভব আর 1 মানে নিশ্চিত, দুটোই বৈধ; 1.2 নয়।`],
+    ['একটি নিরপেক্ষ মুদ্রায় পরপর 5 বার হেড এসেছে। পরের বার টেল আসার সম্ভাবনা কত?', ['1/64', '1/2', '5/6', '1'], 1, R`প্রতিটি নিক্ষেপ স্বাধীন, মুদ্রার স্মৃতি নেই। 1/64 হলো শুরু থেকে পরপর 6 বার হেড আসার সম্ভাবনা, কিন্তু 5টি হেড তো আগেই ঘটে গেছে।`],
+    ['বৃহৎ সংখ্যার সূত্র কী বলে?', ['চেষ্টা বাড়লে ঘটার অনুপাত তাত্ত্বিক সম্ভাবনার কাছে আসে', 'অনেক হেডের পর টেল আসার সম্ভাবনা বাড়ে', '100 বারে ঠিক 50টি হেড আসবেই', 'চেষ্টা বাড়লে সম্ভাবনা নিজেই বাড়ে'], 0, 'সূত্রটি অনুপাত নিয়ে, পরের একটি ফল নিয়ে নয়। আগের ফল পরের ফলকে বদলায় না, আর ঠিক 50টি হেড আসার নিশ্চয়তাও নেই।'],
+    ['দুটি ছক্কা একসাথে ছুড়লে যোগফল 7 হওয়ার সম্ভাবনা কত?', ['1/12', '1/6', '7/36', '1/11'], 1, R`(1,6), (2,5), (3,4), (4,3), (5,2), (6,1), মোট 6টি। \(\frac{6}{36}=\frac16\)। যোগফল 11 রকম হলেও সেগুলো সমসম্ভাব্য নয়, তাই 1/11 ভুল।`],
+    ['দুটি ছক্কার কোন যোগফলটি সবচেয়ে বেশি আসে?', ['12', '6', '8', '7'], 3, '7 আসে 6ভাবে, 6 আর 8 আসে 5ভাবে, 12 আসে মাত্র 1ভাবে।'],
+    ['আগামীকাল বৃষ্টির সম্ভাবনা 30% হলে বৃষ্টি না হওয়ার সম্ভাবনা কত?', ['30%', '50%', '70%', '130%'], 2, R`পূরক ঘটনা: \(1-0.3=0.7\)।`],
+    ['দুটি মুদ্রা একসাথে ছুড়লে কমপক্ষে একটি হেড আসার সম্ভাবনা কত?', ['1/4', '1/2', '2/3', '3/4'], 3, R`ফলাফল HH, HT, TH, TT। একটিও হেড নেই শুধু TT-তে, তাই \(1-\frac14=\frac34\)। HT আর TH আলাদা ফলাফল, এক ধরলে ভুল করে 2/3 আসে।`],
+    ['52 তাসের প্যাকেট থেকে একটি তাস তুললে সেটি রাজা অথবা হার্টস হওয়ার সম্ভাবনা কত?', ['17/52', '4/13', '1/52', '1/4'], 1, R`রাজা 4টি, হার্টস 13টি, কিন্তু হার্টসের রাজা দুবার গোনা হয়েছে: \(\frac{4+13-1}{52}=\frac{16}{52}=\frac{4}{13}\)।`],
+    ['থলেতে 3টি লাল ও 2টি নীল বল। ফেরত না রেখে পরপর দুটি তুললে দুটোই লাল হওয়ার সম্ভাবনা কত?', ['3/10', '9/25', '6/25', '3/5'], 0, R`\(\frac35\times\frac24=\frac{3}{10}\)। 9/25 হতো প্রথম বলটি ফেরত রাখলে।`],
+    ['একটি ছক্কায় 3-এর বড় সংখ্যা উঠেছে জানা আছে। সেটি জোড় হওয়ার সম্ভাবনা কত?', ['1/2', '1/3', '2/3', '1/6'], 2, R`শর্ত জানার পর নমুনাক্ষেত্র \(\{4,5,6\}\)। এর মধ্যে জোড় 4 আর 6, তাই \(\frac23\)।`],
+    ['কমপক্ষে কতজন থাকলে কোনো দুজনের জন্মদিন মেলার সম্ভাবনা 50% ছাড়ায়?', ['183', '57', '23', '365'], 2, '23 জনে সম্ভাবনা 50.7%। 57 জনে তা 99% ছাড়ায়। 183 মনে হয় কারণ আমরা শুধু নিজের সাথে মেলার কথা ভাবি, সব জোড়ার কথা নয়।'],
+    ['23 জন মানুষের মধ্যে কতটি আলাদা জোড়া হয়?', ['22', '253', '529', '506'], 1, R`\(\frac{23\times22}{2}=253\)। 2 দিয়ে ভাগ না করলে (506) প্রতিটি জোড়া দুবার গোনা হয়।`],
+    ['রোগ আছে 1% মানুষের। টেস্ট 90% রোগীকে ধরে, 10% সুস্থ মানুষকেও পজিটিভ দেখায়। পজিটিভ এলে রোগ থাকার সম্ভাবনা প্রায় কত?', ['90%', '8%', '50%', '1%'], 1, R`1000 জনে 10 রোগীর 9 জন আর 990 সুস্থের 99 জন পজিটিভ। \(\frac{9}{9+99}=\frac{1}{12}\approx8.3\%\)।`],
+    ['1000 টিকিটের লটারিতে একটিই পুরস্কার ৳10,000, টিকিটের দাম ৳20। প্রতি টিকিটে গড়ে কী হয়?', ['৳10 ক্ষতি', '৳10 লাভ', '৳20 ক্ষতি', 'লাভ-ক্ষতি নেই'], 0, R`প্রত্যাশিত পুরস্কার \(10000\times\frac{1}{1000}=10\) টাকা। দাম ৳20, তাই গড়ে \(10-20=-10\) টাকা।`],
+    ['একটি ছক্কা 4 বার ছুড়লে কমপক্ষে একবার 6 ওঠার সম্ভাবনা কোনটি?', [R`\(\frac46\)`, R`\(1-\left(\frac56\right)^4\)`, R`\(\left(\frac16\right)^4\)`, R`\(\left(\frac56\right)^4\)`], 1, R`"একবারও না" হলো \(\left(\frac56\right)^4\), সেটা 1 থেকে বাদ দিলে প্রায় 0.518। \(\left(\frac16\right)^4\) হলো চারবারই 6 ওঠার সম্ভাবনা।`],
+    ['নিরপেক্ষ মুদ্রায় 70% বা তার বেশি হেড আসা কোন ক্ষেত্রে বেশি সম্ভব?', ['10 বার ছুড়লে', '1000 বার ছুড়লে', 'দুই ক্ষেত্রেই সমান', 'দুটোতেই অসম্ভব'], 0, '10 বারে 7 বা তার বেশি হেড আসার সম্ভাবনা প্রায় 17%। 1000 বারে 700 বা তার বেশি হেড কার্যত ঘটে না। ছোট নমুনা বেশি দোলে।']
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
