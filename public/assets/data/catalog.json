@@ -15,7 +15,30 @@
           "en": "Physics",
           "desc": "বিজ্ঞান বিভাগ, নবম-দশম শ্রেণি",
           "children": [
-            { "n": 1, "slug": "physical-quantities-and-measurement", "kind": "chapter", "title": "ভৌত রাশি ও পরিমাপ", "en": "Physical Quantities and Measurement", "status": "soon" },
+            {
+              "n": 1,
+              "slug": "physical-quantities-and-measurement",
+              "kind": "chapter",
+              "title": "ভৌত রাশি ও পরিমাপ",
+              "en": "Physical Quantities and Measurement",
+              "status": "auto-published",
+              "publishedAt": "2026-12-24",
+              "sections": 11,
+              "summary": "মৌলিক ও লব্ধ রাশি, SI একক ও উপসর্গ, মাত্রা, স্কেল-ব্যালান্স-থামা ঘড়ি, ভার্নিয়ার ক্যালিপার্স, স্ক্রু গজ, পরিমাপের ত্রুটি। তিন যন্ত্রের তুলনা, একক রূপান্তরের সিঁড়ি, মাত্রার ব্লক, নিজে পাঠ নেওয়ার ভার্নিয়ার ও স্ক্রু গজ আর ত্রুটির ল্যাব, সাথে ৪টি সৃজনশীল প্রশ্ন ও ২০টি MCQ।",
+              "topics": [
+                { "t": "পদার্থবিজ্ঞান কী নিয়ে", "a": "physics", "k": "পদার্থবিজ্ঞান পরিসর ক্রমবিকাশ বিজ্ঞানী physics scope history" },
+                { "t": "ভৌত রাশি", "a": "quantities", "k": "মৌলিক রাশি লব্ধ রাশি fundamental derived physical quantity SSC" },
+                { "t": "একক ও উপসর্গ", "a": "si", "k": "SI একক উপসর্গ একক রূপান্তর কিলো মিলি সেন্টি বৈজ্ঞানিক রূপ units prefixes unit conversion scientific notation km/h m/s" },
+                { "t": "মাত্রা", "a": "dimensions", "k": "মাত্রা মাত্রা সমীকরণ dimension dimensional formula" },
+                { "t": "স্কেল, ব্যালান্স ও ঘড়ি", "a": "tools", "k": "মিটার স্কেল তুলা যন্ত্র ব্যালান্স থামা ঘড়ি লঘিষ্ঠ গণন ন্যূনাঙ্ক ruler balance stopwatch least count parallax" },
+                { "t": "ভার্নিয়ার ক্যালিপার্স", "a": "vernier", "k": "ভার্নিয়ার ক্যালিপার্স ভার্নিয়ার ধ্রুবক শূন্য ত্রুটি যান্ত্রিক ত্রুটি স্লাইড ক্যালিপার্স vernier calipers slide constant zero error" },
+                { "t": "স্ক্রু গজ", "a": "screw", "k": "স্ক্রু গজ পিচ লঘিষ্ঠ গণন বৃত্তাকার স্কেল screw gauge micrometer pitch least count" },
+                { "t": "ত্রুটি ও নির্ভুলতা", "a": "errors", "k": "চূড়ান্ত ত্রুটি আপেক্ষিক ত্রুটি শতকরা ত্রুটি নির্ভুলতা error accuracy absolute relative percentage" },
+                { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র formula sheet" },
+                { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative question" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz" }
+              ]
+            },
             { "n": 2, "slug": "motion", "kind": "chapter", "title": "গতি", "en": "Motion", "status": "soon" },
             { "n": 3, "slug": "force", "kind": "chapter", "title": "বল", "en": "Force", "status": "soon" },
             { "n": 4, "slug": "work-power-energy", "kind": "chapter", "title": "কাজ, ক্ষমতা ও শক্তি", "en": "Work, Power and Energy", "status": "soon" },
