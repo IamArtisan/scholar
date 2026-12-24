@@ -218,6 +218,19 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 
 ## Week of 2026-12-21
 
+### জ্যোতির্বিজ্ঞান (Astronomy), HSC Physics 2nd paper, Chapter 11
+- **Date and route:** 2026-12-24 · [/hsc/physics/2nd-paper/astronomy/](https://scholar.iamartisan.dev/hsc/physics/2nd-paper/astronomy/)
+- **Track and topic:** HSC পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ১১: খগোলক, দূরত্বের একক ও লম্বন, কেপলারের সূত্রের ব্যবহার, তারার আলো, এইচআর চিত্র, তারার জীবনচক্র, কৃষ্ণ গহ্বর, গ্যালাক্সি ও গুপ্ত পদার্থ, লোহিত সরণ ও হাবলের সূত্র, মহাবিস্ফোরণ; 4টি সৃজনশীল প্রশ্ন, সূত্রাবলি, 22টি MCQ (14 sections).
+- **Status:** `auto-published`, `publishedAt: 2026-12-24`
+- **Interactive visuals added:** (1) তারা বানানোর ল্যাব (hero): T 2500 to 40000 K and R 0.005 to 1260 R☉ (log sliders), 7 real stars; the star beside the Sun to scale, and its place on the HR diagram. (2) আকাশ-গম্বুজ: latitude −90 to 90°, declination −90 to 90°, time −12 to 12 h; place and Sun-date presets. (3) লম্বন: d 1.3 to 20 pc, month 0 to 12. (4) কক্ষপথ সিমুলেটর: a 0.3 to 30 AU, e 0 to 0.97, star mass 0.5 to 5 M☉; Earth, Mars, Jupiter and Halley presets; equal-area sectors. (5) তারার জীবনপথ: birth mass 0.1 to 30 M☉, 4 or 6 stages. (6) লোহিত সরণ: d 0 to 400 Mpc, H₀ 50 to 100 km/s/Mpc; shifted hydrogen lines and v–d graph. (7) প্রসারিত মহাবিশ্ব: scale 1 to 2, any of 10 galaxies as home. (8) Sort game: 6 stars into শ্বেত বামন / নিউট্রন তারা / কৃষ্ণ গহ্বর.
+- **Formulas and worked examples:** h_max = 90° − |φ − δ|, h_min = |φ + δ| − 90°, d = 1/p, T² = a³/M, r = a(1 ∓ e), vis-viva speed, Wien, L = 4πR²σT⁴, b = L/4πd², M = m − 5log(d/10), t ≈ 10¹⁰M^−2.5, R_s = 2GM/c², z = Δλ/λ₀, v = H₀d, 1/H₀, M = v²r/G. 16 worked examples and 4 CQs; library `Astronomy` with 11 deterministic node tests covering the printed answers and the lab slider ranges. The orbit positions reuse `Gravitation.keplerAt`.
+- **Review notes and edge cases to spot-check:**
+  - Impossible inputs (zero distance or mass, e ≥ 1, latitude past 90°) return null. The poles and the equator are handled separately from tan φ tan δ, so there is no infinity there.
+  - Terms to check against the NCTB book: খগোলক, সুবিন্দু/কুবিন্দু, খ-মেরু, খ-বিষুব, বিষুবলম্ব, বিষুবাংশ, লম্বন, দীপ্তি, প্রভা, লোহিত দানব, শ্বেত বামন, কৃষ্ণ গহ্বর (some books: কৃষ্ণ বিবর), গুপ্ত পদার্থ/গুপ্ত শক্তি, মহাবিস্ফোরণ, উদ্‌স্থিতিক সাম্য. Section numbers 11.1 to 11.10 are this page's own.
+  - Rounded values: T☉ = 5800 K, M☉ = 2×10³⁰ kg, H₀ = 70 (measurements range from about 67 to 74), Earth's orbital speed 29.8 km/s.
+  - Approximations: fate limits at 8 and 25 M☉ and the lifetime rule are rough (the page says so); v = cz is for small z only (the lab reaches z = 0.13); star colours and HR regions are approximate; the sky lab ignores refraction; parallax angles are drawn far larger than real.
+  - Celestial coordinates, magnitudes, vis-viva and the parsec go somewhat beyond the core chapter.
+
 ### বল (Force), SSC Physics, Chapter 3
 - **Date and route:** 2026-12-24 · [/ssc/physics/force/](https://scholar.iamartisan.dev/ssc/physics/force/)
 - **Track and topic:** SSC (নবম-দশম) পদার্থবিজ্ঞান, অধ্যায় ৩. 12 sections: জড়তা ও প্রথম সূত্র, মৌলিক বল, সাম্য ও অসাম্য বল, ভরবেগ, সংঘর্ষ ও ভরবেগের সংরক্ষণ, দ্বিতীয় সূত্র (নিরাপদ ভ্রমণসহ), মহাকর্ষ বল ও ওজন, তৃতীয় সূত্র, ঘর্ষণ, সূত্রাবলি, ৪টি সৃজনশীল প্রশ্ন (ক থেকে ঘ), 20টি MCQ.
