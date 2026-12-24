@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ভৌত রাশি ও পরিমাপ · এসএসসি পদার্থবিজ্ঞান · SSC | Scholar</title>
+<meta name="description" content="SSC (নবম-দশম) পদার্থবিজ্ঞান অধ্যায় ১ ভৌত রাশি ও পরিমাপ: মৌলিক ও লব্ধ রাশি, SI একক ও উপসর্গ, মাত্রা, ভার্নিয়ার ক্যালিপার্স, স্ক্রু গজ এবং পরিমাপের ত্রুটি। নিজে পাঠ নেওয়ার ল্যাব, ধাপে ধাপে সমাধান, সৃজনশীল প্রশ্ন ও MCQ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/ssc/physics/physical-quantities-and-measurement/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="ভৌত রাশি ও পরিমাপ · এসএসসি পদার্থবিজ্ঞান · SSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/ssc/physics/physical-quantities-and-measurement/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+/* this chapter only: text boxes and dropdowns in the labs, tappable stairs. No widget is dragged, so a finger on a drawing scrolls the page. */
+.stage svg{touch-action:auto}
+.ctl select,.ctl input[type=text]{width:100%;min-width:0;font-family:var(--mono);font-size:16px;padding:7px 10px;border:2px solid transparent;border-radius:12px;background:var(--paper);color:var(--ink)}
+.ctl select:focus,.ctl input[type=text]:focus{outline:none;border-color:var(--a)}
+.work ol{grid-template-columns:minmax(0,1fr)}
+/* formulas made of Bengali words are plain HTML: MathJax splits Bengali letters apart */
+.wf{font-size:18px;font-weight:500;text-align:center;margin:12px 0;line-height:1.5}
+.fr{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.4}
+.fr>span{padding:1px 8px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quiz{display:grid;gap:10px}
+.verdict{font-weight:600;border-radius:12px;padding:6px 12px;margin:0}
+.verdict.ok{background:var(--good-bg);color:var(--good)}
+.verdict.no{background:var(--bad-bg);color:var(--bad)}
+.step{cursor:pointer}
+.step:focus{outline:none}
+.step:focus-visible rect{stroke:var(--ink);stroke-width:3}
+</style>
+</head>
+<body data-chapter="ssc/physics/physical-quantities-and-measurement" data-chapter-title="ভৌত রাশি ও পরিমাপ" data-chapter-sub="এসএসসি পদার্থবিজ্ঞান, অধ্যায় ১">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/ssc/">এসএসসি</a><span class="sep">/</span><a href="/ssc/physics/">পদার্থবিজ্ঞান</a><span class="sep">/</span><b aria-current="page">১. ভৌত রাশি ও পরিমাপ</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এসএসসি পদার্থবিজ্ঞান, অধ্যায় ১</div>
+  <h1>ভৌত রাশি ও পরিমাপ<span class="en">Physical Quantities and Measurement</span></h1>
+  <p class="lead">একটা জিনিসের পুরুত্ব সাধারণ স্কেলে মাপলে পাও 12 mm। ভার্নিয়ার ক্যালিপার্সে 12.3 mm। স্ক্রু গজে 12.35 mm। জিনিসটা তো বদলায়নি, তাহলে তিন রকম উত্তর কেন? নিচের ল্যাবে <b style="color:var(--a)">স্কেলের একটা ঘর</b> বড় করে তার ভেতরে তাকাও: প্রতিটি ভালো যন্ত্র আরও একটা করে অঙ্ক দেখতে পায়।</p>
+
+  <div class="lab" id="zm">
+    <div class="lab-head"><b>এক জিনিস, তিন যন্ত্র</b><span class="tag">পুরুত্ব বদলাও, তারপর আরও সূক্ষ্ম যন্ত্র নাও</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="zmSvg" viewBox="0 0 420 330" role="img" aria-label="মিটার স্কেল, ভার্নিয়ার ক্যালিপার্স ও স্ক্রু গজের দাগ ধাপে ধাপে দশ গুণ বড় করে দেখানো"></svg></div>
+      <div class="controls">
+        <div class="ctl"><label for="zmX">আসল পুরুত্ব <output id="zmXo"></output></label><input type="range" id="zmX" min="0.8" max="19.5" step="0.001" value="12.346"></div>
+        <div class="btns" id="zmB"><button class="b" type="button" data-k="0">মিটার স্কেল</button><button class="b" type="button" data-k="1">+ ভার্নিয়ার</button><button class="b on" type="button" data-k="2">+ স্ক্রু গজ</button></div>
+        <dl class="readout" id="zmOut"></dl>
+      </div>
+    </div>
+    <div class="work"><h6>কী দেখলে</h6><ol id="zmWork"></ol></div>
+  </div>
+</header>
+
+<section class="chap" id="physics" data-title="পদার্থবিজ্ঞান কী নিয়ে" data-n="১.১">
+<div class="sec-head"><span class="num">১.১</span><h2>পদার্থবিজ্ঞান কী নিয়ে<span class="en">What physics is about</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>পাখা ঘোরে কেন, আকাশ নীল কেন, মোবাইলে কথা যায় কীভাবে? প্রকৃতির এমন সব ঘটনার পেছনের নিয়ম খোঁজে পদার্থবিজ্ঞান।</p>
+<div class="def"><b>পদার্থবিজ্ঞান:</b> বিজ্ঞানের যে শাখায় পদার্থ, শক্তি এবং এ দুইয়ের মধ্যে যে ক্রিয়া ঘটে, তা নিয়ে আলোচনা করা হয়।</div>
+<h3>পরিসর<span class="en">Scope</span></h3>
+<ul>
+  <li><b>চিরায়ত পদার্থবিজ্ঞান:</b> বলবিজ্ঞান, তাপ, শব্দ, আলো, বিদ্যুৎ ও চুম্বক।</li>
+  <li><b>আধুনিক পদার্থবিজ্ঞান:</b> আপেক্ষিকতা, কোয়ান্টাম তত্ত্ব, পরমাণু ও নিউক্লিয়াস, ইলেকট্রনিক্স।</li>
+  <li><b>অন্য বিষয়ের সাথে মিলে:</b> জীবপদার্থবিজ্ঞান, ভূপদার্থবিজ্ঞান, জ্যোতির্পদার্থবিজ্ঞান, রাসায়নিক পদার্থবিজ্ঞান।</li>
+</ul>
+<h3>পদার্থবিজ্ঞানের ক্রমবিকাশ<span class="en">How it grew</span></h3>
+<div class="tw"><table class="t"><tr><th>বিজ্ঞানী</th><th>কী করেছিলেন</th></tr>
+<tr><td>আর্কিমিডিস</td><td>তরলে ডোবা বস্তুর ওপর ঊর্ধ্বমুখী বলের নিয়ম</td></tr>
+<tr><td>ইবনে আল হাইথাম</td><td>পরীক্ষা করে আলো ও দৃষ্টির ব্যাখ্যা</td></tr>
+<tr><td>কোপার্নিকাস</td><td>সূর্যকেন্দ্রিক সৌরজগতের মডেল</td></tr>
+<tr><td>গ্যালিলিও</td><td>গণিত দিয়ে সূত্র লেখা এবং পরীক্ষা করে তা যাচাইয়ের ধারা</td></tr>
+<tr><td>নিউটন</td><td>গতির সূত্র ও মহাকর্ষ সূত্র</td></tr>
+<tr><td>ম্যাক্সওয়েল</td><td>বিদ্যুৎ ও চুম্বককে এক তত্ত্বে আনা; আলো একটি বিদ্যুৎচৌম্বকীয় তরঙ্গ</td></tr>
+<tr><td>আইনস্টাইন</td><td>আপেক্ষিকতার তত্ত্ব, \(E=mc^2\)</td></tr>
+<tr><td>সত্যেন্দ্রনাথ বসু</td><td>ঢাকা বিশ্ববিদ্যালয়ে কাজ করার সময় 1924 সালে দেওয়া কোয়ান্টাম সংখ্যায়ন; তাঁর নামেই "বোসন" কণা</td></tr></table></div>
+<div class="note"><b>মূল কথা:</b> বিজ্ঞানে কোনো ধারণা টেকে তখনই, যখন মেপে দেখা ফল তার সাথে মেলে। তাই পদার্থবিজ্ঞান শুরুই হয় পরিমাপ দিয়ে।</div>
+</section>
+
+<section class="chap" id="quantities" data-title="ভৌত রাশি" data-n="১.২">
+<div class="sec-head"><span class="num">১.২</span><h2>ভৌত রাশি<span class="en">Physical quantities</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>টেবিলের দৈর্ঘ্য মাপা যায়, তাই এটি রাশি। কিন্তু "মন খারাপ" মাপার কোনো একক নেই, তাই এটি ভৌত রাশি নয়।</p>
+<div class="def"><b>রাশি:</b> এই ভৌত জগতে যা কিছু পরিমাপ করা যায়, তাকে রাশি বলে।</div>
+<p>শুধু "টেবিলটা 2" বললে কিছু বোঝা যায় না। 2 মিটার, নাকি 2 হাত? তাই প্রতিটি পরিমাপে দুটি জিনিস লাগে:</p>
+<div class="wf">পরিমাপ = সংখ্যা × একক</div>
+<div class="def"><b>মৌলিক রাশি:</b> যেসব রাশি অন্য রাশির ওপর নির্ভর করে না, বরং অন্য রাশি এদের ওপর নির্ভর করে। এমন রাশি সাতটি।</div>
+<div class="def"><b>লব্ধ রাশি:</b> এক বা একাধিক মৌলিক রাশি থেকে যে রাশি পাওয়া যায়। যেমন বেগ = দূরত্ব ÷ সময়।</div>
+<p>মৌলিক রাশি অনেকটা বর্ণমালার মতো: অল্প কয়েকটি বর্ণ দিয়ে যেমন সব শব্দ লেখা যায়, তেমনি সাতটি রাশি দিয়ে বাকি সব রাশি লেখা যায়।</p>
+<div class="tw"><table class="t"><tr><th>মৌলিক রাশি</th><th>SI একক</th><th>এককের প্রতীক</th><th>মাত্রা</th></tr>
+<tr><td>দৈর্ঘ্য</td><td>মিটার</td><td>m</td><td>L</td></tr>
+<tr><td>ভর</td><td>কিলোগ্রাম</td><td>kg</td><td>M</td></tr>
+<tr><td>সময়</td><td>সেকেন্ড</td><td>s</td><td>T</td></tr>
+<tr><td>বিদ্যুৎ প্রবাহ</td><td>অ্যাম্পিয়ার</td><td>A</td><td>I</td></tr>
+<tr><td>তাপমাত্রা</td><td>কেলভিন</td><td>K</td><td>θ</td></tr>
+<tr><td>পদার্থের পরিমাণ</td><td>মোল</td><td>mol</td><td>N</td></tr>
+<tr><td>দীপন তীব্রতা</td><td>ক্যান্ডেলা</td><td>cd</td><td>J</td></tr></table></div>
+<h3>নিজে যাচাই করো: মৌলিক না লব্ধ?</h3>
+<div class="sort" id="sort"></div>
+<p class="small" id="sortScore"></p>
+</section>
+
+<section class="chap" id="si" data-title="একক ও উপসর্গ" data-n="১.৩">
+<div class="sec-head"><span class="num">১.৩</span><h2>SI একক ও উপসর্গ<span class="en">SI units and prefixes</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>একক:</b> যে আদর্শ পরিমাণের সাথে তুলনা করে কোনো রাশি মাপা হয়। সারা পৃথিবীতে যেন একই মাপ চলে, তাই 1960 সাল থেকে আছে আন্তর্জাতিক পদ্ধতি বা SI।</div>
+<p>আলো শূন্যস্থানে 1 সেকেন্ডের \(299\,792\,458\) ভাগের এক ভাগ সময়ে যতটুকু যায়, সেটাই 1 মিটার। 2019 সাল থেকে কিলোগ্রামসহ সব মৌলিক এককই এমন প্রাকৃতিক ধ্রুবক দিয়ে সংজ্ঞায়িত, কোনো ধাতব টুকরা দিয়ে নয়।</p>
+<h3>উপসর্গ<span class="en">Prefixes</span></h3>
+<p>ঢাকা থেকে চট্টগ্রামের দূরত্ব মিটারে লিখলে সংখ্যা অনেক বড়, আর চুলের ব্যাস মিটারে লিখলে অনেক ছোট। তাই এককের আগে উপসর্গ বসাই।</p>
+<div class="tw"><table class="t c"><tr><th>উপসর্গ</th><th>প্রতীক</th><th>গুণক</th><th>উপসর্গ</th><th>প্রতীক</th><th>গুণক</th></tr>
+<tr><td>টেরা</td><td>T</td><td>\(10^{12}\)</td><td>ডেসি</td><td>d</td><td>\(10^{-1}\)</td></tr>
+<tr><td>গিগা</td><td>G</td><td>\(10^{9}\)</td><td>সেন্টি</td><td>c</td><td>\(10^{-2}\)</td></tr>
+<tr><td>মেগা</td><td>M</td><td>\(10^{6}\)</td><td>মিলি</td><td>m</td><td>\(10^{-3}\)</td></tr>
+<tr><td>কিলো</td><td>k</td><td>\(10^{3}\)</td><td>মাইক্রো</td><td>μ</td><td>\(10^{-6}\)</td></tr>
+<tr><td>হেক্টো</td><td>h</td><td>\(10^{2}\)</td><td>ন্যানো</td><td>n</td><td>\(10^{-9}\)</td></tr>
+<tr><td>ডেকা</td><td>da</td><td>\(10^{1}\)</td><td>পিকো</td><td>p</td><td>\(10^{-12}\)</td></tr></table></div>
+
+<div class="lab" id="st">
+  <div class="lab-head"><b>একক রূপান্তরের সিঁড়ি</b><span class="tag">যে ধাপে যেতে চাও সেটায় চাপো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="stSvg" viewBox="0 0 420 260" role="img" aria-label="কিলো থেকে মিলি পর্যন্ত সাত ধাপের সিঁড়ি; তীর দেখায় কোন ধাপ থেকে কোন ধাপে যাচ্ছ"></svg></div>
+    <div class="controls">
+      <div class="btns" id="stK"><button class="b on" type="button" data-k="m|1">দৈর্ঘ্য</button><button class="b" type="button" data-k="g|1">ভর</button><button class="b" type="button" data-k="m|2">ক্ষেত্রফল</button><button class="b" type="button" data-k="m|3">আয়তন</button></div>
+      <div class="ctl"><label for="stV">মান লেখো</label><input type="text" id="stV" inputmode="decimal" autocomplete="off" value="2.5"></div>
+      <div class="ctl"><label for="stF">কোন একক থেকে</label><select id="stF"></select></div>
+      <div class="ctl"><label for="stT">কোন এককে</label><select id="stT"></select></div>
+      <dl class="readout" id="stOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হলো</h6><ol id="stWork"></ol></div>
+</div>
+<div class="note"><b>সাবধান, বর্গ আর ঘন!</b> \(1\ \text{m}=100\ \text{cm}\), কিন্তু \(1\ \text{m}^2=100\times100=10^4\ \text{cm}^2\) এবং \(1\ \text{m}^3=10^6\ \text{cm}^3\)। ওপরের ল্যাবে "ক্ষেত্রফল" চেপে দেখো, প্রতি ধাপে গুণ 10 নয়, 100।</div>
+
+<h3>বৈজ্ঞানিক রূপে সংখ্যা লেখা<span class="en">Scientific notation</span></h3>
+<p>খুব বড় বা ছোট সংখ্যা লেখা হয় \(a\times10^n\) আকারে, যেখানে \(1\le a&lt;10\)। যেমন পৃথিবী থেকে সূর্যের দূরত্ব প্রায় \(150\,000\,000\ \text{km}=1.5\times10^{8}\ \text{km}=1.5\times10^{11}\ \text{m}\)।</p>
+<h3>লেখার নিয়ম</h3>
+<ul>
+  <li>সংখ্যা আর এককের মাঝে ফাঁকা থাকবে: 5 kg, 5kg নয়।</li>
+  <li>এককের প্রতীকে বহুবচন নেই: 10 kg, 10 kgs নয়।</li>
+  <li>বিজ্ঞানীর নামে একক হলে প্রতীক বড় হাতের: N, J, W, Pa।</li>
+  <li>পরপর দুটি উপসর্গ বসে না: \(10^{-9}\) m = 1 nm, "1 mμm" নয়।</li>
+</ul>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি বাসের বেগ 90 km h⁻¹। বেগটি m s⁻¹ এককে কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>km কে m, আর h কে s বানাও। 1 h = 60 × 60 = 3600 s।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(90\ \text{km h}^{-1}=\dfrac{90\times1000\ \text{m}}{3600\ \text{s}}\)</li><li>\(=25\ \text{m s}^{-1}\)</li></ol></div>
+<span class="ans">25 m s⁻¹</span></div></details>
+<details class="ex"><summary><span class="q">পানির ঘনত্ব 1 g cm⁻³। SI এককে কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>\(1\ \text{g}=10^{-3}\ \text{kg}\) আর \(1\ \text{cm}^3=10^{-6}\ \text{m}^3\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(1\ \text{g cm}^{-3}=\dfrac{10^{-3}\ \text{kg}}{10^{-6}\ \text{m}^3}\)</li><li>\(=10^{3}\ \text{kg m}^{-3}\)</li></ol></div>
+<span class="ans">1000 kg m⁻³</span></div></details>
+<details class="ex"><summary><span class="q">আধা লিটারের একটি পানির বোতলের আয়তন কত m³?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(1\ \text{L}=1\ \text{dm}^3=(10^{-1}\ \text{m})^3=10^{-3}\ \text{m}^3\)</li><li>\(0.5\ \text{L}=0.5\times10^{-3}=5\times10^{-4}\ \text{m}^3\)</li></ol></div>
+<span class="ans">5 × 10⁻⁴ m³</span></div></details>
+</section>
+
+<section class="chap" id="dimensions" data-title="মাত্রা" data-n="১.৪">
+<div class="sec-head"><span class="num">১.৪</span><h2>মাত্রা<span class="en">Dimensions</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>রান্নার রেসিপিতে লেখা থাকে কোন উপকরণ কতটুকু। মাত্রাও তেমন রেসিপি: একটি রাশি বানাতে কোন মৌলিক রাশি কতবার লেগেছে।</p>
+<div class="def"><b>মাত্রা:</b> কোনো রাশিতে মৌলিক রাশিগুলো কোন ঘাতে (power) আছে, তাকে ওই রাশির মাত্রা বলে। মাত্রা লেখা হয় তৃতীয় বন্ধনীতে: বেগের মাত্রা \([\text{LT}^{-1}]\)।</div>
+<p>ভর (M), দৈর্ঘ্য (L) ও সময় (T) এর ব্লক বাড়িয়ে-কমিয়ে দেখো কোন রাশি তৈরি হয়। রেখার ওপরে গুণ, নিচে ভাগ।</p>
+<div class="lab" id="dm">
+  <div class="lab-head"><b>মাত্রার ব্লক দিয়ে রাশি বানাও</b><span class="tag">ঘাত বদলাও, রাশির নাম দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="dmSvg" viewBox="0 0 420 230" role="img" aria-label="লব ও হরে M, L, T ব্লক সাজিয়ে মাত্রা"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="dmM">M এর ঘাত <output id="dmMo"></output></label><input type="range" id="dmM" min="-1" max="2" step="1" value="1"></div>
+      <div class="ctl"><label for="dmL">L এর ঘাত <output id="dmLo"></output></label><input type="range" id="dmL" min="-3" max="3" step="1" value="1"></div>
+      <div class="ctl"><label for="dmT">T এর ঘাত <output id="dmTo"></output></label><input type="range" id="dmT" min="-3" max="2" step="1" value="-2"></div>
+      <div class="btns" id="dmB"><button class="b" type="button" data-d="0,1,-1">বেগ</button><button class="b" type="button" data-d="0,1,-2">ত্বরণ</button><button class="b" type="button" data-d="1,1,-2">বল</button><button class="b" type="button" data-d="1,2,-2">কাজ</button><button class="b" type="button" data-d="1,-1,-2">চাপ</button></div>
+      <dl class="readout" id="dmOut"></dl>
+    </div>
+  </div>
+</div>
+<h3>মাত্রা বের করার নিয়ম</h3>
+<ol class="method">
+  <li><span>রাশিটির সূত্র লেখো: বল = ভর × ত্বরণ।</span></li>
+  <li><span>প্রতিটি রাশির মাত্রা বসাও: \([\text{M}]\times[\text{LT}^{-2}]\)।</span></li>
+  <li><span>একই অক্ষরের ঘাত যোগ করো: \([\text{MLT}^{-2}]\)।</span></li>
+</ol>
+<div class="note"><b>কাজে লাগে কোথায়?</b> যোগ, বিয়োগ আর সমান চিহ্নের দুই পাশে একই মাত্রা থাকতেই হবে। 5 kg এর সাথে 3 m যোগ হয় না! তাই মাত্রা মিলিয়ে সূত্রের ভুল ধরা যায়। তবে মাত্রা মিললেই সূত্র পুরো সঠিক, তা নয়: \(\frac{1}{2}\) এর মতো সংখ্যার মাত্রা নেই, তাই সংখ্যার ভুল মাত্রা দিয়ে ধরা পড়ে না।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">চাপের মাত্রা ও SI একক বের করো।</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>চাপ = বল ÷ ক্ষেত্রফল</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\([P]=\dfrac{[\text{MLT}^{-2}]}{[\text{L}^2]}=[\text{ML}^{-1}\text{T}^{-2}]\)</li><li>একক: \(\text{kg m}^{-1}\text{s}^{-2}\), যার নাম প্যাসকেল (Pa)</li></ol></div>
+<span class="ans">[ML⁻¹T⁻²], Pa</span></div></details>
+<details class="ex"><summary><span class="q">\(s=ut+\frac{1}{2}at^2\) সমীকরণটির মাত্রা ঠিক আছে কি না দেখাও।</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>বাঁ পাশ: \([s]=[\text{L}]\)</li><li>\([ut]=[\text{LT}^{-1}][\text{T}]=[\text{L}]\)</li><li>\([\tfrac12at^2]=[\text{LT}^{-2}][\text{T}^2]=[\text{L}]\)</li><li>প্রতিটি পদের মাত্রা L, তাই মাত্রা ঠিক আছে।</li></ol></div>
+<span class="ans">মাত্রা ঠিক আছে</span></div></details>
+</section>
+
+<section class="chap" id="tools" data-title="স্কেল, ব্যালান্স ও ঘড়ি" data-n="১.৫">
+<div class="sec-head"><span class="num">১.৫</span><h2>স্কেল, ব্যালান্স ও থামা ঘড়ি<span class="en">Ruler, balance and stopwatch</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>লঘিষ্ঠ গণন (ন্যূনাঙ্ক):</b> একটি যন্ত্র দিয়ে সবচেয়ে ছোট যে মাপ সঠিকভাবে নেওয়া যায়। লঘিষ্ঠ গণন যত ছোট, যন্ত্র তত সূক্ষ্ম।</div>
+<div class="tw"><table class="t"><tr><th>যন্ত্র</th><th>কী মাপে</th><th>সাধারণ লঘিষ্ঠ গণন</th></tr>
+<tr><td>মিটার স্কেল</td><td>বই, টেবিল, খাতার দৈর্ঘ্য</td><td>1 mm</td></tr>
+<tr><td>ভার্নিয়ার ক্যালিপার্স</td><td>দণ্ডের ব্যাস, নলের ভেতরের ব্যাস, গভীরতা</td><td>0.1 mm বা 0.05 mm</td></tr>
+<tr><td>স্ক্রু গজ</td><td>তারের ব্যাস, পাতের পুরুত্ব</td><td>0.01 mm</td></tr>
+<tr><td>তুলা যন্ত্র (ব্যালান্স)</td><td>ভর</td><td>যন্ত্রভেদে, যেমন 0.1 g বা 0.01 g</td></tr>
+<tr><td>থামা ঘড়ি (স্টপওয়াচ)</td><td>দুটি মুহূর্তের মাঝের সময়</td><td>ডিজিটালে 0.01 s</td></tr></table></div>
+<ul>
+  <li><b>স্কেল:</b> চোখ দাগের ঠিক সোজা ওপরে রাখো। কাত হয়ে দেখলে দাগ সরে গেছে মনে হয় (লম্বন ত্রুটি)। স্কেলের মাথা ক্ষয়ে গেলে 1 cm দাগ থেকে শুরু করে শেষে 1 cm বাদ দাও।</li>
+  <li><b>ব্যালান্স:</b> মাপার আগে খালি পাল্লায় পাঠ শূন্য কি না দেখো।</li>
+  <li><b>থামা ঘড়ি:</b> ঘড়ি 0.01 s দেখালেও আঙুল চাপতে মানুষের প্রায় 0.2 s দেরি হয়। তাই একটি দোলনের বদলে 20টি দোলনের সময় মেপে 20 দিয়ে ভাগ করো।</li>
+</ul>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি বইয়ের 300 পৃষ্ঠার মোট পুরুত্ব স্কেলে মেপে পাওয়া গেল 1.5 cm। একটি পাতার পুরুত্ব কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>এক পাতায় দুই পৃষ্ঠা। অনেকগুলো একসাথে মেপে ভাগ করলে স্কেল দিয়েও ছোট মাপ পাওয়া যায়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>পাতার সংখ্যা \(=300\div2=150\)</li><li>এক পাতার পুরুত্ব \(=\dfrac{15\ \text{mm}}{150}=0.1\ \text{mm}\)</li></ol></div>
+<span class="ans">0.1 mm</span></div></details>
+<details class="ex"><summary><span class="q">একটি দোলকের 20টি দোলনে সময় লাগে 36 s। দোলনকাল কত? সময় মাপায় 0.2 s ভুল হলে দোলনকালে কত ভুল হবে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>দোলনকাল \(=\dfrac{36}{20}=1.8\ \text{s}\)</li><li>ভুলও ভাগ হয়ে যায়: \(\dfrac{0.2}{20}=0.01\ \text{s}\)</li></ol></div>
+<span class="ans">1.8 s, ভুল মাত্র 0.01 s</span></div></details>
+</section>
+
+<section class="chap" id="vernier" data-title="ভার্নিয়ার ক্যালিপার্স" data-n="১.৬">
+<div class="sec-head"><span class="num">১.৬</span><h2>ভার্নিয়ার ক্যালিপার্স<span class="en">Vernier calipers</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রধান স্কেলের পাশে একটা ছোট স্কেল সরে, নাম <b>ভার্নিয়ার স্কেল</b>। এর 10 ভাগ প্রধান স্কেলের 9 ভাগের (9 mm) সমান। তাই ভার্নিয়ারের এক ভাগ 0.9 mm, প্রধান স্কেলের এক ভাগের চেয়ে 0.1 mm ছোট। এই ছোট্ট পার্থক্যটাই যন্ত্রের শক্তি।</p>
+<div class="def"><b>ভার্নিয়ার ধ্রুবক (VC):</b> প্রধান স্কেলের ক্ষুদ্রতম এক ভাগের চেয়ে ভার্নিয়ার স্কেলের এক ভাগ যতটুকু ছোট, তাকে ভার্নিয়ার ধ্রুবক বলে।</div>
+<div class="eq">\[\text{VC}=\frac{s}{n},\qquad L=M+V\times\text{VC}\]</div>
+<p>এখানে \(s\) = প্রধান স্কেলের ক্ষুদ্রতম ভাগ, \(n\) = ভার্নিয়ারের ভাগসংখ্যা, \(M\) = প্রধান স্কেল পাঠ, \(V\) = ভার্নিয়ারের যে দাগ মিলেছে তার নম্বর, \(L\) = দৈর্ঘ্য।</p>
+<ol class="method">
+  <li><span><b>M পড়ো:</b> ভার্নিয়ারের শূন্য দাগ প্রধান স্কেলের কোন দাগ পেরিয়েছে?</span></li>
+  <li><span><b>V খোঁজো:</b> ভার্নিয়ারের কোন দাগ প্রধান স্কেলের কোনো দাগের সাথে একই সরলরেখায়?</span></li>
+  <li><span><b>হিসাব:</b> \(L=M+V\times\text{VC}\)।</span></li>
+</ol>
+<div class="lab" id="vc">
+  <div class="lab-head"><b>ভার্নিয়ার পড়া শেখো</b><span class="tag">আগে স্লাইডার নেড়ে দেখো, তারপর নিজে পাঠ নাও</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="vcSvg" viewBox="0 0 420 330" role="img" aria-label="ভার্নিয়ার ক্যালিপার্স: ওপরে পুরো যন্ত্র, নিচে বড় করে দেখানো দুই স্কেল"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="vcL">বস্তুর দৈর্ঘ্য <output id="vcLo"></output></label><input type="range" id="vcL" min="0.5" max="4.5" step="0.01" value="2.34"></div>
+      <div class="ctl"><label for="vcZ">শূন্য ত্রুটি <output id="vcZo"></output></label><input type="range" id="vcZ" min="-4" max="4" step="1" value="0"></div>
+      <div class="btns"><button class="b" type="button" id="vcNew">নতুন বস্তু, নিজে মাপব</button><button class="b" type="button" id="vcShow" hidden>উত্তর দেখাও</button></div>
+      <div class="quiz" id="vcQuiz" hidden>
+        <div class="two"><div class="ctl"><label for="vcM">M (cm)</label><input type="text" id="vcM" inputmode="decimal" autocomplete="off"></div><div class="ctl"><label for="vcV">V (দাগ)</label><input type="text" id="vcV" inputmode="numeric" autocomplete="off"></div></div>
+        <div class="btns"><button class="b on" type="button" id="vcCheck">মিলিয়ে দেখো</button></div>
+        <p class="verdict" id="vcMsg" role="status" hidden></p>
+      </div>
+      <dl class="readout" id="vcOut"></dl>
+    </div>
+  </div>
+  <div class="work" id="vcW"><h6>কীভাবে পাঠ নেওয়া হলো</h6><ol id="vcWork"></ol></div>
+</div>
+<h3>যান্ত্রিক ত্রুটি বা শূন্য ত্রুটি<span class="en">Zero error</span></h3>
+<p>দুই চোয়াল লাগালে দুই স্কেলের শূন্য মিলে যাওয়ার কথা। না মিললে সেটাই শূন্য ত্রুটি। যে ঘড়ি 5 মিনিট এগিয়ে আছে, তা থেকে 5 মিনিট বাদ দিলে যেমন ঠিক সময় পাও, এখানেও তাই:</p>
+<div class="wf">সঠিক পাঠ = যন্ত্রের পাঠ − (চিহ্নসহ শূন্য ত্রুটি)</div>
+<ul>
+  <li>ভার্নিয়ারের শূন্য <b>ডানে</b> থাকলে ত্রুটি <b>ধনাত্মক</b>: যন্ত্র বেশি দেখায়, তাই বাদ দাও।</li>
+  <li>ভার্নিয়ারের শূন্য <b>বাঁয়ে</b> থাকলে ত্রুটি <b>ঋণাত্মক</b>: যন্ত্র কম দেখায়, তাই যোগ হয়ে যায়।</li>
+</ul>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি ক্যালিপার্সের প্রধান স্কেলের ক্ষুদ্রতম ভাগ 1 mm এবং ভার্নিয়ারে 20 ভাগ, যা প্রধান স্কেলের 19 ভাগের সমান। ভার্নিয়ার ধ্রুবক কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\text{VC}=\dfrac{s}{n}=\dfrac{1\ \text{mm}}{20}\)</li><li>\(=0.05\ \text{mm}=0.005\ \text{cm}\)</li></ol></div>
+<span class="ans">0.05 mm</span></div></details>
+<details class="ex"><summary><span class="q">ভার্নিয়ার ধ্রুবক 0.01 cm। একটি দণ্ড মাপার সময় প্রধান স্কেল পাঠ 3.2 cm এবং ভার্নিয়ারের 7 নম্বর দাগ মিলল। দণ্ডের দৈর্ঘ্য কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(L=M+V\times\text{VC}=3.2+7\times0.01\)</li><li>\(=3.27\ \text{cm}\)</li></ol></div>
+<span class="ans">3.27 cm</span></div></details>
+<details class="ex"><summary><span class="q">একটি ক্যালিপার্সের শূন্য ত্রুটি −0.02 cm। এতে একটি মার্বেলের ব্যাসের পাঠ 1.56 cm। সঠিক ব্যাস কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>সঠিক পাঠ \(=1.56-(-0.02)\)</li><li>\(=1.58\ \text{cm}\)</li></ol></div>
+<span class="ans">1.58 cm</span></div></details>
+</section>
+
+<section class="chap" id="screw" data-title="স্ক্রু গজ" data-n="১.৭">
+<div class="sec-head"><span class="num">১.৭</span><h2>স্ক্রু গজ<span class="en">Screw gauge</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বোতলের ছিপি এক পাক ঘোরালে সামান্যই এগোয়। স্ক্রু গজে এই কৌশলটাই কাজে লাগে: এক পুরো পাকে স্ক্রু এগোয় মাত্র 1 mm (বা 0.5 mm), আর সেই পাককে 100 (বা 50) ভাগ করা থাকে। এক ভাগ ঘোরালে স্ক্রু সরে 0.01 mm!</p>
+<div class="def"><b>পিচ:</b> বৃত্তাকার স্কেল এক পাক ঘোরালে স্ক্রু রৈখিক স্কেল বরাবর যতটুকু সরে।</div>
+<div class="def"><b>লঘিষ্ঠ গণন (LC):</b> বৃত্তাকার স্কেলের মাত্র এক ভাগ ঘোরালে স্ক্রু যতটুকু সরে।</div>
+<div class="wf">LC = <span class="fr"><span>পিচ</span><span>বৃত্তাকার স্কেলের ভাগসংখ্যা</span></span></div>
+<div class="eq">\[d=L+C\times\text{LC}\]</div>
+<p>\(d\) = তারের ব্যাস বা পাতের পুরুত্ব, \(L\) = রৈখিক স্কেল পাঠ, \(C\) = বৃত্তাকার স্কেলের যে দাগ রৈখিক স্কেলের রেখায় মিলেছে তার নম্বর।</p>
+<div class="lab" id="sg">
+  <div class="lab-head"><b>স্ক্রু গজ পড়া শেখো</b><span class="tag">ব্যাস বদলালে বৃত্তাকার স্কেল ঘোরে</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="sgSvg" viewBox="0 0 420 300" role="img" aria-label="স্ক্রু গজ: ওপরে পুরো যন্ত্র ও তার, নিচে রৈখিক ও বৃত্তাকার স্কেল বড় করে"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="sgD">তারের ব্যাস <output id="sgDo"></output></label><input type="range" id="sgD" min="0.3" max="4.8" step="0.01" value="2.37"></div>
+      <div class="ctl"><label for="sgZ">শূন্য ত্রুটি <output id="sgZo"></output></label><input type="range" id="sgZ" min="-5" max="5" step="1" value="0"></div>
+      <div class="btns"><button class="b on" type="button" id="sgP1">পিচ 1 mm, 100 ভাগ</button><button class="b" type="button" id="sgP05">পিচ 0.5 mm, 50 ভাগ</button></div>
+      <div class="btns"><button class="b" type="button" id="sgNew">নতুন তার, নিজে মাপব</button><button class="b" type="button" id="sgShow" hidden>উত্তর দেখাও</button></div>
+      <div class="quiz" id="sgQuiz" hidden>
+        <div class="two"><div class="ctl"><label for="sgL">L (mm)</label><input type="text" id="sgL" inputmode="decimal" autocomplete="off"></div><div class="ctl"><label for="sgC">C (দাগ)</label><input type="text" id="sgC" inputmode="numeric" autocomplete="off"></div></div>
+        <div class="btns"><button class="b on" type="button" id="sgCheck">মিলিয়ে দেখো</button></div>
+        <p class="verdict" id="sgMsg" role="status" hidden></p>
+      </div>
+      <dl class="readout" id="sgOut"></dl>
+    </div>
+  </div>
+  <div class="work" id="sgW"><h6>কীভাবে পাঠ নেওয়া হলো</h6><ol id="sgWork"></ol></div>
+</div>
+<div class="note"><b>ব্যবহারের সময়:</b> তার চেপে ধরতে মূল স্ক্রু নয়, শেষ মাথার র‍্যাচেট ঘোরাও। টিক টিক শব্দ হলে থামো, নইলে বেশি চাপে তার চ্যাপ্টা হয়ে যাবে।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি স্ক্রু গজের পিচ 0.5 mm এবং বৃত্তাকার স্কেলে 50 ভাগ। লঘিষ্ঠ গণন কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\text{LC}=\dfrac{0.5\ \text{mm}}{50}=0.01\ \text{mm}\)</li></ol></div>
+<span class="ans">0.01 mm</span></div></details>
+<details class="ex"><summary><span class="q">লঘিষ্ঠ গণন 0.01 mm এমন একটি স্ক্রু গজে রৈখিক স্কেল পাঠ 3 mm ও বৃত্তাকার স্কেল পাঠ 42। শূন্য ত্রুটি +0.04 mm হলে পাতটির সঠিক পুরুত্ব কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>যন্ত্রের পাঠ \(=3+42\times0.01=3.42\ \text{mm}\)</li><li>সঠিক পুরুত্ব \(=3.42-(+0.04)=3.38\ \text{mm}\)</li></ol></div>
+<span class="ans">3.38 mm</span></div></details>
+</section>
+
+<section class="chap" id="errors" data-title="ত্রুটি ও নির্ভুলতা" data-n="১.৮">
+<div class="sec-head"><span class="num">১.৮</span><h2>পরিমাপের ত্রুটি ও নির্ভুলতা<span class="en">Errors and accuracy</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কোনো মাপই শতভাগ নিখুঁত নয়। স্কেলে 10 cm পেলে আসল মান হয়তো 9.95 cm থেকে 10.05 cm এর মধ্যে কোথাও। তাই লেখা হয় \((10.0\pm0.05)\ \text{cm}\)।</p>
+<ul>
+  <li><b>যন্ত্রের ত্রুটি:</b> শূন্য ত্রুটি, ক্ষয়ে যাওয়া স্কেল।</li>
+  <li><b>ব্যক্তিগত ত্রুটি:</b> কাত হয়ে দাগ দেখা, ঘড়ি দেরিতে থামানো।</li>
+  <li><b>এলোমেলো ত্রুটি:</b> একই জিনিস বারবার মাপলে সামান্য কম-বেশি আসা। কয়েকবার মেপে গড় নিলে এটি কমে।</li>
+</ul>
+<div class="def"><b>চূড়ান্ত ত্রুটি:</b> মাপা মান আসল মান থেকে সর্বোচ্চ যতটা আলাদা হতে পারে (ওপরে ±0.05 cm)। একাদশ শ্রেণিতে এর নাম পাবে পরম ত্রুটি।</div>
+<div class="def"><b>আপেক্ষিক ত্রুটি:</b> চূড়ান্ত ত্রুটি মাপা মানের কত অংশ। শতকরায় লিখলে শতকরা ত্রুটি।</div>
+<div class="wf">আপেক্ষিক ত্রুটি = <span class="fr"><span>চূড়ান্ত ত্রুটি</span><span>মাপা মান</span></span></div>
+<div class="wf">শতকরা ত্রুটি = আপেক্ষিক ত্রুটি × 100%</div>
+<p>1 mm ভুল একটা মোবাইলের পুরুত্বে অনেক, কিন্তু ফুটবল মাঠের দৈর্ঘ্যে কিছুই না। এই তফাতটাই ধরে আপেক্ষিক ত্রুটি।</p>
+<p>এক বাহুতে ছোট ভুল হলে ক্ষেত্রফল আর আয়তনে সেটা কতটা বাড়ে?</p>
+<div class="lab" id="er">
+  <div class="lab-head"><b>ভুল কীভাবে বাড়ে</b><span class="tag">সবুজ সবচেয়ে ছোট, নীল মাপা, গোলাপি সবচেয়ে বড়</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="erSvg" viewBox="0 0 420 270" role="img" aria-label="মাপা বাহু এবং ত্রুটির জন্য সবচেয়ে ছোট ও সবচেয়ে বড় সম্ভাব্য আকার"></svg></div>
+    <div class="controls">
+      <div class="btns" id="erK"><button class="b" type="button" data-p="1">দৈর্ঘ্য</button><button class="b on" type="button" data-p="2">বর্গক্ষেত্র</button><button class="b" type="button" data-p="3">ঘনক</button></div>
+      <div class="ctl"><label for="erA">মাপা বাহু a <output id="erAo"></output></label><input type="range" id="erA" min="2" max="20" step="0.5" value="10"></div>
+      <div class="ctl"><label for="erD">চূড়ান্ত ত্রুটি ±Δa <output id="erDo"></output></label><input type="range" id="erD" min="0" max="1" step="0.05" value="0.5"></div>
+      <dl class="readout" id="erOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>হিসাব</h6><ol id="erWork"></ol></div>
+</div>
+<div class="note"><b>সহজ নিয়ম:</b> ত্রুটি ছোট হলে বর্গে শতকরা ত্রুটি প্রায় 2 গুণ, ঘনকে প্রায় 3 গুণ হয়। দুটি রাশি গুণ বা ভাগ করলে তাদের শতকরা ত্রুটি যোগ হয়।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">একটি পেনসিলের দৈর্ঘ্য (12.0 ± 0.05) cm। শতকরা ত্রুটি কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>আপেক্ষিক ত্রুটি \(=\dfrac{0.05}{12.0}=0.0042\)</li><li>শতকরা ত্রুটি \(=0.0042\times100\%=0.42\%\)</li></ol></div>
+<span class="ans">0.42%</span></div></details>
+<details class="ex"><summary><span class="q">একটি ঘনকের এক বাহু (10 ± 0.5) cm। আয়তন, চূড়ান্ত ত্রুটি ও শতকরা ত্রুটি বের করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>সবচেয়ে বড় আয়তন বের করে মাপা আয়তন থেকে তফাত নাও।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>মাপা আয়তন \(=10^3=1000\ \text{cm}^3\)</li><li>সবচেয়ে বড় আয়তন \(=10.5^3=1157.6\ \text{cm}^3\)</li><li>চূড়ান্ত ত্রুটি \(=1157.6-1000=157.6\ \text{cm}^3\)</li><li>শতকরা ত্রুটি \(=\dfrac{157.6}{1000}\times100\%=15.8\%\) (সহজ নিয়মে \(3\times5\%=15\%\))</li></ol></div>
+<span class="ans">1000 cm³, 157.6 cm³, 15.8%</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো, যেমন ভার্নিয়ার" aria-label="সূত্র খোঁজো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">পরিমাপ</div><div class="eq">সংখ্যা × একক</div><div class="fw">একক ছাড়া মাপের অর্থ নেই।</div></div>
+<div class="fitem"><div class="fn">বেগের একক রূপান্তর</div><div class="eq">\(1\ \text{km h}^{-1}=\dfrac{1000}{3600}\ \text{m s}^{-1}\)</div><div class="fw">km h⁻¹ থেকে m s⁻¹ পেতে 3.6 দিয়ে ভাগ।</div></div>
+<div class="fitem"><div class="fn">ক্ষেত্রফল ও আয়তনের একক</div><div class="eq">\(1\ \text{cm}^2=10^{-4}\ \text{m}^2,\ 1\ \text{cm}^3=10^{-6}\ \text{m}^3\)</div><div class="fw">উপসর্গসহ পুরো এককের ঘাত হয়।</div></div>
+<div class="fitem"><div class="fn">লিটার</div><div class="eq">\(1\ \text{L}=1\ \text{dm}^3=10^{-3}\ \text{m}^3\)</div><div class="fw">1 mL = 1 cm³।</div></div>
+<div class="fitem"><div class="fn">বলের মাত্রা</div><div class="eq">\([F]=[\text{MLT}^{-2}]\)</div><div class="fw">বল = ভর × ত্বরণ, একক N।</div></div>
+<div class="fitem"><div class="fn">কাজ ও শক্তির মাত্রা</div><div class="eq">\([W]=[\text{ML}^2\text{T}^{-2}]\)</div><div class="fw">কাজ = বল × সরণ, একক J।</div></div>
+<div class="fitem"><div class="fn">ভার্নিয়ার ধ্রুবক</div><div class="eq">\(\text{VC}=\dfrac{s}{n}\)</div><div class="fw">s = প্রধান স্কেলের ক্ষুদ্রতম ভাগ, n = ভার্নিয়ারের ভাগসংখ্যা।</div></div>
+<div class="fitem"><div class="fn">ভার্নিয়ার পাঠ</div><div class="eq">\(L=M+V\times\text{VC}\)</div><div class="fw">M = প্রধান স্কেল পাঠ, V = মিলে যাওয়া দাগ।</div></div>
+<div class="fitem"><div class="fn">স্ক্রু গজের লঘিষ্ঠ গণন</div><div class="eq">LC = <span class="fr"><span>পিচ</span><span>ভাগসংখ্যা</span></span></div><div class="fw">সাধারণত 0.01 mm।</div></div>
+<div class="fitem"><div class="fn">স্ক্রু গজের পাঠ</div><div class="eq">\(d=L+C\times\text{LC}\)</div><div class="fw">L = রৈখিক পাঠ, C = বৃত্তাকার পাঠ।</div></div>
+<div class="fitem"><div class="fn">শূন্য ত্রুটির সংশোধন</div><div class="eq">সঠিক পাঠ = যন্ত্রের পাঠ − (± <i>e</i>)</div><div class="fw">চিহ্নসহ শূন্য ত্রুটি বিয়োগ।</div></div>
+<div class="fitem"><div class="fn">আপেক্ষিক ও শতকরা ত্রুটি</div><div class="eq">\(\dfrac{\Delta x}{x},\quad\dfrac{\Delta x}{x}\times100\%\)</div><div class="fw">আপেক্ষিক ত্রুটির একক নেই।</div></div>
+<div class="fitem"><div class="fn">গুণফলের ত্রুটি (ছোট ত্রুটিতে)</div><div class="eq">\(A=lw:\ \dfrac{\Delta A}{A}\approx\dfrac{\Delta l}{l}+\dfrac{\Delta w}{w}\)</div><div class="fw">বর্গে 2 গুণ, ঘনকে 3 গুণ।</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions (board-style)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রশ্নগুলো বোর্ডের ধাঁচে এই পাতার জন্য লেখা। আগে খাতায় নিজে চেষ্টা করো, তারপর সমাধান খোলো।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> মিতু একটি নিরেট ধাতব সিলিন্ডার মাপল। তার ভার্নিয়ার ক্যালিপার্সের প্রধান স্কেলের ক্ষুদ্রতম ভাগ 1 mm এবং ভার্নিয়ার স্কেলে 10 ভাগ, শূন্য ত্রুটি নেই। ব্যাস মাপার সময় প্রধান স্কেল পাঠ 2.4 cm ও ভার্নিয়ার পাঠ 5; উচ্চতা মাপার সময় প্রধান স্কেল পাঠ 7.9 cm ও ভার্নিয়ার পাঠ 8। সিলিন্ডারটির ভর 101.6 g। অ্যালুমিনিয়ামের ঘনত্ব 2700 kg m⁻³ এবং লোহার 7800 kg m⁻³।<br>(ক) ভার্নিয়ার ধ্রুবক কী? (খ) ঘনত্ব লব্ধ রাশি কেন? (গ) সিলিন্ডারটির আয়তন বের করো। (ঘ) সিলিন্ডারটি অ্যালুমিনিয়াম, নাকি লোহার তৈরি? গাণিতিকভাবে বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>প্রধান স্কেলের ক্ষুদ্রতম এক ভাগের চেয়ে ভার্নিয়ার স্কেলের এক ভাগ যতটুকু ছোট, তাকে ভার্নিয়ার ধ্রুবক বলে।</div></div>
+<div class="row"><b>(খ)</b><div>ঘনত্ব = ভর ÷ আয়তন। আয়তন আসে দৈর্ঘ্য থেকে। অর্থাৎ ঘনত্ব দুটি মৌলিক রাশি ভর ও দৈর্ঘ্যের ওপর নির্ভর করে, তাই এটি লব্ধ রাশি।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(\text{VC}=\dfrac{1\ \text{mm}}{10}=0.1\ \text{mm}=0.01\ \text{cm}\)</li><li>ব্যাস \(d=2.4+5\times0.01=2.45\ \text{cm}\)</li><li>উচ্চতা \(h=7.9+8\times0.01=7.98\ \text{cm}\)</li><li>আয়তন \(=\dfrac{\pi d^2h}{4}=\dfrac{3.1416\times(2.45)^2\times7.98}{4}=37.62\ \text{cm}^3\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>ঘনত্ব \(=\dfrac{101.6\ \text{g}}{37.62\ \text{cm}^3}=2.70\ \text{g cm}^{-3}\)</li><li>\(=2.70\times1000=2700\ \text{kg m}^{-3}\)</li><li>মানটি অ্যালুমিনিয়ামের ঘনত্বের সমান, লোহার ঘনত্বের প্রায় তিন ভাগের এক ভাগ। তাই সিলিন্ডারটি অ্যালুমিনিয়ামের।</li></ol></div>
+<span class="ans">(গ) 37.62 cm³ (ঘ) অ্যালুমিনিয়াম</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> রনি স্ক্রু গজ দিয়ে একটি তামার তারের ব্যাস মাপল। যন্ত্রটির পিচ 0.5 mm ও বৃত্তাকার স্কেলে 50 ভাগ। রৈখিক স্কেল পাঠ 1 mm, বৃত্তাকার স্কেল পাঠ 27 এবং শূন্য ত্রুটি +0.03 mm। তার বোন তারটি একটি পেনসিলে গায়ে গায়ে 20 পাক জড়িয়ে মিটার স্কেলে মাপল: 20 পাকের মোট প্রস্থ (25 ± 0.5) mm।<br>(ক) পিচ কাকে বলে? (খ) শূন্য ত্রুটি ধনাত্মক হলে তা পাঠ থেকে বাদ দিতে হয় কেন? (গ) স্ক্রু গজে তারের সঠিক ব্যাস কত? (ঘ) বোনের পদ্ধতিটি গ্রহণযোগ্য কি না, দুই পদ্ধতির শতকরা ত্রুটি তুলনা করে মতামত দাও। স্ক্রু গজের চূড়ান্ত ত্রুটি ±0.005 mm ধরো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>বৃত্তাকার স্কেল এক পাক ঘোরালে স্ক্রু রৈখিক স্কেল বরাবর যতটুকু সরে, তাকে পিচ বলে।</div></div>
+<div class="row"><b>(খ)</b><div>ধনাত্মক শূন্য ত্রুটিতে কিছু না মাপলেও যন্ত্র শূন্যের বেশি দেখায়। তাই প্রতিটি পাঠেই ওই বাড়তি অংশ যোগ হয়ে থাকে। সেটি বাদ দিলে তবেই সঠিক মাপ পাওয়া যায়।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(\text{LC}=\dfrac{0.5}{50}=0.01\ \text{mm}\)</li><li>যন্ত্রের পাঠ \(=1+27\times0.01=1.27\ \text{mm}\)</li><li>সঠিক ব্যাস \(=1.27-0.03=1.24\ \text{mm}\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>বোনের পদ্ধতিতে ব্যাস \(=\dfrac{25}{20}=1.25\ \text{mm}\), চূড়ান্ত ত্রুটি \(=\dfrac{0.5}{20}=0.025\ \text{mm}\)</li><li>শতকরা ত্রুটি \(=\dfrac{0.025}{1.25}\times100\%=2\%\)</li><li>স্ক্রু গজে \(=\dfrac{0.005}{1.24}\times100\%=0.40\%\)</li><li>1.24 mm মানটি (1.25 ± 0.025) mm এর ভেতরেই আছে, তাই পদ্ধতিটি গ্রহণযোগ্য। তবে স্ক্রু গজ প্রায় 5 গুণ সূক্ষ্ম।</li></ol></div>
+<span class="ans">(গ) 1.24 mm (ঘ) গ্রহণযোগ্য: ত্রুটি 2%, স্ক্রু গজে 0.40%</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> একটি আয়তাকার কার্ডের দৈর্ঘ্য (20 ± 0.5) cm এবং প্রস্থ (10 ± 0.5) cm।<br>(ক) আপেক্ষিক ত্রুটি কী? (খ) একই জিনিস কয়েকবার মেপে গড় নেওয়া হয় কেন? (গ) কার্ডটির ক্ষেত্রফলের চূড়ান্ত ত্রুটি কত? (ঘ) তোমার কাছে একটি সূক্ষ্ম স্কেল আছে যার চূড়ান্ত ত্রুটি ±0.05 cm, কিন্তু তা দিয়ে মাত্র একটি বাহু মাপতে পারবে। কোন বাহু মাপলে ক্ষেত্রফলের ত্রুটি বেশি কমবে? হিসাব করে দেখাও।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>চূড়ান্ত ত্রুটি ও মাপা মানের অনুপাতকে আপেক্ষিক ত্রুটি বলে।</div></div>
+<div class="row"><b>(খ)</b><div>প্রতিবার মাপে সামান্য এলোমেলো কম-বেশি হয়। গড় নিলে বেশি আর কমগুলো একে অপরকে অনেকটা কাটিয়ে দেয়, তাই গড় মান আসল মানের বেশি কাছে থাকে।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>মাপা ক্ষেত্রফল \(=20\times10=200\ \text{cm}^2\)</li><li>সবচেয়ে বড় ক্ষেত্রফল \(=20.5\times10.5=215.25\ \text{cm}^2\)</li><li>চূড়ান্ত ত্রুটি \(=215.25-200=15.25\ \text{cm}^2\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>শুধু দৈর্ঘ্য সূক্ষ্মভাবে মাপলে সবচেয়ে বড় ক্ষেত্রফল \(=20.05\times10.5=210.525\ \text{cm}^2\); শতকরা ত্রুটি \(=\dfrac{10.525}{200}\times100\%=5.26\%\)</li><li>শুধু প্রস্থ সূক্ষ্মভাবে মাপলে \(=20.5\times10.05=206.025\ \text{cm}^2\); শতকরা ত্রুটি \(=\dfrac{6.025}{200}\times100\%=3.01\%\)</li><li>প্রস্থ ছোট বলে একই ±0.5 cm সেখানে বেশি শতকরা ত্রুটি (5%) দেয়, দৈর্ঘ্যে দেয় 2.5%। তাই প্রস্থটাই সূক্ষ্মভাবে মাপা উচিত।</li></ol></div>
+<span class="ans">(গ) 15.25 cm² (ঘ) প্রস্থ: ত্রুটি 7.6% থেকে 3.01%</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> 1200 kg ভরের একটি গাড়ি 54 km h⁻¹ বেগে চলছে। এর গতিশক্তি \(E=\frac{1}{2}mv^2\)। একজন শিক্ষার্থী ত্বরণ নিয়ে চলা গাড়ির দূরত্বের সূত্র লিখল \(s=ut+\frac{1}{2}at\)।<br>(ক) মাত্রা কী? (খ) দুটি রাশির মাত্রা এক হলেই কি রাশি দুটি যোগ করা যায়? (গ) গাড়িটির গতিশক্তি কত জুল? (ঘ) মাত্রা ব্যবহার করে শিক্ষার্থীর সূত্রটি যাচাই করো এবং ঠিক করে লেখো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>কোনো রাশিতে মৌলিক রাশিগুলো কোন ঘাতে আছে, তাকে ওই রাশির মাত্রা বলে।</div></div>
+<div class="row"><b>(খ)</b><div>না, সব সময় নয়। মাত্রা এক হওয়া যোগের জন্য দরকারি শর্ত, কিন্তু যথেষ্ট নয়। যেমন কাজ ও বলের ভ্রামক দুটির মাত্রাই [ML²T⁻²], তবু এরা আলাদা ধরনের রাশি, তাই যোগ করা অর্থহীন।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(v=\dfrac{54\times1000}{3600}=15\ \text{m s}^{-1}\)</li><li>\(E=\frac{1}{2}\times1200\times15^2=135000\ \text{J}\)</li><li>\(=1.35\times10^5\ \text{J}\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\([s]=[\text{L}]\), \([ut]=[\text{LT}^{-1}][\text{T}]=[\text{L}]\)</li><li>\([\tfrac12at]=[\text{LT}^{-2}][\text{T}]=[\text{LT}^{-1}]\), যা বেগের মাত্রা, দৈর্ঘ্যের নয়</li><li>মাত্রা মেলে না, তাই সূত্রটি ভুল। শেষ পদে আরেকটি T লাগবে, অর্থাৎ \(t\) এর জায়গায় \(t^2\)</li><li>সঠিক সূত্র: \(s=ut+\frac{1}{2}at^2\)</li></ol></div>
+<span class="ans">(গ) 1.35 × 10⁵ J (ঘ) ভুল; সঠিক \(s=ut+\frac12at^2\)</span></div></details>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল আর কেন, তা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/ssc/physics/">← সব অধ্যায়: পদার্থবিজ্ঞান</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/measurement.js"></script>
+<script src="/assets/js/lib/ssc-measurement.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, p, el, text, readout, work } = Scholar;
+  const M = Measurement, S = SscMeasurement;
+  const line = (svg, x1, y1, x2, y2, color, w, extra) => el('line', Object.assign({ x1, y1, x2, y2, style: 'stroke:var(' + color + ')', 'stroke-width': w || 1 }, extra || {}), svg);
+  const signed = (v, d) => (v > 0 ? '+' : '') + fmt(v, d);
+  const fix = (v, d) => v.toFixed(d).replace('-', '−');
+  // one button of a group is on
+  const pick = (box, b) => $$('button', box).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+
+  /* ---------- one object, three instruments: each strip zooms into one cell of the strip above ---------- */
+  const zmSvg = $('#zmSvg');
+  let zmK = 2;
+  function zmDraw() {
+    const x = +$('#zmX').value, L = 20, W = 380;
+    zmSvg.textContent = '';
+    const col = ['--a', '--c', '--b'];
+    const wins = [{ lo: 0, hi: 20, cell: Math.floor(x + 1e-9), cells: 20 }];
+    for (const k of [1, 2]) wins.push(Object.assign({ cells: 10 }, S.zoomWindow(x, S.INSTRUMENTS[k].lc)));
+    // the object, lying on the ruler
+    el('rect', { x: L, y: 30, width: x * W / 20, height: 24, rx: 4, style: 'fill:var(--hl);fill-opacity:.55;stroke:var(--ink)' }, zmSvg);
+    text(zmSvg, L, 20, 'বস্তু (দাগগুলো mm-এ)', '--muted', { 'font-size': 12 });
+    for (let k = 0; k <= zmK; k++) {
+      const w = wins[k], I = S.INSTRUMENTS[k], y = 54 + k * 102, cw = W / w.cells, X = v => L + (v - w.lo) / (w.hi - w.lo) * W;
+      el('rect', { x: L, y, width: W, height: 34, style: 'fill:var(--paper);stroke:var(' + col[k] + ')' }, zmSvg);
+      if (k < zmK) { // the magnified cell and the funnel to the next strip
+        el('path', { d: `M${L + w.cell * cw},${y + 34} L${L + (w.cell + 1) * cw},${y + 34} L${L + W},${y + 102} L${L},${y + 102} Z`, style: 'fill:var(' + col[k + 1] + ');fill-opacity:.1' }, zmSvg);
+        el('rect', { x: L + w.cell * cw, y, width: cw, height: 34, style: 'fill:var(' + col[k + 1] + ');fill-opacity:.25' }, zmSvg);
+      }
+      for (let i = 0; i <= w.cells; i++) {
+        const tall = i % (k ? 10 : 5) === 0;
+        line(zmSvg, L + i * cw, y, L + i * cw, y + (tall ? 18 : 11), '--ink', tall ? 1.6 : 1);
+        if (k ? i === 0 || i === w.cells || i === 5 : i % 5 === 0) text(zmSvg, L + i * cw, y + 31, fix(w.lo + i * I.lc, I.d), '--ink', { 'font-size': 11, 'text-anchor': i === 0 ? 'start' : i === w.cells ? 'end' : 'middle', dx: i === 0 ? 3 : i === w.cells ? -3 : 0 });
+      }
+      const r = S.instrumentReading(x, I.lc);
+      line(zmSvg, X(x), y - 6, X(x), y + 40, '--r', 2);
+      text(zmSvg, L + (k ? 0 : W), y + 52, I.name + ': ' + fix(r.reading, I.d) + ' mm', col[k], { 'font-size': 13, 'text-anchor': k ? 'start' : 'end', style: 'fill:var(' + col[k] + ');paint-order:stroke;stroke:var(--paper);stroke-width:4px' });
+    }
+    $('#zmXo').textContent = fix(x, 3) + ' mm';
+    const rs = S.INSTRUMENTS.slice(0, zmK + 1).map(I => [I, S.instrumentReading(x, I.lc)]);
+    readout($('#zmOut'), rs.map(([I, r]) => [I.name, fix(r.reading, I.d) + ' mm']).concat(rs.map(([I, r]) => ['ভুলের সীমা (' + ['স্কেল', 'ভার্নিয়ার', 'স্ক্রু গজ'][I.d] + ')', '±' + fmt(r.half, 3) + ' mm'])));
+    work($('#zmWork'), rs.map(([I, r]) => [
+      I.name + ' সবচেয়ে ছোট ' + fmt(I.lc, 2) + ' mm পর্যন্ত দেখে, তাই কাছের দাগটা নেয়',
+      fmt(r.lo, 3) + ' ≤ আসল মান ≤ ' + fmt(r.hi, 3) + ' mm'
+    ]).concat([['দাগ যত ঘন, সম্ভাব্য মানের জায়গাটা তত ছোট। কিন্তু কোনো যন্ত্রেই ভুলের সীমা শূন্য হয় না।', '']]));
+  }
+  $('#zmX').addEventListener('input', zmDraw);
+  $('#zmB').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; zmK = +b.dataset.k; pick($('#zmB'), b); zmDraw(); });
+  zmDraw();
+
+  /* ---------- fundamental or derived ---------- */
+  Scholar.sortGame($('#sort'), $('#sortScore'), [
+    ['ভর', 'f', 'সাতটি মৌলিক রাশির একটি, একক kg।'],
+    ['ওজন', 'd', 'ওজন = ভর × অভিকর্ষজ ত্বরণ। এটি একটি বল, একক N।'],
+    ['বেগ', 'd', 'বেগ = সরণ ÷ সময়।'],
+    ['তাপমাত্রা', 'f', 'মৌলিক রাশি, একক K।'],
+    ['বিদ্যুৎ প্রবাহ', 'f', 'মৌলিক রাশি, একক A।'],
+    ['আয়তন', 'd', 'তিনটি দৈর্ঘ্যের গুণফল, একক m³।'],
+    ['দীপন তীব্রতা', 'f', 'মৌলিক রাশি, একক cd।'],
+    ['তাপ', 'd', 'তাপ এক ধরনের শক্তি, একক J। তাপমাত্রার সাথে গুলিয়ো না।']
+  ], [['f', 'মৌলিক'], ['d', 'লব্ধ']]);
+
+  /* ---------- unit staircase ---------- */
+  const stSvg = $('#stSvg');
+  const STEPS = [['k', 3, 'কিলো'], ['h', 2, 'হেক্টো'], ['da', 1, 'ডেকা'], ['', 0, 'মূল একক'], ['d', -1, 'ডেসি'], ['c', -2, 'সেন্টি'], ['m', -3, 'মিলি']];
+  const ST = { u: 'm', pow: 1, f: 3, t: 0 };
+  const stUnit = e => STEPS.find(q => q[1] === e)[0] + ST.u + ['', '', '²', '³'][ST.pow];
+  function stFill() {
+    const o = STEPS.map(q => '<option value="' + q[1] + '">' + stUnit(q[1]) + ' (' + q[2] + ')</option>').join('');
+    $('#stF').innerHTML = o; $('#stT').innerHTML = o;
+  }
+  function stDraw() {
+    $('#stF').value = ST.f; $('#stT').value = ST.t;
+    const v = S.parseNum($('#stV').value), r = v === null ? null : M.convertPrefix(v, ST.f, ST.t, ST.pow);
+    const per = Math.pow(10, ST.pow), n = ST.f - ST.t;
+    stSvg.textContent = '';
+    const X = i => 14 + i * 56, Y = i => 84 + i * 21;
+    STEPS.forEach((q, i) => {
+      const on = q[1] === ST.f ? '--a' : q[1] === ST.t ? '--r' : '';
+      const g = el('g', { class: 'step', tabindex: 0, role: 'button', 'aria-label': stUnit(q[1]) + ' এককে নাও', 'data-e': q[1] }, stSvg);
+      el('rect', { x: X(i), y: Y(i), width: 56, height: 250 - Y(i), style: 'fill:var(' + (on || '--sheet') + ');fill-opacity:' + (on ? 0.28 : 1) + ';stroke:var(' + (on || '--grid-strong') + ')' }, g);
+      text(g, X(i) + 28, Y(i) + 20, stUnit(q[1]), on || '--ink', { 'text-anchor': 'middle', 'font-size': 14 });
+    });
+    if (n) {
+      const i0 = 3 - ST.f, i1 = 3 - ST.t, d = Math.sign(i1 - i0);
+      for (let i = i0; i !== i1; i += d) {
+        const a = X(i) + 28, b = X(i + d) + 28, ya = Y(i) - 4, yb = Y(i + d) - 4, top = Math.min(ya, yb) - 30;
+        el('path', { d: `M${a},${ya} Q${(a + b) / 2},${top} ${b},${yb}`, fill: 'none', style: 'stroke:var(--b)', 'stroke-width': 2, 'marker-end': 'url(#hB)' }, stSvg);
+        text(stSvg, (a + b) / 2 + 2, top + 8, (n > 0 ? '×' : '÷') + per, '--b', { 'text-anchor': 'middle', 'font-size': 11 });
+      }
+    }
+    text(stSvg, 406, 20, n === 0 ? 'একই ধাপ' : n > 0 ? 'নিচে নামলে গুণ' : 'ওপরে উঠলে ভাগ', '--muted', { 'text-anchor': 'end', 'font-size': 13 });
+    const rows = [['দেওয়া', S.pretty(v) + ' ' + stUnit(ST.f)], ['ফলাফল', S.pretty(r) + ' ' + stUnit(ST.t)]];
+    if (ST.pow === 3 && r !== null) rows.push(['লিটারে', S.pretty(M.convertPrefix(v, ST.f, -1, 3)) + ' L']);
+    readout($('#stOut'), rows);
+    const steps = v === null ? [['একটি সংখ্যা লেখো, যেমন 2.5 বা ০.৪', '']] : n === 0 ? [['দুই একক একই, তাই মান বদলায় না', '']] : [
+      [(n > 0 ? 'বড় একক থেকে ছোট এককে: ' : 'ছোট একক থেকে বড় এককে: ') + Math.abs(n) + ' ধাপ ' + (n > 0 ? 'নিচে' : 'ওপরে'), 'প্রতি ধাপে ' + (n > 0 ? '×' : '÷') + ' ' + per],
+      ['মোট ' + (n > 0 ? 'গুণ' : 'ভাগ'), S.pretty(v) + (n > 0 ? ' × 10' : ' ÷ 10') + S.sup(Math.abs(n) * ST.pow) + ' = ' + S.pretty(r) + ' ' + stUnit(ST.t)]
+    ];
+    if (v !== null && n) steps.push([n > 0 ? 'একক ছোট হলো, তাই সংখ্যাটা বড় হলো' : 'একক বড় হলো, তাই সংখ্যাটা ছোট হলো', '']);
+    work($('#stWork'), steps);
+  }
+  $('#stV').addEventListener('input', stDraw);
+  $('#stF').addEventListener('change', e => { ST.f = +e.target.value; stDraw(); });
+  $('#stT').addEventListener('change', e => { ST.t = +e.target.value; stDraw(); });
+  $('#stK').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const [u, q] = b.dataset.k.split('|'); ST.u = u; ST.pow = +q; pick($('#stK'), b); stFill(); stDraw(); });
+  const stTap = e => { const g = e.target.closest('.step'); if (!g) return; const k = g.dataset.e; ST.t = +k; stDraw(); if (e.type === 'keydown') { e.preventDefault(); $('.step[data-e="' + k + '"]', stSvg).focus(); } };
+  stSvg.addEventListener('click', stTap);
+  stSvg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') stTap(e); });
+  stFill(); stDraw();
+
+  /* ---------- dimension blocks ---------- */
+  const dmSvg = $('#dmSvg'), dmIn = ['#dmM', '#dmL', '#dmT'].map(s => $(s));
+  function dmDraw() {
+    const d = dimsNow(), ids = S.identify(d, M.QUANTITIES), Q = ids.map(id => M.QUANTITIES[id]);
+    dmSvg.textContent = '';
+    const name = ['M', 'L', 'T'], col = ['--a', '--r', '--b'], sub = ['ভর', 'দৈর্ঘ্য', 'সময়'];
+    const row = (sign, y) => {
+      const list = [];
+      d.forEach((e, i) => { for (let k = 0; k < sign * e; k++) list.push(i); });
+      const x0 = 210 - list.length * 25;
+      list.forEach((i, k) => {
+        el('rect', { x: x0 + k * 50 + 3, y, width: 44, height: 48, rx: 10, style: 'fill:var(' + col[i] + ');fill-opacity:.2;stroke:var(' + col[i] + ')', 'stroke-width': 1.6 }, dmSvg);
+        text(dmSvg, x0 + k * 50 + 25, y + 26, name[i], col[i], { 'text-anchor': 'middle', 'font-size': 20 });
+        text(dmSvg, x0 + k * 50 + 25, y + 41, sub[i], '--muted', { 'text-anchor': 'middle', 'font-size': 10 });
+      });
+      if (!list.length) text(dmSvg, 210, y + 32, '1', '--muted', { 'text-anchor': 'middle', 'font-size': 20 });
+    };
+    row(1, 26);
+    line(dmSvg, 40, 86, 380, 86, '--ink', 2);
+    row(-1, 98);
+    text(dmSvg, 210, 178, M.dimStr(d), '--ink', { 'text-anchor': 'middle', 'font-size': 18 });
+    text(dmSvg, 210, 206, d.every(e => !e) ? 'মাত্রাহীন, যেমন দুটি দৈর্ঘ্যের অনুপাত' : Q.length ? Q.map(q => q[0]).join(', ') : 'SSC-তে পরিচিত কোনো রাশি নেই', Q.length ? '--good' : '--muted', { 'text-anchor': 'middle', 'font-size': 15 });
+    ['#dmMo', '#dmLo', '#dmTo'].forEach((s, i) => { $(s).textContent = fmt(d[i]); });
+    readout($('#dmOut'), [['মাত্রা', M.dimStr(d)], ['রাশি', Q.map(q => q[0]).join(', ') || '—'], ['SI একক', Q.map(q => q[3]).filter((u, i, a) => a.indexOf(u) === i).join(', ') || '—']]);
+    $$('#dmB button').forEach(b => { const on = b.dataset.d === d.slice(0, 3).join(','); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  }
+  function dimsNow() { return dmIn.map(i => +i.value).concat([0, 0, 0, 0]); }
+  dmIn.forEach(i => i.addEventListener('input', dmDraw));
+  $('#dmB').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; b.dataset.d.split(',').forEach((v, i) => { dmIn[i].value = v; }); dmDraw(); });
+  dmDraw();
+
+  /* ---------- "read it yourself" mode shared by the two instruments ---------- */
+  // o: { pre: element id prefix, inputs: [main id, division id], hide(on), next(), truth() → scaleReading result, mainName, divName }
+  function practice(o) {
+    const q = $('#' + o.pre + 'Quiz'), msg = $('#' + o.pre + 'Msg'), show = $('#' + o.pre + 'Show'), wk = $('#' + o.pre + 'W');
+    const [a, b] = o.inputs.map(i => $('#' + i));
+    const st = { on: false };
+    st.stop = () => { st.on = false; q.hidden = show.hidden = true; wk.hidden = false; };
+    $('#' + o.pre + 'New').addEventListener('click', () => { st.on = true; q.hidden = show.hidden = false; wk.hidden = true; msg.hidden = true; a.value = b.value = ''; o.next(); a.focus({ preventScroll: true }); });
+    show.addEventListener('click', () => { st.stop(); o.draw(); });
+    const check = () => {
+      const t = o.truth(), res = S.checkReading(S.parseNum(a.value), S.parseNum(b.value), t.msr, t.div);
+      msg.hidden = false; msg.className = 'verdict ' + (res === 'ok' ? 'ok' : 'no');
+      msg.textContent = {
+        ok: 'দারুণ, ঠিক পড়েছ! যন্ত্রের পাঠ ' + o.say(t),
+        empty: 'দুটি ঘরেই সংখ্যা লেখো',
+        main: o.divName + ' ঠিক আছে। ' + o.mainName + ' আবার দেখো: শূন্য দাগ বা কিনারা শেষ কোন দাগ পেরিয়েছে?',
+        div: o.mainName + ' ঠিক আছে। ' + o.divName + ' আবার দেখো: কোন দাগ ঠিক সোজাসুজি মিলেছে?',
+        both: 'দুটিই মেলেনি। আগে ' + o.mainName + ' নাও, তারপর ' + o.divName + '।'
+      }[res];
+      if (res === 'ok') { st.stop(); q.hidden = false; o.draw(); }
+    };
+    $('#' + o.pre + 'Check').addEventListener('click', check);
+    [a, b].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') check(); }));
+    return st;
+  }
+  const rnd = M.rng(Date.now() % 1e9);
+
+  /* ---------- vernier calipers (10 divisions, VC 0.01 cm) ---------- */
+  const vcSvg = $('#vcSvg'), VC = 0.01, VN = 10;
+  const vcNow = () => {
+    const x = +$('#vcL').value, k = +$('#vcZ').value;
+    const z = M.zeroError(k < 0 ? VN + k : k, VN, VC, k < 0 ? -1 : 1);
+    return { x, z, r: M.scaleReading(x + z, 0.1, VN) };
+  };
+  function vcDraw() {
+    const { x, z, r } = vcNow(), hid = vcP.on, V = x + z, VOX = 50, VS = 52, jx = VOX + x * VS;
+    const cor = M.corrected(r.reading, z);
+    vcSvg.textContent = '';
+    // the whole instrument
+    el('rect', { x: VOX - 22, y: 30, width: 372, height: 24, rx: 4, style: 'fill:var(--sheet);stroke:var(--muted)' }, vcSvg);
+    for (let mm = 0; mm <= 60; mm++) {
+      const tx = VOX + mm / 10 * VS;
+      line(vcSvg, tx, 30, tx, 30 + (mm % 10 === 0 ? 12 : mm % 5 === 0 ? 8 : 5), '--ink', mm % 10 === 0 ? 1.2 : 0.7);
+      if (mm % 10 === 0) text(vcSvg, tx, 24, mm / 10, '--muted', { 'font-size': 11, 'text-anchor': 'middle' });
+    }
+    text(vcSvg, 380, 24, 'cm', '--muted', { 'font-size': 11 });
+    el('path', { d: `M${VOX - 22},30 L${VOX},30 L${VOX},128 L${VOX - 10},128 L${VOX - 22},70 Z`, style: 'fill:var(--grid-strong);stroke:var(--muted)' }, vcSvg);
+    el('rect', { x: VOX, y: 78, width: x * VS, height: 40, rx: 3, style: 'fill:var(--hl);fill-opacity:.55;stroke:var(--ink)' }, vcSvg);
+    text(vcSvg, VOX + x * VS / 2, 102, 'বস্তু', '--ink', { 'font-size': 12, 'text-anchor': 'middle' });
+    el('path', { d: `M${jx},26 L${jx + 74},26 L${jx + 74},60 L${jx + 12},60 L${jx + 12},70 L${jx + 22},128 L${jx + 10},128 L${jx},70 Z`, style: 'fill:var(--a);fill-opacity:.25;stroke:var(--a)', 'stroke-width': 1.6 }, vcSvg);
+    // magnified scales
+    const ppm = 34, X0 = 52, Y = 232, vsd = 0.9;
+    el('rect', { x: 4, y: 146, width: 412, height: 178, rx: 12, style: 'fill:var(--paper);stroke:var(--grid-strong)' }, vcSvg);
+    text(vcSvg, 14, 165, 'বড় করে: ওপরে প্রধান স্কেল (cm), নিচে ভার্নিয়ার', '--muted', { 'font-size': 12 });
+    const at = px => V * 10 + (px - X0) / ppm;
+    for (let m = Math.ceil(at(10) - 1e-6); m <= Math.floor(at(410)); m++) {
+      const tx = X0 + (m - V * 10) * ppm, five = m % 5 === 0;
+      line(vcSvg, tx, Y, tx, Y - (m % 10 === 0 ? 30 : five ? 22 : 13), '--ink', m % 10 === 0 ? 1.8 : 1.1);
+      if (five && tx > 18) text(vcSvg, tx, Y - 35, fix(m / 10, 1), '--ink', { 'font-size': 12, 'text-anchor': 'middle' });
+    }
+    line(vcSvg, 10, Y, 410, Y, '--muted', 1);
+    for (let i = 0; i <= VN; i++) {
+      const tx = X0 + i * vsd * ppm, hit = !hid && (i === r.div || (r.div === 0 && i === VN)), c = hit ? '--b' : '--a';
+      line(vcSvg, tx, Y, tx, Y + (i % 5 === 0 ? 26 : 17), c, hit ? 3 : 1.3);
+      text(vcSvg, tx, Y + 42, i, c, { 'font-size': 12, 'text-anchor': 'middle' });
+    }
+    if (!hid) {
+      const hx = X0 + r.div * vsd * ppm;
+      line(vcSvg, hx, Y - 32, hx, Y, '--b', 1.6, { 'stroke-dasharray': '3 3' });
+      text(vcSvg, 14, 312, 'M = ' + fix(r.msr, 1) + ' cm, মিলেছে ' + r.div + ' নম্বর দাগ, V = ' + r.div, '--b', { 'font-size': 13 });
+    } else text(vcSvg, 14, 312, 'কোন দাগ দুটি ঠিক সোজাসুজি?', '--b', { 'font-size': 13 });
+    $('#vcLo').textContent = hid ? 'লুকানো' : fix(x, 2) + ' cm';
+    $('#vcZo').textContent = signed(z, 2) + ' cm';
+    readout($('#vcOut'), hid ? [['ভার্নিয়ার ধ্রুবক', '0.01 cm']] : [['ভার্নিয়ার ধ্রুবক', '0.01 cm'], ['প্রধান স্কেল পাঠ M', fix(r.msr, 1) + ' cm'], ['ভার্নিয়ার পাঠ V', r.div], ['যন্ত্রের পাঠ', fix(r.reading, 2) + ' cm'], ['সঠিক পাঠ', fix(cor, 2) + ' cm']]);
+    const steps = [
+      ['ভার্নিয়ারের শূন্য দাগ প্রধান স্কেলের যে দাগ পেরিয়েছে', 'M = ' + fix(r.msr, 1) + ' cm'],
+      ['ভার্নিয়ারের যে দাগ প্রধান স্কেলের দাগের সাথে মিলেছে', 'V = ' + r.div],
+      ['যন্ত্রের পাঠ', 'L = ' + fix(r.msr, 1) + ' + ' + r.div + ' × 0.01 = ' + fix(r.reading, 2) + ' cm']
+    ];
+    if (z) steps.push([z > 0 ? 'শূন্য ডানে, যন্ত্র বেশি দেখাচ্ছে: ত্রুটি বাদ' : 'শূন্য বাঁয়ে, যন্ত্র কম দেখাচ্ছে: বাদ দিলে যোগ হয়ে যায়', fix(r.reading, 2) + ' − ' + p(z, 2) + ' = ' + fix(cor, 2) + ' cm']);
+    work($('#vcWork'), steps);
+  }
+  const vcP = practice({
+    pre: 'vc', inputs: ['vcM', 'vcV'], mainName: 'প্রধান স্কেল পাঠ', divName: 'ভার্নিয়ার পাঠ', truth: () => vcNow().r, say: t => fix(t.reading, 2) + ' cm', draw: vcDraw,
+    next() { $('#vcL').value = (0.6 + rnd() * 3.8).toFixed(2); $('#vcZ').value = 0; vcDraw(); }
+  });
+  ['#vcL', '#vcZ'].forEach(s => $(s).addEventListener('input', () => { vcP.stop(); vcDraw(); }));
+  vcDraw();
+
+  /* ---------- screw gauge (LC 0.01 mm) ---------- */
+  const sgSvg = $('#sgSvg');
+  let pitch = 1;
+  const sgNow = () => {
+    const x = +$('#sgD').value, k = +$('#sgZ').value, N = pitch === 1 ? 100 : 50, lc = M.leastCount(pitch, N);
+    const z = M.zeroError(k < 0 ? N + k : k, N, lc, k < 0 ? -1 : 1);
+    return { x, z, N, lc, r: M.scaleReading(x + z, pitch, N) };
+  };
+  function sgDraw() {
+    const { x, z, N, r } = sgNow(), hid = sgP.on, V = x + z, AX = 96, SS = 20, sx = AX + x * SS, tx = 230 + x * SS;
+    const cor = M.corrected(r.reading, z), md = pitch === 1 ? 0 : 1;
+    sgSvg.textContent = '';
+    // the whole instrument
+    el('path', { d: `M${AX - 26},42 L${AX - 26},96 Q${AX - 26},112 ${AX - 10},112 L222,112 Q238,112 238,96 L238,62`, style: 'fill:none;stroke:var(--muted)', 'stroke-width': 12, 'stroke-linejoin': 'round' }, sgSvg);
+    el('rect', { x: AX - 30, y: 40, width: 30, height: 18, style: 'fill:var(--grid-strong);stroke:var(--muted)' }, sgSvg);
+    el('circle', { cx: AX + x * SS / 2, cy: 49, r: x * SS / 2, style: 'fill:var(--hl);fill-opacity:.6;stroke:var(--ink)' }, sgSvg);
+    el('rect', { x: sx, y: 42, width: 230 - sx, height: 14, style: 'fill:var(--grid-strong);stroke:var(--muted)' }, sgSvg);
+    el('rect', { x: 228, y: 38, width: tx - 218, height: 22, style: 'fill:var(--sheet);stroke:var(--muted)' }, sgSvg);
+    el('rect', { x: tx, y: 30, width: 66, height: 38, rx: 5, style: 'fill:var(--a);fill-opacity:.25;stroke:var(--a)', 'stroke-width': 1.6 }, sgSvg);
+    el('rect', { x: tx + 66, y: 40, width: 16, height: 18, rx: 3, style: 'fill:var(--a);fill-opacity:.4;stroke:var(--a)' }, sgSvg);
+    text(sgSvg, AX + x * SS / 2, x > 1.6 ? 53 : 24, 'তার', '--ink', { 'font-size': 12, 'text-anchor': 'middle' });
+    text(sgSvg, tx + 84, 22, 'র‍্যাচেট', '--muted', { 'font-size': 11, 'text-anchor': 'end' });
+    // magnified scales
+    const LX = 34, LP = 44, RY = 216, xe = LX + V * LP, sp = 10;
+    el('rect', { x: 4, y: 132, width: 412, height: 164, rx: 12, style: 'fill:var(--paper);stroke:var(--grid-strong)' }, sgSvg);
+    text(sgSvg, 14, 150, 'বড় করে: রৈখিক স্কেল (mm) ও বৃত্তাকার স্কেল', '--muted', { 'font-size': 12 });
+    el('rect', { x: 8, y: RY - 28, width: Math.max(0, xe - 8), height: 56, style: 'fill:var(--sheet)' }, sgSvg);
+    line(sgSvg, 8, RY, xe + 14, RY, '--ink', 1.5);
+    for (let mm = 0; mm <= 5; mm++) {
+      const t = LX + mm * LP;
+      if (t <= xe + 0.2) { line(sgSvg, t, RY, t, RY - 15, '--ink', 1.3); text(sgSvg, t, RY - 18, mm, '--ink', { 'font-size': 12, 'text-anchor': xe - t < 6 ? 'end' : 'middle' }); }
+      if (pitch === 0.5 && t + LP / 2 <= xe + 0.2) line(sgSvg, t + LP / 2, RY, t + LP / 2, RY + 12, '--ink', 1.1);
+    }
+    el('rect', { x: xe, y: 158, width: 104, height: 116, rx: 8, style: 'fill:var(--chip);stroke:var(--a)', 'stroke-width': 1.4 }, sgSvg);
+    for (let j = r.div - 5; j <= r.div + 5; j++) {
+      const y = RY - (j - r.div) * sp, jj = ((j % N) + N) % N, hit = !hid && j === r.div, c = hit ? '--b' : '--a';
+      line(sgSvg, xe, y, xe + (jj % 5 === 0 ? 20 : 12), y, c, hit ? 3 : 1.2);
+      if (jj % 5 === 0) text(sgSvg, xe + 25, y + 4, jj, c, { 'font-size': 12 });
+    }
+    if (!hid) text(sgSvg, xe + 46, RY + 4, 'C = ' + r.div, '--b', { 'font-size': 12, style: 'fill:var(--b);paint-order:stroke;stroke:var(--chip);stroke-width:4px' });
+    $('#sgDo').textContent = hid ? 'লুকানো' : fix(x, 2) + ' mm';
+    $('#sgZo').textContent = signed(z, 2) + ' mm';
+    readout($('#sgOut'), hid ? [['লঘিষ্ঠ গণন', '0.01 mm']] : [['লঘিষ্ঠ গণন', '0.01 mm'], ['রৈখিক স্কেল পাঠ L', fix(r.msr, md) + ' mm'], ['বৃত্তাকার স্কেল পাঠ C', r.div], ['যন্ত্রের পাঠ', fix(r.reading, 2) + ' mm'], ['সঠিক পাঠ', fix(cor, 2) + ' mm']]);
+    const steps = [
+      ['লঘিষ্ঠ গণন = পিচ ÷ ভাগসংখ্যা', 'LC = ' + pitch + ' ÷ ' + N + ' = 0.01 mm'],
+      ['বৃত্তাকার স্কেলের কিনারার বাঁয়ে শেষ যে দাগ দেখা যায়' + (md ? ' (রেখার নিচের দাগগুলো আধা mm)' : ''), 'L = ' + fix(r.msr, md) + ' mm'],
+      ['বৃত্তাকার স্কেলের যে দাগ লম্বা রেখাটার সাথে মিলেছে', 'C = ' + r.div],
+      ['যন্ত্রের পাঠ', 'd = ' + fix(r.msr, md) + ' + ' + r.div + ' × 0.01 = ' + fix(r.reading, 2) + ' mm']
+    ];
+    if (z) steps.push([z > 0 ? 'যন্ত্র বেশি দেখাচ্ছে: ত্রুটি বাদ' : 'যন্ত্র কম দেখাচ্ছে: ঋণাত্মক ত্রুটি বাদ দিলে যোগ হয়', fix(r.reading, 2) + ' − ' + p(z, 2) + ' = ' + fix(cor, 2) + ' mm']);
+    work($('#sgWork'), steps);
+  }
+  const sgP = practice({
+    pre: 'sg', inputs: ['sgL', 'sgC'], mainName: 'রৈখিক স্কেল পাঠ', divName: 'বৃত্তাকার স্কেল পাঠ', truth: () => sgNow().r, say: t => fix(t.reading, 2) + ' mm', draw: sgDraw,
+    next() { $('#sgD').value = (0.4 + rnd() * 4.3).toFixed(2); $('#sgZ').value = 0; sgDraw(); }
+  });
+  ['#sgD', '#sgZ'].forEach(s => $(s).addEventListener('input', () => { sgP.stop(); sgDraw(); }));
+  const setPitch = v => { pitch = v; $('#sgP1').classList.toggle('on', v === 1); $('#sgP05').classList.toggle('on', v !== 1); sgP.stop(); sgDraw(); };
+  $('#sgP1').addEventListener('click', () => setPitch(1));
+  $('#sgP05').addEventListener('click', () => setPitch(0.5));
+  sgDraw();
+
+  /* ---------- how an error grows ---------- */
+  const erSvg = $('#erSvg');
+  let erP = 2;
+  function erDraw() {
+    const a = +$('#erA').value, d = +$('#erD').value, E = S.powerError(a, d, erP), u = ['', 'cm', 'cm²', 'cm³'][erP];
+    erSvg.textContent = '';
+    const shapes = [[a + d, '--b'], [a, '--a'], [a - d, '--r']];
+    if (erP === 1) shapes.forEach(([s, c], i) => {
+      const y = 50 + i * 70, w = s / (a + d) * 360;
+      el('rect', { x: 30, y, width: w, height: 30, rx: 6, style: 'fill:var(' + c + ');fill-opacity:.25;stroke:var(' + c + ')', 'stroke-width': 1.6 }, erSvg);
+      text(erSvg, 38, y + 20, ['সবচেয়ে বড় ', 'মাপা ', 'সবচেয়ে ছোট '][i] + fmt(s, 2) + ' cm', '--ink', { 'font-size': 13 });
+    });
+    else {
+      const full = erP === 2 ? 230 : 175, k = full / (a + d), x0 = erP === 2 ? 95 : 85, y0 = 252;
+      shapes.forEach(([s, c]) => {
+        const w = s * k, o = erP === 3 ? w * 0.36 : 0, sty = 'fill:var(' + c + ');fill-opacity:.16;stroke:var(' + c + ')';
+        if (o) el('path', { d: `M${x0},${y0 - w} l${o},${-o} h${w} v${w} l${-o},${o} v${-w} Z`, style: sty, 'stroke-width': 1.4 }, erSvg);
+        if (o) el('path', { d: `M${x0 + w},${y0 - w} l${o},${-o}`, fill: 'none', style: 'stroke:var(' + c + ')', 'stroke-width': 1.4 }, erSvg);
+        el('rect', { x: x0, y: y0 - w, width: w, height: w, style: sty, 'stroke-width': 1.6 }, erSvg);
+      });
+      text(erSvg, x0 + a * k / 2, y0 - 8, 'a = ' + fmt(a, 1) + ' cm', '--ink', { 'font-size': 13, 'text-anchor': 'middle' });
+    }
+    $('#erAo').textContent = fmt(a, 1) + ' cm'; $('#erDo').textContent = '±' + fmt(d, 2) + ' cm';
+    readout($('#erOut'), [['মাপা মান', fmt(E.v, 2) + ' ' + u], ['সবচেয়ে ছোট', fmt(E.lo, 2) + ' ' + u], ['সবচেয়ে বড়', fmt(E.hi, 2) + ' ' + u], ['চূড়ান্ত ত্রুটি', fmt(E.abs, 2) + ' ' + u], ['শতকরা ত্রুটি', fmt(E.pct, 2) + '%']]);
+    const pw = ['', '', '²', '³'][erP], steps = [
+      ['মাপা মান', erP === 1 ? 'a = ' + fmt(a, 1) + ' cm' : fmt(a, 1) + pw + ' = ' + fmt(E.v, 2) + ' ' + u],
+      ['সবচেয়ে বড় মান', erP === 1 ? fmt(a, 1) + ' + ' + fmt(d, 2) + ' = ' + fmt(E.hi, 2) + ' cm' : '(' + fmt(a, 1) + ' + ' + fmt(d, 2) + ')' + pw + ' = ' + fmt(E.hi, 2) + ' ' + u],
+      ['চূড়ান্ত ত্রুটি = সবচেয়ে বড় − মাপা', fmt(E.hi, 2) + ' − ' + fmt(E.v, 2) + ' = ' + fmt(E.abs, 2) + ' ' + u],
+      ['শতকরা ত্রুটি', fmt(E.abs, 2) + ' ÷ ' + fmt(E.v, 2) + ' × 100% = ' + fmt(E.pct, 2) + '%']
+    ];
+    if (erP > 1) steps.push(['সহজ নিয়মে: বাহুর শতকরা ত্রুটির ' + erP + ' গুণ', erP + ' × ' + fmt(E.quick / erP, 2) + '% = ' + fmt(E.quick, 2) + '%']);
+    work($('#erWork'), steps);
+  }
+  ['#erA', '#erD'].forEach(s => $(s).addEventListener('input', erDraw));
+  $('#erK').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; erP = +b.dataset.p; pick($('#erK'), b); erDraw(); });
+  erDraw();
+
+  /* ---------- MCQ: [question, options, index of the right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    [R`কোনটি মৌলিক রাশি?`, ['বল', 'তাপ', 'তাপমাত্রা', 'বেগ'], 2, R`তাপমাত্রা সাতটি মৌলিক রাশির একটি (K)। তাপ হলো শক্তি, তাই লব্ধ; বল আর বেগও লব্ধ।`],
+    [R`SI পদ্ধতিতে মৌলিক রাশি কয়টি?`, ['৩টি', '৫টি', '৭টি', '৯টি'], 2, R`দৈর্ঘ্য, ভর, সময়, বিদ্যুৎ প্রবাহ, তাপমাত্রা, পদার্থের পরিমাণ ও দীপন তীব্রতা: মোট ৭টি।`],
+    [R`দীপন তীব্রতার একক কোনটি?`, ['মোল', 'ক্যান্ডেলা', 'কেলভিন', 'ওয়াট'], 1, R`দীপন তীব্রতার একক ক্যান্ডেলা (cd)। মোল পদার্থের পরিমাণের, কেলভিন তাপমাত্রার, ওয়াট ক্ষমতার একক।`],
+    [R`1 ন্যানোমিটার সমান কত মিটার?`, ['10⁻⁶ m', '10⁻⁹ m', '10⁻¹² m', '10⁹ m'], 1, R`ন্যানো মানে \(10^{-9}\)। \(10^{-6}\) হলো মাইক্রো আর \(10^{-12}\) পিকো।`],
+    [R`72 km h⁻¹ সমান কত?`, ['7.2 m s⁻¹', '20 m s⁻¹', '36 m s⁻¹', '259.2 m s⁻¹'], 1, R`\(\dfrac{72\times1000}{3600}=20\ \text{m s}^{-1}\)। 3.6 দিয়ে গুণ করলে 259.2 আসে, সেটা উল্টো দিকের রূপান্তর।`],
+    [R`1 m² সমান কত cm²?`, ['10²', '10³', '10⁴', '10⁶'], 2, R`\(1\ \text{m}^2=100\ \text{cm}\times100\ \text{cm}=10^4\ \text{cm}^2\)। শুধু 100 ধরলে একদিকের রূপান্তর বাদ পড়ে যায়।`],
+    [R`2 লিটার পানির আয়তন কত m³?`, ['2 × 10⁻³', '2 × 10⁻²', '2 × 10³', '2 × 10⁻⁶'], 0, R`\(1\ \text{L}=10^{-3}\ \text{m}^3\), তাই 2 L = \(2\times10^{-3}\ \text{m}^3\)। \(10^{-6}\) হলো 1 mL এর জন্য।`],
+    [R`0.00052 m কে বৈজ্ঞানিক রূপে লিখলে কোনটি হয়?`, ['52 × 10⁻⁵ m', '0.52 × 10⁻³ m', '5.2 × 10⁻⁴ m', '5.2 × 10⁴ m'], 2, R`সামনের সংখ্যাটি 1 থেকে 10 এর মধ্যে হতে হবে, তাই 5.2। দশমিক ডানে 4 ঘর সরেছে, তাই \(10^{-4}\)।`],
+    [R`বলের মাত্রা কোনটি?`, ['[MLT⁻¹]', '[MLT⁻²]', '[ML²T⁻²]', '[ML⁻¹T⁻²]'], 1, R`বল = ভর × ত্বরণ \(=[\text{M}][\text{LT}^{-2}]\)। বাকি তিনটি যথাক্রমে ভরবেগ, কাজ ও চাপের মাত্রা।`],
+    [R`[ML⁻³] কোন রাশির মাত্রা?`, ['আয়তন', 'চাপ', 'ঘনত্ব', 'ওজন'], 2, R`ঘনত্ব = ভর ÷ আয়তন \(=[\text{M}]/[\text{L}^3]=[\text{ML}^{-3}]\)।`],
+    [R`কোন দুটি রাশির মাত্রা একই?`, ['কাজ ও ক্ষমতা', 'কাজ ও শক্তি', 'বল ও চাপ', 'বেগ ও ত্বরণ'], 1, R`কাজ করার সামর্থ্যই শক্তি, দুটির মাত্রাই \([\text{ML}^2\text{T}^{-2}]\), একক J। ক্ষমতায় আরেকটি T ভাগ হয়।`],
+    [R`একটি ভার্নিয়ারের 10 ভাগ প্রধান স্কেলের 9 ভাগের সমান। প্রধান স্কেলের ক্ষুদ্রতম ভাগ 1 mm হলে ভার্নিয়ার ধ্রুবক কত?`, ['1 mm', '0.9 mm', '0.1 mm', '0.01 mm'], 2, R`\(\text{VC}=\dfrac{s}{n}=\dfrac{1}{10}=0.1\ \text{mm}\)। 0.9 mm হলো ভার্নিয়ারের এক ভাগের দৈর্ঘ্য।`],
+    [R`প্রধান স্কেল পাঠ 4.5 cm, ভার্নিয়ার পাঠ 6 এবং ভার্নিয়ার ধ্রুবক 0.01 cm। দৈর্ঘ্য কত?`, ['4.56 cm', '5.1 cm', '4.506 cm', '10.5 cm'], 0, R`\(L=M+V\times\text{VC}=4.5+6\times0.01=4.56\ \text{cm}\)।`],
+    [R`একটি ক্যালিপার্সের শূন্য ত্রুটি +0.02 cm, যন্ত্রের পাঠ 3.48 cm। সঠিক পাঠ কত?`, ['3.50 cm', '3.46 cm', '3.48 cm', '3.28 cm'], 1, R`ধনাত্মক ত্রুটিতে যন্ত্র বেশি দেখায়, তাই \(3.48-0.02=3.46\ \text{cm}\)। যোগ করলে ভুল আরও বাড়ত।`],
+    [R`একটি স্ক্রু গজের পিচ 1 mm, বৃত্তাকার স্কেলে 100 ভাগ। লঘিষ্ঠ গণন কত?`, ['0.1 mm', '0.01 mm', '0.001 mm', '1 mm'], 1, R`লঘিষ্ঠ গণন = পিচ ÷ ভাগসংখ্যা \(=\dfrac{1}{100}=0.01\ \text{mm}\)।`],
+    [R`স্ক্রু গজের বৃত্তাকার স্কেল 5 পাক ঘোরালে স্ক্রু 2.5 mm সরে। পিচ কত?`, ['0.5 mm', '2 mm', '2.5 mm', '12.5 mm'], 0, R`পিচ = এক পাকে সরণ \(=\dfrac{2.5}{5}=0.5\ \text{mm}\)।`],
+    [R`একটি চুলের ব্যাস মাপতে কোন যন্ত্র সবচেয়ে উপযোগী?`, ['মিটার স্কেল', 'ভার্নিয়ার ক্যালিপার্স', 'স্ক্রু গজ', 'মাপার ফিতা'], 2, R`চুলের ব্যাস প্রায় 0.05 থেকে 0.1 mm। ভার্নিয়ারের সবচেয়ে ছোট মাপ এর কাছাকাছি বা বড়, তাই লাগবে 0.01 mm লঘিষ্ঠ গণনের স্ক্রু গজ।`],
+    [R`একটি দণ্ডের দৈর্ঘ্য (50 ± 0.5) cm। শতকরা ত্রুটি কত?`, ['0.01%', '0.5%', '1%', '10%'], 2, R`\(\dfrac{0.5}{50}\times100\%=1\%\)। 0.01 হলো আপেক্ষিক ত্রুটি, শতকরায় নয়।`],
+    [R`একটি বর্গের বাহুতে শতকরা ত্রুটি 2% হলে ক্ষেত্রফলে শতকরা ত্রুটি প্রায় কত?`, ['1%', '2%', '4%', '8%'], 2, R`ক্ষেত্রফলে বাহু দুইবার গুণ হয়, তাই ত্রুটি প্রায় \(2\times2\%=4\%\)। ঠিক হিসাবে \(1.02^2=1.0404\), অর্থাৎ 4.04%।`],
+    [R`নিচের কোনটি লেখা নিয়মমতো?`, ['10 kgs', '10 kg', '10kg', '10 Kg'], 1, R`সংখ্যা ও এককের মাঝে ফাঁকা থাকে, প্রতীকে বহুবচনের s বসে না, আর কিলোর প্রতীক ছোট হাতের k।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
