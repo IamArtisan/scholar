@@ -218,6 +218,19 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 
 ## Week of 2026-12-21
 
+### ভৌত আলোকবিজ্ঞান (Physical Optics), HSC Physics 2nd paper, Chapter 7
+- **Date and route:** 2026-12-24 · [/hsc/physics/2nd-paper/physical-optics/](https://scholar.iamartisan.dev/hsc/physics/2nd-paper/physical-optics/)
+- **Track and topic:** HSC পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ৭: তাড়িতচৌম্বক তরঙ্গ ও বর্ণালি, তরঙ্গমুখ ও হাইগেন্সের নীতি, ব্যতিচার ও সুসঙ্গত উৎস, ইয়ং-এর দ্বি-চিড়, পাতলা পাতে ডোরার সরণ, একক চিড়ের অপবর্তন, গ্রেটিং, সমবর্তন (ম্যালাস, ব্রুস্টার); ৪টি সৃজনশীল প্রশ্ন, সূত্রাবলি, 22টি MCQ (13 sections).
+- **Status:** `auto-published`, `publishedAt: 2026-12-24`
+- **Interactive visuals added:** (1) ইয়ং-এর দ্বি-চিড় ল্যাব (hero): λ 400–700 nm (10), d 0.1–0.6 mm (0.05), D 0.5–2.5 m (0.1), P at y −10 to 10 mm (slider or drag on the screen); live fringes in the real colour, intensity curve, the two waves arriving at P and their sum; buttons for nearest bright/dark fringe, white light, water (n = 1.33), one slit closed, and wave animation. (2) হাইগেন্সের গৌণ তরঙ্গ ল্যাব: angle 0–80°, time 0–100%, refraction or reflection, air→water, air→glass, glass→air (shows total internal reflection past 41.8°). (3) একক চিড় ল্যাব: a 0.05–0.5 mm, λ 400–700 nm, D 0.5–2.5 m. (4) গ্রেটিং ল্যাব: N 100–1200 lines/mm (50), λ 400–700 nm (1), white-light spectra. (5) পোলারয়েড ল্যাব: I₀ 0–100 W/m², analyser 0–180° (5), optional middle polaroid 0–180°. (6) Sort game: 7 everyday effects into ব্যতিচার / অপবর্তন / সমবর্তন.
+- **Formulas and worked examples:** c = fλ, E₀/B₀ = c, I = E₀²/2μ₀c, λ' = λ/n, sin i/sin r = n₂/n₁, φ = 2πΔ/λ, I = I₁ + I₂ + 2√(I₁I₂)cosφ, β = λD/d, y_n = nλD/d, y_m = (2m − 1)λD/2d, sheet shift (μ − 1)tD/d, single slit a sinθ = nλ and central width 2λD/a, grating d sinθ = nλ, Malus I = I₀cos²θ, Brewster μ = tan i_p. 17 worked examples and 4 CQs; library `PhysicalOptics` with 15 deterministic node tests covering every printed answer and all five labs' slider sweeps.
+- **Review notes and edge cases to spot-check:**
+  - Undefined inputs (zero slit gap or width, zero screen distance, an order with sinθ > 1, total internal reflection) return null, so no NaN or Infinity reaches the page. A grating order at exactly 90° is counted, with a note that it can't be seen in practice (for example N = 1000/mm, λ = 500 nm).
+  - "ডোরা ব্যবধান" is used for λD/d and "ডোরার প্রস্থ" is explained as λD/2d. Books differ on this, so please check it against the NCTB wording.
+  - Other terms to check: তাড়িতচৌম্বক, সুসঙ্গত, গৌণ তরঙ্গ, অবম/চরম, গ্রেটিং ধ্রুবক, সমবর্তক, বিশ্লেষক, সমবর্তন কোণ, দ্বৈত প্রতিসরণ, সংকট কোণ. Section numbers 7.1 to 7.9 are this page's own.
+  - Approximations: the wave picture in the double-slit lab is not to scale (the screen is); slits are treated as very narrow, so all fringes are equally bright; the single-slit strip brightens the faint side fringes (the graph shows true values); wavelength-to-colour is approximate; spectrum limits are rounded; polaroids are ideal.
+  - The three-polaroid case, the general two-wave intensity formula and E₀²/2μ₀c go slightly beyond the core syllabus.
+
 ### ওয়াই-ফাই কীভাবে কাজ করে (How Wi-Fi works), Explore · Tech, Chapter 2
 - **Date and route:** 2026-12-24 · [/explore/tech/how-wifi-works/](https://scholar.iamartisan.dev/explore/tech/how-wifi-works/)
 - **Track and topic:** জেনে রাখো (general knowledge) · Tech. An explainer for any reader, with no CQs. 10 sections: radio waves, bits on a wave, distance and decibels, walls and the two bands, router placement lab, channels, where speed comes from, everyday and safe use, a formula sheet and 17 MCQs. Links to the HSC Waves chapter (/hsc/physics/1st-paper/waves/#terms).
