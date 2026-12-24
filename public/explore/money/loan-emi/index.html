@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>কিস্তি ও লোন কীভাবে হিসাব হয় · জেনে রাখো টাকা-পয়সার হিসাব · Explore | Scholar</title>
+<meta name="description" content="লোনের কিস্তি (EMI) সহজ ভাষায়: প্রতি কিস্তিতে সুদ ও আসলের ভাগ, কিস্তির সূত্র, পরিশোধ সূচি, ফ্ল্যাট বনাম ক্রমহ্রাসমান হার, লোন ক্যালকুলেটর, বাড়তি শোধের ল্যাব আর অনুশীলনসহ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/explore/money/loan-emi/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="কিস্তি ও লোন কীভাবে হিসাব হয় · জেনে রাখো টাকা-পয়সার হিসাব · Explore">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/explore/money/loan-emi/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+.key{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14.5px;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{width:12px;height:12px;border-radius:3px}
+.ln-row{padding:0 22px 12px}
+#lnP{width:100%;min-width:0;font-family:var(--mono);font-size:16px;padding:6px 12px;border:2px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink)}
+#lnP:focus{outline:none;border-color:var(--a)}
+.ln-tab{padding:0 22px 14px}
+.ln-tab summary{cursor:pointer;font-weight:600;padding:6px 0}
+.ln-scroll{max-height:340px;overflow:auto;background:var(--paper);border-radius:16px;padding:0 12px}
+.ln-scroll table.t{margin:0}
+.ln-scroll td{font-family:var(--mono);font-size:14px;white-space:nowrap}
+.ln-scroll th{position:sticky;top:0;background:var(--paper)}
+</style>
+</head>
+<body data-chapter="explore/money/loan-emi" data-chapter-title="কিস্তি ও লোন কীভাবে হিসাব হয়" data-chapter-sub="জেনে রাখো টাকা-পয়সার হিসাব, অধ্যায় ৩">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/explore/">জেনে রাখো</a><span class="sep">/</span><a href="/explore/money/">টাকা-পয়সার হিসাব</a><span class="sep">/</span><b aria-current="page">৩. কিস্তি ও লোন কীভাবে হিসাব হয়</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">জেনে রাখো টাকা-পয়সার হিসাব, অধ্যায় ৩</div>
+  <h1>কিস্তি ও লোন কীভাবে হিসাব হয়<span class="en">How loan EMIs work</span></h1>
+  <p class="lead">লোনের কিস্তি প্রতি মাসে সমান, কিন্তু ভেতরটা সমান নয়। শুরুর কিস্তির বড় অংশ যায় সুদে, শেষের কিস্তির প্রায় পুরোটাই আসলে। নিচের স্লাইডার টেনে যেকোনো একটা কিস্তি খুলে দেখো।</p>
+
+  <div class="lab" id="sp">
+    <div class="lab-head"><b>কিস্তির ভেতরে কী আছে</b><span class="tag">৳10,00,000 লোন · প্রতিটি স্তম্ভ একটি কিস্তি</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="spSvg" viewBox="0 0 420 300" role="img" aria-label="প্রতি মাসের কিস্তিতে সুদ ও আসলের ভাগ: নিচের অংশ আসল, ওপরের অংশ সুদ"></svg></div>
+      <div class="controls">
+        <div class="key"><span><i style="background:var(--b)"></i>সুদ</span><span><i style="background:var(--a)"></i>আসল শোধ</span></div>
+        <div class="ctl"><label for="spK">কত নম্বর কিস্তি <output id="spKo"></output></label><input type="range" id="spK" min="1" max="120" step="1" value="1"></div>
+        <div class="ctl"><label for="spR">সুদের হার (বছরে) <output id="spRo"></output></label><input type="range" id="spR" min="0" max="20" step="0.5" value="12"></div>
+        <div class="ctl"><label for="spT">মেয়াদ <output id="spTo"></output></label><input type="range" id="spT" min="1" max="20" step="1" value="10"></div>
+        <div class="btns"><button class="b" type="button" id="spGo">▶ মাস চালাও</button></div>
+        <dl class="readout" id="spOut"></dl>
+      </div>
+    </div>
+    <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="spWork"></ol></div>
+  </div>
+  <div class="note"><b>হারগুলো উদাহরণ, কোনো ব্যাংকের আসল হার নয়।</b> এই পাতার 10%, 12% ইত্যাদি সহজ হিসাবের জন্য নেওয়া। আসল হার, ফি আর নিয়ম ব্যাংক ও সময়ভেদে বদলায়। লোন নেওয়ার আগে ব্যাংকের লিখিত শর্ত দেখো।</div>
+</header>
+
+<section class="chap" id="balance" data-title="সুদ বসে বাকি আসলের ওপর" data-n="১">
+<div class="sec-head"><span class="num">১</span><h2>সুদ বসে বাকি আসলের ওপর<span class="en">Interest on what you still owe</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বন্ধুর একটা ঘর ভাড়া নিয়েছ, আর প্রতি মাসে ঘরের একটু করে কিনে নিচ্ছ। যতটুকু এখনো কেনা হয়নি, ভাড়া দেবে শুধু ততটুকুর। লোনেও তাই: যে <b>আসল</b> এখনো বাকি, সুদ শুধু তার ওপর।</p>
+<ul>
+  <li><b>আসল</b> (Principal, P): যত টাকা ধার নিয়েছ।</li>
+  <li><b>মাসিক হার</b> (i): বছরের হারকে 12 দিয়ে ভাগ। বছরে 12% মানে মাসে 1%, অর্থাৎ \(i=0.01\)।</li>
+  <li><b>মেয়াদ</b> (n): মোট কতগুলো মাসিক কিস্তি।</li>
+  <li><b>কিস্তি</b> (EMI, Equated Monthly Instalment): প্রতি মাসে সমান যে টাকা দাও। এতে সুদ আর আসল দুটোই থাকে।</li>
+</ul>
+<p>প্রতি মাসে একই তিনটি কাজ হয়:</p>
+<ol>
+  <li>এ মাসের সুদ = বাকি আসল × মাসিক হার</li>
+  <li>আসল শোধ = কিস্তি − এ মাসের সুদ</li>
+  <li>নতুন বাকি আসল = আগের বাকি আসল − আসল শোধ</li>
+</ol>
+<p>বাকি আসল কমলে পরের মাসের সুদও কমে। কিস্তি একই থাকে বলে বেঁচে যাওয়া টাকাটা আসলে যায়। এই পদ্ধতির নাম <b>ক্রমহ্রাসমান স্থিতি</b> (reducing balance)।</p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">৳10,00,000 লোন, বছরে 12%, কিস্তি ৳14,347। প্রথম কিস্তির কত টাকা সুদ আর কত টাকা আসল?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(P=1000000\), \(i=\dfrac{12}{12\times100}=0.01\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>সুদ \(=1000000\times0.01=10000\)</li><li>আসল শোধ \(=14347-10000=4347\)</li><li>নতুন বাকি আসল \(=1000000-4347=995653\)</li></ol></div>
+<span class="ans">সুদ ৳10,000, আসল মাত্র ৳4,347</span></div></details>
+</section>
+
+<section class="chap" id="emi" data-title="কিস্তির সূত্র (EMI)" data-n="২">
+<div class="sec-head"><span class="num">২</span><h2>কিস্তিটা কত হবে?<span class="en">The EMI formula</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কিস্তি এমন হতে হবে যেন শেষ কিস্তির পর বাকি আসল ঠিক শূন্য হয়। কম হলে লোন শেষ হবে না, বেশি হলে আগেই শেষ হয়ে যাবে। সেই ঠিকঠাক অঙ্কটাই দেয় এই সূত্র:</p>
+<div class="eq">\[E=\frac{P\,i\,(1+i)^n}{(1+i)^n-1}\]</div>
+<p class="small">E = মাসিক কিস্তি, P = আসল, i = মাসিক হার দশমিকে (বার্ষিক হার% ÷ 1200), n = কিস্তির সংখ্যা। কিস্তি প্রতি মাসের শেষে দেওয়া হয় ধরে।</p>
+<h3>সূত্রটা এল কোথা থেকে</h3>
+<ol class="method">
+  <li><span>কিছুই শোধ না করলে লোনটা <a href="/explore/money/compound-interest/#compound">চক্রবৃদ্ধি সুদে</a> n মাসে হতো \(P(1+i)^n\)।</span></li>
+  <li><span>কিন্তু তুমি প্রতি মাসে E দিচ্ছ। প্রথম কিস্তি বাকি \(n-1\) মাস ধরে সুদ বাঁচায়, শেষ কিস্তি এক মাসও নয়। সব কিস্তির মোট মূল্য \(E\left[1+(1+i)+\cdots+(1+i)^{n-1}\right]=E\,\dfrac{(1+i)^n-1}{i}\)।</span></li>
+  <li><span>লোন শেষ মানে দুটো সমান। সেখান থেকে E বের করলেই ওপরের সূত্র।</span></li>
+</ol>
+<div class="note"><b>হার শূন্য হলে?</b> \(i=0\) বসালে সূত্রে হয় \(\frac{0}{0}\), যার মান বের করা যায় না। তখন সরাসরি ভাগ করো: \(E=\dfrac{P}{n}\)। "০% সুদে কিস্তি" অফারের হিসাব এটাই। তবে দেখে নাও, জিনিসের দাম বা প্রসেসিং ফি বাড়িয়ে ধরা হয়েছে কি না।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">৳1,00,000 লোন, বছরে 12%, মেয়াদ ১২ মাস। মাসিক কিস্তি আর মোট সুদ কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(P=100000\), \(i=0.01\), \(n=12\)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(E=\dfrac{P\,i\,(1+i)^n}{(1+i)^n-1}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\((1.01)^{12}=1.126825\)</li><li>\(E=\dfrac{100000\times0.01\times1.126825}{0.126825}\approx8884.88\)</li><li>মোট শোধ \(=8884.88\times12\approx106618.55\)</li><li>মোট সুদ \(=106618.55-100000=6618.55\)</li></ol></div>
+<span class="ans">কিস্তি প্রায় ৳8,885, মোট সুদ প্রায় ৳6,619</span></div></details>
+<details class="ex"><summary><span class="q">৳60,000 দামের ফোন ০% সুদে ১২ কিস্তিতে। মাসে কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>হার শূন্য, তাই সুদ নেই। আসলকে মাস দিয়ে ভাগ করলেই হয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(E=\dfrac{60000}{12}=5000\)</li></ol></div>
+<span class="ans">৳5,000</span></div></details>
+<details class="ex"><summary><span class="q">৳50,000 লোন, বছরে 12%, মেয়াদ মাত্র ১ মাস। কত শোধ করতে হবে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(n=1\) হলে \(E=\dfrac{P\,i\,(1+i)}{i}=P(1+i)\)</li><li>\(E=50000\times1.01=50500\)</li></ol></div>
+<span class="ans">৳50,500: পুরো আসল আর এক মাসের সুদ</span></div></details>
+</section>
+
+<section class="chap" id="schedule" data-title="কিস্তির তালিকা" data-n="৩">
+<div class="sec-head"><span class="num">৩</span><h2>মাস ধরে ধরে তালিকা<span class="en">The amortisation table</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রতি মাসের সুদ, আসল আর বাকি পরপর লিখলে যে তালিকা হয়, ব্যাংকের ভাষায় তা <b>পরিশোধ সূচি</b> (amortisation schedule)। ছোট একটা লোন দিয়ে পুরোটা দেখি: ৳60,000, বছরে 12%, ৩ কিস্তি।</p>
+<div class="tw"><table class="t"><tr><th>মাস</th><th>কিস্তি</th><th>সুদ (বাকির 1%)</th><th>আসল শোধ</th><th>বাকি আসল</th></tr>
+<tr><td>১</td><td>৳20,401.33</td><td>৳600.00</td><td>৳19,801.33</td><td>৳40,198.67</td></tr>
+<tr><td>২</td><td>৳20,401.33</td><td>৳401.99</td><td>৳19,999.34</td><td>৳20,199.33</td></tr>
+<tr><td>৩</td><td>৳20,401.33</td><td>৳201.99</td><td>৳20,199.33</td><td>৳0</td></tr>
+<tr><th>মোট</th><th>৳61,203.98</th><th>৳1,203.98</th><th>৳60,000</th><th></th></tr></table></div>
+<p class="small">প্রতিটি ঘর আলাদা করে দুই দশমিকে আনা, তাই কোথাও ৳0.01 এদিক-ওদিক দেখাতে পারে। আসল ব্যাংক কিস্তিকে পূর্ণ টাকায় আনে আর শেষ কিস্তিতে সামান্য কম-বেশি মিলিয়ে নেয়।</p>
+<p>তালিকা না বানিয়েও k টি কিস্তির পর বাকি আসল বের করা যায়:</p>
+<div class="eq">\[B_k=P\,\frac{(1+i)^n-(1+i)^k}{(1+i)^n-1}\]</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">৳10,00,000 লোন, বছরে 12%, ১০ বছর। ৫ বছর (৬০ কিস্তি) পরে কত আসল বাকি থাকে?</span></summary><div class="sol">
+<div class="row idea"><b>অনুমান</b><div>অর্ধেক সময় গেছে, তাই মনে হয় অর্ধেক, মানে ৳5,00,000 বাকি।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\((1.01)^{120}=3.300387\), \((1.01)^{60}=1.816697\)</li><li>\(B_{60}=1000000\times\dfrac{3.300387-1.816697}{3.300387-1}\approx644974\)</li></ol></div>
+<span class="ans">প্রায় ৳6,44,974, মানে প্রায় 64% এখনো বাকি</span></div></details>
+</section>
+
+<section class="chap" id="flat" data-title="ফ্ল্যাট রেট বনাম ক্রমহ্রাসমান" data-n="৪">
+<div class="sec-head"><span class="num">৪</span><h2>একই 12%, দুই রকম খরচ<span class="en">Flat rate vs reducing balance</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কোথাও কোথাও সুদ ধরা হয় <b>ফ্ল্যাট রেটে</b> (flat rate)। এখানে সুদ বসে শুরুর পুরো আসলের ওপর, পুরো মেয়াদ জুড়ে। তুমি অর্ধেক শোধ করে ফেললেও সুদ পুরোটার ওপরই চলে:</p>
+<div class="eq">\[I=\frac{P\,r\,n}{12},\qquad E_{\text{flat}}=\frac{P+I}{n}\]</div>
+<p class="small">r = বার্ষিক হার দশমিকে (12% = 0.12)।</p>
+<div class="tw"><table class="t"><tr><th>৳1,00,000, 12%, ১২ মাস</th><th>ক্রমহ্রাসমান</th><th>ফ্ল্যাট</th></tr>
+<tr><td>সুদ বসে</td><td>বাকি আসলের ওপর</td><td>পুরো আসলের ওপর</td></tr>
+<tr><td>মাসিক কিস্তি</td><td>৳8,885</td><td>৳9,333</td></tr>
+<tr><td>মোট সুদ</td><td>৳6,619</td><td>৳12,000</td></tr></table></div>
+<div class="def"><b>তুলনার নিয়ম:</b> ফ্ল্যাট 12% আর ক্রমহ্রাসমান 12% এক জিনিস নয়। এক মাসের বেশি মেয়াদে ফ্ল্যাট রেট সব সময় বেশি খরচের। ওপরের ফ্ল্যাট 12% আসলে ক্রমহ্রাসমান হিসাবে প্রায় <b>21.5%</b>। তাই আগে জিজ্ঞেস করো: "হারটা ফ্ল্যাট, নাকি reducing?"</div>
+<p>কেন প্রায় দ্বিগুণ? কিস্তি দিতে দিতে মেয়াদজুড়ে গড়ে তোমার হাতে থাকে আসলের প্রায় অর্ধেক। অথচ ফ্ল্যাট রেটে সুদ দাও পুরোটার। ১ মাসের লোনে মাঝপথে কিছু শোধ হয় না, তাই সেখানে দুই পদ্ধতি সমান।</p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">৳2,00,000 লোন, ২৪ মাস। দোকান ক: ফ্ল্যাট 10%। ব্যাংক খ: ক্রমহ্রাসমান 14%। কোনটা সস্তা?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>শুধু হার দেখে নয়, মোট সুদ দেখে তুলনা করো।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>ক: \(I=200000\times0.10\times2=40000\), \(E=\dfrac{240000}{24}=10000\)</li><li>খ: \(i=\dfrac{0.14}{12}=0.0116667\), \((1+i)^{24}=1.320987\)</li><li>\(E=\dfrac{200000\times0.0116667\times1.320987}{0.320987}\approx9602.58\)</li><li>খ-এর মোট সুদ \(=9602.58\times24-200000\approx30462\)</li></ol></div>
+<span class="ans">খ সস্তা: হার বেশি দেখালেও সুদ প্রায় ৳9,538 কম</span></div></details>
+</section>
+
+<section class="chap" id="lab" data-title="ল্যাব: কিস্তির ক্যালকুলেটর" data-n="৫">
+<div class="sec-head"><span class="num">৫</span><h2>কিস্তির ক্যালকুলেটর<span class="en">Loan calculator</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটা নমুনা বেছে নাও বা নিজের সংখ্যা বসাও। পদ্ধতি বদলে দেখো, একই হারে খরচ কতটা পাল্টায়।</p>
+<div class="lab" id="ln">
+  <div class="lab-head"><b>লোন ক্যালকুলেটর</b><span class="tag">হারগুলো উদাহরণ</span></div>
+  <div class="btns ln-row" id="lnPre" role="group" aria-label="নমুনা লোন">
+    <button class="b" type="button" data-v="30000,15,12">ফোন</button><button class="b" type="button" data-v="200000,14,24">মোটরসাইকেল</button><button class="b" type="button" data-v="3000000,10,240">বাড়ি</button><button class="b" type="button" data-v="60000,0,12">০% অফার</button><button class="b" type="button" data-v="50000,12,1">১ মাস</button>
+  </div>
+  <div class="lab-body">
+    <div class="stage">
+      <svg id="lnSvg" viewBox="0 0 420 270" role="img" aria-label="প্রতি কিস্তিতে সুদ ও আসলের ভাগ"></svg>
+      <svg id="lnCmp" viewBox="0 0 420 128" role="img" aria-label="দুই পদ্ধতিতে মোট শোধের তুলনা"></svg>
+    </div>
+    <div class="controls">
+      <div class="btns" id="lnM" role="group" aria-label="সুদের পদ্ধতি"><button class="b on" type="button" data-m="reducing" aria-pressed="true">ক্রমহ্রাসমান</button><button class="b" type="button" data-m="flat" aria-pressed="false">ফ্ল্যাট</button></div>
+      <div class="ctl"><label for="lnP">লোনের পরিমাণ (৳) <output id="lnPo"></output></label><input type="number" id="lnP" inputmode="numeric" min="0" max="100000000" step="1000" value="200000"></div>
+      <div class="ctl"><label for="lnR">সুদের হার (বছরে) <output id="lnRo"></output></label><input type="range" id="lnR" min="0" max="30" step="0.25" value="14"></div>
+      <div class="ctl"><label for="lnN">মেয়াদ <output id="lnNo"></output></label><input type="range" id="lnN" min="1" max="360" step="1" value="24"></div>
+      <div class="key"><span><i style="background:var(--b)"></i>সুদ</span><span><i style="background:var(--a)"></i>আসল</span></div>
+      <dl class="readout" id="lnOut" aria-live="polite"></dl>
+    </div>
+  </div>
+  <details class="ln-tab" id="lnTab"><summary>সব কিস্তির তালিকা দেখো</summary>
+    <div class="ln-scroll" tabindex="0" role="region" aria-label="কিস্তির তালিকা"><table class="t"><thead><tr><th>মাস</th><th>সুদ</th><th>আসল</th><th>বাকি</th></tr></thead><tbody id="lnRows"></tbody></table></div>
+  </details>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="lnWork"></ol></div>
+</div>
+<p class="small">লোনের পরিমাণ ৳0 থেকে ৳10 কোটি পর্যন্ত লেখা যায়। প্রসেসিং ফি, বিমা, ভ্যাট বা দেরির জরিমানা ধরা হয়নি। এগুলো থাকলে আসল খরচ আরও বেশি।</p>
+<div class="note"><b>খেলে দেখো:</b> "বাড়ি" চাপো: ৳30 লাখ, 10%, ২০ বছর। মোট সুদ প্রায় ৳39.5 লাখ, মানে ধার নেওয়া টাকার চেয়েও বেশি। এবার মেয়াদ কমিয়ে কিস্তি আর মোট সুদ দুটোই লক্ষ করো।</div>
+</section>
+
+<section class="chap" id="save" data-title="মেয়াদ ও বাড়তি কিস্তি" data-n="৬">
+<div class="sec-head"><span class="num">৬</span><h2>মেয়াদ আর একটু বাড়তি শোধ<span class="en">Tenure and paying a little extra</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>মেয়াদ বাড়ালে কিস্তি হালকা হয়, কিন্তু বাকি আসল বেশি দিন থাকে, তাই মোট সুদ বাড়ে। ৳10,00,000 লোন, বছরে 12%:</p>
+<div class="tw"><table class="t"><tr><th>মেয়াদ</th><th>মাসিক কিস্তি</th><th>মোট সুদ</th></tr>
+<tr><td>৫ বছর</td><td>৳22,244</td><td>৳3,34,667</td></tr>
+<tr><td>১০ বছর</td><td>৳14,347</td><td>৳7,21,651</td></tr>
+<tr><td>২০ বছর</td><td>৳11,011</td><td>৳16,42,607</td></tr></table></div>
+<p>১০ থেকে ২০ বছর করলে কিস্তি কমে মাত্র ৳3,336, অথচ সুদ বেড়ে ২ গুণেরও বেশি হয়।</p>
+<p>উল্টো দিকেও কাজ করে। কিস্তির চেয়ে একটু বেশি দিলে বাড়তি টাকার পুরোটা আসল কমায়, আর তার ওপর বাকি মেয়াদের সব সুদ বেঁচে যায়:</p>
+<div class="lab" id="ex">
+  <div class="lab-head"><b>বাড়তি শোধের ল্যাব</b><span class="tag">বাকি আসল কত দ্রুত নামে</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="exSvg" viewBox="0 0 420 300" role="img" aria-label="সময়ের সাথে বাকি আসলের লেখচিত্র: সাধারণ কিস্তি ও বাড়তি শোধসহ"></svg></div>
+    <div class="controls">
+      <div class="key"><span><i style="background:var(--muted)"></i>শুধু কিস্তি</span><span><i style="background:var(--r)"></i>বাড়তিসহ</span></div>
+      <div class="ctl"><label for="exP">লোন <output id="exPo"></output></label><input type="range" id="exP" min="1" max="50" step="1" value="10"></div>
+      <div class="ctl"><label for="exR">সুদের হার (বছরে) <output id="exRo"></output></label><input type="range" id="exR" min="0" max="20" step="0.5" value="12"></div>
+      <div class="ctl"><label for="exT">মেয়াদ <output id="exTo"></output></label><input type="range" id="exT" min="1" max="25" step="1" value="10"></div>
+      <div class="ctl"><label for="exX">মাসে বাড়তি <output id="exXo"></output></label><input type="range" id="exX" min="0" max="20000" step="500" value="2000"></div>
+      <dl class="readout" id="exOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="exWork"></ol></div>
+</div>
+<p class="small">সব লোনে ইচ্ছেমতো বাড়তি শোধ করা যায় না। আগাম শোধে ফি থাকতে পারে, আর ফ্ল্যাট রেটের লোনে সুদ আগেই ঠিক করা থাকে বলে সাশ্রয় না-ও হতে পারে। শর্ত দেখে নাও।</p>
+<div class="def"><b>লোন নেওয়ার আগে চারটি প্রশ্ন:</b> হারটা ফ্ল্যাট নাকি ক্রমহ্রাসমান? সব মিলিয়ে মোট কত শোধ করব? কিস্তি ছাড়া আর কী ফি আছে? আগে শোধ করলে কী হয়?</div>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p class="small">P = আসল, r = বার্ষিক হার দশমিকে, i = r/12, n = কিস্তির সংখ্যা (মাস), E = মাসিক কিস্তি।</p>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো" aria-label="সূত্র খোঁজো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">মাসিক হার (monthly rate)</div><div class="eq">\(i=\dfrac{r}{12}\)</div><div class="fw">বছরে 12% মানে i = 0.01</div></div>
+<div class="fitem"><div class="fn">মাসিক কিস্তি (EMI)</div><div class="eq">\(E=\dfrac{P\,i\,(1+i)^n}{(1+i)^n-1}\)</div><div class="fw">ক্রমহ্রাসমান স্থিতিতে, কিস্তি মাসের শেষে</div></div>
+<div class="fitem"><div class="fn">শূন্য হারে কিস্তি (zero interest)</div><div class="eq">\(E=\dfrac{P}{n}\)</div><div class="fw">i = 0 হলে মূল সূত্র চলে না</div></div>
+<div class="fitem"><div class="fn">k-তম কিস্তির সুদ ও আসল</div><div class="eq">\(I_k=B_{k-1}\,i,\quad E-I_k\)</div><div class="fw">আগের মাসের বাকি আসলের ওপর সুদ, বাকিটা আসল শোধ</div></div>
+<div class="fitem"><div class="fn">k কিস্তির পর বাকি আসল (balance)</div><div class="eq">\(B_k=P\,\dfrac{(1+i)^n-(1+i)^k}{(1+i)^n-1}\)</div><div class="fw">k = 0 হলে P, k = n হলে 0</div></div>
+<div class="fitem"><div class="fn">মোট শোধ ও মোট সুদ (total interest)</div><div class="eq">\(E\,n,\quad E\,n-P\)</div><div class="fw">লোন তুলনার আসল মাপকাঠি</div></div>
+<div class="fitem"><div class="fn">ফ্ল্যাট রেট (flat rate)</div><div class="eq">\(I=\dfrac{P\,r\,n}{12},\quad E=\dfrac{P+I}{n}\)</div><div class="fw">পুরো আসলের ওপর পুরো মেয়াদের সুদ</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>নিজেকে যাচাই করো<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল আর কেন, তা দেখাবে। আলাদা করে বলা না থাকলে সুদ ক্রমহ্রাসমান স্থিতিতে, হার বার্ষিক, কিস্তি মাসিক।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p>সুদের ওপর সুদ কীভাবে জমে, তা জানতে পড়ো <a href="/explore/money/compound-interest/">চক্রবৃদ্ধি সুদ</a>। কিস্তি জমিয়ে সঞ্চয়ের হিসাব আছে <a href="/explore/money/compound-interest/#dps">মাসিক সঞ্চয় (DPS)</a> অংশে।</p>
+<p><a href="/explore/money/">← সব অধ্যায়: টাকা-পয়সার হিসাব</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/compound-interest.js"></script>
+<script src="/assets/js/lib/loan-emi.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, fmt, el, text, readout, work, bindRange, plot, loop } = Scholar;
+  const L = window.LoanEmi, C = window.CompoundInterest; // C is used only for taka formatting
+  const tk = (x, d = 0) => C.taka(x, d);
+  const share = (a, b) => (b > 0 ? fmt(a / b * 100, 1) + '%' : '—');
+  const span = n => {
+    const y = Math.floor(n / 12), m = n % 12;
+    return [y ? y + ' বছর' : '', m || !y ? m + ' মাস' : ''].filter(Boolean).join(' ');
+  };
+  const rateStep = r => ['মাসিক হার', 'i = ' + fmt(r) + ' / 1200 = ' + fmt(r / 1200, 6)];
+
+  /* ---------- instalment bars, shared by the hero and the calculator ---------- */
+  // One bar per instalment: principal at the bottom, interest on top. `mark` outlines instalment number k.
+  function bars(svg, rows, mark) {
+    const n = rows.length || 1, top = Math.max(...rows.map(r => r.pay), 0);
+    const [div, unit] = C.axisUnit(top);
+    const g = plot(svg, { x: [0.5, n + 0.5], y: [0, top ? top / div * 1.12 : 1], ticks: false, series: [] });
+    const w = (g.W - g.L - g.R) / n, gap = w > 5 ? w * 0.18 : 0;
+    const layer = (from, to, color) => {
+      const d = rows.map(r => {
+        const x = (g.X(r.k - 0.5) + gap / 2).toFixed(2), y1 = g.Y(from(r) / div).toFixed(2), y2 = g.Y(to(r) / div).toFixed(2);
+        return 'M' + x + ',' + y1 + 'V' + y2 + 'h' + (w - gap + (gap ? 0 : 0.3)).toFixed(2) + 'V' + y1 + 'Z';
+      }).join('');
+      el('path', { d, style: 'fill:var(' + color + ')' }, svg);
+    };
+    layer(() => 0, r => r.principal, '--a');
+    layer(r => r.principal, r => r.pay, '--b');
+    if (top) {
+      el('text', { x: g.L - 5, y: g.Y(top / div) + 4, class: 'tick', 'text-anchor': 'end', text: fmt(top / div, 1) }, svg);
+      el('text', { x: g.L + 4, y: g.T + 4, class: 'tick', text: unit }, svg);
+    }
+    [...new Set([1, Math.round((n + 1) / 2), n])].forEach(k => el('text', { x: g.X(k), y: g.H - g.B + 15, class: 'tick', 'text-anchor': 'middle', text: k }, svg));
+    el('text', { x: g.W - g.R, y: g.H - 2, class: 'tick', 'text-anchor': 'end', text: 'কিস্তি নম্বর' }, svg);
+    if (mark && rows[mark - 1]) {
+      const r = rows[mark - 1], x = g.X(mark - 0.5), y = g.Y(r.pay / div), bw = Math.max(w, 4);
+      el('rect', { x: Math.min(x, g.W - g.R - bw), y: y - 3, width: bw, height: g.Y(0) - y + 3, fill: 'none', style: 'stroke:var(--ink)', 'stroke-width': 2.2, rx: 2 }, svg);
+    }
+  }
+
+  /* ---------- hero ---------- */
+  const SPP = 1000000;
+  function spDraw() {
+    const r = +$('#spR').value, n = +$('#spT').value * 12, kIn = $('#spK');
+    if (+kIn.max !== n) { kIn.max = n; $('#spKo').textContent = kIn.value; } // the browser pulls the value down to the new max
+    const k = +kIn.value, rows = L.schedule(SPP, r, n), x = rows[k - 1], before = k > 1 ? rows[k - 2].balance : SPP;
+    bars($('#spSvg'), rows, k);
+    readout($('#spOut'), [
+      ['মাসিক কিস্তি', '<b>' + tk(x.pay) + '</b>'],
+      ['এর মধ্যে সুদ', tk(x.interest) + ' (' + share(x.interest, x.pay) + ')'],
+      ['আসল শোধ', tk(x.principal)],
+      ['এরপর বাকি আসল', tk(x.balance) + ' (' + share(x.balance, SPP) + ')']
+    ]);
+    work($('#spWork'), [
+      ['এ মাসের সুদ: বাকি আসল × মাসিক হার', tk(before) + ' × ' + fmt(r) + '% / 12 = ' + tk(x.interest)],
+      ['কিস্তির বাকিটা আসল শোধ করে', tk(x.pay) + ' − ' + tk(x.interest) + ' = ' + tk(x.principal)],
+      ['নতুন বাকি আসল', tk(before) + ' − ' + tk(x.principal) + ' = ' + tk(x.balance)],
+      ...(r === 0 ? [['হার শূন্য, তাই প্রতিটি কিস্তির পুরোটাই আসল', '']] : [])
+    ]);
+  }
+  const spK = bindRange('spK', '', spDraw), spR = bindRange('spR', '%', spDraw), spT = bindRange('spT', ' বছর', spDraw);
+  const spStop = () => { spin.reset(); $('#spGo').textContent = '▶ মাস চালাও'; };
+  const spin = loop((dt, t) => {
+    const n = +$('#spK').max, k = Math.min(n, 1 + Math.floor(t / 6 * n)); // the whole loan in about 6 seconds
+    spK.inp.value = k; spK.upd();
+    if (k >= n) { $('#spGo').textContent = '▶ মাস চালাও'; return false; }
+  });
+  $('#spGo').addEventListener('click', () => {
+    if (spin.running) { spStop(); return; }
+    spin.reset();
+    if (spin.start()) $('#spGo').textContent = '❚❚ থামাও';
+    else { spK.inp.value = spK.inp.max; spK.upd(); } // reduced motion: jump to the last instalment
+  });
+  ['pointerdown', 'keydown'].forEach(ev => $$('#sp input').forEach(i => i.addEventListener(ev, spStop)));
+  spR.upd(); spT.upd(); spK.upd();
+
+  /* ---------- calculator ---------- */
+  let method = 'reducing';
+  // Reads the amount box, kept inside its own min and max; blank or invalid counts as 0.
+  const amount = () => { const i = $('#lnP'); return Math.min(+i.max, Math.max(0, Number.isFinite(i.valueAsNumber) ? i.valueAsNumber : 0)); };
+  function lnTable(rows) {
+    if (!$('#lnTab').open) return;
+    $('#lnRows').innerHTML = rows.map(r => '<tr><td>' + r.k + '</td><td>' + tk(r.interest) + '</td><td>' + tk(r.principal) + '</td><td>' + tk(r.balance) + '</td></tr>').join('');
+  }
+  function lnCompare(P, red, fl) {
+    const svg = $('#lnCmp'), max = Math.max(red.total, fl.total, 1), W = 396;
+    svg.textContent = '';
+    text(svg, 12, 18, 'মোট শোধ, একই হারে', '--muted', { 'font-size': 12 });
+    [['reducing', 'ক্রমহ্রাসমান', red], ['flat', 'ফ্ল্যাট', fl]].forEach(([m, name, s], j) => {
+      const y = 30 + j * 48, on = m === method ? 1 : 0.45;
+      text(svg, 12, y + 10, name + ': ' + tk(s.total), '--ink', { 'font-size': 12 });
+      el('rect', { x: 12, y: y + 17, width: P / max * W, height: 16, style: 'fill:var(--a)', opacity: on }, svg);
+      el('rect', { x: 12 + P / max * W, y: y + 17, width: s.interest / max * W, height: 16, style: 'fill:var(--b)', opacity: on }, svg);
+    });
+  }
+  function lnDraw() {
+    const P = amount(), r = +$('#lnR').value, n = +$('#lnN').value, isFlat = method === 'flat';
+    const red = L.summary(P, r, n), fl = L.summary(P, r, n, 'flat'), s = isFlat ? fl : red;
+    const rows = isFlat ? L.flatSchedule(P, r, n) : L.schedule(P, r, n);
+    $('#lnPo').textContent = C.words(P);
+    bars($('#lnSvg'), rows);
+    lnCompare(P, red, fl);
+    lnTable(rows);
+    readout($('#lnOut'), [
+      ['মাসিক কিস্তি', '<b>' + tk(s.emi) + '</b>'],
+      ['মোট শোধ', tk(s.total)],
+      ['মোট সুদ', tk(s.interest)],
+      ['আসলের তুলনায় সুদ', share(s.interest, P)],
+      ['ফ্ল্যাট হলে বাড়তি সুদ', tk(fl.interest - red.interest)],
+      ['ফ্ল্যাট ' + fmt(r) + '% আসলে', fmt(L.flatToReducing(r, n), 1) + '% reducing']
+    ]);
+    const steps = [];
+    if (P === 0) steps.push(['লোনের পরিমাণ শূন্য, তাই কোনো কিস্তি নেই', '']);
+    else if (isFlat) {
+      steps.push(['পুরো আসলের ওপর পুরো মেয়াদের সুদ', 'I = ' + tk(P) + ' × ' + fmt(r) + '% × ' + n + ' / 12 = ' + tk(s.interest)]);
+      steps.push(['আসল আর সুদ যোগ করে মাস দিয়ে ভাগ', 'E = (' + tk(P) + ' + ' + tk(s.interest) + ') / ' + n + ' = ' + tk(s.emi, 2)]);
+    } else if (r === 0) steps.push(['হার শূন্য, তাই শুধু আসলকে মাস দিয়ে ভাগ', 'E = ' + tk(P) + ' / ' + n + ' = ' + tk(s.emi, 2)]);
+    else {
+      const i = r / 1200, f = Math.pow(1 + i, n);
+      steps.push(rateStep(r));
+      steps.push(['গুণক', '(1 + i)^' + n + ' = ' + fmt(f, 6)]);
+      steps.push(['কিস্তি', 'E = ' + tk(P) + ' × ' + fmt(i, 6) + ' × ' + fmt(f, 6) + ' / (' + fmt(f, 6) + ' − 1) = ' + tk(s.emi, 2)]);
+      steps.push(['মোট সুদ', tk(s.emi, 2) + ' × ' + n + ' − ' + tk(P) + ' = ' + tk(s.interest)]);
+    }
+    if (P && n === 1) steps.push(['মেয়াদ ১ মাস: পুরো আসল আর এক মাসের সুদ একবারেই শোধ, তাই দুই পদ্ধতিতে ফল একই', '']);
+    work($('#lnWork'), steps);
+  }
+  const lnR = bindRange('lnR', '%', lnDraw);
+  const lnN = { inp: $('#lnN'), upd() { $('#lnNo').textContent = span(+this.inp.value) + (+this.inp.value >= 12 ? ' (' + this.inp.value + ' মাস)' : ''); lnDraw(); } };
+  $('#lnN').addEventListener('input', () => lnN.upd());
+  $('#lnP').addEventListener('input', lnDraw);
+  $('#lnTab').addEventListener('toggle', lnDraw);
+  $('#lnM').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    method = b.dataset.m;
+    $$('#lnM button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    lnDraw();
+  });
+  $('#lnPre').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const [P, r, n] = b.dataset.v.split(',');
+    $('#lnP').value = P; lnR.inp.value = r; lnN.inp.value = n;
+    lnR.upd(); lnN.upd();
+  });
+  lnR.upd(); lnN.upd();
+
+  /* ---------- extra payment lab ---------- */
+  function exDraw() {
+    const P = +$('#exP').value * 1e5, r = +$('#exR').value, n = +$('#exT').value * 12, x = +$('#exX').value;
+    const s = L.prepay(P, r, n, x), e = L.emi(P, r, n), [div, unit] = C.axisUnit(P);
+    const pts = rows => [[0, P / div], ...rows.map(q => [q.k / 12, q.balance / div])];
+    plot($('#exSvg'), { x: [0, n / 12], y: [0, P / div * 1.15], xl: 'বছর', yl: 'বাকি (' + unit + ')', series: [
+      { pts: pts(L.schedule(P, r, n)), color: '--muted', dash: '6 4' },
+      { pts: pts(L.schedule(P, r, n, x)), color: '--r', width: 3 }
+    ], dots: [{ x: s.months / 12, y: 0, color: '--r' }] });
+    readout($('#exOut'), [
+      ['মাসিক কিস্তি', tk(e) + (x ? ' + ' + tk(x) : '')],
+      ['লোন শেষ', span(s.months) + (s.monthsSaved ? '' : ' পরে')],
+      ['আগে শেষ', s.monthsSaved ? span(s.monthsSaved) : '—'],
+      ['সুদ বাঁচল', '<b>' + tk(s.interestSaved) + '</b>']
+    ]);
+    const steps = [
+      ['শুধু কিস্তিতে মোট সুদ', n + ' কিস্তি: ' + tk(s.interestBefore)],
+      ['বাড়তি শোধসহ মোট সুদ', s.months + ' কিস্তি: ' + tk(s.interestAfter)],
+      ['পার্থক্য', tk(s.interestBefore) + ' − ' + tk(s.interestAfter) + ' = ' + tk(s.interestSaved)]
+    ];
+    if (!x) steps.push(['বাড়তি কিছু দেওয়া হয়নি, তাই দুই রেখা একই', '']);
+    if (r === 0) steps.push(['হার শূন্য হলে আগে শোধ করলেও সুদ বাঁচে না, শুধু লোনটা আগে শেষ হয়', '']);
+    work($('#exWork'), steps);
+  }
+  const ex = [['exP', ' লাখ'], ['exR', '%'], ['exT', ' বছর'], ['exX', ' ৳']].map(([i, u]) => bindRange(i, u, exDraw));
+  ex.forEach(q => q.upd());
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    ['সমান মাসিক কিস্তির (EMI) ভেতরে কী কী থাকে?', ['শুধু আসল', 'শুধু সুদ', 'সুদ আর আসল দুটোই', 'শুধু ব্যাংকের ফি'], 2, 'প্রতিটি কিস্তি আগে সে মাসের সুদ মেটায়, বাকিটা আসল কমায়। কিস্তির অঙ্ক সমান থাকে, ভাগটা বদলায়।'],
+    ['ক্রমহ্রাসমান স্থিতিতে কোনো মাসের সুদ কিসের ওপর বসে?', ['বাকি আসলের ওপর', 'শুরুর পুরো আসলের ওপর', 'কিস্তির ওপর', 'মোট সুদের ওপর'], 0, 'যেটুকু শোধ হয়ে গেছে, তার ওপর আর সুদ নেই। পুরো আসলের ওপর সুদ বসে ফ্ল্যাট রেটে।'],
+    ['বার্ষিক হার 18% হলে মাসিক হার i দশমিকে কত?', ['0.18', '1.5', '0.15', '0.015'], 3, R`\(i=\dfrac{18}{12\times100}=0.015\), মানে মাসে 1.5%। সূত্রে 1.5 বা 0.18 বসালে কিস্তি অনেক গুণ বেশি আসবে।`],
+    ['৳5,00,000 লোন, বছরে 12%। প্রথম মাসের সুদ কত?', ['৳60,000', '৳5,000', '৳6,000', '৳500'], 1, R`মাসিক হার 0.01, তাই \(500000\times0.01=5000\)। ৳60,000 হলো পুরো এক বছরের সুদ, যদি কিছুই শোধ না হতো।`],
+    ['প্রথম কিস্তি ৳16,607, তার মধ্যে সুদ ৳5,000। আসল কমল কত?', ['৳21,607', '৳16,607', '৳11,607', '৳5,000'], 2, R`\(16607-5000=11607\)। পরের মাসে সুদ বসবে ৳11,607 কম আসলের ওপর।`],
+    ['মেয়াদ যত এগোয়, সমান কিস্তির ভেতরে কী ঘটে?', ['সুদের অংশ কমে, আসলের অংশ বাড়ে', 'সুদের অংশ বাড়ে, আসলের অংশ কমে', 'দুটোই সমান থাকে', 'দুটোই কমে'], 0, 'বাকি আসল কমে বলে সুদ কমে। কিস্তি একই, তাই বেঁচে যাওয়া টাকাটা আসলে যায়।'],
+    ['৳36,000-এর জিনিস ০% সুদে ৯ কিস্তিতে। প্রতি কিস্তি কত?', ['৳3,000', '৳3,600', '৳4,500', '৳4,000'], 3, R`হার শূন্য হলে \(E=\dfrac{P}{n}=\dfrac{36000}{9}=4000\)।`],
+    ['৳50,000 লোন, বছরে 12%, মেয়াদ ১ মাস। কত শোধ করতে হবে?', ['৳50,000', '৳50,500', '৳56,000', '৳51,000'], 1, R`\(n=1\) হলে \(E=P(1+i)=50000\times1.01=50500\)। ৳56,000 আসে এক বছরের সুদ ধরে ফেললে।`],
+    ['৳1,20,000 লোন, ফ্ল্যাট রেট 10%, মেয়াদ ১২ মাস। কিস্তি কত?', ['৳11,000', '৳10,000', '৳12,000', '৳10,550'], 0, R`সুদ \(=120000\times0.10\times1=12000\), কিস্তি \(=\dfrac{132000}{12}=11000\)। ৳10,550 হলো একই হারে ক্রমহ্রাসমান স্থিতির কিস্তি।`],
+    ['একই পরিমাণ, একই 12% হার, ২৪ মাস। কোন লোনে মোট সুদ বেশি?', ['ক্রমহ্রাসমান', 'দুটোতেই সমান', 'ফ্ল্যাট', 'শুধু হার দেখে বলা যায় না'], 2, 'ফ্ল্যাট রেটে শোধ হয়ে যাওয়া আসলের ওপরও সুদ চলতে থাকে। হার, পরিমাণ ও মেয়াদ এক হলে ফ্ল্যাট তাই বেশি খরচের।'],
+    ['ফ্ল্যাট 12% হারে ১২ মাসের লোন ক্রমহ্রাসমান হিসাবে মোটামুটি কত হারের সমান?', ['6%', '12%', '15%', '21.5%'], 3, 'কিস্তি দিতে দিতে মেয়াদজুড়ে গড়ে আসলের প্রায় অর্ধেক হাতে থাকে, অথচ সুদ দাও পুরোটার। তাই সমতুল্য হার প্রায় দ্বিগুণ, এখানে প্রায় 21.5%।'],
+    ['কোন মেয়াদে ফ্ল্যাট আর ক্রমহ্রাসমান, দুই পদ্ধতিতে একই হারে সুদ সমান হয়?', ['১ মাস', '৬ মাস', '১২ মাস', 'কখনোই না'], 0, 'এক মাসের লোনে মাঝপথে কোনো আসল শোধ হয় না, তাই দুই পদ্ধতিতেই পুরো আসলের ওপর এক মাসের সুদ।'],
+    ['পরিমাণ ও হার একই রেখে মেয়াদ বাড়ালে কী হয়?', ['কিস্তি বাড়ে, মোট সুদ কমে', 'কিস্তি কমে, মোট সুদ বাড়ে', 'দুটোই কমে', 'দুটোই বাড়ে'], 1, 'ছোট কিস্তিতে আসল ধীরে কমে, তাই বেশি মাস ধরে বেশি আসলের ওপর সুদ গুনতে হয়।'],
+    ['৳10,00,000 লোন, 12%, ১০ বছর। ৫ বছর নিয়মিত কিস্তি দেওয়ার পর বাকি আসল কেমন?', ['ঠিক অর্ধেক', 'অর্ধেকের কম', 'অর্ধেকের বেশি', 'শূন্য'], 2, 'শুরুর কিস্তিগুলোর বড় অংশ সুদে যায়, তাই আসল প্রথমে ধীরে কমে। ৫ বছর পর বাকি প্রায় ৳6,44,974, মানে প্রায় 64%।'],
+    ['নিয়মিত কিস্তির সাথে মাসে বাড়তি ৳2,000 আসলে জমা দিলে (আগাম শোধে ফি না থাকলে) কী হয়?', ['শুধু পরের কিস্তি কমে', 'মোট সুদ বাড়ে', 'কিছুই বদলায় না', 'লোন আগে শেষ হয়, মোট সুদ কমে'], 3, 'বাড়তি টাকার পুরোটা আসল কমায়, তাই পরের প্রতিটি মাসে সুদ কম বসে। ৳10,00,000, 12%, ১০ বছরের লোনে এতে ২৪ মাস আগে শেষ হয়, সুদ বাঁচে প্রায় ৳1,67,404।'],
+    ['দুটো লোনের খরচ তুলনা করতে সবচেয়ে কাজের প্রশ্ন কোনটি?', ['কোন কিস্তিটা ছোট?', 'ফি সহ মোট কত শোধ করতে হবে?', 'কার বিজ্ঞাপন বড়?', 'কোন মেয়াদ লম্বা?'], 1, 'পরিমাণ এক হলে মোট শোধই দেখায় আসল খরচ। ছোট কিস্তি লম্বা মেয়াদের কারণেও হতে পারে, আর তাতে সুদ বেশি পড়ে।']
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
