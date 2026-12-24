@@ -3,6 +3,7 @@
 //   - each published chapter: page exists, topic anchors exist, section count matches, <body data-chapter> matches
 //   - every internal link and #anchor in public/**/*.html points at something that exists
 //   - no raw "<" + letter inside \( \) or \[ \] maths (the browser would read it as a tag)
+//   - no {{placeholder}} left over from templates/chapter.html
 //   - Bengali inside maths is wrapped in \text{}, where chapter.js can shape it
 // Usage: node scripts/check.mjs   (run `npm run build` first so browse pages are fresh)
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
@@ -105,6 +106,9 @@ const target = urlPath => {
 for (const file of files) {
   const rel = relative(PUB, file);
   const { html, ids } = page(file);
+  // Maths is blanked first, since TeX may nest braces; scripts are included, as the template has placeholders there too.
+  const noMaths = html.replace(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g, m => m.replace(/[^\n]/g, ''));
+  for (const m of noMaths.matchAll(/\{\{[^\n]{0,40}/g)) err(`${rel}:${lineOf(noMaths, m.index)}`, `unfilled template placeholder: ${m[0]}`);
   const noScript = html.replace(/<script[\s\S]*?<\/script>/g, s => s.replace(/[^\n]/g, ''));
   for (const m of noScript.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
     const url = m[1];
