@@ -460,7 +460,33 @@
                     { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
                   ]
                 },
-                { "n": 5, "slug": "electromagnetic-induction", "kind": "chapter", "title": "তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ", "en": "Electromagnetic Induction and Alternating Current", "status": "soon" },
+                {
+                  "n": 5,
+                  "slug": "electromagnetic-induction",
+                  "kind": "chapter",
+                  "title": "তাড়িতচৌম্বক আবেশ ও পরিবর্তী প্রবাহ",
+                  "en": "Electromagnetic Induction and Alternating Current",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-24",
+                  "sections": 14,
+                  "summary": "চৌম্বক ফ্লাক্স, ফ্যারাডে ও লেঞ্জের সূত্র, এডি প্রবাহ, গতীয় তড়িচ্চালক শক্তি, স্বকীয় ও পারস্পরিক আবেশ, ট্রান্সফরমার, AC জেনারেটর, শীর্ষ মান ও rms মান, R-L-C বর্তনী ও অনুনাদ, সাথে চুম্বক-কুণ্ডলী, ট্রান্সফরমার, জেনারেটর, rms ও R-L-C ল্যাব।",
+                  "topics": [
+                    { "t": "শুরুর আগে যা লাগবে", "a": "prep", "k": "পূর্বজ্ঞান prerequisites" },
+                    { "t": "চৌম্বক ফ্লাক্স", "a": "flux", "k": "চৌম্বক ফ্লাক্স ওয়েবার magnetic flux weber" },
+                    { "t": "ফ্যারাডের সূত্র", "a": "faraday", "k": "ফ্যারাডের সূত্র আবিষ্ট তড়িচ্চালক শক্তি আবিষ্ট আধান Faraday's law induced emf charge" },
+                    { "t": "লেঞ্জের সূত্র ও এডি প্রবাহ", "a": "lenz", "k": "লেঞ্জের সূত্র এডি প্রবাহ ঘূর্ণি প্রবাহ শক্তির সংরক্ষণ Lenz's law eddy current" },
+                    { "t": "গতীয় তড়িচ্চালক শক্তি", "a": "motional", "k": "গতীয় তড়িচ্চালক শক্তি ফ্লেমিংয়ের ডান হাতের নিয়ম motional emf Fleming right hand rule rail rod" },
+                    { "t": "স্বকীয় আবেশ", "a": "self", "k": "স্বকীয় আবেশ গুণাঙ্ক হেনরি সঞ্চিত শক্তি self induction inductance henry energy" },
+                    { "t": "পারস্পরিক আবেশ", "a": "mutual", "k": "পারস্পরিক আবেশ মুখ্য গৌণ কুণ্ডলী mutual induction primary secondary coil" },
+                    { "t": "ট্রান্সফরমার", "a": "transformer", "k": "ট্রান্সফরমার আরোহী অবরোহী কর্মদক্ষতা বিদ্যুৎ সঞ্চালন transformer step-up step-down efficiency transmission" },
+                    { "t": "AC জেনারেটর", "a": "generator", "k": "জেনারেটর ডায়নামো স্লিপ রিং কমুটেটর AC generator dynamo slip ring commutator" },
+                    { "t": "শীর্ষ মান, গড় মান ও rms মান", "a": "ac", "k": "পরিবর্তী প্রবাহ শীর্ষ মান গড় মান মূল গড় বর্গ মান alternating current peak mean rms" },
+                    { "t": "R, L, C ও প্রতিবন্ধকতা", "a": "reactance", "k": "প্রতিক্রিয়তা প্রতিবন্ধকতা অনুনাদ দশা পার্থক্য ক্ষমতা গুণাঙ্ক reactance impedance resonance RLC power factor" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন সমাধান creative questions CQ solutions" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্রাবলি সূত্র তালিকা formula sheet induction AC formulas" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
+                  ]
+                },
                 { "n": 6, "slug": "geometrical-optics", "kind": "chapter", "title": "জ্যামিতিক আলোকবিজ্ঞান", "en": "Geometrical Optics", "status": "soon" },
                 { "n": 7, "slug": "physical-optics", "kind": "chapter", "title": "ভৌত আলোকবিজ্ঞান", "en": "Physical Optics", "status": "soon" },
                 { "n": 8, "slug": "modern-physics", "kind": "chapter", "title": "আধুনিক পদার্থবিজ্ঞানের সূচনা", "en": "Introduction to Modern Physics", "status": "soon" },
