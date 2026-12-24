@@ -913,7 +913,29 @@
           "en": "Computing",
           "desc": "কম্পিউটার কীভাবে ভাবে",
           "children": [
-            { "n": 1, "slug": "binary-and-logic", "kind": "chapter", "title": "বাইনারি সংখ্যা ও লজিক গেট", "en": "Binary numbers and logic gates", "status": "soon" }
+            {
+              "n": 1,
+              "slug": "binary-and-logic",
+              "kind": "chapter",
+              "title": "বাইনারি সংখ্যা ও লজিক গেট",
+              "en": "Binary numbers and logic gates",
+              "status": "auto-published",
+              "publishedAt": "2026-12-24",
+              "sections": 10,
+              "summary": "বিট ও স্থানীয় মান, দশমিক-বাইনারি-হেক্স রূপান্তর, বাইনারি যোগ, লজিক গেট ও সত্যক সারণি, ডি মরগান, হাফ ও ফুল অ্যাডার, সাথে আট বাতির সংখ্যা, ভাগের সিঁড়ি, গেট বসানোর ল্যাব, শুধু NAND দিয়ে গেট বানানো, ৪ বিটের যোগ-যন্ত্র এবং ১৮টি MCQ।",
+              "topics": [
+                { "t": "কেন শুধু 0 আর 1", "a": "idea", "k": "বিট বাইট বাইনারি কী ভিত্তি স্থানীয় মান bit byte binary base place value MSB LSB" },
+                { "t": "ল্যাব: এক পদ্ধতি থেকে আরেকটিতে", "a": "convert", "k": "দশমিক বাইনারি অক্টাল হেক্সাডেসিমেল রূপান্তর binary decimal octal hexadecimal conversion converter" },
+                { "t": "বাইনারি যোগ", "a": "addition", "k": "বাইনারি যোগ ক্যারি binary addition carry" },
+                { "t": "লজিক গেট", "a": "gates", "k": "লজিক গেইট সত্যক সারণি বুলিয়ান AND OR NOT NAND NOR XOR XNOR logic gate truth table Boolean" },
+                { "t": "ল্যাব: নিজের বর্তনী বানাও", "a": "build", "k": "বর্তনী গেট বসাও প্যারিটি gate builder circuit simulator parity" },
+                { "t": "এক গেটেই সব", "a": "nand", "k": "সার্বজনীন গেট ডি মরগান উপপাদ্য universal gate NAND De Morgan" },
+                { "t": "ল্যাব: গেট যখন যোগ করে", "a": "adder", "k": "হাফ অ্যাডার ফুল অ্যাডার ওভারফ্লো half adder full adder ripple carry overflow" },
+                { "t": "ফোনের ভেতরে কোথায়", "a": "inside", "k": "ট্রানজিস্টর ইউনিকোড পিক্সেল transistor Unicode UTF-8 ASCII pixel KB KiB Boole Shannon" },
+                { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র সূত্রাবলি formula sheet logic formulas" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "MCQ বহুনির্বাচনি অনুশীলন quiz practice" }
+              ]
+            }
           ]
         }
       ]
