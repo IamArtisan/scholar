@@ -268,6 +268,25 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 - **Formulas and worked examples:** p = mv, m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂, elastic v₁ and v₂ for u₂ = 0, V = −mv/M, F = ma = m(v − u)/t, F = Gm₁m₂/d², g = GM/R², W = mg, fₛ = μₛN, fₖ = μₖN, s = u²/2μₖg. 17 worked examples and 4 CQs. Library `SscForce` has 11 deterministic tests that cover every printed number and sweep every lab's range; collisions, recoil and the pushed block reuse `Newtonian` from HSC Chapter 4.
 - **Review notes and edge cases to spot-check:** (a) Terms: বিদ্যুৎচৌম্বকীয় বল (HSC pages: তাড়িতচৌম্বক), সীমাস্থ ঘর্ষণ, গতি ঘর্ষণ, আবর্ত ঘর্ষণ, প্রবাহী ঘর্ষণ, লব্ধি বল (HSC: নিট বল in places), পশ্চাৎ বেগ. (b) The topic order was written from knowledge of the NCTB chapter, not checked against the book; please also confirm that μ and the elastic-collision formulas are in the current edition. (c) g = 9.8 m/s² and G = 6.673 × 10⁻¹¹ throughout. (d) Friction coefficients and seat-belt stopping times are typical values, not measurements; the stopping force is taken as constant. (e) A push exactly equal to the limiting friction is treated as "does not move". (f) The collision lab leaves out catching up from behind (u₂ > 0). (g) CQs are original board-style questions.
 
+### বাইনারি সংখ্যা ও লজিক গেট (Binary numbers and logic gates), Explore · Computing, Chapter 1
+- **Date and route:** 2026-12-24 · [/explore/computing/binary-and-logic/](https://scholar.iamartisan.dev/explore/computing/binary-and-logic/)
+- **Track and topic:** জেনে রাখো · Computing (opens this subject). 10 sections: bits and place value, base conversion, binary addition, logic gates and truth tables, gate builder, universal gates and De Morgan, adders, how bits become text/pictures/sound, formula sheet, 18 MCQs. Leads into HSC Physics 2nd paper Chapter 10.
+- **Status:** `auto-published`, `publishedAt: 2026-12-24`
+- **Interactive visuals added:**
+  - Eight lamps (hero): tap bits to make any number 0 to 255, +1/−1 (wraps between 255 and 0), counting playback, and 8 target numbers to build.
+  - Division ladder: decimal 0 to 255 to base 2, 8 or 16 by repeated division, with the place-value check.
+  - Single gate: AND, OR, NOT, NAND, NOR, XOR, XNOR with tappable inputs, live wires and a truth table that marks the current row.
+  - Gate builder: inputs A, B, C; first gate on (A, B) from 6 types, second is C alone, NOT C or one of 6 gates on (B, C), last gate from 6 types; Boolean expression, 8-row truth table, 4 presets.
+  - NAND-only lab: NOT (1 gate), AND (2), OR (3), XOR (4).
+  - Half/full adder circuit with tappable inputs, and a 4-bit ripple-carry adder: A and B 0 to 15, column-by-column steps, overflow.
+  - Sort game: AND, OR or XOR, 6 everyday situations.
+- **Formulas and worked examples:** N = Σ bᵢ2ⁱ; 2ⁿ values, 0 to 2ⁿ − 1; hex and octal grouping; Boolean forms of all gates; XOR and XNOR as sums of products; De Morgan's laws; S = A ⊕ B, C = A·B; S = A ⊕ B ⊕ Cin, Cout = A·B + (A ⊕ B)·Cin. 8 worked examples (bits for 100 students; 101101₂ to 45 and back; 10110111₂ to B7 and 267; 1011₂ + 0110₂; car alarm (A + B)·C; De Morgan by truth table; half and full adder with all inputs 1). Library `public/assets/js/lib/logic.js` (UMD `Logic`), tested by `tests/logic.test.mjs` (17 tests, including every builder circuit and every 4-bit sum).
+- **Review notes and edge cases to spot-check:**
+  - Bengali terms: সত্যক সারণি (truth table), সার্বজনীন গেট (universal gate), ভাগশেষ, ক্যারি, স্থানীয় মান, বর্তনী, ডি মরগানের উপপাদ্য. The page writes গেট; the ICT textbook may use গেইট (searchable either way). Check them against that book.
+  - Number 0 gives one division step and the digit 0. All lamps on (255) and overflow (15 + 1) are explained in the labs. In the builder, circuits that are always on or never on say so.
+  - Only unsigned whole numbers. Negative numbers (2's complement) and fractions are left out; they are in the HSC ICT syllabus and could be a later module.
+  - Facts to recheck: CMOS transistor counts (NOT 2, two-input NAND 4), "hundreds of crores" of transistors in a phone chip, history dates (Leibniz 1703, Boole 1854, Shannon 1937), KB = 1000 bytes and KiB = 1024 bytes.
+
 ### ভৌত আলোকবিজ্ঞান (Physical Optics), HSC Physics 2nd paper, Chapter 7
 - **Date and route:** 2026-12-24 · [/hsc/physics/2nd-paper/physical-optics/](https://scholar.iamartisan.dev/hsc/physics/2nd-paper/physical-optics/)
 - **Track and topic:** HSC পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ৭: তাড়িতচৌম্বক তরঙ্গ ও বর্ণালি, তরঙ্গমুখ ও হাইগেন্সের নীতি, ব্যতিচার ও সুসঙ্গত উৎস, ইয়ং-এর দ্বি-চিড়, পাতলা পাতে ডোরার সরণ, একক চিড়ের অপবর্তন, গ্রেটিং, সমবর্তন (ম্যালাস, ব্রুস্টার); ৪টি সৃজনশীল প্রশ্ন, সূত্রাবলি, 22টি MCQ (13 sections).

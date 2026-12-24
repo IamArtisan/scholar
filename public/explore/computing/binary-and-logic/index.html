@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>বাইনারি সংখ্যা ও লজিক গেট · জেনে রাখো কম্পিউটিং · Explore | Scholar</title>
+<meta name="description" content="বাইনারি সংখ্যা ও লজিক গেট সহজ ভাষায়: বাতি জ্বেলে সংখ্যা বানানো, দশমিক-বাইনারি-হেক্স রূপান্তর, AND, OR, NOT, NAND, XOR, সত্যক সারণি, ডি মরগান, হাফ ও ফুল অ্যাডার, নিজে বর্তনী বানানোর ল্যাব আর অনুশীলনসহ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/explore/computing/binary-and-logic/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="বাইনারি সংখ্যা ও লজিক গেট · জেনে রাখো কম্পিউটিং · Explore">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/explore/computing/binary-and-logic/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+.big{font-family:var(--mono);font-size:22px;font-weight:600;line-height:1.4;overflow-wrap:anywhere;color:var(--b)}
+.big sub,.readout sub{font-size:.6em}
+.bar{font-style:normal;border-top:1.6px solid currentColor;padding-top:1px;display:inline-block;line-height:1.15}
+.bar:has(.bar){padding-top:4px}
+.goal{background:var(--paper);border-radius:12px;padding:8px 12px}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-weight:500}
+.picks select{width:100%;min-width:0;font-family:var(--mono);font-size:16px;padding:7px 6px;border:2px solid transparent;border-radius:12px;background:var(--paper);color:var(--ink)}
+.picks select:focus{outline:none;border-color:var(--a)}
+table.t.tt{margin:0;font-family:var(--mono);font-size:15px}
+table.t.tt th,table.t.tt td{padding:3px 6px}
+table.t.tt th{color:var(--ink)}
+.tt .now td{background:var(--hl);color:var(--hl-ink)}
+svg .handle{cursor:pointer}
+.handle:focus-visible .fr{stroke:var(--ink);stroke-width:3}
+</style>
+</head>
+<body data-chapter="explore/computing/binary-and-logic" data-chapter-title="বাইনারি সংখ্যা ও লজিক গেট" data-chapter-sub="জেনে রাখো কম্পিউটিং, অধ্যায় ১">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/explore/">জেনে রাখো</a><span class="sep">/</span><a href="/explore/computing/">কম্পিউটিং</a><span class="sep">/</span><b aria-current="page">১. বাইনারি সংখ্যা ও লজিক গেট</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">জেনে রাখো কম্পিউটিং, অধ্যায় ১</div>
+  <h1>বাইনারি সংখ্যা ও লজিক গেট<span class="en">Binary numbers and logic gates</span></h1>
+  <p class="lead">তোমার ফোনে গান, ছবি, মেসেজ সবই আছে, অথচ ভেতরে আছে শুধু কোটি কোটি সুইচ। প্রতিটি সুইচ হয় বন্ধ (0), নয় চালু (1)। নিচের আটটি বাতিতে চাপ দাও আর দেখো, শুধু জ্বালা-নেভা দিয়ে কীভাবে যেকোনো সংখ্যা লেখা যায়।</p>
+
+  <div class="lab" id="bl">
+    <div class="lab-head"><b>আট বাতির সংখ্যা</b><span class="tag">বাতিতে চাপ দিয়ে 0/1 বদলাও</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="bSvg" viewBox="0 0 400 230" role="group" aria-label="আটটি বাতি; প্রতিটির মাথায় তার স্থানীয় মান"></svg></div>
+      <div class="controls">
+        <div class="big" id="bBig" aria-live="polite"></div>
+        <div class="btns"><button class="b" type="button" id="bDec" aria-label="এক কমাও">−1</button><button class="b" type="button" id="bInc" aria-label="এক বাড়াও">+1</button><button class="b" type="button" id="bZero">সব নেভাও</button><button class="b" type="button" id="bRun">▶ গুনে দেখাও</button></div>
+        <dl class="readout" id="bOut"></dl>
+        <div class="goal" id="bGoal" aria-live="polite"></div>
+        <div class="btns"><button class="b" type="button" id="bNew">নতুন লক্ষ্য</button></div>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <ol id="bWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="idea" data-title="কেন শুধু 0 আর 1" data-n="১">
+<div class="sec-head"><span class="num">১</span><h2>কেন শুধু 0 আর 1<span class="en">Bits and place value</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>আমরা দশটি অঙ্ক দিয়ে গুনি, কারণ হাতে দশটি আঙুল। কম্পিউটারের আঙুল মাত্র দুটি: তারে বিদ্যুৎ আছে, অথবা নেই। দশ রকম ভোল্টেজ আলাদা করে চিনতে গেলে সামান্য গোলমালেই ভুল হতো। কিন্তু “আছে না নেই” চেনা সহজ, তাই ভুলও কম।</p>
+<ul>
+<li><b>বিট (bit):</b> একটি 0 বা 1। তথ্যের সবচেয়ে ছোট টুকরা।</li>
+<li><b>বাইট (byte):</b> ৮টি বিট একসাথে। ওপরের আটটি বাতি মিলে এক বাইট।</li>
+<li><b>ভিত্তি (base):</b> একটি সংখ্যা পদ্ধতিতে মোট কয়টি অঙ্ক আছে। দশমিকের (decimal) ভিত্তি 10, বাইনারির (binary) ভিত্তি 2।</li>
+</ul>
+<p>দুই পদ্ধতিতেই একটা অঙ্কের দাম নির্ভর করে সে <b>কোথায় বসেছে</b> তার ওপর। দশমিকে বাঁ দিকে এক ঘর সরলে দাম ১০ গুণ হয়, বাইনারিতে হয় ২ গুণ।</p>
+<div class="tw"><table class="t c"><tr><th>দশমিক 205</th><th>\(10^2=100\)</th><th>\(10^1=10\)</th><th>\(10^0=1\)</th></tr><tr><td>অঙ্ক</td><td>2</td><td>0</td><td>5</td></tr></table></div>
+<div class="tw"><table class="t c"><tr><th>বাইনারি 101</th><th>\(2^2=4\)</th><th>\(2^1=2\)</th><th>\(2^0=1\)</th></tr><tr><td>অঙ্ক</td><td>1</td><td>0</td><td>1</td></tr></table></div>
+<p>তাই বাইনারি 101 মানে \(4+0+1=5\), একশ এক নয়। গোলমাল এড়াতে সংখ্যার নিচে ডান পাশে ভিত্তি লেখা হয়: \(101_2=5_{10}\)।</p>
+<div class="def"><b>স্থানীয় মান দিয়ে বাইনারি পড়া:</b> \(n\) বিটের সংখ্যার বিটগুলো ডান থেকে \(b_0, b_1, \dots, b_{n-1}\) হলে
+\[N=b_{n-1}2^{n-1}+\dots+b_1 2^1+b_0 2^0\]
+সবচেয়ে বাঁয়ের বিট সবচেয়ে দামি (MSB), সবচেয়ে ডানেরটি সবচেয়ে কম দামি (LSB)।</div>
+<p>\(n\)টি বিটে মোট \(2^n\) রকম সাজ হয়। তাই ৮ বিটে \(2^8=256\)টি সংখ্যা লেখা যায়: 0 থেকে 255। একটা বিট বাড়লেই সম্ভাবনা দ্বিগুণ।</p>
+<details class="ex"><summary><span class="q">একটি শ্রেণিতে 100 জন শিক্ষার্থী। প্রত্যেককে আলাদা বাইনারি রোল দিতে কমপক্ষে কয় বিট লাগবে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(2^n\ge 100\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(2^6=64\), যা 100-এর কম</li><li>\(2^7=128\), যা 100-এর বেশি</li></ol></div>
+<span class="ans">7 বিট</span></div></details>
+</section>
+
+<section class="chap" id="convert" data-title="ল্যাব: এক পদ্ধতি থেকে আরেকটিতে" data-n="২">
+<div class="sec-head"><span class="num">২</span><h2>ল্যাব: এক পদ্ধতি থেকে আরেকটিতে<span class="en">Converting between bases</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p><b>বাইনারি থেকে দশমিক:</b> যে ঘরে 1 আছে শুধু সেই ঘরের দামগুলো যোগ করো। <b>দশমিক থেকে বাইনারি:</b> বারবার ২ দিয়ে ভাগ করো, ভাগশেষ লিখে রাখো, শেষে ভাগশেষগুলো <b>নিচ থেকে ওপরে</b> পড়ো।</p>
+<p>নিচ থেকে কেন? প্রথম ভাগশেষ বলে সংখ্যাটা জোড় না বিজোড়, অর্থাৎ সবচেয়ে ডানের বিট। শেষ ভাগশেষ সবচেয়ে বাঁয়ের বিট।</p>
+<div class="lab" id="vl">
+  <div class="lab-head"><b>ভাগের সিঁড়ি</b><span class="tag"><span style="color:var(--b)">●</span> ভাগশেষ, নিচ থেকে ওপরে পড়ো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="vSvg" viewBox="0 0 400 290" role="img" aria-label="বারবার ভাগ করে ভাগশেষ বের করার ধাপ"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="vN">দশমিক সংখ্যা <output id="vNo"></output></label><input type="range" id="vN" min="0" max="255" step="1" value="45"></div>
+      <div class="btns" id="vBase"><button class="b" type="button" data-base="2">বাইনারি (2)</button><button class="b" type="button" data-base="8">অক্টাল (8)</button><button class="b" type="button" data-base="16">হেক্সাডেসিমেল (16)</button></div>
+      <dl class="readout" id="vOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>মিলিয়ে দেখি</h6>
+    <ol id="vWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q">\(101101_2\) দশমিকে কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>যে ঘরে 1, তার স্থানীয় মানের যোগফল</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>ঘরের দাম বাঁ থেকে: 32, 16, 8, 4, 2, 1</li><li>1 আছে 32, 8, 4 ও 1-এর ঘরে</li><li>\(32+8+4+1=45\)</li></ol></div>
+<span class="ans">45</span></div></details>
+
+<details class="ex"><summary><span class="q">\(45_{10}\)-কে বাইনারিতে লেখো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ভাগফল 0 না হওয়া পর্যন্ত ২ দিয়ে ভাগ</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>45 ÷ 2 = 22, ভাগশেষ 1</li><li>22 ÷ 2 = 11, ভাগশেষ 0</li><li>11 ÷ 2 = 5, ভাগশেষ 1</li><li>5 ÷ 2 = 2, ভাগশেষ 1</li><li>2 ÷ 2 = 1, ভাগশেষ 0</li><li>1 ÷ 2 = 0, ভাগশেষ 1</li></ol></div>
+<span class="ans">নিচ থেকে ওপরে: \(101101_2\)</span></div></details>
+
+<h3>লম্বা বাইনারি ছোট করে লেখা</h3>
+<p>বাইনারি সংখ্যা পড়তে ক্লান্তি লাগে। তাই মানুষ সেগুলো ছোট করে লেখে <b>হেক্সাডেসিমেল (hexadecimal)</b> পদ্ধতিতে, যার ভিত্তি 16: 0 থেকে 9, তারপর A = 10, B = 11, C = 12, D = 13, E = 14, F = 15। যেহেতু \(16=2^4\), প্রতি ৪টি বিট মিলে ঠিক একটি হেক্স অঙ্ক। একইভাবে <b>অক্টালে (octal)</b> \(8=2^3\), তাই প্রতি ৩টি বিটে একটি অঙ্ক।</p>
+<details class="ex"><summary><span class="q">\(10110111_2\)-কে হেক্সাডেসিমেল ও অক্টালে লেখো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div><b>ডান দিক থেকে</b> দল বানাও; বাঁয়ে কম পড়লে 0 বসাও</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>৪টি করে: 1011 | 0111 → 11 | 7 → B7</li><li>৩টি করে: 010 | 110 | 111 → 2 | 6 | 7 → 267</li><li>মিলিয়ে দেখি: \(11\times16+7=183\), \(2\times64+6\times8+7=183\)</li></ol></div>
+<span class="ans">\(\mathrm{B7}_{16}\) ও \(267_8\)</span></div></details>
+</section>
+
+<section class="chap" id="addition" data-title="বাইনারি যোগ" data-n="৩">
+<div class="sec-head"><span class="num">৩</span><h2>বাইনারি যোগ<span class="en">Binary addition and carry</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>দশমিকে 7 + 5 = 12 হলে আমরা 2 লিখি আর হাতে রাখি 1। বাইনারিতেও তা-ই, শুধু হাতে রাখার সময় আসে তাড়াতাড়ি: যোগফল 2 হলেই। হাতে রাখা এই 1-কে বলে <b>ক্যারি (carry)</b>।</p>
+<div class="tw"><table class="t c"><tr><th>যোগ</th><th>দশমিকে</th><th>বাইনারিতে</th><th>লিখি</th><th>ক্যারি</th></tr>
+<tr><td>0 + 0</td><td>0</td><td>00</td><td>0</td><td>0</td></tr>
+<tr><td>0 + 1</td><td>1</td><td>01</td><td>1</td><td>0</td></tr>
+<tr><td>1 + 1</td><td>2</td><td>10</td><td>0</td><td>1</td></tr>
+<tr><td>1 + 1 + 1</td><td>3</td><td>11</td><td>1</td><td>1</td></tr></table></div>
+<details class="ex"><summary><span class="q">\(1011_2+0110_2\) কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ডান দিক থেকে এক ঘর এক ঘর করে, ক্যারি সাথে নিয়ে</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>1-এর ঘর: 1 + 0 = 1, ক্যারি 0</li><li>2-এর ঘর: 1 + 1 = 10, লিখি 0, ক্যারি 1</li><li>4-এর ঘর: 0 + 1 + 1 = 10, লিখি 0, ক্যারি 1</li><li>8-এর ঘর: 1 + 0 + 1 = 10, লিখি 0, ক্যারি 1</li><li>শেষ ক্যারি 16-এর ঘরে নামে</li><li>মিলিয়ে দেখি: \(11+6=17=16+1\)</li></ol></div>
+<span class="ans">\(10001_2\)</span></div></details>
+<p>ওপরের ছকটা আবার দেখো। “লিখি” আর “ক্যারি” ঘর দুটো পুরোপুরি ঠিক হয়ে যায় কোন কোন বিট 1, তা দেখে। অর্থাৎ যোগ আসলে কিছু <b>হ্যাঁ/না সিদ্ধান্ত</b>। সেই সিদ্ধান্ত নেয় যে ছোট বর্তনী, তার নাম লজিক গেট।</p>
+</section>
+
+<section class="chap" id="gates" data-title="লজিক গেট" data-n="৪">
+<div class="sec-head"><span class="num">৪</span><h2>লজিক গেট<span class="en">Logic gates and truth tables</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p><b>লজিক গেট (logic gate)</b> এক বা একাধিক বিট নেয়, একটা নিয়ম মেনে একটি বিট বের করে। সব সম্ভাব্য ইনপুটের জন্য আউটপুট সাজিয়ে লিখলে পাওয়া যায় <b>সত্যক সারণি (truth table)</b>। তিনটি মৌলিক গেট:</p>
+<ul>
+<li><b>AND:</b> দুটোই 1 হলে তবেই 1। যেমন ব্যাংকের লকার: তোমার চাবি <i>আর</i> ব্যাংকের চাবি, দুটোই লাগবে।</li>
+<li><b>OR:</b> অন্তত একটি 1 হলেই 1। যেমন বাসের ঘণ্টা: যেকোনো যাত্রী চাপলেই বাজে।</li>
+<li><b>NOT:</b> উল্টে দেয়। যেমন রাস্তার বাতি: আলো <i>না</i> থাকলে জ্বলে।</li>
+</ul>
+<p>এগুলো থেকে আসে আরও চারটি: <b>NAND</b> (AND-এর উল্টো), <b>NOR</b> (OR-এর উল্টো), <b>XOR</b> (দুটি আলাদা হলে 1) আর <b>XNOR</b> (দুটি একই হলে 1)।</p>
+<div class="lab" id="gl">
+  <div class="lab-head"><b>গেট চিনি</b><span class="tag">A আর B-তে চাপ দাও, বাতি জ্বালাও</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="gSvg" viewBox="0 0 440 240" role="group" aria-label="সুইচ, গেট ও বাতির বর্তনী"></svg></div>
+    <div class="controls">
+      <div class="btns" id="gType"></div>
+      <div id="gTable" class="tw"></div>
+    </div>
+  </div>
+  <div class="work">
+    <h6>গেট কী ভাবল</h6>
+    <ol id="gWork"></ol>
+  </div>
+</div>
+<p>ছবিতে গেটের মুখের ছোট গোল্লাটা মানে “উল্টে দাও”। AND-এর ছবিতে গোল্লা বসালেই NAND।</p>
+<div class="def"><b>বুলিয়ান বীজগণিতের (Boolean algebra) চিহ্ন:</b>
+\[\begin{aligned}\text{AND: }&Y=A\cdot B\\ \text{OR: }&Y=A+B\\ \text{NOT: }&Y=\overline{A}\\ \text{NAND: }&Y=\overline{A\cdot B}\\ \text{NOR: }&Y=\overline{A+B}\\ \text{XOR: }&Y=A\oplus B\end{aligned}\]
+এখানে \(+\) মানে OR, সাধারণ যোগ নয়। তাই \(1+1=1\)।</div>
+<h3>কোন কাজে কোন গেট?</h3>
+<p>প্রতিটি ঘটনার নিয়ম কোন গেটের মতো, বেছে নাও। <span class="small" id="sScore">০/০ সঠিক</span></p>
+<div class="sort" id="sBox"></div>
+</section>
+
+<section class="chap" id="build" data-title="ল্যাব: নিজের বর্তনী বানাও" data-n="৫">
+<div class="sec-head"><span class="num">৫</span><h2>ল্যাব: নিজের বর্তনী বানাও<span class="en">Gate builder</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটা গেটের আউটপুট আরেকটার ইনপুটে দিলে জটিল সিদ্ধান্তও নেওয়া যায়। ধরো গাড়ির সতর্ক-ঘণ্টা: ইঞ্জিন চালু (C) থাকা অবস্থায় বাঁ দরজা (A) <i>অথবা</i> ডান দরজা (B) খোলা থাকলে বাজবে। কথাটা অনুবাদ করলে দাঁড়ায় \(Y=(A+B)\cdot C\)।</p>
+<div class="lab" id="nl">
+  <div class="lab-head"><b>গেট বসাও</b><span class="tag"><span style="color:var(--r)">━</span> 1 বইছে · <span style="color:var(--muted)">━</span> 0</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="nSvg" viewBox="0 0 440 240" role="group" aria-label="তিনটি ইনপুট ও তিনটি গেটের বর্তনী"></svg></div>
+    <div class="controls">
+      <div class="picks">
+        <label>ওপরে (A, B)<select id="nFirst"></select></label>
+        <label>নিচে (B, C)<select id="nSecond"></select></label>
+        <label>শেষে<select id="nLast"></select></label>
+      </div>
+      <div class="btns" id="nPre"></div>
+      <div class="big" id="nExpr" aria-live="polite"></div>
+      <div id="nTable" class="tw"></div>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ধাপে ধাপে</h6>
+    <ol id="nWork"></ol>
+  </div>
+</div>
+<details class="ex"><summary><span class="q">\(Y=(A+B)\cdot C\) বর্তনীতে A = 1, B = 0, C = 1 হলে Y কত? C = 0 হলে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>আগে বন্ধনীর ভেতর, তারপর বাইরে</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(A+B=1+0=1\)</li><li>C = 1: \(Y=1\cdot1=1\), ঘণ্টা বাজে</li><li>C = 0: \(Y=1\cdot0=0\), দরজা খোলা হলেও ইঞ্জিন বন্ধ, তাই চুপ</li></ol></div>
+<span class="ans">Y = 1; C = 0 হলে Y = 0</span></div></details>
+<div class="note"><b>চেষ্টা করো:</b> এমন বর্তনী বানাও, যা A, B, C-এর মধ্যে বিজোড়সংখ্যক 1 থাকলে জ্বলে। সূত্র: ওপরে আর শেষে একই গেট বসবে, নিচে শুধু C। তথ্য পাঠানোর সময় ভুল ধরতে এই কৌশল লাগে, নাম <b>প্যারিটি (parity)</b>।</div>
+</section>
+
+<section class="chap" id="nand" data-title="এক গেটেই সব" data-n="৬">
+<div class="sec-head"><span class="num">৬</span><h2>এক গেটেই সব<span class="en">Universal gates and De Morgan's laws</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>শুধু NAND গেট দিয়ে বাকি সব গেট বানানো যায়। শুধু NOR দিয়েও যায়। তাই এ দুটির নাম <b>সার্বজনীন গেট (universal gate)</b>। কারখানার জন্য এটা দারুণ খবর: এক রকম অংশ কোটি কোটি বানালেই চলে।</p>
+<div class="lab" id="ul">
+  <div class="lab-head"><b>শুধু NAND দিয়ে</b><span class="tag">কোন গেট বানাবে বেছে নাও, ইনপুটে চাপ দাও</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="uSvg" viewBox="0 0 440 240" role="group" aria-label="শুধু NAND গেট দিয়ে তৈরি বর্তনী"></svg></div>
+    <div class="controls">
+      <div class="btns" id="uType"></div>
+      <dl class="readout" id="uOut"></dl>
+      <div id="uTable" class="tw"></div>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কেন কাজ করে</h6>
+    <ol id="uWork"></ol>
+  </div>
+</div>
+<p>OR বানানোর কৌশলটা এসেছে অগাস্টাস ডি মরগানের দুটি নিয়ম থেকে। “বৃষ্টি <i>বা</i> রোদ, কোনোটাই নেই” আর “বৃষ্টি নেই <i>আর</i> রোদও নেই”, দুটো একই কথা:</p>
+<div class="def"><b>ডি মরগানের উপপাদ্য (De Morgan's laws):</b>
+\[\overline{A+B}=\overline{A}\cdot\overline{B},\qquad \overline{A\cdot B}=\overline{A}+\overline{B}\]
+মনে রাখো: ওপরের দাগ ভাঙলে মাঝের চিহ্ন বদলায়।</div>
+<details class="ex"><summary><span class="q">সত্যক সারণি দিয়ে দেখাও যে \(\overline{A\cdot B}=\overline{A}+\overline{B}\)।</span></summary><div class="sol">
+<div class="tw"><table class="t c" id="dmTable"><tr><th>\(A\)</th><th>\(B\)</th><th>\(A\cdot B\)</th><th>\(\overline{A\cdot B}\)</th><th>\(\overline{A}\)</th><th>\(\overline{B}\)</th><th>\(\overline{A}+\overline{B}\)</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table></div>
+<span class="ans">চতুর্থ ও শেষ কলাম সব সারিতে সমান, তাই প্রমাণিত</span></div></details>
+</section>
+
+<section class="chap" id="adder" data-title="ল্যাব: গেট যখন যোগ করে" data-n="৭">
+<div class="sec-head"><span class="num">৭</span><h2>ল্যাব: গেট যখন যোগ করে<span class="en">Half adder, full adder and a 4-bit adder</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>৩ নম্বর অংশের যোগের ছকে ফিরে যাও। দুটি বিট যোগ করলে “লিখি” ঘরে 1 আসে যখন বিট দুটি আলাদা: এটা XOR। “ক্যারি” ঘরে 1 আসে যখন দুটোই 1: এটা AND। এই দুটি গেট পাশাপাশি বসালেই একটা যোগ-যন্ত্র, নাম <b>হাফ অ্যাডার (half adder)</b>।</p>
+<div class="def"><b>হাফ অ্যাডার:</b> \(S=A\oplus B,\quad C=A\cdot B\)<br>
+<b>ফুল অ্যাডার (full adder):</b> আগের ঘরের ক্যারি \(C_{in}\)-ও নেয়।
+\[S=A\oplus B\oplus C_{in}\]
+\[C_{out}=A\cdot B+(A\oplus B)\cdot C_{in}\]
+\(S\) = যোগফলের বিট (sum), \(C\) = ক্যারি।</div>
+<div class="lab" id="al">
+  <div class="lab-head"><b>হাফ ও ফুল অ্যাডার</b><span class="tag">ইনপুটে চাপ দাও</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="aSvg" viewBox="0 0 460 290" role="group" aria-label="অ্যাডারের বর্তনী"></svg></div>
+    <div class="controls">
+      <div class="btns" id="aType"><button class="b" type="button" data-kind="half">হাফ অ্যাডার</button><button class="b" type="button" data-kind="full">ফুল অ্যাডার</button></div>
+      <div class="big" id="aBig" aria-live="polite"></div>
+      <div id="aTable" class="tw"></div>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কীভাবে হিসাব হলো</h6>
+    <ol id="aWork"></ol>
+  </div>
+</div>
+<details class="ex"><summary><span class="q">হাফ অ্যাডারে A = 1, B = 1 দিলে S ও C কত? ফুল অ্যাডারে তিনটিই 1 হলে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>হাফ: \(S=1\oplus1=0\), \(C=1\cdot1=1\); অর্থাৎ \(10_2=2\)</li><li>ফুল: \(S=1\oplus1\oplus1=1\)</li><li>\(C_{out}=1\cdot1+(1\oplus1)\cdot1=1\); অর্থাৎ \(11_2=3\)</li></ol></div>
+<span class="ans">হাফ: S = 0, C = 1; ফুল: S = 1, C = 1</span></div></details>
+
+<h3>চার ঘরের যোগ-যন্ত্র</h3>
+<p>চারটি ফুল অ্যাডার পাশাপাশি বসিয়ে একটার ক্যারি পরেরটায় দিলে ৪ বিটের সংখ্যা যোগ করা যায়। ক্যারি ঢেউয়ের মতো ডান থেকে বাঁয়ে যায়, তাই নাম <b>রিপল-ক্যারি অ্যাডার (ripple-carry adder)</b>।</p>
+<div class="lab" id="rl">
+  <div class="lab-head"><b>ক্যারির ঢেউ</b><span class="tag"><span style="color:var(--b)">●</span> ক্যারি</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="rSvg" viewBox="0 0 400 260" role="img" aria-label="চার বিটের দুটি সংখ্যার ঘরে ঘরে যোগ"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="rA">A <output id="rAo"></output></label><input type="range" id="rA" min="0" max="15" step="1" value="11"></div>
+      <div class="ctl"><label for="rB">B <output id="rBo"></output></label><input type="range" id="rB" min="0" max="15" step="1" value="6"></div>
+      <div class="btns"><button class="b" type="button" id="rStep">এক ঘর করে দেখাও</button><button class="b" type="button" id="rMax">15 + 1</button></div>
+      <dl class="readout" id="rOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ঘরে ঘরে</h6>
+    <ol id="rWork"></ol>
+  </div>
+</div>
+<div class="note"><b>ওভারফ্লো (overflow):</b> ৪ বিটে সর্বোচ্চ 15 লেখা যায়। \(1111_2+0001_2=10000_2\), কিন্তু যন্ত্রে ঘর চারটি হলে বাঁয়ের 1 হারিয়ে যায়, থাকে 0000। গাড়ির মিটার 99999-এর পর যেমন 00000-এ ফেরে।</div>
+</section>
+
+<section class="chap" id="inside" data-title="ফোনের ভেতরে কোথায়" data-n="৮">
+<div class="sec-head"><span class="num">৮</span><h2>ফোনের ভেতরে কোথায়<span class="en">From bits to everything else</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটা গেট তৈরি হয় কয়েকটা <b>ট্রানজিস্টর (transistor)</b> দিয়ে, যা এখানে বিদ্যুৎ-চালিত খুদে সুইচ। প্রচলিত CMOS চিপে NOT গেটে লাগে 2টি, দুই ইনপুটের NAND-এ 4টি। আধুনিক ফোনের একটা চিপে ট্রানজিস্টর থাকে শত শত কোটি। ট্রানজিস্টর কীভাবে সুইচ হয়, সেটা আছে এইচএসসি পদার্থবিজ্ঞানের <a href="/hsc/physics/2nd-paper/semiconductors-and-electronics/">সেমিকন্ডাক্টর ও ইলেকট্রনিক্স</a> অধ্যায়ে।</p>
+<p>আর তথ্য? কোন সংখ্যা কী বোঝাবে, সেটা আগে থেকে ঠিক করা থাকলেই হলো:</p>
+<div class="tw"><table class="t"><tr><th>জিনিস</th><th>কীভাবে বিট হয়</th></tr>
+<tr><td>ইংরেজি A</td><td>কোড 65 = <span class="mono">01000001</span>, 1 বাইট</td></tr>
+<tr><td>বাংলা অ</td><td>ইউনিকোড নম্বর 2437; UTF-8-এ 3 বাইট: <span class="mono">E0 A6 85</span></td></tr>
+<tr><td>একটা রঙিন বিন্দু (pixel)</td><td>লাল, সবুজ, নীল প্রতিটির জন্য 0 থেকে 255, মোট 3 বাইট</td></tr>
+<tr><td>শব্দ</td><td>সেকেন্ডে হাজার হাজার বার ঢেউয়ের উচ্চতা মেপে সংখ্যা</td></tr></table></div>
+<p><b>একই বিট, আলাদা মানে:</b> <span class="mono">01000001</span> সংখ্যা হিসেবে 65, লেখা হিসেবে A, আর ছবিতে একটা রঙের মাত্রা। বিট নিজে জানে না সে কী; প্রোগ্রাম ঠিক করে দেয়।</p>
+<div class="note"><b>KB মানে 1000 না 1024?</b> দুটোই চলে, তাই গোলমাল। আন্তর্জাতিক নিয়মে 1 KB = 1000 বাইট, আর \(2^{10}=1024\) বাইটের আলাদা নাম 1 KiB। অনেক সফটওয়্যার ও বই এখনো 1024 বাইটকে KB লেখে। এ জন্যই নতুন পেনড্রাইভে জায়গা একটু কম দেখায়।</div>
+<p><b>কারা ভেবেছিলেন:</b> 1703 সালে লাইবনিৎস বাইনারি গণনা নিয়ে প্রবন্ধ ছাপেন। 1854 সালে জর্জ বুল যুক্তিকে বীজগণিতে লেখেন। 1937 সালে ক্লড শ্যানন দেখান, সুইচের বর্তনী দিয়ে বুলের সেই বীজগণিত চালানো যায়। এই তিন ভাবনা জুড়েই আজকের কম্পিউটার।</p>
+<p>XOR দিয়ে কীভাবে বার্তা লুকানো যায়, দেখো <a href="/explore/tech/how-encryption-works/#symmetric">এনক্রিপশনের পাতায়</a>।</p>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো" aria-label="সূত্র খোঁজো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">বাইনারি থেকে দশমিক (binary to decimal)</div><div class="eq">\(N=\sum_i b_i\,2^i\)</div><div class="fw">\(b_i\) = ডান থেকে \(i\)-তম বিট, গোনা শুরু 0 থেকে</div></div>
+<div class="fitem"><div class="fn">কয়টি সংখ্যা ধরে (range)</div><div class="eq">\(2^n\), \(\ 0\) থেকে \(2^n-1\)</div><div class="fw">\(n\) = বিটের সংখ্যা; 8 বিটে 0 থেকে 255</div></div>
+<div class="fitem"><div class="fn">হেক্স ও অক্টাল দল (grouping)</div><div class="eq">\(16=2^4,\quad 8=2^3\)</div><div class="fw">ডান থেকে ৪টি বা ৩টি বিটের দল</div></div>
+<div class="fitem"><div class="fn">AND, OR, NOT</div><div class="eq">\(A\cdot B,\quad A+B,\quad \overline{A}\)</div><div class="fw">তিনটি মৌলিক গেট</div></div>
+<div class="fitem"><div class="fn">NAND, NOR (সার্বজনীন, universal)</div><div class="eq">\(\overline{A\cdot B},\quad \overline{A+B}\)</div><div class="fw">যেকোনো একটি দিয়েই সব গেট বানানো যায়</div></div>
+<div class="fitem"><div class="fn">XOR ও XNOR</div><div class="eq">\(A\oplus B=A\cdot\overline{B}+\overline{A}\cdot B\)<br>\(\overline{A\oplus B}=A\cdot B+\overline{A}\cdot\overline{B}\)</div><div class="fw">আলাদা হলে 1; একই হলে 1</div></div>
+<div class="fitem"><div class="fn">ডি মরগান (De Morgan)</div><div class="eq">\(\overline{A+B}=\overline{A}\cdot\overline{B}\)<br>\(\overline{A\cdot B}=\overline{A}+\overline{B}\)</div><div class="fw">দাগ ভাঙলে চিহ্ন বদলায়</div></div>
+<div class="fitem"><div class="fn">হাফ অ্যাডার (half adder)</div><div class="eq">\(S=A\oplus B,\quad C=A\cdot B\)</div><div class="fw">একটি XOR, একটি AND</div></div>
+<div class="fitem"><div class="fn">ফুল অ্যাডার (full adder)</div><div class="eq">\(S=A\oplus B\oplus C_{in}\)<br>\(C_{out}=A\cdot B+(A\oplus B)\cdot C_{in}\)</div><div class="fw">দুটি হাফ অ্যাডার ও একটি OR</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল আর কারণ দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/explore/computing/">← সব অধ্যায়: কম্পিউটিং</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/logic.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, el, text, readout, work, bindRange, loop, sortGame } = Scholar;
+  const L = window.Logic;
+  const press = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); };
+  const num = (n, base) => n + '<sub>' + base + '</sub>';
+
+  /* ---------- hero: eight lamps ---------- */
+  const bSvg = $('#bSvg'), GOALS = [77, 13, 200, 100, 64, 255, 37, 146];
+  let bVal = 45, goalAt = 0;
+  function bDraw() {
+    const row = L.bits(bVal, 8), on = L.lit(row);
+    bSvg.textContent = '';
+    row.forEach((b, i) => {
+      const x = 6 + i * 49, place = 2 ** (7 - i);
+      const lamp = el('g', { class: 'handle', tabindex: 0, role: 'button', 'data-sw': i, 'aria-pressed': b === 1, 'aria-label': place + ' ঘরের বাতি' }, bSvg);
+      el('rect', { class: 'fr', x, y: 22, width: 45, height: 186, rx: 14, style: 'fill:var(' + (b ? '--butter' : '--sheet') + ')' }, lamp);
+      el('text', { x: x + 22.5, y: 50, 'text-anchor': 'middle', style: 'font:600 16px var(--mono);fill:var(--muted)', text: place }, lamp);
+      if (b) el('circle', { cx: x + 22.5, cy: 100, r: 21, style: 'fill:var(--hl);opacity:.35' }, lamp);
+      el('circle', { cx: x + 22.5, cy: 100, r: 15, style: 'fill:var(' + (b ? '--hl' : '--paper') + ');stroke:var(' + (b ? '--ink' : '--muted') + ')', 'stroke-width': 2 }, lamp);
+      el('rect', { x: x + 16.5, y: 115, width: 12, height: 9, rx: 2, style: 'fill:var(' + (b ? '--ink' : '--muted') + ')' }, lamp);
+      el('text', { x: x + 22.5, y: 180, 'text-anchor': 'middle', style: 'font:600 32px var(--mono);fill:var(' + (b ? '--ink' : '--muted') + ')', text: b }, lamp);
+    });
+    $('#bBig').innerHTML = num(row.join(''), 2) + ' = ' + bVal;
+    readout($('#bOut'), [['জ্বলছে', bn(on.length) + 'টি বাতি'], ['হেক্সাডেসিমেল', num(L.toBase(bVal, 16), 16)], ['জোড় না বিজোড়', row[7] ? 'বিজোড় (ডানের বিট 1)' : 'জোড় (ডানের বিট 0)']]);
+    const steps = [['জ্বলা বাতিগুলোর দাম যোগ করো', on.length ? on.join(' + ') + ' = ' + bVal : 'কোনো বাতি জ্বলছে না = 0']];
+    if (bVal === 255) steps.push(['সব বাতি জ্বলছে: ৮ বিটে এর চেয়ে বড় সংখ্যা হয় না', '2⁸ − 1 = 255']);
+    if (on.length === 1 && bVal > 1) steps.push(['একটিমাত্র বাতি: সংখ্যাটা 2-এর ঘাত', '2' + '⁰¹²³⁴⁵⁶⁷'[Math.log2(bVal)] + ' = ' + bVal]);
+    work($('#bWork'), steps);
+    const goal = GOALS[goalAt];
+    $('#bGoal').innerHTML = bVal === goal ? '<b style="color:var(--good)">✓ ' + goal + ' হয়ে গেছে!</b>' : '<b>লক্ষ্য:</b> বাতি জ্বেলে ' + goal + ' বানাও। ' + (bVal < goal ? 'আরও ' + (goal - bVal) + ' লাগবে।' : (bVal - goal) + ' বেশি হয়ে গেছে।');
+  }
+  const bStop = () => { bLoop.reset(); $('#bRun').textContent = '▶ গুনে দেখাও'; };
+  let bLast = 0;
+  const bLoop = loop((dt, t) => { if (t - bLast >= 0.45) { bLast = t; bVal = (bVal + 1) % 256; bDraw(); } });
+  const bSet = v => { bStop(); bVal = (v + 256) % 256; bDraw(); };
+  $('#bInc').addEventListener('click', () => bSet(bVal + 1));
+  $('#bDec').addEventListener('click', () => bSet(bVal - 1));
+  $('#bZero').addEventListener('click', () => bSet(0));
+  $('#bNew').addEventListener('click', () => { goalAt = (goalAt + 1) % GOALS.length; bDraw(); });
+  $('#bRun').addEventListener('click', () => {
+    if (bLoop.running) { bStop(); return; }
+    bLoop.reset(); bLast = 0;
+    if (bLoop.start()) $('#bRun').textContent = '❚❚ থামাও'; else bSet(bVal + 1);
+  });
+
+  // Clicks and Enter/Space on anything with data-sw call fn(key); the redrawn switch keeps the keyboard focus.
+  function onSwitch(svg, fn) {
+    const go = e => {
+      const s = e.target.closest('[data-sw]'); if (!s) return;
+      const key = s.dataset.sw;
+      fn(key);
+      const again = $('[data-sw="' + key + '"]', svg); if (again) again.focus({ preventScroll: true });
+    };
+    svg.addEventListener('click', go);
+    svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } });
+  }
+  onSwitch(bSvg, i => bSet(bVal ^ (1 << (7 - i))));
+  bDraw();
+
+  /* ---------- division ladder ---------- */
+  const vSvg = $('#vSvg');
+  let vBase = 2;
+  function vDraw() {
+    const n = +$('#vN').value, rows = L.divisions(n, vBase), ans = L.toBase(n, vBase), H = 31;
+    const t = (x, y, s, col, anchor) => el('text', { x, y, 'text-anchor': anchor || 'middle', style: 'font:600 17px var(--mono);fill:var(' + col + ')', text: s }, vSvg);
+    vSvg.textContent = '';
+    text(vSvg, 105, 24, 'ভাগ', '--muted', { 'text-anchor': 'middle' });
+    text(vSvg, 218, 24, 'ভাগফল', '--muted', { 'text-anchor': 'middle' });
+    text(vSvg, 305, 24, 'ভাগশেষ', '--b', { 'text-anchor': 'middle' });
+    rows.forEach((r, i) => {
+      const y = 52 + i * H, digit = L.toBase(r.r, vBase);
+      t(105, y, r.n + ' ÷ ' + vBase, '--ink'); t(218, y, r.q, '--a');
+      el('rect', { x: 277, y: y - 20, width: 56, height: 27, rx: 8, style: 'fill:var(--rose)' }, vSvg);
+      t(305, y, digit === String(r.r) ? digit : r.r + '=' + digit, '--b');
+    });
+    if (rows.length > 1) el('line', { x1: 356, y1: 46 + (rows.length - 1) * H, x2: 356, y2: 40, style: 'stroke:var(--b)', 'stroke-width': 3, 'marker-end': 'url(#hB)' }, vSvg);
+    $$('#vBase button').forEach(b => press(b, +b.dataset.base === vBase));
+    readout($('#vOut'), [['ফল', num(n, 10) + ' = ' + num(ans, vBase)], ['বাইনারি', L.toBase(n, 2)], ['অক্টাল', L.toBase(n, 8)], ['হেক্সাডেসিমেল', L.toBase(n, 16)]]);
+    const digits = Array.from(ans, d => parseInt(d, 16)), last = digits.length - 1;
+    const steps = [['ভাগশেষ নিচ থেকে ওপরে', rows.map(r => L.toBase(r.r, vBase)).reverse().join(' ') + ' → ' + ans],
+      ['স্থানীয় মান দিয়ে ফেরত যাও', digits.map((d, i) => d + '×' + vBase ** (last - i)).join(' + ') + ' = ' + n]];
+    if (n < vBase) steps.push(['সংখ্যাটা ভিত্তির চেয়ে ছোট, তাই এক অঙ্কেই লেখা যায়', '']);
+    work($('#vWork'), steps);
+  }
+  const vR = bindRange('vN', '', vDraw);
+  $$('#vBase button').forEach(b => b.addEventListener('click', () => { vBase = +b.dataset.base; vDraw(); }));
+  vR.upd();
+
+  /* ---------- drawing circuits ---------- */
+  const GW = 56; // gate body width
+  const inverted = type => /^(NOT|NAND|NOR|XNOR)$/.test(type);
+  const colour = v => (v ? '--r' : '--muted');
+  // A gate symbol with its left edge at x and its middle at y.
+  function symbol(svg, type, x, y, on) {
+    const style = 'fill:var(' + (on ? '--mint' : '--paper') + ');stroke:var(--ink)';
+    const path = d => el('path', { d, style, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, svg);
+    if (type === 'WIRE') { el('line', { x1: x, y1: y, x2: x + GW, y2: y, style: 'stroke:var(' + colour(on) + ')', 'stroke-width': on ? 4 : 2.4 }, svg); return; }
+    const T = y - 23, B = y + 23, R = x + GW;
+    if (type === 'NOT') path('M' + x + ',' + T + 'L' + R + ',' + y + 'L' + x + ',' + B + 'Z');
+    else if (type === 'AND' || type === 'NAND') path('M' + x + ',' + T + 'H' + (R - 23) + 'A23,23 0 0 1 ' + (R - 23) + ',' + B + 'H' + x + 'Z');
+    else {
+      path('M' + x + ',' + T + 'H' + (x + 18) + 'Q' + (x + 42) + ',' + T + ' ' + R + ',' + y + 'Q' + (x + 42) + ',' + B + ' ' + (x + 18) + ',' + B + 'H' + x + 'Q' + (x + 16) + ',' + y + ' ' + x + ',' + T + 'Z');
+      if (type === 'XOR' || type === 'XNOR') el('path', { d: 'M' + (x - 7) + ',' + T + 'Q' + (x + 9) + ',' + y + ' ' + (x - 7) + ',' + B, style: 'fill:none;stroke:var(--ink)', 'stroke-width': 2.2 }, svg);
+    }
+    if (inverted(type)) el('circle', { cx: R + 5, cy: y, r: 5, style, 'stroke-width': 2.2 }, svg);
+    el('text', { x: x + (type === 'NOT' ? 19 : 30), y: y + 4, 'text-anchor': 'middle', style: 'font:600 ' + (type === 'NOT' ? 11 : 13) + 'px var(--mono);fill:var(--ink)', text: type }, svg);
+  }
+  // Draws a Logic circuit. at: { name: [x, y] } for inputs (switch centre) and gates (left edge, middle);
+  // turn: { gate id: [x where each input wire turns] }; lamps: { output name: [x, y] }.
+  function drawCircuit(svg, net, val, at, turn, lamps) {
+    const v = L.evaluate(net, val);
+    svg.textContent = '';
+    const out = id => { const k = net.gates.find(q => q.id === id); return k ? [at[id][0] + GW + (inverted(k.type) ? 10 : 0), at[id][1]] : [at[id][0] + 19, at[id][1]]; };
+    const wires = [];
+    for (const k of net.gates) k.from.forEach((src, i) => {
+      const [x, y] = at[k.id], pin = L.arity(k.type) === 1 ? 0 : i ? 11 : -11;
+      const curved = /OR/.test(k.type) ? 6 : 0; // OR shapes have a hollow back
+      wires.push({ src, x2: x + curved, y2: y + pin, mid: turn[k.id][i] });
+    });
+    for (const name in net.outputs) wires.push({ src: net.outputs[name], x2: lamps[name][0] - 15, y2: lamps[name][1], mid: lamps[name][0] - 26 });
+    wires.sort((a, b) => v[a.src] - v[b.src]); // live wires on top
+    for (const w of wires) {
+      const [x1, y1] = out(w.src);
+      el('path', { d: 'M' + x1 + ',' + y1 + (y1 === w.y2 ? '' : 'H' + w.mid + 'V' + w.y2) + 'H' + w.x2, style: 'fill:none;stroke:var(' + colour(v[w.src]) + ')', 'stroke-width': v[w.src] ? 4 : 2.4, 'stroke-linejoin': 'round' }, svg);
+    }
+    // dots where one wire splits, so that plain crossings are not mistaken for joints
+    for (const src in v) {
+      const [, y1] = out(src), mine = wires.filter(w => w.src === src), dot = (x, y) => el('circle', { cx: x, cy: y, r: 4.5, style: 'fill:var(' + colour(v[src]) + ')' }, svg);
+      for (const w of mine.filter(k => k.y2 !== y1)) {
+        const others = mine.filter(k => k !== w);
+        if (others.some(k => k.y2 === y1 || k.mid > w.mid || (k.mid === w.mid && (k.y2 - y1) * (w.y2 - y1) < 0))) dot(w.mid, y1);
+        if (others.some(k => k.mid === w.mid && (k.y2 - w.y2) * (w.y2 - y1) > 0)) dot(w.mid, w.y2);
+      }
+    }
+    for (const k of net.gates) symbol(svg, k.type, at[k.id][0], at[k.id][1], v[k.id]);
+    for (const name of net.inputs) {
+      const [x, y] = at[name], b = v[name];
+      const s = el('g', { class: 'handle', tabindex: 0, role: 'button', 'data-sw': name, 'aria-pressed': b === 1, 'aria-label': 'ইনপুট ' + name }, svg);
+      el('rect', { x: x - 24, y: y - 36, width: 48, height: 62, fill: 'transparent' }, s); // larger tap area
+      el('rect', { class: 'fr', x: x - 19, y: y - 19, width: 38, height: 38, rx: 10, style: 'fill:var(' + (b ? '--r' : '--paper') + ')' + (b ? '' : ';stroke:var(--muted)'), 'stroke-width': 2 }, s);
+      el('text', { x, y: y + 7, 'text-anchor': 'middle', style: 'font:600 20px var(--mono);fill:var(' + (b ? '--paper' : '--ink') + ')', text: b }, s);
+      el('text', { x, y: y - 24, 'text-anchor': 'middle', style: 'font:600 15px var(--mono);fill:var(--a)', text: name }, s);
+    }
+    for (const name in net.outputs) {
+      const [x, y] = lamps[name], b = v[net.outputs[name]];
+      if (b) el('circle', { cx: x, cy: y, r: 23, style: 'fill:var(--hl);opacity:.35' }, svg);
+      el('circle', { cx: x, cy: y, r: 16, style: 'fill:var(' + (b ? '--hl' : '--paper') + ');stroke:var(--ink)', 'stroke-width': 2 }, svg);
+      el('text', { x, y: y + 6, 'text-anchor': 'middle', style: 'font:600 17px var(--mono);fill:var(' + (b ? '--hl-ink' : '--ink') + ')', text: b }, svg);
+      el('text', { x, y: y - 28, 'text-anchor': 'middle', style: 'font:600 15px var(--mono);fill:var(--b)', text: name }, svg);
+    }
+    return v;
+  }
+  // Truth table with the current row marked.
+  function drawTable(box, net, val) {
+    const names = Object.keys(net.outputs);
+    box.innerHTML = '<table class="t c tt"><tr>' + net.inputs.concat(names).map(s => '<th>' + s + '</th>').join('') + '</tr>' +
+      L.truthTable(net).map(r => '<tr' + (r.in.every((b, i) => b === val[net.inputs[i]]) ? ' class="now" aria-current="true"' : '') + '>' + r.in.map(b => '<td>' + b + '</td>').join('') + r.out.map(b => '<td><b>' + b + '</b></td>').join('') + '</tr>').join('') + '</table>';
+  }
+  const flip = val => name => { val[name] = 1 - val[name]; };
+  function choices(box, names, onPick) {
+    box.innerHTML = names.map(n => '<button class="b" type="button" data-v="' + n + '">' + n + '</button>').join('');
+    box.addEventListener('click', e => { const b = e.target.closest('button'); if (b) onPick(b.dataset.v); });
+    return cur => $$('button', box).forEach(b => press(b, b.dataset.v === cur));
+  }
+
+  /* ---------- one gate ---------- */
+  const RULE = {
+    AND: 'দুটোই 1 হলে তবেই 1', OR: 'অন্তত একটি 1 হলেই 1', NOT: 'যা আসে, তার উল্টো', NAND: 'AND-এর উল্টো: দুটোই 1 হলে তবেই 0',
+    NOR: 'OR-এর উল্টো: দুটোই 0 হলে তবেই 1', XOR: 'দুটি আলাদা হলে 1', XNOR: 'দুটি একই হলে 1'
+  };
+  const gVal = { A: 1, B: 0 };
+  let gType = 'AND';
+  const gMark = choices($('#gType'), Object.keys(RULE), t => { gType = t; gDraw(); });
+  function gDraw() {
+    const net = L.single(gType), one = L.arity(gType) === 1;
+    const at = one ? { A: [50, 125], y: [185, 125] } : { A: [50, 75], B: [50, 175], y: [185, 125] };
+    const v = drawCircuit($('#gSvg'), net, gVal, at, { y: [125, 125] }, { Y: [375, 125] });
+    gMark(gType);
+    drawTable($('#gTable'), net, gVal);
+    work($('#gWork'), [['নিয়ম: ' + RULE[gType], ''], ['এখন', 'Y = ' + L.expression(net, 'y') + ' = ' + v.y]]);
+  }
+  onSwitch($('#gSvg'), n => { flip(gVal)(n); gDraw(); });
+  gDraw();
+
+  sortGame($('#sBox'), $('#sScore'), [
+    ['লিফট চলবে যদি দরজা বন্ধ থাকে আর বোতাম চাপা হয়', 'AND', 'দুটি শর্তই একসাথে লাগে।'],
+    ['দুটি দরজার যেকোনো একটি কলিংবেল চাপলেই ঘণ্টা বাজে', 'OR', 'একটি হলেই চলে, দুটি একসাথে চাপলেও বাজে।'],
+    ['সিঁড়ির বাতি: নিচে ও ওপরে দুটি সুইচ, যেকোনোটি বদলালে বাতির অবস্থা বদলায়', 'XOR', 'ধরো সুইচ দুটি একই অবস্থায় থাকলে বাতি নেভা; তাহলে আলাদা হলে জ্বলে।'],
+    ['লগইন হবে যদি পাসওয়ার্ড ঠিক হয় আর OTP-ও ঠিক হয়', 'AND', 'একটি ভুল হলেই ঢোকা যায় না।'],
+    ['ধোঁয়া বা অতিরিক্ত তাপ, যেটাই ধরা পড়ুক, অ্যালার্ম বাজে', 'OR', 'যেকোনো একটি বিপদের চিহ্নই যথেষ্ট।'],
+    ['দুটি বিট মিলছে না, এমন জায়গা খুঁজে বের করা', 'XOR', 'XOR আলাদা বিটে 1 দেয়, একই বিটে 0।']
+  ], [['AND', 'AND'], ['OR', 'OR'], ['XOR', 'XOR']]);
+
+  /* ---------- gate builder ---------- */
+  const TWO = ['AND', 'OR', 'NAND', 'NOR', 'XOR', 'XNOR'], nVal = { A: 1, B: 0, C: 1 };
+  const option = (v, s) => '<option value="' + v + '">' + s + '</option>';
+  $('#nFirst').innerHTML = $('#nLast').innerHTML = TWO.map(t => option(t, t)).join('');
+  $('#nSecond').innerHTML = option('WIRE', 'শুধু C') + option('NOT', 'NOT C') + TWO.map(t => option(t, t)).join('');
+  const PRE = [['গাড়ির ঘণ্টা', 'OR', 'WIRE', 'AND'], ['দুই পথে অনুমতি', 'AND', 'NOT', 'OR'], ['তিনটিই একসাথে', 'AND', 'WIRE', 'AND'], ['দুই জোড়া', 'AND', 'AND', 'OR']];
+  $('#nPre').innerHTML = PRE.map((q, i) => '<button class="b" type="button" data-i="' + i + '">' + q[0] + '</button>').join('');
+  const nSet = q => { $('#nFirst').value = q[1]; $('#nSecond').value = q[2]; $('#nLast').value = q[3]; };
+  function nDraw() {
+    const pick = ['#nFirst', '#nSecond', '#nLast'].map(s => $(s).value), net = L.build(...pick), html = id => L.expression(net, id);
+    const v = drawCircuit($('#nSvg'), net, nVal, { A: [34, 50], B: [34, 125], C: [34, 200], g1: [120, 80], g2: [120, 175], y: [250, 127] },
+      { g1: [88, 88], g2: L.arity(pick[1]) === 1 ? [88] : [88, 88], y: [222, 222] }, { Y: [395, 127] });
+    $('#nExpr').innerHTML = 'Y = ' + html('y');
+    drawTable($('#nTable'), net, nVal);
+    $$('#nPre button').forEach((b, i) => press(b, PRE[i].slice(1).every((t, j) => t === pick[j])));
+    const rows = L.truthTable(net), ones = rows.filter(r => r.out[0]).length;
+    const steps = [['ওপরের গেট ' + pick[0], html('g1') + ' = ' + v.g1], ['নিচে ' + (pick[1] === 'WIRE' ? 'গেট নেই, C সোজা যায়' : 'গেট ' + pick[1]), html('g2') + ' = ' + v.g2], ['শেষের গেট ' + pick[2], v.g1 + ', ' + v.g2 + ' → ' + v.y]];
+    if (ones === 0) steps.push(['এই বর্তনী কখনোই জ্বলে না', '']);
+    else if (ones === rows.length) steps.push(['এই বর্তনী সবসময় জ্বলে থাকে', '']);
+    else steps.push(['মোট ' + bn(rows.length) + 'টি সাজের মধ্যে ' + bn(ones) + 'টিতে বাতি জ্বলে', '']);
+    work($('#nWork'), steps);
+  }
+  ['#nFirst', '#nSecond', '#nLast'].forEach(s => $(s).addEventListener('change', nDraw));
+  $('#nPre').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { nSet(PRE[+b.dataset.i]); nDraw(); } });
+  onSwitch($('#nSvg'), n => { flip(nVal)(n); nDraw(); });
+  nSet(PRE[0]); nDraw();
+
+  /* ---------- everything from NAND ---------- */
+  const LAYOUT = {
+    NOT: { at: { A: [50, 125], y: [185, 125] }, turn: { y: [130, 130] } },
+    AND: { at: { A: [40, 75], B: [40, 175], n1: [120, 125], y: [255, 125] }, turn: { n1: [88, 88], y: [218, 218] } },
+    OR: { at: { A: [40, 70], B: [40, 180], n1: [120, 70], n2: [120, 180], y: [260, 125] }, turn: { n1: [88, 88], n2: [88, 88], y: [226, 226] } },
+    XOR: { at: { A: [34, 54], B: [34, 196], n1: [95, 125], n2: [200, 65], n3: [200, 185], y: [300, 125] }, turn: { n1: [72, 72], n2: [180, 180], n3: [180, 180], y: [283, 283] } }
+  };
+  const WHY = {
+    NOT: [['একই A দুই ইনপুটে দাও', '<i class="bar">A · A</i> = <i class="bar">A</i>']],
+    AND: [['প্রথম NAND দেয় AND-এর উল্টো', '<i class="bar">A · B</i>'], ['দ্বিতীয় NAND সেটাকে আবার উল্টায়; দুবার উল্টালে আগের জায়গায়', 'A · B']],
+    OR: [['আগে দুটোকেই উল্টাও', '<i class="bar">A</i>, <i class="bar">B</i>'], ['তারপর NAND; ডি মরগান বলে এটাই OR', '<i class="bar"><i class="bar">A</i> · <i class="bar">B</i></i> = A + B']],
+    XOR: [['প্রথম NAND 0 হয় শুধু দুটোই 1 হলে', 'n₁ = <i class="bar">A · B</i>'], ['মাঝের দুটি খোঁজে “শুধু A” আর “শুধু B”', '<i class="bar">A · n₁</i>, <i class="bar">n₁ · B</i>'], ['শেষেরটি জোড়া দেয়: যেকোনো একটি ঘটলেই 1', 'A ⊕ B']]
+  };
+  const uVal = { A: 1, B: 0 };
+  let uType = 'OR';
+  const uMark = choices($('#uType'), Object.keys(WHY), t => { uType = t; uDraw(); });
+  function uDraw() {
+    const net = L.FROM_NAND[uType], q = LAYOUT[uType];
+    const v = drawCircuit($('#uSvg'), net, uVal, q.at, q.turn, { Y: [uType === 'XOR' ? 408 : 385, 125] });
+    uMark(uType);
+    readout($('#uOut'), [['NAND লাগল', bn(net.gates.length) + 'টি'], ['এই বর্তনীর Y', v.y], ['আসল ' + uType + ' গেট', L.gate(uType, uVal.A, uVal.B)]]);
+    drawTable($('#uTable'), net, uVal);
+    work($('#uWork'), WHY[uType]);
+  }
+  onSwitch($('#uSvg'), n => { flip(uVal)(n); uDraw(); });
+  uDraw();
+
+  /* ---------- half and full adder ---------- */
+  const aVal = { A: 1, B: 1, Cin: 0 };
+  let aFull = false;
+  function aDraw() {
+    const net = aFull ? L.FULL_ADDER : L.HALF_ADDER;
+    const v = aFull
+      ? drawCircuit($('#aSvg'), net, aVal, { A: [32, 46], B: [32, 110], Cin: [32, 180], x1: [118, 57], s: [238, 68], a2: [238, 150], a1: [238, 240], c: [338, 195] },
+        { x1: [90, 90], s: [212, 212], a2: [192, 212], a1: [70, 90], c: [316, 316] }, { S: [432, 68], Cout: [432, 195] })
+      : drawCircuit($('#aSvg'), net, aVal, { A: [44, 84], B: [44, 170], s: [200, 95], c: [200, 215] }, { s: [150, 150], c: [115, 150] }, { S: [385, 95], C: [385, 215] });
+    $$('#aType button').forEach(b => press(b, (b.dataset.kind === 'full') === aFull));
+    const ins = net.inputs.map(k => aVal[k]), sum = ins.reduce((p, q) => p + q, 0);
+    $('#aBig').innerHTML = ins.join(' + ') + ' = ' + num('' + v.c + v.s, 2);
+    drawTable($('#aTable'), net, aVal);
+    work($('#aWork'), (aFull
+      ? [['প্রথম XOR', 'A ⊕ B = ' + v.x1], ['যোগফলের বিট', 'S = ' + v.x1 + ' ⊕ ' + aVal.Cin + ' = ' + v.s], ['ক্যারি: দুই AND-এর যেকোনোটি 1 হলেই', 'Cout = ' + v.a2 + ' + ' + v.a1 + ' = ' + v.c + '   (+ মানে OR)']]
+      : [['যোগফলের বিট (XOR)', 'S = ' + aVal.A + ' ⊕ ' + aVal.B + ' = ' + v.s], ['ক্যারি (AND)', 'C = ' + aVal.A + ' · ' + aVal.B + ' = ' + v.c]]
+    ).concat([['দশমিকে মিলিয়ে দেখি', '2 × ' + v.c + ' + ' + v.s + ' = ' + sum]]));
+  }
+  $('#aType').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { aFull = b.dataset.kind === 'full'; aDraw(); } });
+  onSwitch($('#aSvg'), n => { flip(aVal)(n); aDraw(); });
+  aDraw();
+
+  /* ---------- 4-bit ripple-carry adder ---------- */
+  const rSvg = $('#rSvg'), WIDTH = 4;
+  let rShown = WIDTH; // columns worked out so far, from the right
+  function rDraw() {
+    const a = +$('#rA').value, b = +$('#rB').value, r = L.add(a, b, WIDTH), done = rShown === WIDTH;
+    const X = i => 344 - i * 62; // i = 0 is the 1s column
+    const cell = (x, y, s, col, fill) => {
+      if (fill) el('rect', { x: x - 21, y: y - 26, width: 42, height: 36, rx: 9, style: 'fill:var(' + fill + ')' }, rSvg);
+      el('text', { x, y, 'text-anchor': 'middle', style: 'font:600 22px var(--mono);fill:var(' + col + ')', text: s }, rSvg);
+    };
+    rSvg.textContent = '';
+    [['ক্যারি', 72, '--b'], ['A', 116, '--a'], ['B', 160, '--c'], ['যোগফল', 220, '--r']].forEach(([s, y, col]) => text(rSvg, 6, y - 3, s, col, { style: 'font-size:15px;fill:var(' + col + ')' }));
+    el('line', { x1: 66, y1: 180, x2: 376, y2: 180, style: 'stroke:var(--ink)', 'stroke-width': 2 }, rSvg);
+    for (let i = 0; i <= WIDTH; i++) el('text', { x: X(i), y: 26, 'text-anchor': 'middle', class: 'tick', style: 'font-size:14px', text: 2 ** i }, rSvg);
+    r.columns.forEach((c, i) => {
+      cell(X(i), 116, c.a, '--a'); cell(X(i), 160, c.b, '--c');
+      if (i >= rShown) { cell(X(i), 220, '?', '--muted'); return; }
+      cell(X(i), 220, c.sum, '--ink', '--mint');
+      if (c.carry) cell(X(i + 1), 72, 1, '--b', '--rose');
+    });
+    if (done) cell(X(WIDTH), 220, r.columns[WIDTH - 1].carry, '--ink', r.overflow ? '--rose' : '--mint');
+    readout($('#rOut'), done
+      ? [['বাইনারি', L.toBase(r.total, 2)], ['দশমিক', a + ' + ' + b + ' = ' + r.total], ['৪ ঘরে থাকলে', r.overflow ? '<span style="color:var(--bad)">' + r.kept + ' (ওভারফ্লো)</span>' : r.kept + ' (ঠিক আছে)']]
+      : [['হয়েছে', bn(rShown) + '/' + bn(WIDTH) + ' ঘর']]);
+    work($('#rWork'), r.columns.slice(0, rShown).map((c, i) => [2 ** i + '-এর ঘর', c.a + ' + ' + c.b + ' + ' + c.cin + ' = ' + (c.a + c.b + c.cin) + ' → লিখি ' + c.sum + ', ক্যারি ' + c.carry]));
+    if (!rShown) work($('#rWork'), [['ডান দিকের ঘর থেকে শুরু; বোতাম চাপো', '']]);
+    $('#rStep').textContent = done ? 'এক ঘর করে দেখাও' : 'পরের ঘর →';
+  }
+  const full = () => { rShown = WIDTH; rDraw(); };
+  const rA = bindRange('rA', '', full), rB = bindRange('rB', '', full);
+  $('#rStep').addEventListener('click', () => { rShown = rShown === WIDTH ? 0 : rShown + 1; rDraw(); });
+  $('#rMax').addEventListener('click', () => { $('#rA').value = 15; $('#rB').value = 1; rA.upd(); rB.upd(); });
+  rA.upd(); rB.upd();
+
+  /* ---------- MCQ ---------- */
+  const R = String.raw;
+  const Q = [
+    [R`\(1101_2\) দশমিকে কত?`, ['11', '12', '13', '14'], 2, R`\(8+4+0+1=13\)। শুধু 1 থাকা ঘরের দাম যোগ হয়।`],
+    ['দশমিক 25-এর বাইনারি রূপ কোনটি?', ['11001', '10011', '11010', '10101'], 0, '25 = 16 + 8 + 1, তাই 16, 8 ও 1-এর ঘরে 1। 10011 হলো ভাগশেষ ভুল দিক থেকে পড়ার ফল।'],
+    ['৮ বিটে চিহ্নহীন সবচেয়ে বড় কত লেখা যায়?', ['127', '128', '256', '255'], 3, R`সব বিট 1 হলে \(2^8-1=255\)। মোট সংখ্যা 256টি, কিন্তু গোনা শুরু 0 থেকে।`],
+    ['কোনো বাইনারি সংখ্যার সবচেয়ে ডানের বিট 1 হলে সংখ্যাটি', ['জোড়', 'বিজোড়', '2-এর ঘাত', 'সবসময় মৌলিক'], 1, 'ডানের বিটের দাম 1; বাকি সব ঘরের দাম জোড়। তাই ডানে 1 মানেই বিজোড়।'],
+    ['একটি বাইনারি সংখ্যার ডানে একটি 0 বসালে মান', ['দ্বিগুণ হয়', 'দশ গুণ হয়', 'একই থাকে', 'অর্ধেক হয়'], 0, 'প্রতিটি বিট এক ঘর বাঁয়ে সরে, তাই প্রতিটির দাম দ্বিগুণ। যেমন 101 (5) থেকে 1010 (10)।'],
+    [R`\(11111010_2\) হেক্সাডেসিমেলে কত?`, ['AF', 'F8', 'FA', 'EA'], 2, '৪টি করে দল: 1111 = 15 = F, 1010 = 10 = A।'],
+    [R`\(0111_2+0001_2\) কত?`, ['0110', '1000', '1001', '0112'], 1, '7 + 1 = 8। ডান দিক থেকে ক্যারি তিন ঘর গড়িয়ে 8-এর ঘরে পৌঁছায়। বাইনারিতে 2 অঙ্কটাই নেই।'],
+    ['AND গেটের আউটপুট 1 হবে কখন?', ['যেকোনো একটি ইনপুট 1 হলে', 'ইনপুট দুটি আলাদা হলে', 'সব ইনপুট 0 হলে', 'সব ইনপুট 1 হলে'], 3, 'AND মানে “এটা আর ওটা”: একটিও 0 থাকলে আউটপুট 0।'],
+    ['A = 1, B = 1 হলে কোন গেটের আউটপুট 0?', ['OR', 'XOR', 'AND', 'XNOR'], 1, 'XOR শুধু আলাদা ইনপুটে 1 দেয়। দুটি একই বলে এখানে 0; বাকি তিনটিই 1 দেয়।'],
+    ['NOR গেটের আউটপুট 1 হয় কোন ইনপুটে?', ['0, 0', '0, 1', '1, 0', '1, 1'], 0, 'OR 0 দেয় শুধু 0, 0-তে। NOR তার উল্টো, তাই সেখানেই 1।'],
+    [R`বুলিয়ান বীজগণিতে \(1+1\) কত?`, ['2', '10', '1', '0'], 2, R`এখানে \(+\) মানে OR। দুটোই সত্য হলে ফলও সত্য, অর্থাৎ 1।`],
+    ['নিচের কোনটি সার্বজনীন গেট?', ['AND', 'OR', 'XOR', 'NAND'], 3, 'শুধু NAND দিয়েই NOT, AND, OR সব বানানো যায়। AND বা OR দিয়ে কখনো NOT বানানো যায় না।'],
+    ['একটি NAND গেটের দুই ইনপুটেই A দিলে গেটটি কাজ করে', ['NOT গেটের মতো', 'AND গেটের মতো', 'OR গেটের মতো', 'শুধু তারের মতো'], 0, R`\(\overline{A\cdot A}=\overline{A}\)। A আর A-এর AND হলো A নিজেই, NAND তাকে উল্টে দেয়।`],
+    [R`ডি মরগানের উপপাদ্য অনুযায়ী \(\overline{A+B}\) কিসের সমান?`, [R`\(\overline{A}+\overline{B}\)`, R`\(\overline{A}\cdot\overline{B}\)`, R`\(A\cdot B\)`, R`\(\overline{A\cdot B}\)`], 1, 'ওপরের দাগ ভাঙলে OR বদলে AND হয়: “কোনোটাই নয়” মানে “এটাও নয়, ওটাও নয়”।'],
+    ['হাফ অ্যাডারে যোগফলের বিট S আসে কোন গেট থেকে?', ['AND', 'OR', 'NAND', 'XOR'], 3, 'দুটি বিট আলাদা হলে যোগফল 1, একই হলে 0 (1 + 1-এ 1 যায় ক্যারিতে)। এটাই XOR।'],
+    ['ফুল অ্যাডার হাফ অ্যাডারের চেয়ে বাড়তি কী নেয়?', ['আগের ঘরের ক্যারি', 'যোগফলের বিট', 'ঋণাত্মক চিহ্ন', 'পরের ঘরের ক্যারি'], 0, 'একাধিক ঘরের সংখ্যা যোগ করতে ডান পাশের ঘরের ক্যারি লাগে। হাফ অ্যাডারে তার জায়গা নেই।'],
+    [R`\(Y=(A+B)\cdot C\)। A = 0, B = 1, C = 1 হলে Y কত, আর C = 0 করলে কত?`, ['0, 0', '0, 1', '1, 0', '1, 1'], 2, R`\((0+1)\cdot1=1\); C = 0 হলে AND-এর এক ইনপুট 0, তাই Y = 0।`],
+    ['৪ বিটের যন্ত্রে 15 + 1 করলে ৪টি ঘরে কী থাকে?', ['1111', '0000', '1000', '0001'], 1, 'আসল উত্তর 10000, পাঁচ বিটের। বাঁয়ের 1 রাখার ঘর নেই, তাই থাকে 0000: ওভারফ্লো।']
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
