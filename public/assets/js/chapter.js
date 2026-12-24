@@ -140,11 +140,32 @@
   const typeset = nodes => { if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise(nodes).catch(() => {}); };
 
   /* ---------- MathJax ---------- */
+  const BENGALI = /[\u0980-\u09ff]/;
+  const MATH_TEXT_FONT = '"Anek Bangla","Noto Sans Bengali",sans-serif';
   if (!window.MathJax) {
     window.MathJax = {
       tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
       svg: { fontCache: 'global' },
-      options: { enableMenu: false }
+      options: { enableMenu: false },
+      startup: {
+        // MathJax's fonts have no Bengali, so it draws \text{ব্যবহৃত} one code point at a time and the conjuncts and
+        // vowel signs fall apart. A text node with its own font family is drawn as one run, which the browser shapes.
+        ready() {
+          MathJax.startup.defaultReady();
+          MathJax.startup.input[0].postFilters.add(({ data }) => data.root.walkTree(node => {
+            if (!node.isKind('mtext') || !BENGALI.test(node.childNodes.map(c => c.getText ? c.getText() : '').join(''))) return;
+            const attrs = node.attributes.getAllAttributes();
+            if (/bold/.test(attrs.mathvariant || '')) node.attributes.set('fontweight', 'bold');
+            delete attrs.mathvariant;
+            node.attributes.set('fontfamily', MATH_TEXT_FONT);
+          }));
+        },
+        // Those runs are measured in the page, so the web font has to be there first (but never wait long for it).
+        pageReady() {
+          const font = document.fonts ? document.fonts.load('16px ' + MATH_TEXT_FONT, 'ব্য').catch(() => {}) : null;
+          return Promise.race([font, new Promise(r => setTimeout(r, 3000))]).then(() => MathJax.startup.defaultPageReady());
+        }
+      }
     };
     const mj = document.createElement('script');
     mj.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js';
