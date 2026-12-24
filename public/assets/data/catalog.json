@@ -561,7 +561,27 @@
                 { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ quiz" }
               ]
             },
-            { "n": 2, "slug": "electricity-bill", "kind": "chapter", "title": "বিদ্যুৎ বিল কীভাবে হিসাব হয়", "en": "How the electricity bill is calculated", "status": "soon" },
+            {
+              "n": 2,
+              "slug": "electricity-bill",
+              "kind": "chapter",
+              "title": "বিদ্যুৎ বিল কীভাবে হিসাব হয়",
+              "en": "How the electricity bill is calculated",
+              "status": "auto-published",
+              "publishedAt": "2026-12-24",
+              "sections": 8,
+              "summary": "ওয়াট আর ইউনিট (kWh), ধাপভিত্তিক দর, ডিমান্ড চার্জ ও ভ্যাট, সাথে ধাপের সিঁড়ি, নিজের যন্ত্রপাতি বসিয়ে মাসের বিলের ক্যালকুলেটর, সাশ্রয় ল্যাব এবং ১৫টি MCQ। দরগুলো উদাহরণ।",
+              "topics": [
+                { "t": "ওয়াট: কত জোরে টানছে", "a": "watt", "k": "ওয়াট কিলোওয়াট ক্ষমতা শক্তি watt kilowatt power energy appliance" },
+                { "t": "ইউনিট বা kWh", "a": "unit", "k": "ইউনিট কিলোওয়াট-ঘণ্টা মিটার রিডিং kWh unit meter reading" },
+                { "t": "ধাপে ধাপে দর (স্ল্যাব)", "a": "slab", "k": "স্ল্যাব ধাপ ট্যারিফ লাইফলাইন slab tier tariff lifeline" },
+                { "t": "ডিমান্ড চার্জ ও ভ্যাট", "a": "charges", "k": "ডিমান্ড চার্জ অনুমোদিত লোড ভ্যাট মিটার ভাড়া demand charge sanctioned load VAT" },
+                { "t": "ল্যাব: নিজের বাসার বিল", "a": "lab", "k": "বিদ্যুৎ বিল ক্যালকুলেটর ফ্যান ফ্রিজ এসি electricity bill calculator appliance" },
+                { "t": "সাশ্রয়: ওপরের ধাপ আগে কমে", "a": "save", "k": "বিদ্যুৎ সাশ্রয় এলইডি ইনভার্টার প্রান্তিক দর saving LED inverter marginal rate" },
+                { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র formula sheet" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ quiz" }
+              ]
+            },
             { "n": 3, "slug": "loan-emi", "kind": "chapter", "title": "কিস্তি ও লোন কীভাবে হিসাব হয়", "en": "How loan EMIs work", "status": "soon" }
           ]
         },
