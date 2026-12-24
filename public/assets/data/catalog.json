@@ -543,7 +543,33 @@
                 { "n": 8, "slug": "modern-physics", "kind": "chapter", "title": "আধুনিক পদার্থবিজ্ঞানের সূচনা", "en": "Introduction to Modern Physics", "status": "soon" },
                 { "n": 9, "slug": "atomic-and-nuclear-physics", "kind": "chapter", "title": "পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান", "en": "Atomic Model and Nuclear Physics", "status": "soon" },
                 { "n": 10, "slug": "semiconductors-and-electronics", "kind": "chapter", "title": "সেমিকন্ডাক্টর ও ইলেকট্রনিক্স", "en": "Semiconductors and Electronics", "status": "soon" },
-                { "n": 11, "slug": "astronomy", "kind": "chapter", "title": "জ্যোতির্বিজ্ঞান", "en": "Astronomy", "status": "soon" }
+                {
+                  "n": 11,
+                  "slug": "astronomy",
+                  "kind": "chapter",
+                  "title": "জ্যোতির্বিজ্ঞান",
+                  "en": "Astronomy",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-24",
+                  "sections": 14,
+                  "summary": "খগোলক, দূরত্বের একক ও লম্বন, কেপলারের সূত্র, তারার রং ও দীপ্তি, এইচআর চিত্র, তারার জীবনচক্র, কৃষ্ণ গহ্বর, গ্যালাক্সি, লোহিত সরণ, হাবলের সূত্র ও মহাবিস্ফোরণ, সাথে তারা বানানোর ল্যাব, আকাশ-গম্বুজ, লম্বন, কক্ষপথ সিমুলেটর, তারার জীবনপথ, লোহিত সরণ ও প্রসারিত মহাবিশ্ব ল্যাব।",
+                  "topics": [
+                    { "t": "শুরুর আগে যা লাগবে", "a": "prep", "k": "ধ্রুবক সূর্যের ভর একক prerequisites constants" },
+                    { "t": "খগোলক", "a": "sky", "k": "খগোলক সুবিন্দু খ-মেরু খ-বিষুব বিষুবলম্ব বিষুবাংশ ধ্রুবতারা ক্রান্তিবৃত্ত celestial sphere declination right ascension zenith ecliptic pole star" },
+                    { "t": "দূরত্ব মাপা ও লম্বন", "a": "distance", "k": "লম্বন পারসেক আলোকবর্ষ জ্যোতির্বিদ্যা একক parallax parsec light year AU" },
+                    { "t": "কেপলারের সূত্র ও কক্ষপথ", "a": "orbits", "k": "কেপলার উপবৃত্ত অনুসূর অপসূর পর্যায়কাল ধূমকেতু Kepler orbit ellipse perihelion aphelion Halley comet" },
+                    { "t": "তারার রং, দীপ্তি ও প্রভা", "a": "starlight", "k": "ভীনের সূত্র স্টেফান বোলৎসম্যান দীপ্তি প্রভা Wien Stefan Boltzmann luminosity magnitude brightness" },
+                    { "t": "এইচআর চিত্র", "a": "hrd", "k": "এইচআর চিত্র প্রধান ক্রম লোহিত দানব শ্বেত বামন বর্ণালি শ্রেণি HR diagram Hertzsprung Russell main sequence spectral class" },
+                    { "t": "তারার জীবনচক্র", "a": "life", "k": "তারার জন্ম মৃত্যু সুপারনোভা নিউট্রন তারা পালসার চন্দ্রশেখর সীমা stellar evolution supernova neutron star pulsar Chandrasekhar limit" },
+                    { "t": "কৃষ্ণ গহ্বর", "a": "blackhole", "k": "কৃষ্ণ গহ্বর কৃষ্ণবিবর ব্ল্যাক হোল সোয়ার্জশিল্ড ব্যাসার্ধ ঘটনা দিগন্ত black hole Schwarzschild radius event horizon" },
+                    { "t": "গ্যালাক্সি ও গুপ্ত পদার্থ", "a": "galaxies", "k": "গ্যালাক্সি ছায়াপথ আকাশগঙ্গা গুপ্ত পদার্থ galaxy Milky Way dark matter spiral" },
+                    { "t": "লোহিত সরণ ও হাবলের সূত্র", "a": "hubble", "k": "লোহিত সরণ নীল সরণ হাবলের সূত্র মহাবিশ্বের প্রসারণ redshift blueshift Hubble law expansion age of universe" },
+                    { "t": "মহাবিস্ফোরণ", "a": "bigbang", "k": "মহাবিস্ফোরণ বিগ ব্যাং পটভূমি বিকিরণ গুপ্ত শক্তি দূরবীক্ষণ Big Bang CMB dark energy telescope" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন সমাধান creative questions CQ solutions" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্রাবলি সূত্র তালিকা formula sheet astronomy formulas" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
+                  ]
+                }
               ]
             }
           ]
