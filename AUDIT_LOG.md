@@ -218,6 +218,12 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 
 ## Week of 2026-12-21
 
+### Fix: Bengali words inside formulas (all chapter pages)
+- **Date and route:** 2026-12-24 · shared `public/assets/js/chapter.js`; affects the 12 chapters that use Bengali in `\text{}`, e.g. [/hsc/physics/1st-paper/work-energy-power/](https://scholar.iamartisan.dev/hsc/physics/1st-paper/work-energy-power/)
+- **What was wrong:** MathJax's fonts have no Bengali, so it drew each code point separately and conjuncts and vowel signs came apart (ব্যবহৃত, শক্তি).
+- **What changed:** `\text{}` that contains Bengali is now drawn as one run in Anek Bangla, the body font. MathJax waits up to 3 s for that font so widths are measured correctly. On পর্যাবৃত্ত গতি, the subscript in the resonance formula moved into `\text{}`. `scripts/check.mjs` now rejects Bengali outside `\text{}` in maths.
+- **Review notes and edge cases to spot-check:** Checked with MathJax 3.2.2 at 390 px and 1280 px on all 12 chapters: no split letters, no text running outside its formula, no page wider than the screen. Latin letters and digits inside a Bengali `\text{}` also use Anek Bangla. If the web font takes longer than 3 s to load, word widths inside formulas can be slightly off, but the letters still join.
+
 ### বিদ্যুৎ বিল কীভাবে হিসাব হয় (How the electricity bill is calculated), Explore · Money, Topic 2
 - **Date and route:** 2026-12-24 · [/explore/money/electricity-bill/](https://scholar.iamartisan.dev/explore/money/electricity-bill/)
 - **Track and topic:** জেনে রাখো (general knowledge) · Money. 8 sections: watts, the kWh unit and meter readings, slab tariffs and the lifeline rate, demand charge and VAT, an appliance bill calculator, savings, a formula sheet and 15 MCQs. Links to the HSC Current Electricity chapter.
