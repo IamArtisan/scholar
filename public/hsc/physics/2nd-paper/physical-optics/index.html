@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ভৌত আলোকবিজ্ঞান · এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র · HSC | Scholar</title>
+<meta name="description" content="ভৌত আলোকবিজ্ঞান (HSC পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ৭): হাইগেন্সের নীতি, ইয়ং-এর দ্বি-চিড়, ব্যতিচার, অপবর্তন, গ্রেটিং ও সমবর্তন, ইন্টারঅ্যাকটিভ ল্যাব, সৃজনশীল ও MCQ সহ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/physics/2nd-paper/physical-optics/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="ভৌত আলোকবিজ্ঞান · এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/physics/2nd-paper/physical-optics/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+</head>
+<body data-chapter="hsc/physics/2nd-paper/physical-optics" data-chapter-title="ভৌত আলোকবিজ্ঞান" data-chapter-sub="এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ৭">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/physics/">পদার্থবিজ্ঞান</a><span class="sep">/</span><a href="/hsc/physics/2nd-paper/">পদার্থবিজ্ঞান দ্বিতীয় পত্র</a><span class="sep">/</span><b aria-current="page">৭. ভৌত আলোকবিজ্ঞান</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ৭</div>
+  <h1>ভৌত আলোকবিজ্ঞান<span class="en">Physical Optics</span></h1>
+  <p class="lead">আলোর সাথে আলো যোগ করলে কি অন্ধকার হতে পারে? পারে, যদি এক তরঙ্গের চূড়া অন্য তরঙ্গের খাদের ওপর পড়ে। নিচের ল্যাবে দুটি সরু চিড় দিয়ে আলো পাঠাও, পর্দার P বিন্দু ওপর-নিচ সরাও, আর দেখো কোথায় উজ্জ্বল ও কোথায় অন্ধকার ডোরা হয়।</p>
+
+  <div class="lab" id="ds">
+    <div class="lab-head"><b>ইয়ং-এর দ্বি-চিড় ল্যাব</b><span class="tag">বামের তরঙ্গ-ছবি স্কেলে নয় · পর্দা ±10 mm স্কেলে</span></div>
+    <div class="lab-body">
+      <div class="stage">
+        <svg id="dsSvg" viewBox="0 0 420 320" role="img" aria-label="দুটি চিড় থেকে আসা আলোর তরঙ্গ, পর্দায় ডোরা এবং তীব্রতার লেখচিত্র"></svg>
+        <svg id="dsWave" viewBox="0 0 420 150" role="img" aria-label="P বিন্দুতে দুই তরঙ্গ ও তাদের লব্ধি"></svg>
+      </div>
+      <div class="controls">
+        <div class="ctl"><label for="dsL">তরঙ্গদৈর্ঘ্য λ <output id="dsLo"></output></label><input type="range" id="dsL" min="400" max="700" step="10" value="600"></div>
+        <div class="ctl"><label for="dsG">চিড়ের ব্যবধান d <output id="dsGo"></output></label><input type="range" id="dsG" min="0.1" max="0.6" step="0.05" value="0.4"></div>
+        <div class="ctl"><label for="dsD">পর্দার দূরত্ব D <output id="dsDo"></output></label><input type="range" id="dsD" min="0.5" max="2.5" step="0.1" value="1"></div>
+        <div class="ctl"><label for="dsY">P বিন্দুর অবস্থান y <output id="dsYo"></output></label><input type="range" id="dsY" min="-10" max="10" step="0.01" value="1.5"></div>
+        <div class="btns"><button class="b" type="button" id="dsBr">কাছের উজ্জ্বল ডোরা</button><button class="b" type="button" id="dsDk">কাছের অন্ধকার ডোরা</button></div>
+        <div class="btns"><button class="b" type="button" id="dsW" aria-pressed="false">সাদা আলো</button><button class="b" type="button" id="dsM" aria-pressed="false">পানিতে ডোবাও</button><button class="b" type="button" id="dsC" aria-pressed="false">একটি চিড় বন্ধ</button><button class="b" type="button" id="dsGo2">▶ তরঙ্গ চালাও</button></div>
+        <dl class="readout" id="dsOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কীভাবে হিসাব হলো</h6>
+      <div class="fml small">\(\beta=\dfrac{\lambda D}{d},\quad \Delta=\dfrac{d\,y}{D},\quad \phi=\dfrac{2\pi}{\lambda}\Delta,\quad I=I_{\max}\cos^2\dfrac{\phi}{2}\)</div>
+      <ol id="dsWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="prep" data-title="শুরুর আগে" data-n="শুরু">
+<div class="sec-head"><span class="num">শুরু</span><h2>শুরুর আগে যা লাগবে<span class="en">Before you start</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<ul>
+  <li><b>তরঙ্গের মূল কথা:</b> \(v=f\lambda\), দশা পার্থক্য \(=\dfrac{2\pi}{\lambda}\times\) পথ পার্থক্য। দরকার হলে <a href="/hsc/physics/1st-paper/waves/">তরঙ্গ অধ্যায়</a> দেখে নাও।</li>
+  <li><b>উপরিপাতন নীতি:</b> একই জায়গায় দুই তরঙ্গ এলে লব্ধি সরণ তাদের সরণের যোগফল। এই অধ্যায়ের প্রায় সবকিছু এই এক কথা থেকে আসে।</li>
+  <li><b>প্রতিসরণাঙ্ক:</b> \(n=c/v\)। এই পাতায় মাধ্যমের প্রতিসরণাঙ্ক \(n\) বা \(\mu\) দিয়ে লেখা, আর ডোরার ক্রমও \(n\); প্রসঙ্গ দেখে বুঝে নিও।</li>
+  <li><b>ছোট কোণ:</b> \(\theta\) খুব ছোট হলে (রেডিয়ানে) \(\sin\theta\approx\tan\theta\approx\theta\)।</li>
+</ul>
+<h3>অঙ্ক করার পদ্ধতি</h3>
+<ol class="method">
+  <li><span><b>একক মেলাও:</b> \(1\) nm \(=10^{-9}\) m, \(1\) Å \(=10^{-10}\) m, \(1\) µm \(=10^{-6}\) m, \(1\) mm \(=10^{-3}\) m।</span></li>
+  <li><span><b>ঘটনা চিনে নাও:</b> দুই চিড় হলে ব্যতিচার, এক চিড় বা গ্রেটিং হলে অপবর্তন, পোলারয়েড হলে সমবর্তন।</span></li>
+  <li><span><b>শর্ত লেখো:</b> উজ্জ্বল না অন্ধকার? দ্বি-চিড়ে \(d\sin\theta=n\lambda\) উজ্জ্বল, কিন্তু একক চিড়ে \(a\sin\theta=n\lambda\) অন্ধকার।</span></li>
+  <li><span><b>যাচাই কর:</b> \(\sin\theta\gt1\) এলে সেই ক্রম সম্ভব নয়।</span></li>
+</ol>
+</section>
+
+<section class="chap" id="nature" data-title="আলো একটি তাড়িতচৌম্বক তরঙ্গ" data-n="৭.১">
+<div class="sec-head"><span class="num">৭.১</span><h2>আলো একটি তাড়িতচৌম্বক তরঙ্গ<span class="en">Light as an electromagnetic wave</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ম্যাক্সওয়েল দেখান, পরিবর্তনশীল তড়িৎ ক্ষেত্র চৌম্বক ক্ষেত্র তৈরি করে, আবার পরিবর্তনশীল চৌম্বক ক্ষেত্র তড়িৎ ক্ষেত্র তৈরি করে। এভাবে দুই ক্ষেত্র একে অন্যকে টিকিয়ে রেখে শূন্যস্থানেও এগিয়ে চলে। এটাই তাড়িতচৌম্বক তরঙ্গ, আর আলো তারই একটি অংশ।</p>
+<div class="def"><b>মূল সম্পর্ক:</b> \[c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}\approx3\times10^8\ \text{m/s},\qquad c=f\lambda,\qquad \frac{E_0}{B_0}=c\]
+\(\vec E\), \(\vec B\) ও তরঙ্গের গতির দিক পরস্পর লম্ব। তাই এটি আড় তরঙ্গ।</div>
+<p><b>পয়েন্টিং ভেক্টর</b> \(\vec S=\dfrac{1}{\mu_0}\vec E\times\vec B\) বলে একক ক্ষেত্রফল দিয়ে প্রতি সেকেন্ডে কত শক্তি কোন দিকে যাচ্ছে। এর গড় মানই তীব্রতা: \(I=\dfrac{E_0^2}{2\mu_0c}\)।</p>
+<h3>তাড়িতচৌম্বক বর্ণালি<span class="en">Electromagnetic spectrum</span></h3>
+<div class="tw"><table class="t"><tr><th>তরঙ্গ</th><th>তরঙ্গদৈর্ঘ্য (আনুমানিক)</th><th>ব্যবহার</th></tr>
+<tr><td>বেতার তরঙ্গ</td><td>0.1 m-এর বেশি</td><td>রেডিও, টিভি, মোবাইল</td></tr>
+<tr><td>মাইক্রোওয়েভ</td><td>1 mm থেকে 0.1 m</td><td>রাডার, ওভেন, Wi-Fi</td></tr>
+<tr><td>অবলোহিত</td><td>700 nm থেকে 1 mm</td><td>রিমোট, তাপীয় ক্যামেরা</td></tr>
+<tr><td>দৃশ্যমান আলো</td><td>400 nm থেকে 700 nm</td><td>দেখা</td></tr>
+<tr><td>অতিবেগুনি</td><td>10 nm থেকে 400 nm</td><td>জীবাণুনাশ</td></tr>
+<tr><td>এক্স-রে</td><td>0.01 nm থেকে 10 nm</td><td>হাড়ের ছবি</td></tr>
+<tr><td>গামা রশ্মি</td><td>0.01 nm-এর কম</td><td>ক্যান্সার চিকিৎসা</td></tr></table></div>
+<p class="small">সীমাগুলো মোটামুটি, বিভিন্ন বইয়ে সামান্য আলাদা হতে পারে। পাশাপাশি অঞ্চলগুলো একে অন্যের ওপর কিছুটা পড়ে।</p>
+<details class="ex"><summary><span class="q">একটি এফএম বেতার তরঙ্গের কম্পাঙ্ক 100 MHz। তরঙ্গদৈর্ঘ্য কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\lambda=c/f\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\lambda=\dfrac{3\times10^8}{100\times10^6}=3\) m</li></ol></div>
+<span class="ans">3 m</span></div></details>
+<details class="ex"><summary><span class="q">কোনো তাড়িতচৌম্বক তরঙ্গে তড়িৎ ক্ষেত্রের বিস্তার 300 V/m। চৌম্বক ক্ষেত্রের বিস্তার ও গড় তীব্রতা কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(B_0=E_0/c,\quad I=E_0^2/(2\mu_0c)\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(B_0=\dfrac{300}{3\times10^8}=1\times10^{-6}\) T</li><li>\(I=\dfrac{300^2}{2\times4\pi\times10^{-7}\times3\times10^8}=119.4\) W/m²</li></ol></div>
+<span class="ans">\(10^{-6}\) T, 119.4 W/m²</span></div></details>
+<details class="ex"><summary><span class="q">শূন্যস্থানে 600 nm তরঙ্গদৈর্ঘ্যের আলো পানিতে (n = 1.33) ঢুকল। পানিতে বেগ, তরঙ্গদৈর্ঘ্য ও কম্পাঙ্ক কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>মাধ্যম বদলালে কম্পাঙ্ক বদলায় না; বেগ ও তরঙ্গদৈর্ঘ্য দুটোই n গুণ কমে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(v=\dfrac{3\times10^8}{1.33}=2.26\times10^8\) m/s</li><li>\(\lambda'=\dfrac{600}{1.33}=451\) nm</li><li>\(f=\dfrac{3\times10^8}{600\times10^{-9}}=5\times10^{14}\) Hz (অপরিবর্তিত)</li></ol></div>
+<span class="ans">\(2.26\times10^8\) m/s, 451 nm, \(5\times10^{14}\) Hz</span></div></details>
+</section>
+
+<section class="chap" id="huygens" data-title="তরঙ্গমুখ ও হাইগেন্সের নীতি" data-n="৭.২">
+<div class="sec-head"><span class="num">৭.২</span><h2>তরঙ্গমুখ ও হাইগেন্সের নীতি<span class="en">Wavefronts and Huygens' principle</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>পুকুরে ঢিল ফেললে যে গোল ঢেউ ছড়ায়, তার চূড়ার রেখাটির সব বিন্দু একই দশায় থাকে। কোনো তরঙ্গে সমদশার বিন্দুগুলো যে তলে থাকে, সেটিই <b>তরঙ্গমুখ</b>। রশ্মি সবসময় তরঙ্গমুখের লম্ব।</p>
+<ul>
+  <li>বিন্দু উৎস থেকে <b>গোলীয়</b>, রেখা উৎস (চিড়) থেকে <b>বেলনাকার</b>, আর বহুদূরের উৎস থেকে <b>সমতল</b> তরঙ্গমুখ পাওয়া যায়।</li>
+</ul>
+<div class="def"><b>হাইগেন্সের নীতি:</b> তরঙ্গমুখের প্রতিটি বিন্দু নতুন গৌণ তরঙ্গের উৎস হিসেবে কাজ করে। গৌণ তরঙ্গগুলো মূল তরঙ্গের বেগেই ছড়ায়। কিছু সময় পরে এদের সবার সাধারণ স্পর্শকই নতুন তরঙ্গমুখ।</div>
+<p>এই নীতি থেকেই প্রতিফলন ও প্রতিসরণের সূত্র পাওয়া যায়। নিচের ল্যাবে সময় এগিয়ে দেখো: বিভেদতলের যে বিন্দুতে আলো আগে পৌঁছায়, সেখান থেকে গৌণ তরঙ্গ আগে ছড়াতে শুরু করে। ছোট-বড় বৃত্তগুলোর সাধারণ স্পর্শক তাই হেলে যায়।</p>
+
+<div class="lab" id="hg">
+  <div class="lab-head"><b>হাইগেন্সের গৌণ তরঙ্গ ল্যাব</b><span class="tag">নীল: আপতিত · সবুজ: নতুন তরঙ্গমুখ · বেগুনি: গৌণ তরঙ্গ</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="hgSvg" viewBox="0 0 420 300" role="img" aria-label="বিভেদতলে গৌণ তরঙ্গ থেকে প্রতিসৃত বা প্রতিফলিত তরঙ্গমুখ তৈরি"></svg></div>
+    <div class="controls">
+      <div class="btns" id="hgMode"><button class="b on" type="button" data-m="refr">প্রতিসরণ</button><button class="b" type="button" data-m="refl">প্রতিফলন</button></div>
+      <div class="btns" id="hgMed"><button class="b on" type="button" data-n1="1" data-n2="1.33">বায়ু → পানি</button><button class="b" type="button" data-n1="1" data-n2="1.5">বায়ু → কাচ</button><button class="b" type="button" data-n1="1.5" data-n2="1">কাচ → বায়ু</button></div>
+      <div class="ctl"><label for="hgI">আপতন কোণ i <output id="hgIo"></output></label><input type="range" id="hgI" min="0" max="80" step="1" value="45"></div>
+      <div class="ctl"><label for="hgT">সময় (এগিয়ে নাও) <output id="hgTo"></output></label><input type="range" id="hgT" min="0" max="100" step="1" value="60"></div>
+      <div class="btns"><button class="b" type="button" id="hgGo">▶ চালাও</button></div>
+      <dl class="readout" id="hgOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="hgWork"></ol></div>
+</div>
+
+<h3>প্রতিসরণের সূত্র কীভাবে আসে</h3>
+<p>ধরো, তরঙ্গমুখ AB-এর A প্রান্ত বিভেদতল ছুঁয়েছে, আর B প্রান্ত \(t\) সময় পরে C বিন্দুতে পৌঁছাবে। তাহলে \(BC=v_1t\)। এই সময়ে A থেকে গৌণ তরঙ্গ দ্বিতীয় মাধ্যমে \(AD=v_2t\) যায়। একই অতিভুজ AC ধরে:</p>
+<div class="eq">\[\sin i=\frac{v_1t}{AC},\quad \sin r=\frac{v_2t}{AC}\ \Rightarrow\ \frac{\sin i}{\sin r}=\frac{v_1}{v_2}=\frac{n_2}{n_1}\]</div>
+<p>প্রতিফলনে মাধ্যম একই, তাই \(v_1=v_2\) এবং \(i=r\)।</p>
+<details class="ex"><summary><span class="q">আলো বায়ু থেকে 45° কোণে পানিতে (n = 1.33) আপতিত হলো। প্রতিসরণ কোণ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(n_1\sin i=n_2\sin r\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\sin r=\dfrac{\sin45^\circ}{1.33}=0.5317\)</li><li>\(r=32.1^\circ\)</li></ol></div>
+<span class="ans">32.1°</span></div></details>
+</section>
+
+<section class="chap" id="interference" data-title="আলোর ব্যতিচার ও সুসঙ্গত উৎস" data-n="৭.৩">
+<div class="sec-head"><span class="num">৭.৩</span><h2>আলোর ব্যতিচার ও সুসঙ্গত উৎস<span class="en">Interference and coherent sources</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>ব্যতিচার:</b> দুটি সুসঙ্গত উৎসের আলো একই জায়গায় উপরিপাতিত হলে কোথাও তীব্রতা বাড়ে, কোথাও কমে। তীব্রতার এই স্থায়ী বিন্যাসকে ব্যতিচার বলে।</div>
+<p><b>সুসঙ্গত উৎস (coherent sources):</b> যে দুই উৎসের আলোর কম্পাঙ্ক সমান এবং দশা পার্থক্য সময়ের সাথে বদলায় না। দুটি আলাদা বাতি কখনো সুসঙ্গত হয় না, কারণ তাদের পরমাণুগুলো এলোমেলোভাবে আলো ছাড়ে, দশা পার্থক্য সেকেন্ডে কোটি কোটি বার বদলায়। তাই একই উৎসের আলো দুই ভাগ করে নেওয়া হয়।</p>
+<div class="tw"><table class="t"><tr><th></th><th>গঠনমূলক (উজ্জ্বল)</th><th>ধ্বংসাত্মক (অন্ধকার)</th></tr>
+<tr><td>পথ পার্থক্য Δ</td><td>\(n\lambda\)</td><td>\((2n+1)\lambda/2\)</td></tr>
+<tr><td>দশা পার্থক্য φ</td><td>\(2n\pi\)</td><td>\((2n+1)\pi\)</td></tr>
+<tr><td>লব্ধি বিস্তার</td><td>\(a_1+a_2\)</td><td>\(|a_1-a_2|\)</td></tr>
+<tr><td>তীব্রতা</td><td>\((\sqrt{I_1}+\sqrt{I_2})^2\)</td><td>\((\sqrt{I_1}-\sqrt{I_2})^2\)</td></tr></table></div>
+<p class="small">এখানে \(n=0,1,2,3,\ldots\)</p>
+<p>যেকোনো দশা পার্থক্যে \(I=I_1+I_2+2\sqrt{I_1I_2}\cos\phi\)। দুই উৎস সমান (\(I_0\)) হলে \(I=4I_0\cos^2(\phi/2)\): উজ্জ্বল জায়গায় \(4I_0\), অন্ধকার জায়গায় শূন্য।</p>
+<div class="note"><b>শক্তি কি হারিয়ে যায়?</b> না। অন্ধকার ডোরার শক্তি উজ্জ্বল ডোরায় চলে যায়। \(4I_0\) ও 0-এর গড় \(2I_0\), যা দুই উৎসের মোট তীব্রতার সমান।</div>
+<h3>স্থায়ী ব্যতিচারের শর্ত</h3>
+<ul>
+  <li>উৎস দুটি সুসঙ্গত ও একবর্ণী হতে হবে।</li>
+  <li>উৎস দুটি সরু এবং খুব কাছাকাছি হতে হবে, নইলে ডোরা এত ঘন হয় যে আলাদা দেখা যায় না।</li>
+  <li>দুই তরঙ্গের বিস্তার সমান বা প্রায় সমান হলে উজ্জ্বল ও অন্ধকার ডোরার পার্থক্য স্পষ্ট হয়।</li>
+</ul>
+<details class="ex"><summary><span class="q">600 nm তরঙ্গদৈর্ঘ্যের দুটি সুসঙ্গত আলোকতরঙ্গ 1.5 µm পথ পার্থক্য নিয়ে একটি বিন্দুতে মিলিত হলো। বিন্দুটি উজ্জ্বল না অন্ধকার?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\phi=\dfrac{2\pi}{\lambda}\Delta\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\dfrac{\Delta}{\lambda}=\dfrac{1.5\times10^{-6}}{600\times10^{-9}}=2.5\)</li><li>\(\phi=2\pi\times2.5=5\pi\), বিজোড় সংখ্যক \(\pi\)</li></ol></div>
+<span class="ans">অন্ধকার (ধ্বংসাত্মক ব্যতিচার)</span></div></details>
+<details class="ex"><summary><span class="q">দুটি সুসঙ্গত উৎসের তীব্রতার অনুপাত 4 : 1। ব্যতিচার বিন্যাসে সর্বোচ্চ ও সর্বনিম্ন তীব্রতার অনুপাত কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>তীব্রতা বিস্তারের বর্গের সমানুপাতিক, তাই আগে বিস্তারের অনুপাত নাও।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(a_1:a_2=\sqrt4:\sqrt1=2:1\)</li><li>\(\dfrac{I_{\max}}{I_{\min}}=\left(\dfrac{2+1}{2-1}\right)^2=9\)</li></ol></div>
+<span class="ans">9 : 1</span></div></details>
+</section>
+
+<section class="chap" id="young" data-title="ইয়ং-এর দ্বি-চিড় পরীক্ষা" data-n="৭.৪">
+<div class="sec-head"><span class="num">৭.৪</span><h2>ইয়ং-এর দ্বি-চিড় পরীক্ষা<span class="en">Young's double-slit experiment</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>১৮০১ সালের দিকে টমাস ইয়ং একটি আলোক উৎসের আলো দুটি কাছাকাছি চিড় \(S_1\) ও \(S_2\) দিয়ে পাঠিয়ে পর্দায় সমান ব্যবধানে উজ্জ্বল ও অন্ধকার ডোরা দেখান। এতে আলোর তরঙ্গধর্ম প্রমাণিত হয়।</p>
+<p>চিড় দুটির ব্যবধান \(d\), পর্দার দূরত্ব \(D\) (\(D\gg d\)), আর কেন্দ্র থেকে \(y\) দূরে P বিন্দু হলে:</p>
+<ol class="method">
+  <li><span>পথ পার্থক্য \(\Delta=S_2P-S_1P\approx d\sin\theta\approx\dfrac{dy}{D}\)</span></li>
+  <li><span>উজ্জ্বল ডোরা: \(\dfrac{dy}{D}=n\lambda\Rightarrow y_n=\dfrac{n\lambda D}{d}\), \(n=0,1,2,\ldots\)</span></li>
+  <li><span>অন্ধকার ডোরা: \(y_m=\dfrac{(2m-1)\lambda D}{2d}\), \(m=1,2,3,\ldots\)</span></li>
+  <li><span>পাশাপাশি দুটি উজ্জ্বল (বা দুটি অন্ধকার) ডোরার দূরত্ব: \(\beta=y_{n+1}-y_n\)</span></li>
+</ol>
+<div class="def"><b>ডোরা ব্যবধান (fringe width):</b> \[\beta=\frac{\lambda D}{d}\]
+β-তে n নেই, তাই সব ডোরার ব্যবধান সমান। একটি উজ্জ্বল বা একটি অন্ধকার ডোরার নিজের প্রস্থ \(\beta/2=\lambda D/2d\)।</div>
+<div class="note"><b>নাম নিয়ে সাবধান:</b> কোনো কোনো বইয়ে "ডোরার প্রস্থ" বলতে \(\lambda D/2d\) বোঝায়, আর "ডোরা ব্যবধান" বলতে \(\lambda D/d\)। প্রশ্নে কোনটি চেয়েছে দেখে নাও।</div>
+<h3>ল্যাবে দেখো</h3>
+<ul>
+  <li>λ বা D বাড়ালে ডোরা ছড়ায়, d বাড়ালে ঘন হয়।</li>
+  <li>পানিতে ডোবালে \(\beta'=\beta/n\), ডোরা ঘন হয়।</li>
+  <li>সাদা আলোতে কেন্দ্রীয় ডোরা সাদা, কারণ সেখানে সব রঙের পথ পার্থক্য শূন্য। দুই পাশে রঙিন ডোরা দেখা যায়, আর দূরে রং মিশে যায়।</li>
+  <li>একটি চিড় বন্ধ করলে ডোরা উধাও। উজ্জ্বল জায়গার তীব্রতা তখন চার ভাগের এক ভাগ।</li>
+</ul>
+<details class="ex"><summary><span class="q">d = 0.4 mm, D = 1 m, λ = 600 nm। ডোরা ব্যবধান, ৩য় উজ্জ্বল ও ২য় অন্ধকার ডোরার দূরত্ব কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\beta=\lambda D/d,\quad y_n=n\beta,\quad y_m=(2m-1)\beta/2\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\beta=\dfrac{600\times10^{-9}\times1}{0.4\times10^{-3}}=1.5\times10^{-3}\) m = 1.5 mm</li><li>৩য় উজ্জ্বল: \(3\times1.5=4.5\) mm</li><li>২য় অন্ধকার: \(\dfrac{(2\times2-1)\times1.5}{2}=2.25\) mm</li></ol></div>
+<span class="ans">1.5 mm, 4.5 mm, 2.25 mm (ল্যাবে মিলিয়ে দেখো)</span></div></details>
+<details class="ex"><summary><span class="q">চিড়ের ব্যবধান 0.2 mm, পর্দা 1.5 m দূরে। পরপর ৪টি ডোরা ব্যবধানের মোট দৈর্ঘ্য 17.6 mm হলে আলোর তরঙ্গদৈর্ঘ্য কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\beta=17.6/4=4.4\) mm</li><li>\(\lambda=\dfrac{\beta d}{D}=\dfrac{4.4\times10^{-3}\times0.2\times10^{-3}}{1.5}=5.87\times10^{-7}\) m</li></ol></div>
+<span class="ans">587 nm (হলুদ আলো)</span></div></details>
+<details class="ex"><summary><span class="q">প্রথম উদাহরণের পুরো যন্ত্রটি পানিতে (n = 1.33) ডোবালে ডোরা ব্যবধান কত হবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>পানিতে তরঙ্গদৈর্ঘ্য \(\lambda/n\), তাই β-ও n গুণ কমে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\beta'=\dfrac{1.5}{1.33}=1.13\) mm</li></ol></div>
+<span class="ans">1.13 mm</span></div></details>
+<details class="ex"><summary><span class="q">d = 0.5 mm, D = 1 m। 600 nm ও 450 nm আলো একসাথে ফেলা হলো। কেন্দ্র থেকে সবচেয়ে কম কত দূরে দুই আলোর উজ্জ্বল ডোরা মিলে যাবে?</span></summary><div class="sol">
+<div class="row fm"><b>শর্ত</b><div>\(n_1\lambda_1=n_2\lambda_2\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\dfrac{n_1}{n_2}=\dfrac{450}{600}=\dfrac34\), তাই \(n_1=3,\ n_2=4\)</li><li>\(y=\dfrac{3\times600\times10^{-9}\times1}{0.5\times10^{-3}}=3.6\times10^{-3}\) m</li></ol></div>
+<span class="ans">3.6 mm</span></div></details>
+</section>
+
+<section class="chap" id="sheet" data-title="পাতলা পাত ও ডোরার সরণ" data-n="৭.৫">
+<div class="sec-head"><span class="num">৭.৫</span><h2>পাতলা পাত ও ডোরার সরণ<span class="en">Fringe shift with a thin sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি চিড়ের সামনে \(t\) পুরুত্বের স্বচ্ছ পাত (প্রতিসরণাঙ্ক μ) রাখলে সেই পথের আলো ধীরে চলে। পাতের ভেতরের \(t\) পথ বায়ুর \(\mu t\) পথের সমান, অর্থাৎ আলোক পথ \((\mu-1)t\) বেড়ে যায়।</p>
+<div class="def">\[\text{সরে যাওয়া ডোরার সংখ্যা }N=\frac{(\mu-1)t}{\lambda},\qquad \text{সরণ }x=\frac{(\mu-1)t\,D}{d}=N\beta\]
+পুরো বিন্যাস যে চিড়ে পাত আছে সেদিকে সরে। ডোরা ব্যবধান β বদলায় না।</div>
+<details class="ex"><summary><span class="q">β = 1.5 mm ও λ = 600 nm-এর একটি দ্বি-চিড় পরীক্ষায় একটি চিড়ের সামনে 6 µm পুরু কাচের পাত (μ = 1.5) রাখা হলো। কেন্দ্রীয় ডোরা কত দূর সরবে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>বাড়তি আলোক পথ \((1.5-1)\times6\) µm = 3 µm</li><li>\(N=\dfrac{3\times10^{-6}}{600\times10^{-9}}=5\)</li><li>\(x=5\times1.5=7.5\) mm</li></ol></div>
+<span class="ans">৫টি ডোরা, অর্থাৎ 7.5 mm (পাতের দিকে)</span></div></details>
+</section>
+
+<section class="chap" id="diffraction" data-title="অপবর্তন: একক চিড়" data-n="৭.৬">
+<div class="sec-head"><span class="num">৭.৬</span><h2>অপবর্তন ও একক চিড়<span class="en">Diffraction and the single slit</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>দেয়ালের আড়ালে দাঁড়িয়েও কথা শোনা যায়, কারণ শব্দতরঙ্গ কিনারায় বেঁকে যায়। আলোও বাঁকে, তবে তার তরঙ্গদৈর্ঘ্য খুব ছোট বলে কেবল খুব সরু চিড় বা ধারালো কিনারায় তা চোখে পড়ে।</p>
+<div class="def"><b>অপবর্তন:</b> প্রতিবন্ধকের কিনারা বা সরু চিড় দিয়ে যাওয়ার সময় আলোর বেঁকে জ্যামিতিক ছায়া অঞ্চলে ঢুকে পড়ার ঘটনা। চিড়ের প্রস্থ তরঙ্গদৈর্ঘ্যের যত কাছাকাছি, অপবর্তন তত স্পষ্ট।</div>
+<div class="tw"><table class="t"><tr><th>ফ্রেনেল শ্রেণি</th><th>ফ্রনহফার শ্রেণি</th></tr>
+<tr><td>উৎস বা পর্দা (বা দুটোই) প্রতিবন্ধকের কাছে, সসীম দূরত্বে</td><td>উৎস ও পর্দা কার্যত অসীম দূরত্বে</td></tr>
+<tr><td>গোলীয় বা বেলনাকার তরঙ্গমুখ</td><td>সমতল তরঙ্গমুখ</td></tr>
+<tr><td>লেন্স লাগে না</td><td>সাধারণত উত্তল লেন্স ব্যবহার করা হয়</td></tr>
+<tr><td>যেমন: সোজা কিনারা, সরু তার</td><td>যেমন: একক চিড়, গ্রেটিং</td></tr></table></div>
+<h3>একক চিড়ে অন্ধকার কোথায়?</h3>
+<p>\(a\) প্রস্থের চিড়কে মনে মনে দুই ভাগ কর। প্রান্তের দুই রশ্মির পথ পার্থক্য \(a\sin\theta=\lambda\) হলে ওপরের অর্ধেকের প্রতিটি বিন্দুর জোড়া নিচের অর্ধেকে ঠিক \(\lambda/2\) পথ পার্থক্যে থাকে। সব জোড়া কাটাকাটি হয়ে সেখানে অন্ধকার।</p>
+<div class="def">\[\text{অবম (অন্ধকার): }a\sin\theta=n\lambda,\qquad \text{গৌণ চরম (প্রায়): }a\sin\theta=(2n+1)\frac{\lambda}{2},\qquad n=1,2,3,\ldots\]
+\(\theta=0\)-তে কেন্দ্রীয় (মুখ্য) চরম। এর রৈখিক প্রস্থ \(\dfrac{2\lambda D}{a}\), অন্য চরমগুলোর দ্বিগুণ।</div>
+
+<div class="lab" id="ss">
+  <div class="lab-head"><b>একক চিড়ের অপবর্তন ল্যাব</b><span class="tag">ওপরে পর্দা, নিচে তীব্রতার লেখ</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="ssStrip" viewBox="0 0 420 60" role="img" aria-label="পর্দায় একক চিড়ের অপবর্তন ডোরা"></svg><svg id="ssSvg" viewBox="0 0 420 220" role="img" aria-label="পর্দায় অবস্থানের সাথে আপেক্ষিক তীব্রতার লেখচিত্র"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="ssA">চিড়ের প্রস্থ a <output id="ssAo"></output></label><input type="range" id="ssA" min="0.05" max="0.5" step="0.01" value="0.1"></div>
+      <div class="ctl"><label for="ssL">তরঙ্গদৈর্ঘ্য λ <output id="ssLo"></output></label><input type="range" id="ssL" min="400" max="700" step="10" value="500"></div>
+      <div class="ctl"><label for="ssD">পর্দার দূরত্ব D <output id="ssDo"></output></label><input type="range" id="ssD" min="0.5" max="2.5" step="0.1" value="2"></div>
+      <dl class="readout" id="ssOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="ssWork"></ol></div>
+</div>
+<p class="small">পার্শ্বীয় চরমগুলো খুব ক্ষীণ (প্রথমটি কেন্দ্রের মাত্র 4.7%)। চোখে পড়ার জন্য পর্দার ছবিতে এদের একটু উজ্জ্বল দেখানো হয়েছে; লেখচিত্রে আসল মান আছে।</p>
+<details class="ex"><summary><span class="q">0.1 mm প্রস্থের চিড়ে 500 nm আলো লম্বভাবে পড়ল। প্রথম অবমের কৌণিক অবস্থান এবং 2 m দূরের পর্দায় কেন্দ্রীয় চরমের প্রস্থ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(a\sin\theta=\lambda\), প্রস্থ \(=2\lambda D/a\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\sin\theta=\dfrac{500\times10^{-9}}{0.1\times10^{-3}}=0.005\Rightarrow\theta=0.286^\circ\)</li><li>প্রস্থ \(=\dfrac{2\times500\times10^{-9}\times2}{0.1\times10^{-3}}=0.02\) m</li></ol></div>
+<span class="ans">0.286°, 20 mm</span></div></details>
+</section>
+
+<section class="chap" id="grating" data-title="অপবর্তন গ্রেটিং" data-n="৭.৭">
+<div class="sec-head"><span class="num">৭.৭</span><h2>অপবর্তন গ্রেটিং<span class="en">Diffraction grating</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>অনেকগুলো সমান্তরাল, সমপ্রস্থের ও সমদূরবর্তী চিড় পাশাপাশি থাকলে তাকে অপবর্তন গ্রেটিং বলে। সিডির গায়ে আলো পড়লে যে রংধনু দেখো, সেটিও খুব ঘন সমান্তরাল খাঁজের কারণে।</p>
+<p>একটি চিড়ের প্রস্থ \(a\) ও দুই চিড়ের মাঝের অস্বচ্ছ অংশ \(b\) হলে <b>গ্রেটিং ধ্রুবক</b> \(d=a+b\)। প্রতি মিটারে \(N\)টি রেখা থাকলে \(d=1/N\)।</p>
+<div class="def">\[d\sin\theta=n\lambda\quad\text{(মুখ্য চরম)},\qquad n=0,1,2,\ldots\]
+\(\sin\theta\le1\), তাই সর্বোচ্চ ক্রম \(n_{\max}\le d/\lambda\)-এর সবচেয়ে বড় পূর্ণসংখ্যা।</div>
+
+<div class="lab" id="gr">
+  <div class="lab-head"><b>গ্রেটিং ও বর্ণালি ল্যাব</b><span class="tag">লম্ব আপতন · মাঝের রশ্মি n = 0</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="grSvg" viewBox="0 0 420 300" role="img" aria-label="গ্রেটিং থেকে বিভিন্ন ক্রমের রশ্মি"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="grN">রেখার সংখ্যা N <output id="grNo"></output></label><input type="range" id="grN" min="100" max="1200" step="50" value="500"></div>
+      <div class="ctl"><label for="grL">তরঙ্গদৈর্ঘ্য λ <output id="grLo"></output></label><input type="range" id="grL" min="400" max="700" step="1" value="589"></div>
+      <div class="btns"><button class="b" type="button" id="grW" aria-pressed="false">সাদা আলো</button></div>
+      <dl class="readout" id="grOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="grWork"></ol></div>
+</div>
+<p>সাদা আলো চালু করে দেখো: প্রতিটি ক্রমে বেগুনি আলো কেন্দ্রের সবচেয়ে কাছে, লাল সবচেয়ে দূরে। প্রিজমে উল্টো, সেখানে বেগুনি সবচেয়ে বেশি বাঁকে।</p>
+<details class="ex"><summary><span class="q">প্রতি cm-এ 5000 রেখার গ্রেটিংয়ে 589 nm আলো লম্বভাবে পড়ল। প্রথম ও দ্বিতীয় ক্রমের কোণ এবং সর্বোচ্চ ক্রম কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(d=\dfrac{1}{5000}\) cm \(=2\times10^{-6}\) m</li><li>\(\sin\theta_1=\dfrac{589\times10^{-9}}{2\times10^{-6}}=0.2945\Rightarrow\theta_1=17.13^\circ\)</li><li>\(\sin\theta_2=0.589\Rightarrow\theta_2=36.09^\circ\)</li><li>\(d/\lambda=3.40\), তাই \(n_{\max}=3\)</li></ol></div>
+<span class="ans">17.13°, 36.09°, সর্বোচ্চ ৩য় ক্রম (মোট ৭টি উজ্জ্বল রেখা)</span></div></details>
+<details class="ex"><summary><span class="q">প্রতি cm-এ 4000 রেখার গ্রেটিংয়ে দ্বিতীয় ক্রমের চরম 30° কোণে পাওয়া গেল। তরঙ্গদৈর্ঘ্য কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(d=\dfrac{10^{-2}}{4000}=2.5\times10^{-6}\) m</li><li>\(\lambda=\dfrac{d\sin\theta}{n}=\dfrac{2.5\times10^{-6}\times0.5}{2}=6.25\times10^{-7}\) m</li></ol></div>
+<span class="ans">625 nm</span></div></details>
+</section>
+
+<section class="chap" id="polarization" data-title="আলোর সমবর্তন" data-n="৭.৮">
+<div class="sec-head"><span class="num">৭.৮</span><h2>আলোর সমবর্তন<span class="en">Polarization of light</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি দড়িকে রেলিংয়ের খাড়া ফাঁক দিয়ে গলিয়ে ওপর-নিচে নাড়ালে ঢেউ পার হয়, পাশাপাশি নাড়ালে আটকে যায়। সাধারণ আলোর কম্পন গতির লম্ব তলে সব দিকে থাকে। পোলারয়েড সেই রেলিংয়ের মতো কেবল একটি দিকের কম্পন পার হতে দেয়।</p>
+<div class="def"><b>সমবর্তন:</b> যে প্রক্রিয়ায় আলোর তড়িৎ ক্ষেত্রের কম্পন একটি নির্দিষ্ট তলে সীমাবদ্ধ হয়। কেবল আড় তরঙ্গেরই সমবর্তন হয়, তাই সমবর্তন প্রমাণ করে আলো আড় তরঙ্গ। শব্দ লম্বিক (অনুদৈর্ঘ্য) তরঙ্গ, তার সমবর্তন হয় না।</div>
+<h3>ম্যালাসের সূত্র<span class="en">Malus's law</span></h3>
+<p>সমবর্তিত আলোর কম্পনতল ও বিশ্লেষকের (analyser) অক্ষের মধ্যে কোণ θ হলে অক্ষ বরাবর বিস্তারের উপাংশ \(a\cos\theta\) পার হয়। তীব্রতা বিস্তারের বর্গের সমানুপাতিক, তাই:</p>
+<div class="def">\[I=I_0\cos^2\theta\]
+অসমবর্তিত আলো প্রথম পোলারয়েড (সমবর্তক) পার হলে তীব্রতা অর্ধেক হয়, কারণ সব কোণে \(\cos^2\theta\)-এর গড় ½।</div>
+
+<div class="lab" id="po">
+  <div class="lab-head"><b>পোলারয়েড ল্যাব</b><span class="tag">P: সমবর্তক (0°) · M: মাঝের পাত · A: বিশ্লেষক</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="poSvg" viewBox="0 0 420 150" role="img" aria-label="পোলারয়েডের মধ্য দিয়ে আলোর তীব্রতা"></svg><svg id="poPlot" viewBox="0 0 420 200" role="img" aria-label="বিশ্লেষকের কোণের সাথে তীব্রতার লেখচিত্র"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="poI">আপতিত তীব্রতা I₀ (অসমবর্তিত) <output id="poIo"></output></label><input type="range" id="poI" min="0" max="100" step="5" value="40"></div>
+      <div class="ctl"><label for="poA">বিশ্লেষকের কোণ <output id="poAo"></output></label><input type="range" id="poA" min="0" max="180" step="5" value="60"></div>
+      <div class="btns"><button class="b" type="button" id="poM" aria-pressed="false">মাঝে আরেকটি পাত দাও</button><button class="b" type="button" id="poX">A = 90° (আড়াআড়ি)</button></div>
+      <div class="ctl"><label for="poB">মাঝের পাতের কোণ <output id="poBo"></output></label><input type="range" id="poB" min="0" max="180" step="5" value="45"></div>
+      <dl class="readout" id="poOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হিসাব হলো</h6><ol id="poWork"></ol></div>
+</div>
+<div class="note"><b>চমকটা দেখো:</b> A = 90° দিলে আলো পুরো বন্ধ। এবার মাঝে 45° কোণে আরেকটি পাত দাও, আবার আলো আসবে! মাঝের পাত কম্পনের দিক ঘুরিয়ে দেয়, তাই বিশ্লেষকের অক্ষ বরাবর উপাংশ আর শূন্য থাকে না।</div>
+<h3>প্রতিফলনে সমবর্তন: ব্রুস্টারের সূত্র<span class="en">Brewster's law</span></h3>
+<p>একটি বিশেষ আপতন কোণে (<b>সমবর্তন কোণ</b> \(i_p\)) প্রতিফলিত আলো সম্পূর্ণ সমতল সমবর্তিত হয়। তখন প্রতিফলিত ও প্রতিসৃত রশ্মি পরস্পর লম্ব:</p>
+<div class="def">\[\mu=\tan i_p,\qquad i_p+r=90^\circ\]</div>
+<p>রোদে রাস্তা বা পানি থেকে আসা চোখধাঁধানো আলো অনেকটাই অনুভূমিকভাবে সমবর্তিত। পোলারয়েড সানগ্লাসের অক্ষ খাড়া রাখা হয়, তাই ঝলকানি কমে। ক্যালসাইটের মতো কেলাসে একটি রশ্মি দুটি সমবর্তিত রশ্মিতে (সাধারণ ও অসাধারণ) ভাগ হয়, একে <b>দ্বৈত প্রতিসরণ</b> বলে।</p>
+<details class="ex"><summary><span class="q">40 W/m² তীব্রতার অসমবর্তিত আলো 60° কোণে থাকা দুটি পোলারয়েড পার হলো। নির্গত তীব্রতা কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>প্রথম পোলারয়েডের পরে \(40/2=20\) W/m²</li><li>দ্বিতীয়টির পরে \(20\cos^260^\circ=20\times0.25=5\) W/m²</li></ol></div>
+<span class="ans">5 W/m²</span></div></details>
+<details class="ex"><summary><span class="q">আড়াআড়ি (90°) দুটি পোলারয়েডের মাঝে 30° কোণে তৃতীয়টি রাখা হলো। আপতিত অসমবর্তিত আলো 40 W/m² হলে নির্গত তীব্রতা কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>প্রতিবার ঠিক আগের পাতের সাথে কোণ নাও: 30°, তারপর 60°।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>প্রথমটির পরে 20 W/m²</li><li>মাঝেরটির পরে \(20\cos^230^\circ=15\) W/m²</li><li>শেষেরটির পরে \(15\cos^260^\circ=3.75\) W/m²</li></ol></div>
+<span class="ans">3.75 W/m²</span></div></details>
+<details class="ex"><summary><span class="q">1.5 প্রতিসরণাঙ্কের কাচের সমবর্তন কোণ ও তখনকার প্রতিসরণ কোণ কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(i_p=\tan^{-1}1.5=56.31^\circ\)</li><li>\(r=90^\circ-56.31^\circ=33.69^\circ\)</li></ol></div>
+<span class="ans">56.31°, 33.69°</span></div></details>
+</section>
+
+<section class="chap" id="compare" data-title="কোনটি কোন ঘটনা?" data-n="৭.৯">
+<div class="sec-head"><span class="num">৭.৯</span><h2>ব্যতিচার, অপবর্তন নাকি সমবর্তন?<span class="en">Telling them apart</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="tw"><table class="t"><tr><th></th><th>ব্যতিচার (দ্বি-চিড়)</th><th>অপবর্তন (একক চিড়)</th></tr>
+<tr><td>কারণ</td><td>দুটি আলাদা সুসঙ্গত উৎসের তরঙ্গের উপরিপাতন</td><td>একই তরঙ্গমুখের বিভিন্ন অংশের গৌণ তরঙ্গের উপরিপাতন</td></tr>
+<tr><td>ডোরার প্রস্থ</td><td>সব সমান</td><td>কেন্দ্রীয়টি অন্যগুলোর দ্বিগুণ</td></tr>
+<tr><td>উজ্জ্বল ডোরার তীব্রতা</td><td>প্রায় সমান (খুব সরু চিড়ে)</td><td>কেন্দ্র থেকে দূরে দ্রুত কমে</td></tr>
+<tr><td>\(n\lambda\) পথ পার্থক্যে</td><td>উজ্জ্বল</td><td>অন্ধকার</td></tr></table></div>
+<h3>নিজেকে যাচাই কর</h3>
+<p>দৈনন্দিন ঘটনাগুলোর মূল কারণ কোনটি?</p>
+<div class="sort" id="sg"></div>
+<p class="small"><span id="sgScore"></span></p>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বোর্ড-ধাঁচের প্রশ্ন। আগে নিজে চেষ্টা কর, তারপর সমাধান মিলিয়ে নাও।</p>
+<details class="ex"><summary><span class="q"><b>১.</b> ইয়ং-এর দ্বি-চিড় পরীক্ষায় চিড় দুটির ব্যবধান 0.3 mm, পর্দার দূরত্ব 1.2 m এবং আলোর তরঙ্গদৈর্ঘ্য 590 nm। পরে পুরো ব্যবস্থাটি পানিতে (n = 1.33) ডোবানো হলো।<br>(ক) সুসঙ্গত উৎস কাকে বলে? (খ) দুটি আলাদা বাতি দিয়ে ব্যতিচার দেখা যায় না কেন? (গ) বায়ুতে ডোরা ব্যবধান নির্ণয় কর। (ঘ) পানিতে আগের ডোরা ব্যবধান ফিরে পেতে পর্দা কোন দিকে কতটা সরাতে হবে? গাণিতিকভাবে বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>যে দুই উৎসের আলোর কম্পাঙ্ক সমান এবং দশা পার্থক্য সময়ের সাথে অপরিবর্তিত থাকে, তাদের সুসঙ্গত উৎস বলে।</div></div>
+<div class="row"><b>(খ)</b><div>আলাদা বাতির পরমাণুগুলো স্বাধীনভাবে, এলোমেলো সময়ে আলো ছাড়ে। দশা পার্থক্য খুব দ্রুত বদলায় বলে উজ্জ্বল-অন্ধকারের জায়গাও বদলাতে থাকে, চোখ কেবল গড় তীব্রতা দেখে।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(\beta=\dfrac{\lambda D}{d}=\dfrac{590\times10^{-9}\times1.2}{0.3\times10^{-3}}=2.36\times10^{-3}\) m</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>পানিতে \(\beta'=\dfrac{2.36}{1.33}=1.77\) mm, অর্থাৎ ডোরা ঘন হয়</li><li>আগের β পেতে \(\dfrac{\lambda}{n}\cdot\dfrac{D'}{d}=\dfrac{\lambda D}{d}\Rightarrow D'=nD=1.33\times1.2=1.596\) m</li><li>সরাতে হবে \(1.596-1.2=0.396\) m, চিড় থেকে দূরে</li></ol></div>
+<span class="ans">(গ) 2.36 mm (ঘ) পর্দা চিড় থেকে আরও 0.396 m দূরে নিতে হবে</span></div></details>
+<details class="ex"><summary><span class="q"><b>২.</b> একটি গ্রেটিংয়ে প্রতি cm-এ 6000 রেখা আছে। এতে প্রথমে 500 nm আলো, পরে সাদা আলো (400 nm থেকে 700 nm) লম্বভাবে ফেলা হলো।<br>(ক) গ্রেটিং ধ্রুবক কী? (খ) গ্রেটিংয়ের বর্ণালিতে লাল আলো বেশি বাঁকে কেন? (গ) 500 nm আলোর প্রথম ক্রমের অপবর্তন কোণ নির্ণয় কর। (ঘ) সাদা আলোর দ্বিতীয় ও তৃতীয় ক্রমের পূর্ণ বর্ণালি পাওয়া যাবে কি? বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>গ্রেটিংয়ের পাশাপাশি দুটি চিড়ের অনুরূপ বিন্দুর দূরত্ব, অর্থাৎ একটি চিড়ের প্রস্থ ও একটি অস্বচ্ছ অংশের প্রস্থের যোগফল \(d=a+b\)।</div></div>
+<div class="row"><b>(খ)</b><div>\(\sin\theta=n\lambda/d\)। একই ক্রমে λ বেশি হলে θ বেশি। দৃশ্যমান আলোর মধ্যে লালের λ সবচেয়ে বেশি।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(d=\dfrac{10^{-2}}{6000}=1.667\times10^{-6}\) m</li><li>\(\sin\theta=\dfrac{500\times10^{-9}}{1.667\times10^{-6}}=0.3\Rightarrow\theta=17.46^\circ\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>২য় ক্রমে 700 nm: \(\sin\theta=\dfrac{2\times700\times10^{-9}}{1.667\times10^{-6}}=0.84\), \(\theta=57.14^\circ\)। সম্ভব, তাই পূর্ণ বর্ণালি পাওয়া যাবে</li><li>৩য় ক্রমে 700 nm: \(\sin\theta=1.26\gt1\), সম্ভব নয়</li><li>৩য় ক্রমে সর্বোচ্চ \(\lambda=d/3=555.6\) nm পর্যন্ত দেখা যাবে</li></ol></div>
+<span class="ans">(গ) 17.46° (ঘ) ২য় ক্রম পূর্ণ; ৩য় ক্রমে কেবল 400 nm থেকে প্রায় 556 nm</span></div></details>
+<details class="ex"><summary><span class="q"><b>৩.</b> 80 W/m² তীব্রতার অসমবর্তিত আলো পরপর দুটি পোলারয়েডের ওপর পড়ছে।<br>(ক) সমবর্তন কী? (খ) শব্দতরঙ্গের সমবর্তন হয় না কেন? (গ) পোলারয়েড দুটির অক্ষের কোণ 30° হলে নির্গত তীব্রতা কত? (ঘ) পাত দুটি আড়াআড়ি রেখে এক শিক্ষার্থী বলল, "মাঝে আরেকটি পাত দিলে আলো আরও কমবে, কখনো বাড়বে না।" গাণিতিকভাবে উক্তিটি যাচাই কর।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>যে প্রক্রিয়ায় আলোর তড়িৎ ক্ষেত্রের কম্পন একটি নির্দিষ্ট তলে সীমাবদ্ধ হয়, তাকে সমবর্তন বলে।</div></div>
+<div class="row"><b>(খ)</b><div>শব্দ লম্বিক তরঙ্গ, কণার কম্পন তরঙ্গের গতির দিকেই হয়। গতির লম্ব তলে বেছে নেওয়ার মতো আলাদা কোনো দিক নেই।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>প্রথমটির পরে \(80/2=40\) W/m²</li><li>\(I=40\cos^230^\circ=40\times0.75=30\) W/m²</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>শুধু দুটি আড়াআড়ি পাতে \(I=40\cos^290^\circ=0\)</li><li>মাঝে θ কোণে পাত দিলে \(I=40\cos^2\theta\cos^2(90^\circ-\theta)=40\cos^2\theta\sin^2\theta=10\sin^22\theta\)</li><li>θ = 45° হলে সর্বোচ্চ \(I=10\) W/m²; θ = 0° বা 90° হলে শূন্য</li></ol></div>
+<span class="ans">(গ) 30 W/m² (ঘ) উক্তিটি ভুল; মাঝের পাত 45° কোণে থাকলে 10 W/m² আলো আসে</span></div></details>
+<details class="ex"><summary><span class="q"><b>৪.</b> একটি দ্বি-চিড় পরীক্ষায় d = 0.5 mm, D = 1 m, λ = 580 nm। একটি চিড়ের সামনে অভ্রের পাতলা পাত (μ = 1.58) রাখায় কেন্দ্রীয় ডোরা আগের ৫ম উজ্জ্বল ডোরার জায়গায় চলে গেল।<br>(ক) তরঙ্গমুখ কী? (খ) দ্বি-চিড়ে কেন্দ্রীয় ডোরা সবসময় উজ্জ্বল কেন? (গ) পাতটির পুরুত্ব কত? (ঘ) পাত রাখায় ডোরা ব্যবধান বদলেছে কি? কেন্দ্রীয় ডোরার সরণসহ বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>কোনো তরঙ্গে একই দশায় থাকা সব বিন্দু যে তলে থাকে, তাকে তরঙ্গমুখ বলে।</div></div>
+<div class="row"><b>(খ)</b><div>পাত না থাকলে কেন্দ্র থেকে দুই চিড়ের দূরত্ব সমান। পথ পার্থক্য শূন্য, দশা পার্থক্যও শূন্য, তাই গঠনমূলক ব্যতিচার হয়।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\((\mu-1)t=5\lambda\)</li><li>\(t=\dfrac{5\times580\times10^{-9}}{0.58}=5\times10^{-6}\) m</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>\(\beta=\dfrac{580\times10^{-9}\times1}{0.5\times10^{-3}}=1.16\) mm</li><li>সব ডোরার পথ পার্থক্যে একই \((\mu-1)t\) যোগ হয়, তাই প্রতিটি ডোরা সমান সরে, β একই থাকে</li><li>সরণ \(x=5\beta=5.8\) mm, পাতের দিকে</li></ol></div>
+<span class="ans">(গ) 5 µm (ঘ) β বদলায়নি (1.16 mm); পুরো বিন্যাস 5.8 mm সরেছে</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">আলোর বেগ speed of light</div><div class="eq">\(c=f\lambda=\frac{1}{\sqrt{\mu_0\varepsilon_0}}\)</div><div class="fw">শূন্যস্থানে তাড়িতচৌম্বক তরঙ্গ</div></div>
+<div class="fitem"><div class="fn">ক্ষেত্রের অনুপাত E and B</div><div class="eq">\(\frac{E_0}{B_0}=c\)</div><div class="fw">তাড়িতচৌম্বক তরঙ্গের বিস্তার</div></div>
+<div class="fitem"><div class="fn">পয়েন্টিং ভেক্টর ও তীব্রতা Poynting</div><div class="eq">\(\vec S=\frac{1}{\mu_0}\vec E\times\vec B,\ I=\frac{E_0^2}{2\mu_0c}\)</div><div class="fw">শক্তি প্রবাহের হার</div></div>
+<div class="fitem"><div class="fn">মাধ্যমে আলো in a medium</div><div class="eq">\(v=\frac{c}{n},\ \lambda'=\frac{\lambda}{n}\)</div><div class="fw">কম্পাঙ্ক অপরিবর্তিত</div></div>
+<div class="fitem"><div class="fn">প্রতিসরণ refraction</div><div class="eq">\(\frac{\sin i}{\sin r}=\frac{v_1}{v_2}=\frac{n_2}{n_1}\)</div><div class="fw">হাইগেন্সের নীতি থেকে</div></div>
+<div class="fitem"><div class="fn">দশা ও পথ পার্থক্য phase</div><div class="eq">\(\phi=\frac{2\pi}{\lambda}\Delta\)</div><div class="fw">সব ব্যতিচার সমস্যায়</div></div>
+<div class="fitem"><div class="fn">লব্ধি তীব্রতা intensity</div><div class="eq">\(I=I_1+I_2+2\sqrt{I_1I_2}\cos\phi\)</div><div class="fw">দুই সুসঙ্গত উৎস</div></div>
+<div class="fitem"><div class="fn">ব্যতিচারের শর্ত conditions</div><div class="eq">\(\Delta=n\lambda;\ (2n+1)\frac{\lambda}{2}\)</div><div class="fw">উজ্জ্বল; অন্ধকার</div></div>
+<div class="fitem"><div class="fn">ডোরা ব্যবধান fringe width</div><div class="eq">\(\beta=\frac{\lambda D}{d}\)</div><div class="fw">ইয়ং-এর দ্বি-চিড়</div></div>
+<div class="fitem"><div class="fn">ডোরার অবস্থান fringe position</div><div class="eq">\(y_n=\frac{n\lambda D}{d},\ y_m=\frac{(2m-1)\lambda D}{2d}\)</div><div class="fw">উজ্জ্বল; অন্ধকার</div></div>
+<div class="fitem"><div class="fn">পাতলা পাতে সরণ thin sheet</div><div class="eq">\(x=\frac{(\mu-1)tD}{d}\)</div><div class="fw">পাতের দিকে সরে</div></div>
+<div class="fitem"><div class="fn">একক চিড় single slit</div><div class="eq">\(a\sin\theta=n\lambda\)</div><div class="fw">অবম (অন্ধকার), n ≥ 1</div></div>
+<div class="fitem"><div class="fn">কেন্দ্রীয় চরমের প্রস্থ central maximum</div><div class="eq">\(\frac{2\lambda D}{a}\)</div><div class="fw">একক চিড়, ছোট কোণ</div></div>
+<div class="fitem"><div class="fn">গ্রেটিং grating</div><div class="eq">\(d\sin\theta=n\lambda,\ d=\frac1N\)</div><div class="fw">মুখ্য চরম</div></div>
+<div class="fitem"><div class="fn">ম্যালাসের সূত্র Malus</div><div class="eq">\(I=I_0\cos^2\theta\)</div><div class="fw">সমবর্তিত আলো ও বিশ্লেষক</div></div>
+<div class="fitem"><div class="fn">ব্রুস্টারের সূত্র Brewster</div><div class="eq">\(\mu=\tan i_p,\ i_p+r=90^\circ\)</div><div class="fw">প্রতিফলনে সমবর্তন</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল, ব্যবহৃত সূত্র আর হিসাব দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/physics/2nd-paper/">← সব অধ্যায়: পদার্থবিজ্ঞান দ্বিতীয় পত্র</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/physical-optics.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, el, arrow, text, readout, work, bindRange } = Scholar;
+  const O = PhysicalOptics;
+  const NM = 1e-9, MM = 1e-3, NW = 1.33; // NW: refractive index of water
+  const css = c => 'rgb(' + c.join(',') + ')';
+  const dim = (c, k) => css(c.map(v => Math.round(v * k)));
+  const toggle = (id, fn) => { const b = $(id); b.addEventListener('click', () => { const on = !b.classList.contains('on'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); fn(on); }); };
+  const setRange = (id, v) => { const i = $(id); i.value = v; i.dispatchEvent(new Event('input')); };
+  const clip = (svg, id, x, y, w, h) => { const c = el('clipPath', { id }, el('defs', {}, svg)); el('rect', { x, y, width: w, height: h }, c); };
+
+  /* ---------- Young's double slit ---------- */
+  const ds = { white: false, water: false, one: false, phase: 0 };
+  const dsv = $('#dsSvg'), MID = 160, PX = 15, SX = 92, SCR = 296; // PX: pixels per mm on the screen
+  clip(dsv, 'dsClip', SX, 10, SCR - SX, 300);
+  el('text', { x: 4, y: 16, class: 'tick', text: 'আলো →' }, dsv);
+  const gWave = el('g', {}, dsv), gFix = el('g', {}, dsv);
+  const strip = [];
+  for (let i = 0; i < 300; i++) strip.push(el('rect', { x: SCR, y: 10 + i, width: 28, height: 1.4 }, dsv));
+  const gP = el('g', {}, dsv);
+  const dsRead = () => {
+    const n = ds.water ? NW : 1, lam0 = +$('#dsL').value * NM;
+    return { n, lam0, lam: O.wavelengthIn(lam0, n), d: +$('#dsG').value * MM, D: +$('#dsD').value, y: +$('#dsY').value * MM };
+  };
+  // relative intensity: 1 at the centre with both slits open, 1/4 with one slit
+  const dsI = (y, v, lam) => (ds.one ? 0.25 : O.youngIntensity(y, lam, v.D, v.d));
+  function dsWaves() {
+    const v = dsRead(), gap = 18 + v.d / MM * 70, L = 9 + (v.lam / NM - 300) / 400 * 10;
+    gWave.textContent = '';
+    const col = ds.white ? 'var(--muted)' : css(O.rgb(v.lam0 / NM));
+    for (let x = ds.phase * L; x < SX - 4; x += L) if (x > 6) el('line', { x1: x, y1: 100, x2: x, y2: 220, style: 'stroke:' + col, 'stroke-width': 1.6, opacity: 0.6 }, gWave);
+    const g = el('g', { 'clip-path': 'url(#dsClip)' }, gWave);
+    for (const s of ds.one ? [-1] : [-1, 1]) for (let r = ds.phase * L; r < 240; r += L) if (r > 1) el('circle', { cx: SX, cy: MID + s * gap / 2, r, fill: 'none', style: 'stroke:' + col, 'stroke-width': 1.4, opacity: 0.55 * (1 - r / 320) }, g);
+  }
+  function dsUpdate() {
+    const v = dsRead(), gap = 18 + v.d / MM * 70, beta = O.fringeWidth(v.lam, v.D, v.d);
+    const base = O.rgb(v.lam0 / NM);
+    dsWaves();
+    gFix.textContent = '';
+    const y1 = MID - gap / 2, y2 = MID + gap / 2;
+    [[40, y1 - 3], [y1 + 3, y2 - 3], [y2 + 3, 280]].forEach(q => el('line', { x1: SX, y1: q[0], x2: SX, y2: q[1], style: 'stroke:var(--ink)', 'stroke-width': 4 }, gFix));
+    if (ds.one) el('line', { x1: SX, y1: y2 - 4, x2: SX, y2: y2 + 4, style: 'stroke:var(--b)', 'stroke-width': 6 }, gFix);
+    text(gFix, SX - 26, y1 + 4, 'S₁', '--ink'); text(gFix, SX - 26, y2 + 4, 'S₂', '--ink');
+    strip.forEach((r, i) => {
+      const y = (MID - (10.5 + i)) / PX * MM;
+      r.setAttribute('fill', ds.white ? css(O.whiteMix(l => dsI(y, v, l / v.n))) : dim(base, dsI(y, v, v.lam)));
+    });
+    // intensity curve beside the screen
+    gP.textContent = '';
+    let d = '';
+    for (let i = 0; i <= 600; i++) { const py = 10 + i / 2, I = dsI((MID - py) / PX * MM, v, v.lam); d += (i ? 'L' : 'M') + (332 + 72 * I).toFixed(1) + ',' + py; }
+    el('line', { x1: 332, y1: 10, x2: 332, y2: 310, class: 'axis' }, gP);
+    el('path', { d, fill: 'none', style: 'stroke:var(--a)', 'stroke-width': 1.8 }, gP);
+    const py = MID - v.y / MM * PX;
+    el('line', { x1: SX, y1, x2: SCR, y2: py, style: 'stroke:var(--a)', 'stroke-width': 1.8 }, gP);
+    if (!ds.one) el('line', { x1: SX, y1: y2, x2: SCR, y2: py, style: 'stroke:var(--b)', 'stroke-width': 1.8 }, gP);
+    el('line', { x1: SCR, y1: py, x2: 408, y2: py, style: 'stroke:var(--r)', 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }, gP);
+    el('circle', { cx: SCR, cy: py, r: 6, style: 'fill:var(--r);stroke:var(--paper);stroke-width:2' }, gP);
+    text(gP, SCR - 18, Math.max(py - 8, 14), 'P', '--r');
+
+    const delta = O.pathDiff(v.y, v.D, v.d), phi = O.phaseFromPath(delta, v.lam), I = dsI(v.y, v, v.lam);
+    const kind = O.fringeKind(delta, v.lam), m = delta / v.lam;
+    const nm = { bright: 'উজ্জ্বল', dark: 'অন্ধকার', between: 'মাঝামাঝি' }[kind];
+    Scholar.plot($('#dsWave'), {
+      x: [0, 2], y: [-2.2, 3], ticks: false, yl: ds.one ? 'P-তে কেবল S₁-এর তরঙ্গ' : 'P-তে দুই তরঙ্গ ও লব্ধি (মোটা)',
+      series: ds.one ? [{ f: x => Math.sin(2 * Math.PI * x), color: '--a' }] : [
+        { f: x => Math.sin(2 * Math.PI * x), color: '--a', width: 1.6 },
+        { f: x => Math.sin(2 * Math.PI * x - phi), color: '--b', width: 1.6, dash: '5 4' },
+        { f: x => Math.sin(2 * Math.PI * x) + Math.sin(2 * Math.PI * x - phi), color: '--r', width: 3.4 }]
+    });
+    readout($('#dsOut'), ds.one ? [['ডোরা ব্যবধান β', 'ডোরা নেই'], ['P-তে তীব্রতা', '25% (সব জায়গায় প্রায় সমান)']] : [
+      ['ডোরা ব্যবধান β', fmt(beta / MM, 3) + ' mm'],
+      ['পথ পার্থক্য Δ', fmt(delta / NM, 0) + ' nm = ' + fmt(m, 2) + ' λ' + (ds.water ? '′' : '')],
+      ['দশা পার্থক্য φ', fmt(phi / Math.PI, 2) + ' π'],
+      ['P-তে তীব্রতা', fmt(I * 100, 0) + '%'],
+      ['P বিন্দু', nm]]);
+    const st = [];
+    if (ds.water) st.push(['পানিতে তরঙ্গদৈর্ঘ্য কমে', 'λ′ = λ/n = ' + fmt(v.lam0 / NM, 0) + ' / 1.33 = ' + fmt(v.lam / NM, 1) + ' nm']);
+    if (ds.one) st.push(['একটি চিড় বন্ধ, তাই উপরিপাতনের জন্য দ্বিতীয় তরঙ্গ নেই', 'I = I₀ = I_max / 4']);
+    else {
+      st.push(['ডোরা ব্যবধান', 'β = λD/d = ' + fmt(v.lam / NM, 1) + '×10⁻⁹ × ' + fmt(v.D) + ' / ' + fmt(v.d / MM) + '×10⁻³ = ' + fmt(beta / MM, 3) + ' mm']);
+      st.push(['P বিন্দুতে পথ পার্থক্য', 'Δ = dy/D = ' + fmt(v.d / MM) + '×10⁻³ × ' + fmt(v.y / MM) + '×10⁻³ / ' + fmt(v.D) + ' = ' + fmt(delta / NM, 0) + ' nm']);
+      st.push(['λ দিয়ে ভাগ কর', 'Δ/λ = ' + fmt(m, 2) + ', φ = 2π × ' + fmt(m, 2) + ' = ' + fmt(phi / Math.PI, 2) + 'π']);
+      st.push([kind === 'bright' ? 'Δ/λ পূর্ণসংখ্যা (প্রায়): গঠনমূলক ব্যতিচার' : kind === 'dark' ? 'Δ/λ অর্ধ-পূর্ণসংখ্যা (প্রায়): ধ্বংসাত্মক ব্যতিচার' : 'Δ/λ পূর্ণ বা অর্ধ-পূর্ণ নয়: আংশিক উজ্জ্বল', 'I/I_max = cos²(φ/2) = ' + fmt(I, 2)]);
+    }
+    if (ds.white) st.push(['সাদা আলোতে ওপরের হিসাব ও লেখচিত্র কেবল বাছাই করা λ-এর জন্য', 'কেন্দ্রে সব রঙের Δ = 0, তাই সাদা']);
+    work($('#dsWork'), st);
+  }
+  [['dsL', ' nm'], ['dsG', ' mm'], ['dsD', ' m'], ['dsY', ' mm']].forEach(q => bindRange(q[0], q[1], dsUpdate).upd());
+  const near = dark => {
+    const v = dsRead(), b = O.fringeWidth(v.lam, v.D, v.d) / MM, y = v.y / MM, s = y < 0 ? -1 : 1;
+    let k = dark ? Math.floor(Math.abs(y) / b) + 0.5 : Math.round(Math.abs(y) / b);
+    if (k * b > 10) k -= 1;
+    setRange('#dsY', (s * k * b).toFixed(2));
+  };
+  $('#dsBr').addEventListener('click', () => near(false));
+  $('#dsDk').addEventListener('click', () => near(true));
+  toggle('#dsW', on => { ds.white = on; dsUpdate(); });
+  toggle('#dsM', on => { ds.water = on; dsUpdate(); });
+  toggle('#dsC', on => { ds.one = on; dsUpdate(); });
+  const dsAnim = Scholar.loop(dt => { ds.phase = (ds.phase + dt * 1.2) % 1; dsWaves(); });
+  $('#dsGo2').addEventListener('click', e => { const b = e.currentTarget; if (dsAnim.running) { dsAnim.stop(); b.textContent = '▶ তরঙ্গ চালাও'; } else if (dsAnim.start()) b.textContent = '⏸ থামাও'; });
+  // drag P along the screen
+  const dragP = e => { const r = dsv.getBoundingClientRect(); setRange('#dsY', Math.max(-10, Math.min(10, (MID - (e.clientY - r.top) / r.height * 320) / PX)).toFixed(2)); };
+  const hit = el('rect', { x: SCR - 16, y: 0, width: 134, height: 320, fill: 'transparent', class: 'handle' }, dsv);
+  hit.addEventListener('pointerdown', e => { hit.setPointerCapture(e.pointerId); dragP(e); });
+  hit.addEventListener('pointermove', e => { if (hit.hasPointerCapture(e.pointerId)) dragP(e); });
+
+  /* ---------- Huygens' construction ---------- */
+  // Phase at (x, y), y measured down from the boundary: x sin i + y cos i in medium 1. A front with phase T reaches
+  // boundary point x at time x sin i; its wavelet then has radius T − x sin i (medium 1) or (T − x sin i)/n (medium 2).
+  const hv = $('#hgSvg'), HX = 210, HY = 150, RAD = Math.PI / 180;
+  const hg = { mode: 'refr', n1: 1, n2: 1.33 };
+  function hgUpdate() {
+    const i = +$('#hgI').value, si = Math.sin(i * RAD), ci = Math.cos(i * RAD), n = hg.n2 / hg.n1;
+    const T = -170 + 3.6 * +$('#hgT').value; // −170 to 190
+    const r = O.refractAngle(i, hg.n1, hg.n2), refl = hg.mode === 'refl' || r === null;
+    hv.textContent = '';
+    clip(hv, 'hgUp', 0, 0, 420, HY); clip(hv, 'hgDn', 0, HY, 420, 300 - HY);
+    el('rect', { x: 0, y: HY, width: 420, height: 300 - HY, style: 'fill:var(--sky)', opacity: hg.n2 > hg.n1 ? 0.75 : 0.25 }, hv);
+    if (hg.n1 > hg.n2) el('rect', { x: 0, y: 0, width: 420, height: HY, style: 'fill:var(--sky)', opacity: 0.75 }, hv);
+    const up = el('g', { 'clip-path': 'url(#hgUp)' }, hv), dn = el('g', { 'clip-path': 'url(#hgDn)' }, hv);
+    // a front whose normal is (ux, uy), at distance s from the middle point
+    const front = (g, ux, uy, s, color, w, op) => el('line', { x1: HX + ux * s - uy * 500, y1: HY + uy * s + ux * 500, x2: HX + ux * s + uy * 500, y2: HY + uy * s - ux * 500, style: 'stroke:var(' + color + ')', 'stroke-width': w, opacity: op }, g);
+    for (let k = 0; k < 14; k++) {
+      const s = T - 30 * k, w = k ? 1.3 : 3, op = k ? 0.45 : 1;
+      front(up, si, ci, s, '--a', w, op);
+      if (refl) front(up, si, -ci, s, '--r', w, k ? 0.4 : 1);
+      else front(dn, Math.sin(r * RAD), Math.cos(r * RAD), s / n, '--r', w, op);
+    }
+    for (let x = -200; x <= 200; x += 25) {
+      const R = (T - x * si) / (refl ? 1 : n);
+      if (R > 0) el('circle', { cx: HX + x, cy: HY, r: R, fill: 'none', style: 'stroke:var(--c)', 'stroke-width': 1.1, opacity: 0.6 }, refl ? up : dn);
+      el('circle', { cx: HX + x, cy: HY, r: 2.6, style: 'fill:var(--c)' }, hv);
+    }
+    el('line', { x1: 0, y1: HY, x2: 420, y2: HY, style: 'stroke:var(--ink)', 'stroke-width': 1.6 }, hv);
+    el('line', { x1: HX, y1: 20, x2: HX, y2: 280, style: 'stroke:var(--muted)', 'stroke-dasharray': '5 4' }, hv);
+    arrow(hv, HX - 110 * si, HY - 110 * ci, HX, HY, '--a', 'hA');
+    const o = refl ? [si, -ci] : [Math.sin(r * RAD), Math.cos(r * RAD)];
+    arrow(hv, HX, HY, HX + 110 * o[0], HY + 110 * o[1], '--r', 'hR');
+    text(hv, 8, 18, 'n₁ = ' + fmt(hg.n1), '--ink'); text(hv, 8, 292, 'n₂ = ' + fmt(hg.n2), '--ink');
+    const tir = hg.mode === 'refr' && r === null;
+    readout($('#hgOut'), [['আপতন কোণ i', i + '°'], refl ? ['প্রতিফলন কোণ', i + '°'] : ['প্রতিসরণ কোণ r', fmt(r, 1) + '°'], refl ? ['গৌণ তরঙ্গের বেগ', 'v₁ (একই মাধ্যম)'] : ['v₂ / v₁', fmt(1 / n, 3)]].concat(tir ? [['ফল', 'পূর্ণ অভ্যন্তরীণ প্রতিফলন']] : []));
+    work($('#hgWork'), refl && !tir ? [['একই মাধ্যমে গৌণ তরঙ্গের বেগ আপতিত তরঙ্গের সমান', 'v₁t / AC = sin i = sin r, তাই i = r = ' + i + '°']]
+      : [['গৌণ তরঙ্গ দ্বিতীয় মাধ্যমে ' + fmt(1 / n, 3) + ' গুণ বেগে ছড়ায়', 'sin r = (n₁/n₂) sin i = ' + fmt(1 / n, 3) + ' × ' + fmt(si, 3) + ' = ' + fmt(si / n, 3)],
+        tir ? ['sin r > 1, এমন কোনো কোণ নেই, তাই আলো দ্বিতীয় মাধ্যমে যায় না', 'সংকট কোণ = sin⁻¹(1/1.5) = 41.8°'] : ['বৃত্তগুলোর সাধারণ স্পর্শক (সবুজ) এই কোণেই হেলে থাকে', 'r = ' + fmt(r, 1) + '°']]);
+  }
+  bindRange('hgI', '°', hgUpdate).upd(); bindRange('hgT', '%', hgUpdate).upd();
+  const pick = (box, fn) => $$(box + ' .b').forEach(b => b.addEventListener('click', () => { $$(box + ' .b').forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset); hgUpdate(); }));
+  pick('#hgMode', q => { hg.mode = q.m; });
+  pick('#hgMed', q => { hg.n1 = +q.n1; hg.n2 = +q.n2; });
+  let hgT = 60;
+  const hgAnim = Scholar.loop(dt => { hgT = (hgT + dt * 22) % 100; setRange('#hgT', Math.round(hgT)); });
+  $('#hgGo').addEventListener('click', e => { const b = e.currentTarget; hgT = +$('#hgT').value; if (hgAnim.running) { hgAnim.stop(); b.textContent = '▶ চালাও'; } else if (hgAnim.start()) b.textContent = '⏸ থামাও'; });
+
+  /* ---------- single slit ---------- */
+  // the strip lines up with the graph below it: Scholar.plot leaves 40 px on the left and 12 px on the right
+  const ssBars = [], ssS = $('#ssStrip');
+  el('rect', { x: 40, y: 8, width: 368, height: 46, fill: '#000' }, ssS);
+  for (let i = 0; i < 368; i++) ssBars.push(el('rect', { x: 40 + i, y: 8, width: 1.4, height: 46 }, ssS));
+  function ssUpdate() {
+    const a = +$('#ssA').value * MM, lam = +$('#ssL').value * NM, D = +$('#ssD').value, base = O.rgb(lam / NM);
+    const I = ymm => O.slitIntensity(ymm * MM, lam, D, a);
+    ssBars.forEach((b, i) => b.setAttribute('fill', dim(base, Math.pow(I((i + 0.5) / 368 * 80 - 40), 0.45))));
+    const y1 = lam * D / a / MM, w = O.centralWidth(lam, D, a) / MM, th = O.slitMinimum(1, lam, a);
+    const dots = []; for (let n = 1; n <= 3; n++) if (n * y1 <= 40) dots.push({ x: n * y1, y: 0, color: '--b' }, { x: -n * y1, y: 0, color: '--b' });
+    Scholar.plot($('#ssSvg'), { x: [-40, 40], y: [0, 1.05], xl: 'y (mm)', yl: 'I / I₀', series: [{ f: I, n: 800, color: '--a', fill: true, width: 2 }], dots });
+    readout($('#ssOut'), [['প্রথম অবম θ₁', fmt(th, 3) + '°'], ['পর্দায় প্রথম অবম', '±' + fmt(y1, 2) + ' mm'], ['কেন্দ্রীয় চরমের প্রস্থ', fmt(w, 2) + ' mm'], ['a / λ', fmt(a / lam, 0)]]);
+    work($('#ssWork'), [['প্রথম অবমের শর্ত a sinθ = λ', 'sinθ₁ = ' + fmt(lam / NM, 0) + '×10⁻⁹ / ' + fmt(a / MM) + '×10⁻³ = ' + fmt(lam / a, 5) + ', θ₁ = ' + fmt(th, 3) + '°'], ['কোণ ছোট, তাই y₁ ≈ λD/a', 'y₁ = ' + fmt(y1, 2) + ' mm'], ['দুই পাশের প্রথম অবমের মাঝখানটাই কেন্দ্রীয় চরম', '2λD/a = ' + fmt(w, 2) + ' mm']]);
+  }
+  [['ssA', ' mm'], ['ssL', ' nm'], ['ssD', ' m']].forEach(q => bindRange(q[0], q[1], ssUpdate).upd());
+
+  /* ---------- grating ---------- */
+  let grWhite = false;
+  const gv = $('#grSvg');
+  function grUpdate() {
+    const N = +$('#grN').value, lam = +$('#grL').value * NM, d = O.gratingSpacing(N * 1000), cx = 140, cy = 150, R = 118;
+    gv.textContent = '';
+    el('rect', { x: 0, y: 0, width: 420, height: 300, fill: '#0b0c18' }, gv); // dark room, so spectral colours show in both themes
+    const pale = (x, y, s, extra) => el('text', Object.assign({ x, y, class: 'lbl', fill: '#e8eaf8', text: s }, extra || {}), gv);
+    const ray = (th, col, w, op, g = gv) => el('line', { x1: cx, y1: cy, x2: cx + R * Math.cos(th * RAD), y2: cy - R * Math.sin(th * RAD), stroke: col, 'stroke-width': w, opacity: op }, g);
+    el('path', { d: `M${cx},${cy - R}A${R},${R} 0 0 1 ${cx},${cy + R}`, fill: 'none', stroke: '#4a5078', 'stroke-dasharray': '3 4' }, gv);
+    const nmax = O.maxOrder(lam, d), col = css(O.rgb(lam / NM)), rows = [];
+    const beam = grWhite ? '#ffffff' : col;
+    el('line', { x1: 8, y1: cy, x2: cx, y2: cy, stroke: beam, 'stroke-width': 5, opacity: 0.9 }, gv);
+    if (grWhite) {
+      const top = O.maxOrder(400 * NM, d);
+      for (let n = 1; n <= top; n++) for (let nm = 400, g = el('g', { style: 'mix-blend-mode:screen' }, gv); nm <= 700; nm += 5) { // overlapping orders add up like light
+        const th = O.gratingAngle(n, nm * NM, d);
+        if (th !== null) for (const s of [1, -1]) ray(s * th, css(O.rgb(nm)), 1.6, Math.max(0.3, 1 - 0.14 * n), g);
+      }
+      ray(0, '#ffffff', 3, 1); pale(cx + R + 8, cy + 4, 'n = 0');
+      for (let n = 1; n <= Math.min(top, 3); n++) {
+        const a = O.gratingAngle(n, 400 * NM, d), b = O.gratingAngle(n, 700 * NM, d);
+        rows.push([bn(n) + 'ম/য় ক্রমের বর্ণালি'.replace('ম/য়', ['', 'ম', 'য়', 'য়'][n]), fmt(a, 1) + '° থেকে ' + (b === null ? '90° (অসম্পূর্ণ)' : fmt(b, 1) + '°')]);
+      }
+      rows.push(['দেখা যায় এমন ক্রম', top ? 'সর্বোচ্চ ' + bn(top) + ' (বেগুনি)' : 'কেবল কেন্দ্রীয়']);
+    } else {
+      let last = -99;
+      for (let n = 0; n <= nmax; n++) {
+        const th = O.gratingAngle(n, lam, d);
+        for (const s of n ? [1, -1] : [1]) {
+          ray(s * th, col, 3, Math.max(0.45, 1 - 0.09 * n));
+          // skip labels that would overlap when many orders crowd together
+          if (th - last >= 7) pale(cx + (R + 8) * Math.cos(th * RAD), cy - s * (R + 8) * Math.sin(th * RAD) + 4, n ? (s > 0 ? '' : '−') + n + ' (' + fmt(th, 1) + '°)' : 'n = 0');
+        }
+        if (th - last >= 7) last = th;
+        if (n && n <= 3) rows.push(['θ' + '₀₁₂₃'[n], fmt(th, 2) + '°']);
+      }
+      rows.push(['সর্বোচ্চ ক্রম', String(nmax)], ['মোট উজ্জ্বল রেখা', String(2 * nmax + 1)]);
+    }
+    for (let y = cy - 34; y <= cy + 34; y += 8) el('line', { x1: cx, y1: y, x2: cx, y2: y + 5, stroke: '#e8eaf8', 'stroke-width': 4 }, gv);
+    pale(cx - 60, cy - 44, 'গ্রেটিং');
+    readout($('#grOut'), [['গ্রেটিং ধ্রুবক d', fmt(d * 1e6, 3) + ' µm']].concat(rows));
+    const edge = nmax >= 1 && O.gratingAngle(nmax, lam, d) > 89.9, s1 = lam / d;
+    work($('#grWork'), [['প্রতি mm-এ ' + N + 'টি রেখা', 'd = 1/N = 10⁻³ / ' + N + ' = ' + fmt(d * 1e6, 3) + ' × 10⁻⁶ m'],
+      ['প্রথম ক্রম (λ = ' + fmt(lam / NM, 0) + ' nm)', 'sinθ₁ = λ/d = ' + fmt(s1, 4) + ', θ₁ = ' + fmt(O.gratingAngle(1, lam, d), 2) + '°'],
+      ['sinθ ≤ 1 হতে হবে', 'n ≤ d/λ = ' + fmt(d / lam, 2) + ', তাই n_max = ' + nmax]].concat(edge ? [['শেষ ক্রমটি ঠিক 90° কোণে, গ্রেটিংয়ের গা ঘেঁষে যায়', 'বাস্তবে এটি দেখা যায় না']] : [], grWhite ? [['ছবিতে সাদা আলোর সব রং একসাথে', 'এই হিসাব কেবল স্লাইডারে বাছাই করা λ-এর জন্য']] : []));
+  }
+  bindRange('grN', ' /mm', grUpdate).upd(); bindRange('grL', ' nm', grUpdate).upd();
+  toggle('#grW', on => { grWhite = on; grUpdate(); });
+
+  /* ---------- polaroids ---------- */
+  let poMid = false;
+  const pv = $('#poSvg');
+  function poUpdate() {
+    const I0 = +$('#poI').value, A = +$('#poA').value, B = +$('#poB').value;
+    $('#poB').disabled = !poMid;
+    const axes = poMid ? [0, B, A] : [0, A], I = O.polaroids(I0, axes), xs = poMid ? [105, 203, 301] : [135, 275], names = poMid ? 'PMA' : 'PA';
+    pv.textContent = '';
+    const seg = (x1, x2, v) => el('line', { x1, y1: 75, x2, y2: 75, style: 'stroke:var(--hl)', 'stroke-width': 12, opacity: (v / 100) * 0.95 }, pv);
+    // direction of vibration, measured from the vertical like the polaroid axes
+    const vib = (x, ang, h, color, heads = h >= 11) => { const dx = h * Math.sin(ang * RAD), dy = h * Math.cos(ang * RAD); el('line', Object.assign({ x1: x - dx, y1: 75 + dy, x2: x + dx, y2: 75 - dy, style: 'stroke:var(' + color + ')', 'stroke-width': 1.7, 'stroke-linecap': 'round' }, heads ? { 'marker-end': 'url(#hA)', 'marker-start': 'url(#hA)' } : {}), pv); };
+    seg(6, xs[0], I0);
+    if (I0 > 0) for (const q of [0, 45, 90, 135]) vib(40, q, 20, '--a', false);
+    xs.forEach((x, k) => {
+      const next = k + 1 < xs.length ? xs[k + 1] : 380;
+      seg(x, next, I[k]);
+      const amp = I0 > 0 ? 20 * Math.sqrt(I[k] / (I0 / 2)) : 0; // arrow length shows amplitude, so it shrinks as cosθ
+      if (amp > 3) vib((x + 32 + (k + 1 < xs.length ? next - 32 : 378)) / 2, axes[k], amp, '--a');
+    });
+    xs.forEach((x, k) => {
+      el('circle', { cx: x, cy: 75, r: 32, style: 'fill:var(--lilac);stroke:var(--c)', 'stroke-width': 2, opacity: 0.9 }, pv);
+      const q = axes[k] * RAD;
+      el('line', { x1: x - 30 * Math.sin(q), y1: 75 + 30 * Math.cos(q), x2: x + 30 * Math.sin(q), y2: 75 - 30 * Math.cos(q), style: 'stroke:var(--c)', 'stroke-width': 3 }, pv);
+      text(pv, x, 126, names[k] + ' ' + axes[k] + '°', '--c', { 'text-anchor': 'middle' });
+    });
+    const out = I[I.length - 1];
+    el('circle', { cx: 394, cy: 75, r: 16, fill: '#0b0c18', style: 'stroke:var(--ink)' }, pv);
+    el('circle', { cx: 394, cy: 75, r: 15, style: 'fill:var(--hl)', opacity: I0 ? Math.sqrt(out / (I0 / 2)) : 0 }, pv);
+    text(pv, 394, 126, 'চোখ', '--muted', { 'text-anchor': 'middle' });
+    text(pv, 40, 126, 'I₀', '--muted', { 'text-anchor': 'middle' });
+    const f = a => { const r = O.polaroids(I0, poMid ? [0, B, a] : [0, a]); return r[r.length - 1]; };
+    Scholar.plot($('#poPlot'), { x: [0, 180], y: [0, Math.max(I0 / 2, 1) * 1.1], xl: 'বিশ্লেষকের কোণ (°)', yl: 'I (W/m²)', series: [{ f, color: '--a' }], dots: [{ x: A, y: out, color: '--r' }] });
+    readout($('#poOut'), [['P-এর পরে', fmt(I[0]) + ' W/m²']].concat(poMid ? [['M-এর পরে', fmt(I[1]) + ' W/m²']] : [], [['A-এর পরে', fmt(out) + ' W/m²'], ['মূল আলোর', I0 ? fmt(out / I0 * 100, 1) + '%' : '—']]));
+    const st = [['অসমবর্তিত আলো প্রথম পাতে অর্ধেক হয়', 'I₁ = ' + fmt(I0) + ' / 2 = ' + fmt(I[0]) + ' W/m²']];
+    for (let k = 1; k < axes.length; k++) { const q = Math.abs(axes[k] - axes[k - 1]); st.push(['আগের পাতের সাথে কোণ ' + q + '°', 'I' + '₀₁₂₃'[k + 1] + ' = ' + fmt(I[k - 1]) + ' × cos²' + q + '° = ' + fmt(I[k]) + ' W/m²']); }
+    work($('#poWork'), st);
+  }
+  bindRange('poI', ' W/m²', poUpdate).upd(); bindRange('poA', '°', poUpdate).upd(); bindRange('poB', '°', poUpdate).upd();
+  toggle('#poM', on => { poMid = on; poUpdate(); });
+  $('#poX').addEventListener('click', () => setRange('#poA', 90));
+
+  /* ---------- sort game ---------- */
+  Scholar.sortGame($('#sg'), $('#sgScore'), [
+    ['সাবানের বুদ্‌বুদে রঙের খেলা', 'i', 'পাতলা পর্দার দুই পিঠ থেকে প্রতিফলিত আলোর ব্যতিচার।'],
+    ['সিডির গায়ে রংধনু', 'd', 'ঘন সমান্তরাল খাঁজ প্রতিফলন গ্রেটিংয়ের মতো কাজ করে।'],
+    ['সানগ্লাসে পানির ঝলকানি কমে যাওয়া', 'p', 'প্রতিফলিত আলো আংশিক সমবর্তিত; পোলারয়েড তা আটকায়।'],
+    ['ভেজা রাস্তায় তেলের রঙিন ছোপ', 'i', 'তেলের পাতলা স্তরের ওপর ও নিচের তলের প্রতিফলিত আলোর ব্যতিচার।'],
+    ['ব্লেডের ধারের ছায়ার কিনারায় সরু ডোরা', 'd', 'ধারালো কিনারায় আলো বেঁকে যায়।'],
+    ['মোবাইলের LCD পর্দা সানগ্লাস ঘোরালে কালো হওয়া', 'p', 'LCD থেকে সমবর্তিত আলো আসে; অক্ষ আড়াআড়ি হলে আলো আটকে যায়।'],
+    ['আঙুলের সরু ফাঁক দিয়ে বাতি দেখলে কালো রেখা', 'd', 'সরু ফাঁক একক চিড়ের মতো কাজ করে।']
+  ], [['i', 'ব্যতিচার'], ['d', 'অপবর্তন'], ['p', 'সমবর্তন']]);
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    [R`আলো আড় তরঙ্গ, কোন ঘটনা তা প্রমাণ করে?`, ['সমবর্তন', 'অপবর্তন', 'ব্যতিচার', 'প্রতিসরণ'], 0, R`ব্যতিচার ও অপবর্তন সব তরঙ্গেই হয়, কিন্তু সমবর্তন কেবল আড় তরঙ্গে সম্ভব।`],
+    [R`শূন্যস্থানে তাড়িতচৌম্বক তরঙ্গে \(E_0/B_0\)-এর মান কোনটি?`, [R`\(1/c\)`, R`\(c\)`, R`\(c^2\)`, R`\(\mu_0\varepsilon_0\)`], 1, R`\(E_0=cB_0\), তাই অনুপাত \(c\approx3\times10^8\) m/s।`],
+    [R`আলো বায়ু থেকে কাচে ঢুকলে কোনটি অপরিবর্তিত থাকে?`, ['বেগ', 'তরঙ্গদৈর্ঘ্য', 'কম্পাঙ্ক', 'বেগ ও তরঙ্গদৈর্ঘ্য দুটোই'], 2, R`কম্পাঙ্ক উৎসের ওপর নির্ভর করে। বেগ ও তরঙ্গদৈর্ঘ্য দুটোই n গুণ কমে।`],
+    [R`রেখা উৎস বা সরু চিড় থেকে কাছের দূরত্বে কেমন তরঙ্গমুখ পাওয়া যায়?`, ['বেলনাকার', 'গোলীয়', 'সমতল', 'উপবৃত্তাকার'], 0, R`বিন্দু উৎসে গোলীয়, রেখা উৎসে বেলনাকার, বহুদূরের উৎসে সমতল।`],
+    [R`তরঙ্গমুখ ও রশ্মির মধ্যবর্তী কোণ কত?`, ['0°', '45°', '90°', '180°'], 2, R`রশ্মি তরঙ্গের গতির দিক দেখায়, যা সবসময় তরঙ্গমুখের লম্ব।`],
+    [R`ধ্বংসাত্মক ব্যতিচারের জন্য দশা পার্থক্য কত হতে হবে?`, [R`\(2n\pi\)`, R`\((2n+1)\pi/2\)`, R`\(n\pi/2\)`, R`\((2n+1)\pi\)`], 3, R`পথ পার্থক্য \((2n+1)\lambda/2\), তাই \(\phi=\frac{2\pi}{\lambda}\times(2n+1)\frac{\lambda}{2}=(2n+1)\pi\)।`],
+    [R`\(\lambda/4\) পথ পার্থক্যের জন্য দশা পার্থক্য কত?`, [R`\(\pi/4\)`, R`\(\pi/2\)`, R`\(\pi\)`, R`\(2\pi\)`], 1, R`\(\phi=\frac{2\pi}{\lambda}\times\frac{\lambda}{4}=\frac{\pi}{2}\)।`],
+    [R`সমান \(I_0\) তীব্রতার দুটি সুসঙ্গত উৎসের ব্যতিচারে সর্বোচ্চ তীব্রতা কত?`, [R`\(I_0\)`, R`\(2I_0\)`, R`\(4I_0\)`, R`\(8I_0\)`], 2, R`বিস্তার দ্বিগুণ হয়, তীব্রতা বিস্তারের বর্গের সমানুপাতিক, তাই \(2^2I_0=4I_0\)।`],
+    [R`দুটি সুসঙ্গত তরঙ্গের বিস্তারের অনুপাত 3 : 1। \(I_{\max}:I_{\min}\) কত?`, ['3 : 1', '9 : 1', '16 : 1', '4 : 1'], 3, R`\(\left(\frac{3+1}{3-1}\right)^2=2^2=4\)।`],
+    [R`দ্বি-চিড় পরীক্ষায় d অর্ধেক ও D দ্বিগুণ করলে ডোরা ব্যবধান কত গুণ হবে?`, ['১ গুণ', '২ গুণ', '৪ গুণ', '১/৪ গুণ'], 2, R`\(\beta=\lambda D/d\); D-এর জন্য ২ গুণ, d-এর জন্য আরও ২ গুণ, মোট ৪ গুণ।`],
+    [R`d = 0.5 mm, D = 1 m, λ = 500 nm হলে ডোরা ব্যবধান কত?`, ['0.25 mm', '0.5 mm', '1 mm', '2.5 mm'], 2, R`\(\beta=\frac{500\times10^{-9}\times1}{0.5\times10^{-3}}=10^{-3}\) m = 1 mm।`],
+    [R`দ্বি-চিড় পরীক্ষায় সাদা আলো ব্যবহার করলে কেন্দ্রীয় ডোরাটি কেমন হয়?`, ['কালো', 'লাল', 'বেগুনি', 'সাদা'], 3, R`কেন্দ্রে সব রঙের পথ পার্থক্য শূন্য, সব রং একসাথে গঠনমূলক হয়, তাই সাদা।`],
+    [R`দ্বি-চিড় যন্ত্রটি বায়ু থেকে পানিতে নিলে ডোরাগুলো কী হয়?`, ['ঘন হয়', 'ছড়িয়ে যায়', 'একই থাকে', 'উধাও হয়'], 0, R`পানিতে \(\lambda'=\lambda/n\) কমে, তাই \(\beta'=\beta/n\) কমে।`],
+    [R`একটি চিড়ের সামনে পাতলা কাচের পাত রাখলে কী হয়?`, ['পুরো বিন্যাস পাতের দিকে সরে', 'ডোরা ব্যবধান কমে', 'ডোরা ব্যবধান বাড়ে', 'ডোরা উধাও হয়'], 0, R`বাড়তি আলোক পথ \((\mu-1)t\) সব ডোরাকে সমান সরায়; \(\beta=\lambda D/d\) একই থাকে।`],
+    [R`একক চিড়ের অপবর্তনে \(a\sin\theta=\lambda\) হলে সেখানে কী থাকে?`, ['কেন্দ্রীয় চরম', 'প্রথম অবম', 'প্রথম গৌণ চরম', 'দ্বিতীয় অবম'], 1, R`একক চিড়ে \(a\sin\theta=n\lambda\) অন্ধকারের শর্ত; n = 1 প্রথম অবম।`],
+    [R`একক চিড়ের প্রস্থ কমালে কেন্দ্রীয় চরমের কী হয়?`, ['চওড়া হয়', 'সরু হয়', 'একই থাকে', 'অন্ধকার হয়ে যায়'], 0, R`প্রস্থ \(2\lambda D/a\); a কমলে প্রস্থ বাড়ে।`],
+    [R`প্রতি mm-এ 500 রেখার গ্রেটিংয়ের গ্রেটিং ধ্রুবক কত?`, ['0.5 µm', '2 µm', '5 µm', '20 µm'], 1, R`\(d=\frac{10^{-3}}{500}=2\times10^{-6}\) m = 2 µm।`],
+    [R`গ্রেটিং ধ্রুবক 2 µm ও λ = 600 nm হলে সর্বোচ্চ কোন ক্রমের চরম পাওয়া যাবে?`, ['১ম', '২য়', '৩য়', '৪র্থ'], 2, R`\(n\le d/\lambda=2000/600=3.33\), তাই সর্বোচ্চ n = 3।`],
+    [R`\(I_0\) তীব্রতার অসমবর্তিত আলো একটি আদর্শ পোলারয়েড পার হলে তীব্রতা কত হয়?`, [R`\(I_0\)`, 'শূন্য', R`\(I_0/4\)`, R`\(I_0/2\)`], 3, R`সব দিকের কম্পনে \(\cos^2\theta\)-এর গড় ½, তাই \(I_0/2\)।`],
+    [R`সমবর্তিত আলোর তীব্রতা এক-চতুর্থাংশ করতে বিশ্লেষককে কম্পনতলের সাথে কত কোণে রাখতে হবে?`, ['30°', '45°', '60°', '75°'], 2, R`\(\cos^2\theta=\frac14\Rightarrow\cos\theta=\frac12\Rightarrow\theta=60^\circ\)।`],
+    [R`কোনো মাধ্যমের সমবর্তন কোণ 60° হলে তার প্রতিসরণাঙ্ক কত?`, ['1.33', '1.50', '1.73', '2.00'], 2, R`\(\mu=\tan i_p=\tan60^\circ=\sqrt3=1.73\)।`],
+    [R`সমবর্তন কোণে আলো আপতিত হলে প্রতিফলিত ও প্রতিসৃত রশ্মির মধ্যবর্তী কোণ কত?`, ['0°', '45°', '60°', '90°'], 3, R`\(i_p+r=90^\circ\), তাই দুই রশ্মির মাঝের কোণ \(180^\circ-(i_p+r)=90^\circ\)।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
