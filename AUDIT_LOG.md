@@ -218,6 +218,26 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 
 ## Week of 2026-12-21
 
+### সম্ভাবনা (Probability in daily life), Explore · Everyday math, Chapter 1
+- **Date and route:** 2026-12-24 · [/explore/math/probability/](https://scholar.iamartisan.dev/explore/math/probability/)
+- **Track and topic:** জেনে রাখো (general knowledge) · দৈনন্দিন গণিত. First module of this subject, written for any reader, and a bridge to HSC Higher Math 2nd paper Chapter 10. 9 sections: what probability means, the law of large numbers, a two-dice lab, addition/multiplication/"at least one" rules, the birthday paradox, conditional probability with a medical test, everyday decisions and expected value, a formula sheet and 17 MCQs.
+- **Status:** `auto-published`, `publishedAt: 2026-12-24`
+- **Interactive visuals added:**
+  - Hero simulator: coin, die (6 / even / 5 or 6) or spinner (red share 0 to 100%, step 5), 0 to 5000 throws by +1, +10, +100, +1000 or play. Shows the last result, counts against theory, and the running share with its usual 95% range.
+  - Two-dice lab: 36-cell sample space and sum bars, sum 1 to 13, modes exactly / at least / at most, plus 360 simulated throws drawn over the bars.
+  - "At least once" lab: p 0 to 100%, n 0 to 50.
+  - Birthday lab: 1 to 100 people, a 365-day calendar of a random class with matches highlighted, and the probability curve.
+  - Medical-test tree for 1000 people: prevalence 0 to 50% (step 0.5), detection rate 50 to 100%, false-positive rate 0 to 50%, with a bar showing who the positives really are.
+  - Sort game: independent or dependent events, 6 items.
+- **Formulas and worked examples:** P(E) = n(E)/n(S), P(E') = 1 − P(E), p ± 1.96√(p(1−p)/n), P(A∪B) = P(A) + P(B) − P(A∩B), P(A∩B) = P(A)P(B) and P(A)P(B|A), 1 − (1−p)^n, P(A|B) = P(A∩B)/P(B), birthday product, n(n−1)/2 pairs, E = Σxᵢpᵢ. 9 worked examples. Library `Probability` with 18 deterministic tests in `tests/probability.test.mjs` covering the formulas, printed answers, seeded runs and slider ranges.
+- **Review notes and edge cases to spot-check:**
+  - All randomness is seeded, so a page reload shows the same first throws. "নতুন করে শুরু", "নতুন ক্লাস" and "360 বার ছোড়ো" move to the next seed.
+  - 0 throws shows "এখনো নেই"; a spinner at 0% or 100% red is called an impossible or certain event; sums 1 and 13 do the same in the dice lab. If nobody tests positive (prevalence 0, false positives 0) the conditional probability shows "বলা যায় না".
+  - The disease and test numbers (1%, 90%, 10%) and the lottery prizes are made up for illustration, and the page says so for the test. The second-test figure (45%) assumes the two tests are independent.
+  - The birthday lab assumes 365 equally likely days and leaves out 29 February. The 95% range is the normal approximation, which is rough for small n.
+  - The three-days-of-rain example treats days as independent. The page notes that real weather isn't.
+  - Terms to check: নমুনাক্ষেত্র, নমুনা বিন্দু, দৈব পরীক্ষা, সমসম্ভাব্য, পূরক ঘটনা, বর্জনশীল ঘটনা, স্বাধীন ও নির্ভরশীল (অধীন) ঘটনা, শর্তাধীন সম্ভাবনা, পরীক্ষালব্ধ ও তাত্ত্বিক সম্ভাবনা, প্রত্যাশিত মান, বৃহৎ সংখ্যার সূত্র, জুয়াড়ির ভ্রান্তি.
+
 ### ভৌত রাশি ও পরিমাপ (Physical Quantities and Measurement), SSC Physics, Chapter 1
 - **Date and route:** 2026-12-24 · [/ssc/physics/physical-quantities-and-measurement/](https://scholar.iamartisan.dev/ssc/physics/physical-quantities-and-measurement/)
 - **Track and topic:** SSC (নবম-দশম) পদার্থবিজ্ঞান, অধ্যায় ১. First SSC module, so the SSC level and subject pages (/ssc/, /ssc/physics/) go live with it. 11 sections: পদার্থবিজ্ঞানের পরিসর ও ক্রমবিকাশ, মৌলিক ও লব্ধ রাশি, SI একক ও উপসর্গ, মাত্রা, স্কেল/ব্যালান্স/থামা ঘড়ি, ভার্নিয়ার ক্যালিপার্স, স্ক্রু গজ, ত্রুটি ও নির্ভুলতা, সূত্রাবলি, ৪টি সৃজনশীল প্রশ্ন (ক থেকে ঘ), 20টি MCQ.
