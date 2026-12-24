@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>সেমিকন্ডাক্টর ও ইলেকট্রনিক্স · এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র · HSC | Scholar</title>
+<meta name="description" content="সেমিকন্ডাক্টর ও ইলেকট্রনিক্স (HSC পদার্থবিজ্ঞান ২য় পত্র, অধ্যায় ১০): শক্তি ব্যান্ড, p-n জাংশন, ডায়োড, রেকটিফায়ার, ট্রানজিস্টর, সংখ্যা পদ্ধতি ও লজিক গেট, ইন্টারঅ্যাকটিভ ল্যাব, সৃজনশীল ও MCQ সহ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/physics/2nd-paper/semiconductors-and-electronics/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="সেমিকন্ডাক্টর ও ইলেকট্রনিক্স · এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/physics/2nd-paper/semiconductors-and-electronics/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+</head>
+<body data-chapter="hsc/physics/2nd-paper/semiconductors-and-electronics" data-chapter-title="সেমিকন্ডাক্টর ও ইলেকট্রনিক্স" data-chapter-sub="এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ১০">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/physics/">পদার্থবিজ্ঞান</a><span class="sep">/</span><a href="/hsc/physics/2nd-paper/">পদার্থবিজ্ঞান দ্বিতীয় পত্র</a><span class="sep">/</span><b aria-current="page">১০. সেমিকন্ডাক্টর ও ইলেকট্রনিক্স</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ১০</div>
+  <h1>সেমিকন্ডাক্টর ও ইলেকট্রনিক্স<span class="en">Semiconductors and Electronics</span></h1>
+  <p class="lead">তোমার ফোনের ভেতরে কোটি কোটি ছোট দরজা আছে, যেগুলো বিদ্যুৎকে কখনো যেতে দেয়, কখনো আটকে দেয়। সবচেয়ে সরল দরজাটি হলো ডায়োড: এক দিকে খোলে, অন্য দিকে খোলে না। নিচের ল্যাবে ব্যাটারির ভোল্টেজ বাড়াও, তারপর ঋণাত্মক কর। মাঝের দেয়ালটি কখন মিলিয়ে যায় আর কখন চওড়া হয়, লক্ষ কর।</p>
+
+<div class="lab" id="dl">
+<div class="lab-head"><b>p-n জাংশন ও ডায়োড ল্যাব</b><span class="tag">গোলাপি ফাঁকা বৃত্ত: হোল · নীল ভরা বৃত্ত: ইলেকট্রন</span></div>
+<div class="lab-body">
+<div class="stage"><svg id="dlSvg" viewBox="0 0 420 220" role="img" aria-label="ব্যাটারি ও রোধকের সাথে যুক্ত p-n জাংশন, হোল, ইলেকট্রন ও ডিপ্লেশন স্তর"></svg><svg id="dlPlot" viewBox="0 0 420 230" role="img" aria-label="ডায়োডের প্রবাহ-ভোল্টেজ লেখচিত্র ও কার্যবিন্দু"></svg></div>
+<div class="controls">
+<div class="ctl"><label for="dlE">ব্যাটারির ভোল্টেজ E <output id="dlEo"></output></label><input type="range" id="dlE" min="-6" max="6" step="0.1" value="3"></div>
+<div class="ctl"><label for="dlR">শ্রেণি রোধ R <output id="dlRo"></output></label><input type="range" id="dlR" min="100" max="1000" step="50" value="300"></div>
+<div class="btns" id="dlMat"><button class="b on" type="button" data-m="si">সিলিকন (Si)</button><button class="b" type="button" data-m="ge">জার্মেনিয়াম (Ge)</button></div>
+<div class="btns" id="dlSet"><button class="b" type="button" data-e="3">সম্মুখী</button><button class="b" type="button" data-e="0">ঝোঁক নেই</button><button class="b" type="button" data-e="-5">বিমুখী</button></div>
+<div class="btns"><button class="b" type="button" id="dlGo">▶ বাহক চালাও</button></div>
+<dl class="readout" id="dlOut"></dl>
+</div>
+</div>
+<div class="work"><h6>কীভাবে হিসাব হলো</h6>
+<div class="fml small">\(I=I_s\left(e^{V/V_T}-1\right),\quad E=V+IR,\quad V_T=\dfrac{kT}{e}\approx0.026\ \text{V}\)</div>
+<ol id="dlWork"></ol></div>
+</div>
+</header>
+
+<section class="chap" id="prep" data-title="শুরুর আগে" data-n="শুরু">
+<div class="sec-head"><span class="num">শুরু</span><h2>শুরুর আগে যা লাগবে<span class="en">Before you start</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<ul>
+  <li><b>ওহমের সূত্র ও শ্রেণি বর্তনী:</b> \(V=IR\), আর শ্রেণি বর্তনীতে ভোল্টেজগুলো যোগ হয়। দরকার হলে <a href="/hsc/physics/2nd-paper/current-electricity/">চল তড়িৎ অধ্যায়</a> দেখে নাও।</li>
+  <li><b>পরিবর্তী প্রবাহ:</b> শীর্ষমান \(V_m=\sqrt2\,V_{\text{rms}}\)। এটি আছে <a href="/hsc/physics/2nd-paper/electromagnetic-induction/">তাড়িতচৌম্বক আবেশ অধ্যায়ে</a>।</li>
+  <li><b>যোজন ইলেকট্রন:</b> পরমাণুর সবচেয়ে বাইরের খোলসের ইলেকট্রন। সিলিকন ও জার্মেনিয়ামের যোজন ইলেকট্রন ৪টি।</li>
+  <li><b>ইলেকট্রন ভোল্ট:</b> \(1\) eV \(=1.6\times10^{-19}\) J।</li>
+</ul>
+<h3>অঙ্ক করার পদ্ধতি</h3>
+<ol class="method">
+  <li><span><b>অবস্থা চিনে নাও:</b> ডায়োড সম্মুখী না বিমুখী? ট্রানজিস্টর বন্ধ, সক্রিয় না সম্পৃক্ত?</span></li>
+  <li><span><b>একক মেলাও:</b> \(1\) mA \(=10^{-3}\) A, \(1\) µA \(=10^{-6}\) A, \(1\) kΩ \(=10^3\) Ω। V ÷ kΩ করলে সরাসরি mA আসে।</span></li>
+  <li><span><b>লুপ ধরে লেখো:</b> উৎসের ভোল্টেজ = রোধকের ভোল্টেজ + ডায়োড বা ট্রানজিস্টরের ভোল্টেজ।</span></li>
+  <li><span><b>যাচাই কর:</b> ট্রানজিস্টরে \(V_{CE}\) ঋণাত্মক এলে বুঝবে সেটি আসলে সম্পৃক্ত; \(I_C=\beta I_B\) সেখানে খাটে না।</span></li>
+</ol>
+</section>
+
+<section class="chap" id="bands" data-title="শক্তি ব্যান্ড" data-n="১০.১">
+<div class="sec-head"><span class="num">১০.১</span><h2>শক্তি ব্যান্ড: পরিবাহী, অন্তরক ও সেমিকন্ডাক্টর<span class="en">Energy bands</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>দোতলা একটি বাড়ি ভাবো। নিচতলা লোকে ঠাসা, কেউ নড়তে পারে না। ওপরতলা ফাঁকা, সেখানে উঠতে পারলেই দৌড়ানো যায়। মাঝের সিঁড়ি যত উঁচু, তত কম লোক ওপরে যেতে পারে। কঠিন পদার্থে নিচতলা হলো <b>যোজন ব্যান্ড</b>, ওপরতলা <b>পরিবহন ব্যান্ড</b>, আর সিঁড়ির উচ্চতা <b>নিষিদ্ধ শক্তি ব্যবধান</b> \(E_g\)।</p>
+<div class="def"><b>শক্তি ব্যান্ড:</b> একা একটি পরমাণুতে ইলেকট্রনের শক্তিস্তর আলাদা আলাদা রেখার মতো। কঠিন পদার্থে অসংখ্য পরমাণু কাছাকাছি থাকায় প্রতিটি স্তর ভেঙে খুব কাছাকাছি অনেক স্তর হয়। এই ঘন স্তরগুচ্ছকেই শক্তি ব্যান্ড বলে।</div>
+<div class="lab" id="bd">
+<div class="lab-head"><b>শক্তি ব্যান্ড ল্যাব</b><span class="tag">নীল: ইলেকট্রন · গোলাপি: হোল · ব্যবধান স্কেলে আঁকা</span></div>
+<div class="lab-body">
+<div class="stage"><svg id="bdSvg" viewBox="0 0 420 310" role="img" aria-label="যোজন ব্যান্ড, নিষিদ্ধ ব্যবধান ও পরিবহন ব্যান্ড, বাহকসহ"></svg></div>
+<div class="controls">
+<div class="btns" id="bdMat"><button class="b" type="button" data-m="metal">পরিবাহী</button><button class="b" type="button" data-m="ge">Ge</button><button class="b on" type="button" data-m="si">Si</button><button class="b" type="button" data-m="diamond">হীরক (অন্তরক)</button></div>
+<div class="ctl"><label for="bdT">তাপমাত্রা T <output id="bdTo"></output></label><input type="range" id="bdT" min="0" max="600" step="10" value="300"></div>
+<div class="btns" id="bdDop"><button class="b on" type="button" data-d="i">বিশুদ্ধ</button><button class="b" type="button" data-d="n">n-টাইপ</button><button class="b" type="button" data-d="p">p-টাইপ</button></div>
+<dl class="readout" id="bdOut"></dl>
+</div>
+</div>
+<div class="work"><h6>কীভাবে হিসাব হলো</h6>
+<div class="fml small">\(n_i\propto T^{3/2}e^{-E_g/2kT},\qquad np=n_i^2\)</div>
+<ol id="bdWork"></ol></div>
+</div>
+
+<div class="tw"><table class="t"><tr><th></th><th>পরিবাহী</th><th>সেমিকন্ডাক্টর</th><th>অন্তরক</th></tr>
+<tr><td>\(E_g\)</td><td>প্রায় 0 (ব্যান্ড দুটি মিশে থাকে)</td><td>প্রায় 1 eV (Si 1.1, Ge 0.7)</td><td>5 eV বা বেশি (হীরক 5.5)</td></tr>
+<tr><td>0 K তাপমাত্রায়</td><td>পরিবাহী</td><td>অন্তরকের মতো</td><td>অন্তরক</td></tr>
+<tr><td>তাপমাত্রা বাড়লে রোধ</td><td>বাড়ে</td><td>কমে</td><td>কমে, তবু খুব বেশি থাকে</td></tr>
+<tr><td>উদাহরণ</td><td>তামা, রুপা</td><td>সিলিকন, জার্মেনিয়াম</td><td>হীরক, কাচ</td></tr></table></div>
+<div class="note"><b>রোধ উল্টো দিকে বদলায় কেন?</b> পরিবাহীতে মুক্ত ইলেকট্রনের সংখ্যা আগে থেকেই বিপুল; গরম করলে শুধু ধাক্কাধাক্কি বাড়ে, তাই রোধ বাড়ে। সেমিকন্ডাক্টরে গরম করলে নতুন বাহক তৈরি হয়, আর সেই বৃদ্ধি ধাক্কার প্রভাবকে ছাপিয়ে যায়, তাই রোধ কমে।</div>
+<details class="ex"><summary><span class="q">সিলিকনের নিষিদ্ধ শক্তি ব্যবধান 1.1 eV। এটি জুলে কত? সর্বোচ্চ কত তরঙ্গদৈর্ঘ্যের আলো এর একটি ইলেকট্রনকে পরিবহন ব্যান্ডে তুলতে পারে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\lambda=\dfrac{hc}{E_g},\quad hc\approx1240\ \text{eV nm}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(E_g=1.1\times1.6\times10^{-19}=1.76\times10^{-19}\) J</li><li>\(\lambda_{\max}=\dfrac{1240}{1.1}=1127\) nm</li><li>দৃশ্যমান আলোর λ এর চেয়ে ছোট, তাই দৃশ্যমান আলো সিলিকনে বাহক তৈরি করতে পারে</li></ol></div>
+<span class="ans">\(1.76\times10^{-19}\) J, প্রায় 1127 nm (অবলোহিত)</span></div></details>
+</section>
+
+<section class="chap" id="doping" data-title="অন্তর্জাত ও বহির্জাত" data-n="১০.২">
+<div class="sec-head"><span class="num">১০.২</span><h2>অন্তর্জাত ও বহির্জাত সেমিকন্ডাক্টর<span class="en">Intrinsic and extrinsic semiconductors</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বিশুদ্ধ সিলিকনে প্রতিটি পরমাণু চার প্রতিবেশীর সাথে সমযোজী বন্ধনে যুক্ত। তাপে কোনো বন্ধন ভাঙলে একটি ইলেকট্রন মুক্ত হয় এবং তার জায়গায় একটি ফাঁকা স্থান থাকে। এই ফাঁকা স্থানই <b>হোল</b>। পাশের ইলেকট্রন এসে সেটি ভরলে হোলটি পাশে সরে যায়, তাই হোল ধনাত্মক আধানের মতো আচরণ করে।</p>
+<ul>
+  <li><b>অন্তর্জাত (intrinsic):</b> বিশুদ্ধ সেমিকন্ডাক্টর। ইলেকট্রন ও হোল জোড়ায় তৈরি হয়, তাই \(n=p=n_i\)।</li>
+  <li><b>বহির্জাত (extrinsic):</b> খুব অল্প অপদ্রব্য মেশানো সেমিকন্ডাক্টর। মেশানোর কাজটিকে <b>ডোপিং</b> বলে।</li>
+</ul>
+<div class="tw"><table class="t"><tr><th></th><th>n-টাইপ</th><th>p-টাইপ</th></tr>
+<tr><td>অপদ্রব্য</td><td>পঞ্চযোজী দাতা: P, As, Sb</td><td>ত্রিযোজী গ্রহীতা: B, Al, Ga, In</td></tr>
+<tr><td>কী হয়</td><td>পঞ্চম ইলেকট্রনটি বন্ধনে লাগে না, সহজে মুক্ত হয়</td><td>একটি বন্ধনে ইলেকট্রন কম পড়ে, হোল হয়</td></tr>
+<tr><td>সংখ্যাগুরু বাহক</td><td>ইলেকট্রন</td><td>হোল</td></tr>
+<tr><td>সংখ্যালঘু বাহক</td><td>হোল</td><td>ইলেকট্রন</td></tr>
+<tr><td>নতুন শক্তিস্তর</td><td>দাতা স্তর, পরিবহন ব্যান্ডের ঠিক নিচে</td><td>গ্রহীতা স্তর, যোজন ব্যান্ডের ঠিক ওপরে</td></tr></table></div>
+<div class="note"><b>সাধারণ ভুল:</b> n-টাইপ মানে ঋণাত্মক আধানযুক্ত নয়। প্রতিটি বাড়তি ইলেকট্রনের সাথে দাতা পরমাণুর কেন্দ্রে একটি বাড়তি প্রোটনও এসেছে। তাই n-টাইপ ও p-টাইপ দুটোই <b>তড়িৎ নিরপেক্ষ</b>।</div>
+<p>ওপরের ব্যান্ড ল্যাবে n-টাইপ ও p-টাইপ বেছে দেখো: দাতা বা গ্রহীতা স্তর যোগ হয়, আর এক ধরনের বাহক অনেক বেড়ে যায়।</p>
+<div class="def"><b>মূল সম্পর্ক:</b> \[np=n_i^2,\qquad \sigma=e(n\mu_e+p\mu_h),\qquad \rho=\frac1\sigma\] এখানে \(n\), \(p\) প্রতি ঘনমিটারে ইলেকট্রন ও হোলের সংখ্যা, \(\mu_e\), \(\mu_h\) তাদের সচলতা (m²/V·s)।</div>
+<details class="ex"><summary><span class="q">300 K তাপমাত্রায় সিলিকনে \(n_i=1.5\times10^{16}\) /m³। এতে প্রতি m³-এ \(5\times10^{22}\)টি দাতা পরমাণু মেশানো হলো। ইলেকট্রন ও হোলের সংখ্যা ঘনত্ব কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ডোপিং এক ধরনের বাহক বাড়ায় বলে অন্য ধরনের বাহক পুনর্মিলনে কমে যায়।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(np=n_i^2\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>দাতা অনেক বেশি, তাই \(n\approx N_d=5\times10^{22}\) /m³</li><li>\(p=\dfrac{n_i^2}{n}=\dfrac{(1.5\times10^{16})^2}{5\times10^{22}}=4.5\times10^{9}\) /m³</li></ol></div>
+<span class="ans">\(n=5\times10^{22}\) /m³, \(p=4.5\times10^9\) /m³</span></div></details>
+<details class="ex"><summary><span class="q">আগের সিলিকনে \(\mu_e=0.135\) ও \(\mu_h=0.048\) m²/V·s হলে ডোপিংয়ের আগে ও পরে পরিবাহিতাঙ্ক কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\sigma=e(n\mu_e+p\mu_h)\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>আগে: \(\sigma_i=1.6\times10^{-19}\times1.5\times10^{16}\times(0.135+0.048)=4.39\times10^{-4}\) S/m</li><li>পরে: \(\sigma=1.6\times10^{-19}\times5\times10^{22}\times0.135=1080\) S/m (হোলের অংশ নগণ্য)</li></ol></div>
+<span class="ans">\(4.39\times10^{-4}\) S/m থেকে বেড়ে 1080 S/m</span></div></details>
+</section>
+
+<section class="chap" id="junction" data-title="p-n জাংশন" data-n="১০.৩">
+<div class="sec-head"><span class="num">১০.৩</span><h2>p-n জাংশন ও ডিপ্লেশন স্তর<span class="en">The p-n junction</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একই কেলাসের এক পাশ p-টাইপ, অন্য পাশ n-টাইপ হলে সংযোগস্থলটিকে p-n জাংশন বলে। জাংশন তৈরির মুহূর্তে যা ঘটে:</p>
+<ol>
+  <li><b>ব্যাপন:</b> n পাশের ইলেকট্রন p পাশে, আর p পাশের হোল n পাশে ছড়ায়, কারণ অন্য পাশে তাদের ঘনত্ব কম।</li>
+  <li><b>পুনর্মিলন:</b> জাংশনের কাছে ইলেকট্রন ও হোল মিলে গিয়ে সেখানে মুক্ত বাহক আর থাকে না।</li>
+  <li><b>আয়নের দেয়াল:</b> n পাশে ধনাত্মক দাতা আয়ন ও p পাশে ঋণাত্মক গ্রহীতা আয়ন পড়ে থাকে। এরা n থেকে p-এর দিকে তড়িৎ ক্ষেত্র তৈরি করে, যা আরও ব্যাপন ঠেকায়।</li>
+</ol>
+<div class="def"><b>ডিপ্লেশন স্তর:</b> জাংশনের দুই পাশের যে সরু অঞ্চলে মুক্ত বাহক নেই, আছে শুধু স্থির আয়ন। এর দুই প্রান্তের বিভব পার্থক্যকে <b>বিভব প্রাচীর</b> \(V_0\) বলে; সিলিকনে প্রায় 0.7 V, জার্মেনিয়ামে প্রায় 0.3 V।</div>
+<h3>ঝোঁক দেওয়া<span class="en">Biasing</span></h3>
+<div class="tw"><table class="t"><tr><th></th><th>সম্মুখী ঝোঁক (forward)</th><th>বিমুখী ঝোঁক (reverse)</th></tr>
+<tr><td>সংযোগ</td><td>p-তে ব্যাটারির +, n-এ −</td><td>p-তে −, n-এ +</td></tr>
+<tr><td>ডিপ্লেশন স্তর</td><td>সরু হয়</td><td>চওড়া হয়</td></tr>
+<tr><td>বিভব প্রাচীর</td><td>কমে</td><td>বাড়ে</td></tr>
+<tr><td>প্রবাহ</td><td>সংখ্যাগুরু বাহকের, mA মাত্রার</td><td>সংখ্যালঘু বাহকের, µA বা nA মাত্রার</td></tr>
+<tr><td>রোধ</td><td>খুব কম</td><td>খুব বেশি</td></tr></table></div>
+<p>পাতার শুরুর ল্যাবে ফিরে E শূন্যের দুই পাশে নিয়ে গিয়ে এই ছকের প্রতিটি সারি মিলিয়ে দেখো।</p>
+<details class="ex"><summary><span class="q">একটি জাংশনের বিভব প্রাচীর 0.7 V এবং ডিপ্লেশন স্তরের পুরুত্ব 0.5 µm। স্তরে গড় তড়িৎ ক্ষেত্র কত ও কোন দিকে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(E=\dfrac{V_0}{d}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(E=\dfrac{0.7}{0.5\times10^{-6}}=1.4\times10^6\) V/m</li><li>ক্ষেত্র ধনাত্মক দাতা আয়ন (n পাশ) থেকে ঋণাত্মক গ্রহীতা আয়নের (p পাশ) দিকে</li></ol></div>
+<span class="ans">\(1.4\times10^6\) V/m, n থেকে p-এর দিকে</span></div></details>
+</section>
+
+<section class="chap" id="diode" data-title="ডায়োডের I-V লেখ" data-n="১০.৪">
+<div class="sec-head"><span class="num">১০.৪</span><h2>ডায়োড ও এর I-V বৈশিষ্ট্য লেখ<span class="en">Diode characteristics</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>জাংশনের দুই প্রান্তে তার লাগালেই তা ডায়োড। প্রতীকের তিরচিহ্ন প্রচলিত প্রবাহের সহজ দিকটি দেখায়: p (অ্যানোড) থেকে n (ক্যাথোড)।</p>
+<ul>
+  <li><b>সম্মুখী অংশ:</b> শুরুতে প্রবাহ প্রায় নেই। V যখন <b>নি-ভোল্টেজ (knee voltage)</b> ছাড়ায় (Si 0.7 V, Ge 0.3 V), প্রবাহ খাড়াভাবে বাড়ে।</li>
+  <li><b>বিমুখী অংশ:</b> খুব সামান্য, প্রায় স্থির <b>বিপরীত সম্পৃক্ত প্রবাহ</b> \(I_s\)। তাপমাত্রা বাড়লে এটি বাড়ে।</li>
+  <li><b>বিনাশ (breakdown):</b> বিমুখী ভোল্টেজ অনেক বাড়ালে একসময় প্রবাহ হঠাৎ বেড়ে যায়। সাধারণ ডায়োড এতে নষ্ট হতে পারে, জেনার ডায়োড এই অংশেই কাজ করে। পাতার শুরুর ল্যাবের ±6 V পাল্লায় বিনাশ ধরা হয়নি।</li>
+</ul>
+<div class="def"><b>গতীয় রোধ:</b> লেখটি সরলরেখা নয়, তাই ডায়োড ওহমের সূত্র মানে না। কোনো বিন্দুর কাছে \[r=\frac{\Delta V}{\Delta I}\] লেখ যত খাড়া, গতীয় রোধ তত কম।</div>
+<p><b>অঙ্কের জন্য সরল মডেল:</b> সম্মুখী ঝোঁকে ডায়োডের ভোল্টেজ স্থির \(V_k\) ধরো, বিমুখী ঝোঁকে প্রবাহ শূন্য ধরো: \(I=\dfrac{E-V_k}{R}\)।</p>
+<details class="ex"><summary><span class="q">একটি সিলিকন ডায়োড (0.7 V) ও 530 Ω রোধ শ্রেণিতে 6 V ব্যাটারির সাথে সম্মুখী ঝোঁকে যুক্ত। প্রবাহ কত? ব্যাটারি উল্টে দিলে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(I=\dfrac{E-V_k}{R}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(I=\dfrac{6-0.7}{530}=0.01\) A \(=10\) mA</li><li>উল্টে দিলে ডায়োড বিমুখী, প্রবাহ প্রায় শূন্য; পুরো 6 V ডায়োডের দুই প্রান্তে পড়ে</li></ol></div>
+<span class="ans">10 mA; উল্টে দিলে প্রায় 0</span></div></details>
+<details class="ex"><summary><span class="q">একটি ডায়োডের ভোল্টেজ 0.70 V থেকে 0.75 V করলে প্রবাহ 5 mA থেকে 15 mA হয়। গতীয় রোধ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(r=\dfrac{\Delta V}{\Delta I}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(r=\dfrac{0.75-0.70}{(15-5)\times10^{-3}}=\dfrac{0.05}{0.01}=5\) Ω</li></ol></div>
+<span class="ans">5 Ω</span></div></details>
+<details class="ex"><summary><span class="q">300 K তাপমাত্রায় আদর্শ ডায়োডে প্রবাহ 10 গুণ করতে সম্মুখী ভোল্টেজ কতটুকু বাড়াতে হয়?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>এজন্যই লেখটি এত খাড়া: সামান্য ভোল্টেজে প্রবাহ বহুগুণ হয়।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(I\approx I_se^{V/V_T}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(V_T=8.617\times10^{-5}\times300=0.02585\) V</li><li>\(\Delta V=V_T\ln10=0.02585\times2.303=0.0595\) V</li></ol></div>
+<span class="ans">প্রায় 60 mV</span></div></details>
+</section>
+
+<section class="chap" id="rectifier" data-title="রেকটিফায়ার" data-n="১০.৫">
+<div class="sec-head"><span class="num">১০.৫</span><h2>রেকটিফায়ার: AC থেকে DC<span class="en">Rectifiers</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>দেয়ালের বিদ্যুৎ AC, কিন্তু ফোনের ব্যাটারি চায় DC। একমুখী দরজা ডায়োড দিয়ে AC-কে একমুখী করার বর্তনীই <b>রেকটিফায়ার</b> (একমুখীকারক)। নিচের ল্যাবে সময় সরিয়ে দেখো কোন ডায়োড কখন চালু হয়, তারপর ধারক যোগ করে ঢেউ মসৃণ কর।</p>
+<div class="lab" id="rc">
+<div class="lab-head"><b>রেকটিফায়ার ল্যাব</b><span class="tag">সবুজ: যে পথে এখন প্রবাহ চলছে</span></div>
+<div class="lab-body">
+<div class="stage"><svg id="rcSvg" viewBox="0 0 420 215" role="img" aria-label="অর্ধতরঙ্গ বা সেতু রেকটিফায়ার বর্তনী"></svg><svg id="rcPlot" viewBox="0 0 420 230" role="img" aria-label="ইনপুট ও আউটপুট ভোল্টেজের লেখচিত্র"></svg></div>
+<div class="controls">
+<div class="btns" id="rcMode"><button class="b on" type="button" data-f="0">অর্ধতরঙ্গ</button><button class="b" type="button" data-f="1">পূর্ণতরঙ্গ (সেতু)</button></div>
+<div class="ctl"><label for="rcV">শীর্ষমান Vₘ <output id="rcVo"></output></label><input type="range" id="rcV" min="1" max="20" step="0.5" value="10"></div>
+<div class="ctl"><label for="rcC">ধারক C <output id="rcCo"></output></label><input type="range" id="rcC" min="0" max="470" step="10" value="0"></div>
+<div class="ctl"><label for="rcT">সময় t <output id="rcTo"></output></label><input type="range" id="rcT" min="0" max="40" step="0.5" value="5"></div>
+<div class="btns"><button class="b" type="button" id="rcD" aria-pressed="false">সিলিকনের 0.7 V ধরো</button><button class="b" type="button" id="rcGo">▶ সময় চালাও</button></div>
+<dl class="readout" id="rcOut"></dl>
+</div>
+</div>
+<div class="work"><h6>কীভাবে হিসাব হলো</h6>
+<div class="fml small">\(V_{dc}=\dfrac{V_m}{\pi}\ \text{(half)},\quad \dfrac{2V_m}{\pi}\ \text{(full)}\)</div>
+<ol id="rcWork"></ol></div>
+</div>
+
+<div class="tw"><table class="t"><tr><th></th><th>অর্ধতরঙ্গ</th><th>পূর্ণতরঙ্গ</th></tr>
+<tr><td>ডায়োড</td><td>১টি</td><td>২টি (মধ্য-ট্যাপ) বা ৪টি (সেতু)</td></tr>
+<tr><td>গড় (DC) ভোল্টেজ</td><td>\(V_m/\pi\)</td><td>\(2V_m/\pi\)</td></tr>
+<tr><td>আউটপুটের rms</td><td>\(V_m/2\)</td><td>\(V_m/\sqrt2\)</td></tr>
+<tr><td>আউটপুটের কম্পাঙ্ক</td><td>\(f\)</td><td>\(2f\)</td></tr>
+<tr><td>সর্বোচ্চ কর্মদক্ষতা</td><td>40.5%</td><td>81.1%</td></tr></table></div>
+<p class="small">কর্মদক্ষতা \(\eta=\dfrac{P_{dc}}{P_{ac}}\); অর্ধতরঙ্গে \(\dfrac{4/\pi^2}{1+r_f/R_L}\), পূর্ণতরঙ্গে এর দ্বিগুণ। \(r_f\) চালু ডায়োডের রোধ। অনেক বইয়ে আসন্ন মান 40.6% ও 81.2% লেখা থাকে।</p>
+<details class="ex"><summary><span class="q">220 V (rms) লাইনের সাথে 10:1 স্টেপ-ডাউন ট্রান্সফর্মার লাগানো। আদর্শ ডায়োড ধরে অর্ধতরঙ্গ ও পূর্ণতরঙ্গ (সেতু) রেকটিফায়ারের DC ভোল্টেজ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(V_{dc}=\dfrac{V_m}{\pi}\ \text{বা}\ \dfrac{2V_m}{\pi}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>গৌণ কুণ্ডলীতে \(V_{\text{rms}}=22\) V, \(V_m=22\sqrt2=31.11\) V</li><li>অর্ধতরঙ্গ: \(V_{dc}=\dfrac{31.11}{\pi}=9.90\) V</li><li>পূর্ণতরঙ্গ: \(V_{dc}=\dfrac{2\times31.11}{\pi}=19.81\) V</li></ol></div>
+<span class="ans">9.90 V ও 19.81 V</span></div></details>
+<details class="ex"><summary><span class="q">একটি অর্ধতরঙ্গ রেকটিফায়ারে ডায়োডের রোধ 20 Ω, ভার রোধ 980 Ω। কর্মদক্ষতা কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\eta=\dfrac{4/\pi^2}{1+r_f/R_L}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\eta=\dfrac{0.4053}{1+20/980}=0.4053\times0.98=0.397\)</li></ol></div>
+<span class="ans">39.7%</span></div></details>
+</section>
+
+<section class="chap" id="special" data-title="বিশেষ ডায়োড" data-n="১০.৬">
+<div class="sec-head"><span class="num">১০.৬</span><h2>জেনার, LED, ফটোডায়োড ও সৌরকোষ<span class="en">Special-purpose diodes</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="tw"><table class="t"><tr><th>ডায়োড</th><th>কোন ঝোঁকে চলে</th><th>কাজ</th></tr>
+<tr><td>জেনার</td><td>বিমুখী, বিনাশ অঞ্চলে</td><td>ভোল্টেজ স্থির রাখা</td></tr>
+<tr><td>LED</td><td>সম্মুখী</td><td>ইলেকট্রন-হোল মিলনে আলো ছাড়া: বাতি, টিভি, সূচক</td></tr>
+<tr><td>ফটোডায়োড</td><td>বিমুখী</td><td>আলো পড়লে প্রবাহ বাড়ে: রিমোটের গ্রাহক, আলোক সংবেদক</td></tr>
+<tr><td>সৌরকোষ</td><td>বাইরের ব্যাটারি ছাড়াই</td><td>আলো থেকে বিদ্যুৎ</td></tr></table></div>
+<div class="note"><b>জেনার কীভাবে ভোল্টেজ ধরে রাখে?</b> এটি যেন ট্যাংকের উপচে পড়ার নল। পানি বেশি এলে বাড়তিটুকু নল দিয়ে বেরিয়ে যায়, পানির উচ্চতা একই থাকে। ইনপুট বাড়লে জেনার বাড়তি প্রবাহটুকু নিজে নেয়, ভারের ভোল্টেজ \(V_Z\)-এই থাকে।</div>
+<details class="ex"><summary><span class="q">5.6 V জেনার ডায়োড দিয়ে 12 V উৎস থেকে স্থির ভোল্টেজ নেওয়া হচ্ছে। শ্রেণি রোধ 320 Ω, ভার রোধ 1.12 kΩ। জেনারের প্রবাহ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(I=\dfrac{V_{in}-V_Z}{R_s},\quad I_Z=I-I_L\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>জেনার ছাড়া ভারে পড়ত \(12\times\dfrac{1120}{1440}=9.33\) V \(\gt5.6\) V, তাই জেনার চালু</li><li>মোট প্রবাহ \(I=\dfrac{12-5.6}{320}=20\) mA</li><li>ভারে \(I_L=\dfrac{5.6}{1120}=5\) mA</li><li>\(I_Z=20-5=15\) mA</li></ol></div>
+<span class="ans">15 mA</span></div></details>
+<details class="ex"><summary><span class="q">একটি LED-এর ব্যবধান 1.9 eV। এটি কোন রঙের আলো দেয়? LED-টির দুই প্রান্তে 2 V পড়ে; 5 V উৎস থেকে 15 mA নিতে শ্রেণিতে কত রোধ লাগবে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\lambda=\dfrac{1240\ \text{eV nm}}{E_g},\quad R=\dfrac{E-V_{LED}}{I}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\lambda=\dfrac{1240}{1.9}=652.6\) nm, লাল আলো</li><li>\(R=\dfrac{5-2}{15\times10^{-3}}=200\) Ω</li></ol></div>
+<span class="ans">প্রায় 653 nm (লাল), 200 Ω</span></div></details>
+</section>
+
+<section class="chap" id="transistor" data-title="ট্রানজিস্টর" data-n="১০.৭">
+<div class="sec-head"><span class="num">১০.৭</span><h2>ট্রানজিস্টর: গঠন ও প্রবাহ<span class="en">The transistor</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>পানির কলের হাতল ঘোরাতে সামান্য জোর লাগে, অথচ সেটি মোটা পাইপের বড় স্রোত নিয়ন্ত্রণ করে। ট্রানজিস্টরও তাই: পীঠের ছোট প্রবাহ সংগ্রাহকের বড় প্রবাহকে নিয়ন্ত্রণ করে।</p>
+<div class="lab" id="tf"><div class="lab-head"><b>n-p-n ট্রানজিস্টরে ইলেকট্রনের পথ</b><span class="tag">সক্রিয় অবস্থা · পুরুত্ব স্কেলে নয়</span></div>
+<div class="lab-body" style="grid-template-columns:minmax(0,1fr)"><div class="stage"><svg id="tfSvg" viewBox="0 0 640 230" role="img" aria-label="নিঃসারক থেকে পীঠ পেরিয়ে সংগ্রাহকে ইলেকট্রনের প্রবাহ"></svg></div></div></div>
+<ul>
+  <li><b>নিঃসারক (emitter):</b> সবচেয়ে বেশি ডোপিং করা, বাহক জোগায়।</li>
+  <li><b>পীঠ (base):</b> খুব পাতলা ও খুব কম ডোপিং করা। তাই নিঃসারকের প্রায় সব বাহক এটি পার হয়ে যায়, অল্প কিছু এখানে মেলে।</li>
+  <li><b>সংগ্রাহক (collector):</b> আকারে সবচেয়ে বড়, বাহক সংগ্রহ করে।</li>
+</ul>
+<p>বিবর্ধনের জন্য নিঃসারক-পীঠ জাংশন <b>সম্মুখী</b> আর সংগ্রাহক-পীঠ জাংশন <b>বিমুখী</b> ঝোঁকে থাকে। প্রতীকের তিরটি নিঃসারকে থাকে এবং প্রচলিত প্রবাহের দিক দেখায়: n-p-n-এ বাইরের দিকে, p-n-p-তে ভেতরের দিকে।</p>
+<div class="def"><b>প্রবাহের সম্পর্ক:</b> \[I_E=I_B+I_C,\qquad \alpha=\frac{I_C}{I_E},\qquad \beta=\frac{I_C}{I_B}\]
+\[\beta=\frac{\alpha}{1-\alpha},\qquad \alpha=\frac{\beta}{1+\beta}\]</div>
+<p class="small">α সবসময় 1-এর একটু কম (0.95 থেকে 0.995), β সাধারণত 20 থেকে 200 বা আরও বেশি।</p>
+<div class="tw"><table class="t"><tr><th>সংযোগ</th><th>সাধারণ প্রান্ত</th><th>বৈশিষ্ট্য</th></tr>
+<tr><td>সাধারণ পীঠ (CB)</td><td>পীঠ</td><td>প্রবাহ লাভ α, 1-এর কম; ভোল্টেজ লাভ আছে</td></tr>
+<tr><td>সাধারণ নিঃসারক (CE)</td><td>নিঃসারক</td><td>প্রবাহ ও ভোল্টেজ দুটোই বাড়ে; সবচেয়ে বেশি ব্যবহৃত; আউটপুট 180° উল্টো দশায়</td></tr>
+<tr><td>সাধারণ সংগ্রাহক (CC)</td><td>সংগ্রাহক</td><td>প্রবাহ লাভ বেশি, ভোল্টেজ লাভ প্রায় 1</td></tr></table></div>
+<details class="ex"><summary><span class="q">একটি ট্রানজিস্টরে নিঃসারক প্রবাহ 5 mA ও সংগ্রাহক প্রবাহ 4.95 mA। পীঠ প্রবাহ, α ও β কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(I_E=I_B+I_C\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(I_B=5-4.95=0.05\) mA</li><li>\(\alpha=\dfrac{4.95}{5}=0.99\)</li><li>\(\beta=\dfrac{4.95}{0.05}=99\); যাচাই: \(\dfrac{0.99}{1-0.99}=99\)</li></ol></div>
+<span class="ans">0.05 mA, 0.99, 99</span></div></details>
+<details class="ex"><summary><span class="q">সাধারণ নিঃসারক সংযোগে পীঠ প্রবাহ 20 µA থেকে 40 µA করলে সংগ্রাহক প্রবাহ 2 mA থেকে 4.4 mA হয়। β ও α কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(\beta=\dfrac{\Delta I_C}{\Delta I_B}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(\beta=\dfrac{(4.4-2)\times10^{-3}}{(40-20)\times10^{-6}}=120\)</li><li>\(\alpha=\dfrac{120}{121}=0.992\)</li></ol></div>
+<span class="ans">β = 120, α = 0.992</span></div></details>
+</section>
+
+<section class="chap" id="amplifier" data-title="বিবর্ধক ও সুইচ" data-n="১০.৮">
+<div class="sec-head"><span class="num">১০.৮</span><h2>ট্রানজিস্টর: বিবর্ধক ও সুইচ<span class="en">Transistor as amplifier and switch</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>সাধারণ নিঃসারক বর্তনীতে সংগ্রাহকের লুপ থেকে \(V_{CC}=I_CR_C+V_{CE}\)। \(I_B\) ঠিক করে দেয় ট্রানজিস্টর কোন অবস্থায় আছে:</p>
+<ul>
+  <li><b>বন্ধ (cut-off):</b> \(I_B=0\), তাই \(I_C\approx0\), \(V_{CE}=V_{CC}\)। যেন খোলা সুইচ, প্রবাহ নেই।</li>
+  <li><b>সক্রিয় (active):</b> \(I_C=\beta I_B\)। বিবর্ধক এখানে কাজ করে।</li>
+  <li><b>সম্পৃক্ত (saturation):</b> \(I_C\) আর বাড়তে পারে না, \(V_{CE}\approx0.2\) V। যেন চালু সুইচ।</li>
+</ul>
+<div class="lab" id="tr">
+<div class="lab-head"><b>CE ট্রানজিস্টর ল্যাব</b><span class="tag">V<sub>CC</sub> = 12 V · বাতিটি R<sub>C</sub>-এর কাজ করছে</span></div>
+<div class="lab-body">
+<div class="stage"><svg id="trSvg" viewBox="0 0 420 220" role="img" aria-label="বাতিসহ সাধারণ নিঃসারক ট্রানজিস্টর বর্তনী"></svg><svg id="trPlot" viewBox="0 0 420 220" role="img" aria-label="আউটপুট বৈশিষ্ট্য লেখ, ভার রেখা ও কার্যবিন্দু"></svg><svg id="trWave" viewBox="0 0 420 190" role="img" aria-label="ইনপুট সংকেত ও বিবর্ধিত আউটপুট সংকেত"></svg></div>
+<div class="controls">
+<div class="ctl"><label for="trI"><span>পীঠ প্রবাহ I<sub>B</sub></span> <output id="trIo"></output></label><input type="range" id="trI" min="0" max="100" step="1" value="30"></div>
+<div class="ctl"><label for="trB">প্রবাহ লাভ β <output id="trBo"></output></label><input type="range" id="trB" min="50" max="200" step="10" value="100"></div>
+<div class="ctl"><label for="trR"><span>ভার রোধ R<sub>C</sub></span> <output id="trRo"></output></label><input type="range" id="trR" min="1" max="5" step="0.5" value="2"></div>
+<div class="ctl"><label for="trA">সংকেতের বিস্তার <output id="trAo"></output></label><input type="range" id="trA" min="0" max="40" step="1" value="10"></div>
+<div class="btns" id="trSet"><button class="b" type="button" data-i="0">বন্ধ</button><button class="b" type="button" data-i="30">সক্রিয়</button><button class="b" type="button" data-i="100">সম্পৃক্ত</button></div>
+<dl class="readout" id="trOut"></dl>
+</div>
+</div>
+<div class="work"><h6>কীভাবে হিসাব হলো</h6>
+<div class="fml small">\(I_C=\beta I_B,\quad V_{CE}=V_{CC}-I_CR_C,\quad I_{C,\max}=\dfrac{V_{CC}-0.2}{R_C}\)</div>
+<ol id="trWork"></ol></div>
+</div>
+
+<p>সংকেতের বিস্তার বাড়িয়ে দেখো: আউটপুটের মাথা বা তলা কেটে যায়। তাই ভালো বিবর্ধকের কার্যবিন্দু ভার রেখার মাঝামাঝি রাখা হয়। আর ইনপুট যখন বাড়ে, আউটপুট তখন কমে: এটাই 180° দশা পার্থক্য।</p>
+<div class="def"><b>CE বিবর্ধকের লাভ:</b> \[A_V=\beta\,\frac{R_C}{R_{in}},\qquad A_P=\beta A_V=\beta^2\frac{R_C}{R_{in}}\]</div>
+<details class="ex"><summary><span class="q">একটি CE বর্তনীতে \(V_{CC}=12\) V, \(R_C=2\) kΩ, β = 100। \(I_B=30\) µA হলে \(I_C\) ও \(V_{CE}\) কত? \(I_B=100\) µA হলে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(V_{CE}=V_{CC}-I_CR_C\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(I_C=100\times30\) µA \(=3\) mA, \(V_{CE}=12-3\times2=6\) V</li><li>100 µA-তে \(\beta I_B=10\) mA, তাতে \(V_{CE}=12-20=-8\) V হতো, যা অসম্ভব</li><li>তাই ট্রানজিস্টর সম্পৃক্ত: \(I_C=\dfrac{12-0.2}{2}=5.9\) mA</li></ol></div>
+<span class="ans">3 mA ও 6 V (সক্রিয়); পরে 5.9 mA ও 0.2 V (সম্পৃক্ত)</span></div></details>
+<details class="ex"><summary><span class="q">5 V উৎস থেকে 43 kΩ রোধ দিয়ে একটি সিলিকন ট্রানজিস্টরের পীঠে সংযোগ দেওয়া হলো (\(V_{BE}=0.7\) V)। পীঠ প্রবাহ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(I_B=\dfrac{V_{BB}-V_{BE}}{R_B}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(I_B=\dfrac{5-0.7}{43\times10^3}=1\times10^{-4}\) A \(=100\) µA</li></ol></div>
+<span class="ans">100 µA</span></div></details>
+<details class="ex"><summary><span class="q">β = 100, ভার রোধ 5 kΩ ও ইনপুট রোধ 1 kΩ হলে CE বিবর্ধকের ভোল্টেজ লাভ ও ক্ষমতা লাভ কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(A_V=\beta\dfrac{R_C}{R_{in}},\quad A_P=\beta A_V\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(A_V=100\times\dfrac{5}{1}=500\) (আউটপুট উল্টো দশায়)</li><li>\(A_P=100\times500=5\times10^4\)</li></ol></div>
+<span class="ans">500 ও \(5\times10^4\)</span></div></details>
+</section>
+
+<section class="chap" id="numbers" data-title="সংখ্যা পদ্ধতি" data-n="১০.৯">
+<div class="sec-head"><span class="num">১০.৯</span><h2>সংখ্যা পদ্ধতি: 0 ও 1-এর ভাষা<span class="en">Number systems</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ট্রানজিস্টর সুইচের দুটি অবস্থা: বন্ধ ও চালু। তাই কম্পিউটার সব সংখ্যা লেখে শুধু 0 আর 1 দিয়ে। দশমিকে প্রতি ঘরের মান 10 গুণ করে বাড়ে, <b>বাইনারিতে</b> 2 গুণ, <b>অক্টালে</b> 8 গুণ, <b>হেক্সাডেসিমালে</b> 16 গুণ (A = 10, B = 11, ... F = 15)।</p>
+<div class="lab" id="nb">
+<div class="lab-head"><b>বিট ল্যাব</b><span class="tag">আটটি সুইচ চেপে সংখ্যা বানাও</span></div>
+<div class="lab-body">
+<div class="stage"><svg id="nbSvg" viewBox="0 0 420 190" role="img" aria-label="আটটি বিট ও তাদের স্থানীয় মান"></svg></div>
+<div class="controls">
+<div class="ctl"><label for="nbN">দশমিক সংখ্যা <output id="nbNo"></output></label><input type="range" id="nbN" min="0" max="255" step="1" value="45"></div>
+<div class="btns"><button class="b" type="button" id="nbDn">−1</button><button class="b" type="button" id="nbUp">+1</button><button class="b" type="button" id="nbInv">সব উল্টে দাও</button></div>
+<dl class="readout" id="nbOut"></dl>
+</div>
+</div>
+<div class="work"><h6>2 দিয়ে বারবার ভাগ</h6>
+<ol id="nbWork"></ol></div>
+</div>
+
+<h3>রূপান্তরের নিয়ম</h3>
+<ul>
+  <li><b>দশমিক থেকে অন্য ভিত্তিতে:</b> ভিত্তি দিয়ে বারবার ভাগ কর, ভাগশেষগুলো নিচ থেকে ওপরে পড়ো। ভগ্নাংশ হলে ভিত্তি দিয়ে গুণ কর, পূর্ণ অংশগুলো ওপর থেকে নিচে পড়ো।</li>
+  <li><b>অন্য ভিত্তি থেকে দশমিকে:</b> প্রতিটি অঙ্ককে তার স্থানীয় মান দিয়ে গুণ করে যোগ কর।</li>
+  <li><b>বাইনারি থেকে অক্টাল বা হেক্সা:</b> ডান দিক থেকে ৩টি বা ৪টি করে বিট ভাগ কর।</li>
+</ul>
+<div class="tw"><table class="t c"><tr><th>যোগ</th><th>বিয়োগ</th></tr>
+<tr><td>0 + 0 = 0</td><td>0 − 0 = 0</td></tr><tr><td>0 + 1 = 1</td><td>1 − 0 = 1</td></tr><tr><td>1 + 1 = 10 (হাতে 1)</td><td>1 − 1 = 0</td></tr><tr><td>1 + 1 + 1 = 11 (হাতে 1)</td><td>10 − 1 = 1 (ধার নিয়ে)</td></tr></table></div>
+<details class="ex"><summary><span class="q">\((45)_{10}\)-কে বাইনারি, অক্টাল ও হেক্সাডেসিমালে লেখো।</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>2 দিয়ে ভাগে ভাগশেষ: 1, 0, 1, 1, 0, 1; নিচ থেকে ওপরে 101101</li><li>৩টি করে: 101 101 → \((55)_8\)</li><li>৪টি করে: 0010 1101 → \((2D)_{16}\)</li></ol></div>
+<span class="ans">\((101101)_2=(55)_8=(2D)_{16}\)</span></div></details>
+<details class="ex"><summary><span class="q">\((1101.101)_2\) ও \((A7)_{16}\)-কে দশমিকে লেখো।</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(8+4+0+1+\frac12+0+\frac18=13.625\)</li><li>\(10\times16+7=167\)</li></ol></div>
+<span class="ans">13.625 ও 167</span></div></details>
+<details class="ex"><summary><span class="q">বাইনারিতে নির্ণয় কর: \(1011+1101\) এবং \(11010-1011\)।</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(1011+1101=11000\); যাচাই: \(11+13=24\)</li><li>\(11010-1011=1111\); যাচাই: \(26-11=15\)</li></ol></div>
+<span class="ans">11000 ও 1111</span></div></details>
+</section>
+
+<section class="chap" id="logic" data-title="লজিক গেট" data-n="১০.১০">
+<div class="sec-head"><span class="num">১০.১০</span><h2>লজিক গেট<span class="en">Logic gates</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>লজিক গেট এমন বর্তনী যা এক বা একাধিক ইনপুট (0 বা 1) দেখে একটি আউটপুট দেয়। OR গেট যেন সমান্তরালে দুটি সুইচ: যেকোনো একটি চাপলেই বাতি জ্বলে। AND গেট যেন শ্রেণিতে দুটি সুইচ: দুটোই চাপতে হয়।</p>
+<div class="lab" id="lg">
+<div class="lab-head"><b>লজিক গেট ল্যাব</b><span class="tag">A ও B-তে চাপ দাও</span></div>
+<div class="lab-body">
+<div class="stage"><svg id="lgSvg" viewBox="0 0 420 190" role="img" aria-label="বেছে নেওয়া লজিক গেটের প্রতীক, ইনপুট সুইচ ও আউটপুট বাতি"></svg></div>
+<div class="controls">
+<div class="btns" id="lgPick"><button class="b on" type="button" data-g="AND">AND</button><button class="b" type="button" data-g="OR">OR</button><button class="b" type="button" data-g="NOT">NOT</button><button class="b" type="button" data-g="NAND">NAND</button><button class="b" type="button" data-g="NOR">NOR</button><button class="b" type="button" data-g="XOR">XOR</button><button class="b" type="button" data-g="XNOR">XNOR</button></div>
+<div class="btns"><button class="b" type="button" id="lgA" aria-pressed="false">A = 0</button><button class="b" type="button" id="lgB" aria-pressed="false">B = 0</button></div>
+<div class="tw"><table class="t c" id="lgT"></table></div>
+<dl class="readout" id="lgOut"></dl>
+</div>
+</div>
+<div class="work"><h6>শুধু NAND দিয়ে এই গেট</h6>
+<ol id="lgWork"></ol></div>
+</div>
+
+<div class="tw"><table class="t"><tr><th>গেট</th><th>বুলিয়ান রাশি</th><th>এক কথায়</th></tr>
+<tr><td>OR</td><td>\(Y=A+B\)</td><td>একটিও 1 হলে 1</td></tr>
+<tr><td>AND</td><td>\(Y=A\cdot B\)</td><td>সব 1 হলে তবেই 1</td></tr>
+<tr><td>NOT</td><td>\(Y=\overline A\)</td><td>উল্টে দেয়</td></tr>
+<tr><td>NOR</td><td>\(Y=\overline{A+B}\)</td><td>সব 0 হলে তবেই 1</td></tr>
+<tr><td>NAND</td><td>\(Y=\overline{A\cdot B}\)</td><td>সব 1 হলে তবেই 0</td></tr>
+<tr><td>XOR</td><td>\(Y=A\overline B+\overline AB=A\oplus B\)</td><td>ইনপুট দুটি আলাদা হলে 1</td></tr>
+<tr><td>XNOR</td><td>\(Y=\overline{A\oplus B}\)</td><td>ইনপুট দুটি একই হলে 1</td></tr></table></div>
+<p>OR, AND ও NOT হলো <b>মৌলিক গেট</b>। শুধু NAND বা শুধু NOR দিয়ে বাকি সব গেট বানানো যায়, তাই এদের <b>সর্বজনীন গেট</b> বলে।</p>
+<div class="def"><b>ডি মরগ্যানের উপপাদ্য:</b> \[\overline{A+B}=\overline A\cdot\overline B,\qquad \overline{A\cdot B}=\overline A+\overline B\] দাগ ভাঙলে চিহ্ন বদলায়।</div>
+<details class="ex"><summary><span class="q">\(Y=(A+B)\cdot\overline{A\cdot B}\) রাশিটির সত্যক সারণি তৈরি করে দেখাও এটি কোন গেট।</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>A = 0, B = 0: \(Y=0\cdot1=0\)</li><li>A = 0, B = 1: \(Y=1\cdot1=1\)</li><li>A = 1, B = 0: \(Y=1\cdot1=1\)</li><li>A = 1, B = 1: \(Y=1\cdot0=0\)</li><li>ইনপুট আলাদা হলেই কেবল আউটপুট 1</li></ol></div>
+<span class="ans">XOR গেট</span></div></details>
+
+<h3>নিজে যাচাই কর: কোনটি কোন কাজে?</h3>
+<p>প্রতিটি কাজের জন্য ঠিক যন্ত্রটি বেছে নাও।</p>
+<div class="sort" id="sg"></div>
+<p class="small"><span id="sgScore">০/০ সঠিক</span></p>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বোর্ড-ধাঁচের প্রশ্ন। আগে নিজে চেষ্টা কর, তারপর সমাধান মিলিয়ে নাও।</p>
+<details class="ex"><summary><span class="q"><b>১.</b> একটি ট্রান্সফর্মারের গৌণ কুণ্ডলীর ভোল্টেজের শীর্ষমান 15 V, কম্পাঙ্ক 50 Hz। প্রথমে একটি আদর্শ ডায়োড ও 1 kΩ ভার রোধ, পরে চারটি আদর্শ ডায়োডের সেতু ও একই ভার রোধ যুক্ত করা হলো।<br>(ক) রেকটিফায়ার কী? (খ) বিমুখী ঝোঁকে ডায়োডে প্রবাহ প্রায় শূন্য কেন? (গ) প্রথম বর্তনীর গড় ভোল্টেজ ও গড় প্রবাহ নির্ণয় কর। (ঘ) মোবাইল চার্জারের জন্য কোন বর্তনীটি ভালো? গাণিতিকভাবে বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>যে বর্তনী পরিবর্তী প্রবাহকে একমুখী প্রবাহে রূপান্তর করে, তাকে রেকটিফায়ার বলে।</div></div>
+<div class="row"><b>(খ)</b><div>বিমুখী ঝোঁকে সংখ্যাগুরু বাহক জাংশন থেকে দূরে সরে যায়, ডিপ্লেশন স্তর চওড়া হয় ও বিভব প্রাচীর বাড়ে। কেবল অল্প কিছু সংখ্যালঘু বাহক জাংশন পার হতে পারে।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(V_{dc}=\dfrac{V_m}{\pi}=\dfrac{15}{\pi}=4.77\) V</li><li>\(I_{dc}=\dfrac{4.77}{1000}=4.77\) mA</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>সেতুতে \(V_{dc}=\dfrac{2\times15}{\pi}=9.55\) V, অর্থাৎ দ্বিগুণ</li><li>আউটপুটের কম্পাঙ্ক 50 Hz-এর বদলে 100 Hz, তাই ছোট ধারকেই মসৃণ হয়</li><li>সর্বোচ্চ কর্মদক্ষতা 40.5%-এর বদলে 81.1%</li><li>আসল ডায়োডে সেতুতে একসাথে দুটি ডায়োডে ভোল্টেজ কমে (প্রায় 1.4 V), তবু পূর্ণতরঙ্গই ভালো</li></ol></div>
+<span class="ans">(গ) 4.77 V, 4.77 mA (ঘ) সেতু রেকটিফায়ার</span></div></details>
+<details class="ex"><summary><span class="q"><b>২.</b> বিশুদ্ধ সিলিকনে প্রতি m³-এ \(5\times10^{28}\)টি পরমাণু ও \(1.5\times10^{16}\)টি অন্তর্জাত ইলেকট্রন আছে। এতে প্রতি দশ লক্ষ পরমাণুতে একটি করে আর্সেনিক পরমাণু মেশানো হলো। \(\mu_e=0.135\), \(\mu_h=0.048\) m²/V·s।<br>(ক) ডোপিং কী? (খ) n-টাইপ সেমিকন্ডাক্টর তড়িৎ নিরপেক্ষ কেন? (গ) মেশানোর পর হোলের সংখ্যা ঘনত্ব নির্ণয় কর। (ঘ) এত সামান্য অপদ্রব্যে পরিবাহিতাঙ্ক কত গুণ হলো? বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>পরিবাহিতা বাড়াতে বিশুদ্ধ সেমিকন্ডাক্টরে নিয়ন্ত্রিতভাবে সামান্য অপদ্রব্য মেশানোকে ডোপিং বলে।</div></div>
+<div class="row"><b>(খ)</b><div>দাতা পরমাণু নিজে নিরপেক্ষ। এর বাড়তি ইলেকট্রনটি মুক্ত হলে পরমাণুটি সমান ধনাত্মক আয়ন হয়ে যায়, তাই মোট আধান শূন্যই থাকে।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(N_d=\dfrac{5\times10^{28}}{10^6}=5\times10^{22}\) /m³, তাই \(n\approx5\times10^{22}\) /m³</li><li>\(p=\dfrac{(1.5\times10^{16})^2}{5\times10^{22}}=4.5\times10^9\) /m³</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>আগে \(\sigma_i=1.6\times10^{-19}\times1.5\times10^{16}\times0.183=4.39\times10^{-4}\) S/m</li><li>পরে \(\sigma=1.6\times10^{-19}\times5\times10^{22}\times0.135=1080\) S/m</li><li>অনুপাত \(=\dfrac{1080}{4.392\times10^{-4}}=2.46\times10^6\)</li><li>দশ লক্ষে একটি পরমাণুতেই পরিবাহিতাঙ্ক প্রায় 25 লক্ষ গুণ, কারণ মুক্ত ইলেকট্রন আগে খুবই কম ছিল</li></ol></div>
+<span class="ans">(গ) \(4.5\times10^9\) /m³ (ঘ) প্রায় \(2.46\times10^6\) গুণ</span></div></details>
+<details class="ex"><summary><span class="q"><b>৩.</b> একটি CE বর্তনীতে \(V_{CC}=10\) V, \(R_C=2\) kΩ, β = 100, \(I_B=20\) µA। পরে \(I_B\) বাড়িয়ে 60 µA করা হলো। সম্পৃক্ত অবস্থায় \(V_{CE}=0.2\) V।<br>(ক) ট্রানজিস্টর কী? (খ) পীঠ পাতলা ও কম ডোপিং করা হয় কেন? (গ) প্রথম অবস্থায় \(V_{CE}\) নির্ণয় কর। (ঘ) দ্বিতীয় অবস্থায় ট্রানজিস্টরটি বিবর্ধক হিসেবে কাজ করবে কি? বিশ্লেষণ কর।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>দুটি p-n জাংশনবিশিষ্ট তিন প্রান্তের যে সেমিকন্ডাক্টর যন্ত্র দুর্বল সংকেত বিবর্ধন করে ও সুইচ হিসেবে কাজ করে, তাকে ট্রানজিস্টর বলে।</div></div>
+<div class="row"><b>(খ)</b><div>যাতে নিঃসারকের বাহক পীঠে খুব কম পুনর্মিলিত হয় এবং প্রায় সবাই সংগ্রাহকে পৌঁছায়। এতে পীঠ প্রবাহ ছোট ও প্রবাহ লাভ বড় হয়।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(I_C=100\times20\) µA \(=2\) mA</li><li>\(V_{CE}=10-2\times2=6\) V</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>সর্বোচ্চ সম্ভব \(I_C=\dfrac{10-0.2}{2}=4.9\) mA</li><li>60 µA-তে \(\beta I_B=6\) mA \(\gt4.9\) mA, তাই ট্রানজিস্টর সম্পৃক্ত</li><li>সম্পৃক্তির সীমা \(I_B=\dfrac{4.9}{100}=49\) µA</li><li>এ অবস্থায় ইনপুট বাড়ালেও আউটপুট বদলায় না, তাই বিবর্ধক নয়, চালু সুইচ হিসেবে কাজ করবে</li></ol></div>
+<span class="ans">(গ) 6 V (ঘ) না, সম্পৃক্ত; সুইচ হিসেবে চলবে</span></div></details>
+<details class="ex"><summary><span class="q"><b>৪.</b> সিঁড়ির বাতির জন্য নিচে A ও ওপরে B সুইচ আছে। দুটি সুইচের অবস্থা আলাদা হলে বাতি জ্বলে, একই হলে নেভে।<br>(ক) সর্বজনীন গেট কী? (খ) NAND গেট দিয়ে NOT গেট কীভাবে পাওয়া যায়? (গ) বর্তনীর সত্যক সারণি ও বুলিয়ান রাশি লেখো। (ঘ) শুধু NAND গেট দিয়ে বর্তনীটি তৈরি করা সম্ভব কি? যাচাই কর।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>যে গেট দিয়ে অন্য সব গেট তৈরি করা যায়, তাকে সর্বজনীন গেট বলে; যেমন NAND ও NOR।</div></div>
+<div class="row"><b>(খ)</b><div>দুটি ইনপুটে একই সংকেত A দিলে \(Y=\overline{A\cdot A}=\overline A\), অর্থাৎ NOT গেট।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>(A, B) = (0,0), (0,1), (1,0), (1,1) হলে Y = 0, 1, 1, 0</li><li>\(Y=\overline AB+A\overline B=A\oplus B\), অর্থাৎ XOR গেট</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>প্রথম NAND: \(M=\overline{AB}\)</li><li>দ্বিতীয় ও তৃতীয়: \(P=\overline{AM}\), \(Q=\overline{BM}\)</li><li>চতুর্থ: \(Y=\overline{PQ}=AM+BM=(A+B)\overline{AB}=A\oplus B\)</li><li>যাচাই, A = 1, B = 0: M = 1, P = 0, Q = 1, Y = 1; আর A = B = 1: M = 0, P = Q = 1, Y = 0</li></ol></div>
+<span class="ans">(গ) XOR (ঘ) সম্ভব, 4টি NAND গেট লাগে</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">আলো ও ব্যবধান band gap</div><div class="eq">\(\lambda=\frac{hc}{E_g}\approx\frac{1240\ \text{eV nm}}{E_g}\)</div><div class="fw">LED-এর রং, শোষণের সীমা</div></div>
+<div class="fitem"><div class="fn">বাহকের গুণফল mass action</div><div class="eq">\(np=n_i^2\)</div><div class="fw">ডোপিংয়ের পর সংখ্যালঘু বাহক</div></div>
+<div class="fitem"><div class="fn">পরিবাহিতাঙ্ক conductivity</div><div class="eq">\(\sigma=e(n\mu_e+p\mu_h)\)</div><div class="fw">বাহক ও সচলতা জানা থাকলে</div></div>
+<div class="fitem"><div class="fn">ডিপ্লেশন স্তরের ক্ষেত্র barrier field</div><div class="eq">\(E=\frac{V_0}{d}\)</div><div class="fw">গড় তড়িৎ ক্ষেত্র</div></div>
+<div class="fitem"><div class="fn">ডায়োড সমীকরণ diode equation</div><div class="eq">\(I=I_s\left(e^{eV/kT}-1\right)\)</div><div class="fw">আদর্শ ডায়োড</div></div>
+<div class="fitem"><div class="fn">ডায়োড বর্তনী diode circuit</div><div class="eq">\(I=\frac{E-V_k}{R}\)</div><div class="fw">Si 0.7 V, Ge 0.3 V</div></div>
+<div class="fitem"><div class="fn">গতীয় রোধ dynamic resistance</div><div class="eq">\(r=\frac{\Delta V}{\Delta I}\)</div><div class="fw">I-V লেখ থেকে</div></div>
+<div class="fitem"><div class="fn">অর্ধতরঙ্গ half-wave</div><div class="eq">\(V_{dc}=\frac{V_m}{\pi},\ \eta_{\max}=40.5\%\)</div><div class="fw">একটি ডায়োড</div></div>
+<div class="fitem"><div class="fn">পূর্ণতরঙ্গ full-wave</div><div class="eq">\(V_{dc}=\frac{2V_m}{\pi},\ \eta_{\max}=81.1\%\)</div><div class="fw">কম্পাঙ্ক দ্বিগুণ</div></div>
+<div class="fitem"><div class="fn">জেনার Zener regulator</div><div class="eq">\(I_Z=\frac{V_{in}-V_Z}{R_s}-\frac{V_Z}{R_L}\)</div><div class="fw">জেনার চালু থাকলে</div></div>
+<div class="fitem"><div class="fn">ট্রানজিস্টরের প্রবাহ currents</div><div class="eq">\(I_E=I_B+I_C\)</div><div class="fw">সব অবস্থায়</div></div>
+<div class="fitem"><div class="fn">প্রবাহ লাভ alpha beta</div><div class="eq">\(\beta=\frac{I_C}{I_B}=\frac{\alpha}{1-\alpha}\)</div><div class="fw">সক্রিয় অবস্থায়</div></div>
+<div class="fitem"><div class="fn">ভার রেখা load line</div><div class="eq">\(V_{CE}=V_{CC}-I_CR_C\)</div><div class="fw">CE বর্তনী</div></div>
+<div class="fitem"><div class="fn">লাভ amplifier gain</div><div class="eq">\(A_V=\beta\frac{R_C}{R_{in}},\ A_P=\beta A_V\)</div><div class="fw">CE বিবর্ধক</div></div>
+<div class="fitem"><div class="fn">ডি মরগ্যান De Morgan</div><div class="eq">\(\overline{A+B}=\overline A\,\overline B,\ \overline{AB}=\overline A+\overline B\)</div><div class="fw">রাশি সরল করতে</div></div>
+<div class="fitem"><div class="fn">এক্স-অর XOR</div><div class="eq">\(A\oplus B=A\overline B+\overline AB\)</div><div class="fw">ইনপুট আলাদা হলে 1</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল, ব্যবহৃত সূত্র আর হিসাব দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/physics/2nd-paper/">← সব অধ্যায়: পদার্থবিজ্ঞান দ্বিতীয় পত্র</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/semiconductors.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, el, arrow, readout, work, bindRange, plot, loop } = Scholar;
+  const S = Semiconductors;
+  const fmt = Scholar.fmt;
+  // Scholar.text, with "_X" written as a subscript: 'V_CE = 6 V'
+  const text = (svg, x, y, s, color, extra) => {
+    const t = Scholar.text(svg, x, y, '', color, extra);
+    let low = false;
+    for (const part of s.split(/(_[A-Z]+)/)) {
+      if (!part) continue;
+      const sub = part[0] === '_';
+      el('tspan', { dy: sub ? 4 : low ? -4 : 0, 'font-size': sub ? 10 : 13, text: sub ? part.slice(1) : part }, t);
+      low = sub;
+    }
+    return t;
+  };
+  const setRange = (id, v) => { const i = $(id); i.value = v; i.dispatchEvent(new Event('input')); };
+  const pick = (box, fn) => $$(box + ' .b').forEach(b => b.addEventListener('click', () => { $$(box + ' .b').forEach(x => x.classList.toggle('on', x === b)); fn(b.dataset); }));
+  const player = (id, label, anim) => $(id).addEventListener('click', e => { const b = e.currentTarget; if (anim.running) { anim.stop(); b.textContent = '▶ ' + label; } else if (anim.start()) b.textContent = '⏸ থামাও'; });
+  const sup = n => String(n).replace(/[0-9-]/g, d => ({ '-': '⁻' })[d] || '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+  const sci = x => { if (!x) return '0'; let e = Math.floor(Math.log10(x)), m = +(x / Math.pow(10, e)).toFixed(2); if (m >= 10) { m = 1; e++; } return fmt(m) + '×10' + sup(e); };
+  const line = (g, pts, color, w, extra) => el('path', Object.assign({ d: 'M' + pts.map(q => q.join(',')).join('L'), fill: 'none', style: 'stroke:var(' + color + ')', 'stroke-width': w || 2, 'stroke-linejoin': 'round' }, extra || {}), g);
+  const zigzag = (g, x, y, w, color) => { const p = [[x, y]]; for (let i = 0; i < 6; i++) p.push([x + w * (i + 0.5) / 6, y + (i % 2 ? 7 : -7)]); p.push([x + w, y]); line(g, p, color, 2); };
+  // diode symbol on the straight wire from (x1, y1) to (x2, y2); current flows easily that way
+  function diode(g, x1, y1, x2, y2, color) {
+    const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    const at = (s, n) => (mx + ux * s - uy * n).toFixed(1) + ',' + (my + uy * s + ux * n).toFixed(1);
+    line(g, [[x1, y1], [x2, y2]], color, 2.4);
+    el('path', { d: 'M' + at(-9, -10) + 'L' + at(9, 0) + 'L' + at(-9, 10) + 'Z', style: 'fill:var(' + color + ')' }, g);
+    el('path', { d: 'M' + at(9, -10) + 'L' + at(9, 10), style: 'stroke:var(' + color + ')', 'stroke-width': 3 }, g);
+  }
+
+  /* ---------- p-n junction and diode ---------- */
+  let dlMat = 'si', dlPhase = 0;
+  const dlv = $('#dlSvg');
+  const dlRead = () => { const m = S.MATERIALS[dlMat], E = +$('#dlE').value, R = +$('#dlR').value; return { m, E, R, q: S.diodeCircuit(E, R, m.is, 300) }; };
+  function dlDraw() {
+    const { m, E, q } = dlRead(), on = q.i > 5e-5;
+    const X0 = 40, X1 = 380, MID = 210, Y0 = 18, H = 96;
+    const w = Math.max(3, 24 * S.depletion(q.v, m.vk + 0.1)); // half-width on screen; the barrier is taken a little above the knee
+    dlv.textContent = '';
+    el('rect', { x: X0, y: Y0, width: MID - X0, height: H, rx: 8, style: 'fill:var(--rose)' }, dlv);
+    el('rect', { x: MID, y: Y0, width: X1 - MID, height: H, rx: 8, style: 'fill:var(--sky)' }, dlv);
+    el('rect', { x: MID - w, y: Y0, width: 2 * w, height: H, style: 'fill:var(--butter)' }, dlv);
+    el('line', { x1: MID, y1: Y0, x2: MID, y2: Y0 + H, style: 'stroke:var(--muted)', 'stroke-dasharray': '4 3' }, dlv);
+    for (let r = 0; r < 4; r++) for (let x = 9; x < w; x += 14) {
+      text(dlv, MID - x - 4, Y0 + 24 + r * 21, '−', '--b'); text(dlv, MID + x - 4, Y0 + 24 + r * 21, '+', '--a');
+    }
+    const span = on ? MID - X0 + 26 : MID - X0 - w - 14;
+    for (let r = 0; r < 4; r++) for (let k = 0; k < 6; k++) {
+      const s = (k / 6 * span + r * 11 + (on ? dlPhase * 60 : 3 * Math.sin(dlPhase * 4 + k + r))) % span, d = 9 + Math.max(0, s), y = Y0 + 16 + r * 22;
+      el('circle', { cx: X0 + d, cy: y, r: 4.6, style: 'fill:var(--paper);stroke:var(--b)', 'stroke-width': 2 }, dlv);
+      el('circle', { cx: X1 - d, cy: y + 6, r: 4.6, style: 'fill:var(--a)' }, dlv);
+    }
+    text(dlv, X0 + 6, Y0 + H + 16, 'p', '--b'); text(dlv, X1 - 14, Y0 + H + 16, 'n', '--a');
+    const wire = on ? '--r' : '--muted', by = 186, y = Y0 + H / 2;
+    line(dlv, [[X0, y], [16, y], [16, by], [120, by]], wire, 2.4);
+    line(dlv, [[X1, y], [404, y], [404, by], [330, by]], wire, 2.4);
+    line(dlv, [[140, by], [260, by]], wire, 2.4); zigzag(dlv, 260, by, 70, wire);
+    const flip = E < 0; // long plate is the + side
+    el('line', { x1: flip ? 140 : 120, y1: by - 16, x2: flip ? 140 : 120, y2: by + 16, style: 'stroke:var(--ink)', 'stroke-width': 2.4 }, dlv);
+    el('line', { x1: flip ? 120 : 140, y1: by - 8, x2: flip ? 120 : 140, y2: by + 8, style: 'stroke:var(--ink)', 'stroke-width': 5 }, dlv);
+    if (E) { text(dlv, 102, by - 8, flip ? '−' : '+', '--ink'); text(dlv, 148, by - 8, flip ? '+' : '−', '--ink'); }
+    text(dlv, 104, by + 31, fmt(Math.abs(E), 1) + ' V', '--ink'); text(dlv, 286, by + 26, 'R', '--ink');
+    if (on) arrow(dlv, 70, by, 34, by, '--r', 'hR');
+  }
+  function dlUpdate() {
+    const { m, E, R, q } = dlRead(), mA = q.i * 1e3, top = 6.5 / R * 1e3;
+    dlDraw();
+    plot($('#dlPlot'), { x: [-6, 1.5], y: [-0.1 * top, top], xl: 'V (V)', yl: 'I (mA)',
+      series: [{ f: v => { const i = S.diodeCurrent(v, m.is, 300) * 1e3; return i > 1.05 * top ? NaN : i; }, n: 3000, color: '--a', width: 2.6 }, { f: v => (E - v) / R * 1e3, color: '--c', width: 1.4, dash: '5 4' }],
+      dots: [{ x: q.v, y: mA, color: '--b', r: 5.5 }] });
+    const rev = -q.i * 1e6;
+    const cur = q.i > 5e-5 ? fmt(mA) + ' mA' : q.i > 1e-9 ? fmt(q.i * 1e6) + ' µA' : rev > 0.001 ? '−' + fmt(rev) + ' µA' : '≈ 0';
+    readout($('#dlOut'), [['ঝোঁক', E > 0 ? 'সম্মুখী' : E < 0 ? 'বিমুখী' : 'নেই'], ['ডায়োডের ভোল্টেজ V', fmt(q.v) + ' V'], ['রোধকের ভোল্টেজ', fmt(q.vr) + ' V'], ['প্রবাহ I', cur], ['ডিপ্লেশন স্তর', E > 0 ? 'সরু' : E < 0 ? 'চওড়া' : 'স্বাভাবিক']]);
+    const k = S.kneeCurrent(E, R, m.vk) * 1e3;
+    work($('#dlWork'), E > 0 ? [['বেগুনি ভাঙা রেখা (ব্যাটারি ও রোধক) আর নীল রেখা (ডায়োড) যেখানে কাটে, সেটাই কার্যবিন্দু', 'V = ' + fmt(q.v, 3) + ' V, I = (' + fmt(E) + ' − ' + fmt(q.v, 3) + ') / ' + R + ' = ' + cur],
+      ['সরল মডেলে V = ' + m.vk + ' V ধরলে', E > m.vk ? 'I = (' + fmt(E) + ' − ' + m.vk + ') / ' + R + ' = ' + fmt(k) + ' mA' : 'E নি-ভোল্টেজের কম, তাই I = 0']]
+      : E < 0 ? [['ডায়োড বিমুখী, প্রবাহ শুধু সংখ্যালঘু বাহকের', dlMat === 'ge' ? 'I ≈ −Iₛ = −0.1 µA' : 'I ≈ −Iₛ = −2×10⁻¹⁴ A, প্রায় শূন্য'], ['তাই প্রায় পুরো ভোল্টেজ ডায়োডের ওপর পড়ে', 'V ≈ ' + fmt(q.v) + ' V']]
+      : [['ব্যাপন ও আয়নের ক্ষেত্র একে অন্যকে সমান করে রাখে', 'মোট প্রবাহ = 0']]);
+  }
+  bindRange('dlE', ' V', dlUpdate).upd(); bindRange('dlR', ' Ω', dlUpdate).upd();
+  pick('#dlMat', d => { dlMat = d.m; dlUpdate(); });
+  $$('#dlSet .b').forEach(b => b.addEventListener('click', () => setRange('#dlE', b.dataset.e)));
+  player('#dlGo', 'বাহক চালাও', loop(dt => { dlPhase += dt; dlDraw(); }));
+
+  /* ---------- energy bands ---------- */
+  let bdMat = 'si', bdDop = 'i';
+  const bdv = $('#bdSvg'), ND = 1e22;
+  function bdUpdate() {
+    const metal = bdMat === 'metal', m = S.MATERIALS[bdMat], canDope = bdMat === 'si' || bdMat === 'ge', tIn = $('#bdT');
+    if (!canDope) bdDop = 'i';
+    $$('#bdDop .b').forEach(b => { b.classList.toggle('on', b.dataset.d === bdDop); b.disabled = !canDope; b.style.opacity = canDope ? '' : 0.45; });
+    // below about 100 K dopant electrons stay bound, which this model leaves out
+    const min = bdDop === 'i' ? 0 : 100;
+    if (+tIn.min !== min) { tIn.min = min; $('#bdTo').textContent = tIn.value + ' K'; }
+    const T = +tIn.value, eg = metal ? 0 : m.eg;
+    bdv.textContent = '';
+    const VB = 220, PX = 30, cb = metal ? VB + 22 : VB - eg * PX, L = 60, Rr = 330;
+    el('rect', { x: L, y: VB, width: Rr - L, height: 70, style: 'fill:var(--rose)' }, bdv);
+    el('rect', { x: L, y: cb - 50, width: Rr - L, height: 50, style: 'fill:var(--sky)', opacity: metal ? 0.75 : 1 }, bdv);
+    line(bdv, [[L, VB], [Rr, VB]], '--b', 2); line(bdv, [[L, cb], [Rr, cb]], '--a', 2);
+    line(bdv, [[34, 296], [34, 14]], '--muted', 1.6, { 'marker-end': 'url(#hK)' }); el('text', { x: 6, y: 12, class: 'tick', text: 'শক্তি' }, bdv);
+    el('text', { x: 338, y: 262, class: 'tick', text: 'যোজন ব্যান্ড' }, bdv); el('text', { x: 338, y: metal ? 200 : cb - 24, class: 'tick', text: 'পরিবহন' }, bdv);
+    if (!metal) { arrow(bdv, 345, VB - 2, 345, cb + 2, '--c', 'hC'); text(bdv, 361, (VB + cb) / 2 + 5, eg + ' eV', '--c'); }
+    const ni = metal ? null : S.intrinsic(bdMat, T);
+    const q = metal ? null : S.carriers(ni, bdDop === 'n' ? ND : 0, bdDop === 'p' ? ND : 0);
+    const dots = x => (x < 1 ? 0 : Math.max(0, Math.min(22, Math.round((Math.log10(x) - 9) * 1.55)))); // log scale
+    const ne = metal ? 24 : dots(q.n), nh = metal ? 0 : dots(q.p);
+    const put = (n, y, f) => { for (let i = 0; i < n; i++) { const row = i % 2, c = Math.floor(i / 2); f(L + 14 + c * 22 + row * 10, y + row * 18); } };
+    put(24, VB + 40, (x, y) => el('circle', { cx: x, cy: y, r: 4, style: 'fill:var(--a)', opacity: 0.55 }, bdv));
+    put(nh, VB + 10, (x, y) => el('circle', { cx: x, cy: y, r: 4.6, style: 'fill:var(--paper);stroke:var(--b)', 'stroke-width': 2 }, bdv));
+    put(ne, cb - 32, (x, y) => el('circle', { cx: x, cy: y, r: 4.6, style: 'fill:var(--a)' }, bdv));
+    if (bdDop !== 'i') {
+      const y = bdDop === 'n' ? cb + 6 : VB - 6, col = bdDop === 'n' ? '--a' : '--b';
+      line(bdv, [[L, y], [Rr, y]], col, 1.6, { 'stroke-dasharray': '10 7' });
+      el('text', { x: L + 6, y: bdDop === 'n' ? y + 13 : y - 6, class: 'tick', text: bdDop === 'n' ? 'দাতা স্তর' : 'গ্রহীতা স্তর' }, bdv);
+    }
+    if (metal) {
+      readout($('#bdOut'), [['ব্যবধান', '0 (ব্যান্ড মিশে আছে)'], ['মুক্ত ইলেকট্রন', '≈ 8.5×10²⁸ /m³ (তামা)'], ['গরম করলে রোধ', 'বাড়ে']]);
+      work($('#bdWork'), [['ব্যান্ড দুটি একে অন্যের ওপর পড়ে, তাই ইলেকট্রনকে ব্যবধান পেরোতে হয় না', ''], ['মুক্ত ইলেকট্রনের সংখ্যা তাপমাত্রায় প্রায় বদলায় না', '']]);
+      return;
+    }
+    const show = x => (x < 1 ? '≈ 0' : sci(x) + ' /m³');
+    readout($('#bdOut'), [['ব্যবধান', eg + ' eV'], ['ইলেকট্রন n', show(q.n)], ['হোল p', show(q.p)], ['অবস্থা', q.n + q.p < 1e10 ? 'প্রায় অন্তরক' : bdDop === 'i' ? 'n = p' : 'সংখ্যাগুরু: ' + (q.n > 1.01 * q.p ? 'ইলেকট্রন' : q.p > 1.01 * q.n ? 'হোল' : 'প্রায় সমান')]]);
+    work($('#bdWork'), T === 0 ? [['0 K-এ কোনো বন্ধন ভাঙে না, পরিবহন ব্যান্ড একেবারে ফাঁকা', 'nᵢ = 0']] : [
+      ['তাপশক্তি kT ব্যবধানের তুলনায় খুব ছোট, তাই অল্প ইলেকট্রনই লাফ দিতে পারে', 'kT = ' + fmt(S.thermalVoltage(T), 4) + ' eV, E<sub>g</sub> / 2kT = ' + fmt(eg / 2 / S.thermalVoltage(T), 1)],
+      ['বিশুদ্ধ অবস্থায় প্রতি ঘনমিটারে', 'nᵢ = ' + show(ni)]].concat(bdDop === 'i' ? [] : [['প্রতি m³-এ 10²²টি ' + (bdDop === 'n' ? 'দাতা' : 'গ্রহীতা') + ' মেশানো হয়েছে; সংখ্যালঘু বাহক', 'nᵢ² / ' + (bdDop === 'n' ? 'n' : 'p') + ' = ' + show(Math.min(q.n, q.p))]]));
+  }
+  bindRange('bdT', ' K', bdUpdate).upd();
+  pick('#bdMat', d => { bdMat = d.m; bdUpdate(); });
+  pick('#bdDop', d => { bdDop = d.d; bdUpdate(); });
+
+  /* ---------- rectifier ---------- */
+  let rcFull = false, rcSi = false, rcT = 5;
+  const rv = $('#rcSvg'), F = 50, RL = 1000;
+  function rcUpdate() {
+    const vm = +$('#rcV').value, c = +$('#rcC').value * 1e-6, t = +$('#rcT').value, drop = rcSi ? (rcFull ? 1.4 : 0.7) : 0;
+    const w = S.rectifierWave({ vm, f: F, rl: RL, c, full: rcFull, drop, cycles: 2, n: 400 });
+    const i = Math.min(800, Math.round(t / 40 * 800)), v = w.vin[i], vo = w.vout[i];
+    const raw = S.rectified(v, rcFull, drop), on = raw > 0 && raw >= vo - 1e-9; // a diode conducts only while it is feeding the load
+    const up = on && v > 0, dn = on && v < 0;
+    rv.textContent = '';
+    const col = b => (b ? '--r' : '--muted');
+    const source = () => { el('circle', { cx: 40, cy: 98, r: 20, style: 'fill:var(--paper);stroke:var(--ink)', 'stroke-width': 2 }, rv); el('path', { d: 'M28,98q6,-14 12,0t12,0', fill: 'none', style: 'stroke:var(--ink)', 'stroke-width': 2 }, rv); if (Math.abs(v) > 1e-9) { text(rv, 14, 74, v > 0 ? '+' : '−', '--b'); text(rv, 14, 134, v > 0 ? '−' : '+', '--b'); } };
+    const load = (x, y0, y1, active) => { line(rv, [[x, y0], [x, 74]], col(active), 2.4); el('rect', { x: x - 11, y: 74, width: 22, height: 50, style: 'fill:var(--butter);stroke:var(--ink)', 'stroke-width': 1.8 }, rv); line(rv, [[x, 124], [x, y1]], col(active), 2.4); text(rv, x + 16, 103, 'R_L', '--ink'); if (vo > 0.05) { text(rv, x + 16, 82, '+', '--b'); text(rv, x + 16, 124, '−', '--b'); } };
+    const cap = (x, y0, y1) => { if (!c) return; line(rv, [[x, y0], [x, 93]], '--c', 2); line(rv, [[x - 13, 93], [x + 13, 93]], '--c', 3); line(rv, [[x - 13, 102], [x + 13, 102]], '--c', 3); line(rv, [[x, 102], [x, y1]], '--c', 2); text(rv, x + 7, 86, 'C', '--c'); };
+    const flow = vo > 0.01;
+    if (!rcFull) {
+      line(rv, [[40, 78], [40, 28], [150, 28]], col(up), 2.4); diode(rv, 150, 28, 220, 28, col(up)); line(rv, [[220, 28], [285, 28]], col(up), 2.4);
+      line(rv, [[285, 28], [350, 28]], col(flow), 2.4); line(rv, [[350, 176], [285, 176]], col(flow), 2.4); line(rv, [[285, 176], [40, 176], [40, 118]], col(up), 2.4);
+      text(rv, 178, 58, 'D', '--ink'); cap(285, 28, 176); load(350, 28, 176, flow); source();
+    } else {
+      const Tp = [190, 24], Bt = [190, 172], Lf = [120, 98], Rt = [260, 98];
+      line(rv, [[40, 78], [40, 10], [190, 10], Tp], col(on), 2.4); line(rv, [[40, 118], [40, 186], [190, 186], Bt], col(on), 2.4);
+      diode(rv, ...Tp, ...Rt, col(up)); diode(rv, ...Lf, ...Bt, col(up)); diode(rv, ...Bt, ...Rt, col(dn)); diode(rv, ...Lf, ...Tp, col(dn));
+      line(rv, [Rt, [300, 98], [300, 28]], col(on), 2.4); line(rv, [[300, 28], [355, 28]], col(flow), 2.4);
+      line(rv, [Lf, [90, 98], [90, 178]], col(on), 2.4); el('path', { d: 'M90,178a8,8 0 0 1 0,16', fill: 'none', style: 'stroke:var(' + col(on) + ')', 'stroke-width': 2.4 }, rv); line(rv, [[90, 194], [90, 206], [300, 206]], col(on), 2.4); line(rv, [[300, 206], [355, 206]], col(flow), 2.4);
+      text(rv, 236, 52, 'D₁', '--ink'); text(rv, 118, 150, 'D₂', '--ink'); text(rv, 236, 152, 'D₃', '--ink'); text(rv, 118, 52, 'D₄', '--ink');
+      if (c) { cap(322, 28, 206); } load(355, 28, 206, flow); source();
+    }
+    const pts = a => a.map((y, k) => [w.t[k] * 1e3, y]), top = vm * 1.15;
+    plot($('#rcPlot'), { x: [0, 40], y: [-top, top], xl: 't (ms)', yl: 'V', series: [{ pts: pts(w.vin), color: '--muted', width: 1.6, dash: '5 4' }, { pts: pts(w.vout), color: '--a', width: 2.8 }, { pts: [[0, w.dc], [40, w.dc]], color: '--c', width: 1.4, dash: '2 4' }], dots: [{ x: t, y: v, color: '--muted' }, { x: t, y: vo, color: '--b', r: 5.5 }] });
+    readout($('#rcOut'), [['এখন চালু', !on ? (c && flow ? 'ধারক, ডায়োড বন্ধ' : 'কোনোটি নয়') : !rcFull ? 'D' : up ? 'D₁ ও D₂' : 'D₃ ও D₄'], ['এই মুহূর্তে আউটপুট', fmt(vo) + ' V'], ['গড় DC (বেগুনি)', fmt(w.dc) + ' V'], ['ওঠানামা', fmt(w.ripple) + ' V'], ['আউটপুটের কম্পাঙ্ক', S.rippleFrequency(F, rcFull) + ' Hz']]);
+    const ideal = S.dcAverage(vm, rcFull);
+    work($('#rcWork'), [['আদর্শ ডায়োড, ধারক ছাড়া', 'V<sub>dc</sub> = ' + (rcFull ? '2 × ' : '') + fmt(vm) + ' / π = ' + fmt(ideal) + ' V'],
+      drop ? ['প্রবাহের পথে ' + (rcFull ? 'দুটি ডায়োডে 1.4 V' : 'একটি ডায়োডে 0.7 V') + ' কমে যায়', 'সর্বোচ্চ আউটপুট = ' + fmt(vm) + ' − ' + drop + ' = ' + fmt(Math.max(0, vm - drop)) + ' V'] : ['আউটপুট কখনো ঋণাত্মক হয় না', 'সর্বোচ্চ আউটপুট = Vₘ = ' + fmt(vm) + ' V'],
+      c ? ['ধারক শীর্ষে চার্জ হয়, তারপর ভার রোধ (1 kΩ) দিয়ে ধীরে ক্ষরিত হয়', 'RC = ' + fmt(RL * c * 1e3, 0) + ' ms, গড় DC = ' + fmt(w.dc) + ' V'] : ['ধারক যোগ করলে ফাঁকগুলো ভরে যায়', 'C বাড়িয়ে দেখো']]);
+  }
+  bindRange('rcV', ' V', rcUpdate).upd(); bindRange('rcC', ' µF', rcUpdate).upd(); bindRange('rcT', ' ms', rcUpdate).upd();
+  pick('#rcMode', d => { rcFull = d.f === '1'; rcUpdate(); });
+  $('#rcD').addEventListener('click', e => { rcSi = !rcSi; e.currentTarget.classList.toggle('on', rcSi); e.currentTarget.setAttribute('aria-pressed', rcSi); rcUpdate(); });
+  player('#rcGo', 'সময় চালাও', loop(dt => { rcT = (Math.abs(rcT - $('#rcT').value) > 1 ? +$('#rcT').value : rcT) + dt * 6; if (rcT > 40) { rcT = 0; } setRange('#rcT', rcT); }));
+
+  /* ---------- transistor structure ---------- */
+  (function () {
+    const g = $('#tfSvg'), Y = 40, H = 110;
+    [[40, 170, '--sky', 'নিঃসারক (n)', 90], [210, 46, '--rose', 'পীঠ (p)', 206], [256, 330, '--sky', 'সংগ্রাহক (n)', 390]].forEach(q => {
+      el('rect', { x: q[0], y: Y, width: q[1], height: H, style: 'fill:var(' + q[2] + ');stroke:var(--rule)' }, g);
+      el('text', { x: q[4], y: Y - 12, style: 'fill:var(--ink);font:600 17px var(--body)', text: q[3] }, g);
+    });
+    for (let i = 0; i < 5; i++) for (let k = 0; k < 5; k++) el('circle', { cx: 62 + k * 30, cy: Y + 14 + i * 20, r: 5, style: 'fill:var(--a)' }, g);
+    for (let i = 0; i < 4; i++) { const y = Y + 24 + i * 20; arrow(g, 200, y, 330, y, '--a', 'hA', { 'stroke-width': 3 }); }
+    for (let i = 0; i < 3; i++) for (let k = 0; k < 5; k++) el('circle', { cx: 360 + k * 45, cy: Y + 24 + i * 30, r: 5, style: 'fill:var(--a)' }, g);
+    el('circle', { cx: 233, cy: Y + 14, r: 5.5, style: 'fill:var(--paper);stroke:var(--b)', 'stroke-width': 2 }, g);
+    arrow(g, 233, Y + H, 233, 196, '--b', 'hB', { 'stroke-width': 2 });
+    const cap = (x, y, s, c) => el('text', { x, y, style: 'fill:var(' + c + ');font:600 16px var(--body)', text: s }, g);
+    cap(40, 190, '100টি ইলেকট্রন ঢোকে', '--a'); cap(176, 218, 'প্রায় 1টি পীঠে', '--b'); cap(400, 190, 'প্রায় 99টি সংগ্রাহকে', '--a');
+  })();
+
+  /* ---------- transistor: bias, load line, amplifier ---------- */
+  const VCC = 12, VS = 0.2, tv = $('#trSvg');
+  const REG = { cutoff: 'বন্ধ (cut-off)', active: 'সক্রিয়', saturation: 'সম্পৃক্ত' };
+  function trUpdate() {
+    const ib = +$('#trI').value, beta = +$('#trB').value, rk = +$('#trR').value, amp = +$('#trA').value;
+    const at = u => S.commonEmitter(u * 1e-6, beta, VCC, rk * 1e3, VS), q = at(ib), ic = q.ic * 1e3, full = VCC / rk;
+    // circuit
+    tv.textContent = '';
+    const c = q.ic > 0 ? '--r' : '--muted', wd = 2 + 4 * ic / full, b = ib ? '--b' : '--muted';
+    line(tv, [[60, 14], [230, 14], [230, 28]], c, wd); text(tv, 14, 18, '+12 V', '--ink');
+    const glow = q.ic / q.max;
+    el('circle', { cx: 230, cy: 50, r: 22 + 14 * glow, style: 'fill:var(--hl)', opacity: 0.55 * glow }, tv);
+    el('circle', { cx: 230, cy: 50, r: 21, style: 'fill:var(--paper);stroke:var(--ink)', 'stroke-width': 2 }, tv);
+    el('circle', { cx: 230, cy: 50, r: 20, style: 'fill:var(--hl)', opacity: glow }, tv);
+    line(tv, [[215, 35], [245, 65]], '--ink', 1.8); line(tv, [[245, 35], [215, 65]], '--ink', 1.8);
+    text(tv, 270, 55, 'R_C = ' + fmt(rk) + ' kΩ', '--ink');
+    line(tv, [[230, 72], [230, 98], [200, 118]], c, wd);
+    line(tv, [[200, 138], [230, 158], [230, 200]], c, wd);
+    el('circle', { cx: 212, cy: 128, r: 36, fill: 'none', style: 'stroke:var(--muted)', 'stroke-width': 1.6 }, tv);
+    line(tv, [[200, 106], [200, 150]], '--ink', 5);
+    line(tv, [[80, 128], [198, 128]], b, 1.4 + ib / 60);
+    arrow(tv, 206, 142, 226, 155, '--ink', 'hK', { 'stroke-width': 1.4 });
+    line(tv, [[210, 200], [250, 200]], '--ink', 2.4); line(tv, [[217, 206], [243, 206]], '--ink', 2.4); line(tv, [[224, 212], [236, 212]], '--ink', 2.4);
+    if (ib) arrow(tv, 90, 128, 140, 128, '--b', 'hB');
+    text(tv, 62, 116, 'I_B = ' + ib + ' µA', '--b'); text(tv, 262, 98, 'I_C = ' + fmt(ic) + ' mA', '--r'); text(tv, 262, 134, 'V_CE = ' + fmt(q.vce) + ' V', '--a'); text(tv, 262, 172, 'I_E = ' + fmt(q.ie * 1e3) + ' mA', '--ink');
+    // characteristics and load line
+    const curves = [20, 40, 60, 80, 100].map(u => { const y = beta * u / 1e3; return { pts: [[0, 0], [VS, y], [VCC, y]], color: '--muted', width: 1.2 }; }).filter(s => s.pts[1][1] <= full * 1.1);
+    plot($('#trPlot'), { x: [0, 12.5], y: [0, full * 1.12], xl: 'VCE (V)', yl: 'IC (mA)', series: curves.concat([{ pts: [[0, 0], [VS, Math.min(beta * ib / 1e3, full * 1.12)], [VCC, Math.min(beta * ib / 1e3, full * 1.12)]], color: '--a', width: 2.4 }, { pts: [[0, full], [VCC, 0]], color: '--c', width: 2, dash: '6 4' }]), dots: [{ x: q.vce, y: ic, color: '--b', r: 6, label: 'Q' }] });
+    // signal: base current swings by ±amp and the output follows, upside down
+    const inn = [], out = []; let lo = false, hi = false;
+    for (let k = 0; k <= 400; k++) {
+      const u = ib + amp * Math.sin(k / 400 * 4 * Math.PI), r = at(Math.max(0, u));
+      if (amp && u <= 0) hi = true; if (amp && r.region === 'saturation') lo = true;
+      inn.push([k / 200, u / 140 * 12]); out.push([k / 200, r.vce]);
+    }
+    plot($('#trWave'), { x: [0, 2], y: [-3, 13], xl: 'চক্র', yl: 'VCE (V)', series: [{ pts: inn, color: '--b', width: 1.6, dash: '5 4' }, { pts: out, color: '--a', width: 2.6 }] });
+    text($('#trWave'), 270, 22, 'ভাঙা রেখা: ইনপুট', '--b', { style: 'fill:var(--b);font:500 12px var(--body)' });
+    readout($('#trOut'), [['অবস্থা', REG[q.region]], ['I<sub>C</sub>', fmt(ic) + ' mA'], ['V<sub>CE</sub>', fmt(q.vce) + ' V'], ['α', fmt(S.alphaFromBeta(beta), 4)], ['আউটপুট সংকেত', !amp ? 'নেই' : out.every(o => o[1] === out[0][1]) ? 'হারিয়ে গেছে' : lo && hi ? 'দুই দিকেই কাটা' : lo ? 'তলা কাটা' : hi ? 'মাথা কাটা' : 'অবিকৃত, উল্টো দশা']]);
+    work($('#trWork'), [['পীঠ প্রবাহ যতটুকু চায়', 'βI<sub>B</sub> = ' + beta + ' × ' + ib + ' µA = ' + fmt(beta * ib / 1e3) + ' mA'], ['বর্তনী সর্বোচ্চ যতটুকু দিতে পারে', '(12 − 0.2) / ' + fmt(rk) + ' kΩ = ' + fmt(q.max * 1e3) + ' mA'],
+      [q.region === 'saturation' ? 'চাওয়া প্রবাহ সর্বোচ্চের সমান বা বেশি, তাই সম্পৃক্ত' : q.region === 'cutoff' ? 'পীঠ প্রবাহ নেই, তাই ট্রানজিস্টর বন্ধ' : 'চাওয়া প্রবাহ সর্বোচ্চের কম, তাই সক্রিয়', 'I<sub>C</sub> = ' + fmt(ic) + ' mA, V<sub>CE</sub> = 12 − ' + fmt(ic) + ' × ' + fmt(rk) + ' = ' + fmt(q.vce) + ' V']]);
+  }
+  bindRange('trI', ' µA', trUpdate).upd(); bindRange('trB', '', trUpdate).upd(); bindRange('trR', ' kΩ', trUpdate).upd(); bindRange('trA', ' µA', trUpdate).upd();
+  $$('#trSet .b').forEach(b => b.addEventListener('click', () => setRange('#trI', b.dataset.i)));
+
+  /* ---------- number systems ---------- */
+  const nv = $('#nbSvg');
+  function nbUpdate() {
+    const n = +$('#nbN').value;
+    nv.textContent = '';
+    for (let i = 7; i >= 0; i--) {
+      const x = 14 + (7 - i) * 50, on = (n >> i) & 1;
+      const g = el('g', { class: 'handle', role: 'switch', tabindex: 0, 'aria-checked': on ? 'true' : 'false', 'aria-label': 'স্থানীয় মান ' + (1 << i), style: 'cursor:pointer' }, nv);
+      el('rect', { x, y: 44, width: 42, height: 62, rx: 12, style: 'fill:var(' + (on ? '--hl' : '--sheet') + ');stroke:var(--grid-strong)', 'stroke-width': 2 }, g);
+      el('text', { x: x + 21, y: 85, 'text-anchor': 'middle', style: 'fill:var(' + (on ? '--hl-ink' : '--muted') + ');font:700 26px var(--mono)', text: on }, g);
+      el('text', { x: x + 21, y: 34, 'text-anchor': 'middle', class: 'tick', style: 'font-size:14px', text: 1 << i }, nv);
+      if (on) el('text', { x: x + 21, y: 126, 'text-anchor': 'middle', class: 'lbl', style: 'fill:var(--a)', text: '+' + (1 << i) }, nv);
+      const flip = () => { setRange('#nbN', n ^ (1 << i)); const again = nv.querySelectorAll('g')[7 - i]; if (again) again.focus(); };
+      g.addEventListener('click', flip);
+      g.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
+    }
+    el('text', { x: 210, y: 168, 'text-anchor': 'middle', style: 'fill:var(--ink);font:700 28px var(--mono)', text: '= ' + n }, nv);
+    readout($('#nbOut'), [['বাইনারি', S.toBase(n, 2)], ['অক্টাল', S.toBase(n, 8)], ['হেক্সাডেসিমাল', S.toBase(n, 16)]]);
+    work($('#nbWork'), S.divisionSteps(n, 2).map(r => ['', r[0] + ' ÷ 2 = ' + r[1] + ', ভাগশেষ ' + r[2]]).concat([['ভাগশেষগুলো নিচ থেকে ওপরে পড়ো', S.toBase(n, 2)]]));
+  }
+  bindRange('nbN', '', nbUpdate).upd();
+  const nbStep = d => setRange('#nbN', Math.min(255, Math.max(0, +$('#nbN').value + d)));
+  $('#nbDn').addEventListener('click', () => nbStep(-1)); $('#nbUp').addEventListener('click', () => nbStep(1));
+  $('#nbInv').addEventListener('click', () => setRange('#nbN', 255 - $('#nbN').value));
+
+  /* ---------- logic gates ---------- */
+  let lgG = 'AND', lgA = 0, lgB = 0;
+  const lv = $('#lgSvg');
+  const EXPR = { AND: 'A·B', OR: 'A + B', NOT: 'NOT A', NAND: 'NOT (A·B)', NOR: 'NOT (A + B)', XOR: 'A ⊕ B', XNOR: 'NOT (A ⊕ B)' };
+  const HOW = {
+    NAND: ['একটি NAND গেটই যথেষ্ট', 'Y = NAND(A, B)'], NOT: ['দুটি ইনপুটেই A দাও', 'Y = NAND(A, A)'], AND: ['NAND-এর পরে আরেকটি NAND দিয়ে উল্টে দাও', 'M = NAND(A, B); Y = NAND(M, M)'],
+    OR: ['আগে দুটি ইনপুট উল্টে নাও (ডি মরগ্যান)', 'Y = NAND(NAND(A, A), NAND(B, B))'], NOR: ['OR বানিয়ে আরেকবার উল্টে দাও', 'M = NAND(NAND(A, A), NAND(B, B)); Y = NAND(M, M)'],
+    XOR: ['প্রথম গেটের আউটপুট M দুই জায়গায় লাগে', 'M = NAND(A, B); Y = NAND(NAND(A, M), NAND(B, M))'], XNOR: ['XOR বানিয়ে উল্টে দাও', 'X = XOR(A, B); Y = NAND(X, X)']
+  };
+  function lgUpdate() {
+    const one = lgG === 'NOT', y = S.gate(lgG, lgA, one ? undefined : lgB), w = b => (b ? '--r' : '--muted');
+    lv.textContent = '';
+    const or = /OR/.test(lgG), neg = /^N|XN/.test(lgG), x = /^X/.test(lgG);
+    const ay = one ? 95 : 70, inX = or ? 158 : 150;
+    line(lv, [[62, ay], [inX, ay]], w(lgA), 3.4); if (!one) line(lv, [[62, 120], [inX, 120]], w(lgB), 3.4);
+    line(lv, [[neg ? 262 : 250, 95], [330, 95]], w(y), 3.4);
+    const body = { style: 'fill:var(--sky);stroke:var(--ink)', 'stroke-width': 2.6, 'stroke-linejoin': 'round' };
+    el('path', Object.assign({ d: one ? 'M150,50L250,95L150,140Z' : or ? 'M145,45Q220,45 250,95Q220,145 145,145Q172,95 145,45Z' : 'M150,45H200A50,50 0 0 1 200,145H150Z' }, body), lv);
+    if (x) el('path', { d: 'M132,45Q159,95 132,145', fill: 'none', style: 'stroke:var(--ink)', 'stroke-width': 2.6 }, lv);
+    if (neg) el('circle', { cx: 257, cy: 95, r: 7, style: 'fill:var(--paper);stroke:var(--ink)', 'stroke-width': 2.4 }, lv);
+    el('text', { x: one ? 160 : 176, y: 101, style: 'fill:var(--ink);font:700 ' + (one ? 15 : 17) + 'px var(--mono)', text: lgG }, lv);
+    const sw = (name, v, cy, flip) => { const g = el('g', { style: 'cursor:pointer' }, lv); el('circle', { cx: 42, cy, r: 20, style: 'fill:var(' + (v ? '--hl' : '--sheet') + ');stroke:var(--ink)', 'stroke-width': 2 }, g); el('text', { x: 42, y: cy + 7, 'text-anchor': 'middle', style: 'fill:var(' + (v ? '--hl-ink' : '--ink') + ');font:700 18px var(--mono)', text: v }, g); text(lv, 8, cy + 5, name, '--ink'); g.addEventListener('click', flip); };
+    sw('A', lgA, ay, () => { lgA ^= 1; lgUpdate(); }); if (!one) sw('B', lgB, 122, () => { lgB ^= 1; lgUpdate(); });
+    if (y) el('circle', { cx: 356, cy: 95, r: 38, style: 'fill:var(--hl)', opacity: 0.4 }, lv);
+    el('circle', { cx: 356, cy: 95, r: 25, style: 'fill:var(' + (y ? '--hl' : '--sheet') + ');stroke:var(--ink)', 'stroke-width': 2 }, lv);
+    el('text', { x: 356, y: 102, 'text-anchor': 'middle', style: 'fill:var(' + (y ? '--hl-ink' : '--ink') + ');font:700 20px var(--mono)', text: y }, lv); text(lv, 351, 152, 'Y', '--ink');
+    const btn = (id, n, v) => { const b = $(id); b.textContent = n + ' = ' + v; b.classList.toggle('on', !!v); b.setAttribute('aria-pressed', !!v); };
+    btn('#lgA', 'A', lgA); btn('#lgB', 'B', lgB); $('#lgB').hidden = one;
+    const rows = one ? [[0], [1]] : [[0, 0], [0, 1], [1, 0], [1, 1]];
+    $('#lgT').innerHTML = '<tr><th>A</th>' + (one ? '' : '<th>B</th>') + '<th>Y</th></tr>' + rows.map(r => '<tr' + (r[0] === lgA && (one || r[1] === lgB) ? ' style="background:var(--hl);color:var(--hl-ink);font-weight:700"' : '') + '>' + r.concat(S.gate(lgG, r[0], r[1])).map(v => '<td>' + v + '</td>').join('') + '</tr>').join('');
+    readout($('#lgOut'), [['Y', EXPR[lgG] + ' = ' + y]]);
+    const nn = S.viaNand(lgG, lgA, lgB);
+    work($('#lgWork'), [HOW[lgG], ['গেট লাগে ' + nn.used + 'টি, আর এই ইনপুটে ফল একই', 'Y = ' + nn.y]]);
+  }
+  pick('#lgPick', d => { lgG = d.g; lgUpdate(); });
+  $('#lgA').addEventListener('click', () => { lgA ^= 1; lgUpdate(); });
+  $('#lgB').addEventListener('click', () => { lgB ^= 1; lgUpdate(); });
+  lgUpdate();
+
+  /* ---------- sort game ---------- */
+  Scholar.sortGame($('#sg'), $('#sgScore'), [
+    ['AC থেকে DC বানানো', 'd', 'একমুখী দরজার মতো ডায়োড শুধু এক দিকের প্রবাহ যেতে দেয়: রেকটিফায়ার।'],
+    ['মাইক্রোফোনের দুর্বল সংকেত বড় করা', 't', 'ছোট পীঠ প্রবাহ বড় সংগ্রাহক প্রবাহ নিয়ন্ত্রণ করে: বিবর্ধক।'],
+    ['ব্যাংকের লকার: দুটি চাবিই ঘোরালে খুলবে', 'g', 'সব ইনপুট 1 হলে তবেই আউটপুট 1: AND গেট।'],
+    ['উৎস ওঠানামা করলেও 5.6 V ধরে রাখা', 'd', 'বিমুখী ঝোঁকের জেনার ডায়োড ভোল্টেজ স্থির রাখে।'],
+    ['যেকোনো দরজা খুললেই গাড়ির বাতি জ্বলবে', 'g', 'একটি ইনপুট 1 হলেই আউটপুট 1: OR গেট।'],
+    ['মাইক্রোকন্ট্রোলারের ছোট প্রবাহ দিয়ে মোটর চালু করা', 't', 'সম্পৃক্ত ও বন্ধ অবস্থার মধ্যে ট্রানজিস্টর সুইচের কাজ করে।']
+  ], [['d', 'ডায়োড'], ['t', 'ট্রানজিস্টর'], ['g', 'লজিক গেট']]);
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  Scholar.mcq([
+    ['0 K তাপমাত্রায় বিশুদ্ধ সেমিকন্ডাক্টর কেমন আচরণ করে?', ['সুপরিবাহীর মতো', 'অন্তরকের মতো', 'অতিপরিবাহীর মতো', 'p-টাইপের মতো'], 1, '0 K-এ কোনো সমযোজী বন্ধন ভাঙে না, পরিবহন ব্যান্ড ফাঁকা থাকে। মুক্ত বাহক নেই, তাই এটি অন্তরকের মতো।'],
+    ['কোনটির নিষিদ্ধ শক্তি ব্যবধান সবচেয়ে বেশি?', ['তামা', 'জার্মেনিয়াম', 'সিলিকন', 'হীরক'], 3, 'তামায় প্রায় 0, Ge 0.7 eV, Si 1.1 eV, হীরক প্রায় 5.5 eV। ব্যবধান বড় বলেই হীরক অন্তরক।'],
+    ['তাপমাত্রা বাড়ালে সেমিকন্ডাক্টরের রোধ কমে কেন?', ['ইলেকট্রনের আধান বাড়ে', 'আয়তন কমে', 'মুক্ত বাহকের সংখ্যা বাড়ে', 'নিষিদ্ধ ব্যবধান অনেক বেড়ে যায়'], 2, 'তাপে বন্ধন ভেঙে ইলেকট্রন-হোল জোড় তৈরি হয়। বাহকের এই বৃদ্ধি বাড়তি সংঘর্ষের প্রভাবকে ছাপিয়ে যায়।'],
+    ['সিলিকনে কোনটি মেশালে p-টাইপ সেমিকন্ডাক্টর হয়?', ['বোরন', 'ফসফরাস', 'আর্সেনিক', 'অ্যান্টিমনি'], 0, 'বোরন ত্রিযোজী। চারটি বন্ধনের একটিতে ইলেকট্রন কম পড়ে, তাই হোল তৈরি হয়। বাকি তিনটি পঞ্চযোজী।'],
+    ['n-টাইপ সেমিকন্ডাক্টরের মোট আধান কেমন?', ['ঋণাত্মক', 'ধনাত্মক', 'শূন্য', 'তাপমাত্রার ওপর নির্ভর করে'], 2, 'প্রতিটি মুক্ত ইলেকট্রনের বিপরীতে একটি ধনাত্মক দাতা আয়ন থাকে। তাই মোট আধান শূন্য।'],
+    [R`একটি নমুনায় \(n_i=2\times10^{16}\) /m³ ও \(n=4\times10^{21}\) /m³। হোলের সংখ্যা ঘনত্ব কত?`, [R`\(5\times10^{4}\) /m³`, R`\(1\times10^{11}\) /m³`, R`\(8\times10^{37}\) /m³`, R`\(2\times10^{5}\) /m³`], 1, R`\(p=\dfrac{n_i^2}{n}=\dfrac{4\times10^{32}}{4\times10^{21}}=1\times10^{11}\) /m³।`],
+    ['ডিপ্লেশন স্তরে কী থাকে?', ['শুধু মুক্ত ইলেকট্রন', 'শুধু হোল', 'স্থির ধনাত্মক ও ঋণাত্মক আয়ন', 'কিছুই না'], 2, 'মুক্ত ইলেকট্রন ও হোল মিলে যাওয়ার পর n পাশে ধনাত্মক দাতা আয়ন আর p পাশে ঋণাত্মক গ্রহীতা আয়ন পড়ে থাকে।'],
+    ['বিমুখী ঝোঁক দিলে ডিপ্লেশন স্তরের কী হয়?', ['চওড়া হয়', 'সরু হয়', 'মিলিয়ে যায়', 'বদলায় না'], 0, 'ব্যাটারি দুই পাশের সংখ্যাগুরু বাহককে জাংশন থেকে দূরে টানে, আরও আয়ন উন্মুক্ত হয়, তাই স্তরটি চওড়া হয়।'],
+    ['একটি সিলিকন ডায়োড (0.7 V) ও 1 kΩ রোধ শ্রেণিতে 9 V-এর সাথে সম্মুখী ঝোঁকে যুক্ত। প্রবাহ কত?', ['9 mA', '9.7 mA', '0.7 mA', '8.3 mA'], 3, R`\(I=\dfrac{E-V_k}{R}=\dfrac{9-0.7}{1000}=8.3\) mA।`],
+    ['ডায়োডের ভোল্টেজ 0.1 V বাড়ালে প্রবাহ 20 mA বাড়ে। গতীয় রোধ কত?', ['0.2 Ω', '5 Ω', '20 Ω', '200 Ω'], 1, R`\(r=\dfrac{\Delta V}{\Delta I}=\dfrac{0.1}{20\times10^{-3}}=5\) Ω।`],
+    ['পূর্ণতরঙ্গ রেকটিফায়ারে ইনপুটের কম্পাঙ্ক 50 Hz হলে আউটপুটের ওঠানামার কম্পাঙ্ক কত?', ['25 Hz', '50 Hz', '100 Hz', '200 Hz'], 2, 'দুই অর্ধচক্রই একই দিকে আসে, তাই প্রতি ইনপুট চক্রে দুটি শীর্ষ: 2 × 50 = 100 Hz।'],
+    ['আদর্শ অর্ধতরঙ্গ রেকটিফায়ারে শীর্ষমান 31.4 V হলে গড় DC ভোল্টেজ প্রায় কত?', ['10 V', '15.7 V', '20 V', '31.4 V'], 0, R`\(V_{dc}=\dfrac{V_m}{\pi}=\dfrac{31.4}{3.14}\approx10\) V। পূর্ণতরঙ্গ হলে 20 V হতো।`],
+    ['ভোল্টেজ স্থির রাখতে জেনার ডায়োড কোন অঞ্চলে কাজ করে?', ['সম্মুখী ঝোঁকে', 'ঝোঁকহীন অবস্থায়', 'নি-ভোল্টেজের নিচে', 'বিমুখী বিনাশ অঞ্চলে'], 3, 'বিনাশ অঞ্চলে জেনারের প্রবাহ অনেক বদলালেও দুই প্রান্তের ভোল্টেজ প্রায় একই থাকে।'],
+    ['ট্রানজিস্টরের কোন অংশ সবচেয়ে পাতলা ও সবচেয়ে কম ডোপিং করা?', ['নিঃসারক', 'পীঠ', 'সংগ্রাহক', 'তিনটিই সমান'], 1, 'পীঠ পাতলা ও কম ডোপিং করা বলে খুব কম বাহক সেখানে পুনর্মিলিত হয়, প্রায় সবাই সংগ্রাহকে যায়।'],
+    ['α = 0.98 হলে β কত?', ['0.49', '98', '49', '50'], 2, R`\(\beta=\dfrac{\alpha}{1-\alpha}=\dfrac{0.98}{0.02}=49\)।`],
+    ['বিবর্ধক হিসেবে ব্যবহারের সময় ট্রানজিস্টরের জাংশন দুটির ঝোঁক কেমন?', ['নিঃসারক-পীঠ সম্মুখী, সংগ্রাহক-পীঠ বিমুখী', 'দুটোই সম্মুখী', 'দুটোই বিমুখী', 'নিঃসারক-পীঠ বিমুখী, সংগ্রাহক-পীঠ সম্মুখী'], 0, 'নিঃসারক সম্মুখী বলে বাহক ঢোকে, সংগ্রাহক বিমুখী বলে সেগুলো টেনে নেয়। দুটোই সম্মুখী হলে সম্পৃক্ত, দুটোই বিমুখী হলে বন্ধ।'],
+    [R`\(V_{CC}=9\) V, \(R_C=3\) kΩ, \(I_C=2\) mA হলে \(V_{CE}\) কত?`, ['1.5 V', '3 V', '6 V', '9 V'], 1, R`\(V_{CE}=V_{CC}-I_CR_C=9-2\times3=3\) V।`],
+    ['সাধারণ নিঃসারক বিবর্ধকে ইনপুট ও আউটপুট ভোল্টেজের দশা পার্থক্য কত?', ['0°', '45°', '90°', '180°'], 3, R`ইনপুট বাড়লে \(I_C\) বাড়ে, \(I_CR_C\) বাড়ে, তাই \(V_{CE}=V_{CC}-I_CR_C\) কমে। আউটপুট তাই উল্টো দশায়।`],
+    [R`\((1101)_2\) সংখ্যাটির দশমিক মান কত?`, ['11', '12', '13', '14'], 2, '8 + 4 + 0 + 1 = 13।'],
+    [R`\((2F)_{16}\) সংখ্যাটির দশমিক মান কত?`, ['47', '32', '45', '215'], 0, 'F = 15, তাই 2 × 16 + 15 = 47।'],
+    ['কোন গেটের দুটি ইনপুটই 1 হলে আউটপুট 0, অন্য সব ক্ষেত্রে 1?', ['NOR', 'NAND', 'XOR', 'AND'], 1, 'এটি AND-এর উল্টো, অর্থাৎ NAND। XOR-এ দুটি ইনপুট 0 হলেও আউটপুট 0 হয়, তাই XOR নয়।'],
+    [R`\(\overline{A+B}\) রাশিটি কোনটির সমান?`, [R`\(\overline A+\overline B\)`, R`\(\overline{A\cdot B}\)`, R`\(A\cdot B\)`, R`\(\overline A\cdot\overline B\)`], 3, R`ডি মরগ্যানের উপপাদ্য: দাগ ভাঙলে + বদলে · হয়। যাচাই: A = 0, B = 1 হলে দুই পাশই 0।`]
+  ]);
+})();
+</script>
+</body>
+</html>

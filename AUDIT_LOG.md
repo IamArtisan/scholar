@@ -218,6 +218,20 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 
 ## Week of 2026-12-21
 
+### সেমিকন্ডাক্টর ও ইলেকট্রনিক্স (Semiconductors and Electronics), HSC Physics 2nd paper, Chapter 10
+- **Date and route:** 2026-12-24 · [/hsc/physics/2nd-paper/semiconductors-and-electronics/](https://scholar.iamartisan.dev/hsc/physics/2nd-paper/semiconductors-and-electronics/)
+- **Track and topic:** HSC পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ১০: শক্তি ব্যান্ড, অন্তর্জাত ও বহির্জাত সেমিকন্ডাক্টর, p-n জাংশন, ডায়োডের I-V লেখ, রেকটিফায়ার, জেনার/LED/ফটোডায়োড/সৌরকোষ, ট্রানজিস্টর, বিবর্ধক ও সুইচ, সংখ্যা পদ্ধতি, লজিক গেট; ৪টি সৃজনশীল প্রশ্ন, সূত্রাবলি, 22টি MCQ (14 sections).
+- **Status:** `auto-published`, `publishedAt: 2026-12-24`
+- **Interactive visuals added:** (1) p-n জাংশন ও ডায়োড ল্যাব (hero): supply −6 to 6 V (0.1), series resistor 100–1000 Ω (50), Si or Ge; moving carriers, depletion layer that narrows and widens, I-V curve with load line and operating point. (2) শক্তি ব্যান্ড ল্যাব: conductor, Ge, Si, diamond; T 0–600 K (10), or 100–600 K when doped; pure, n-type, p-type at 10²² /m³. (3) রেকটিফায়ার ল্যাব: half-wave or bridge, peak 1–20 V (0.5), capacitor 0–470 µF (10), time 0–40 ms (0.5), optional 0.7 V per diode; the conducting path is highlighted. (4) CE ট্রানজিস্টর ল্যাব: base current 0–100 µA (1), β 50–200 (10), load 1–5 kΩ (0.5), signal 0–40 µA (1); lamp, load line and output wave with clipping. (5) বিট ল্যাব: 0–255 by slider or eight bit switches, shown in binary, octal and hexadecimal with the division steps. (6) লজিক গেট ল্যাব: 7 gates, live truth table, and a NAND-only version. Also an n-p-n diagram and a 6-item sort game.
+- **Formulas and worked examples:** λ = hc/E_g, np = nᵢ², σ = e(nμₑ + pμₕ), E = V₀/d, I = Iₛ(e^(V/V_T) − 1), I = (E − V_k)/R, r = ΔV/ΔI, V_dc = Vₘ/π and 2Vₘ/π, rectifier efficiency 40.5% and 81.1% (with r_f/R_L), Zener current, I_E = I_B + I_C, β = α/(1 − α), V_CE = V_CC − I_C R_C, A_V = βR_C/R_in, base conversion, binary addition and subtraction, De Morgan. 20 worked examples and 4 CQs; library `Semiconductors` with 14 deterministic node tests covering every printed answer and the labs' slider ranges.
+- **Review notes and edge cases to spot-check:**
+  - Undefined inputs (zero resistor, α = 1, V_CC below saturation, invalid digits) return null, so no NaN or Infinity reaches the page. When βI_B is more than the circuit can supply, the transistor is shown as saturated at V_CE = 0.2 V, never as a negative voltage.
+  - Terms to check against the NCTB book: অন্তর্জাত/বহির্জাত, ডিপ্লেশন স্তর, বিভব প্রাচীর, সম্মুখী/বিমুখী ঝোঁক, নি-ভোল্টেজ, গতীয় রোধ, নিঃসারক/পীঠ/সংগ্রাহক, সম্পৃক্ত, ভার রেখা, সত্যক সারণি, সর্বজনীন গেট. Section numbers 10.1 to 10.10 are this page's own.
+  - Efficiencies use the exact 4/π² and 8/π² (40.5%, 81.1%). Many books print 40.6% and 81.2%, and the page says so.
+  - Constants used: E_g Si 1.1 eV, Ge 0.7 eV, diamond 5.5 eV; knee voltage Si 0.7 V, Ge 0.3 V; nᵢ of Si at 300 K 1.5×10¹⁶ /m³; hc = 1240 eV nm.
+  - Approximations: the diode is ideal at 300 K with its saturation current chosen to give the usual knee voltages, and breakdown is left out; carrier dots are on a log scale; the depletion width is not to scale; the filter capacitor charges instantly; the dashed input wave in the transistor lab is not to scale.
+  - The conductivity formula, the diode equation and the NAND-only XOR may go slightly beyond the core syllabus.
+
 ### ভৌত আলোকবিজ্ঞান (Physical Optics), HSC Physics 2nd paper, Chapter 7
 - **Date and route:** 2026-12-24 · [/hsc/physics/2nd-paper/physical-optics/](https://scholar.iamartisan.dev/hsc/physics/2nd-paper/physical-optics/)
 - **Track and topic:** HSC পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ৭: তাড়িতচৌম্বক তরঙ্গ ও বর্ণালি, তরঙ্গমুখ ও হাইগেন্সের নীতি, ব্যতিচার ও সুসঙ্গত উৎস, ইয়ং-এর দ্বি-চিড়, পাতলা পাতে ডোরার সরণ, একক চিড়ের অপবর্তন, গ্রেটিং, সমবর্তন (ম্যালাস, ব্রুস্টার); ৪টি সৃজনশীল প্রশ্ন, সূত্রাবলি, 22টি MCQ (13 sections).
