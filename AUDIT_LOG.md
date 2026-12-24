@@ -233,6 +233,21 @@ Once a module is approved, change its catalog status from `auto-published` to `v
   - Approximations: orbits and energy levels are not drawn to scale (the page says so); the scattering nucleus is fixed and point-like; wavelength-to-colour is approximate.
   - The impact-parameter formula, the scattering angle and the chain-reaction count go slightly beyond the core syllabus.
 
+### আধুনিক পদার্থবিজ্ঞানের সূচনা (Introduction to Modern Physics), HSC Physics 2nd paper, Chapter 8
+- **Date and route:** 2026-12-24 · [/hsc/physics/2nd-paper/modern-physics/](https://scholar.iamartisan.dev/hsc/physics/2nd-paper/modern-physics/)
+- **Track and topic:** HSC পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ৮: প্রসঙ্গ কাঠামো ও স্বীকার্য, কাল দীর্ঘায়ন, দৈর্ঘ্য সংকোচন, লরেন্টজ রূপান্তর, ভর-শক্তি, প্ল্যাঙ্ক ও ফোটন, ফটোতড়িৎ ক্রিয়া, এক্স-রে ও কম্পটন ক্রিয়া, ডি ব্রগলি তরঙ্গ, অনিশ্চয়তা নীতি; ৪টি সৃজনশীল প্রশ্ন, সূত্রাবলি, 22টি MCQ (14 sections).
+- **Status:** `auto-published`, `publishedAt: 2026-12-24`
+- **Interactive visuals added:** (1) ফটোতড়িৎ ল্যাব (hero): four metals (φ = 2.14, 2.28, 4.3, 4.7 eV), λ 150–750 nm (5), photon rate 0–100%, collector voltage −6.5 to 3 V (0.05), I–V and K–f graphs, a "stop the current" button and animation. (2) আলোক ঘড়ি ল্যাব: v/c 0–0.99, ship time 1–20 years, γ graph, and a "v = c" button that explains why it is rejected. (3) রকেটের দৈর্ঘ্য ল্যাব: v/c 0–0.99, L₀ 10–100 m. (4) কম্পটন বিক্ষেপণ ল্যাব: λ 2–100 pm, θ 0–180° (5). (5) ইলেকট্রনের দ্বি-চিড় ল্যাব: 50–1000 V, 0–4000 electrons building up fringes (repeatable pattern). (6) ডি ব্রগলি λ on a log scale: electron, proton, dust grain, cricket ball. (7) অনিশ্চয়তা ল্যাব: Δx 0.05–1 nm. Plus a sort game with 6 items (তরঙ্গধর্ম / কণাধর্ম).
+- **Formulas and worked examples:** γ = 1/√(1 − v²/c²), t = γt₀, L = L₀/γ, x' = γ(x − vt), t' = γ(t − vx/c²), u = (u' + v)/(1 + u'v/c²), m = γm₀, E = mc², K = (γ − 1)m₀c², E = hf, p = h/λ, hf = φ + eV₀, λ_min = hc/eV, Δλ = (h/m_e c)(1 − cosθ), λ = h/mv = h/√(2meV), ΔxΔp ≥ h/4π, ΔEΔt ≥ h/4π. 24 worked examples and 4 CQs; library `ModernPhysics` with 15 deterministic node tests covering the printed answers and the labs' slider ranges.
+- **Review notes and edge cases to spot-check:**
+  - v ≥ c, light below the threshold, zero wavelength, zero voltage and Δx = 0 return null, so no NaN or Infinity reaches the page. Compton at 0° shows "নড়েনি" for the electron.
+  - Terms to check against the NCTB book: কাল দীর্ঘায়ন, ফটোতড়িৎ ক্রিয়া (আলোক তড়িৎ ক্রিয়া), কার্যাপেক্ষক, সূচন কম্পাঙ্ক, নিবৃত্তি বিভব, কম্পটন ক্রিয়া, বস্তু তরঙ্গ, প্রকৃত সময়/দৈর্ঘ্য. Section numbers 8.1 to 8.10 are this page's own.
+  - The uncertainty limit is h/4π. Some books use h or h/2π, and the page says so.
+  - Constants: h = 6.63×10⁻³⁴ J s, c = 3×10⁸ m/s, e = 1.6×10⁻¹⁹ C, m_e = 9.1×10⁻³¹ kg, so hc/e = 1243 eV nm (some books use 1240). Work functions are typical values and vary by source.
+  - Simplifications: every photon above the threshold frees one electron and electron energies are spread evenly from 0 to K_max; the light slider sets photons per second, not watts; matter waves are non-relativistic (up to 1 kV and 10⁷ m/s); the twin example ignores acceleration.
+  - m = γm₀ follows the textbook, with a note that many physicists now keep "mass" for m₀.
+  - Not covered: the four fundamental forces, which some editions list in this chapter.
+
 ### সেমিকন্ডাক্টর ও ইলেকট্রনিক্স (Semiconductors and Electronics), HSC Physics 2nd paper, Chapter 10
 - **Date and route:** 2026-12-24 · [/hsc/physics/2nd-paper/semiconductors-and-electronics/](https://scholar.iamartisan.dev/hsc/physics/2nd-paper/semiconductors-and-electronics/)
 - **Track and topic:** HSC পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ১০: শক্তি ব্যান্ড, অন্তর্জাত ও বহির্জাত সেমিকন্ডাক্টর, p-n জাংশন, ডায়োডের I-V লেখ, রেকটিফায়ার, জেনার/LED/ফটোডায়োড/সৌরকোষ, ট্রানজিস্টর, বিবর্ধক ও সুইচ, সংখ্যা পদ্ধতি, লজিক গেট; ৪টি সৃজনশীল প্রশ্ন, সূত্রাবলি, 22টি MCQ (14 sections).
