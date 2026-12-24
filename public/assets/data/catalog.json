@@ -564,7 +564,33 @@
                     { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
                   ]
                 },
-                { "n": 8, "slug": "modern-physics", "kind": "chapter", "title": "আধুনিক পদার্থবিজ্ঞানের সূচনা", "en": "Introduction to Modern Physics", "status": "soon" },
+                {
+                  "n": 8,
+                  "slug": "modern-physics",
+                  "kind": "chapter",
+                  "title": "আধুনিক পদার্থবিজ্ঞানের সূচনা",
+                  "en": "Introduction to Modern Physics",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-24",
+                  "sections": 14,
+                  "summary": "আইনস্টাইনের বিশেষ আপেক্ষিকতা (কাল দীর্ঘায়ন, দৈর্ঘ্য সংকোচন, ভর-শক্তি), প্ল্যাঙ্কের ফোটন, ফটোতড়িৎ ক্রিয়া, এক্স-রে ও কম্পটন ক্রিয়া, ডি ব্রগলি তরঙ্গ এবং অনিশ্চয়তা নীতি, সাথে ফটোতড়িৎ, আলোক ঘড়ি, কম্পটন ও ইলেকট্রনের দ্বি-চিড় ল্যাব।",
+                  "topics": [
+                    { "t": "শুরুর আগে যা লাগবে", "a": "prep", "k": "পূর্বজ্ঞান একক ইলেকট্রন ভোল্ট ধ্রুবক prerequisites electron volt constants" },
+                    { "t": "প্রসঙ্গ কাঠামো ও আইনস্টাইনের স্বীকার্য", "a": "frames", "k": "জড় কাঠামো অজড় কাঠামো গ্যালিলীয় রূপান্তর মাইকেলসন মর্লি ইথার স্বীকার্য inertial frame Galilean Michelson Morley postulates special relativity" },
+                    { "t": "কাল দীর্ঘায়ন", "a": "time", "k": "কাল দীর্ঘায়ন সময় প্রসারণ আলোক ঘড়ি যমজ মিউয়ন time dilation light clock twin muon Lorentz factor" },
+                    { "t": "দৈর্ঘ্য সংকোচন", "a": "length", "k": "দৈর্ঘ্য সংকোচন length contraction proper length" },
+                    { "t": "লরেন্টজ রূপান্তর ও বেগের যোগ", "a": "lorentz", "k": "লরেন্টজ রূপান্তর আপেক্ষিক বেগ Lorentz transformation velocity addition" },
+                    { "t": "ভর ও শক্তির সম্পর্ক", "a": "mass", "k": "ভরের আপেক্ষিকতা ভর শক্তি E=mc² স্থির শক্তি relativistic mass energy rest energy" },
+                    { "t": "প্ল্যাঙ্কের তত্ত্ব ও ফোটন", "a": "photon", "k": "কৃষ্ণবস্তু প্ল্যাঙ্ক কোয়ান্টাম ফোটন ভরবেগ blackbody Planck quantum photon energy momentum" },
+                    { "t": "ফটোতড়িৎ ক্রিয়া", "a": "photoelectric", "k": "ফটোতড়িৎ আলোক তড়িৎ ক্রিয়া সূচন কম্পাঙ্ক কার্যাপেক্ষক নিবৃত্তি বিভব photoelectric effect threshold work function stopping potential Einstein" },
+                    { "t": "এক্স-রে ও কম্পটন ক্রিয়া", "a": "compton", "k": "এক্স-রে কম্পটন ক্রিয়া বিক্ষেপণ X-ray Compton effect scattering" },
+                    { "t": "ডি ব্রগলির বস্তু তরঙ্গ", "a": "debroglie", "k": "ডি ব্রগলি বস্তু তরঙ্গ ইলেকট্রন অপবর্তন de Broglie matter wave electron diffraction duality" },
+                    { "t": "হাইজেনবার্গের অনিশ্চয়তা নীতি", "a": "uncertainty", "k": "হাইজেনবার্গ অনিশ্চয়তা নীতি Heisenberg uncertainty principle" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন সমাধান creative questions CQ solutions" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্রাবলি সূত্র তালিকা formula sheet modern physics formulas" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
+                  ]
+                },
                 { "n": 9, "slug": "atomic-and-nuclear-physics", "kind": "chapter", "title": "পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান", "en": "Atomic Model and Nuclear Physics", "status": "soon" },
                 {
                   "n": 10,
