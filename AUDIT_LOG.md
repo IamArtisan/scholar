@@ -223,3 +223,20 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 - **What was wrong:** MathJax's fonts have no Bengali, so it drew each code point separately and conjuncts and vowel signs came apart (ব্যবহৃত, শক্তি).
 - **What changed:** `\text{}` that contains Bengali is now drawn as one run in Anek Bangla, the body font. MathJax waits up to 3 s for that font so widths are measured correctly. On পর্যাবৃত্ত গতি, the subscript in the resonance formula moved into `\text{}`. `scripts/check.mjs` now rejects Bengali outside `\text{}` in maths.
 - **Review notes and edge cases to spot-check:** Checked with MathJax 3.2.2 at 390 px and 1280 px on all 12 chapters: no split letters, no text running outside its formula, no page wider than the screen. Latin letters and digits inside a Bengali `\text{}` also use Anek Bangla. If the web font takes longer than 3 s to load, word widths inside formulas can be slightly off, but the letters still join.
+
+### বিদ্যুৎ বিল কীভাবে হিসাব হয় (How the electricity bill is calculated), Explore · Money, Topic 2
+- **Date and route:** 2026-12-24 · [/explore/money/electricity-bill/](https://scholar.iamartisan.dev/explore/money/electricity-bill/)
+- **Track and topic:** জেনে রাখো (general knowledge) · Money. 8 sections: watts, the kWh unit and meter readings, slab tariffs and the lifeline rate, demand charge and VAT, an appliance bill calculator, savings, a formula sheet and 15 MCQs. Links to the HSC Current Electricity chapter.
+- **Status:** `auto-published`, `publishedAt: 2026-12-24`
+- **Interactive visuals added:**
+  - Bill staircase (hero): usage 0 to 700 units; the area under the rate steps is the energy charge. Has an animated meter and one-tap 50/51 and 200/201 boundary buttons.
+  - Appliance bill calculator: 10 appliances, each 0 to 5000 W, 0 to 20 pieces, 0 to 24 h a day (step 0.25); 1 to 31 days; sanctioned load 1 to 10 kW; four presets; a usage chart; every rate, the demand charge and VAT can be replaced with the reader's own.
+  - Replacement-savings lab: usage 0 to 700 units, old and new appliance 0 to 2000 W, 0 to 24 h; the saved units are hatched at the top of the staircase.
+- **Formulas and worked examples:** E = Pqhd/1000; 1 kWh = 3.6 × 10⁶ J; units = current − previous reading; energy charge = Σ(slab units × slab rate); demand = kW × rate; total = (energy + demand) × (1 + VAT/100); saving = change in energy charge × (1 + VAT/100). 6 worked examples (3 fans 81 units, meter 250 units, 250 units ৳1,900, full bill ৳2,079, empty home ৳84, LED swap ৳472.50 and ৳252). Library `ElectricityBill`, checked in `tests/electricity-bill.test.mjs`, 14 tests including zero usage and both sides of every slab boundary.
+- **Review notes and edge cases to spot-check:**
+  - **All rates are made-up round examples** (lifeline ৳5; ৳6, 8, 9, 10, 15, 17; demand ৳40/kW; VAT 5%), and the page says so. Only the slab limits (50, 75, 200, 300, 400, 600) follow the Bangladeshi residential structure, taken from news reports of the June 2026 tariff change, not from the BERC order itself. Check them against the current BERC, DESCO or DPDC tariff.
+  - Lifeline rule used: 50 units or fewer are all billed at the lifeline rate; at 51 the whole month moves to the normal slabs, so one unit adds ৳56. Confirm this matches the current rule.
+  - VAT is charged on energy plus demand charge. Meter rent, arrears, late fees and the prepaid rebate are left out, and the page says so.
+  - Appliance watts and running hours are approximate. Fridge and AC hours mean compressor running time. Total usage is rounded to whole units before billing.
+  - Zero usage still gives demand charge plus VAT; blank or negative inputs count as 0; savings can't exceed the home's usage.
+  - Terms to check: ধাপ/স্ল্যাব, লাইফলাইন, অনুমোদিত লোড, ডিমান্ড চার্জ, ইউনিট.
