@@ -218,6 +218,32 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 
 ## Week of 2026-12-21
 
+### সম্ভাবনা (Probability in daily life), Explore · Everyday math, Chapter 1
+- **Date and route:** 2026-12-24 · [/explore/math/probability/](https://scholar.iamartisan.dev/explore/math/probability/)
+- **Track and topic:** জেনে রাখো (general knowledge) · দৈনন্দিন গণিত. First module of this subject, written for any reader, and a bridge to HSC Higher Math 2nd paper Chapter 10. 9 sections: what probability means, the law of large numbers, a two-dice lab, addition/multiplication/"at least one" rules, the birthday paradox, conditional probability with a medical test, everyday decisions and expected value, a formula sheet and 17 MCQs.
+- **Status:** `auto-published`, `publishedAt: 2026-12-24`
+- **Interactive visuals added:**
+  - Hero simulator: coin, die (6 / even / 5 or 6) or spinner (red share 0 to 100%, step 5), 0 to 5000 throws by +1, +10, +100, +1000 or play. Shows the last result, counts against theory, and the running share with its usual 95% range.
+  - Two-dice lab: 36-cell sample space and sum bars, sum 1 to 13, modes exactly / at least / at most, plus 360 simulated throws drawn over the bars.
+  - "At least once" lab: p 0 to 100%, n 0 to 50.
+  - Birthday lab: 1 to 100 people, a 365-day calendar of a random class with matches highlighted, and the probability curve.
+  - Medical-test tree for 1000 people: prevalence 0 to 50% (step 0.5), detection rate 50 to 100%, false-positive rate 0 to 50%, with a bar showing who the positives really are.
+  - Sort game: independent or dependent events, 6 items.
+- **Formulas and worked examples:** P(E) = n(E)/n(S), P(E') = 1 − P(E), p ± 1.96√(p(1−p)/n), P(A∪B) = P(A) + P(B) − P(A∩B), P(A∩B) = P(A)P(B) and P(A)P(B|A), 1 − (1−p)^n, P(A|B) = P(A∩B)/P(B), birthday product, n(n−1)/2 pairs, E = Σxᵢpᵢ. 9 worked examples. Library `Probability` with 18 deterministic tests in `tests/probability.test.mjs` covering the formulas, printed answers, seeded runs and slider ranges.
+- **Review notes and edge cases to spot-check:**
+  - All randomness is seeded, so a page reload shows the same first throws. "নতুন করে শুরু", "নতুন ক্লাস" and "360 বার ছোড়ো" move to the next seed.
+  - 0 throws shows "এখনো নেই"; a spinner at 0% or 100% red is called an impossible or certain event; sums 1 and 13 do the same in the dice lab. If nobody tests positive (prevalence 0, false positives 0) the conditional probability shows "বলা যায় না".
+  - The disease and test numbers (1%, 90%, 10%) and the lottery prizes are made up for illustration, and the page says so for the test. The second-test figure (45%) assumes the two tests are independent.
+  - The birthday lab assumes 365 equally likely days and leaves out 29 February. The 95% range is the normal approximation, which is rough for small n.
+  - The three-days-of-rain example treats days as independent. The page notes that real weather isn't.
+  - Terms to check: নমুনাক্ষেত্র, নমুনা বিন্দু, দৈব পরীক্ষা, সমসম্ভাব্য, পূরক ঘটনা, বর্জনশীল ঘটনা, স্বাধীন ও নির্ভরশীল (অধীন) ঘটনা, শর্তাধীন সম্ভাবনা, পরীক্ষালব্ধ ও তাত্ত্বিক সম্ভাবনা, প্রত্যাশিত মান, বৃহৎ সংখ্যার সূত্র, জুয়াড়ির ভ্রান্তি.
+
+### Fix: Bengali words inside formulas (all chapter pages)
+- **Date and route:** 2026-12-24 · shared `public/assets/js/chapter.js`; affects the 12 chapters that use Bengali in `\text{}`, e.g. [/hsc/physics/1st-paper/work-energy-power/](https://scholar.iamartisan.dev/hsc/physics/1st-paper/work-energy-power/)
+- **What was wrong:** MathJax's fonts have no Bengali, so it drew each code point separately and conjuncts and vowel signs came apart (ব্যবহৃত, শক্তি).
+- **What changed:** `\text{}` that contains Bengali is now drawn as one run in Anek Bangla, the body font. MathJax waits up to 3 s for that font so widths are measured correctly. On পর্যাবৃত্ত গতি, the subscript in the resonance formula moved into `\text{}`. `scripts/check.mjs` now rejects Bengali outside `\text{}` in maths.
+- **Review notes and edge cases to spot-check:** Checked with MathJax 3.2.2 at 390 px and 1280 px on all 12 chapters: no split letters, no text running outside its formula, no page wider than the screen. Latin letters and digits inside a Bengali `\text{}` also use Anek Bangla. If the web font takes longer than 3 s to load, word widths inside formulas can be slightly off, but the letters still join.
+
 ### বিদ্যুৎ বিল কীভাবে হিসাব হয় (How the electricity bill is calculated), Explore · Money, Topic 2
 - **Date and route:** 2026-12-24 · [/explore/money/electricity-bill/](https://scholar.iamartisan.dev/explore/money/electricity-bill/)
 - **Track and topic:** জেনে রাখো (general knowledge) · Money. 8 sections: watts, the kWh unit and meter readings, slab tariffs and the lifeline rate, demand charge and VAT, an appliance bill calculator, savings, a formula sheet and 15 MCQs. Links to the HSC Current Electricity chapter.
@@ -243,22 +269,23 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 - **Formulas and worked examples:** Φ = BA cosθ, ε = −N dΦ/dt, q = NΔΦ/R, ε = Blv sinθ, ½Bωl², L = NΦ/I, ε = −L dI/dt, U = ½LI², L = μ₀N²A/l, M = μ₀N₁N₂A/l, Vs/Vp = Ns/Np, loss = (P/V)²R, ε₀ = NBAω, Vrms = V₀/√2, Vav = 2V₀/π, X_L = 2πfL, X_C = 1/(2πfC), Z = √(R² + (X_L − X_C)²), tanφ = (X_L − X_C)/R, P = VI cosφ, f₀ = 1/(2π√(LC)). 20 worked examples and 4 CQs. Library `Induction` with 13 deterministic node tests covering the printed numeric answers, −N dΦ/dt against the closed forms, rms against a numerical average, and lab sweeps.
 - **Review notes and edge cases to spot-check:** v = 0 and x = 0 give ε = 0 with different explanations; f = 0 gives ε = 0 and no period; DC on a transformer shows Vs = 0; f = 0 with a capacitor shows "প্রবাহ বন্ধ (DC)"; R = 0 with Z = 0 shows "সীমাহীন (শর্ট)", no Infinity. Models and approximations: the hero treats the magnet as a point dipole on the coil axis and ignores the coil's own length; the galvanometer needle is a compressed (non-linear) scale; Φ in the generator plot and i in the R-L-C wave plot are rescaled to fit, and labelled so; with R below 5 Ω the I–f curve is cut off at the top. The generator starts with the coil plane perpendicular to B. Terms to check: স্বকীয় আবেশ গুণাঙ্ক, পারস্পরিক আবেশ গুণাঙ্ক, মুখ্য/গৌণ কুণ্ডলী, আরোহী/অবরোহী, এডি প্রবাহ, মূল গড় বর্গ মান, প্রতিক্রিয়তা, প্রতিবন্ধকতা, ক্ষমতা গুণাঙ্ক, অনুনাদ, স্লিপ রিং. Phasors, power factor and resonance may go slightly beyond the core syllabus.
 
-### সম্ভাবনা (Probability in daily life), Explore · Everyday math, Chapter 1
-- **Date and route:** 2026-12-24 · [/explore/math/probability/](https://scholar.iamartisan.dev/explore/math/probability/)
-- **Track and topic:** জেনে রাখো (general knowledge) · দৈনন্দিন গণিত. First module of this subject, written for any reader, and a bridge to HSC Higher Math 2nd paper Chapter 10. 9 sections: what probability means, the law of large numbers, a two-dice lab, addition/multiplication/"at least one" rules, the birthday paradox, conditional probability with a medical test, everyday decisions and expected value, a formula sheet and 17 MCQs.
+### এনক্রিপশন কীভাবে কাজ করে (How encryption works), Explore · Tech, Chapter 3
+- **Date and route:** 2026-12-24 · [/explore/tech/how-encryption-works/](https://scholar.iamartisan.dev/explore/tech/how-encryption-works/)
+- **Track and topic:** জেনে রাখো · Technology. 11 sections: plaintext/ciphertext/key, Caesar cipher and breaking it, XOR and AES (symmetric), Diffie–Hellman with the paint analogy, public-key idea with the open-padlock analogy, toy RSA and digital signatures, hashing and salt, password strength, HTTPS and end-to-end encryption, formula sheet, 18 MCQs.
 - **Status:** `auto-published`, `publishedAt: 2026-12-24`
 - **Interactive visuals added:**
-  - Hero simulator: coin, die (6 / even / 5 or 6) or spinner (red share 0 to 100%, step 5), 0 to 5000 throws by +1, +10, +100, +1000 or play. Shows the last result, counts against theory, and the running share with its usual 95% range.
-  - Two-dice lab: 36-cell sample space and sum bars, sum 1 to 13, modes exactly / at least / at most, plus 360 simulated throws drawn over the bars.
-  - "At least once" lab: p 0 to 100%, n 0 to 50.
-  - Birthday lab: 1 to 100 people, a 365-day calendar of a random class with matches highlighted, and the probability curve.
-  - Medical-test tree for 1000 people: prevalence 0 to 50% (step 0.5), detection rate 50 to 100%, false-positive rate 0 to 50%, with a bar showing who the positives really are.
-  - Sort game: independent or dependent events, 6 items.
-- **Formulas and worked examples:** P(E) = n(E)/n(S), P(E') = 1 − P(E), p ± 1.96√(p(1−p)/n), P(A∪B) = P(A) + P(B) − P(A∩B), P(A∩B) = P(A)P(B) and P(A)P(B|A), 1 − (1−p)^n, P(A|B) = P(A∩B)/P(B), birthday product, n(n−1)/2 pairs, E = Σxᵢpᵢ. 9 worked examples. Library `Probability` with 18 deterministic tests in `tests/probability.test.mjs` covering the formulas, printed answers, seeded runs and slider ranges.
+  - Caesar wheel (hero): message up to 40 characters, key k 0 to 25 by slider or by dragging the inner wheel, encrypt/decrypt switch, letter-by-letter playback.
+  - Code-breaking lab: guessed key 0 to 25 over three preset messages; letter-frequency bars against typical English, chi-squared distance, try-all-keys sweep.
+  - XOR lab: letter A to Z, 8-bit key 0 to 255 by tapping bits.
+  - Key-exchange lab: p = 23, g = 5, secrets a and b 1 to 21, paint colours plus numbers, eavesdropper view.
+  - Toy RSA lab: p and q from 3 to 23 (primes), e from 3 to 17 (primes), message m 0 to n − 1; m-to-c scatter plot, square-and-multiply steps, factoring attack.
+  - Hash lab: two texts up to 60 characters, 32-bit toy hash, differing bits highlighted.
+  - Password lab: length 1 to 24, guesses per second 10¹ to 10¹², character sets a–z, A–Z, 0–9, 33 symbols; log time scale up to the age of the universe. It never asks for a real password.
+  - Sort game: symmetric, public key or hash, 6 items.
+- **Formulas and worked examples:** C = (P + k) mod 26; c = m ⊕ k; A = gᵃ mod p, s = gᵃᵇ mod p; n = pq, φ = (p − 1)(q − 1), ed mod φ = 1, c = mᵉ mod n, m = cᵈ mod n; signature s = mᵈ mod n; Nᴸ, H = L log₂N, t = Nᴸ/R and Nᴸ/2R. 8 worked examples (XYZ, PHHW, XOR of K, DH with 6 and 15, RSA 3 × 11 and 5 × 11, signature of 5, 8-letter vs 12-character password). Library `public/assets/js/lib/cipher.js` (UMD `Cipher`), tested by `tests/cipher.test.mjs` (19 tests, including a round trip of every message for every valid RSA key in the lab).
 - **Review notes and edge cases to spot-check:**
-  - All randomness is seeded, so a page reload shows the same first throws. "নতুন করে শুরু", "নতুন ক্লাস" and "360 বার ছোড়ো" move to the next seed.
-  - 0 throws shows "এখনো নেই"; a spinner at 0% or 100% red is called an impossible or certain event; sums 1 and 13 do the same in the dice lab. If nobody tests positive (prevalence 0, false positives 0) the conditional probability shows "বলা যায় না".
-  - The disease and test numbers (1%, 90%, 10%) and the lottery prizes are made up for illustration, and the page says so for the test. The second-test figure (45%) assumes the two tests are independent.
-  - The birthday lab assumes 365 equally likely days and leaves out 29 February. The 95% range is the normal approximation, which is rough for small n.
-  - The three-days-of-rain example treats days as independent. The page notes that real weather isn't.
-  - Terms to check: নমুনাক্ষেত্র, নমুনা বিন্দু, দৈব পরীক্ষা, সমসম্ভাব্য, পূরক ঘটনা, বর্জনশীল ঘটনা, স্বাধীন ও নির্ভরশীল (অধীন) ঘটনা, শর্তাধীন সম্ভাবনা, পরীক্ষালব্ধ ও তাত্ত্বিক সম্ভাবনা, প্রত্যাশিত মান, বৃহৎ সংখ্যার সূত্র, জুয়াড়ির ভ্রান্তি.
+  - Bengali terms: প্রতিসম এনক্রিপশন (symmetric), সাইফারটেক্সট, ঘনসংখ্যা বিশ্লেষণ (frequency analysis), একমুখী ফাংশন, ডিজিটাল স্বাক্ষর, আড়িপাতা লোক (eavesdropper), লবণ/salt. Check them against the ICT textbook.
+  - RSA with p = q, e ≥ φ, or gcd(e, φ) ≠ 1 shows why no key exists; m = 0, 1 and n − 1 encrypt to themselves and the lab says so; d = e is flagged as a small-number accident. No character set selected in the password lab shows a message instead of numbers.
+  - The toy hash is FNV-1a with a mixing step, not a secure hash. The two printed SHA-256 values are real and checked by a test.
+  - Simplified on purpose: the HTTPS handshake (TLS 1.3 in four steps), AES internals, RSA padding. Paint is only an analogy.
+  - Facts to recheck over time: 2048-bit RSA as the usual minimum, no quantum computer able to break RSA yet, post-quantum rollout. The page names no factoring record, because it changed in 2026.
