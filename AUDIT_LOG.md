@@ -218,6 +218,21 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 
 ## Week of 2026-12-21
 
+### পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান (Atomic Model and Nuclear Physics), HSC Physics 2nd Paper, Chapter 9
+- **Date and route:** 2026-12-24 · [/hsc/physics/2nd-paper/atomic-and-nuclear-physics/](https://scholar.iamartisan.dev/hsc/physics/2nd-paper/atomic-and-nuclear-physics/)
+- **Track and topic:** HSC পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ৯: রাদারফোর্ডের বিক্ষেপণ ও নিকটতম দূরত্ব, বোর মডেল, হাইড্রোজেন বর্ণালি, নিউক্লিয়াসের গঠন, ভর ত্রুটি ও বন্ধন শক্তি, তেজস্ক্রিয়তা, ক্ষয় সূত্র, ফিশন ও ফিউশন, ব্যবহার ও নিরাপত্তা; ৪টি সৃজনশীল প্রশ্ন, সূত্রাবলি, 23টি MCQ (13 sections).
+- **Status:** `auto-published`, `publishedAt: 2026-12-24`
+- **Interactive visuals added:** (1) বোর পরমাণু ল্যাব (hero): n₁ and n₂ from 1 to 6, H / He⁺ / Li²⁺, animated jump with the photon leaving or arriving, energy levels, and the line on a 10 nm to 10 µm axis plus a zoomed visible band. (2) আলফা কণা বিক্ষেপণ ল্যাব: impact parameter 0–100 fm (1), kinetic energy 2–10 MeV (0.5), gold / silver / copper, exact Coulomb paths drawn to scale. (3) বন্ধন শক্তি ল্যাব: 32 nuclides from ²H to ²³⁸U on the binding-energy curve, with the nucleus drawn. (4) ইউরেনিয়াম থেকে সীসা: the 14 steps from ²³⁸U to ²⁰⁶Pb on a Z–A chart. (5) তেজস্ক্রিয় ক্ষয় সিমুলেটর: 20–400 nuclei (20), 0–6 half-lives (0.05), ²²²Rn / ¹³¹I / ⁶⁰Co / ¹⁴C, seeded samples against the exact law. (6) শৃঙ্খল বিক্রিয়া ল্যাব: k 0.5–2.5 (0.05), generations 0–10. (7) Sort game: 8 descriptions into α / β⁻ / γ.
+- **Formulas and worked examples:** r₀ = 2Ze²/4πε₀K, tan(θ/2) = r₀/2b, mvr = nh/2π, r_n = 0.53n²/Z Å, v_n = 2.19×10⁶Z/n m/s, E_n = −13.6Z²/n² eV, 1/λ = RZ²(1/n_f² − 1/n_i²), n(n−1)/2 lines, R = R₀A^(1/3), Δm = Zm_H + (A−Z)m_n − M, E_B = Δm × 931.5 MeV, Q values, N = N₀e^(−λt), T½ = 0.693/λ, τ = 1/λ, A = λN, N₀kᵍ. 16 worked examples and 4 CQs; library `AtomicNuclear` with 12 deterministic node tests covering every printed answer and every lab's slider range.
+- **Review notes and edge cases to spot-check:**
+  - Undefined inputs (K = 0, n = 0 or not whole, half-life 0, nothing left to date) return null. Equal levels in the Bohr lab show "no photon"; b = 0 in the scattering lab sends the particle straight back (θ = 180°).
+  - Terms to check against the NCTB book: ভর ত্রুটি, বন্ধন শক্তি, ক্ষয় ধ্রুবক, অর্ধায়ু, গড় আয়ু, সক্রিয়তা, নিকটতম দূরত্ব, সংঘাত পরামিতি, ভূমি অবস্থা, শ্রেণিসীমা, গুণন গুণাঙ্ক, নিয়ন্ত্রক দণ্ড. Section numbers 9.1 to 9.9 are this page's own.
+  - Mass defect uses atomic masses with the hydrogen-atom mass, so electrons cancel. The page says to use the proton mass when a question gives nuclear masses.
+  - Constants are rounded (13.6 eV, R = 1.097×10⁷ m⁻¹, 0.53 Å, 1 u = 931.5 MeV, R₀ = 1.2 fm). hc/ΔE and the Rydberg formula differ by up to about 0.3%; wavelengths on the page come from Rydberg.
+  - Half-lives are rounded; ¹³¹I uses 8 days (measured value 8.02). The uranium lab shows the main path only and leaves out rare branches.
+  - Approximations: orbits and energy levels are not drawn to scale (the page says so); the scattering nucleus is fixed and point-like; wavelength-to-colour is approximate.
+  - The impact-parameter formula, the scattering angle and the chain-reaction count go slightly beyond the core syllabus.
+
 ### ভৌত আলোকবিজ্ঞান (Physical Optics), HSC Physics 2nd paper, Chapter 7
 - **Date and route:** 2026-12-24 · [/hsc/physics/2nd-paper/physical-optics/](https://scholar.iamartisan.dev/hsc/physics/2nd-paper/physical-optics/)
 - **Track and topic:** HSC পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ৭: তাড়িতচৌম্বক তরঙ্গ ও বর্ণালি, তরঙ্গমুখ ও হাইগেন্সের নীতি, ব্যতিচার ও সুসঙ্গত উৎস, ইয়ং-এর দ্বি-চিড়, পাতলা পাতে ডোরার সরণ, একক চিড়ের অপবর্তন, গ্রেটিং, সমবর্তন (ম্যালাস, ব্রুস্টার); ৪টি সৃজনশীল প্রশ্ন, সূত্রাবলি, 22টি MCQ (13 sections).

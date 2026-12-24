@@ -541,7 +541,32 @@
                   ]
                 },
                 { "n": 8, "slug": "modern-physics", "kind": "chapter", "title": "আধুনিক পদার্থবিজ্ঞানের সূচনা", "en": "Introduction to Modern Physics", "status": "soon" },
-                { "n": 9, "slug": "atomic-and-nuclear-physics", "kind": "chapter", "title": "পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান", "en": "Atomic Model and Nuclear Physics", "status": "soon" },
+                {
+                  "n": 9,
+                  "slug": "atomic-and-nuclear-physics",
+                  "kind": "chapter",
+                  "title": "পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান",
+                  "en": "Atomic Model and Nuclear Physics",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-24",
+                  "sections": 13,
+                  "summary": "রাদারফোর্ডের বিক্ষেপণ পরীক্ষা, বোরের পরমাণু মডেল, হাইড্রোজেন বর্ণালি, নিউক্লিয়াসের গঠন, ভর ত্রুটি ও বন্ধন শক্তি, তেজস্ক্রিয়তা, অর্ধায়ু, ফিশন ও ফিউশন, সাথে বোর পরমাণু, আলফা বিক্ষেপণ, বন্ধন শক্তি, ইউরেনিয়াম শ্রেণি, ক্ষয় ও শৃঙ্খল বিক্রিয়া ল্যাব।",
+                  "topics": [
+                    { "t": "শুরুর আগে যা লাগবে", "a": "prep", "k": "পূর্বজ্ঞান কুলম্ব ফোটন একক prerequisites photon units eV" },
+                    { "t": "থমসন থেকে রাদারফোর্ড", "a": "rutherford", "k": "রাদারফোর্ড থমসন আলফা কণা বিক্ষেপণ নিকটতম দূরত্ব Rutherford scattering closest approach" },
+                    { "t": "বোরের পরমাণু মডেল", "a": "bohr", "k": "বোর মডেল স্বীকার্য কক্ষপথ শক্তিস্তর আয়নীকরণ Bohr model energy level ionisation" },
+                    { "t": "হাইড্রোজেন বর্ণালি", "a": "spectra", "k": "হাইড্রোজেন বর্ণালি রিডবার্গ লাইম্যান বামার প্যাশেন hydrogen spectrum Rydberg Lyman Balmer" },
+                    { "t": "নিউক্লিয়াসের গঠন", "a": "nucleus", "k": "নিউক্লিয়াস নিউক্লিয়ন আইসোটোপ আইসোবার ব্যাসার্ধ ঘনত্ব nucleus isotope isobar radius density" },
+                    { "t": "ভর ত্রুটি ও বন্ধন শক্তি", "a": "binding", "k": "ভর ত্রুটি বন্ধন শক্তি mass defect binding energy per nucleon" },
+                    { "t": "তেজস্ক্রিয়তা", "a": "radioactivity", "k": "তেজস্ক্রিয়তা আলফা বিটা গামা ইউরেনিয়াম শ্রেণি radioactivity alpha beta gamma decay series" },
+                    { "t": "ক্ষয় সূত্র ও অর্ধায়ু", "a": "decay", "k": "ক্ষয় সূত্র অর্ধায়ু গড় আয়ু সক্রিয়তা কার্বন ডেটিং half-life decay constant mean life activity carbon dating" },
+                    { "t": "নিউক্লিয় ফিশন ও ফিউশন", "a": "reactions", "k": "ফিশন ফিউশন শৃঙ্খল বিক্রিয়া চুল্লি রূপপুর fission fusion chain reaction reactor" },
+                    { "t": "ব্যবহার, নিরাপত্তা ও যাচাই", "a": "compare", "k": "তেজস্ক্রিয়তার ব্যবহার নিরাপত্তা uses of radioactivity safety" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন সমাধান creative questions CQ solutions" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্রাবলি সূত্র তালিকা formula sheet atomic nuclear formulas" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
+                  ]
+                },
                 { "n": 10, "slug": "semiconductors-and-electronics", "kind": "chapter", "title": "সেমিকন্ডাক্টর ও ইলেকট্রনিক্স", "en": "Semiconductors and Electronics", "status": "soon" },
                 { "n": 11, "slug": "astronomy", "kind": "chapter", "title": "জ্যোতির্বিজ্ঞান", "en": "Astronomy", "status": "soon" }
               ]
