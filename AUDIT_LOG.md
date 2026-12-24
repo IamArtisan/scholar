@@ -218,6 +218,22 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 
 ## Week of 2026-12-21
 
+### কিস্তি ও লোন কীভাবে হিসাব হয় (How loan EMIs work), Explore · Money, Topic 3
+- **Date and route:** 2026-12-24 · [/explore/money/loan-emi/](https://scholar.iamartisan.dev/explore/money/loan-emi/)
+- **Track and topic:** জেনে রাখো (general knowledge) · Money. 8 sections: interest on the outstanding principal, the EMI formula and where it comes from, the amortisation table, flat rate vs reducing balance, a loan calculator, tenure and extra payments, a formula sheet and 16 MCQs. Links to the compound interest page, which now links back.
+- **Status:** `auto-published`, `publishedAt: 2026-12-24`
+- **Interactive visuals added:**
+  - Inside an instalment (hero): stacked interest/principal bars for a ৳10,00,000 loan. Rate 0 to 20% (0.5), tenure 1 to 20 years, instalment 1 to n, with a play button.
+  - Loan calculator: amount ৳0 to ৳10 crore, rate 0 to 30% (0.25), tenure 1 to 360 months, flat or reducing balance, five presets (including 0% and one month), stacked bars, total-cost comparison, full instalment list and live working.
+  - Extra-payment lab: loan ৳1 to 50 lakh, rate 0 to 20%, tenure 1 to 25 years, extra ৳0 to ৳20,000 a month; balance curves, months and interest saved.
+- **Formulas and worked examples:** i = r/12; E = Pi(1+i)ⁿ/((1+i)ⁿ − 1), E = P/n at zero rate; I_k = B_(k−1)·i; B_k = P((1+i)ⁿ − (1+i)ᵏ)/((1+i)ⁿ − 1); flat I = Prn/12, E = (P + I)/n; equivalent reducing rate by bisection. 6 worked examples (first instalment ৳10,000 interest and ৳4,347 principal; ৳8,885 EMI; 0% phone ৳5,000; one month ৳50,500; ৳6,44,974 left after 5 of 10 years; flat 10% vs reducing 14%). Library `LoanEmi`, checked in `tests/loan-emi.test.mjs`, 13 tests including zero rate, one-month tenure, zero and very large loans, and sweeps of the lab ranges.
+- **Review notes and edge cases to spot-check:**
+  - **All rates are illustrative** (10%, 12%, 14%, 15%), not any bank's, and the page says so.
+  - Monthly rate is the annual rate ÷ 12 and instalments fall at month end. Banks that count days, or round the EMI to whole taka, will differ slightly. Fees, insurance, VAT and late charges are left out, and the page says so.
+  - The extra-payment lab assumes no early-payment fee and that extra money goes straight to principal. The page warns that terms differ and that flat-rate loans may not save anything.
+  - "Flat 12% is about 21.5% reducing" is for 12 months; the equivalent rate changes with tenure and equals the flat rate at one month.
+  - Terms to check: আসল, বাকি আসল, মেয়াদ, কিস্তি (EMI), ক্রমহ্রাসমান স্থিতি (reducing balance), পরিশোধ সূচি (amortisation schedule), ফ্ল্যাট রেট.
+
 ### ভৌত আলোকবিজ্ঞান (Physical Optics), HSC Physics 2nd paper, Chapter 7
 - **Date and route:** 2026-12-24 · [/hsc/physics/2nd-paper/physical-optics/](https://scholar.iamartisan.dev/hsc/physics/2nd-paper/physical-optics/)
 - **Track and topic:** HSC পদার্থবিজ্ঞান দ্বিতীয় পত্র, অধ্যায় ৭: তাড়িতচৌম্বক তরঙ্গ ও বর্ণালি, তরঙ্গমুখ ও হাইগেন্সের নীতি, ব্যতিচার ও সুসঙ্গত উৎস, ইয়ং-এর দ্বি-চিড়, পাতলা পাতে ডোরার সরণ, একক চিড়ের অপবর্তন, গ্রেটিং, সমবর্তন (ম্যালাস, ব্রুস্টার); ৪টি সৃজনশীল প্রশ্ন, সূত্রাবলি, 22টি MCQ (13 sections).

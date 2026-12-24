@@ -656,7 +656,27 @@
                 { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ quiz" }
               ]
             },
-            { "n": 3, "slug": "loan-emi", "kind": "chapter", "title": "কিস্তি ও লোন কীভাবে হিসাব হয়", "en": "How loan EMIs work", "status": "soon" }
+            {
+              "n": 3,
+              "slug": "loan-emi",
+              "kind": "chapter",
+              "title": "কিস্তি ও লোন কীভাবে হিসাব হয়",
+              "en": "How loan EMIs work",
+              "status": "auto-published",
+              "publishedAt": "2026-12-24",
+              "sections": 8,
+              "summary": "কিস্তির ভেতরে সুদ ও আসলের ভাগ, EMI-এর সূত্র, পরিশোধ সূচি, ফ্ল্যাট বনাম ক্রমহ্রাসমান হার, সাথে লোন ক্যালকুলেটর, বাড়তি শোধের ল্যাব এবং ১৬টি MCQ। হারগুলো উদাহরণ।",
+              "topics": [
+                { "t": "সুদ বসে বাকি আসলের ওপর", "a": "balance", "k": "আসল সুদ মাসিক হার মেয়াদ কিস্তি ক্রমহ্রাসমান স্থিতি principal interest reducing balance" },
+                { "t": "কিস্তির সূত্র (EMI)", "a": "emi", "k": "ইএমআই কিস্তি সূত্র শূন্য সুদ EMI formula zero interest instalment" },
+                { "t": "কিস্তির তালিকা", "a": "schedule", "k": "পরিশোধ সূচি বাকি আসল amortisation amortization schedule outstanding balance" },
+                { "t": "ফ্ল্যাট রেট বনাম ক্রমহ্রাসমান", "a": "flat", "k": "ফ্ল্যাট রেট সমতুল্য হার flat rate vs reducing balance effective rate" },
+                { "t": "ল্যাব: কিস্তির ক্যালকুলেটর", "a": "lab", "k": "লোন ক্যালকুলেটর ঋণ কিস্তি বাড়ি গাড়ি ফোন loan EMI calculator home loan" },
+                { "t": "মেয়াদ ও বাড়তি কিস্তি", "a": "save", "k": "মেয়াদ আগাম শোধ সুদ বাঁচানো tenure prepayment extra payment" },
+                { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র formula sheet" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ quiz" }
+              ]
+            }
           ]
         },
         {
