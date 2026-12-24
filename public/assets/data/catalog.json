@@ -569,7 +569,30 @@
               ]
             },
             { "n": 2, "slug": "how-wifi-works", "kind": "chapter", "title": "ওয়াই-ফাই কীভাবে কাজ করে", "en": "How Wi-Fi works", "status": "soon" },
-            { "n": 3, "slug": "how-encryption-works", "kind": "chapter", "title": "এনক্রিপশন কীভাবে কাজ করে", "en": "How encryption works", "status": "soon" },
+            {
+              "n": 3,
+              "slug": "how-encryption-works",
+              "kind": "chapter",
+              "title": "এনক্রিপশন কীভাবে কাজ করে",
+              "en": "How encryption works",
+              "status": "auto-published",
+              "publishedAt": "2026-12-24",
+              "sections": 11,
+              "summary": "এনক্রিপশন কীভাবে কাজ করে: সিজার সাইফার ও তা ভাঙা, XOR ও AES, ডিফি–হেলম্যান চাবি-বিনিময়, পাবলিক কী ও RSA, ডিজিটাল স্বাক্ষর, হ্যাশ, পাসওয়ার্ডের শক্তি আর HTTPS, সাথে ঘোরানো সিজার চাকা, কোড ভাঙা, XOR, রং মেশানো, খেলনা RSA, হ্যাশ ও পাসওয়ার্ড ল্যাব এবং ১৮টি MCQ।",
+              "topics": [
+                { "t": "চাবি, তালা আর আড়িপাতা", "a": "idea", "k": "এনক্রিপশন কী প্লেইনটেক্সট সাইফারটেক্সট চাবি encryption plaintext ciphertext key Kerckhoffs" },
+                { "t": "সিজার সাইফার ও তা ভাঙা", "a": "caesar", "k": "সিজার সাইফার ব্রুট ফোর্স ঘনসংখ্যা বিশ্লেষণ Caesar cipher shift modular arithmetic brute force frequency analysis" },
+                { "t": "এক চাবির তালা: XOR ও AES", "a": "symmetric", "k": "প্রতিসম এনক্রিপশন XOR AES DES symmetric encryption key size one-time pad bits" },
+                { "t": "চাবি পাঠাব কীভাবে", "a": "exchange", "k": "চাবি বিনিময় রং মেশানো ডিফি হেলম্যান Diffie-Hellman key exchange paint mixing man-in-the-middle" },
+                { "t": "দুই চাবির তালা", "a": "public", "k": "পাবলিক কী প্রাইভেট কী public key private key asymmetric padlock one-way function" },
+                { "t": "ল্যাব: ছোট সংখ্যায় RSA", "a": "rsa", "k": "RSA মৌলিক সংখ্যা ডিজিটাল স্বাক্ষর toy RSA primes modular exponent digital signature factoring" },
+                { "t": "হ্যাশ: তথ্যের আঙুলের ছাপ", "a": "hash", "k": "হ্যাশ SHA-256 লবণ hash avalanche salt password storage bcrypt" },
+                { "t": "ল্যাব: পাসওয়ার্ড কত শক্ত", "a": "password", "k": "পাসওয়ার্ড শক্তি এনট্রপি password strength entropy bits brute force time 2FA" },
+                { "t": "সব মিলিয়ে: HTTPS", "a": "https", "k": "HTTPS TLS সার্টিফিকেট তালা চিহ্ন এন্ড-টু-এন্ড certificate padlock end-to-end WhatsApp post-quantum" },
+                { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র সূত্রাবলি formula sheet encryption formulas" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "MCQ বহুনির্বাচনি অনুশীলন quiz practice" }
+              ]
+            },
             { "n": 4, "slug": "how-the-internet-works", "kind": "chapter", "title": "ইন্টারনেট কীভাবে কাজ করে", "en": "How the internet works", "status": "soon" }
           ]
         },

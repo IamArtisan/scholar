@@ -215,3 +215,26 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 - **Interactive visuals added:** (1) চৌম্বক ক্ষেত্রে আধানের পথ (hero): q −3…+3 e (step 1, 0 allowed), m 1–20 proton masses, v 0–10 × 10⁶ m/s (0.5), B 0–2 T (0.05), θ 0–180° (5); oblique 3D view with B to the right, draws circle (θ = 90°), helix or straight line, animated particle (Scholar.loop), live F, r, T, f, pitch and sense of rotation plus step-by-step work panel; one-tap θ = 90° button. Helix drawing caps the displayed pitch/radius ratio at 5 (readout shows the true pitch). (2) B ক্যালকুলেটর: modes straight wire / loop centre / solenoid, I 0–20 A, r/R/L 0–20 cm, N 1–200; B-vs-distance curve with Scholar.plot, readout in T, µT and multiples of Earth's field.
 - **Formulas and worked examples:** dB = (μ₀/4π) I dl sinθ/r², B = μ₀I/2πr, μ₀NI/2R, μ₀nI, μ₀NI/2πr (toroid), ∮B·dl = μ₀I, F = |q|vB sinθ, r = mv sinθ/|q|B, T = 2πm/|q|B, pitch = v cosθ T, F = BIL sinθ, F/l = μ₀I₁I₂/2πd, cyclotron f = qB/2πm and K = q²B²R²/2m, galvanometer NBIA = kφ, H = B cosδ, V = B sinδ, μr = 1 + χ. 11 worked examples and 3 CQs; library `Magnetism` with 15 deterministic node tests covering every printed answer and both labs' slider sweeps.
 - **Review notes and edge cases to spot-check:** B = 0 or q = 0: motion returns kind "line" with r/T/pitch null, page shows "সরলরেখা"; θ = 0°/180° gives F = 0 and a straight path (r = 0); v = 0 shows a stationary particle; r = 0 in the calculator returns null and shows "অসংজ্ঞায়িত (দূরত্ব 0)" with no Infinity. Sense of rotation text assumes viewing along B. Approximate values: Earth's field ≈ 5 × 10⁻⁵ T, fridge magnet ≈ 0.01 T, m_p = 1.67 × 10⁻²⁷ kg, m_e = 9.1 × 10⁻³¹ kg. Terms to check: চৌম্বক প্রবেশ্যতা, প্রবাহ উপাদান, বিচ্যুতি, বিনতি/নতি, চৌম্বক প্রবণতা, অরীয় ক্ষেত্র, প্রত্যয়নী টর্ক, ডি (dees). Ampere definition is the classical (pre-2019) one, labelled "প্রচলিত সংজ্ঞা"; toroid and hysteresis go slightly beyond the core syllabus.
+
+## Week of 2026-12-21
+
+### এনক্রিপশন কীভাবে কাজ করে (How encryption works), Explore · Tech, Chapter 3
+- **Date and route:** 2026-12-24 · [/explore/tech/how-encryption-works/](https://scholar.iamartisan.dev/explore/tech/how-encryption-works/)
+- **Track and topic:** জেনে রাখো · Technology. 11 sections: plaintext/ciphertext/key, Caesar cipher and breaking it, XOR and AES (symmetric), Diffie–Hellman with the paint analogy, public-key idea with the open-padlock analogy, toy RSA and digital signatures, hashing and salt, password strength, HTTPS and end-to-end encryption, formula sheet, 18 MCQs.
+- **Status:** `auto-published`, `publishedAt: 2026-12-24`
+- **Interactive visuals added:**
+  - Caesar wheel (hero): message up to 40 characters, key k 0 to 25 by slider or by dragging the inner wheel, encrypt/decrypt switch, letter-by-letter playback.
+  - Code-breaking lab: guessed key 0 to 25 over three preset messages; letter-frequency bars against typical English, chi-squared distance, try-all-keys sweep.
+  - XOR lab: letter A to Z, 8-bit key 0 to 255 by tapping bits.
+  - Key-exchange lab: p = 23, g = 5, secrets a and b 1 to 21, paint colours plus numbers, eavesdropper view.
+  - Toy RSA lab: p and q from 3 to 23 (primes), e from 3 to 17 (primes), message m 0 to n − 1; m-to-c scatter plot, square-and-multiply steps, factoring attack.
+  - Hash lab: two texts up to 60 characters, 32-bit toy hash, differing bits highlighted.
+  - Password lab: length 1 to 24, guesses per second 10¹ to 10¹², character sets a–z, A–Z, 0–9, 33 symbols; log time scale up to the age of the universe. It never asks for a real password.
+  - Sort game: symmetric, public key or hash, 6 items.
+- **Formulas and worked examples:** C = (P + k) mod 26; c = m ⊕ k; A = gᵃ mod p, s = gᵃᵇ mod p; n = pq, φ = (p − 1)(q − 1), ed mod φ = 1, c = mᵉ mod n, m = cᵈ mod n; signature s = mᵈ mod n; Nᴸ, H = L log₂N, t = Nᴸ/R and Nᴸ/2R. 8 worked examples (XYZ, PHHW, XOR of K, DH with 6 and 15, RSA 3 × 11 and 5 × 11, signature of 5, 8-letter vs 12-character password). Library `public/assets/js/lib/cipher.js` (UMD `Cipher`), tested by `tests/cipher.test.mjs` (19 tests, including a round trip of every message for every valid RSA key in the lab).
+- **Review notes and edge cases to spot-check:**
+  - Bengali terms: প্রতিসম এনক্রিপশন (symmetric), সাইফারটেক্সট, ঘনসংখ্যা বিশ্লেষণ (frequency analysis), একমুখী ফাংশন, ডিজিটাল স্বাক্ষর, আড়িপাতা লোক (eavesdropper), লবণ/salt. Check them against the ICT textbook.
+  - RSA with p = q, e ≥ φ, or gcd(e, φ) ≠ 1 shows why no key exists; m = 0, 1 and n − 1 encrypt to themselves and the lab says so; d = e is flagged as a small-number accident. No character set selected in the password lab shows a message instead of numbers.
+  - The toy hash is FNV-1a with a mixing step, not a secure hash. The two printed SHA-256 values are real and checked by a test.
+  - Simplified on purpose: the HTTPS handshake (TLS 1.3 in four steps), AES internals, RSA padding. Paint is only an analogy.
+  - Facts to recheck over time: 2048-bit RSA as the usual minimum, no quantum computer able to break RSA yet, post-quantum rollout. The page names no factoring record, because it changed in 2026.
