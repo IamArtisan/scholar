@@ -218,6 +218,27 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 
 ## Week of 2026-12-21
 
+### ওয়াই-ফাই কীভাবে কাজ করে (How Wi-Fi works), Explore · Tech, Chapter 2
+- **Date and route:** 2026-12-24 · [/explore/tech/how-wifi-works/](https://scholar.iamartisan.dev/explore/tech/how-wifi-works/)
+- **Track and topic:** জেনে রাখো (general knowledge) · Tech. An explainer for any reader, with no CQs. 10 sections: radio waves, bits on a wave, distance and decibels, walls and the two bands, router placement lab, channels, where speed comes from, everyday and safe use, a formula sheet and 17 MCQs. Links to the HSC Waves chapter (/hsc/physics/1st-paper/waves/#terms).
+- **Status:** `auto-published`, `publishedAt: 2026-12-24`
+- **Interactive visuals added:**
+  - Hero "রাউটার থেকে ফোন": distance 1 to 30 m, 0 to 4 brick walls, 2.4 or 5 GHz, optional wave animation. Shows RSSI, received power, signal level and one-stream link rate.
+  - Letter to wave: A to Z as 8 ASCII bits, sent with 1 bit (0°/180°) or 2 bits (45°/135°/225°/315°) per symbol.
+  - Band comparison: distance 1 to 40 m, 0 to 4 walls, wood/brick/concrete. Plots link rate against distance for both bands.
+  - Router placement heat map: 12 m × 9 m flat, draggable router and phone (arrow keys work too), both bands, three wall types, corner and centre presets. Shows the share of the flat at −67 dBm or better and the weakest spot.
+  - Channel picker: your channel and two neighbours, each 1 to 13, with overlap percentages and the best of 1, 6 and 11.
+- **Formulas and worked examples:** λ = c/f; b = log₂M; P₂/P₁ = (d₁/d₂)²; dBm = 10 log₁₀(P/1 mW); L = 20 log₁₀(4πdf/c); P = 20 − L − nW; f = 2407 + 5n MHz; overlap = 1 − |Δf|/20; R = Nbr/T; C = B log₂(1 + SNR); shared rate 1/Σ(1/R); E = hf. Eight worked examples: 12.3 and 5.79 cm; 2 m to 6 m (1/9, −9.54 dB); 100 mW = 20 dBm and −67 dBm ≈ 0.2 nW; 8 m with two brick walls (−56.2 against −74.8 dBm); channels 3 and 6 (25%); 65 Mbps; Shannon 199.3 Mbps; two devices sharing (5.91 and 32.5 Mbps). All in `public/assets/js/lib/wifi.js`, checked by `tests/wifi.test.mjs` (18 tests).
+- **Review notes and edge cases to spot-check:**
+  - Wall losses are rough typical values (wood 3/5 dB, 5-inch brick 9/15 dB, 4-inch concrete 18/28 dB at 2.4/5 GHz), picked from published ranges that vary a lot. The page says so. Reinforced concrete can be much worse.
+  - The labs count only the straight path and the walls it crosses, with no reflections, furniture or body loss. The page gives a rough 5 to 15 dB uncertainty, which is an estimate.
+  - Link rates are one-antenna 802.11n (20 MHz) and 802.11ac (80 MHz) rates with the standards' minimum receive levels (the 80 MHz levels are the 20 MHz ones plus 6 dB). Real devices often do better, and real downloads are about half the link rate.
+  - RSSI labels (−55, −67, −75, −82 dBm) are rules of thumb.
+  - Edge cases: distances under 1 m count as 1 m; no link shows "সংযোগ নেই"; a path ending on a wall doesn't count that wall; channels outside 1 to 13 are rejected.
+  - 6 GHz (Wi-Fi 6E/7) is mentioned without saying what is allowed in Bangladesh. The regulator's rules could be added after a check.
+  - The health paragraph says Wi-Fi is non-ionising (about 10⁻⁵ eV per photon) and its known effect is slight heating. Check the tone.
+  - Bengali terms to check: বেতার তরঙ্গ, মডুলেশন, দশা, প্রতীক (symbol), ফালি (subcarrier), গোলমাল (noise), কোডিং হার, সংযোগ-গতি (link rate), পথের ক্ষতি (path loss), বিপরীত বর্গ সূত্র.
+
 ### সম্ভাবনা (Probability in daily life), Explore · Everyday math, Chapter 1
 - **Date and route:** 2026-12-24 · [/explore/math/probability/](https://scholar.iamartisan.dev/explore/math/probability/)
 - **Track and topic:** জেনে রাখো (general knowledge) · দৈনন্দিন গণিত. First module of this subject, written for any reader, and a bridge to HSC Higher Math 2nd paper Chapter 10. 9 sections: what probability means, the law of large numbers, a two-dice lab, addition/multiplication/"at least one" rules, the birthday paradox, conditional probability with a medical test, everyday decisions and expected value, a formula sheet and 17 MCQs.
