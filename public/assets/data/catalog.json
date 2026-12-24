@@ -40,7 +40,31 @@
               ]
             },
             { "n": 2, "slug": "motion", "kind": "chapter", "title": "গতি", "en": "Motion", "status": "soon" },
-            { "n": 3, "slug": "force", "kind": "chapter", "title": "বল", "en": "Force", "status": "soon" },
+            {
+              "n": 3,
+              "slug": "force",
+              "kind": "chapter",
+              "title": "বল",
+              "en": "Force",
+              "status": "auto-published",
+              "publishedAt": "2026-12-24",
+              "sections": 12,
+              "summary": "জড়তা, নিউটনের তিনটি গতিসূত্র, মৌলিক বল, সাম্য ও অসাম্য বল, ভরবেগ, সংঘর্ষ, মহাকর্ষ ও ওজন, ঘর্ষণ। চার তলে চাকতি, দুই গাড়ির সংঘর্ষ, সিটবেল্ট, চার জগতে ওজন আর বাক্স ঠেলার ল্যাব, সাথে ৪টি সৃজনশীল প্রশ্ন ও ২০টি MCQ।",
+              "topics": [
+                { "t": "জড়তা ও প্রথম সূত্র", "a": "inertia", "k": "জড়তা স্থিতি জড়তা গতি জড়তা বল নিউটনের প্রথম সূত্র inertia first law force SSC" },
+                { "t": "মৌলিক বল", "a": "fundamental", "k": "মৌলিক বল মহাকর্ষ বিদ্যুৎচৌম্বকীয় তাড়িতচৌম্বক সবল দুর্বল নিউক্লীয় স্পর্শ বল fundamental forces" },
+                { "t": "সাম্য ও অসাম্য বল", "a": "balanced", "k": "সাম্য বল অসাম্য বল লব্ধি বল balanced unbalanced net force" },
+                { "t": "ভরবেগ", "a": "momentum", "k": "ভরবেগ momentum" },
+                { "t": "সংঘর্ষ ও ভরবেগের সংরক্ষণ", "a": "collision", "k": "সংঘর্ষ ভরবেগের সংরক্ষণ স্থিতিস্থাপক পশ্চাৎ বেগ collision conservation recoil" },
+                { "t": "দ্বিতীয় সূত্র", "a": "second-law", "k": "নিউটনের দ্বিতীয় সূত্র নিরাপদ ভ্রমণ সিটবেল্ট F=ma second law seat belt" },
+                { "t": "মহাকর্ষ বল ও ওজন", "a": "gravity", "k": "মহাকর্ষ অভিকর্ষ ওজন ভর gravity weight mass g" },
+                { "t": "তৃতীয় সূত্র", "a": "third-law", "k": "নিউটনের তৃতীয় সূত্র ক্রিয়া প্রতিক্রিয়া third law action reaction rocket" },
+                { "t": "ঘর্ষণ বল", "a": "friction", "k": "ঘর্ষণ স্থিতি ঘর্ষণ গতি ঘর্ষণ আবর্ত ঘর্ষণ প্রবাহী ঘর্ষণ ঘর্ষণ সহগ friction coefficient" },
+                { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র formula sheet" },
+                { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative question" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz" }
+              ]
+            },
             { "n": 4, "slug": "work-power-energy", "kind": "chapter", "title": "কাজ, ক্ষমতা ও শক্তি", "en": "Work, Power and Energy", "status": "soon" },
             { "n": 5, "slug": "states-of-matter-and-pressure", "kind": "chapter", "title": "পদার্থের অবস্থা ও চাপ", "en": "States of Matter and Pressure", "status": "soon" },
             { "n": 6, "slug": "effect-of-heat-on-matter", "kind": "chapter", "title": "বস্তুর উপর তাপের প্রভাব", "en": "Effect of Heat on Matter", "status": "soon" },
