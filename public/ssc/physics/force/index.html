@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>বল · এসএসসি পদার্থবিজ্ঞান · SSC | Scholar</title>
+<meta name="description" content="SSC (নবম-দশম) পদার্থবিজ্ঞান অধ্যায় ৩ বল: জড়তা, নিউটনের তিনটি গতিসূত্র, সাম্য ও অসাম্য বল, ভরবেগ, সংঘর্ষ, মহাকর্ষ, ওজন ও ঘর্ষণ। বাক্স ঠেলা ও সংঘর্ষের ল্যাব, ধাপে ধাপে সমাধান, সৃজনশীল প্রশ্ন ও MCQ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/ssc/physics/force/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="বল · এসএসসি পদার্থবিজ্ঞান · SSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/ssc/physics/force/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+/* this chapter only: no widget is dragged, so a finger on a drawing scrolls the page */
+.stage svg{touch-action:auto}
+.stage svg+svg{border-top:1px solid var(--rule)}
+.work ol{grid-template-columns:minmax(0,1fr)}
+</style>
+</head>
+<body data-chapter="ssc/physics/force" data-chapter-title="বল" data-chapter-sub="এসএসসি পদার্থবিজ্ঞান, অধ্যায় ৩">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/ssc/">এসএসসি</a><span class="sep">/</span><a href="/ssc/physics/">পদার্থবিজ্ঞান</a><span class="sep">/</span><b aria-current="page">৩. বল</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এসএসসি পদার্থবিজ্ঞান, অধ্যায় ৩</div>
+  <h1>বল<span class="en">Force</span></h1>
+  <p class="lead">মেঝেতে একটা চাকতি ঠেলে ছেড়ে দিলে একটু পরে থেমে যায়। তাহলে কি ধাক্কা না দিলে সব জিনিস এমনিতেই থামে? নিচে চারটি তলে <b style="color:var(--a)">একই বেগে</b> চারটি চাকতি ছাড়ো। তল যত মসৃণ, চাকতি তত দূরে যায়। আর ঘর্ষণ একেবারে না থাকলে?</p>
+
+  <div class="lab" id="sl">
+    <div class="lab-head"><b>একই ধাক্কা, চার রকম তল</b><span class="tag">বেগ ঠিক করো, তারপর ছাড়ো</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="slSvg" viewBox="0 0 420 270" role="img" aria-label="কার্পেট, মেঝে, বরফ ও ঘর্ষণহীন তলে একই বেগে ছাড়া চারটি চাকতি কত দূর যায়"></svg></div>
+      <div class="controls">
+        <div class="ctl"><label for="slU">শুরুর বেগ <output id="slUo"></output></label><input type="range" id="slU" min="0" max="4" step="0.1" value="4"></div>
+        <div class="ctl"><label for="slT">সময় <output id="slTo"></output></label><input type="range" id="slT" min="0" max="10" step="0.01" value="2"></div>
+        <div class="btns"><button class="b" type="button" id="slPlay">চাকতি ছাড়ো</button></div>
+        <dl class="readout" id="slOut"></dl>
+      </div>
+    </div>
+    <div class="work"><h6>কী দেখলে</h6><ol id="slWork"></ol></div>
+  </div>
+</header>
+
+<section class="chap" id="inertia" data-title="জড়তা ও প্রথম সূত্র" data-n="৩.১">
+<div class="sec-head"><span class="num">৩.১</span><h2>জড়তা, বল ও নিউটনের প্রথম সূত্র<span class="en">Inertia, force and the first law</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>চাকতি থামার জন্য দায়ী ঘর্ষণ, "ধাক্কা ফুরিয়ে যাওয়া" নয়। ঘর্ষণ না থাকলে চাকতি একই বেগে চলতেই থাকত। এই কথাটাই নিউটনের প্রথম সূত্র।</p>
+<div class="def"><b>নিউটনের প্রথম সূত্র:</b> বাইরে থেকে বল প্রয়োগ না করলে স্থির বস্তু স্থিরই থাকে এবং গতিশীল বস্তু সুষম বেগে সরলরেখায় চলতে থাকে।</div>
+<div class="def"><b>বল:</b> যা স্থির বস্তুকে গতিশীল করে বা করতে চায়, অথবা গতিশীল বস্তুর গতির পরিবর্তন করে বা করতে চায়, তাকে বল বলে। বল ভেক্টর রাশি, একক নিউটন (N)।</div>
+<div class="def"><b>জড়তা:</b> বস্তু যে অবস্থায় আছে সেই অবস্থায় থাকতে চাওয়ার ধর্ম। জড়তার পরিমাপ হলো ভর: ভর যত বেশি, জড়তা তত বেশি।</div>
+<ul>
+  <li><b>স্থিতি জড়তা:</b> স্থির বস্তু স্থির থাকতে চায়। থেমে থাকা বাস হঠাৎ চললে যাত্রী পেছনে হেলে পড়ে, কারণ পা বাসের সাথে এগোয় কিন্তু শরীরের ওপরের অংশ আগের জায়গায় থাকতে চায়।</li>
+  <li><b>গতি জড়তা:</b> চলন্ত বস্তু চলতে চায়। চলন্ত বাস হঠাৎ ব্রেক করলে যাত্রী সামনে ঝুঁকে পড়ে।</li>
+</ul>
+<h3>নিজে যাচাই করো: কোন জড়তা?</h3>
+<div class="sort" id="inSort"></div>
+<p class="small" id="inScore"></p>
+</section>
+
+<section class="chap" id="fundamental" data-title="মৌলিক বল" data-n="৩.২">
+<div class="sec-head"><span class="num">৩.২</span><h2>চারটি মৌলিক বল<span class="en">The four fundamental forces</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>টান, ধাক্কা, ঘর্ষণ, চুম্বকের আকর্ষণ: বল দেখতে অনেক রকম। কিন্তু খুঁটিয়ে দেখলে প্রকৃতির সব বল আসে মাত্র চারটি মৌলিক বল থেকে।</p>
+<div class="tw"><table class="t"><tr><th>মৌলিক বল</th><th>কোথায় দেখি</th><th>পাল্লা</th></tr>
+<tr><td><b>মহাকর্ষ বল</b></td><td>আম মাটিতে পড়া, চাঁদের পৃথিবীকে ঘিরে ঘোরা</td><td>অসীম</td></tr>
+<tr><td><b>বিদ্যুৎচৌম্বকীয় বল</b> (তাড়িতচৌম্বক)</td><td>চার্জ ও চুম্বকের বল; ঘর্ষণ, সুতার টান, স্প্রিংয়ের বলও এখান থেকে আসে</td><td>অসীম</td></tr>
+<tr><td><b>দুর্বল নিউক্লীয় বল</b></td><td>নিউক্লিয়াসের বিটা ক্ষয়</td><td>নিউক্লিয়াসের চেয়েও অনেক কম</td></tr>
+<tr><td><b>সবল নিউক্লীয় বল</b></td><td>নিউক্লিয়াসে প্রোটন ও নিউট্রনকে ধরে রাখা</td><td>প্রায় \(10^{-15}\ \text{m}\)</td></tr></table></div>
+<div class="note"><b>শক্তির ক্রম:</b> সবল নিউক্লীয় &gt; বিদ্যুৎচৌম্বকীয় &gt; দুর্বল নিউক্লীয় &gt; মহাকর্ষ। দুটি প্রোটনের মধ্যে বৈদ্যুতিক বিকর্ষণ মহাকর্ষের প্রায় \(10^{36}\) গুণ! তবু গ্রহ-নক্ষত্রে মহাকর্ষই জেতে, কারণ তারা প্রায় চার্জ নিরপেক্ষ আর ভর বিশাল।</div>
+<h3>স্পর্শ বল ও অস্পর্শ বল<span class="en">Contact and non-contact</span></h3>
+<ul><li><b>স্পর্শ বল:</b> ছোঁয়া লাগে। যেমন ঘর্ষণ, টান, হাতের ধাক্কা।</li><li><b>অস্পর্শ বল:</b> না ছুঁয়েই কাজ করে। যেমন মহাকর্ষ, চুম্বকের বল, দুটি চার্জের বল।</li></ul>
+</section>
+
+<section class="chap" id="balanced" data-title="সাম্য ও অসাম্য বল" data-n="৩.৩">
+<div class="sec-head"><span class="num">৩.৩</span><h2>সাম্য বল ও অসাম্য বল<span class="en">Balanced and unbalanced forces</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>দড়ি টানাটানিতে দুই দল সমান জোরে টানলে দড়ি নড়ে না। বল কিন্তু আছে, দুটোই। শুধু এদের যোগফল শূন্য।</p>
+<div class="def"><b>সাম্য বল:</b> বস্তুর ওপর একাধিক বল কাজ করলেও লব্ধি বল শূন্য হলে বলগুলো সাম্য বল। তখন ত্বরণ শূন্য।</div>
+<div class="def"><b>অসাম্য বল:</b> লব্ধি বল শূন্য না হলে বলগুলো অসাম্য বল। তখন লব্ধির দিকে ত্বরণ হয়।</div>
+<div class="lab" id="tg">
+  <div class="lab-head"><b>50 kg গাড়ির দুই পাশে টান</b><span class="tag">দুই বল সমান করে সময় চালাও</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="tgSvg" viewBox="0 0 420 220" role="img" aria-label="একটি গাড়িকে বাঁয়ে ও ডানে টানা দুই বলের তীর এবং লব্ধি বল"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="tgL">বাঁ দিকে বল <output id="tgLo"></output></label><input type="range" id="tgL" min="0" max="100" step="5" value="40"></div>
+      <div class="ctl"><label for="tgR">ডান দিকে বল <output id="tgRo"></output></label><input type="range" id="tgR" min="0" max="100" step="5" value="80"></div>
+      <div class="ctl"><label for="tgT">সময় <output id="tgTo"></output></label><input type="range" id="tgT" min="0" max="3" step="0.01" value="0"></div>
+      <div class="btns" id="tgB"><button class="b on" type="button" data-u="0">শুরুতে স্থির</button><button class="b" type="button" data-u="1">শুরুতে ডানে 1 m s⁻¹</button><button class="b" type="button" id="tgPlay">চালাও</button></div>
+      <dl class="readout" id="tgOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হলো</h6><ol id="tgWork"></ol></div>
+</div>
+<div class="note"><b>সাবধান!</b> সাম্য বল মানেই বস্তু স্থির, তা নয়। ওপরে দুই বল সমান করে "শুরুতে ডানে 1 m s⁻¹" চাপো: গাড়ি একই বেগে চলতে থাকে। বেগ বদলায় না, এটাই আসল কথা।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">4 kg ভরের একটি বাক্সকে ডানে 30 N ও বাঁয়ে 18 N বলে টানা হচ্ছে। ত্বরণ কত ও কোন দিকে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>বিপরীত দিকের বল বিয়োগ হয়। লব্ধি যেদিকে, ত্বরণও সেদিকে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>লব্ধি বল \(F=30-18=12\ \text{N}\), ডান দিকে</li><li>\(a=\dfrac{F}{m}=\dfrac{12}{4}=3\ \text{m s}^{-2}\)</li></ol></div>
+<span class="ans">3 m s⁻², ডান দিকে</span></div></details>
+<details class="ex"><summary><span class="q">একটি বাক্সকে 20 N অনুভূমিক বলে ঠেললে সেটি 4 m s⁻¹ সমবেগে চলে। ঘর্ষণ বল কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>সমবেগ মানে ত্বরণ শূন্য, তাই লব্ধি বলও শূন্য।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(20-f=0\)</li><li>\(f=20\ \text{N}\), গতির বিপরীত দিকে। বেগের মান 4 m s⁻¹ এখানে লাগেই না।</li></ol></div>
+<span class="ans">20 N</span></div></details>
+</section>
+
+<section class="chap" id="momentum" data-title="ভরবেগ" data-n="৩.৪">
+<div class="sec-head"><span class="num">৩.৪</span><h2>ভরবেগ<span class="en">Momentum</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একই বেগে আসা টেনিস বল হাতে ধরা যায়, কিন্তু ট্রাক থামানো যায় না। আবার খুব ছোট বুলেটও ভয়ংকর, কারণ তার বেগ অনেক। কোনো চলন্ত জিনিস থামানো কতটা কঠিন, তা ভর ও বেগ দুটির ওপরই নির্ভর করে।</p>
+<div class="def"><b>ভরবেগ:</b> বস্তুর ভর ও বেগের গুণফল। \(p=mv\)। এটি ভেক্টর রাশি, দিক বেগের দিকে। একক \(\text{kg m s}^{-1}\), মাত্রা \([\text{MLT}^{-1}]\)।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">1500 kg ভরের একটি গাড়ি 72 km h⁻¹ বেগে চলছে। ভরবেগ কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>আগে বেগকে m s⁻¹ এককে আনো।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(v=\dfrac{72}{3.6}=20\ \text{m s}^{-1}\)</li><li>\(p=mv=1500\times20=30000\ \text{kg m s}^{-1}\)</li></ol></div>
+<span class="ans">3 × 10⁴ kg m s⁻¹</span></div></details>
+<details class="ex"><summary><span class="q">0.16 kg ভরের একটি ক্রিকেট বল 25 m s⁻¹ বেগে যাচ্ছে। 2 kg ভরের একটি খেলনা গাড়ির বেগ কত হলে তার ভরবেগ বলটির সমান হবে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>বলের ভরবেগ \(=0.16\times25=4\ \text{kg m s}^{-1}\)</li><li>গাড়ির বেগ \(v=\dfrac{p}{m}=\dfrac{4}{2}=2\ \text{m s}^{-1}\)</li></ol></div>
+<span class="ans">2 m s⁻¹</span></div></details>
+</section>
+
+<section class="chap" id="collision" data-title="সংঘর্ষ ও ভরবেগের সংরক্ষণ" data-n="৩.৫">
+<div class="sec-head"><span class="num">৩.৫</span><h2>সংঘর্ষ ও ভরবেগের সংরক্ষণ<span class="en">Collisions and conservation of momentum</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ক্যারমে স্ট্রাইকার ঘুঁটিতে লাগলে স্ট্রাইকারের বেগ কমে, ঘুঁটি ছুটে যায়। স্ট্রাইকার যতটুকু ভরবেগ হারায়, ঘুঁটি ঠিক ততটুকু পায়।</p>
+<div class="def"><b>ভরবেগের সংরক্ষণ সূত্র:</b> বাইরে থেকে কোনো বল কাজ না করলে একাধিক বস্তুর মোট ভরবেগ সংঘর্ষের আগে ও পরে সমান থাকে।</div>
+<div class="eq">\[m_1u_1+m_2u_2=m_1v_1+m_2v_2\]</div>
+<p>এখানে \(u_1,u_2\) সংঘর্ষের আগের বেগ আর \(v_1,v_2\) পরের বেগ। এক দিক ধনাত্মক ধরলে উল্টো দিকের বেগ ঋণাত্মক।</p>
+<div class="lab" id="cl">
+  <div class="lab-head"><b>দুই গাড়ির সংঘর্ষ</b><span class="tag">ভর ও বেগ বদলাও, তারপর চালাও</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="clSvg" viewBox="0 0 420 270" role="img" aria-label="দুটি গাড়ির সংঘর্ষ, নিচে প্রতিটির ও মোট ভরবেগের দণ্ড"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="clM1">নীল গাড়ির ভর <output id="clM1o"></output></label><input type="range" id="clM1" min="1" max="5" step="0.5" value="2"></div>
+      <div class="ctl"><label for="clU1">নীল গাড়ির বেগ <output id="clU1o"></output></label><input type="range" id="clU1" min="1" max="6" step="0.5" value="5"></div>
+      <div class="ctl"><label for="clM2">গোলাপি গাড়ির ভর <output id="clM2o"></output></label><input type="range" id="clM2" min="1" max="5" step="0.5" value="3"></div>
+      <div class="ctl"><label for="clU2">গোলাপি গাড়ির বেগ <output id="clU2o"></output></label><input type="range" id="clU2" min="-4" max="0" step="0.5" value="0"></div>
+      <div class="ctl"><label for="clT">সময় <output id="clTo"></output></label><input type="range" id="clT" min="0" max="1" step="0.001" value="0"></div>
+      <div class="btns" id="clB"><button class="b on" type="button" data-e="1">ঠোকর খেয়ে সরে যায়</button><button class="b" type="button" data-e="0">জোড়া লেগে যায়</button><button class="b" type="button" id="clPlay">চালাও</button></div>
+      <dl class="readout" id="clOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>হিসাব মিলিয়ে দেখো</h6><ol id="clWork"></ol></div>
+</div>
+<h3>গতিশক্তির কী হয়?</h3>
+<ul>
+  <li><b>স্থিতিস্থাপক সংঘর্ষ:</b> ভরবেগ ও গতিশক্তি দুটিই আগের সমান থাকে। ল্যাবে "ঠোকর খেয়ে সরে যায়"।</li>
+  <li><b>অস্থিতিস্থাপক সংঘর্ষ:</b> ভরবেগ ঠিক থাকে, কিন্তু কিছু গতিশক্তি তাপ, শব্দ ও বিকৃতিতে চলে যায়। জোড়া লেগে গেলে সবচেয়ে বেশি যায়।</li>
+</ul>
+<p>দ্বিতীয় বস্তু শুরুতে স্থির (\(u_2=0\)) হলে স্থিতিস্থাপক সংঘর্ষের পর:</p>
+<div class="eq">\[v_1=\frac{m_1-m_2}{m_1+m_2}\,u_1,\qquad v_2=\frac{2m_1}{m_1+m_2}\,u_1\]</div>
+<div class="note"><b>মজার ঘটনা:</b> দুই ভর সমান হলে \(v_1=0\) আর \(v_2=u_1\)। অর্থাৎ প্রথমটি থেমে যায়, দ্বিতীয়টি পুরো বেগ নিয়ে ছোটে। ল্যাবে দুই ভর সমান করে দেখো।</div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">2 kg ভরের একটি গাড়ি 6 m s⁻¹ বেগে গিয়ে 4 kg ভরের স্থির গাড়িতে ধাক্কা দিয়ে জোড়া লেগে গেল। মিলিত বেগ কত? কত গতিশক্তি কমল?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(m_1u_1+m_2u_2=(m_1+m_2)v\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(2\times6+4\times0=(2+4)v\)</li><li>\(v=\dfrac{12}{6}=2\ \text{m s}^{-1}\)</li><li>আগে \(E=\frac12\times2\times6^2=36\ \text{J}\), পরে \(\frac12\times6\times2^2=12\ \text{J}\)</li><li>কমেছে \(36-12=24\ \text{J}\)</li></ol></div>
+<span class="ans">2 m s⁻¹, 24 J</span></div></details>
+<details class="ex"><summary><span class="q">4 kg ভরের বস্তু 5 m s⁻¹ বেগে 1 kg ভরের স্থির বস্তুকে স্থিতিস্থাপক ধাক্কা দিল। পরে কার বেগ কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(v_1=\dfrac{4-1}{4+1}\times5=3\ \text{m s}^{-1}\)</li><li>\(v_2=\dfrac{2\times4}{4+1}\times5=8\ \text{m s}^{-1}\)</li><li>যাচাই: আগে \(4\times5=20\), পরে \(4\times3+1\times8=20\ \text{kg m s}^{-1}\)</li></ol></div>
+<span class="ans">3 m s⁻¹ ও 8 m s⁻¹, একই দিকে</span></div></details>
+<details class="ex"><summary><span class="q">4 kg ভরের বন্দুক থেকে 10 g ভরের গুলি 400 m s⁻¹ বেগে বের হলো। বন্দুকের পশ্চাৎ বেগ কত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>গুলি ছোড়ার আগে সব স্থির, তাই মোট ভরবেগ 0। পরেও 0 থাকবে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(0=0.01\times400+4V\)</li><li>\(V=-\dfrac{4}{4}=-1\ \text{m s}^{-1}\)</li><li>ঋণ চিহ্ন মানে গুলির উল্টো দিকে</li></ol></div>
+<span class="ans">1 m s⁻¹, পেছনের দিকে</span></div></details>
+</section>
+
+<section class="chap" id="second-law" data-title="দ্বিতীয় সূত্র" data-n="৩.৬">
+<div class="sec-head"><span class="num">৩.৬</span><h2>নিউটনের দ্বিতীয় সূত্র<span class="en">Newton's second law</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>খালি ঠেলাগাড়ি আর বোঝাই ঠেলাগাড়ি একই জোরে ঠেললে কোনটির বেগ তাড়াতাড়ি বাড়ে? আর জোর দ্বিগুণ করলে?</p>
+<div class="lab" id="fm">
+  <div class="lab-head"><b>বল, ভর ও ত্বরণ</b><span class="tag">রেখা যত খাড়া, ত্বরণ তত বেশি</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="fmCart" viewBox="0 0 420 110" role="img" aria-label="ভর বোঝাই ঠেলাগাড়ি, বল ও ত্বরণের তীর"></svg><svg id="fmSvg" viewBox="0 0 420 220" role="img" aria-label="বেগ-সময় লেখ; ঢাল হলো ত্বরণ"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="fmF">লব্ধি বল F <output id="fmFo"></output></label><input type="range" id="fmF" min="0" max="20" step="1" value="10"></div>
+      <div class="ctl"><label for="fmM">ভর m <output id="fmMo"></output></label><input type="range" id="fmM" min="2" max="10" step="1" value="4"></div>
+      <div class="btns" id="fmB"><button class="b" type="button" data-f="5" data-m="4">F = 5, m = 4</button><button class="b" type="button" data-f="10" data-m="4">বল দ্বিগুণ</button><button class="b" type="button" data-f="5" data-m="8">ভর দ্বিগুণ</button></div>
+      <dl class="readout" id="fmOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হলো</h6><ol id="fmWork"></ol></div>
+</div>
+<div class="def"><b>নিউটনের দ্বিতীয় সূত্র:</b> বস্তুর ভরবেগের পরিবর্তনের হার তার ওপর প্রযুক্ত বলের সমানুপাতিক এবং বল যেদিকে কাজ করে, ভরবেগের পরিবর্তনও সেদিকে হয়।</div>
+<h3>সূত্র থেকে F = ma</h3>
+<ol class="method">
+  <li><span>\(t\) সময়ে বেগ \(u\) থেকে \(v\) হলে ভরবেগের পরিবর্তন \(mv-mu\)।</span></li>
+  <li><span>পরিবর্তনের হার \(\dfrac{mv-mu}{t}=m\,\dfrac{v-u}{t}=ma\)।</span></li>
+  <li><span>তাই \(F\propto ma\), অর্থাৎ \(F=kma\)। 1 N এমনভাবে ঠিক করা হয়েছে যেন \(k=1\) হয়। ফলে \(F=ma\)।</span></li>
+</ol>
+<div class="def"><b>1 নিউটন:</b> যে বল 1 kg ভরের বস্তুর ওপর কাজ করে 1 m s⁻² ত্বরণ সৃষ্টি করে। \(1\ \text{N}=1\ \text{kg m s}^{-2}\)।</div>
+<h3>নিরাপদ ভ্রমণ: সিটবেল্ট কেন?<span class="en">Safe travel</span></h3>
+<p>দুর্ঘটনায় গাড়ি থামলে যাত্রীকেও থামতে হয়। থামার আগে ভরবেগ যা ছিল, পুরোটাই হারাতে হবে। কিন্তু <b>কত সময় ধরে</b> হারাবে, সেটাই ঠিক করে বল কত লাগবে।</p>
+<div class="lab" id="sb">
+  <div class="lab-head"><b>থামার সময় বাড়াও, বল কমাও</b><span class="tag">দুই আয়তের ক্ষেত্রফল সমান</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="sbSvg" viewBox="0 0 420 260" role="img" aria-label="বল-সময় লেখ: কম সময়ে বড় বল, বেশি সময়ে ছোট বল, ক্ষেত্রফল একই"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="sbV">গাড়ির বেগ <output id="sbVo"></output></label><input type="range" id="sbV" min="10" max="100" step="5" value="50"></div>
+      <div class="ctl"><label for="sbD">থামার সময় <output id="sbDo"></output></label><input type="range" id="sbD" min="0.02" max="0.2" step="0.01" value="0.1"></div>
+      <dl class="readout" id="sbOut"></dl>
+      <p class="small">যাত্রীর ভর 60 kg। বল পুরো সময় সমান ধরা হয়েছে, আর সংখ্যাগুলো আনুমানিক।</p>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হলো</h6><ol id="sbWork"></ol></div>
+</div>
+<p>সিটবেল্ট, এয়ারব্যাগ, হেলমেটের ফোম আর গাড়ির চুপসে যাওয়া সামনের অংশ সবাই একই কাজ করে: থামার সময় বাড়িয়ে দেয়। বেগ দ্বিগুণ হলে একই সময়ে থামতে বলও দ্বিগুণ লাগে, তাই গতি কমানোই সবচেয়ে বড় সুরক্ষা।</p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">1000 kg ভরের একটি গাড়ির বেগ 5 s এ 10 m s⁻¹ থেকে 20 m s⁻¹ হলো। কত বল কাজ করেছে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(F=\dfrac{m(v-u)}{t}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(F=\dfrac{1000\times(20-10)}{5}\)</li><li>\(=2000\ \text{N}\)</li></ol></div>
+<span class="ans">2000 N</span></div></details>
+<details class="ex"><summary><span class="q">স্থির 2.5 kg ভরের বস্তুর ওপর 10 N বল 3 s ধরে কাজ করল। শেষ বেগ ও সরণ কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(a=\dfrac{F}{m}=\dfrac{10}{2.5}=4\ \text{m s}^{-2}\)</li><li>\(v=u+at=0+4\times3=12\ \text{m s}^{-1}\)</li><li>\(s=ut+\frac12at^2=0+\frac12\times4\times3^2=18\ \text{m}\)</li></ol></div>
+<span class="ans">12 m s⁻¹, 18 m</span></div></details>
+<details class="ex"><summary><span class="q">0.15 kg ভরের ক্রিকেট বল 20 m s⁻¹ বেগে আসছে। হাত শক্ত রেখে 0.02 s এ, আর হাত পেছনে টেনে 0.1 s এ বল থামালে হাতে গড় বল কত করে লাগে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>ভরবেগের পরিবর্তনের মান \(=0.15\times20=3\ \text{kg m s}^{-1}\)</li><li>শক্ত হাতে \(F=\dfrac{3}{0.02}=150\ \text{N}\)</li><li>হাত টেনে \(F=\dfrac{3}{0.1}=30\ \text{N}\)</li></ol></div>
+<span class="ans">150 N ও 30 N</span></div></details>
+</section>
+
+<section class="chap" id="gravity" data-title="মহাকর্ষ বল ও ওজন" data-n="৩.৭">
+<div class="sec-head"><span class="num">৩.৭</span><h2>মহাকর্ষ বল, ভর ও ওজন<span class="en">Gravity, mass and weight</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>নিউটনের মহাকর্ষ সূত্র:</b> মহাবিশ্বের যেকোনো দুটি বস্তু পরস্পরকে আকর্ষণ করে। এই বল বস্তু দুটির ভরের গুণফলের সমানুপাতিক এবং দূরত্বের বর্গের ব্যস্তানুপাতিক।</div>
+<div class="eq">\[F=G\,\frac{m_1m_2}{d^2},\qquad G=6.673\times10^{-11}\ \text{N m}^2\,\text{kg}^{-2}\]</div>
+<div class="tw"><table class="t c"><tr><th>দূরত্ব</th><td>\(d\)</td><td>\(2d\)</td><td>\(3d\)</td><td>\(\frac{d}{2}\)</td></tr><tr><th>বল</th><td>\(F\)</td><td>\(\frac{F}{4}\)</td><td>\(\frac{F}{9}\)</td><td>\(4F\)</td></tr></table></div>
+<p>পৃথিবীর টানে পড়ন্ত বস্তুর যে ত্বরণ হয় তা অভিকর্ষজ ত্বরণ \(g\)। পৃথিবীর ভর \(M\), ব্যাসার্ধ \(R\) হলে \(mg=\dfrac{GMm}{R^2}\), তাই</p>
+<div class="eq">\[g=\frac{GM}{R^2}\approx9.8\ \text{m s}^{-2}\]</div>
+<p>সূত্রে \(m\) নেই। অর্থাৎ বাতাসের বাধা না থাকলে পাথর আর পালক একই ত্বরণে পড়ে।</p>
+<div class="lab" id="wt">
+  <div class="lab-head"><b>এক ভর, চার জগৎ</b><span class="tag">ভর বদলাও, জগৎ বাছাই করো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="wtSvg" viewBox="0 0 420 290" role="img" aria-label="চাঁদ, মঙ্গল, পৃথিবী ও বৃহস্পতিতে একই ভর ঝোলানো চারটি স্প্রিং নিক্তি"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="wtM">ভর <output id="wtMo"></output></label><input type="range" id="wtM" min="0" max="100" step="1" value="50"></div>
+      <div class="btns" id="wtB"><button class="b" type="button" data-w="0">চাঁদ</button><button class="b" type="button" data-w="1">মঙ্গল</button><button class="b on" type="button" data-w="2">পৃথিবী</button><button class="b" type="button" data-w="3">বৃহস্পতি</button></div>
+      <dl class="readout" id="wtOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হলো</h6><ol id="wtWork"></ol></div>
+</div>
+<div class="tw"><table class="t"><tr><th></th><th>ভর (m)</th><th>ওজন (W = mg)</th></tr>
+<tr><td>কী</td><td>বস্তুতে পদার্থের পরিমাণ</td><td>বস্তুকে পৃথিবী যে বলে টানে</td></tr>
+<tr><td>একক</td><td>kg</td><td>N</td></tr>
+<tr><td>রাশি</td><td>স্কেলার</td><td>ভেক্টর, নিচের দিকে</td></tr>
+<tr><td>জায়গা বদলালে</td><td>বদলায় না</td><td>\(g\) এর সাথে বদলায়</td></tr></table></div>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">50 kg ভরের দুই বন্ধু 1 m দূরে দাঁড়িয়ে। তাদের মধ্যে মহাকর্ষ বল কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(F=\dfrac{6.673\times10^{-11}\times50\times50}{1^2}\)</li><li>\(=1.67\times10^{-7}\ \text{N}\)</li></ol></div>
+<div class="row idea"><b>মানে</b><div>এত ছোট বল টের পাওয়া যায় না। পৃথিবীর ভর বিশাল বলেই তার টান টের পাই।</div></div>
+<span class="ans">1.67 × 10⁻⁷ N</span></div></details>
+<details class="ex"><summary><span class="q">পৃথিবীর ভর 5.97 × 10²⁴ kg ও ব্যাসার্ধ 6.37 × 10⁶ m। ভূপৃষ্ঠে g এর মান বের করো।</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(g=\dfrac{GM}{R^2}=\dfrac{6.673\times10^{-11}\times5.97\times10^{24}}{(6.37\times10^{6})^2}\)</li><li>\(=\dfrac{3.984\times10^{14}}{4.058\times10^{13}}=9.82\ \text{m s}^{-2}\)</li></ol></div>
+<span class="ans">9.82 m s⁻² (প্রায় 9.8)</span></div></details>
+<details class="ex"><summary><span class="q">একজন মানুষের ভর 60 kg। পৃথিবীতে ও চাঁদে (g = 1.62 m s⁻²) ওজন কত?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>পৃথিবীতে \(W=60\times9.8=588\ \text{N}\)</li><li>চাঁদে \(W=60\times1.62=97.2\ \text{N}\), প্রায় ছয় ভাগের এক ভাগ</li><li>ভর দুই জায়গাতেই 60 kg</li></ol></div>
+<span class="ans">588 N ও 97.2 N</span></div></details>
+</section>
+
+<section class="chap" id="third-law" data-title="তৃতীয় সূত্র" data-n="৩.৮">
+<div class="sec-head"><span class="num">৩.৮</span><h2>নিউটনের তৃতীয় সূত্র<span class="en">Newton's third law</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>দেয়ালে ঘুষি মারলে হাতে ব্যথা লাগে। তুমি দেয়ালকে বল দিয়েছ, দেয়ালও তোমাকে ঠিক ততটাই ফিরিয়ে দিয়েছে।</p>
+<div class="def"><b>নিউটনের তৃতীয় সূত্র:</b> প্রত্যেক ক্রিয়ারই একটি সমান ও বিপরীত প্রতিক্রিয়া আছে।</div>
+<div class="note"><b>তাহলে কাটাকাটি হয় না কেন?</b> ক্রিয়া আর প্রতিক্রিয়া কাজ করে <b>দুটি আলাদা বস্তুর</b> ওপর। কাটাকাটি হতে হলে দুই বলকেই একই বস্তুর ওপর থাকতে হয়।</div>
+<h3>জোড়া চেনার নিয়ম</h3>
+<ol class="method">
+  <li><span>একটি বল লেখো: "ক, খ-কে বল দেয়"।</span></li>
+  <li><span>নাম দুটি উল্টে দাও: "খ, ক-কে বল দেয়"। এটাই তার প্রতিক্রিয়া।</span></li>
+  <li><span>দুটি বলই যদি একই বস্তুর ওপর হয়, তবে এরা ক্রিয়া-প্রতিক্রিয়া জোড়া নয়।</span></li>
+</ol>
+<h3>হাঁটা, রকেট আর নৌকা</h3>
+<ul>
+  <li><b>হাঁটা:</b> পা মাটিকে পেছনে ঠেলে, মাটি তোমাকে সামনে ঠেলে। বরফে ঘর্ষণ কম, তাই পেছনে ঠেলা যায় না, হাঁটাও কঠিন।</li>
+  <li><b>রকেট:</b> রকেট গ্যাসকে নিচে ছুড়ে দেয়, গ্যাস রকেটকে ওপরে ঠেলে। তাই বাতাসহীন মহাশূন্যেও রকেট চলে।</li>
+  <li><b>নৌকা:</b> মাঝি বৈঠা দিয়ে পানিকে পেছনে ঠেলে, পানি নৌকাকে সামনে।</li>
+</ul>
+<h3>নিজে যাচাই করো: ক্রিয়া-প্রতিক্রিয়া জোড়া কি না?</h3>
+<div class="sort" id="prSort"></div>
+<p class="small" id="prScore"></p>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">120 kg ভরের স্থির নৌকা থেকে 60 kg ভরের একজন 3 m s⁻¹ বেগে তীরে লাফ দিল। নৌকার বেগ কত হবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>লোকটি নৌকাকে পেছনে ঠেলে, নৌকা তাকে সামনে। দুই বল সমান ও একই সময় ধরে কাজ করে, তাই ভরবেগের পরিবর্তনও সমান ও বিপরীত। পানির বাধা বাদ দাও।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(0=60\times3+120V\)</li><li>\(V=-\dfrac{180}{120}=-1.5\ \text{m s}^{-1}\)</li></ol></div>
+<span class="ans">1.5 m s⁻¹, উল্টো দিকে</span></div></details>
+<details class="ex"><summary><span class="q">ঘোড়া গাড়িকে টানে, গাড়িও ঘোড়াকে সমান বলে পেছনে টানে। তাহলে গাড়ি এগোয় কীভাবে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps"><li>গাড়ির ওপর বল দুটি: ঘোড়ার টান সামনে, রাস্তার ঘর্ষণ পেছনে। টান বেশি হলে গাড়ি এগোয়।</li><li>গাড়ির পেছন-টান কাজ করে ঘোড়ার ওপর, গাড়ির ওপর নয়।</li><li>ঘোড়া পা দিয়ে মাটিকে পেছনে ঠেলে; মাটি ঘোড়াকে সামনে ঠেলে। এই ঠেলা গাড়ির টানের চেয়ে বেশি হলে ঘোড়াও এগোয়।</li></ol></div>
+<span class="ans">দুই বল দুই আলাদা বস্তুর ওপর</span></div></details>
+</section>
+
+<section class="chap" id="friction" data-title="ঘর্ষণ বল" data-n="৩.৯">
+<div class="sec-head"><span class="num">৩.৯</span><h2>ঘর্ষণ বল<span class="en">Friction</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ভারী আলমারি একটু ঠেললে নড়ে না, আরেকটু ঠেললেও না। তারপর হঠাৎ নড়ে ওঠে, আর একবার নড়লে ঠেলা সহজ লাগে। কেন? ল্যাবে বল ধীরে ধীরে বাড়িয়ে <b style="color:var(--b)">ঘর্ষণের তীরটা</b> দেখো।</p>
+<div class="lab" id="fr">
+  <div class="lab-head"><b>বাক্সটা ঠেলে সরাও</b><span class="tag">ঠেলা বাড়াও, কখন নড়ে দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="frBox" viewBox="0 0 420 150" role="img" aria-label="মেঝেতে একটি বাক্স, ঠেলা ও ঘর্ষণ বলের তীর"></svg><svg id="frSvg" viewBox="0 0 420 220" role="img" aria-label="ঠেলা বাড়ালে ঘর্ষণ বল কীভাবে বদলায় তার লেখ"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="frF">ঠেলা <output id="frFo"></output></label><input type="range" id="frF" min="0" max="300" step="1" value="60"></div>
+      <div class="ctl"><label for="frM">বাক্সের ভর <output id="frMo"></output></label><input type="range" id="frM" min="5" max="40" step="1" value="20"></div>
+      <div class="ctl"><label for="frT">সময় <output id="frTo"></output></label><input type="range" id="frT" min="0" max="2" step="0.01" value="0"></div>
+      <div class="btns" id="frB"><button class="b on" type="button" data-s="wood">কাঠের মেঝে</button><button class="b" type="button" data-s="concrete">কংক্রিট</button><button class="b" type="button" data-s="ice">বরফ</button><button class="b" type="button" id="frPlay">2 s ঠেলো</button></div>
+      <dl class="readout" id="frOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>কীভাবে হলো</h6><ol id="frWork"></ol></div>
+</div>
+<div class="def"><b>ঘর্ষণ বল:</b> দুটি তল পরস্পরের সংস্পর্শে থেকে একটি অপরটির ওপর চলতে গেলে বা চলতে চাইলে সংস্পর্শ তলে গতির বিরুদ্ধে যে বাধা তৈরি হয়।</div>
+<p>মসৃণ মনে হলেও সব তলেই খুব ছোট উঁচু-নিচু খাঁজ থাকে। এক তলের খাঁজ আরেক তলের খাঁজে আটকে যায়, আর ছোঁয়া জায়গার অণুগুলোও পরস্পরকে টানে।</p>
+<h3>চার রকম ঘর্ষণ</h3>
+<div class="tw"><table class="t"><tr><th>ঘর্ষণ</th><th>কখন</th><th>উদাহরণ</th></tr>
+<tr><td><b>স্থিতি ঘর্ষণ</b></td><td>ঠেললেও বস্তু নড়ছে না</td><td>ঢালু জায়গায় দাঁড় করানো গাড়ি; হাঁটার সময় পা ও মাটি</td></tr>
+<tr><td><b>গতি ঘর্ষণ (পিছলানো)</b></td><td>এক তল আরেক তলের ওপর পিছলে যাচ্ছে</td><td>মেঝেতে বাক্স টেনে নেওয়া</td></tr>
+<tr><td><b>আবর্ত ঘর্ষণ</b></td><td>গোল জিনিস গড়িয়ে যাচ্ছে</td><td>চাকা, বল বিয়ারিং</td></tr>
+<tr><td><b>প্রবাহী ঘর্ষণ</b></td><td>তরল বা গ্যাসের ভেতর দিয়ে চলা</td><td>প্যারাসুট, পানিতে সাঁতার</td></tr></table></div>
+<p>সাধারণত আবর্ত ঘর্ষণ গতি ঘর্ষণের চেয়ে অনেক কম। তাই ভারী সুটকেসে চাকা লাগানো থাকে।</p>
+<h3>ঘর্ষণ সহগ<span class="en">Coefficient of friction</span></h3>
+<p>সমতল মেঝেতে রাখা বস্তুর অভিলম্ব বল \(N=mg\)। তাহলে</p>
+<ul>
+  <li>স্থিতি ঘর্ষণের সবচেয়ে বড় মান (সীমাস্থ ঘর্ষণ): \(f_s=\mu_sN\)</li>
+  <li>চলার সময় গতি ঘর্ষণ: \(f_k=\mu_kN\)</li>
+</ul>
+<p>\(\mu\) এর একক নেই। সাধারণত \(\mu_k\lt\mu_s\), তাই একবার নড়লে ঠেলা সহজ লাগে।</p>
+<h3>ঘর্ষণ: দরকারি উপদ্রব</h3>
+<div class="tw"><table class="t"><tr><th>ঘর্ষণ না থাকলে যা হতো না</th><th>ঘর্ষণের ক্ষতি</th></tr>
+<tr><td>হাঁটা, কাগজে লেখা, গাড়ির ব্রেক, দেয়ালে পেরেক আটকে থাকা, দেশলাই জ্বালানো</td><td>যন্ত্র ক্ষয়ে যায়, শক্তি তাপ হয়ে নষ্ট হয়, জ্বালানি বেশি লাগে</td></tr></table></div>
+<ul>
+  <li><b>বাড়াতে:</b> টায়ারে ও জুতার তলায় খাঁজ কাটা, খেলোয়াড়ের বুটে স্পাইক।</li>
+  <li><b>কমাতে:</b> তেল বা গ্রিজ, চাকা ও বল বিয়ারিং, তল মসৃণ করা, গাড়ি ও বিমানের সরু আকৃতি।</li>
+</ul>
+<h3>সমাধানকৃত উদাহরণ</h3>
+<details class="ex"><summary><span class="q">20 kg ভরের বাক্স ও মেঝের মধ্যে μₛ = 0.5 এবং μₖ = 0.3। বাক্সটি (i) 80 N, (ii) 100 N বলে ঠেললে কী হবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>আগে দেখো ঠেলা সীমাস্থ ঘর্ষণ পার হলো কি না।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(N=mg=20\times9.8=196\ \text{N}\)</li><li>সীমাস্থ ঘর্ষণ \(=0.5\times196=98\ \text{N}\)</li><li>(i) \(80&lt;98\), তাই নড়বে না। ঘর্ষণ তখন 80 N, 98 N নয়।</li><li>(ii) \(100&gt;98\), তাই চলবে। গতি ঘর্ষণ \(=0.3\times196=58.8\ \text{N}\)</li><li>\(a=\dfrac{100-58.8}{20}=2.06\ \text{m s}^{-2}\)</li></ol></div>
+<span class="ans">(i) স্থির, ঘর্ষণ 80 N (ii) 2.06 m s⁻²</span></div></details>
+<details class="ex"><summary><span class="q">72 km h⁻¹ বেগের গাড়ি ব্রেক কষে চাকা পিছলে থামে। শুকনা রাস্তায় μₖ = 0.8, ভেজা রাস্তায় 0.4 হলে কত দূরে থামবে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>মন্দন \(a=\dfrac{\mu mg}{m}=\mu g\), আর \(v^2=u^2-2as\) থেকে \(s=\dfrac{u^2}{2\mu g}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps"><li>\(u=\dfrac{72}{3.6}=20\ \text{m s}^{-1}\)</li><li>শুকনা: \(s=\dfrac{20^2}{2\times0.8\times9.8}=25.5\ \text{m}\)</li><li>ভেজা: \(s=\dfrac{20^2}{2\times0.4\times9.8}=51.0\ \text{m}\)</li></ol></div>
+<span class="ans">25.5 m ও 51.0 m: বৃষ্টিতে দ্বিগুণ দূরত্ব লাগে</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি<span class="en">Formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো, যেমন ভরবেগ" aria-label="সূত্র খোঁজো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">লব্ধি বল (বিপরীত দিকের দুই বল)</div><div class="eq">\(F=F_1-F_2\)</div><div class="fw">শূন্য হলে সাম্য বল, ত্বরণ নেই।</div></div>
+<div class="fitem"><div class="fn">ভরবেগ</div><div class="eq">\(p=mv\)</div><div class="fw">একক kg m s⁻¹, দিক বেগের দিকে।</div></div>
+<div class="fitem"><div class="fn">ভরবেগের সংরক্ষণ</div><div class="eq">\(m_1u_1+m_2u_2=m_1v_1+m_2v_2\)</div><div class="fw">বাইরের বল না থাকলে সব সংঘর্ষে খাটে।</div></div>
+<div class="fitem"><div class="fn">জোড়া লেগে গেলে মিলিত বেগ</div><div class="eq">\(v=\dfrac{m_1u_1+m_2u_2}{m_1+m_2}\)</div><div class="fw">গতিশক্তি কমে যায়।</div></div>
+<div class="fitem"><div class="fn">স্থিতিস্থাপক সংঘর্ষ (u₂ = 0)</div><div class="eq">\(v_1=\dfrac{m_1-m_2}{m_1+m_2}u_1,\ v_2=\dfrac{2m_1}{m_1+m_2}u_1\)</div><div class="fw">গতিশক্তিও সমান থাকে।</div></div>
+<div class="fitem"><div class="fn">বন্দুকের পশ্চাৎ বেগ</div><div class="eq">\(V=-\dfrac{mv}{M}\)</div><div class="fw">m, v গুলির; M বন্দুকের ভর।</div></div>
+<div class="fitem"><div class="fn">দ্বিতীয় সূত্র</div><div class="eq">\(F=ma=\dfrac{m(v-u)}{t}\)</div><div class="fw">F লব্ধি বল। 1 N = 1 kg m s⁻²।</div></div>
+<div class="fitem"><div class="fn">মহাকর্ষ সূত্র</div><div class="eq">\(F=\dfrac{Gm_1m_2}{d^2}\)</div><div class="fw">d = দুই বস্তুর কেন্দ্রের দূরত্ব।</div></div>
+<div class="fitem"><div class="fn">অভিকর্ষজ ত্বরণ</div><div class="eq">\(g=\dfrac{GM}{R^2}\)</div><div class="fw">বস্তুর ভরের ওপর নির্ভর করে না।</div></div>
+<div class="fitem"><div class="fn">ওজন</div><div class="eq">\(W=mg\)</div><div class="fw">একক N। জায়গা বদলালে বদলায়।</div></div>
+<div class="fitem"><div class="fn">সীমাস্থ (স্থিতি) ঘর্ষণ</div><div class="eq">\(f_s=\mu_sN\)</div><div class="fw">এর কম ঠেলায় ঘর্ষণ = ঠেলা।</div></div>
+<div class="fitem"><div class="fn">গতি ঘর্ষণ</div><div class="eq">\(f_k=\mu_kN\)</div><div class="fw">সমতলে N = mg।</div></div>
+<div class="fitem"><div class="fn">ঘর্ষণে থামার দূরত্ব</div><div class="eq">\(s=\dfrac{u^2}{2\mu_kg}\)</div><div class="fw">বেগ দ্বিগুণ হলে দূরত্ব চার গুণ।</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions (board-style)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রশ্নগুলো বোর্ডের ধাঁচে এই পাতার জন্য লেখা। আগে খাতায় নিজে চেষ্টা করো, তারপর সমাধান খোলো।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> 2000 kg ভরের একটি মাইক্রোবাস 15 m s⁻¹ বেগে গিয়ে থেমে থাকা 1000 kg ভরের একটি গাড়িকে ধাক্কা দিল। ধাক্কার পর দুটি একসাথে আটকে চলতে লাগল। ধাক্কা স্থায়ী হয় 0.1 s।<br>(ক) ভরবেগ কাকে বলে? (খ) হাঁটার সময় মাটি আমাদের সামনে ঠেলে কেন? (গ) ধাক্কার পর গাড়ি দুটির মিলিত বেগ কত? (ঘ) ধাক্কার সময় দুই গাড়ির ওপর বল সমান হলেও ছোট গাড়ির ক্ষতির ঝুঁকি বেশি কেন, গাণিতিকভাবে দেখাও।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>বস্তুর ভর ও বেগের গুণফলকে ভরবেগ বলে।</div></div>
+<div class="row"><b>(খ)</b><div>হাঁটার সময় পা মাটিকে পেছনের দিকে ঠেলে। তৃতীয় সূত্র অনুযায়ী মাটি পায়ের ওপর সমান বল উল্টো দিকে, অর্থাৎ সামনে দেয়। ঘর্ষণের কারণে পা পিছলে যায় না বলেই এই ঠেলা পাওয়া যায়।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(m_1u_1+m_2u_2=(m_1+m_2)v\)</li><li>\(2000\times15+1000\times0=3000\,v\)</li><li>\(v=\dfrac{30000}{3000}=10\ \text{m s}^{-1}\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>মাইক্রোবাসের ওপর বল \(=\dfrac{2000\times(10-15)}{0.1}=-1\times10^{5}\ \text{N}\)</li><li>গাড়ির ওপর বল \(=\dfrac{1000\times(10-0)}{0.1}=1\times10^{5}\ \text{N}\); মান সমান, দিক উল্টো</li><li>মাইক্রোবাসের ত্বরণের মান \(=\dfrac{10^5}{2000}=50\ \text{m s}^{-2}\)</li><li>গাড়ির ত্বরণ \(=\dfrac{10^5}{1000}=100\ \text{m s}^{-2}\), অর্থাৎ দ্বিগুণ</li><li>ছোট গাড়ির বেগ একই সময়ে দ্বিগুণ বদলায়, তাই তার যাত্রীদের ওপর বলও বেশি পড়ে। এজন্য ঝুঁকি বেশি।</li></ol></div>
+<span class="ans">(গ) 10 m s⁻¹ (ঘ) ত্বরণ 50 বনাম 100 m s⁻²</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> রাফি মেঝেতে রাখা 25 kg ভরের একটি স্থির বাক্সকে 150 N অনুভূমিক বলে 4 s ঠেলল। তখন বাক্সের বেগ হলো 8 m s⁻¹। এরপর সে ঠেলা বন্ধ করল। বাক্স থেকে দরজা শুরুতে 25 m দূরে ছিল।<br>(ক) ঘর্ষণ বল কাকে বলে? (খ) সুটকেসে চাকা লাগানো থাকে কেন? (গ) মেঝের ঘর্ষণ বল কত? (ঘ) বাক্সটি নিজে নিজে দরজা পর্যন্ত পৌঁছাবে কি? গাণিতিকভাবে বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>সংস্পর্শে থাকা দুটি তলের একটি অপরটির ওপর চললে বা চলতে চাইলে সংস্পর্শ তলে গতির বিরুদ্ধে যে বাধা তৈরি হয়, তাকে ঘর্ষণ বল বলে।</div></div>
+<div class="row"><b>(খ)</b><div>চাকা থাকলে সুটকেস পিছলায় না, গড়ায়। আবর্ত ঘর্ষণ গতি ঘর্ষণের চেয়ে অনেক কম, তাই অল্প বলেই সুটকেস টানা যায়।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(a=\dfrac{v-u}{t}=\dfrac{8-0}{4}=2\ \text{m s}^{-2}\)</li><li>লব্ধি বল \(=ma=25\times2=50\ \text{N}\)</li><li>\(150-f=50\), তাই \(f=100\ \text{N}\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>ঠেলার সময় দূরত্ব \(s_1=\frac12\times2\times4^2=16\ \text{m}\)</li><li>ঠেলা বন্ধের পর শুধু ঘর্ষণ, মন্দন \(=\dfrac{100}{25}=4\ \text{m s}^{-2}\)</li><li>\(0=8^2-2\times4\times s_2\), তাই \(s_2=8\ \text{m}\)</li><li>মোট \(=16+8=24\ \text{m}\), যা 25 m এর কম</li><li>তাই বাক্স দরজার 1 m আগেই থেমে যাবে।</li></ol></div>
+<span class="ans">(গ) 100 N (ঘ) না, 1 m আগে থামবে</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> একজন নভোচারী সর্বোচ্চ 500 N বল দিয়ে কোনো জিনিস তুলতে পারেন। তাঁর সামনে 200 kg ভরের একটি যন্ত্র। পৃথিবীতে g = 9.8 m s⁻² এবং চাঁদে 1.62 m s⁻²।<br>(ক) ওজন কাকে বলে? (খ) পাহাড়ের চূড়ায় বস্তুর ওজন সামান্য কমে, কিন্তু ভর কমে না কেন? (গ) চাঁদে যন্ত্রটির ওজন কত? (ঘ) চাঁদে যন্ত্রটি তোলা সহজ হলেও ঘর্ষণহীন মেঝেতে 100 N বলে ঠেলে গতিশীল করা পৃথিবীর চেয়ে সহজ নয়। যুক্তি দাও।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>কোনো বস্তুকে পৃথিবী যে বল দিয়ে নিজের কেন্দ্রের দিকে টানে, তাকে বস্তুর ওজন বলে।</div></div>
+<div class="row"><b>(খ)</b><div>চূড়া পৃথিবীর কেন্দ্র থেকে একটু দূরে, তাই সেখানে \(g\) কিছুটা কম এবং ওজন \(W=mg\) কমে। ভর হলো বস্তুতে পদার্থের পরিমাণ, জায়গা বদলালে সেটি বদলায় না।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(W=mg=200\times1.62=324\ \text{N}\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>তুলতে লাগে ওজনের সমান বল। পৃথিবীতে \(200\times9.8=1960\ \text{N}\), যা 500 N এর বেশি, তাই তোলা যাবে না</li><li>চাঁদে লাগে 324 N, যা 500 N এর কম, তাই তোলা যাবে</li><li>কিন্তু ঠেলে গতি বাড়াতে \(a=\dfrac{F}{m}=\dfrac{100}{200}=0.5\ \text{m s}^{-2}\)। এখানে \(g\) নেই</li><li>ভর, অর্থাৎ জড়তা দুই জায়গায় সমান। তাই ত্বরণও দুই জায়গায় 0.5 m s⁻²।</li></ol></div>
+<span class="ans">(গ) 324 N (ঘ) দুই জায়গায়ই 0.5 m s⁻²</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> 90 km h⁻¹ বেগের একটি গাড়ি হঠাৎ দেয়ালে ধাক্কা খেয়ে থামল। চালক ও যাত্রী দুজনেরই ভর 60 kg। চালকের সিটবেল্ট ছিল, তিনি 0.15 s এ থামেন। যাত্রীর সিটবেল্ট ছিল না, তিনি ড্যাশবোর্ডে লেগে 0.01 s এ থামেন।<br>(ক) জড়তা কী? (খ) বোঝাই ট্রাক থামানো খালি ট্রাকের চেয়ে কঠিন কেন? (গ) ধাক্কার আগে যাত্রীর ভরবেগ কত ছিল? (ঘ) সিটবেল্ট কীভাবে চালককে রক্ষা করল, দুজনের ওপর বলের তুলনা করে দেখাও।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>বস্তু যে অবস্থায় আছে, সেই অবস্থায় থাকতে চাওয়ার ধর্মকে জড়তা বলে।</div></div>
+<div class="row"><b>(খ)</b><div>বোঝাই ট্রাকের ভর বেশি, তাই একই বেগে ভরবেগও বেশি। একই সময়ে থামাতে হলে বেশি ভরবেগ কমাতে হয়, অর্থাৎ \(F=\dfrac{mv-mu}{t}\) অনুযায়ী বেশি বল লাগে।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps"><li>\(v=\dfrac{90}{3.6}=25\ \text{m s}^{-1}\)</li><li>\(p=60\times25=1500\ \text{kg m s}^{-1}\)</li></ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps"><li>চালকের ওপর গড় বল \(=\dfrac{1500}{0.15}=10000\ \text{N}\)</li><li>যাত্রীর ওপর গড় বল \(=\dfrac{1500}{0.01}=150000\ \text{N}\)</li><li>দুজনের ভরবেগের পরিবর্তন সমান, কিন্তু সিটবেল্ট থামার সময় 15 গুণ বাড়িয়েছে, তাই বল 15 ভাগের এক ভাগ হয়েছে</li><li>তাছাড়া বেল্ট বলটা বুক ও কোমরে ছড়িয়ে দেয়, এক জায়গায় পড়তে দেয় না।</li></ol></div>
+<span class="ans">(গ) 1500 kg m s⁻¹ (ঘ) 10 kN বনাম 150 kN</span></div></details>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল আর কেন, তা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/ssc/physics/">← সব অধ্যায়: পদার্থবিজ্ঞান</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/newtonian.js"></script>
+<script src="/assets/js/lib/ssc-force.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, fmt, p, el, arrow, text, readout, work } = Scholar;
+  const F = SscForce, N = Newtonian;
+  const line = (svg, x1, y1, x2, y2, color, w, extra) => el('line', Object.assign({ x1, y1, x2, y2, style: 'stroke:var(' + color + ')', 'stroke-width': w || 1 }, extra || {}), svg);
+  const mid = (size, extra) => Object.assign({ 'text-anchor': 'middle', 'font-size': size || 13 }, extra || {});
+  const pick = (box, b, sel) => $$(sel, box).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+  const MS = ' m s⁻¹', MS2 = ' m s⁻²', KMS = ' kg m s⁻¹';
+  const big = v => (v >= 1e4 ? fmt(v / 1000, 1) + ' kN' : fmt(v, 0) + ' N');
+  // Play button for a time slider: runs from 0 to its max in `secs` seconds. With reduced motion it jumps to the end.
+  function player(btn, slider, secs, draw) {
+    const b = $(btn), s = $(slider), max = +s.max, label = b.textContent;
+    let q = 0;
+    const lp = Scholar.loop(dt => {
+      q = Math.min(max, q + dt * max / secs); s.value = q; draw();
+      if (q >= max) { b.textContent = label; return false; }
+    });
+    const stop = () => { lp.stop(); b.textContent = label; };
+    b.addEventListener('click', () => {
+      if (lp.running) { stop(); return; }
+      q = 0; s.value = 0;
+      if (lp.start()) b.textContent = 'থামাও'; else { s.value = max; draw(); }
+    });
+    s.addEventListener('input', () => { stop(); draw(); });
+    return { reset() { stop(); s.value = 0; } };
+  }
+  function cart(svg, x, y, w, h, color, label) { // x = left edge, y = ground
+    el('rect', { x, y: y - 10 - h, width: w, height: h, rx: 6, style: 'fill:var(' + color + ');fill-opacity:.25;stroke:var(' + color + ')', 'stroke-width': 2 }, svg);
+    [0.25, 0.75].forEach(k => el('circle', { cx: x + w * k, cy: y - 6, r: 6, style: 'fill:var(--ink)' }, svg));
+    if (label) text(svg, x + w / 2, y - 6 - h / 2, label, '--ink', mid(12));
+  }
+
+  /* ---------- hero: one launch speed, four surfaces (20 m track) ---------- */
+  const slSvg = $('#slSvg'), LC = ['--b', '--c', '--a', '--r'];
+  function slDraw() {
+    const u = +$('#slU').value, t = +$('#slT').value, X0 = 14, PX = 19;
+    slSvg.textContent = '';
+    const S = F.LANES.map(l => F.slide(u, l.mu, t));
+    F.LANES.forEach((l, i) => {
+      const y = 48 + i * 58, s = S[i], x = Math.min(s.x, 20.4), out = s.x > 20.4;
+      text(slSvg, X0, y - 26, l.name, LC[i], { 'font-size': 13 });
+      line(slSvg, X0, y, X0 + 20 * PX, y, l.mu ? '--ink' : '--muted', l.mu ? 1 + l.mu * 8 : 1);
+      line(slSvg, X0, y - 9, X0 + x * PX, y - 9, LC[i], 4, { opacity: .3 });
+      if (!out) el('circle', { cx: X0 + x * PX, cy: y - 10, r: 8, style: 'fill:var(' + LC[i] + ')' }, slSvg);
+      const say = out ? 'চলছেই →' : s.stopped ? (u ? 'থেমেছে: ' + fmt(s.x, 1) + ' m' : 'স্থির') : fmt(s.x, 1) + ' m';
+      text(slSvg, X0 + 20 * PX, y - 26, say, '--ink', { 'text-anchor': 'end', 'font-size': 12 });
+    });
+    for (let m = 0; m <= 20; m += 5) { line(slSvg, X0 + m * PX, 232, X0 + m * PX, 240, '--muted'); text(slSvg, X0 + m * PX, 256, m + ' m', '--muted', { 'font-size': 11, 'text-anchor': m === 0 ? 'start' : m === 20 ? 'end' : 'middle' }); }
+    line(slSvg, X0, 236, X0 + 20 * PX, 236, '--muted');
+    $('#slUo').textContent = fmt(u, 1) + MS; $('#slTo').textContent = fmt(t, 1) + ' s';
+    readout($('#slOut'), ['কার্পেটে বেগ', 'মেঝেতে বেগ', 'বরফে বেগ', 'ঘর্ষণ না থাকলে বেগ'].map((n, i) => [n, fmt(S[i].v, 2) + MS]));
+    work($('#slWork'), u === 0 ? [['ধাক্কা না দিলে চারটি চাকতিই স্থির থাকে: স্থির বস্তু স্থিরই থাকতে চায়', '']] : [
+      ['থামতে লাগা দূরত্ব: ঘর্ষণ যত কম, তত বেশি', F.LANES.slice(0, 3).map((l, i) => l.name + ' ' + fmt(S[i].dStop, 1) + ' m').join(', ')],
+      ['ঘর্ষণ শূন্য হলে থামানোর কেউ নেই, তাই বেগ কখনো বদলায় না', 'v = ' + fmt(u, 1) + MS + ', সব সময়'],
+      ['চাকতি "এমনিতে" থামে না, ঘর্ষণ বল তাকে থামায়', '']
+    ]);
+  }
+  player('#slPlay', '#slT', 6, slDraw);
+  $('#slU').addEventListener('input', slDraw);
+  slDraw();
+
+  /* ---------- which inertia ---------- */
+  Scholar.sortGame($('#inSort'), $('#inScore'), [
+    ['থেমে থাকা বাস হঠাৎ চললে যাত্রী পেছনে হেলে পড়ে', 's', 'শরীরের ওপরের অংশ স্থির থাকতে চায়।'],
+    ['চলন্ত বাস ব্রেক করলে যাত্রী সামনে ঝুঁকে পড়ে', 'm', 'শরীর আগের বেগে চলতে চায়।'],
+    ['কম্বল ঝাড়লে ধুলা আলাদা হয়ে যায়', 's', 'কম্বল হঠাৎ সরে যায়, ধুলা আগের জায়গায় থাকতে চায়।'],
+    ['লং জাম্পের আগে খেলোয়াড় দৌড়ে আসে', 'm', 'দৌড়ের বেগ লাফের সময়ও বজায় থাকে, তাই বেশি দূরে যাওয়া যায়।'],
+    ['গ্লাসের ওপরের কার্ড টোকা দিলে কয়েন গ্লাসের ভেতরে পড়ে', 's', 'কার্ড ছুটে যায়, কয়েন স্থির থাকতে চায়, তারপর নিচে পড়ে।'],
+    ['সুইচ বন্ধ করলেও পাখা কিছুক্ষণ ঘোরে', 'm', 'ঘুরন্ত পাখা ঘুরতেই চায়; বাতাস ও ঘর্ষণ ধীরে ধীরে থামায়।']
+  ], [['s', 'স্থিতি জড়তা'], ['m', 'গতি জড়তা']]);
+
+  /* ---------- balanced and unbalanced forces ---------- */
+  const tgSvg = $('#tgSvg'), TM = 50;
+  let tgU = 0;
+  function tgDraw() {
+    const L = +$('#tgL').value, R = +$('#tgR').value, t = +$('#tgT').value, s = F.twoForces(L, R, TM, tgU, t);
+    const PX = 7, X0 = 190, y = 170, cx = X0 + s.x * PX, k = 0.85;
+    tgSvg.textContent = '';
+    line(tgSvg, 8, y, 412, y, '--ink', 2);
+    for (let m = -25; m <= 30; m += 5) { line(tgSvg, X0 + m * PX, y, X0 + m * PX, y + 6, '--muted'); if (m % 10 === 0) text(tgSvg, X0 + m * PX, y + 22, fmt(m) + ' m', '--muted', mid(11)); }
+    if (t > 0) line(tgSvg, X0, y - 60, X0, y, '--muted', 1, { 'stroke-dasharray': '3 4' });
+    if (L) arrow(tgSvg, cx - 20, y - 28, cx - 20 - L * k, y - 28, '--b', 'hB');
+    if (R) arrow(tgSvg, cx + 20, y - 28, cx + 20 + R * k, y - 28, '--a', 'hA');
+    cart(tgSvg, cx - 20, y, 40, 34, '--c', '50 kg');
+    text(tgSvg, 12, 24, '← ' + L + ' N', '--b', { 'font-size': 14 });
+    text(tgSvg, 408, 24, R + ' N →', '--a', { 'text-anchor': 'end', 'font-size': 14 });
+    if (s.net) arrow(tgSvg, cx, 86, cx + s.net * k, 86, '--r', 'hR', { 'stroke-width': 4 });
+    text(tgSvg, 210, 60, s.net ? 'লব্ধি ' + fmt(Math.abs(s.net)) + ' N ' + (s.net > 0 ? 'ডানে' : 'বাঁয়ে') : 'লব্ধি 0: সাম্য বল', '--r', mid(14));
+    $('#tgLo').textContent = L + ' N'; $('#tgRo').textContent = R + ' N'; $('#tgTo').textContent = fmt(t, 1) + ' s';
+    readout($('#tgOut'), [['লব্ধি বল', fmt(s.net) + ' N'], ['ত্বরণ', fmt(s.a, 2) + MS2], ['এখন বেগ', fmt(s.v, 2) + MS], ['সরণ', fmt(s.x, 2) + ' m']]);
+    work($('#tgWork'), [
+      ['ডান দিক ধনাত্মক ধরে লব্ধি বল', 'F = ' + R + ' − ' + L + ' = ' + fmt(s.net) + ' N'],
+      ['ত্বরণ = লব্ধি বল ÷ ভর', 'a = ' + fmt(s.net) + ' ÷ 50 = ' + fmt(s.a, 2) + MS2],
+      ['এখন বেগ', 'v = ' + tgU + ' + ' + p(s.a, 2) + ' × ' + fmt(t, 2) + ' = ' + fmt(s.v, 2) + MS],
+      [s.balanced ? (tgU ? 'বল সাম্যে আছে, তাই গাড়ি একই বেগে চলছে' : 'বল সাম্যে আছে, তাই স্থির গাড়ি স্থিরই আছে') : 'বল অসাম্য, তাই বেগ বদলাচ্ছে', '']
+    ]);
+  }
+  const tgP = player('#tgPlay', '#tgT', 3, tgDraw);
+  ['#tgL', '#tgR'].forEach(s => $(s).addEventListener('input', () => { tgP.reset(); tgDraw(); }));
+  $('#tgB').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (!b) return; tgU = +b.dataset.u; pick($('#tgB'), b, '[data-u]'); tgP.reset(); tgDraw(); });
+  tgDraw();
+
+  /* ---------- collision: the slider runs to 1.8 × the contact time ---------- */
+  const clSvg = $('#clSvg');
+  let clE = 1;
+  function clDraw() {
+    const m1 = +$('#clM1').value, m2 = +$('#clM2').value, u1 = +$('#clU1').value, u2 = +$('#clU2').value;
+    const c = N.collide(m1, m2, u1, u2, clE), t = +$('#clT').value * 1.8 * 4 / (u1 - u2), s = N.collisionAt(m1, m2, u1, u2, clE, 4, t);
+    const PX = 22, X0 = 151, y = 104;
+    clSvg.textContent = '';
+    line(clSvg, 6, y, 414, y, '--ink', 2);
+    const x1 = X0 + s.x1 * PX, x2 = X0 + s.x2 * PX, h = m => 20 + m * 5;
+    cart(clSvg, x1 - 44, y, 44, h(m1), '--a', fmt(m1) + ' kg'); cart(clSvg, x2, y, 44, h(m2), '--b', fmt(m2) + ' kg');
+    const va = (cx, m, v, col, mk) => { const yy = y - 20 - h(m); if (v) arrow(clSvg, cx, yy, cx + v * 8, yy, col, mk); };
+    va(x1 - 22, m1, s.v1, '--a', 'hA'); va(x2 + 22, m2, s.v2, '--b', 'hB');
+    text(clSvg, 10, 20, s.after ? 'সংঘর্ষের পরে' : 'সংঘর্ষের আগে', s.after ? '--r' : '--muted', { 'font-size': 14 });
+    const P = [['নীল', m1 * s.v1, '--a'], ['গোলাপি', m2 * s.v2, '--b'], ['মোট', c.pBefore, '--r']];
+    P.forEach(([n, v, col], i) => {
+      const yy = 142 + i * 40, w = Math.abs(v) * 4.2;
+      el('rect', { x: v < 0 ? 210 - w : 210, y: yy, width: w, height: 20, rx: 4, style: 'fill:var(' + col + ');fill-opacity:.45;stroke:var(' + col + ')' }, clSvg);
+      text(clSvg, 10, yy - 4, n + ' p = ' + fmt(v, 1), col, { 'font-size': 12 });
+    });
+    line(clSvg, 210, 134, 210, 250, '--ink', 1.5);
+    text(clSvg, 410, 264, 'ভরবেগ, ডানে + বাঁয়ে −', '--muted', { 'text-anchor': 'end', 'font-size': 11 });
+    $('#clM1o').textContent = fmt(m1) + ' kg'; $('#clM2o').textContent = fmt(m2) + ' kg';
+    $('#clU1o').textContent = fmt(u1) + MS; $('#clU2o').textContent = fmt(u2) + MS; $('#clTo').textContent = fmt(t, 2) + ' s';
+    readout($('#clOut'), [['নীলের বেগ পরে', fmt(c.v1, 2) + MS], ['গোলাপির বেগ পরে', fmt(c.v2, 2) + MS], ['গতিশক্তি আগে', fmt(c.KEb, 1) + ' J'], ['গতিশক্তি পরে', fmt(c.KEa, 1) + ' J']]);
+    work($('#clWork'), [
+      ['আগে মোট ভরবেগ', fmt(m1) + ' × ' + fmt(u1) + ' + ' + fmt(m2) + ' × ' + p(u2) + ' = ' + fmt(c.pBefore, 2) + KMS],
+      clE ? ['পরে মোট ভরবেগ, একই থাকে', fmt(m1) + ' × ' + p(c.v1, 2) + ' + ' + fmt(m2) + ' × ' + p(c.v2, 2) + ' ≈ ' + fmt(c.pAfter, 2) + KMS]
+        : ['জোড়া লেগে মোট ভর ' + fmt(m1 + m2) + ' kg, তাই মিলিত বেগ', 'v = ' + fmt(c.pBefore, 2) + ' ÷ ' + fmt(m1 + m2) + ' = ' + fmt(c.v1, 2) + MS],
+      [clE ? 'স্থিতিস্থাপক, তাই গতিশক্তিও আগের সমান' : 'অস্থিতিস্থাপক: গতিশক্তির কিছুটা তাপ, শব্দ ও বিকৃতিতে গেছে', clE ? fmt(c.KEb, 1) + ' J = ' + fmt(c.KEa, 1) + ' J' : fmt(c.KEb, 1) + ' − ' + fmt(c.KEa, 1) + ' = ' + fmt(c.loss, 1) + ' J']
+    ]);
+  }
+  const clP = player('#clPlay', '#clT', 3, clDraw);
+  ['#clM1', '#clM2', '#clU1', '#clU2'].forEach(s => $(s).addEventListener('input', () => { clP.reset(); clDraw(); }));
+  $('#clB').addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (!b) return; clE = +b.dataset.e; pick($('#clB'), b, '[data-e]'); clP.reset(); clDraw(); });
+  clDraw();
+
+  /* ---------- F = ma ---------- */
+  function fmDraw() {
+    const f = +$('#fmF').value, m = +$('#fmM').value, a = F.accel(f, m), svg = $('#fmCart');
+    svg.textContent = '';
+    line(svg, 8, 96, 412, 96, '--ink', 2);
+    cart(svg, 150, 96, 90, 18, '--c');
+    for (let i = 0; i < m; i++) el('rect', { x: 154 + (i % 5) * 17, y: 51 - Math.floor(i / 5) * 17, width: 15, height: 15, rx: 3, style: 'fill:var(--hl);stroke:var(--ink)' }, svg);
+    if (f) arrow(svg, 144 - f * 5.5, 76, 144, 76, '--a', 'hA', { 'stroke-width': 4 });
+    text(svg, 10, 18, 'F = ' + f + ' N', '--a', { 'font-size': 14 });
+    if (a) arrow(svg, 252, 58, 252 + a * 14, 58, '--r', 'hR');
+    text(svg, 410, 18, 'a = ' + fmt(a, 2) + MS2, '--r', { 'text-anchor': 'end', 'font-size': 14 });
+    Scholar.plot($('#fmSvg'), { x: [0, 5], y: [0, 50], xl: 'সময় (s)', yl: 'বেগ (m s⁻¹)', series: [{ pts: [[0, 0], [5, 5 * a]], color: '--r', fill: false, width: 3 }], dots: [{ x: 5, y: 5 * a, color: '--r' }] });
+    $('#fmFo').textContent = f + ' N'; $('#fmMo').textContent = m + ' kg';
+    readout($('#fmOut'), [['ত্বরণ', fmt(a, 2) + MS2], ['5 s পরে বেগ', fmt(5 * a, 2) + MS], ['5 s পরে ভরবেগ', fmt(5 * f) + KMS]]);
+    work($('#fmWork'), [
+      ['ত্বরণ = বল ÷ ভর', 'a = ' + f + ' ÷ ' + m + ' = ' + fmt(a, 2) + MS2],
+      ['স্থির অবস্থা থেকে 5 s পরে', 'v = ' + fmt(a, 2) + ' × 5 = ' + fmt(5 * a, 2) + MS],
+      [f ? 'বল দ্বিগুণ হলে ত্বরণ দ্বিগুণ, ভর দ্বিগুণ হলে ত্বরণ অর্ধেক' : 'লব্ধি বল শূন্য, তাই ত্বরণও শূন্য: এটাই প্রথম সূত্র', f ? '2F: ' + fmt(2 * a, 2) + ', 2m: ' + fmt(a / 2, 2) + MS2 : '']
+    ]);
+    $$('#fmB button').forEach(b => { const on = +b.dataset.f === f && +b.dataset.m === m; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  }
+  ['#fmF', '#fmM'].forEach(s => $(s).addEventListener('input', fmDraw));
+  $('#fmB').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#fmF').value = b.dataset.f; $('#fmM').value = b.dataset.m; fmDraw(); });
+  fmDraw();
+
+  /* ---------- seat belt: same area, longer time, smaller force ---------- */
+  function sbDraw() {
+    const v = +$('#sbV').value, t = +$('#sbD').value, c = F.crash(60, v, t), h = F.crash(60, v, 0.02), kN = x => x / 1000;
+    const box = (w, f) => [[0, f], [w, f], [w, 0]];
+    const P = Scholar.plot($('#sbSvg'), { x: [0, 0.22], y: [0, kN(h.F) * 1.15], xl: 'সময় (s)', yl: 'বল (kN)', series: [{ pts: box(0.02, kN(h.F)), color: '--b', fill: true }, { pts: box(t, kN(c.F)), color: '--r', fill: true, width: 3 }] });
+    text($('#sbSvg'), P.X(0.02) + 6, P.Y(kN(h.F)) + 14, '0.02 s: ' + big(h.F), '--b', { 'font-size': 13 });
+    if (t > 0.025) text($('#sbSvg'), Math.min(P.X(t) + 6, 300), P.Y(kN(c.F)) - 6, fmt(t, 2) + ' s: ' + big(c.F), '--r', { 'font-size': 13 });
+    $('#sbVo').textContent = v + ' km h⁻¹'; $('#sbDo').textContent = fmt(t, 2) + ' s';
+    readout($('#sbOut'), [['ভরবেগ', fmt(c.p, 0) + KMS], ['গড় বল', big(c.F)], ['নিজের ওজনের', fmt(c.times, 1) + ' গুণ'], ['থামার পথ', fmt(c.dist * 100, 0) + ' cm']]);
+    work($('#sbWork'), [
+      ['বেগকে m s⁻¹ এককে নাও', v + ' ÷ 3.6 = ' + fmt(c.v, 2) + MS],
+      ['হারাতে হবে এমন ভরবেগ', '60 × ' + fmt(c.v, 2) + ' ≈ ' + fmt(c.p, 0) + KMS],
+      ['গড় বল = ভরবেগের পরিবর্তন ÷ সময়', fmt(c.p, 0) + ' ÷ ' + fmt(t, 2) + ' ≈ ' + big(c.F)],
+      [t > 0.025 ? '0.02 s এ থামলে বল হতো ' + fmt(h.F / c.F, 1) + ' গুণ' : 'এত কম সময়ে থামলে বল ভয়ংকর। সময় বাড়িয়ে দেখো।', '']
+    ]);
+  }
+  ['#sbV', '#sbD'].forEach(s => $(s).addEventListener('input', sbDraw));
+  sbDraw();
+
+  /* ---------- weight on four worlds ---------- */
+  const wtSvg = $('#wtSvg');
+  let wtW = 2;
+  function wtDraw() {
+    const m = +$('#wtM').value, w = F.WORLDS[wtW], W = F.weight(m, w.g);
+    wtSvg.textContent = '';
+    line(wtSvg, 10, 30, 410, 30, '--ink', 3);
+    F.WORLDS.forEach((q, i) => {
+      const cx = 60 + i * 100, w1 = F.weight(m, q.g), len = 34 + w1 / 2480 * 125, on = i === wtW, col = on ? '--a' : '--muted';
+      if (on) el('rect', { x: cx - 48, y: 4, width: 96, height: 282, rx: 12, style: 'fill:var(--a);fill-opacity:.09' }, wtSvg);
+      text(wtSvg, cx, 20, q.name, on ? '--a' : '--ink', mid(13));
+      let d = `M${cx},30 v5`; const n = 8, st = (len - 10) / n;
+      for (let k = 0; k < n; k++) d += ` l${k % 2 ? -16 : k ? 16 : 8},${st}`;
+      d += ` L${cx},${30 + len}`;
+      el('path', { d, fill: 'none', style: 'stroke:var(' + col + ')', 'stroke-width': 2, 'stroke-linejoin': 'round' }, wtSvg);
+      el('rect', { x: cx - 22, y: 30 + len, width: 44, height: 34, rx: 6, style: 'fill:var(--hl);stroke:var(--hl-ink)' }, wtSvg);
+      text(wtSvg, cx, 52 + len, m + ' kg', '--hl-ink', mid(12));
+      text(wtSvg, cx, 256, fmt(w1, 0) + ' N', on ? '--a' : '--ink', mid(14));
+      text(wtSvg, cx, 274, 'g = ' + q.g, '--muted', mid(11));
+    });
+    $('#wtMo').textContent = m + ' kg';
+    readout($('#wtOut'), [['ভর (সব জায়গায়)', m + ' kg'], [w.name + ': ওজন', fmt(W, 2) + ' N'], ['পৃথিবীর তুলনায়', fmt(w.g / F.g, 2) + ' গুণ']]);
+    work($('#wtWork'), [
+      ['এই জগতে g এর মান', 'g = ' + w.g + MS2],
+      ['ওজন = ভর × g', 'W = ' + m + ' × ' + w.g + ' = ' + fmt(W, 2) + ' N'],
+      ['সব স্প্রিংয়ে একই ভর। টান আলাদা, তাই স্প্রিং আলাদা লম্বা হয়', '']
+    ]);
+  }
+  $('#wtM').addEventListener('input', wtDraw);
+  $('#wtB').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; wtW = +b.dataset.w; pick($('#wtB'), b, 'button'); wtDraw(); });
+  wtDraw();
+
+  /* ---------- action and reaction, or not ---------- */
+  Scholar.sortGame($('#prSort'), $('#prScore'), [
+    ['পৃথিবী আমকে টানে; আম পৃথিবীকে টানে', 'y', 'নাম উল্টে দিলেই মেলে। দুই বল দুই বস্তুর ওপর।'],
+    ['বইয়ের ওজন; টেবিল বইকে ওপরে ঠেলে', 'n', 'দুটি বলই বইয়ের ওপর, তাই এরা সাম্য বল, জোড়া নয়।'],
+    ['পা মাটিকে পেছনে ঠেলে; মাটি পাকে সামনে ঠেলে', 'y', 'এই জোড়ার জন্যই আমরা হাঁটতে পারি।'],
+    ['রকেট গ্যাসকে নিচে ঠেলে; গ্যাস রকেটকে ওপরে ঠেলে', 'y', 'গ্যাসের ঠেলাই রকেটকে তোলে, বাতাস লাগে না।'],
+    ['বাক্সে রাফির ঠেলা; বাক্সে মেঝের ঘর্ষণ', 'n', 'দুটিই বাক্সের ওপর। ঠেলার প্রতিক্রিয়া হলো রাফির ওপর বাক্সের ঠেলা।'],
+    ['বই টেবিলকে নিচে চাপ দেয়; টেবিল বইকে ওপরে ঠেলে', 'y', 'এখানে নাম দুটি ঠিক উল্টো, তাই এটি আসল জোড়া।']
+  ], [['y', 'জোড়া'], ['n', 'জোড়া নয়']]);
+
+  /* ---------- friction: push the box ---------- */
+  let frS = 'wood';
+  function frDraw() {
+    const f = +$('#frF').value, m = +$('#frM').value, t = +$('#frT').value, S = F.SURFACES[frS], r = N.push(f, m, S.muS, S.muK), svg = $('#frBox');
+    const x = 0.5 * r.a * t * t, y = 112, cx = 210, w = 40 + m, h = 30 + m * 0.8, PX = 20;
+    svg.textContent = '';
+    line(svg, 0, y, 420, y, '--ink', 2);
+    for (let k = Math.ceil(x - 10.5); k <= x + 10.5; k++) {
+      const X = cx + (k - x) * PX;
+      line(svg, X, y, X, y + (k % 5 ? 6 : 11), '--muted');
+      if (k % 5 === 0 && X > 20 && X < 400) text(svg, X, y + 26, fmt(k) + ' m', '--muted', mid(11));
+    }
+    el('rect', { x: cx - w / 2, y: y - h, width: w, height: h, rx: 4, style: 'fill:var(--hl);stroke:var(--hl-ink)', 'stroke-width': 2 }, svg);
+    text(svg, cx, y - h / 2 + 5, m + ' kg', '--hl-ink', mid(13));
+    if (f) arrow(svg, cx - w / 2 - 4 - f * 0.45, y - h * 0.6, cx - w / 2 - 4, y - h * 0.6, '--a', 'hA', { 'stroke-width': 4 });
+    if (r.friction) arrow(svg, cx + w / 2 + 4 + r.friction * 0.45, y - 8, cx + w / 2 + 4, y - 8, '--b', 'hB', { 'stroke-width': 4 });
+    text(svg, 10, 20, 'ঠেলা ' + f + ' N →', '--a', { 'font-size': 13 });
+    text(svg, 410, 20, '← ঘর্ষণ ' + fmt(r.friction, 1) + ' N', '--b', { 'text-anchor': 'end', 'font-size': 13 });
+    text(svg, 210, 42, r.moving ? 'চলছে' : 'নড়ছে না', r.moving ? '--good' : '--muted', mid(14));
+    const fk = r.muK * r.N, series = [{ pts: r.fsMax < 300 ? [[0, 0], [r.fsMax, r.fsMax], [r.fsMax, fk], [300, fk]] : [[0, 0], [300, 300]], color: '--b', width: 3 }];
+    Scholar.plot($('#frSvg'), { x: [0, 300], y: [0, 320], xl: 'ঠেলা (N)', yl: 'ঘর্ষণ (N)', series, dots: [{ x: f, y: r.friction, color: '--a', r: 6 }] });
+    $('#frFo').textContent = f + ' N'; $('#frMo').textContent = m + ' kg'; $('#frTo').textContent = fmt(t, 1) + ' s';
+    readout($('#frOut'), [['সীমাস্থ ঘর্ষণ', fmt(r.fsMax, 1) + ' N'], ['এখন ঘর্ষণ', fmt(r.friction, 1) + ' N'], ['ত্বরণ', fmt(r.a, 2) + MS2], ['এখন বেগ', fmt(r.a * t, 2) + MS], ['সরেছে', fmt(x, 2) + ' m']]);
+    work($('#frWork'), [
+      ['অভিলম্ব বল', 'N = mg = ' + m + ' × 9.8 = ' + fmt(r.N, 1) + ' N'],
+      ['সীমাস্থ ঘর্ষণ, ' + S.name + ' (μₛ = ' + S.muS + ')', S.muS + ' × ' + fmt(r.N, 1) + ' = ' + fmt(r.fsMax, 1) + ' N']
+    ].concat(r.moving ? [
+      ['ঠেলা এর বেশি, তাই বাক্স চলে। এখন গতি ঘর্ষণ (μₖ = ' + S.muK + ')', S.muK + ' × ' + fmt(r.N, 1) + ' = ' + fmt(r.friction, 1) + ' N'],
+      ['ত্বরণ = (ঠেলা − ঘর্ষণ) ÷ ভর', '(' + f + ' − ' + fmt(r.friction, 1) + ') ÷ ' + m + ' = ' + fmt(r.a, 2) + MS2]
+    ] : [[f ? 'ঠেলা এর বেশি নয়, তাই বাক্স নড়ে না। ঘর্ষণ ঠিক ঠেলার সমান' : 'ঠেলা নেই, তাই ঘর্ষণও নেই', 'f = ' + f + ' N']]));
+  }
+  const frP = player('#frPlay', '#frT', 2, frDraw);
+  ['#frF', '#frM'].forEach(s => $(s).addEventListener('input', () => { frP.reset(); frDraw(); }));
+  $('#frB').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; frS = b.dataset.s; pick($('#frB'), b, '[data-s]'); frP.reset(); frDraw(); });
+  frDraw();
+
+  /* ---------- MCQ: [question, options, index of the right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    [R`জড়তার পরিমাপ কোনটি?`, ['বেগ', 'ভর', 'বল', 'ত্বরণ'], 1, R`ভর যত বেশি, বস্তুর অবস্থা বদলানো তত কঠিন। তাই ভরই জড়তার পরিমাপ।`],
+    [R`চলন্ত বাস হঠাৎ থামলে যাত্রী সামনে ঝুঁকে পড়ে কেন?`, ['স্থিতি জড়তার জন্য', 'গতি জড়তার জন্য', 'মহাকর্ষের জন্য', 'বাতাসের চাপের জন্য'], 1, R`বাস থামলেও যাত্রীর শরীর আগের বেগে চলতে চায়। এটাই গতি জড়তা।`],
+    [R`নিউটনের কোন সূত্র থেকে বলের সংজ্ঞা পাওয়া যায়?`, ['প্রথম সূত্র', 'দ্বিতীয় সূত্র', 'তৃতীয় সূত্র', 'মহাকর্ষ সূত্র'], 0, R`প্রথম সূত্র বলে, বাইরের বল ছাড়া বস্তুর অবস্থা বদলায় না। এখান থেকেই জড়তা ও বলের সংজ্ঞা আসে; দ্বিতীয় সূত্র বলের পরিমাপ দেয়।`],
+    [R`সবচেয়ে দুর্বল মৌলিক বল কোনটি?`, ['সবল নিউক্লীয় বল', 'বিদ্যুৎচৌম্বকীয় বল', 'দুর্বল নিউক্লীয় বল', 'মহাকর্ষ বল'], 3, R`নামে "দুর্বল" থাকলেও দুর্বল নিউক্লীয় বল মহাকর্ষের চেয়ে অনেক শক্তিশালী। সবচেয়ে দুর্বল মহাকর্ষ।`],
+    [R`ঘর্ষণ বল মূলত কোন মৌলিক বল থেকে আসে?`, ['মহাকর্ষ বল', 'বিদ্যুৎচৌম্বকীয় বল', 'সবল নিউক্লীয় বল', 'দুর্বল নিউক্লীয় বল'], 1, R`দুই তলের অণু-পরমাণুর মধ্যে বৈদ্যুতিক আকর্ষণ-বিকর্ষণ থেকেই ঘর্ষণ, তাই এটি বিদ্যুৎচৌম্বকীয় বলের রূপ।`],
+    [R`একটি বস্তু সমবেগে সোজা পথে চলছে। এর ওপর লব্ধি বল কত?`, ['গতির দিকে', 'গতির বিপরীতে', 'শূন্য', 'ওজনের সমান'], 2, R`সমবেগ মানে ত্বরণ 0, তাই \(F=ma=0\)। চলার জন্য লব্ধি বল লাগে না, বেগ বদলাতে লাগে।`],
+    [R`ভরবেগের একক কোনটি?`, ['kg m s⁻²', 'kg m s⁻¹', 'kg m² s⁻²', 'N m'], 1, R`\(p=mv\), তাই একক kg × m s⁻¹। kg m s⁻² হলো বলের একক।`],
+    [R`5 kg ভরের বস্তুর ভরবেগ 40 kg m s⁻¹ হলে বেগ কত?`, ['0.125 m s⁻¹', '8 m s⁻¹', '35 m s⁻¹', '200 m s⁻¹'], 1, R`\(v=\dfrac{p}{m}=\dfrac{40}{5}=8\ \text{m s}^{-1}\)।`],
+    [R`3 kg ভরের বস্তু 4 m s⁻¹ বেগে স্থির 1 kg ভরের বস্তুতে লেগে জোড়া লেগে গেল। মিলিত বেগ কত?`, ['4 m s⁻¹', '3 m s⁻¹', '2 m s⁻¹', '1 m s⁻¹'], 1, R`\(3\times4=(3+1)v\), তাই \(v=3\ \text{m s}^{-1}\)। ভর বেড়েছে বলে বেগ কমেছে।`],
+    [R`সমান ভরের দুটি বলের স্থিতিস্থাপক সংঘর্ষ হলো, দ্বিতীয়টি স্থির ছিল। এরপর কী হবে?`, ['দুটিই থামবে', 'দুটি একসাথে চলবে', 'প্রথমটি থামবে, দ্বিতীয়টি আগের প্রথমটির বেগে চলবে', 'প্রথমটি উল্টো দিকে ফিরবে'], 2, R`\(m_1=m_2\) হলে \(v_1=0\) আর \(v_2=u_1\)। ক্যারম বা মার্বেলে এমনটা প্রায়ই দেখা যায়।`],
+    [R`অস্থিতিস্থাপক সংঘর্ষে কোনটি আগের সমান থাকে?`, ['গতিশক্তি', 'মোট ভরবেগ', 'প্রতিটি বস্তুর বেগ', 'প্রতিটি বস্তুর ভরবেগ'], 1, R`বাইরের বল না থাকলে মোট ভরবেগ সব সংঘর্ষেই ঠিক থাকে। গতিশক্তির কিছুটা তাপ ও শব্দে চলে যায়।`],
+    [R`6 kg ভরের বস্তুতে 3 m s⁻² ত্বরণ আনতে কত লব্ধি বল লাগে?`, ['2 N', '9 N', '18 N', '0.5 N'], 2, R`\(F=ma=6\times3=18\ \text{N}\)।`],
+    [R`2 kg ভরের বস্তুর বেগ 4 s এ 3 m s⁻¹ থেকে 11 m s⁻¹ হলো। বল কত?`, ['4 N', '5.5 N', '16 N', '64 N'], 0, R`\(F=\dfrac{m(v-u)}{t}=\dfrac{2\times(11-3)}{4}=4\ \text{N}\)। 16 হলো ভরবেগের পরিবর্তন, বল নয়।`],
+    [R`সিটবেল্ট ও এয়ারব্যাগ আঘাত কমায় কীভাবে?`, ['ভরবেগের পরিবর্তন কমিয়ে', 'যাত্রীর ভর কমিয়ে', 'থামার সময় বাড়িয়ে', 'গাড়ির বেগ বাড়িয়ে'], 2, R`ভরবেগের পরিবর্তন একই থাকে, কিন্তু \(F=\dfrac{\Delta p}{t}\) তে সময় বাড়ে, তাই বল কমে।`],
+    [R`দুটি বস্তুর দূরত্ব দ্বিগুণ করলে মহাকর্ষ বল কত হবে?`, ['দ্বিগুণ', 'অর্ধেক', 'এক-চতুর্থাংশ', 'চার গুণ'], 2, R`\(F\propto\dfrac{1}{d^2}\), তাই \(\dfrac{1}{2^2}=\dfrac14\)।`],
+    [R`কোনো বস্তুকে পৃথিবী থেকে চাঁদে নিলে কোনটি ঠিক?`, ['ভর কমে, ওজন ঠিক থাকে', 'ভর ঠিক থাকে, ওজন কমে', 'দুটিই কমে', 'দুটিই ঠিক থাকে'], 1, R`ভর জায়গার ওপর নির্ভর করে না। চাঁদে \(g\) প্রায় ছয় ভাগের এক ভাগ, তাই ওজন কমে।`],
+    [R`ক্রিয়া ও প্রতিক্রিয়া বল পরস্পরকে বাতিল করে না কেন?`, ['মান আলাদা বলে', 'দিক একই বলে', 'দুটি আলাদা বস্তুর ওপর কাজ করে বলে', 'প্রতিক্রিয়া পরে আসে বলে'], 2, R`মান সমান, দিক বিপরীত এবং একই সময়েই কাজ করে। কিন্তু বল দুটি আলাদা বস্তুর ওপর, তাই কাটাকাটি হয় না।`],
+    [R`100 N সীমাস্থ ঘর্ষণের বাক্সকে 60 N বলে ঠেললে ঘর্ষণ বল কত?`, ['0 N', '40 N', '60 N', '100 N'], 2, R`বাক্স নড়ে না, তাই লব্ধি বল 0। স্থিতি ঘর্ষণ ঠিক ঠেলার সমান, 60 N। 100 N হলো এর সর্বোচ্চ সীমা।`],
+    [R`প্যারাসুট ধীরে নামে কোন ঘর্ষণের জন্য?`, ['স্থিতি ঘর্ষণ', 'গতি ঘর্ষণ', 'আবর্ত ঘর্ষণ', 'প্রবাহী ঘর্ষণ'], 3, R`বাতাস একটি প্রবাহী। প্রবাহীর ভেতর দিয়ে চলার সময় যে বাধা, তা প্রবাহী ঘর্ষণ।`],
+    [R`10 kg ভরের বাক্স সমতল মেঝেতে পিছলে চলছে, μₖ = 0.2। গতি ঘর্ষণ বল কত?`, ['2 N', '9.8 N', '19.6 N', '98 N'], 2, R`\(f_k=\mu_kN=0.2\times10\times9.8=19.6\ \text{N}\)। 98 N হলো ওজন।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
