@@ -592,7 +592,33 @@
                   ]
                 },
                 { "n": 9, "slug": "atomic-and-nuclear-physics", "kind": "chapter", "title": "পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান", "en": "Atomic Model and Nuclear Physics", "status": "soon" },
-                { "n": 10, "slug": "semiconductors-and-electronics", "kind": "chapter", "title": "সেমিকন্ডাক্টর ও ইলেকট্রনিক্স", "en": "Semiconductors and Electronics", "status": "soon" },
+                {
+                  "n": 10,
+                  "slug": "semiconductors-and-electronics",
+                  "kind": "chapter",
+                  "title": "সেমিকন্ডাক্টর ও ইলেকট্রনিক্স",
+                  "en": "Semiconductors and Electronics",
+                  "status": "auto-published",
+                  "publishedAt": "2026-12-24",
+                  "sections": 14,
+                  "summary": "শক্তি ব্যান্ড, ডোপিং, p-n জাংশন, ডায়োডের I-V লেখ, রেকটিফায়ার, জেনার ও LED, ট্রানজিস্টর বিবর্ধক ও সুইচ, সংখ্যা পদ্ধতি এবং লজিক গেট, সাথে ডায়োড, শক্তি ব্যান্ড, রেকটিফায়ার, ট্রানজিস্টর, বিট ও লজিক গেট ল্যাব।",
+                  "topics": [
+                    { "t": "শুরুর আগে যা লাগবে", "a": "prep", "k": "পূর্বজ্ঞান ওহমের সূত্র যোজন ইলেকট্রন prerequisites Ohm's law" },
+                    { "t": "শক্তি ব্যান্ড", "a": "bands", "k": "শক্তি ব্যান্ড যোজন পরিবহন নিষিদ্ধ ব্যবধান পরিবাহী অন্তরক energy band gap valence conduction" },
+                    { "t": "অন্তর্জাত ও বহির্জাত সেমিকন্ডাক্টর", "a": "doping", "k": "অন্তর্জাত বহির্জাত ডোপিং হোল n-টাইপ p-টাইপ দাতা গ্রহীতা intrinsic extrinsic doping donor acceptor" },
+                    { "t": "p-n জাংশন ও ডিপ্লেশন স্তর", "a": "junction", "k": "p-n জাংশন ডিপ্লেশন স্তর বিভব প্রাচীর সম্মুখী বিমুখী ঝোঁক pn junction depletion layer bias" },
+                    { "t": "ডায়োডের I-V বৈশিষ্ট্য লেখ", "a": "diode", "k": "ডায়োড বৈশিষ্ট্য লেখ নি-ভোল্টেজ গতীয় রোধ diode characteristics knee voltage" },
+                    { "t": "রেকটিফায়ার", "a": "rectifier", "k": "রেকটিফায়ার একমুখীকারক অর্ধতরঙ্গ পূর্ণতরঙ্গ সেতু rectifier half wave full wave bridge filter" },
+                    { "t": "জেনার, LED, ফটোডায়োড ও সৌরকোষ", "a": "special", "k": "জেনার ডায়োড এলইডি ফটোডায়োড সৌরকোষ Zener LED photodiode solar cell" },
+                    { "t": "ট্রানজিস্টর", "a": "transistor", "k": "ট্রানজিস্টর নিঃসারক পীঠ সংগ্রাহক আলফা বিটা transistor emitter base collector alpha beta npn pnp" },
+                    { "t": "বিবর্ধক ও সুইচ", "a": "amplifier", "k": "বিবর্ধক সুইচ সম্পৃক্ত ভার রেখা amplifier switch saturation cut-off load line common emitter" },
+                    { "t": "সংখ্যা পদ্ধতি", "a": "numbers", "k": "সংখ্যা পদ্ধতি বাইনারি অক্টাল হেক্সাডেসিমাল number system binary octal hexadecimal" },
+                    { "t": "লজিক গেট", "a": "logic", "k": "লজিক গেট সত্যক সারণি সর্বজনীন গেট ডি মরগ্যান logic gate AND OR NOT NAND NOR XOR truth table De Morgan" },
+                    { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন সমাধান creative questions CQ solutions" },
+                    { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্রাবলি সূত্র তালিকা formula sheet semiconductor electronics formulas" },
+                    { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি প্রশ্ন MCQ practice quiz" }
+                  ]
+                },
                 {
                   "n": 11,
                   "slug": "astronomy",
