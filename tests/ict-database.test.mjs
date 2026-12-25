@@ -108,11 +108,19 @@ test('runQuery: exhaustive lab combinations, NULL semantics, tie-sorting, empty 
   const sortSch = D.runQuery({ columns: ['Roll', 'Scholarship'], whereOp: 'ALL', orderBy: 'Scholarship', orderDir: 'ASC' });
   assert.deepEqual(sortSch.matchedRolls.slice(-3), [105, 109, 112]);
 
-  // 4. DISTINCT, BETWEEN, IN queries
+  // 4. DISTINCT, BETWEEN, IN queries (and pre-DISTINCT whereMatchedCount / whereMatchedRolls)
   const distGrp = D.runQuery({ columns: ['Group'], distinct: true, whereOp: 'ALL', orderBy: 'Group', orderDir: 'ASC' });
   assertClean(distGrp, 'DISTINCT Group');
+  assert.equal(distGrp.whereMatchedCount, 12);
+  assert.equal(distGrp.whereMatchedRolls.length, 12);
   assert.equal(distGrp.matchedCount, 3);
   assert.ok(distGrp.sql.startsWith('SELECT DISTINCT Group\n'));
+
+  const distWhere = D.runQuery({ columns: ['Group'], distinct: true, whereCol: 'GPA', whereOp: '>=', whereVal: 4.75, orderBy: 'Group', orderDir: 'ASC' });
+  assertClean(distWhere, 'DISTINCT Group WHERE GPA >= 4.75');
+  assert.equal(distWhere.whereMatchedCount, 5);
+  assert.deepEqual(distWhere.whereMatchedRolls, [101, 102, 104, 106, 108]);
+  assert.equal(distWhere.matchedCount, 2); // Humanities & Science
 
   const betGpa = D.runQuery({ columns: ['Roll', 'Name', 'GPA'], whereCol: 'GPA', whereOp: 'BETWEEN', whereVal: [4.75, 5.00], orderBy: 'Roll', orderDir: 'ASC' });
   assertClean(betGpa, 'BETWEEN 4.75 AND 5.00');

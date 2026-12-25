@@ -247,6 +247,8 @@
       for (const c of columns) out[c] = r[c];
       return out;
     });
+    const whereMatchedCount = matched.length;
+    const whereMatchedRolls = matched.map(r => r.Roll);
     let matchedRolls = sorted.map(r => r.Roll);
     if (distinct) {
       const seenKey = new Set();
@@ -275,6 +277,8 @@
       orderBy,
       orderDir,
       totalRows: STUDENTS.length,
+      whereMatchedCount,
+      whereMatchedRolls,
       matchedCount: projectedRows.length,
       nullSkippedCount,
       nullInSorted,
