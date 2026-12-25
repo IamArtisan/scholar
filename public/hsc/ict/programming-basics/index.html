@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/assets/css/chapter.css">
 <style>
 .stage svg{touch-action:auto}
-.mono,code,pre,.py-panel,.py-code,.work .calc,.readout dd,.txt-in,.code-txt,.expr-grid button.b,.trace-t td{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.mono,code,pre,.py-panel,.py-code,.work .calc,.readout dd,.txt-in,.code-txt,.expr-grid button.b,.trace-t td{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
 .work ol{grid-template-columns:minmax(0,1fr)}
 .work .calc{white-space:normal;overflow-wrap:anywhere}
 .btns button.b{min-height:44px;padding:6px 14px}
@@ -143,7 +143,7 @@
 <tr><td><b>১ম (1GL)</b></td><td>মেশিন ভাষা (Machine Language)</td><td>শুধু বাইনারি <span class="mono">0</span> ও <span class="mono">1</span> সংকেত</td><td>না (প্রসেসর সরাসরি বোঝে)</td><td>বাইনারি মেশিন কোড</td></tr>
 <tr><td><b>২য় (2GL)</b></td><td>অ্যাসেম্বলি ভাষা (Assembly Language)</td><td>সংক্ষিপ্ত সাংকেতিক শব্দ বা <b>নেমোনিক (mnemonic)</b>, যেমন <span class="mono">ADD</span>, <span class="mono">SUB</span>, <span class="mono">MOV</span></td><td>হ্যাঁ, অ্যাসেম্বলার</td><td>x86, ARM Assembly</td></tr>
 <tr><td><b>৩য় (3GL)</b></td><td>উচ্চস্তরের ভাষা (High-Level Language)</td><td>ইংরেজি শব্দের কাছাকাছি সহজ গঠন; যন্ত্রনির্ভর নয়</td><td>হ্যাঁ, কম্পাইলার বা ইন্টারপ্রেটার</td><td>Python, C, C++, Java</td></tr>
-<tr><td><b>৪র্থ (4GL)</b></td><td>অতি উচ্চস্তরের ভাষা (4GL)</td><td>ধাপে ধাপে না বলে মূলত কী ফলাফল চাই তা বলা হয় (নির্দিষ্ট কাজের জন্য)</td><td>হ্যাঁ (ইঞ্জিন/কোয়েরি প্রসেসর)</td><td>SQL, MATLAB</td></tr>
+<tr><td><b>৪র্থ (4GL)</b></td><td>অতি উচ্চস্তরের ভাষা (4GL)</td><td>ধাপে ধাপে না বলে মূলত কী ফলাফল চাই তা বলা হয় (নির্দিষ্ট কাজের জন্য)</td><td>হ্যাঁ (ইঞ্জিন/কুয়েরি প্রসেসর)</td><td>SQL, MATLAB</td></tr>
 <tr><td><b>৫ম (5GL)</b></td><td>স্বাভাবিক ভাষা (5GL)</td><td>কৃত্রিম বুদ্ধিমত্তা ও যুক্তিভিত্তিক; "কীভাবে" নয়, "কী সমাধান চাই" বলা হয়</td><td>হ্যাঁ (লজিক ইঞ্জিন)</td><td>Prolog, Mercury</td></tr>
 </table></div>
 
@@ -251,7 +251,7 @@
 <section class="chap" id="flowchart" data-title="অ্যালগরিদম, ফ্লোচার্ট ও ড্রাই রান" data-n="৫.৪">
 <div class="sec-head"><span class="num">৫.৪</span><h2>অ্যালগরিদম, প্রবাহচিত্র (ফ্লোচার্ট) ও ড্রাই রান<span class="en">Algorithm, Flowchart and Dry Run</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
 <div class="def"><b>অ্যালগরিদম (Algorithm):</b> কোনো সমস্যা সমাধানের জন্য যুক্তিসংগত, স্পষ্ট এবং সসীম সংখ্যক পর্যায়ক্রমিক ধাপের বর্ণনাকে অ্যালগরিদম বলে।</div>
-<p>একটি ভালো অ্যালগরিদমের প্রতিটি ধাপ দ্ব্যর্থহীন (স্পষ্ট) হয় এবং সসীম ধাপ শেষে অবশ্যই একটি নির্দিষ্ট ফলাফল দিয়ে শেষ হয়। যেমন, “ধাপ ১: সামনে হাঁটো; ধাপ ২: আবার ধাপ ১-এ যাও”—এটি অ্যালগরিদম নয়, কারণ এটি কখনো শেষ হয় না। প্রোগ্রামিং কোডের আদলে কিন্তু কোনো নির্দিষ্ট ভাষার কঠোর নিয়ম ছাড়া সহজ ভাষায় অ্যালগরিদম লেখাকে <b>সিউডোকোড (pseudocode)</b> বলে।</p>
+<p>একটি ভালো অ্যালগরিদমের প্রতিটি ধাপ দ্ব্যর্থহীন (স্পষ্ট) হয় এবং সসীম ধাপ শেষে অবশ্যই একটি নির্দিষ্ট ফলাফল দিয়ে শেষ হয়। যেমন, “ধাপ ১: ১ থেকে গণনা শুরু করো; ধাপ ২: সংখ্যার সাথে ১ যোগ করে আবার ধাপ ২-এ ফিরে যাও”—এটি অ্যালগরিদম নয়, কারণ থামার কোনো শর্ত না থাকায় এটি অনন্তকাল চলতেই থাকবে। প্রোগ্রামিং কোডের আদলে কিন্তু কোনো নির্দিষ্ট ভাষার কঠোর নিয়ম ছাড়া সহজ ভাষায় অ্যালগরিদম লেখাকে <b>সিউডোকোড (pseudocode)</b> বলে।</p>
 
 <h3>প্রবাহচিত্র বা ফ্লোচার্টের প্রতীকসমূহ</h3>
 <p>অ্যালগরিদমের ধাপগুলোকে নির্দিষ্ট জ্যামিতিক চিহ্নের সাহায্যে চিত্র আকারে প্রকাশ করলে তাকে <b>প্রবাহচিত্র বা ফ্লোচার্ট (flowchart)</b> বলে। ফ্লোচার্ট দেখেই একনজরে বোঝা যায় প্রোগ্রামের প্রবাহ কোন দিক থেকে কোন দিকে যাচ্ছে:</p>
@@ -999,9 +999,17 @@ HSC ICT 2026</pre></div>
       const pts = `${cx},${cy - h / 2} ${cx + w / 2},${cy} ${cx},${cy + h / 2} ${cx - w / 2},${cy}`;
       el('polygon', { points: pts, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ');stroke-width:' + sw }, svg);
     }
-    el('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 12px var(--mono);fill:var(' + txtCol + ')', text: label }, svg);
+    const lines = String(label).split('\n');
+    if (lines.length === 1) {
+      el('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 12px var(--mono);fill:var(' + txtCol + ')', text: lines[0] }, svg);
+    } else {
+      const t = el('text', { x: cx, y: cy, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 11px var(--mono);fill:var(' + txtCol + ')' }, svg);
+      lines.forEach((ln, idx) => {
+        el('tspan', { x: cx, y: cy - 3 + idx * 14, text: ln }, t);
+      });
+    }
     if (active) {
-      el('circle', { cx: cx - w / 2 - 10, cy, r: 6, style: 'fill:var(--b)' }, svg);
+      el('circle', { cx: Math.max(8, cx - w / 2 - 9), cy, r: 5, style: 'fill:var(--b)' }, svg);
     }
   }
 
@@ -1026,19 +1034,19 @@ HSC ICT 2026</pre></div>
     if (fcProbId === 'rect') {
       fcDrawEdge(fcSvg, [[210, 42], [210, 62]], has('input'));
       fcDrawEdge(fcSvg, [[210, 94], [210, 114]], has('check'));
-      fcDrawEdge(fcSvg, [[122, 146], [96, 146], [96, 178]], has('calc'), 'হ্যাঁ', 108, 138);
-      fcDrawEdge(fcSvg, [[96, 210], [96, 232]], has('out_ok'));
-      fcDrawEdge(fcSvg, [[96, 264], [96, 308], [160, 308]], has('out_ok') && has('end'));
-      fcDrawEdge(fcSvg, [[298, 146], [322, 146], [322, 200]], has('out_err'), 'না', 310, 138);
-      fcDrawEdge(fcSvg, [[322, 234], [322, 308], [260, 308]], has('out_err') && has('end'));
+      fcDrawEdge(fcSvg, [[105, 150], [92, 150], [92, 184]], has('calc'), 'হ্যাঁ', 98, 141);
+      fcDrawEdge(fcSvg, [[92, 216], [92, 236]], has('out_ok'));
+      fcDrawEdge(fcSvg, [[92, 268], [92, 312], [160, 312]], has('out_ok') && has('end'));
+      fcDrawEdge(fcSvg, [[315, 150], [328, 150], [328, 200]], has('out_err'), 'না', 322, 141);
+      fcDrawEdge(fcSvg, [[328, 234], [328, 312], [260, 312]], has('out_err') && has('end'));
 
       fcDrawNode(fcSvg, 'oval', 210, 26, 100, 30, 'শুরু (Start)', activeNode === 'start', has('start'));
       fcDrawNode(fcSvg, 'io', 210, 78, 194, 32, 'ইনপুট: length, width', activeNode === 'input', has('input'));
-      fcDrawNode(fcSvg, 'dec', 210, 146, 176, 62, 'length>0 & width>0?', activeNode === 'check', has('check'));
-      fcDrawNode(fcSvg, 'rect', 96, 194, 152, 32, 'area = length*width', activeNode === 'calc', has('calc'));
-      fcDrawNode(fcSvg, 'io', 96, 248, 136, 32, 'প্রিন্ট: area', activeNode === 'out_ok', has('out_ok'));
-      fcDrawNode(fcSvg, 'io', 322, 217, 158, 34, 'প্রিন্ট: ধনাত্মক দাও', activeNode === 'out_err', has('out_err'));
-      fcDrawNode(fcSvg, 'oval', 210, 308, 100, 30, 'শেষ (End)', activeNode === 'end', has('end'));
+      fcDrawNode(fcSvg, 'dec', 210, 150, 210, 72, 'length > 0\nand width > 0?', activeNode === 'check', has('check'));
+      fcDrawNode(fcSvg, 'rect', 92, 200, 150, 32, 'area = length*width', activeNode === 'calc', has('calc'));
+      fcDrawNode(fcSvg, 'io', 92, 252, 136, 32, 'প্রিন্ট: area', activeNode === 'out_ok', has('out_ok'));
+      fcDrawNode(fcSvg, 'io', 328, 217, 158, 34, 'প্রিন্ট: ধনাত্মক দাও', activeNode === 'out_err', has('out_err'));
+      fcDrawNode(fcSvg, 'oval', 210, 312, 100, 30, 'শেষ (End)', activeNode === 'end', has('end'));
     } else if (fcProbId === 'max2') {
       fcDrawEdge(fcSvg, [[210, 40], [210, 56]], has('input'));
       fcDrawEdge(fcSvg, [[210, 86], [210, 102]], has('check1'));
@@ -1365,23 +1373,24 @@ HSC ICT 2026</pre></div>
     el('text', { x: 210, y: 38, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 15px var(--mono);fill:var(--ink)', text: ev.substituted }, exSvg);
 
     const n = ev.steps.length;
-    const stepH = Math.min(48, Math.floor(170 / Math.max(n, 1)) - 6);
+    const stepH = 54, pitch = 66, y0 = 68;
     ev.steps.forEach((st, i) => {
-      const y = 66 + i * (stepH + 8);
-      arrow(exSvg, 210, y - 9, 210, y, '--a', 'hA');
+      const y = y0 + i * pitch;
+      arrow(exSvg, 210, y - 14, 210, y, '--a', 'hA');
       const fill = TYPE_FILL[st.type] || '--sheet';
       const tCol = TYPE_TXT[st.type] || '--ink';
       el('rect', { x: 16, y, width: 388, height: stepH, rx: 12, style: 'fill:var(' + fill + ');stroke:var(--rule)' }, exSvg);
-      el('text', { x: 28, y: y + 18, style: 'font:700 11.5px var(--body);fill:var(--muted)', text: 'ধাপ ' + bn(i + 1) + ' (' + st.precedence + ')' }, exSvg);
-      el('text', { x: 28, y: y + stepH - 10, class: 'code-txt', style: 'font:700 13px var(--mono);fill:var(' + tCol + ')', text: st.subExpr + '  →  ' + st.display }, exSvg);
+      el('text', { x: 28, y: y + 19, style: 'font:700 11.5px var(--body);fill:var(--muted)', text: 'ধাপ ' + bn(i + 1) + ' (' + st.precedence + ')' }, exSvg);
+      el('text', { x: 28, y: y + 42, class: 'code-txt', style: 'font:700 12.5px var(--mono);fill:var(' + tCol + ')', text: st.subExpr + '  →  ' + st.display }, exSvg);
       // Type pill on right
-      el('rect', { x: 332, y: y + (stepH - 22) / 2, width: 62, height: 22, rx: 11, style: 'fill:var(--paper)' }, exSvg);
-      el('text', { x: 363, y: y + (stepH - 22) / 2 + 15, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 11.5px var(--mono);fill:var(' + (st.type === 'error' ? '--bad' : '--a') + ')', text: st.type === 'error' ? 'Error' : st.type }, exSvg);
+      el('rect', { x: 332, y: y + 16, width: 62, height: 22, rx: 11, style: 'fill:var(--paper)' }, exSvg);
+      el('text', { x: 363, y: y + 31, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 11.5px var(--mono);fill:var(' + (st.type === 'error' ? '--bad' : '--a') + ')', text: st.type === 'error' ? 'Error' : st.type }, exSvg);
     });
 
-    // Final result banner
-    const fy = Math.min(244, 66 + n * (stepH + 8) + 10);
-    arrow(exSvg, 210, fy - 12, 210, fy, ev.error ? '--b' : '--r', ev.error ? 'hB' : 'hR');
+    // Final result banner with dynamic SVG height so 1..4 steps all have generous room
+    const fy = y0 + n * pitch + 2;
+    exSvg.setAttribute('viewBox', '0 0 420 ' + (fy + 52));
+    arrow(exSvg, 210, fy - 14, 210, fy, ev.error ? '--b' : '--r', ev.error ? 'hB' : 'hR');
     if (ev.error) {
       el('rect', { x: 16, y: fy, width: 388, height: 40, rx: 14, style: 'fill:var(--bad-bg);stroke:var(--bad);stroke-width:2' }, exSvg);
       el('text', { x: 210, y: fy + 25, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 14.5px var(--mono);fill:var(--bad)', text: 'ত্রুটি: ZeroDivisionError' }, exSvg);
@@ -1437,12 +1446,12 @@ HSC ICT 2026</pre></div>
     ['পাইথন ৩-এ int("3.5") চালালে কী ফলাফল পাওয়া যাবে?', ['ValueError', '3', '3.5', '4'], 0, 'int() সরাসরি দশমিক বিন্দুযুক্ত স্ট্রিং রূপান্তর করতে পারে না, তাই ValueError হয়। 3 পেতে হলে int(float("3.5")) লিখতে হয়।'],
     ['পাইথন ৩-এ bool("False") এবং bool("")-এর মান যথাক্রমে কী?', ['False এবং False', 'True এবং True', 'True এবং False', 'False এবং True'], 2, '"False" খালি স্ট্রিং নয় (৫টি অক্ষর আছে), তাই bool("False") হয় True; আর খালি স্ট্রিং ""-এর জন্য bool("") হয় False। অনেকে "False" লেখা দেখে ভুল করে False ভাবে।'],
     ['পাইথন ৩-এ 8 / 2-এর ফলাফল ও ডেটা টাইপ কোনটি?', ['4 (int)', '4 (float)', '4.0 (int)', '4.0 (float)'], 3, 'পাইথন ৩-এ সাধারণ ভাগ (/) নিঃশেষে বিভাজ্য হলেও সর্বদা float দেয়, তাই 8 / 2 = 4.0 (float)। পূর্ণসংখ্যা 4 (int) পেতে 8 // 2 লিখতে হয়।'],
-    ['পাইথন ৩-এ -7 // 2-এর মান কত?', ['-4', '-3', '-3.5', '3'], 0, 'ফ্লোর ডিভিশন (//) সংখ্যারেখায় ভাগফলের নিচের পূর্ণসংখ্যা নেয়; -3.5-এর নিচের পূর্ণসংখ্যা -4। -3 হলো শুধু দশমিক বাদ দেওয়ার (truncation) ভুল উত্তর।'],
-    ['পাইথন ৩-এ -7 % 2-এর মান কত?', ['-1', '1', '0', '-3'], 1, 'পাইথনে a == (a // b) * b + (a % b) সত্য থাকে। যেহেতু -7 // 2 = -4, তাই -7 % 2 = -7 - (-4) * 2 = 1। -1 ভুল, কারণ পাইথনে মডুলাসের চিহ্ন ভাজক (2)-এর মতো ধনাত্মক হয়।'],
-    ['পাইথন ৩-এ 2 ** 3 ** 2-এর মান কত?', ['64', '36', '512', '12'], 2, 'সূচক (**) ডান থেকে বাঁয়ে চলে: আগে 3 ** 2 = 9, তারপর 2 ** 9 = 512। বাঁ থেকে ডানে করলে ভুল উত্তর (2 ** 3) ** 2 = 64 আসে।'],
-    ['পাইথন ৩-এ 10 // 0 চালালে কী ঘটে?', ['0 দেখায়', 'Infinity দেখায়', 'None দেখায়', 'ZeroDivisionError দেখায়'], 3, 'শূন্য দিয়ে ভাগ (/ বা // বা %) অসংজ্ঞায়িত, তাই পাইথন ZeroDivisionError দেখিয়ে থেমে যায়; কখনো 0 বা Infinity দেখায় না।'],
-    ['a = 5 হলে পাইথন ৩-এ 0 < a < 10 এক্সপ্রেশনটির মান কত?', ['True', 'False', 'SyntaxError', '5'], 0, 'পাইথন চেইনড তুলনা সমর্থন করে: 0 < 5 < 10 অর্থ (0 < 5) and (5 < 10), যা True and True = True।'],
-    ['পাইথন ৩-এ 3 + 4 * 2 == 14 or not (5 > 2)-এর ফলাফল কী?', ['True', 'False', '11', 'SyntaxError'], 1, 'আগে 4 * 2 = 8, তারপর 3 + 8 = 11; 11 == 14 → False। আবার 5 > 2 → True, তাই not True → False। শেষে False or False → False। যোগ আগে করলে ভুল করে (3+4)*2 = 14 → True মনে হতে পারে।']
+    ['পাইথন ৩-এ -7 // 2-এর মান কত?', ['-3', '-4', '-3.5', '3'], 1, 'ফ্লোর ডিভিশন (//) সংখ্যারেখায় ভাগফলের নিচের পূর্ণসংখ্যা নেয়; -3.5-এর নিচের পূর্ণসংখ্যা -4। -3 হলো শুধু দশমিক বাদ দেওয়ার (truncation) ভুল উত্তর।'],
+    ['পাইথন ৩-এ -7 % 2-এর মান কত?', ['1', '-1', '0', '-3'], 0, 'পাইথনে a == (a // b) * b + (a % b) সত্য থাকে। যেহেতু -7 // 2 = -4, তাই -7 % 2 = -7 - (-4) * 2 = 1। -1 ভুল, কারণ পাইথনে মডুলাসের চিহ্ন ভাজক (2)-এর মতো ধনাত্মক হয়।'],
+    ['পাইথন ৩-এ 2 ** 3 ** 2-এর মান কত?', ['64', '36', '12', '512'], 3, 'সূচক (**) ডান থেকে বাঁয়ে চলে: আগে 3 ** 2 = 9, তারপর 2 ** 9 = 512। বাঁ থেকে ডানে করলে ভুল উত্তর (2 ** 3) ** 2 = 64 আসে।'],
+    ['পাইথন ৩-এ 10 // 0 চালালে কী ঘটে?', ['0 দেখায়', 'ZeroDivisionError দেখায়', 'Infinity দেখায়', 'None দেখায়'], 1, 'শূন্য দিয়ে ভাগ (/ বা // বা %) অসংজ্ঞায়িত, তাই পাইথন ZeroDivisionError দেখিয়ে থেমে যায়; কখনো 0 বা Infinity দেখায় না।'],
+    ['a = 5 হলে পাইথন ৩-এ 0 < a < 10 এক্সপ্রেশনটির মান কত?', ['False', 'SyntaxError', 'True', '5'], 2, 'পাইথন চেইনড তুলনা সমর্থন করে: 0 < 5 < 10 অর্থ (0 < 5) and (5 < 10), যা True and True = True। অনেকে পরপর দুটি < চিহ্ন দেখে ভুল করে SyntaxError ভাবে, কিন্তু পাইথনে এটি সম্পূর্ণ বৈধ।'],
+    ['পাইথন ৩-এ 3 + 4 * 2 == 14 or not (5 > 2)-এর ফলাফল কী?', ['False', 'True', '11', 'SyntaxError'], 0, 'আগে 4 * 2 = 8, তারপর 3 + 8 = 11; 11 == 14 → False। আবার 5 > 2 → True, তাই not True → False। শেষে False or False → False। যোগ আগে করলে ভুল করে (3+4)*2 = 14 → True মনে হতে পারে।']
   ];
   Scholar.mcq(Q);
 })();
