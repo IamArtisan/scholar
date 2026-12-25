@@ -145,7 +145,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14px}
 <tr><td><span class="mono">BLOB / OLE Object</span></td><td>ছবি, পিডিএফ, অডিও বা বাইনারি ফাইল</td><td>শিক্ষার্থীর পাসপোর্ট ছবি</td></tr>
 </table></div>
 
-<div class="note"><b>খুব গুরুত্বপূর্ণ প্রান্ত-ঘটনা — NULL কখনো 0 নয়!</b> ডেটাবেজে কোনো ঘরে মান জানা না থাকলে বা এখনো প্রবেশ করানো না হলে সেখানে থাকে <b><span class="mono">NULL</span></b>। <span class="mono">0</span> মানে শূন্য টাকা বা শূন্য নম্বর (এটি একটি নির্দিষ্ট সংখ্যা); ফাঁকা স্ট্রিং <span class="mono">''</span> মানে খালি লেখা। কিন্তু <span class="mono">NULL</span> মানে “মান অনুপস্থিত বা অজানা”—তাই SQL-এ <span class="mono">Scholarship = 0</span> লিখলে <span class="mono">NULL</span> সারি কখনোই আসে না!</div>
+<div class="note"><b>খুব গুরুত্বপূর্ণ বিষয় — NULL কখনো 0 নয়!</b> ডেটাবেজে কোনো ঘরে মান জানা না থাকলে বা এখনো প্রবেশ করানো না হলে সেখানে থাকে <b><span class="mono">NULL</span></b>। <span class="mono">0</span> মানে শূন্য টাকা বা শূন্য নম্বর (এটি একটি নির্দিষ্ট সংখ্যা); ফাঁকা স্ট্রিং <span class="mono">''</span> মানে খালি লেখা। কিন্তু <span class="mono">NULL</span> মানে “মান অনুপস্থিত বা অজানা”—তাই SQL-এ <span class="mono">Scholarship = 0</span> লিখলে <span class="mono">NULL</span> সারি কখনোই আসে না!</div>
 
 <details class="ex"><summary><span class="q"><b>উদাহরণ ২:</b> একটি ব্যাংকের গ্রাহক টেবিলে পাঁচটি ফিল্ড আছে: <span class="mono">AccountNo</span>, <span class="mono">FullName</span>, <span class="mono">Balance</span>, <span class="mono">OpenDate</span> এবং <span class="mono">IsActive</span>। প্রতিটির উপযুক্ত ডেটা টাইপ বাছাই করো এবং <span class="mono">Balance = 0</span> ও <span class="mono">Balance = NULL</span>-এর পার্থক্য লেখো।</span></summary><div class="sol">
 <div class="row idea"><b>ধারণা</b><div>যে নম্বরে শুরুতে 0 থাকতে পারে এবং যোগ-বিয়োগ দরকার নেই, তার জন্য <span class="mono">VARCHAR</span> (Text); টাকার জন্য <span class="mono">DECIMAL</span> বা <span class="mono">CURRENCY</span>।</div></div>
@@ -212,7 +212,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14px}
 <div class="row"><b>ধাপ</b><ol class="steps">
   <li><span class="mono">Department</span> টেবিল: প্রতিটি বিভাগের আলাদা কোড <span class="mono">DeptID</span> হলো <b>প্রাইমারি কি</b>; এখানে কোনো ফরেন কি নেই।</li>
   <li><span class="mono">Teacher</span> টেবিল: প্রতিটি শিক্ষকের আলাদা কোড <span class="mono">TeacherID</span> হলো <b>প্রাইমারি কি</b>।</li>
-  <li><span class="mono">Teacher</span> টেবিলের <span class="mono">DeptID</span> ফিল্ডটি <span class="mono">Department.DeptID</span>-কে নির্দেশ করে, তাই এটি <b>ফরেন কি</b>। একজন বিভাগে একাধিক শিক্ষক থাকতে পারেন বলে এখানে একই <span class="mono">DeptID</span> বারবার বসতে পারে।</li>
+  <li><span class="mono">Teacher</span> টেবিলের <span class="mono">DeptID</span> ফিল্ডটি <span class="mono">Department.DeptID</span>-কে নির্দেশ করে, তাই এটি <b>ফরেন কি</b>। একটি বিভাগে একাধিক শিক্ষক থাকতে পারেন বলে এখানে একই <span class="mono">DeptID</span> বারবার বসতে পারে।</li>
 </ol></div>
 <span class="ans">Department: PK = DeptID; Teacher: PK = TeacherID, FK = DeptID</span></div></details>
 </section>
@@ -265,7 +265,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14px}
   <li>ফলে একটি N:N রিলেশন দুটি 1:N রিলেশনে ভাগ হয়ে গেল (<span class="mono">Student 1:N Enrollment</span> এবং <span class="mono">Subject 1:N Enrollment</span>)।</li>
   <li><span class="mono">Subject</span> থেকে <span class="mono">ICT</span> মুছতে গেলে রেফারেনশিয়াল ইন্টিগ্রিটির কারণে DBMS বাধা দেবে (RESTRICT), কারণ <span class="mono">Enrollment</span>-এর ৩টি সারি <span class="mono">ICT</span>-এর ওপর নির্ভরশীল। আগে <span class="mono">Enrollment</span>-এর ওই সারিগুলো মুছতে হবে।</li>
 </ol></div>
-<span class="ans">জাংশন টেবিল Enrollment(Roll, SubCode) দিয়ে দুটি 1:N; ফরেন কি থাকায় ICT সরাসরি মুছা যাবে না</span></div></details>
+<span class="ans">জাংশন টেবিল Enrollment(Roll, SubCode) দিয়ে দুটি 1:N; ফরেন কি থাকায় ICT সরাসরি মোছা যাবে না</span></div></details>
 </section>
 
 <section class="chap" id="sql-ddl-dml" data-title="SQL পরিচিতি: DDL ও DML" data-n="৬.৫">
@@ -335,7 +335,7 @@ FROM টেবিলের_নাম      -- কোন টেবিল থেক
 WHERE শর্ত            -- কোন সারিগুলো বাছবে (=, &gt;, &lt;, &gt;=, &lt;=, &lt;&gt;, IS NULL)
 ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছোট→বড় ASC, বড়→ছোট DESC)</pre>
 <p>এখানে তুলনা অপারেটর <span class="mono">&lt;&gt;</span> (বা <span class="mono">!=</span>) মানে <b>সমান নয় (not equal)</b>। একাধিক শর্ত জোড়া দিতে <span class="mono">AND</span> (দুটোই সত্য) বা <span class="mono">OR</span> (যেকোনো একটি সত্য) ব্যবহার করা হয়।</p>
-<p>নিচের ল্যাবে ১২ জন কাল্পনিক শিক্ষার্থীর <span class="mono">Students</span> টেবিল আছে। মেনু থেকে কলাম, শর্ত ও ক্রম বেছে নাও—SQL নিজেই তৈরি হবে আর মিলে যাওয়া সারিগুলো জ্বলে উঠবে! বিশেষ করে তিনটি প্রান্ত-ঘটনা পরীক্ষা করতে ভুলো না: <b>ফলাফল শূন্য</b>, <b>সমান GPA সর্টিং</b> এবং <b>NULL বনাম 0</b>।</p>
+<p>নিচের ল্যাবে ১২ জন কাল্পনিক শিক্ষার্থীর <span class="mono">Students</span> টেবিল আছে। মেনু থেকে কলাম, শর্ত ও ক্রম বেছে নাও—SQL নিজেই তৈরি হবে আর মিলে যাওয়া সারিগুলো জ্বলে উঠবে! বিশেষ করে তিনটি বিশেষ ক্ষেত্র পরীক্ষা করতে ভুলো না: <b>ফলাফল শূন্য</b>, <b>সমান GPA সর্টিং</b> এবং <b>NULL বনাম 0</b>।</p>
 
 <div class="lab" id="qb">
   <div class="lab-head"><b>SQL কুয়েরি বিল্ডার ল্যাব</b><span class="tag"><span style="color:var(--good)">●</span> মিলে যাওয়া সারি · <span style="color:var(--hl-ink)">●</span> NULL ঘর</span></div>
@@ -385,7 +385,7 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
           </div>
         </div>
       </div>
-      <div class="ctl-row"><span>গুরুত্বপূর্ণ প্রান্ত-ঘটনা দেখো:</span>
+      <div class="ctl-row"><span>গুরুত্বপূর্ণ ক্ষেত্রগুলো দেখো:</span>
         <div class="btns" id="qbPre">
           <button class="b" type="button" data-p="top">GPA &gt;= 4.75</button>
           <button class="b" type="button" data-p="sci">বিজ্ঞান বিভাগ</button>
@@ -589,7 +589,7 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
 <div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions (board-style)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
 <p>প্রশ্নগুলো বোর্ডের ধাঁচে এই পাতার জন্য নতুন করে লেখা। আগে খাতায় নিজে সমাধান করো, তারপর উত্তর খুলে মিলিয়ে নাও।</p>
 
-<details class="ex"><summary><span class="q"><b>১.</b> সবুজবাগ কলেজের গ্রন্থাগারে দুটি ডেটাবেজ টেবিল আছে:<br>• <span class="mono">Member</span>: <span class="mono">(M101, 'Arif', 'XI', '01711-000101')</span>, <span class="mono">(M102, 'Sumaiya', 'XI', '01812-000102')</span>, <span class="mono">(M103, 'Arif', 'XII', NULL)</span> — ফিল্ডগুলো হলো <span class="mono">MemberID, Name, Class, Mobile</span>।<br>• <span class="mono">Issue</span>: <span class="mono">(I01, 'M101', 'Physics', '2026-08-10')</span>, <span class="mono">(I02, 'M101', 'ICT', '2026-08-14')</span>, <span class="mono">(I03, 'M102', 'Chemistry', '2026-08-15')</span> — ফিল্ডগুলো হলো <span class="mono">IssueID, MemberID, BookName, IssueDate</span>।<br>(ক) রেকর্ড কী? (খ) মোবাইল নম্বর সংরক্ষণে <span class="mono">INT</span>-এর বদলে <span class="mono">VARCHAR</span> ডেটা টাইপ ব্যবহার করা ভালো কেন? (গ) টেবিল দুটির প্রাইমারি কি, ফরেন কি ও মধ্যকার রিলেশনের ধরন চিহ্নিত করে <span class="mono">Member</span> টেবিলের প্রতিটি ফিল্ডের উপযুক্ত ডেটা টাইপ লেখো। (ঘ) <span class="mono">Member</span> টেবিল থেকে <span class="mono">M101</span> এবং <span class="mono">M103</span> সদস্য দুজনকে আলাদাভাবে মুছে ফেলতে চাইলে কোনটি মুছা যাবে আর কোনটিতে ডেটাবেজ বাধা দেবে? রেফারেনশিয়াল ইন্টিগ্রিটির আলোকে বিশ্লেষণ করো।</span></summary><div class="sol">
+<details class="ex"><summary><span class="q"><b>১.</b> সবুজবাগ কলেজের গ্রন্থাগারে দুটি ডেটাবেজ টেবিল আছে:<br>• <span class="mono">Member</span>: <span class="mono">(M101, 'Arif', 'XI', '01711-000101')</span>, <span class="mono">(M102, 'Sumaiya', 'XI', '01812-000102')</span>, <span class="mono">(M103, 'Arif', 'XII', NULL)</span> — ফিল্ডগুলো হলো <span class="mono">MemberID, Name, Class, Mobile</span>।<br>• <span class="mono">Issue</span>: <span class="mono">(I01, 'M101', 'Physics', '2026-08-10')</span>, <span class="mono">(I02, 'M101', 'ICT', '2026-08-14')</span>, <span class="mono">(I03, 'M102', 'Chemistry', '2026-08-15')</span> — ফিল্ডগুলো হলো <span class="mono">IssueID, MemberID, BookName, IssueDate</span>।<br>(ক) রেকর্ড কী? (খ) মোবাইল নম্বর সংরক্ষণে <span class="mono">INT</span>-এর বদলে <span class="mono">VARCHAR</span> ডেটা টাইপ ব্যবহার করা ভালো কেন? (গ) টেবিল দুটির প্রাইমারি কি, ফরেন কি ও মধ্যকার রিলেশনের ধরন চিহ্নিত করে <span class="mono">Member</span> টেবিলের প্রতিটি ফিল্ডের উপযুক্ত ডেটা টাইপ লেখো। (ঘ) <span class="mono">Member</span> টেবিল থেকে <span class="mono">M101</span> এবং <span class="mono">M103</span> সদস্য দুজনকে আলাদাভাবে মুছে ফেলতে চাইলে কোনটি মোছা যাবে আর কোনটিতে ডেটাবেজ বাধা দেবে? রেফারেনশিয়াল ইন্টিগ্রিটির আলোকে বিশ্লেষণ করো।</span></summary><div class="sol">
 <div class="row"><b>(ক)</b><div>ডেটাবেজ টেবিলের পরস্পর সম্পর্কযুক্ত কয়েকটি ফিল্ড মিলে গঠিত প্রতিটি সম্পূর্ণ সারিকে রেকর্ড (record বা tuple) বলে।</div></div>
 <div class="row"><b>(খ)</b><div>বাংলাদেশের মোবাইল নম্বর শূন্য (<span class="mono">017…</span>) দিয়ে শুরু হয় এবং অনেক সময় হাইফেন বা <span class="mono">+880</span> থাকে। <span class="mono">INT</span> টাইপে রাখলে সামনের শূন্যটি মুছে যাবে এবং হাইফেন রাখা যাবে না; তাছাড়া মোবাইল নম্বর নিয়ে যোগ-বিয়োগ করা হয় না। তাই <span class="mono">VARCHAR</span> ব্যবহার করাই সঠিক।</div></div>
 <div class="row"><b>(গ)</b><ol class="steps">
@@ -601,9 +601,9 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
 <div class="row"><b>(ঘ)</b><ol class="steps">
   <li><b><span class="mono">M101</span> মুছতে গেলে:</b> <span class="mono">Issue</span> টেবিলের দুটি সারি (<span class="mono">I01</span> ও <span class="mono">I02</span>) ফরেন কি হিসেবে <span class="mono">M101</span>-কে নির্দেশ করছে। তাই রেফারেনশিয়াল ইন্টিগ্রিটি রক্ষার জন্য ডেটাবেজ <span class="mono">M101</span> সরাসরি মুছে ফেলা আটকে দেবে—নইলে <span class="mono">I01</span> ও <span class="mono">I02</span> অস্তিত্বহীন সদস্যকে নির্দেশ করত।</li>
   <li><b><span class="mono">M103</span> মুছতে গেলে:</b> <span class="mono">Issue</span> টেবিলে <span class="mono">M103</span>-এর নামে কোনো বই ইস্যু করা নেই (০টি ফরেন কি রেফারেন্স)। তাই কোনো রেফারেনশিয়াল ইন্টিগ্রিটি ভাঙবে না এবং <span class="mono">M103</span> নিরাপদে মুছে ফেলা যাবে।</li>
-  <li>সিদ্ধান্ত: <span class="mono">M103</span> মুছা যাবে; <span class="mono">M101</span> মুছতে হলে আগে <span class="mono">Issue</span> থেকে তার রেকর্ডগুলো নিষ্পত্তি করতে হবে।</li>
+  <li>সিদ্ধান্ত: <span class="mono">M103</span> মোছা যাবে; <span class="mono">M101</span> মুছতে হলে আগে <span class="mono">Issue</span> থেকে তার রেকর্ডগুলো নিষ্পত্তি করতে হবে।</li>
 </ol></div>
-<span class="ans">(গ) PK: MemberID ও IssueID, FK: Issue.MemberID, রিলেশন: 1:N (ঘ) M103 মুছা যাবে; M101-এ রেফারেনশিয়াল ইন্টিগ্রিটি বাধা দেবে</span></div></details>
+<span class="ans">(গ) PK: MemberID ও IssueID, FK: Issue.MemberID, রিলেশন: 1:N (ঘ) M103 মোছা যাবে; M101-এ রেফারেনশিয়াল ইন্টিগ্রিটি বাধা দেবে</span></div></details>
 
 <details class="ex"><summary><span class="q"><b>২.</b> একটি কলেজের <span class="mono">Students</span> টেবিলের ৬টি সারি নিচে দেওয়া হলো (<span class="mono">Roll, Name, Group, GPA, ICT, Scholarship</span>):<br>• <span class="mono">(101, 'Rafiq', 'Science', 5.00, 92, 1500)</span> · <span class="mono">(103, 'Tariq', 'Commerce', 4.50, 78, 0)</span> · <span class="mono">(104, 'Mitu', 'Humanities', 4.75, 84, 1000)</span> · <span class="mono">(105, 'Sajid', 'Science', 4.50, 74, NULL)</span> · <span class="mono">(106, 'Farhana', 'Science', 5.00, 95, 1500)</span> · <span class="mono">(109, 'Nabil', 'Commerce', 3.90, 62, NULL)</span>।<br>(ক) SQL-এর পূর্ণরূপ কী? (খ) SQL-এ <span class="mono">DELETE</span> এবং <span class="mono">DROP</span> কমান্ডের মধ্যে পার্থক্য কী? (গ) যেসব শিক্ষার্থীর <span class="mono">GPA &gt;= 4.50</span>, তাদের <span class="mono">Roll, Name, GPA</span> বড় থেকে ছোট GPA ক্রমে (সমান GPA হলে ছোট রোল আগে) দেখানোর SQL কুয়েরি ও ফলাফল লেখো। (ঘ) একজন অপারেটর বৃত্তি-তথ্য নেই এমন শিক্ষার্থীদের খুঁজতে <span class="mono">SELECT Name FROM Students WHERE Scholarship = 0;</span> চালাল। সে কি <span class="mono">Sajid</span> ও <span class="mono">Nabil</span>-কে পাবে? সঠিক SQL কুয়েরিসহ বিশ্লেষণ করো।</span></summary><div class="sol">
 <div class="row"><b>(ক)</b><div>SQL-এর পূর্ণরূপ হলো <b>Structured Query Language</b>।</div></div>
@@ -1187,7 +1187,7 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
       ['রিলেশন', rel.title],
       ['নির্বাচিত সারি', info.picked.label],
       ['যুক্ত সারি সংখ্যা', rlMode === 'N:N' ? bn(info.linkedJunction.length) + 'টি জাংশন সারি' : bn(rlSide === 'left' ? info.linkedRight.length : info.linkedLeft.length) + 'টি'],
-      ['DELETE অবস্থা', info.deleteAllowed ? 'নিরাপদে মুছা যাবে' : 'বাধাপ্রাপ্ত (' + bn(info.blockingIds.length) + 'টি FK নির্ভরশীল)']
+      ['DELETE অবস্থা', info.deleteAllowed ? 'নিরাপদে মোছা যাবে' : 'বাধাপ্রাপ্ত (' + bn(info.blockingIds.length) + 'টি FK নির্ভরশীল)']
     ]);
 
     const w = [];
@@ -1547,7 +1547,7 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
     el('rect', { x: 16, y: 236, width: 388, height: 32, rx: 10, style: 'fill:var(--good-bg)' }, irSvg);
     const summaryStr = r.savedComparisons >= 0
       ? 'বাইনারি ' + bn(r.savedComparisons) + 'টি তুলনা বাঁচিয়েছে (' + bn(fmt(r.speedup, 1)) + '× দ্রুত · সর্বোচ্চ: ' + r.linear.worstCase + ' বনাম ' + r.binary.worstCase + ')'
-      : 'একদম শুরুর সারি হওয়ায় রৈখিক আগে পেয়েছে; কিন্তু সবচেয়ে খারাপ ক্ষেত্রে ' + r.linear.worstCase + ' বনাম ' + r.binary.worstCase + '!';
+      : 'শুরুর দিকে থাকায় রৈখিক আগে পেল · সর্বোচ্চ: ' + r.linear.worstCase + ' বনাম ' + r.binary.worstCase + '!';
     text(irSvg, 210, 256, summaryStr, '--good', { 'text-anchor': 'middle', style: 'font:700 11.5px var(--body);fill:var(--good)' });
 
     readout($('#irOut'), [
@@ -1630,12 +1630,12 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
     $('#csKo').textContent = csShift;
 
     const raw = csText.value;
-    const r = D.caesarShift(raw, csShift, csMode);
+    const r = raw.length <= 20 ? D.caesarShift(raw, csShift, csMode) : null;
     csSvg.textContent = '';
 
     if (!r) {
       csMsg.hidden = false; csMsg.className = 'verdict no';
-      csMsg.textContent = 'সর্বোচ্চ ৬০ অক্ষরের লেখা দাও এবং চাবি 0 থেকে 25-এর মধ্যে রাখো।';
+      csMsg.textContent = 'সর্বোচ্চ ২০ অক্ষরের লেখা দাও এবং চাবি 0 থেকে 25-এর মধ্যে রাখো।';
       text(csSvg, 210, 124, 'অবৈধ ইনপুট', '--bad', { 'text-anchor': 'middle', style: 'font:700 15px var(--body);fill:var(--bad)' });
       readout($('#csOut'), [['অবস্থা', 'অবৈধ ইনপুট']]);
       work($('#csWork'), [['বৈধ লেখা ও 0–25 চাবি দাও।', '']]);
@@ -1652,19 +1652,19 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
       csMsg.hidden = true;
     }
 
-    // Alphabet shift strip (A..Z -> shifted)
+    // Alphabet shift strip (A..Z -> shifted via library)
     const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const shiftedAlpha = D.caesarShift(alpha, csShift, csMode).output;
     const usedSet = new Set(r.steps.filter(s => s.isLetter).map(s => s.pVal));
     text(csSvg, 14, 19, 'বর্ণমালা মানচিত্র (' + (csMode === 'encrypt' ? '+k = +' + csShift : '−k = −' + csShift) + ')', '--muted', { style: 'font:600 11.5px var(--body);fill:var(--muted)' });
     const cw = 15.2, ax0 = 12;
     for (let i = 0; i < 26; i++) {
       const x = ax0 + i * cw;
       const hit = usedSet.has(i);
-      const shiftedIdx = csMode === 'encrypt' ? (i + csShift) % 26 : (i - csShift + 26) % 26;
       el('rect', { x: x.toFixed(1), y: 26, width: 14, height: 22, rx: 3, style: 'fill:var(' + (hit ? '--sky' : '--sheet') + ')' }, csSvg);
       el('text', { x: (x + 7).toFixed(1), y: 41, 'text-anchor': 'middle', style: 'font:' + (hit ? '700' : '500') + ' 10px var(--mono);fill:var(' + (hit ? '--a' : '--ink') + ')', text: alpha[i] }, csSvg);
       el('rect', { x: x.toFixed(1), y: 52, width: 14, height: 22, rx: 3, style: 'fill:var(' + (hit ? '--hl' : '--paper') + ');stroke:var(--rule)', 'stroke-width': 0.8 }, csSvg);
-      el('text', { x: (x + 7).toFixed(1), y: 67, 'text-anchor': 'middle', style: 'font:' + (hit ? '700' : '500') + ' 10px var(--mono);fill:var(' + (hit ? '--hl-ink' : '--muted') + ')', text: alpha[shiftedIdx] }, csSvg);
+      el('text', { x: (x + 7).toFixed(1), y: 67, 'text-anchor': 'middle', style: 'font:' + (hit ? '700' : '500') + ' 10px var(--mono);fill:var(' + (hit ? '--hl-ink' : '--muted') + ')', text: shiftedAlpha[i] }, csSvg);
     }
 
     // Letter-by-letter transformation boxes
