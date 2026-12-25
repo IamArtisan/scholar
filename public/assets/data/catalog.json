@@ -757,7 +757,30 @@
           "children": [
             { "n": 1, "slug": "ict-world-and-bangladesh", "kind": "chapter", "title": "তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত", "en": "ICT: World and Bangladesh Perspective", "status": "soon" },
             { "n": 2, "slug": "communication-and-networking", "kind": "chapter", "title": "কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং", "en": "Communication Systems and Networking", "status": "soon" },
-            { "n": 3, "slug": "number-systems", "kind": "chapter", "title": "সংখ্যা পদ্ধতি", "en": "Number Systems", "status": "soon" },
+            {
+              "n": 3,
+              "slug": "number-systems",
+              "kind": "chapter",
+              "title": "সংখ্যা পদ্ধতি",
+              "en": "Number Systems",
+              "status": "auto-published",
+              "publishedAt": "2026-12-25",
+              "sections": 11,
+              "summary": "পজিশনাল ও নন-পজিশনাল সংখ্যা পদ্ধতি, ভিত্তি ২, ৮, ১০ ও ১৬-এ ভগ্নাংশসহ রূপান্তর, বাইনারি যোগ-বিয়োগ, চিহ্নযুক্ত সংখ্যা, ১-এর ও ২-এর পরিপূরক, ওভারফ্লো এবং BCD, ASCII, EBCDIC ও ইউনিকোড। চার চাকার ওডোমিটার, যেকোনো ভিত্তি রূপান্তরকারী, ২-এর পরিপূরক সংখ্যা-বৃত্ত, ৮-বিট বিয়োগ ও কোড ভিউয়ার ল্যাব, ১২টি উদাহরণ, ৪টি সৃজনশীল প্রশ্ন ও ২২টি MCQ।",
+              "topics": [
+                { "t": "সংখ্যা পদ্ধতির ধারণা", "a": "systems", "k": "সংখ্যা পদ্ধতি পজিশনাল নন-পজিশনাল ভিত্তি স্থানীয় মান র‍্যাডিক্স পয়েন্ট MSB LSB number system positional base radix" },
+                { "t": "দশমিক থেকে রূপান্তর", "a": "dec-convert", "k": "দশমিক থেকে বাইনারি অক্টাল হেক্সাডেসিমেল ভগ্নাংশ ভাগশেষ অসীম decimal to binary octal hexadecimal fraction" },
+                { "t": "যেকোনো ভিত্তি রূপান্তর ও ল্যাব", "a": "any-convert", "k": "যেকোনো ভিত্তি রূপান্তরকারী ৩ বিট ৪ বিট দলবদ্ধ শর্টকাট converter grouping base conversion" },
+                { "t": "বাইনারি যোগ ও বিয়োগ", "a": "binary-arith", "k": "বাইনারি যোগ বিয়োগ ক্যারি ধার বোরো binary addition subtraction carry borrow" },
+                { "t": "চিহ্নযুক্ত সংখ্যা ও পরিপূরক", "a": "signed", "k": "চিহ্নযুক্ত সংখ্যা চিহ্ন-মান ১-এর পরিপূরক ২-এর পরিপূরক সংখ্যা-বৃত্ত signed number 1s 2s complement circle -128" },
+                { "t": "২-এর পরিপূরকে বিয়োগ ও ওভারফ্লো", "a": "twos-sub", "k": "২-এর পরিপূরকে বিয়োগ ক্যারি-আউট ওভারফ্লো 8-bit subtraction carry-out overflow" },
+                { "t": "ডিজিটাল কোড: BCD, ASCII, EBCDIC", "a": "codes", "k": "ডিজিটাল কোড 8421 BCD ASCII EBCDIC code alphanumeric" },
+                { "t": "ইউনিকোড ও কোড ভিউয়ার ল্যাব", "a": "unicode", "k": "ইউনিকোড বাংলা UTF-8 UTF-16 UTF-32 কোড ভিউয়ার Unicode Bengali code viewer" },
+                { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র নিয়মাবলি formula sheet" },
+                { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative questions" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
+              ]
+            },
             { "n": 3, "slug": "digital-devices", "kind": "chapter", "title": "ডিজিটাল ডিভাইস", "en": "Digital Devices", "status": "soon" },
             { "n": 4, "slug": "web-design-and-html", "kind": "chapter", "title": "ওয়েব ডিজাইন পরিচিতি ও HTML", "en": "Web Design and HTML", "status": "soon" },
             { "n": 5, "slug": "programming-basics", "kind": "chapter", "title": "প্রোগ্রামিংয়ের ধারণা ও সি ভাষার শুরু", "en": "Programming Concepts and C Basics", "status": "soon" },
