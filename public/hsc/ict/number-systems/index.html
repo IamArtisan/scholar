@@ -21,6 +21,7 @@
 .stage svg{touch-action:auto}
 .work ol{grid-template-columns:minmax(0,1fr)}
 .work .calc{white-space:normal;overflow-wrap:anywhere}
+.mono{overflow-wrap:anywhere}
 .mono,.big,.txt-in,.readout dd,.work .calc,table.t.mono-t td,.ctl label output,code,pre{font-variant-ligatures:none}
 .big{font-family:var(--mono);font-size:21px;font-weight:600;line-height:1.4;overflow-wrap:anywhere;color:var(--a)}
 .big sub,.readout sub{font-size:.65em}
@@ -475,7 +476,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 <div class="sec-head"><span class="num">৩.৮</span><h2>ইউনিকোড ও বাংলা অক্ষরের এনকোডিং<span class="en">Unicode, UTF-8 and the code viewer lab</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
 <p>ASCII বা EBCDIC-এ মাত্র ১২৮ বা ২৫৬টি অক্ষর ধরে—তাতে ইংরেজি চললেও বাংলা, আরবি, জাপানি বা ইমোজি লেখার জায়গা নেই। পৃথিবীর প্রায় সব ভাষার অক্ষর, গাণিতিক চিহ্ন ও ইমোজিকে একটি অভিন্ন সংখ্যা (কোড পয়েন্ট) দেওয়ার আন্তর্জাতিক মানদণ্ডের নাম <b>ইউনিকোড (Unicode)</b>।</p>
 <ul>
-  <li><b>ইউনিকোড কনসোর্টিয়াম</b> ১৯৯১ সালে প্রথম সংস্করণ (<span class="mono">1.0.0</span>) চালু করে। বর্তমানে ইউনিকোডে <span class="mono">U+0000</span> থেকে <span class="mono">U+10FFFF</span> পর্যন্ত মোট <b>11,14,112</b>টি কোড পয়েন্টের পরিসর আছে (প্রাচীন ১৬-বিট ৬৫,৫৩৬টি ঘরের সীমা ছাড়িয়ে অনেক বড়), যাতে বিশ্বের প্রায় সব লিপি, অঙ্ক, চিহ্ন ও ইমোজি একসাথে ধারণ করা যায়।</li>
+  <li><b>ইউনিকোড কনসোর্টিয়াম</b> ১৯৯১ সালে প্রথম সংস্করণ (<span class="mono">1.0.0</span>) চালু করে। বর্তমানে ইউনিকোডে <span class="mono">U+0000</span> থেকে <span class="mono">U+10FFFF</span> পর্যন্ত মোট <b>১১,১৪,১১২</b>টি কোড পয়েন্টের পরিসর আছে (প্রাচীন ১৬-বিট ৬৫,৫৩৬টি ঘরের সীমা ছাড়িয়ে অনেক বড়), যাতে বিশ্বের প্রায় সব লিপি, অঙ্ক, চিহ্ন ও ইমোজি একসাথে ধারণ করা যায়।</li>
   <li>আগেকার ASCII-এর সব ১২৮টি অক্ষর ইউনিকোডের প্রথম ১২৮টি ঘরে (<span class="mono">U+0000</span>–<span class="mono">U+007F</span>) হুবহু একই মান নিয়ে বসেছে।</li>
 </ul>
 
@@ -508,7 +509,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 <tr><td><b>8421 BCD</b></td><td>প্রতি অঙ্কে ৪ বিট</td><td>শুধু অঙ্ক 0–9</td><td>ক্যালকুলেটর, ডিজিটাল ঘড়ি, ডিসপ্লে</td></tr>
 <tr><td><b>ASCII-7 / 8</b></td><td>৭ বা ৮ বিট</td><td>128 / 256</td><td>ইংরেজি লেখা, কীবোর্ড, প্রোগ্রামিং</td></tr>
 <tr><td><b>EBCDIC</b></td><td>৮ বিট</td><td>256</td><td>IBM মেইনফ্রেম কম্পিউটার</td></tr>
-<tr><td><b>Unicode</b></td><td>UTF-8 (১–৪ বাইট) / UTF-16 (২ বা ৪ বাইট) / UTF-32 (৪ বাইট)</td><td>11,14,112 কোড পয়েন্ট</td><td>বাংলাসহ বিশ্বের সব ভাষা, ওয়েব ও মোবাইল</td></tr>
+<tr><td><b>Unicode</b></td><td>UTF-8 (১–৪ বাইট) / UTF-16 (২ বা ৪ বাইট) / UTF-32 (৪ বাইট)</td><td>১১,১৪,১১২ কোড পয়েন্ট</td><td>বাংলাসহ বিশ্বের সব ভাষা, ওয়েব ও মোবাইল</td></tr>
 </table></div>
 
 <div class="lab" id="cd">
@@ -789,7 +790,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
     const name = BASE_NAME[base];
     if (d.reason === 'empty') return 'একটি ধনাত্মক সংখ্যা লেখো (যেমন 45.625 বা 3F.A)।';
     if (d.reason === 'sign') return 'এই রূপান্তরকারীতে ধনাত্মক সংখ্যা দাও; ঋণাত্মক সংখ্যার জন্য নিচে ২-এর পরিপূরক ল্যাব দেখো।';
-    if (d.reason === 'dots') return 'একটির বেশি দশমিক বিন্দু (.) দেওয়া যাবে না।';
+    if (d.reason === 'dots') return 'একটির বেশি র‍্যাডিক্স বিন্দু (.) দেওয়া যাবে না।';
     if (d.reason === 'bad-digit') {
       const range = base === 2 ? '0 ও 1' : base === 8 ? '0 থেকে 7' : base === 10 ? '0 থেকে 9' : '0 থেকে 9 এবং A থেকে F';
       return name + ' (ভিত্তি ' + base + ') পদ্ধতিতে "' + d.badDigit + '" অঙ্কটি বৈধ নয়; শুধু ' + range + ' লেখা যাবে।';
