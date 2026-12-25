@@ -813,7 +813,33 @@
             { "n": 5, "slug": "python-data-and-functions", "kind": "chapter", "title": "পাইথনে ডেটা স্ট্রাকচার, ফাংশন ও ফাইল", "en": "Data Structures, Functions and Files in Python", "status": "soon" },
             { "n": 5, "slug": "c-programming-basics", "kind": "chapter", "title": "সি ভাষার শুরু (এইচএসসি ২০২৭)", "en": "C Programming Basics (HSC 2027)", "status": "soon" },
             { "n": 5, "slug": "c-loops-arrays-functions", "kind": "chapter", "title": "সি ভাষায় লুপ, অ্যারে ও ফাংশন (এইচএসসি ২০২৭)", "en": "Loops, Arrays and Functions in C (HSC 2027)", "status": "soon" },
-            { "n": 6, "slug": "database-management-system", "kind": "chapter", "title": "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম", "en": "Database Management System", "status": "soon" }
+            {
+              "n": 6,
+              "slug": "database-management-system",
+              "kind": "chapter",
+              "title": "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম",
+              "en": "Database Management System",
+              "status": "auto-published",
+              "publishedAt": "2026-12-25",
+              "sections": 14,
+              "summary": "ফাইল বনাম ডেটাবেজ, ফিল্ড-রেকর্ড-টেবিল, RDBMS-এর বৈশিষ্ট্য, ডেটা টাইপ ও নাল ভ্যালু, অটো ইনক্রিমেন্ট, প্রাইমারি-কম্পোজিট-ফরেন কি, প্যারেন্ট-চাইল্ড রিলেশন (1:1, 1:N, N:N), ডিক্লারেটিভ SQL (DDL, DML, SELECT, BETWEEN, IN, DISTINCT, ORDER BY, JOIN), সর্টিং ও ইনডেক্সিং, ট্র্যানজ্যাকশন ও ACID, সিমেট্রিক-অ্যাসিমেট্রিক এনক্রিপশন, NoSQL ও বিগ ডেটার ৫টি V, কর্পোরেট ও সরকারি ব্যবহার। সাতটি ল্যাব, ১৩টি উদাহরণ, ৪টি সৃজনশীল ও ২৮টি MCQ।",
+              "topics": [
+                { "t": "ডেটা, ফাইল বনাম ডেটাবেজ ও টেবিল", "a": "basics", "k": "ডেটা ইনফরমেশন ফাইল বনাম ডেটাবেজ ফিল্ড রেকর্ড টেবিল হেডার বডি এনটিটি অ্যাট্রিবিউট data file vs database field record table" },
+                { "t": "DBMS, RDBMS ও ডেটা টাইপ", "a": "dbms", "k": "DBMS RDBMS বৈশিষ্ট্য কড ডেটা টাইপ নাল ভ্যালু INT VARCHAR DECIMAL DATE BOOLEAN NULL Codd" },
+                { "t": "প্রাইমারি, অটো ইনক্রিমেন্ট ও ফরেন কি", "a": "keys", "k": "প্রাইমারি কি অটো ইনক্রিমেন্ট কম্পোজিট কি ফরেন কি প্যারেন্ট চাইল্ড ইন্টিগ্রিটি primary AUTO_INCREMENT composite foreign parent child key" },
+                { "t": "রিলেশন (1:1, 1:N, N:N)", "a": "relations", "k": "রিলেশন ওয়ান টু ওয়ান ওয়ান টু মেনি মেনি টু মেনি 1:1 1:N N:N জাংশন টেবিল রেফারেনশিয়াল ইন্টিগ্রিটি relation junction table" },
+                { "t": "ডিক্লারেটিভ SQL: DDL ও DML", "a": "sql-ddl-dml", "k": "SQL ডিক্লারেটিভ প্রসিডিউরাল DDL DML CREATE ALTER DROP INSERT UPDATE DELETE declarative procedural" },
+                { "t": "কুয়েরি, SELECT, অপারেটর ও JOIN", "a": "sql-query", "k": "কুয়েরি SELECT DISTINCT FROM WHERE AND OR BETWEEN IN IS NULL ORDER BY ASC DESC INNER JOIN query builder" },
+                { "t": "সর্টিং ও ইনডেক্সিং", "a": "sort-index", "k": "সর্টিং ইনডেক্সিং রৈখিক বাইনারি অনুসন্ধান sorting indexing linear binary search" },
+                { "t": "ট্র্যানজ্যাকশন ও ACID প্রপার্টি", "a": "transactions", "k": "ট্র্যানজ্যাকশন রোলব্যাক কমিট ACID Atomicity Consistency Isolation Durability transaction rollback commit" },
+                { "t": "ডেটা সিকিউরিটি ও এনক্রিপশন", "a": "security", "k": "নিরাপত্তা সিকিউরিটি এনক্রিপশন সিমেট্রিক অ্যাসিমেট্রিক পাবলিক প্রাইভেট কি সিজার সাইফার ব্যাকআপ security symmetric asymmetric public private Caesar" },
+                { "t": "NoSQL ও বিগ ডেটা (৫টি V)", "a": "nosql-bigdata", "k": "NoSQL নোএসকিউএল বিগ ডেটা Big Data Volume Velocity Variety Veracity Value 5V" },
+                { "t": "কর্পোরেট, সরকারি ও দৈনন্দিন ব্যবহার", "a": "uses", "k": "কর্পোরেট ডেটাবেজ সরকারি ডেটাবেজ ERP CRM NID ব্যাংক হাসপাতাল রেলওয়ে corporate government uses" },
+                { "t": "সূত্র ও SQL নিয়মাবলি", "a": "formulas", "k": "সূত্র নিয়মাবলি SQL syntax ACID 5V formula sheet" },
+                { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative questions" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
+              ]
+            }
           ]
         }
       ]
