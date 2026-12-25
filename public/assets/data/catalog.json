@@ -747,7 +747,24 @@
             }
           ]
         },
-        { "slug": "biology", "kind": "subject", "title": "জীববিজ্ঞান", "en": "Biology", "desc": "প্রথম ও দ্বিতীয় পত্র", "status": "soon" }
+        { "slug": "biology", "kind": "subject", "title": "জীববিজ্ঞান", "en": "Biology", "desc": "প্রথম ও দ্বিতীয় পত্র", "status": "soon" },
+        {
+          "slug": "ict",
+          "kind": "subject",
+          "title": "তথ্য ও যোগাযোগ প্রযুক্তি",
+          "en": "ICT",
+          "desc": "সব বিভাগের জন্য, ছয়টি অধ্যায়",
+          "children": [
+            { "n": 1, "slug": "ict-world-and-bangladesh", "kind": "chapter", "title": "তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত", "en": "ICT: World and Bangladesh Perspective", "status": "soon" },
+            { "n": 2, "slug": "communication-and-networking", "kind": "chapter", "title": "কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং", "en": "Communication Systems and Networking", "status": "soon" },
+            { "n": 3, "slug": "number-systems", "kind": "chapter", "title": "সংখ্যা পদ্ধতি", "en": "Number Systems", "status": "soon" },
+            { "n": 3, "slug": "digital-devices", "kind": "chapter", "title": "ডিজিটাল ডিভাইস", "en": "Digital Devices", "status": "soon" },
+            { "n": 4, "slug": "web-design-and-html", "kind": "chapter", "title": "ওয়েব ডিজাইন পরিচিতি ও HTML", "en": "Web Design and HTML", "status": "soon" },
+            { "n": 5, "slug": "programming-basics", "kind": "chapter", "title": "প্রোগ্রামিংয়ের ধারণা ও সি ভাষার শুরু", "en": "Programming Concepts and C Basics", "status": "soon" },
+            { "n": 5, "slug": "c-loops-arrays-functions", "kind": "chapter", "title": "সি ভাষায় লুপ, অ্যারে ও ফাংশন", "en": "Loops, Arrays and Functions in C", "status": "soon" },
+            { "n": 6, "slug": "database-management-system", "kind": "chapter", "title": "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম", "en": "Database Management System", "status": "soon" }
+          ]
+        }
       ]
     },
     {
