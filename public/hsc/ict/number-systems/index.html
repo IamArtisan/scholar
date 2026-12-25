@@ -975,17 +975,17 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
     } else if (info.isMinEdge) {
       stageLbl = 'বিশেষ প্রান্ত: ' + info.min + '-এর ধনাত্মক সঙ্গী (+' + Math.abs(info.min) + ') ' + bn(ccW) + ' বিটে ধরে না!';
     }
-    el('rect', { x: 14, y: 248, width: 392, height: 82, rx: 16, style: 'fill:var(--sheet);stroke:var(--grid-strong)' }, ccSvg);
-    text(ccSvg, 210, 268, stageLbl, v < 0 ? '--b' : '--a', { 'text-anchor': 'middle', style: 'font:700 13px var(--body);fill:var(' + (v < 0 ? '--b' : '--a') + ')' });
+    el('rect', { x: 14, y: 242, width: 392, height: 92, rx: 16, style: 'fill:var(--sheet);stroke:var(--grid-strong)' }, ccSvg);
+    text(ccSvg, 210, 262, stageLbl, v < 0 ? '--b' : '--a', { 'text-anchor': 'middle', style: 'font:700 12.5px var(--body);fill:var(' + (v < 0 ? '--b' : '--a') + ')' });
     const bw = ccW === 4 ? 48 : 38, bgap = 6, bTotal = ccW * (bw + bgap) - bgap, bx0 = 210 - bTotal / 2;
     showBits.forEach((bit, i) => {
       const x = bx0 + i * (bw + bgap);
       const isSign = i === 0;
       const fill = isSign ? (bit ? '--rose' : '--sky') : (ccStage === 1 && v < 0 && !info.isMinEdge ? '--butter' : '--paper');
-      el('rect', { x, y: 278, width: bw, height: 38, rx: 8, style: 'fill:var(' + fill + ');stroke:var(' + (isSign ? (bit ? '--b' : '--a') : '--grid-strong') + ')', 'stroke-width': isSign ? 2 : 1.2 }, ccSvg);
-      el('text', { x: x + bw / 2, y: 304, 'text-anchor': 'middle', style: 'font:700 20px var(--mono);fill:var(--ink)', text: bit }, ccSvg);
+      el('rect', { x, y: 272, width: bw, height: 38, rx: 8, style: 'fill:var(' + fill + ');stroke:var(' + (isSign ? (bit ? '--b' : '--a') : '--grid-strong') + ')', 'stroke-width': isSign ? 2 : 1.2 }, ccSvg);
+      el('text', { x: x + bw / 2, y: 298, 'text-anchor': 'middle', style: 'font:700 20px var(--mono);fill:var(--ink)', text: bit }, ccSvg);
     });
-    text(ccSvg, bx0 + bw / 2, 326, 'চিহ্ন', '--muted', { 'text-anchor': 'middle', style: 'font:600 10.5px var(--body);fill:var(--muted)' });
+    text(ccSvg, bx0 + bw / 2, 325, 'চিহ্ন', '--muted', { 'text-anchor': 'middle', style: 'font:600 11px var(--body);fill:var(--muted)' });
 
     readout($('#ccOut'), [
       ['চিহ্ন বিট (MSB)', info.signBit + (info.signBit ? ' (ঋণাত্মক)' : ' (ধনাত্মক / শূন্য)')],
@@ -1190,8 +1190,8 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
       text(cdSvg, 122, 81, badgeTxt, info.isAscii ? '--r' : '--c', { style: 'font:600 12px var(--body);fill:var(' + (info.isAscii ? '--r' : '--c') + ')' });
 
       // UTF-8 bytes visual
-      text(cdSvg, 16, 114, 'UTF-8 এনকোডিং: মোট ' + bn(info.utf8Bytes.length) + ' বাইট (' + bn(info.utf8Bytes.length * 8) + ' বিট)', '--ink', { style: 'font:700 13.5px var(--body);fill:var(--ink)' });
-      text(cdSvg, 404, 114, 'বেগুনি = প্রিফিক্স · নীল = ডেটা বিট', '--muted', { 'text-anchor': 'end', style: 'font:600 11px var(--body);fill:var(--muted)' });
+      text(cdSvg, 16, 114, 'UTF-8 এনকোডিং: ' + bn(info.utf8Bytes.length) + ' বাইট (' + bn(info.utf8Bytes.length * 8) + ' বিট)', '--ink', { style: 'font:700 13px var(--body);fill:var(--ink)' });
+      text(cdSvg, 404, 114, 'বেগুনি = প্রিফিক্স · নীল = ডেটা', '--muted', { 'text-anchor': 'end', style: 'font:600 11px var(--body);fill:var(--muted)' });
 
       const nB = info.utf8Bytes.length;
       const yStep = nB <= 3 ? 38 : 30;
