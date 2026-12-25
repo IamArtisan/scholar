@@ -54,8 +54,8 @@
   ];
 
   const STUDENT_COL_MAP = Object.fromEntries(STUDENT_SCHEMA.map(c => [c.key, c]));
-  const VALID_OPS = ['ALL', '=', '>', '<', '>=', '<=', '<>', 'IS NULL', 'IS NOT NULL'];
-  const NUM_ONLY_OPS = new Set(['>', '<', '>=', '<=']);
+  const VALID_OPS = ['ALL', '=', '>', '<', '>=', '<=', '<>', 'IS NULL', 'IS NOT NULL', 'BETWEEN', 'IN'];
+  const NUM_ONLY_OPS = new Set(['>', '<', '>=', '<=', 'BETWEEN']);
 
   function formatSqlValue(colKey, val) {
     const schema = STUDENT_COL_MAP[colKey];
@@ -72,6 +72,21 @@
     if (op === 'IS NOT NULL') return { matched: rowVal !== null, nullSkipped: false };
     // SQL three-valued logic: any comparison against NULL yields UNKNOWN (not true).
     if (rowVal === null) return { matched: false, nullSkipped: true };
+    if (op === 'BETWEEN') {
+      if (colType !== 'number' || !Array.isArray(targetVal) || targetVal.length !== 2) return null;
+      const a = Number(rowVal), lo = Number(targetVal[0]), hi = Number(targetVal[1]);
+      if (!Number.isFinite(a) || !Number.isFinite(lo) || !Number.isFinite(hi)) return null;
+      return { matched: a >= lo - 1e-9 && a <= hi + 1e-9, nullSkipped: false };
+    }
+    if (op === 'IN') {
+      if (!Array.isArray(targetVal) || targetVal.length === 0) return null;
+      if (colType === 'text') {
+        return { matched: targetVal.some(v => String(rowVal) === String(v)), nullSkipped: false };
+      }
+      const a = Number(rowVal);
+      if (!Number.isFinite(a)) return null;
+      return { matched: targetVal.some(v => Math.abs(a - Number(v)) < 1e-9), nullSkipped: false };
+    }
     if (colType === 'text') {
       const a = String(rowVal), b = String(targetVal);
       if (op === '=') return { matched: a === b, nullSkipped: false };
@@ -121,7 +136,28 @@
       if (!STUDENT_COL_MAP[whereCol]) return null;
       const colSchema = STUDENT_COL_MAP[whereCol];
       if (colSchema.type === 'text' && NUM_ONLY_OPS.has(whereOp)) return null;
-      if (whereOp !== 'IS NULL' && whereOp !== 'IS NOT NULL') {
+      if (whereOp === 'BETWEEN') {
+        if (!Array.isArray(whereVal) || whereVal.length !== 2) return null;
+        const lo = Number(whereVal[0]), hi = Number(whereVal[1]);
+        if (!Number.isFinite(lo) || !Number.isFinite(hi) || lo > hi) return null;
+        whereVal = [lo, hi];
+      } else if (whereOp === 'IN') {
+        if (!Array.isArray(whereVal) || whereVal.length === 0 || whereVal.length > 12) return null;
+        const cleanList = [];
+        for (const item of whereVal) {
+          if (item === undefined || item === null || String(item).trim() === '') return null;
+          if (colSchema.type === 'number') {
+            const n = Number(item);
+            if (!Number.isFinite(n)) return null;
+            cleanList.push(n);
+          } else {
+            const s = String(item);
+            if (!/^[A-Za-z0-9 _.-]{1,30}$/.test(s)) return null;
+            cleanList.push(s);
+          }
+        }
+        whereVal = cleanList;
+      } else if (whereOp !== 'IS NULL' && whereOp !== 'IS NOT NULL') {
         if (whereVal === undefined || whereVal === null || String(whereVal).trim() === '') return null;
         if (colSchema.type === 'number') {
           const n = Number(whereVal);
@@ -185,12 +221,17 @@
     const nullInSorted = sorted.filter(r => r[orderBy] === null).map(r => r.Roll);
 
     // Build readable SQL string
-    const selectClause = 'SELECT ' + (selectAll ? '*' : columns.join(', '));
+    const distinct = Boolean(opts.distinct);
+    const selectClause = 'SELECT ' + (distinct ? 'DISTINCT ' : '') + (selectAll ? '*' : columns.join(', '));
     const fromClause = 'FROM Students';
     let whereClause = '';
     if (whereOp !== 'ALL') {
       if (whereOp === 'IS NULL' || whereOp === 'IS NOT NULL') {
         whereClause = 'WHERE ' + whereCol + ' ' + whereOp;
+      } else if (whereOp === 'BETWEEN') {
+        whereClause = 'WHERE ' + whereCol + ' BETWEEN ' + formatSqlValue(whereCol, whereVal[0]) + ' AND ' + formatSqlValue(whereCol, whereVal[1]);
+      } else if (whereOp === 'IN') {
+        whereClause = 'WHERE ' + whereCol + ' IN (' + whereVal.map(v => formatSqlValue(whereCol, v)).join(', ') + ')';
       } else {
         whereClause = 'WHERE ' + whereCol + ' ' + whereOp + ' ' + formatSqlValue(whereCol, whereVal);
       }
@@ -201,14 +242,31 @@
     sqlParts.push(orderClause);
     const sql = sqlParts.join('\n') + ';';
 
-    const projectedRows = sorted.map(r => {
+    let projectedRows = sorted.map(r => {
       const out = { _roll: r.Roll };
       for (const c of columns) out[c] = r[c];
       return out;
     });
+    let matchedRolls = sorted.map(r => r.Roll);
+    if (distinct) {
+      const seenKey = new Set();
+      const dedupRows = [];
+      const dedupRolls = [];
+      for (const row of projectedRows) {
+        const key = columns.map(c => (row[c] === null ? '__NULL__' : String(row[c]))).join('|');
+        if (!seenKey.has(key)) {
+          seenKey.add(key);
+          dedupRows.push(row);
+          dedupRolls.push(row._roll);
+        }
+      }
+      projectedRows = dedupRows;
+      matchedRolls = dedupRolls;
+    }
 
     return {
       sql,
+      distinct,
       selectAll,
       columns,
       whereCol,
@@ -217,12 +275,12 @@
       orderBy,
       orderDir,
       totalRows: STUDENTS.length,
-      matchedCount: sorted.length,
+      matchedCount: projectedRows.length,
       nullSkippedCount,
       nullInSorted,
       tieGroups,
       evaluations,
-      matchedRolls: sorted.map(r => r.Roll),
+      matchedRolls,
       rows: projectedRows
     };
   }
@@ -625,7 +683,131 @@
     };
   }
 
-  /* ---------- 7. Storage size helper for worked examples & CQs ---------- */
+  /* ---------- 7. Two-table INNER JOIN helper ---------- */
+  function joinStudentClass() {
+    const rel = RELATIONS['1:N'];
+    const classById = Object.fromEntries(rel.left.map(c => [c.id, c.label.split(' · ')[1] || c.label]));
+    return rel.right.map(st => ({
+      Roll: Number(st.id),
+      Name: (st.label.split(' · ')[1] || '').split(' (')[0],
+      ClassID: st.fk,
+      ClassName: classById[st.fk] || null
+    }));
+  }
+
+  /* ---------- 8. ACID Transaction simulator (money transfer with rollback ON/OFF) ---------- */
+  function simulateTransfer(balanceA, balanceB, amount, failMidway = false, rollbackOn = true) {
+    if (typeof balanceA !== 'number' || !Number.isFinite(balanceA) || balanceA < 0 || balanceA > 1e9) return null;
+    if (typeof balanceB !== 'number' || !Number.isFinite(balanceB) || balanceB < 0 || balanceB > 1e9) return null;
+    if (typeof amount !== 'number' || !Number.isFinite(amount) || amount <= 0 || amount > 1e9) return null;
+    if (typeof failMidway !== 'boolean' || typeof rollbackOn !== 'boolean') return null;
+
+    const initialTotal = balanceA + balanceB;
+
+    // Consistency check (CHECK Balance >= 0): reject transfer exceeding Account A's balance
+    if (amount > balanceA) {
+      return {
+        balanceA,
+        balanceB,
+        amount,
+        failMidway,
+        rollbackOn,
+        status: 'rejected-consistency',
+        afterDebitA: balanceA,
+        finalA: balanceA,
+        finalB: balanceB,
+        initialTotal,
+        finalTotal: initialTotal,
+        moneyLost: 0,
+        acidOk: true,
+        violated: [],
+        steps: [
+          { id: 'begin', ok: true, label: 'BEGIN TRANSACTION' },
+          { id: 'check', ok: false, label: 'Consistency বাধা: ব্যালেন্স (' + balanceA + ') < স্থানান্তর (' + amount + ')' },
+          { id: 'abort', ok: true, label: 'ROLLBACK — কোনো হিসাব বদলায়নি' }
+        ]
+      };
+    }
+
+    const afterDebitA = balanceA - amount;
+
+    if (!failMidway) {
+      const finalB = balanceB + amount;
+      return {
+        balanceA,
+        balanceB,
+        amount,
+        failMidway,
+        rollbackOn,
+        status: 'committed',
+        afterDebitA,
+        finalA: afterDebitA,
+        finalB,
+        initialTotal,
+        finalTotal: afterDebitA + finalB,
+        moneyLost: 0,
+        acidOk: true,
+        violated: [],
+        steps: [
+          { id: 'begin', ok: true, label: 'BEGIN TRANSACTION' },
+          { id: 'debit', ok: true, label: 'ধাপ ১ (Debit): A = ' + balanceA + ' − ' + amount + ' = ' + afterDebitA },
+          { id: 'credit', ok: true, label: 'ধাপ ২ (Credit): B = ' + balanceB + ' + ' + amount + ' = ' + finalB },
+          { id: 'commit', ok: true, label: 'COMMIT — স্থায়ীভাবে সংরক্ষিত (Durability)' }
+        ]
+      };
+    }
+
+    if (rollbackOn) {
+      return {
+        balanceA,
+        balanceB,
+        amount,
+        failMidway,
+        rollbackOn,
+        status: 'rolled-back',
+        afterDebitA,
+        finalA: balanceA,
+        finalB: balanceB,
+        initialTotal,
+        finalTotal: initialTotal,
+        moneyLost: 0,
+        acidOk: true,
+        violated: [],
+        steps: [
+          { id: 'begin', ok: true, label: 'BEGIN TRANSACTION' },
+          { id: 'debit', ok: true, label: 'ধাপ ১ (Debit): A = ' + balanceA + ' − ' + amount + ' = ' + afterDebitA },
+          { id: 'crash', ok: false, label: '⚡ ধাপ ২-এর আগে সিস্টেম ক্র্যাশ!' },
+          { id: 'rollback', ok: true, label: '↺ ROLLBACK: A আবার ' + balanceA + ' টাকায় ফেরত (Atomicity)' }
+        ]
+      };
+    }
+
+    // Crash without rollback: Atomicity & Consistency broken!
+    return {
+      balanceA,
+      balanceB,
+      amount,
+      failMidway,
+      rollbackOn,
+      status: 'corrupted',
+      afterDebitA,
+      finalA: afterDebitA,
+      finalB: balanceB,
+      initialTotal,
+      finalTotal: afterDebitA + balanceB,
+      moneyLost: amount,
+      acidOk: false,
+      violated: ['Atomicity', 'Consistency'],
+      steps: [
+        { id: 'begin', ok: true, label: 'রোলব্যাক ছাড়া লেনদেন শুরু' },
+        { id: 'debit', ok: true, label: 'ধাপ ১ (Debit): A = ' + balanceA + ' − ' + amount + ' = ' + afterDebitA },
+        { id: 'crash', ok: false, label: '⚡ ধাপ ২-এর আগে সিস্টেম ক্র্যাশ!' },
+        { id: 'corrupt', ok: false, label: '⚠ রোলব্যাক নেই: ' + amount + ' টাকা উধাও! মোট টাকা ' + initialTotal + ' → ' + (afterDebitA + balanceB) }
+      ]
+    };
+  }
+
+  /* ---------- 9. Storage size helper for worked examples & CQs ---------- */
   // Estimates fixed-width record size in bytes from an array of byte lengths (e.g. INT=4, VARCHAR=20).
   function recordStorage(fieldBytes, rowCount) {
     if (!Array.isArray(fieldBytes) || !fieldBytes.length) return null;
@@ -659,6 +841,8 @@
     binarySearch,
     compareSearches,
     caesarShift,
+    joinStudentClass,
+    simulateTransfer,
     recordStorage
   };
 });

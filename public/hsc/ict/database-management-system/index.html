@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ডেটাবেজ ম্যানেজমেন্ট সিস্টেম · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC | Scholar</title>
-<meta name="description" content="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি অধ্যায় ৬ (ডেটাবেজ ম্যানেজমেন্ট সিস্টেম): ডেটা ও ইনফরমেশন, ফিল্ড-রেকর্ড-টেবিল, DBMS ও RDBMS, ডেটা টাইপ, প্রাইমারি-কম্পোজিট-ফরেন কি, 1:1, 1:N ও N:N রিলেশন, SQL (DDL, DML, SELECT), সর্টিং ও ইনডেক্সিং, নিরাপত্তা ও এনক্রিপশন। ছয়টি ইন্টারঅ্যাকটিভ ল্যাব, ১১টি উদাহরণ, ৪টি সৃজনশীল ও ২২টি MCQ।">
+<meta name="description" content="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি অধ্যায় ৬ (ডেটাবেজ ম্যানেজমেন্ট সিস্টেম): ফাইল বনাম ডেটাবেজ, ফিল্ড-রেকর্ড-টেবিল, RDBMS-এর বৈশিষ্ট্য, নাল ভ্যালু, অটো ইনক্রিমেন্ট, প্রাইমারি-কম্পোজিট-ফরেন কি, 1:1/1:N/N:N রিলেশন, ডিক্লারেটিভ SQL (DDL, DML, SELECT, BETWEEN, IN, DISTINCT, JOIN), সর্টিং ও ইনডেক্সিং, ট্র্যানজ্যাকশন ও ACID, সিমেট্রিক-অ্যাসিমেট্রিক এনক্রিপশন, NoSQL ও বিগ ডেটার ৫টি V। সাতটি ইন্টারঅ্যাকটিভ ল্যাব, ১৩টি উদাহরণ, ৪টি সৃজনশীল ও ২৮টি MCQ।">
 <link rel="canonical" href="https://scholar.iamartisan.dev/hsc/ict/database-management-system/">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:site_name" content="Scholar">
@@ -97,10 +97,20 @@ table.t.mono-t td{font-family:var(--mono);font-size:14px}
   </div>
 </header>
 
-<section class="chap" id="basics" data-title="ডেটা, ইনফরমেশন ও টেবিলের গঠন" data-n="৬.১">
-<div class="sec-head"><span class="num">৬.১</span><h2>ডেটা, ইনফরমেশন ও ডেটাবেজের গঠন<span class="en">Data, information, field, record, table, entity and attribute</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<section class="chap" id="basics" data-title="ডেটা, ফাইল বনাম ডেটাবেজ ও টেবিল" data-n="৬.১">
+<div class="sec-head"><span class="num">৬.১</span><h2>ডেটা, ফাইল বনাম ডেটাবেজ ও টেবিলের গঠন<span class="en">Data, file vs database, field, record, table, entity and attribute</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
 <p>কলেজের ভর্তি অফিসের খাতায় শুধু <span class="mono">101</span>, <span class="mono">Rafiq</span>, <span class="mono">5.00</span>—এগুলো বিচ্ছিন্নভাবে লেখা থাকলে পুরো কথাটা পরিষ্কার হয় না। এই অসংগঠিত কাঁচা উপাত্তগুলোকেই বলে <b>ডেটা (data)</b>। কিন্তু এগুলোকে সাজিয়ে যখন বলা হয়—“রোল ১০১, নাম রফিক, বিজ্ঞান বিভাগ, জিপিএ ৫.০০”—তখন তা অর্থবহ <b>ইনফরমেশন বা তথ্য (information)</b> হয়ে ওঠে।</p>
-<div class="def"><b>ডেটাবেজ (Database):</b> পরস্পর সম্পর্কযুক্ত এক বা একাধিক টেবিলের সুসংগঠিত সংগ্রহ, যেখান থেকে প্রয়োজনে দ্রুত তথ্য খোঁজা, সংযোজন, পরিবর্তন ও সংরক্ষণ করা যায়।</div>
+
+<h3>কম্পিউটারের মেমোরি ও ফাইল বনাম ডেটাবেজ</h3>
+<p>কম্পিউটার যখন কোনো প্রোগ্রাম চালায়, তখন অস্থায়ী মেমোরি বা <b>র‍্যামে (RAM)</b> ডেটা থাকে—কম্পিউটার বন্ধ হলেই তা মুছে যায়। তাই তথ্য স্থায়ীভাবে রাখার জন্য হার্ড ডিস্ক বা এসএসডিতে <b>ফাইল (file)</b> বানানো হয়। কিন্তু সাধারণ ফাইলে বড় প্রতিষ্ঠানের তথ্য রাখতে গেলে অনেক ঝামেলা হয়:</p>
+<div class="tw"><table class="t" id="fileDbTable">
+<tr><th>তুলনার বিষয়</th><th>সাধারণ ফাইল ব্যবস্থা (File System)</th><th>ডেটাবেজ (Database / DBMS)</th></tr>
+<tr><td>নতুন তথ্য বা কলাম যোগ</td><td>প্রতিবার কাঠামো বদলালে ডেটা এন্ট্রি ও খোঁজার প্রোগ্রাম নতুন করে লিখতে হয়</td><td>সহজ কমান্ডে টেবিলের কাঠামো বদলানো যায়, মূল প্রোগ্রাম ভেঙে পড়ে না</td></tr>
+<tr><td>ডেটা পুনরাবৃত্তি ও অসংগতি</td><td>ভর্তি ফাইল ও লাইব্রেরি ফাইলে একই ঠিকানা দুবার থাকলে এক জায়গায় বদলালে অন্য জায়গায় পুরোনো থেকে যায়</td><td>সম্পর্কযুক্ত টেবিলে এক জায়গায় তথ্য থাকে, তাই অসংগতি কমে</td></tr>
+<tr><td>অনুসন্ধান ও নিরাপত্তা</td><td>নতুন শর্তে খুঁজতে আলাদা কোড লিখতে হয়; ব্যবহারকারীভেদে অনুমতি নিয়ন্ত্রণ কঠিন</td><td>SQL কুয়েরিতে মুহূর্তেই খোঁজা যায় এবং পাসওয়ার্ড, অনুমতি ও ব্যাকআপ built-in থাকে</td></tr>
+</table></div>
+
+<div class="def"><b>ডেটাবেজ (Database):</b> পরস্পর সম্পর্কযুক্ত এক বা একাধিক টেবিলের সুসংগঠিত সংগ্রহ, যেখান থেকে প্রয়োজনে দ্রুত তথ্য খোঁজা, সংযোজন, পরিবর্তন ও সংরক্ষণ করা যায়। একটি টেবিলের দুটি অংশ থাকে—ওপরের শিরোনামের সারি হলো <b>টেবিল হেডার (table header)</b> আর নিচের মূল তথ্যের অংশ হলো <b>টেবিল বডি (table body)</b>।</div>
 <p>একটি ডেটাবেজ ভেতরে কীভাবে স্তরে স্তরে সাজানো থাকে, তা নিচের ক্রম থেকে সহজেই মনে রাখা যায়:</p>
 <p class="eq"><b>বিট (Bit) → বাইট/অক্ষর (Byte) → ফিল্ড (Field) → রেকর্ড (Record) → টেবিল (Table) → ডেটাবেজ (Database)</b></p>
 <ul>
@@ -128,8 +138,19 @@ table.t.mono-t td{font-family:var(--mono);font-size:14px}
 <p>আগে অফিস-আদালতে আলাদা আলাদা ফাইল বা খাতায় তথ্য রাখা হতো। তাতে একই শিক্ষার্থীর ঠিকানা ভর্তি খাতায় এক রকম আর লাইব্রেরি খাতায় আরেক রকম হয়ে যেত—একে বলে <b>ডেটা রিডানড্যান্সি (পুনরাবৃত্তি)</b> ও <b>অসংগতি (inconsistency)</b>। এই ঝামেলা দূর করতেই তৈরি হয়েছে <b>DBMS</b>।</p>
 <ul>
   <li><b>DBMS (Database Management System):</b> এমন সফটওয়্যার ব্যবস্থা, যা ডেটাবেজ তৈরি, সংরক্ষণ, পরিবর্তন, অনুসন্ধান এবং নিরাপত্তা নিশ্চিত করে। এটি ব্যবহারকারী ও ডেটাবেজের মাঝে সেতু হিসেবে কাজ করে।</li>
-  <li><b>RDBMS (Relational Database Management System):</b> যে DBMS-এ ডেটা একাধিক টেবিলে সাজানো থাকে এবং প্রাইমারি কি ও ফরেন কি-এর মাধ্যমে টেবিলগুলোর মধ্যে সম্পর্ক (রিলেশন) স্থাপন করা যায়। উদাহরণ: <b>MySQL</b>, <b>PostgreSQL</b>, <b>Oracle</b>, <b>Microsoft SQL Server</b>, <b>MS Access</b>, <b>SQLite</b>।</li>
+  <li><b>RDBMS (Relational Database Management System):</b> যে DBMS-এ ডেটা একাধিক টেবিলে সাজানো থাকে এবং প্রাইমারি কি ও ফরেন কি-এর মাধ্যমে টেবিলগুলোর মধ্যে সম্পর্ক (রিলেশন) স্থাপন করা যায়। উদাহরণ: <b>MySQL</b>, <b>PostgreSQL</b>, <b>SQLite</b> (ফ্রি ও ওপেন-সোর্স), <b>Oracle</b>, <b>Microsoft SQL Server</b> এবং <b>MS Access</b>।</li>
 </ul>
+
+<h3>RDBMS-এর প্রধান বৈশিষ্ট্য</h3>
+<p>কম্পিউটার বিজ্ঞানী <b>এডগার ফ্র্যাঙ্ক কড (Edgar F. Codd)</b> রিলেশনাল ডেটাবেজের ধারণা প্রবর্তন করেন। একটি আদর্শ RDBMS-এর ছয়টি মূল বৈশিষ্ট্য হলো:</p>
+<ol class="method">
+  <li><span>সব ডেটা সুসংগঠিত <b>টেবিল</b> এবং টেবিলগুলোর মধ্যকার <b>রিলেশন</b> আকারে সংরক্ষিত থাকে।</span></li>
+  <li><span>টেবিলের নাম, প্রাইমারি কি এবং কলামের নাম ব্যবহার করে যেকোনো নির্দিষ্ট ঘরের ডেটা সরাসরি খুঁজে বের করা যায়।</span></li>
+  <li><span>এক বা একাধিক সারির ডেটা একসাথে সংযোজন (<span class="mono">INSERT</span>), পরিবর্তন (<span class="mono">UPDATE</span>) ও মুছে ফেলা (<span class="mono">DELETE</span>) যায়।</span></li>
+  <li><span>ডেটাবেজের অভ্যন্তরীণ (ফিজিক্যাল) সংরক্ষণ পদ্ধতি বদলালেও ব্যবহারকারীর প্রোগ্রাম বা কুয়েরিতে প্রভাব পড়ে না (<b>ডেটা ইন্ডিপেন্ডেন্স</b>)।</span></li>
+  <li><span>নির্দিষ্ট ইন্টারফেসের মাধ্যমে ওয়েব, মোবাইল বা ডেস্কটপের মতো বহু সফটওয়্যার অ্যাপ্লিকেশন একই ডেটাবেজ ব্যবহার করতে পারে।</span></li>
+  <li><span>ডেটা বাস্তবে একাধিক ডিস্ক বা সার্ভারে ছড়ানো থাকলেও ব্যবহারকারীর কাছে তা একটি একক ও সমন্বিত ডেটাবেজ হিসেবেই ধরা দেয়।</span></li>
+</ol>
 
 <h3>ডেটা টাইপ (Data Types)</h3>
 <p>কোন ফিল্ডে কী ধরনের ডেটা রাখা যাবে, তা ঠিক করে দেয় <b>ডেটা টাইপ</b>। ভুল টাইপ বাছলে মেমোরি নষ্ট হয় কিংবা দরকারি হিসাব করা যায় না।</p>
@@ -145,7 +166,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14px}
 <tr><td><span class="mono">BLOB / OLE Object</span></td><td>ছবি, পিডিএফ, অডিও বা বাইনারি ফাইল</td><td>শিক্ষার্থীর পাসপোর্ট ছবি</td></tr>
 </table></div>
 
-<div class="note"><b>খুব গুরুত্বপূর্ণ বিষয় — NULL কখনো 0 নয়!</b> ডেটাবেজে কোনো ঘরে মান জানা না থাকলে বা এখনো প্রবেশ করানো না হলে সেখানে থাকে <b><span class="mono">NULL</span></b>। <span class="mono">0</span> মানে শূন্য টাকা বা শূন্য নম্বর (এটি একটি নির্দিষ্ট সংখ্যা); ফাঁকা স্ট্রিং <span class="mono">''</span> মানে খালি লেখা। কিন্তু <span class="mono">NULL</span> মানে “মান অনুপস্থিত বা অজানা”—তাই SQL-এ <span class="mono">Scholarship = 0</span> লিখলে <span class="mono">NULL</span> সারি কখনোই আসে না!</div>
+<div class="note"><b>খুব গুরুত্বপূর্ণ বিষয় — নাল ভ্যালু (Null Value) কখনো 0 বা ফাঁকা স্ট্রিং নয়!</b> ডেটাবেজে কোনো ঘরে মান অজানা বা প্রযোজ্য না থাকলে (যেমন তিন বছর বয়সী শিশুর পেশা কিংবা কারও ফোন নম্বর নেই) সেখানে থাকে <b><span class="mono">NULL</span></b>। <span class="mono">0</span> মানে শূন্য টাকা বা শূন্য নম্বর (এটি একটি নির্দিষ্ট সংখ্যা); ফাঁকা স্ট্রিং <span class="mono">''</span> মানে শূন্য-দৈর্ঘ্যের লেখা। কিন্তু <span class="mono">NULL</span> মানে “মান অনুপস্থিত বা অজানা”—তাই SQL-এ <span class="mono">Scholarship = 0</span> লিখলে <span class="mono">NULL</span> সারি কখনোই আসে না!</div>
 
 <details class="ex"><summary><span class="q"><b>উদাহরণ ২:</b> একটি ব্যাংকের গ্রাহক টেবিলে পাঁচটি ফিল্ড আছে: <span class="mono">AccountNo</span>, <span class="mono">FullName</span>, <span class="mono">Balance</span>, <span class="mono">OpenDate</span> এবং <span class="mono">IsActive</span>। প্রতিটির উপযুক্ত ডেটা টাইপ বাছাই করো এবং <span class="mono">Balance = 0</span> ও <span class="mono">Balance = NULL</span>-এর পার্থক্য লেখো।</span></summary><div class="sol">
 <div class="row idea"><b>ধারণা</b><div>যে নম্বরে শুরুতে 0 থাকতে পারে এবং যোগ-বিয়োগ দরকার নেই, তার জন্য <span class="mono">VARCHAR</span> (Text); টাকার জন্য <span class="mono">DECIMAL</span> বা <span class="mono">CURRENCY</span>।</div></div>
@@ -160,15 +181,17 @@ table.t.mono-t td{font-family:var(--mono);font-size:14px}
 <span class="ans">VARCHAR, VARCHAR, DECIMAL/CURRENCY, DATE, BOOLEAN; 0 একটি মান, NULL মানে অনুপস্থিত</span></div></details>
 </section>
 
-<section class="chap" id="keys" data-title="প্রাইমারি, কম্পোজিট ও ফরেন কি" data-n="৬.৩">
-<div class="sec-head"><span class="num">৬.৩</span><h2>ডেটাবেজ কি: প্রাইমারি, কম্পোজিট ও ফরেন কি<span class="en">Primary key, composite key and foreign key</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<section class="chap" id="keys" data-title="প্রাইমারি, অটো ইনক্রিমেন্ট ও ফরেন কি" data-n="৬.৩">
+<div class="sec-head"><span class="num">৬.৩</span><h2>ডেটাবেজ কি: প্রাইমারি, অটো ইনক্রিমেন্ট ও ফরেন কি<span class="en">Primary key, AUTO_INCREMENT, composite key and foreign key</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
 <p>একই ক্লাসে তিনজন শিক্ষার্থীর নাম “তানভীর” হতে পারে। শুধু নাম ধরে ডাকলে কাকে বোঝানো হচ্ছে, কম্পিউটার তা আলাদা করতে পারবে না। প্রতিটি রেকর্ডকে নিশ্চিতভাবে আলাদা করে চেনার জন্য যে ফিল্ড বা ফিল্ড-সমষ্টি ব্যবহার করা হয়, তাকে বলে <b>কি (Key)</b>।</p>
 <ul>
-  <li><b>প্রাইমারি কি (Primary Key):</b> যে একক ফিল্ড (বা ফিল্ড-সমষ্টি) টেবিলের প্রতিটি রেকর্ডকে অদ্বিতীয়ভাবে শনাক্ত করে। এর দুটি কঠোর শর্ত: (১) মান কখনো <b>পুনরাবৃত্ত (duplicate)</b> হবে না, এবং (২) কোনো ঘরে মান <b><span class="mono">NULL</span> (ফাঁকা)</b> হতে পারবে না। একটি টেবিলে প্রাইমারি কি থাকে সর্বোচ্চ একটি।</li>
+  <li><b>প্রাইমারি কি (Primary Key):</b> যে একক ফিল্ড (বা ফিল্ড-সমষ্টি) টেবিলের প্রতিটি রেকর্ডকে অদ্বিতীয়ভাবে শনাক্ত করে (যেমন নাগরিকের NID নম্বর বা শিক্ষার্থীর রেজিস্ট্রেশন নম্বর)। এর দুটি কঠোর শর্ত: (১) মান কখনো <b>পুনরাবৃত্ত (duplicate)</b> হবে না, এবং (২) কোনো ঘরে মান <b><span class="mono">NULL</span> (ফাঁকা)</b> হতে পারবে না। একটি টেবিলে প্রাইমারি কি থাকে সর্বোচ্চ একটি।</li>
+  <li><b>অটো ইনক্রিমেন্ট (<span class="mono">AUTO_INCREMENT</span>):</b> অনেক সময় স্বাভাবিক কোনো কলামকে প্রাইমারি কি বানানো কঠিন হয়। তখন টেবিলের শুরুতে পূর্ণসংখ্যার একটি <span class="mono">ID</span> কলাম যোগ করে তার সাথে <b>অটো ইনক্রিমেন্ট</b> বৈশিষ্ট্য জুড়ে দেওয়া হয়। ফলে প্রতিবার নতুন রেকর্ড <span class="mono">INSERT</span> করলেই ডেটাবেজ নিজে থেকেই মান এক-এক করে বাড়িয়ে (<span class="mono">1, 2, 3, …</span>) বসিয়ে দেয়—ব্যবহারকারীকে আলাদা করে নম্বর মনে রাখতে হয় না।</li>
   <li><b>কম্পোজিট প্রাইমারি কি (Composite Primary Key):</b> যখন কোনো একটি ফিল্ড একাই প্রতিটি সারি আলাদা করতে পারে না, তখন <b>দুই বা ততোধিক ফিল্ড একত্রে</b> মিলে প্রাইমারি কি গঠন করে। যেমন কলেজের একাধিক শাখায় রোল ১ থাকে, তাই <span class="mono">(Section, ClassRoll)</span> একসাথে মিলে অনন্য হয়!</li>
-  <li><b>ফরেন কি (Foreign Key):</b> একটি টেবিলের প্রাইমারি কি যখন অন্য একটি টেবিলে সম্পর্ক স্থাপনের জন্য সাধারণ ফিল্ড হিসেবে ব্যবহৃত হয়, তখন দ্বিতীয় টেবিলে ওই ফিল্ডকে <b>ফরেন কি</b> বলে। ফরেন কি-তে একই মান একাধিকবার আসতে পারে।</li>
+  <li><b>প্যারেন্ট টেবিল, চাইল্ড টেবিল ও ফরেন কি (Foreign Key):</b> একটি টেবিলের প্রাইমারি কি যখন অন্য একটি টেবিলে সম্পর্ক স্থাপনের জন্য রেফারেন্স ফিল্ড হিসেবে ব্যবহৃত হয়, তখন প্রথম টেবিলটিকে বলে <b>প্যারেন্ট টেবিল (Parent Table)</b>, দ্বিতীয় টেবিলটিকে বলে <b>চাইল্ড টেবিল (Child Table)</b>, আর চাইল্ড টেবিলের ওই ফিল্ডটিকে বলে <b>ফরেন কি</b>। ফরেন কি-তে একই মান একাধিকবার আসতে পারে।</li>
   <li><b>সুপার কি ও ক্যান্ডিডেট কি <span class="extra-tag">বাড়তি জানা</span>:</b> যেকোনো ফিল্ড-সমষ্টি যা সব সারি আলাদা করতে পারে তা <b>সুপার কি</b>। সুপার কি থেকে বাড়তি ফিল্ড বাদ দিয়ে সবচেয়ে ছোট যে সেটটি পাওয়া যায়, তাকে বলে <b>ক্যান্ডিডেট কি</b>—যার যেকোনো একটিকে প্রাইমারি কি হিসেবে বেছে নেওয়া হয়।</li>
 </ul>
+<div class="def"><b>ফরেন কি কীভাবে ডেটা ইন্টিগ্রিটি (Data Integrity) রক্ষা করে?</b> ধরো প্যারেন্ট টেবিল <span class="mono">Department</span>-এ শুধু তিনটি বিভাগ (<span class="mono">101, 102, 103</span>) আছে। এখন চাইল্ড টেবিল <span class="mono">Teacher</span>-এ কেউ যদি ভুল করে <span class="mono">DeptID = 105</span> প্রবেশ করাতে চায়, ফরেন কি-র নিয়মে ডেটাবেজ সেই ভুল এন্ট্রি সরাসরি <b>প্রত্যাখ্যান (reject)</b> করবে! একইভাবে, চাইল্ড টেবিলের কোনো সারি প্যারেন্টের একটি সারিকে নির্দেশ করে থাকলে প্যারেন্ট সারিটি সরাসরি মুছতেও দেবে না।</div>
 
 <div class="lab" id="kf">
   <div class="lab-head"><b>কি খোঁজার ল্যাব (Key Finder)</b><span class="tag"><span style="color:var(--bad)">●</span> ডুপ্লিকেট · <span style="color:var(--hl-ink)">●</span> NULL</span></div>
@@ -219,12 +242,12 @@ table.t.mono-t td{font-family:var(--mono);font-size:14px}
 
 <section class="chap" id="relations" data-title="রিলেশন (1:1, 1:N, N:N)" data-n="৬.৪">
 <div class="sec-head"><span class="num">৬.৪</span><h2>ডেটাবেজ রিলেশন: 1:1, 1:N ও N:N<span class="en">Database relations, junction table and delete protection</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
-<p>একটি বড় প্রতিষ্ঠানের সব তথ্য এক টেবিলে গাদাগাদি করে রাখলে একই তথ্য বারবার লিখতে হয়। তাই তথ্য আলাদা টেবিলে রেখে প্রাইমারি কি ও ফরেন কি দিয়ে যুক্ত করা হয়—এই সংযোগকেই বলে <b>রিলেশন (relation)</b>। রিলেশন মূলত তিন প্রকার:</p>
+<p>একটি বড় প্রতিষ্ঠানের সব তথ্য এক টেবিলে গাদাগাদি করে রাখলে একই তথ্য বারবার লিখতে হয়। তাই তথ্য আলাদা টেবিলে রেখে প্রাইমারি কি ও ফরেন কি দিয়ে যুক্ত করা হয়—এই সংযোগকেই বলে <b>রিলেশন (relation)</b>। দুটি টেবিলে রিলেশন গড়ার শর্ত: উভয় টেবিলে একই ডেটা টাইপের একটি সাধারণ (common) ফিল্ড থাকতে হবে, যার মধ্যে প্যারেন্ট টেবিলের ফিল্ডটি হবে প্রাইমারি কি। রিলেশন মূলত তিন প্রকার:</p>
 <div class="tw"><table class="t" id="relTable">
 <tr><th>রিলেশন</th><th>অর্থ</th><th>বাস্তব উদাহরণ</th><th>বাস্তবায়নের নিয়ম</th></tr>
-<tr><td><b>এক-থেকে-এক (1:1)</b></td><td>প্রথম টেবিলের ১টি রেকর্ডের সাথে দ্বিতীয় টেবিলের সর্বোচ্চ ১টি রেকর্ডের সম্পর্ক</td><td>একজন শিক্ষার্থী ↔ তার একটি কলেজ আইডি কার্ড</td><td>এক টেবিলের PK অন্য টেবিলে FK + UNIQUE হিসেবে বসে</td></tr>
-<tr><td><b>এক-থেকে-বহু (1:N)</b></td><td>প্রথম টেবিলের ১টি রেকর্ডের সাথে দ্বিতীয় টেবিলের একাধিক রেকর্ডের সম্পর্ক</td><td>একটি শ্রেণি (Class) → অনেক শিক্ষার্থী (Student)</td><td>“এক” দিকের PK বসে “বহু” দিকের টেবিলে FK হিসেবে</td></tr>
-<tr><td><b>বহু-থেকে-বহু (N:N)</b></td><td>প্রথম টেবিলের একাধিক রেকর্ডের সাথে দ্বিতীয় টেবিলের একাধিক রেকর্ডের সম্পর্ক</td><td>অনেক শিক্ষার্থী ↔ অনেক বিষয় (Subject)</td><td>মাঝখানে তৃতীয় <b>জাংশন টেবিল</b> বানিয়ে দুটি 1:N রিলেশনে ভাগ করা হয়</td></tr>
+<tr><td><b>ওয়ান টু ওয়ান (1:1)</b><br><span class="small">এক-থেকে-এক</span></td><td>প্রথম টেবিলের ১টি রেকর্ডের সাথে দ্বিতীয় টেবিলের সর্বোচ্চ ১টি রেকর্ডের সম্পর্ক</td><td>একজন শিক্ষার্থী ↔ তার একটি কলেজ আইডি কার্ড</td><td>প্যারেন্ট টেবিলের PK চাইল্ড টেবিলে FK + UNIQUE হিসেবে বসে</td></tr>
+<tr><td><b>ওয়ান টু মেনি (1:N)</b><br><span class="small">এক-থেকে-বহু</span></td><td>প্রথম টেবিলের ১টি রেকর্ডের সাথে দ্বিতীয় টেবিলের একাধিক রেকর্ডের সম্পর্ক</td><td>একটি শ্রেণি (Class) → অনেক শিক্ষার্থী (Student)</td><td>“এক” দিকের (প্যারেন্ট) PK বসে “বহু” দিকের (চাইল্ড) টেবিলে FK হয়ে</td></tr>
+<tr><td><b>মেনি টু মেনি (N:N)</b><br><span class="small">বহু-থেকে-বহু</span></td><td>প্রথম টেবিলের একাধিক রেকর্ডের সাথে দ্বিতীয় টেবিলের একাধিক রেকর্ডের সম্পর্ক</td><td>অনেক শিক্ষার্থী ↔ অনেক বিষয় (Subject)</td><td>মাঝখানে তৃতীয় <b>জাংশন টেবিল</b> বানিয়ে দুটি 1:N রিলেশনে ভাগ করা হয়</td></tr>
 </table></div>
 
 <div class="def"><b>রেফারেনশিয়াল ইন্টিগ্রিটি (Referential Integrity):</b> ফরেন কি-র মান অবশ্যই মূল (parent) টেবিলের কোনো বৈধ প্রাইমারি কি-র সাথে মিলতে হবে। ফলে অন্য টেবিলের কোনো সারি যে রেকর্ডকে নির্দেশ করছে, সেই মূল রেকর্ডটি সরাসরি <b>মুছে ফেলা (DELETE)</b> ডেটাবেজ আটকে দেয়—নইলে চাইল্ড টেবিলে অনাথ (orphan) রেফারেন্স তৈরি হতো!</div>
@@ -268,29 +291,31 @@ table.t.mono-t td{font-family:var(--mono);font-size:14px}
 <span class="ans">জাংশন টেবিল Enrollment(Roll, SubCode) দিয়ে দুটি 1:N; ফরেন কি থাকায় ICT সরাসরি মোছা যাবে না</span></div></details>
 </section>
 
-<section class="chap" id="sql-ddl-dml" data-title="SQL পরিচিতি: DDL ও DML" data-n="৬.৫">
-<div class="sec-head"><span class="num">৬.৫</span><h2>SQL পরিচিতি: DDL ও DML কমান্ড<span class="en">SQL: Data Definition and Data Manipulation Language</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
-<p>ডেটাবেজের সাথে কথা বলার আন্তর্জাতিক মানদণ্ডের ভাষা হলো <b>SQL (Structured Query Language)</b>। তুমি যখন কলেজের রেজাল্ট পোর্টালে রোল দিয়ে নম্বর দেখো বা ভর্তি ফরম জমা দাও, পেছনে SQL কমান্ডই ডেটাবেজ থেকে তথ্য আনে বা সংরক্ষণ করে।</p>
-<p>কাজের ধরন অনুযায়ী HSC স্তরে SQL-এর তিনটি প্রধান ভাগ জানা জরুরি:</p>
+<section class="chap" id="sql-ddl-dml" data-title="ডিক্লারেটিভ SQL: DDL ও DML" data-n="৬.৫">
+<div class="sec-head"><span class="num">৬.৫</span><h2>SQL পরিচিতি: ডিক্লারেটিভ ভাষা, DDL ও DML<span class="en">SQL as a declarative language: DDL and DML</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ডেটাবেজের সাথে কথা বলার আন্তর্জাতিক মানদণ্ডের ভাষা হলো <b>SQL (Structured Query Language)</b> (উচ্চারণের সুবিধার জন্য অনেকে “সিকুয়েল” বলে থাকেন)। SQL-এর কমান্ডগুলো বড় বা ছোট হাতের অক্ষরে একই কাজ করে, তবে প্রচলিত রীতি অনুযায়ী কীওয়ার্ডগুলো বড় হাতের অক্ষরে (<span class="mono">SELECT</span>, <span class="mono">CREATE</span>) লেখা হয়।</p>
+<div class="def"><b>SQL কেন ডিক্লারেটিভ (Declarative) ভাষা?</b> পাইথন বা সি-এর মতো <b>প্রসিডিউরাল (procedural)</b> ভাষায় প্রোগ্রামারকে ধাপে ধাপে বলে দিতে হয় কাজটি <i>কীভাবে</i> করতে হবে (অ্যালগরিদম ও লুপ লিখে)। কিন্তু SQL-এ তোমাকে শুধু বলে দিতে হয় তুমি <i>কী</i> তথ্য চাও বা কী বদলাতে চাও—কাজটি ভেতরে কীভাবে সম্পন্ন হবে, তা DBMS নিজেই ঠিক করে! এজন্য SQL একটি <b>ডিক্লারেটিভ ভাষা</b> এবং প্রোগ্রামার নন এমন মানুষও সহজে এটি শিখে ব্যবহার করতে পারেন।</div>
+<p>কাজের ধরন অনুযায়ী SQL-এর দুটি প্রধান ভাগ রয়েছে (এনসিটিবি পাঠ্যবই অনুযায়ী <span class="mono">SELECT</span>-কে DML-এর অংশ হিসেবেই ধরা হয়, তবে কিছু বইয়ে একে আলাদা করে DQL বা Data Query Language-ও বলা হয়):</p>
 <div class="tw"><table class="t" id="sqlTable">
 <tr><th>ভাগ</th><th>পূর্ণরূপ ও কাজ</th><th>প্রধান কমান্ড</th></tr>
-<tr><td><b>DDL</b></td><td>Data Definition Language — টেবিলের <b>কাঠামো</b> তৈরি, বদলানো বা মুছে ফেলা</td><td><span class="mono">CREATE</span>, <span class="mono">ALTER</span>, <span class="mono">DROP</span>, <span class="mono">TRUNCATE</span></td></tr>
-<tr><td><b>DML</b></td><td>Data Manipulation Language — টেবিলের ভেতরের <b>ডেটা (রেকর্ড)</b> যোগ, বদলানো বা মোছা</td><td><span class="mono">INSERT</span>, <span class="mono">UPDATE</span>, <span class="mono">DELETE</span></td></tr>
-<tr><td><b>DQL</b></td><td>Data Query Language — শর্ত দিয়ে প্রয়োজনীয় ডেটা <b>খুঁজে বের করা (কুয়েরি)</b> (অনেক বইয়ে DML-এর অংশ হিসেবেও ধরা হয়)</td><td><span class="mono">SELECT</span></td></tr>
+<tr><td><b>DDL</b></td><td>Data Definition Language — টেবিলের <b>কাঠামো</b> ও ইনডেক্স তৈরি, বদলানো বা মুছে ফেলা</td><td><span class="mono">CREATE</span>, <span class="mono">ALTER</span>, <span class="mono">DROP</span></td></tr>
+<tr><td><b>DML</b></td><td>Data Manipulation Language — টেবিলের ভেতরের <b>ডেটা (রেকর্ড)</b> যোগ, পড়া/কুয়েরি, পরিবর্তন বা মোছা</td><td><span class="mono">INSERT</span>, <span class="mono">SELECT</span>, <span class="mono">UPDATE</span>, <span class="mono">DELETE</span></td></tr>
 </table></div>
 
-<h3>DDL ও DML-এর মূল সিনট্যাক্স</h3>
-<pre class="code">-- ১. নতুন টেবিল তৈরি (DDL)
+<h3>DDL ও DML-এর মূল সিনট্যাক্স (AUTO_INCREMENT ও FOREIGN KEY-সহ)</h3>
+<pre class="code">-- ১. নতুন টেবিল তৈরি (DDL — AUTO_INCREMENT ও FOREIGN KEY-সহ)
 CREATE TABLE Book (
-  BookID INT PRIMARY KEY,
+  BookID INT PRIMARY KEY AUTO_INCREMENT,
   Title VARCHAR(60) NOT NULL,
-  Price DECIMAL(8, 2)
+  Price DECIMAL(8, 2),
+  DeptID INT,
+  FOREIGN KEY (DeptID) REFERENCES Department(DeptID)
 );
 
 -- ২. টেবিলে নতুন কলাম যোগ (DDL)
 ALTER TABLE Book ADD Author VARCHAR(40);
 
--- ৩. নতুন রেকর্ড যোগ (DML)
+-- ৩. নতুন রেকর্ড যোগ (DML — টেক্সট মান সিঙ্গেল কোট '...' এর ভেতরে)
 INSERT INTO Book (BookID, Title, Price)
 VALUES (201, 'ICT Guide', 320.00);
 
@@ -322,27 +347,49 @@ DROP TABLE Book;</pre>
 </ol></div>
 <span class="ans">UPDATE ... WHERE BookID = 201; এবং DELETE FROM Book WHERE BookID = 205;</span></div></details>
 
-<h3>নিজে যাচাই করো: কোনটি DDL, DML নাকি DQL?</h3>
-<p>প্রতিটি SQL কমান্ডের সঠিক শ্রেণি বেছে নাও। <span class="small" id="sqlSortScore">০/০ সঠিক</span></p>
+<h3>নিজে যাচাই করো: কোনটি DDL আর কোনটি DML?</h3>
+<p>প্রতিটি SQL কমান্ডের সঠিক শ্রেণি বেছে নাও (পাঠ্যবই অনুযায়ী <span class="mono">SELECT</span>-কে DML ধরে)। <span class="small" id="sqlSortScore">০/০ সঠিক</span></p>
 <div class="sort" id="sqlSort"></div>
 </section>
 
-<section class="chap" id="sql-query" data-title="কুয়েরি ও SQL SELECT ল্যাব" data-n="৬.৬">
-<div class="sec-head"><span class="num">৬.৬</span><h2>কুয়েরি ও SQL SELECT ল্যাব<span class="en">SQL SELECT with WHERE, ORDER BY and edge cases</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<section class="chap" id="sql-query" data-title="কুয়েরি, SELECT, অপারেটর ও JOIN" data-n="৬.৬">
+<div class="sec-head"><span class="num">৬.৬</span><h2>কুয়েরি, SQL SELECT, বিশেষ অপারেটর ও টেবিল জয়েন<span class="en">SELECT, WHERE (AND, OR, BETWEEN, IN, IS NULL), DISTINCT, ORDER BY and JOIN</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
 <p>বিশাল ডেটাবেজ থেকে নির্দিষ্ট শর্ত মেনে প্রয়োজনীয় তথ্য খুঁজে বের করার প্রক্রিয়াকেই বলে <b>কুয়েরি (query)</b>। SQL-এ কুয়েরির মূল কাঠামোটি খুবই গোছানো:</p>
-<pre class="code">SELECT কলাম১, কলাম২   -- কী দেখতে চাও (* দিলে সব কলাম)
-FROM টেবিলের_নাম      -- কোন টেবিল থেকে আনবে
-WHERE শর্ত            -- কোন সারিগুলো বাছবে (=, &gt;, &lt;, &gt;=, &lt;=, &lt;&gt;, IS NULL)
-ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছোট→বড় ASC, বড়→ছোট DESC)</pre>
-<p>এখানে তুলনা অপারেটর <span class="mono">&lt;&gt;</span> (বা <span class="mono">!=</span>) মানে <b>সমান নয় (not equal)</b>। একাধিক শর্ত জোড়া দিতে <span class="mono">AND</span> (দুটোই সত্য) বা <span class="mono">OR</span> (যেকোনো একটি সত্য) ব্যবহার করা হয়।</p>
-<p>নিচের ল্যাবে ১২ জন কাল্পনিক শিক্ষার্থীর <span class="mono">Students</span> টেবিল আছে। মেনু থেকে কলাম, শর্ত ও ক্রম বেছে নাও—SQL নিজেই তৈরি হবে আর মিলে যাওয়া সারিগুলো জ্বলে উঠবে! বিশেষ করে তিনটি বিশেষ ক্ষেত্র পরীক্ষা করতে ভুলো না: <b>ফলাফল শূন্য</b>, <b>সমান GPA সর্টিং</b> এবং <b>NULL বনাম 0</b>।</p>
+<pre class="code">SELECT [DISTINCT] কলাম১, কলাম২ -- কী দেখতে চাও (* দিলে সব কলাম; DISTINCT দিলে ডুপ্লিকেট বাদ)
+FROM টেবিলের_নাম               -- কোন টেবিল থেকে আনবে
+WHERE শর্ত                     -- কোন সারিগুলো বাছবে
+ORDER BY কলাম ASC|DESC;       -- কীভাবে সাজাবে (ছোট→বড় ASC, বড়→ছোট DESC)</pre>
+<p>শর্ত লেখার সময় টেক্সট মান অবশ্যই সিঙ্গেল কোট (<span class="mono">'Science'</span>)-এর ভেতরে লিখতে হয়, আর সংখ্যা সরাসরি (<span class="mono">4.50</span>) লেখা হয়। <span class="mono">WHERE</span>-এ ব্যবহৃত সব গুরুত্বপূর্ণ অপারেটর ও ক্লজ নিচে এক নজরে দেখে নাও:</p>
+<div class="tw"><table class="t" id="opsTable">
+<tr><th>অপারেটর / ক্লজ</th><th>কাজ</th><th>উদাহরণ</th></tr>
+<tr><td><span class="mono">=, &lt;&gt;, &gt;, &lt;, &gt;=, &lt;=</span></td><td>সমান, সমান নয়, বড়, ছোট, বড় বা সমান, ছোট বা সমান</td><td><span class="mono">WHERE Group &lt;&gt; 'Commerce'</span></td></tr>
+<tr><td><span class="mono">AND</span>, <span class="mono">OR</span></td><td>একাধিক শর্ত জোড়া দেওয়া (<span class="mono">AND</span>: দুটোই সত্য; <span class="mono">OR</span>: যেকোনো একটি সত্য)</td><td><span class="mono">WHERE Group = 'Science' AND GPA &gt;= 4.75</span></td></tr>
+<tr><td><span class="mono">BETWEEN a AND b</span></td><td>দুটি সীমার মধ্যে থাকা মান (<span class="mono">a</span> এবং <span class="mono">b</span> উভয়ই অন্তর্ভুক্ত)</td><td><span class="mono">WHERE GPA BETWEEN 4.50 AND 5.00</span></td></tr>
+<tr><td><span class="mono">IN (v1, v2, …)</span></td><td>তালিকার যেকোনো একটি মানের সমান হলেই সত্য (একাধিক <span class="mono">OR</span>-এর সংক্ষিপ্ত রূপ)</td><td><span class="mono">WHERE Group IN ('Science', 'Humanities')</span></td></tr>
+<tr><td><span class="mono">IS NULL</span> / <span class="mono">IS NOT NULL</span></td><td>নাল ভ্যালু আছে কি না তা যাচাই করা</td><td><span class="mono">WHERE Scholarship IS NULL</span></td></tr>
+<tr><td><span class="mono">SELECT DISTINCT</span></td><td>একই মানের পুনরাবৃত্তি বাদ দিয়ে শুধু অনন্য (unique) মানগুলো দেখানো</td><td><span class="mono">SELECT DISTINCT Group FROM Students;</span></td></tr>
+</table></div>
+
+<h3>দুটি টেবিল জয়েন করা (JOIN)</h3>
+<p>ডেটাবেজে শিক্ষার্থীর নাম থাকে <span class="mono">Student</span> টেবিলে আর তার শ্রেণির নাম থাকে <span class="mono">Class</span> টেবিলে। দুটি টেবিলের সাধারণ ফিল্ড (<span class="mono">ClassID</span>) মিলিয়ে একসাথে তথ্য দেখার উপায় হলো <b>জয়েন (JOIN)</b>। আধুনিক SQL-এ <span class="mono">INNER JOIN … ON</span> ব্যবহার করা হয় (পুরোনো ও পাঠ্যবইয়ের <span class="mono">FROM t1, t2 WHERE t1.col = t2.col</span> পদ্ধতিটিও একই ফলাফল দেয়):</p>
+<pre class="code">-- আধুনিক মানক রূপ (INNER JOIN)
+SELECT Student.Roll, Student.Name, Class.ClassName
+FROM Student
+INNER JOIN Class ON Student.ClassID = Class.ClassID;
+
+-- সমতুল্য WHERE জয়েন রূপ (পাঠ্যবইয়েও ব্যবহৃত)
+SELECT Student.Roll, Student.Name, Class.ClassName
+FROM Student, Class
+WHERE Student.ClassID = Class.ClassID;</pre>
+
+<p>নিচের ল্যাবে ১২ জন কাল্পনিক শিক্ষার্থীর <span class="mono">Students</span> টেবিল আছে। মেনু থেকে কলাম, <span class="mono">DISTINCT</span>, শর্ত ও ক্রম বেছে নাও—SQL নিজেই তৈরি হবে আর মিলে যাওয়া সারিগুলো জ্বলে উঠবে! বিশেষ করে তিনটি বিশেষ ক্ষেত্র পরীক্ষা করতে ভুলো না: <b>ফলাফল শূন্য</b>, <b>সমান GPA সর্টিং</b> এবং <b>NULL বনাম 0</b>।</p>
 
 <div class="lab" id="qb">
   <div class="lab-head"><b>SQL কুয়েরি বিল্ডার ল্যাব</b><span class="tag"><span style="color:var(--good)">●</span> মিলে যাওয়া সারি · <span style="color:var(--hl-ink)">●</span> NULL ঘর</span></div>
   <div class="lab-body">
     <div class="stage"><svg id="qbSvg" viewBox="0 0 420 326" role="img" aria-label="১২ জন শিক্ষার্থীর ডেটাবেজ টেবিল, যেখানে SQL কুয়েরির সাথে মিলে যাওয়া সারিগুলো রঙিন হয়ে জ্বলে ওঠে"></svg></div>
     <div class="controls">
-      <div class="ctl-row"><span>SELECT কলাম বাছো:</span>
+      <div class="ctl-row"><span>SELECT কলাম বাছো (DISTINCT টগলসহ):</span>
         <div class="btns" id="qbCols"></div>
       </div>
       <div class="ctl-grid">
@@ -424,25 +471,21 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
   <li><b>(গ) <span class="mono">GPA &gt; 5.00</span>:</b> ০টি সারি (খালি ফলাফল)। এটি কোনো সিনট্যাক্স ভুল নয়, কেবল কোনো রেকর্ড শর্ত পূরণ করেনি।</li>
 </ol></div>
 <span class="ans">(ক) ৩টি সারি (103, 107, 111); (খ) ৩টি সারি (105, 109, 112); (গ) ০টি সারি (খালি ফলাফল)</span></div></details>
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১০:</b> ১২ সারির <span class="mono">Students</span> টেবিলে (ক) <span class="mono">SELECT DISTINCT Group FROM Students;</span>, (খ) <span class="mono">WHERE GPA BETWEEN 4.75 AND 5.00</span>, (গ) <span class="mono">WHERE Group IN ('Commerce', 'Humanities')</span>-এ কয়টি সারি পাওয়া যাবে? আর ৬.৪ অংশের <span class="mono">Class</span> ও <span class="mono">Student</span> টেবিল দুটি <span class="mono">INNER JOIN</span> করলে কয়টি সারি আসবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div><span class="mono">DISTINCT</span> ডুপ্লিকেট বাদ দেয়; <span class="mono">BETWEEN</span> দুই প্রান্তই ধরে; <span class="mono">IN</span> তালিকার যেকোনো মানের সাথে মেলে; <span class="mono">INNER JOIN</span> শুধু মিলে যাওয়া <span class="mono">ClassID</span> সারিগুলো জোড়া দেয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b>(ক) <span class="mono">DISTINCT Group</span>:</b> ১২টি সারিতে মাত্র ৩টি অনন্য বিভাগ আছে—<span class="mono">Science</span>, <span class="mono">Commerce</span> ও <span class="mono">Humanities</span> (৩টি সারি)।</li>
+  <li><b>(খ) <span class="mono">GPA BETWEEN 4.75 AND 5.00</span>:</b> ৪.৭৫ থেকে ৫.০০ (উভয় প্রান্তসহ) মোট ৫টি সারি—রোল <span class="mono">101, 102, 104, 106, 108</span>।</li>
+  <li><b>(গ) <span class="mono">Group IN ('Commerce', 'Humanities')</span>:</b> ৪ জন Commerce + ৩ জন Humanities = মোট ৭টি সারি (<span class="mono">103, 104, 107, 108, 109, 111, 112</span>)।</li>
+  <li><b>(ঘ) <span class="mono">Student INNER JOIN Class ON Student.ClassID = Class.ClassID</span>:</b> ৬.৪ অংশে <span class="mono">Student</span> টেবিলের ৫টি সারির সবার বৈধ <span class="mono">ClassID</span> (<span class="mono">C11A</span> বা <span class="mono">C11B</span>) আছে, আর <span class="mono">C12A</span>-তে কোনো শিক্ষার্থী না থাকায় সেটি জয়েনে বাদ পড়বে → ফলাফল <b>৫টি সারি</b>!</li>
+</ol></div>
+<span class="ans">(ক) ৩টি সারি (খ) ৫টি সারি (গ) ৭টি সারি (ঘ) INNER JOIN-এ ৫টি সারি (C12A বাদ পড়ে)</span></div></details>
 </section>
 
 <section class="chap" id="sort-index" data-title="সর্টিং ও ইনডেক্সিং" data-n="৬.৭">
 <div class="sec-head"><span class="num">৬.৭</span><h2>সর্টিং ও ইনডেক্সিং<span class="en">Sorting, indexing and linear vs binary search</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
-<p>একটি কলেজে ৫,০০০ শিক্ষার্থীর তথ্য এলোমেলো থাকলে নির্দিষ্ট একটি রোল খুঁজতে গিয়ে প্রথম সারি থেকে শেষ পর্যন্ত এক-এক করে দেখতে হয়—একে বলে <b>রৈখিক অনুসন্ধান (linear search)</b>। কাজটি দ্রুত করতে ডেটাবেজে দুটি শক্তিশালী কৌশল চলে:</p>
-<ul>
-  <li><b>সর্টিং (Sorting):</b> কোনো নির্দিষ্ট ফিল্ডের মান অনুযায়ী টেবিলের মূল রেকর্ডগুলোকে <b>ঊর্ধ্বক্রম (Ascending, ছোট→বড় বা A→Z)</b> অথবা <b>অধঃক্রম (Descending, বড়→ছোট বা Z→A)</b> অনুসারে সাজিয়ে নেওয়া। সমান মানের একাধিক সারি থাকলে দ্বিতীয় একটি ফিল্ড (যেমন রোল নম্বর) দিয়ে ক্রম নির্দিষ্ট করে দেওয়া হয়।</li>
-  <li><b>ইনডেক্সিং (Indexing):</b> মূল টেবিলের রেকর্ডগুলোর অবস্থান না বদলে, আলাদা একটি সাজানো সূচিপত্র বা <b>ইনডেক্স ফাইল</b> তৈরি করা—ঠিক মোটা বইয়ের পেছনের নির্দেশিকার (index) মতো! ইনডেক্সে প্রতিটি কি-মানের পাশে মূল সারির ঠিকানা (pointer) থাকে।</li>
-</ul>
-
-<div class="tw"><table class="t" id="searchTable">
-<tr><th>তুলনার বিষয়</th><th>সর্টিং (Sorting)</th><th>ইনডেক্সিং (Indexing)</th></tr>
-<tr><td>মূল টেবিলের বিন্যাস</td><td>মূল ডেটা নতুন ক্রমে সাজিয়ে নতুন ফাইল/অবস্থান তৈরি করে</td><td>মূল টেবিল অপরিবর্তিত থাকে; আলাদা ছোট ইনডেক্স ফাইল তৈরি হয়</td></tr>
-<tr><td>নতুন ডেটা যোগ হলে</td><td>আবার পুরো টেবিল সর্ট করতে হয়</td><td>স্বয়ংক্রিয়ভাবে শুধু ইনডেক্স হালনাগাদ হয়</td></tr>
-<tr><td>অনুসন্ধানের গতি</td><td>সাজানো থাকায় দ্রুত (বাইনারি অনুসন্ধান সম্ভব)</td><td>খুব দ্রুত (বাইনারি/বি-ট্রি অনুসন্ধান)</td></tr>
-<tr><td>অসুবিধা</td><td>বারবার সর্টে সময় ও ডিস্ক স্পেস লাগে</td><td>ইনডেক্সের জন্য বাড়তি মেমোরি লাগে এবং <span class="mono">INSERT/UPDATE/DELETE</span> সামান্য ধীর হয়</td></tr>
-</table></div>
-
-<p>সাজানো ইনডেক্সে <b>বাইনারি অনুসন্ধান (binary search)</b> প্রতি ধাপে মাঝখানের রেকর্ডটি দেখে এবং বাকি <b>অর্ধেক টেবিল এক ঝটকায় বাদ</b> দিয়ে দেয়! ফলে \(n\)টি সারিতে সবচেয়ে খারাপ ক্ষেত্রে রৈখিক অনুসন্ধানে তুলনা লাগে \(n\) বার, কিন্তু বাইনারি অনুসন্ধানে লাগে মাত্র \(\lfloor \log_2 n \rfloor + 1\) বার!</p>
+<p>কলেজের ৫,০০০ শিক্ষার্থীর রেকর্ড অসাজানো থাকলে একটি রোল খুঁজতে প্রথম সারি থেকে এক-এক করে দেখতে হয়—একে বলে <b>রৈখিক অনুসন্ধান (linear search)</b>। কাজটি দ্রুত করতে <b>সর্টিং (Sorting)</b> পুরো টেবিলকে ঊর্ধ্বক্রম (<span class="mono">ASC</span>) বা অধঃক্রমে (<span class="mono">DESC</span>) সাজায় (সমান মান হলে দ্বিতীয় কলামে ক্রম ঠিক হয়)। অন্যদিকে <b>ইনডেক্সিং (Indexing)</b> মূল টেবিল না বদলে বইয়ের সূচিপত্রের মতো আলাদা সাজানো ইনডেক্স ফাইল তৈরি করে—এতে খোঁজা খুব দ্রুত হয়, তবে সামান্য বাড়তি মেমোরি ও ডেটা লেখার সময় লাগে।</p>
+<p>সাজানো ইনডেক্সে <b>বাইনারি অনুসন্ধান (binary search)</b> প্রতি ধাপে অর্ধেক সারি বাদ দিয়ে দেয়! ফলে \(n\)টি সারিতে সবচেয়ে খারাপ ক্ষেত্রে রৈখিক অনুসন্ধানে তুলনা লাগে \(n\) বার, কিন্তু বাইনারি অনুসন্ধানে লাগে মাত্র \(\lfloor \log_2 n \rfloor + 1\) বার!</p>
 
 <div class="lab" id="ir">
   <div class="lab-head"><b>ইনডেক্স দৌড়: রৈখিক বনাম বাইনারি অনুসন্ধান</b><span class="tag">8 থেকে 1024 সারি · তুলনার সংখ্যা গোনো</span></div>
@@ -480,7 +523,7 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
   </div>
 </div>
 
-<details class="ex"><summary><span class="q"><b>উদাহরণ ১০:</b> একটি ভর্তি পরীক্ষার ডেটাবেজে <span class="mono">1024</span> জন শিক্ষার্থীর রোল নম্বর আছে। নির্দিষ্ট একটি রোল খুঁজতে (সবচেয়ে খারাপ ক্ষেত্রে) রৈখিক অনুসন্ধান বনাম সাজানো ইনডেক্সে বাইনারি অনুসন্ধানে সর্বোচ্চ কতবার তুলনা লাগবে? বাইনারি অনুসন্ধান কত গুণ কম তুলনা করে?</span></summary><div class="sol">
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১১:</b> একটি ভর্তি পরীক্ষার ডেটাবেজে <span class="mono">1024</span> জন শিক্ষার্থীর রোল নম্বর আছে। নির্দিষ্ট একটি রোল খুঁজতে (সবচেয়ে খারাপ ক্ষেত্রে) রৈখিক অনুসন্ধান বনাম সাজানো ইনডেক্সে বাইনারি অনুসন্ধানে সর্বোচ্চ কতবার তুলনা লাগবে? বাইনারি অনুসন্ধান কত গুণ কম তুলনা করে?</span></summary><div class="sol">
 <div class="row"><b>প্রদত্ত</b><div>মোট সারি \(n = 1024\)।</div></div>
 <div class="row fm"><b>সূত্র</b><div>রৈখিক সর্বোচ্চ তুলনা \(= n\); বাইনারি সর্বোচ্চ তুলনা \(= \lfloor \log_2 n \rfloor + 1\)।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
@@ -492,15 +535,81 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
 <span class="ans">রৈখিক 1024 বার বনাম বাইনারি 11 বার (প্রায় 93.09 গুণ কম তুলনা)</span></div></details>
 </section>
 
-<section class="chap" id="security" data-title="ডেটাবেজ নিরাপত্তা ও এনক্রিপশন" data-n="৬.৮">
-<div class="sec-head"><span class="num">৬.৮</span><h2>ডেটাবেজ নিরাপত্তা ও এনক্রিপশন<span class="en">Database security, access control and Caesar shift</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
-<p>ব্যাংকের গ্রাহক-তালিকা, হাসপাতালের রিপোর্ট বা বোর্ড পরীক্ষার নম্বর—এগুলো যদি ভুল মানুষের হাতে পড়ে বা বদলে যায়, তবে বড় ক্ষতি হয়ে যাবে। ডেটাবেজকে অননুমোদিত প্রবেশ, পরিবর্তন বা ধ্বংসের হাত থেকে রক্ষা করার ব্যবস্থাকেই বলে <b>ডেটাবেজ নিরাপত্তা (database security)</b>।</p>
+<section class="chap" id="transactions" data-title="ট্র্যানজ্যাকশন ও ACID প্রপার্টি" data-n="৬.৮">
+<div class="sec-head"><span class="num">৬.৮</span><h2>ট্র্যানজ্যাকশন ও ACID প্রপার্টি<span class="en">Transactions, rollback and the four ACID properties</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ধরো তুমি মোবাইল ব্যাংকিংয়ে বন্ধুকে ৳১,৫০০ পাঠাচ্ছ। এর পেছনে ডেটাবেজে দুটি আলাদা <span class="mono">UPDATE</span> কাজ চলে: (১) তোমার অ্যাকাউন্ট থেকে ৳১,৫০০ কমানো, এবং (২) বন্ধুর অ্যাকাউন্টে ৳১,৫০০ যোগ করা। এক বা একাধিক ডেটাবেজ অপারেশনের এমন একটি যৌক্তিক কাজের সমষ্টিকেই বলে <b>ট্র্যানজ্যাকশন (Transaction)</b>।</p>
+<p>একটু ভেবে দেখো—তোমার হিসাব থেকে টাকা কাটার ঠিক পরমুহূর্তেই যদি সার্ভার ক্র্যাশ করে বা বিদ্যুৎ চলে যায়, তাহলে কী হবে? তোমার টাকা কমে যাবে, অথচ বন্ধু টাকা পাবে না! এই বিপর্যয় ঠেকাতে RDBMS <b>“সব নয়তো কিছুই নয় (All or Nothing)”</b> নীতি মেনে চলে: সব ধাপ সফল হলে <b>কমিট (COMMIT)</b> করে স্থায়ীভাবে সংরক্ষণ করে, আর মাঝপথে ব্যর্থ হলে <b>রোলব্যাক (ROLLBACK)</b> করে আগের অবস্থায় ফিরিয়ে আনে।</p>
+<p>একটি নির্ভরযোগ্য ট্র্যানজ্যাকশনের চারটি মৌলিক বৈশিষ্ট্যকে একসাথে বলে <b>ACID প্রপার্টি</b>:</p>
+<div class="tw"><table class="t" id="acidTable">
+<tr><th>ACID নীতি</th><th>অর্থ</th><th>কী নিশ্চিত করে (উদাহরণ)</th></tr>
+<tr><td><b>A — Atomicity</b><br>(অ্যাটমিকতা)</td><td>সম্পূর্ণ কাজ একক হিসেবে চলবে—সব ধাপ সফল হবে, নইলে একটিও না</td><td>টাকা কাটার পর ক্র্যাশ হলে <b>ROLLBACK</b> করে টাকা ফেরত দেওয়া</td></tr>
+<tr><td><b>C — Consistency</b><br>(সামঞ্জস্যতা)</td><td>লেনদেনের আগে ও পরে ডেটাবেজের সব শর্ত ও নিয়ম অক্ষুণ্ণ থাকবে</td><td>ব্যালেন্স ঋণাত্মক (<span class="mono">&lt; 0</span>) হতে না দেওয়া এবং দুই হিসাবের মোট টাকা ঠিক রাখা</td></tr>
+<tr><td><b>I — Isolation</b><br>(বিচ্ছিন্নতা)</td><td>একাধিক ট্র্যানজ্যাকশন একসাথে চললেও একে অপরের ওপর প্রভাব ফেলবে না</td><td>দুজন একই সিট বা একই অ্যাকাউন্টে লেনদেন করলে <span class="mono">dirty read</span> বা <span class="mono">lost update</span> ঠেকানো</td></tr>
+<tr><td><b>D — Durability</b><br>(স্থায়িত্ব)</td><td>সফলভাবে <span class="mono">COMMIT</span> হওয়ার পর বিদ্যুৎ গেলেও ফলাফল স্থায়ী থাকবে</td><td>ট্র্যানজ্যাকশন লগ ও স্থায়ী স্টোরেজে লেনদেন সংরক্ষিত থাকা</td></tr>
+</table></div>
+
+<div class="lab" id="ac">
+  <div class="lab-head"><b>ACID ব্যাংক ট্রান্সফার ল্যাব</b><span class="tag">দুই ধাপের মাঝে ক্র্যাশ হলে রোলব্যাক ON বনাম OFF দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="acSvg" viewBox="0 0 420 264" role="img" aria-label="রাহাত থেকে মীমের হিসাবে টাকা পাঠানোর দুই-ধাপ ট্র্যানজ্যাকশন এবং মাঝপথে ক্র্যাশ হলে রোলব্যাক চালু ও বন্ধ অবস্থার তুলনা"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="acAmt">পাঠানোর পরিমাণ (রাহাতের আছে ৳5000) <output id="acAmto"></output></label><input type="range" id="acAmt" min="500" max="6000" step="500" value="1500"></div>
+      <div class="ctl-row"><span>পরিস্থিতি বাছো:</span>
+        <div class="btns" id="acMode">
+          <button class="b" type="button" data-fail="0">স্বাভাবিক (সব ধাপ সফল)</button>
+          <button class="b on" type="button" data-fail="1">⚡ ধাপ ১-এর পর ক্র্যাশ</button>
+        </div>
+      </div>
+      <div class="ctl-row"><span>রোলব্যাক (ACID Atomicity):</span>
+        <div class="btns" id="acRoll">
+          <button class="b on" type="button" data-rb="1">চালু (ON — রোলব্যাক হবে)</button>
+          <button class="b" type="button" data-rb="0">বন্ধ (OFF — রোলব্যাক নেই)</button>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="b on" type="button" id="acPlay">▶ লেনদেন চালাও</button>
+        <button class="b" type="button" id="acReset">রিসেট</button>
+      </div>
+      <p class="verdict" id="acMsg" aria-live="polite"></p>
+      <dl class="readout" id="acOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ট্র্যানজ্যাকশনের ধাপে ধাপে হিসাব</h6>
+    <ol id="acWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১২:</b> রাহাতের হিসাবে ৳5000 এবং মীমের হিসাবে ৳2000 আছে (মোট ৳7000)। রাহাত ৳1500 পাঠানোর সময় ধাপ ১ শেষে সার্ভার ক্র্যাশ করল। (ক) রোলব্যাক চালু ও বন্ধ থাকলে দুজনের শেষ ব্যালেন্স ও মোট টাকা কত হবে? (খ) রাহাত ৳5500 পাঠাতে চাইলে ACID-এর কোন নীতিটি কাজ করবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>শুরুতে \(A = 5000\), \(B = 2000\), মোট \(= 7000\) টাকা; স্থানান্তর \(1500\) টাকা (এবং দ্বিতীয় অংশে \(5500\) টাকা)।</div></div>
+<div class="row idea"><b>ধারণা</b><div>রোলব্যাক চালু থাকলে Atomicity-র কারণে ধাপ ১ বাতিল হয়; বন্ধ থাকলে টাকা উধাও হয়ে Atomicity ও Consistency দুটোই ভাঙে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b>ধাপ ১ (Debit):</b> রাহাতের হিসাব সাময়িকভাবে \(5000 - 1500 = 3500\) টাকা হয়; এরপর ধাপ ২-এর আগেই ক্র্যাশ!</li>
+  <li><b>রোলব্যাক ON:</b> <span class="mono">ROLLBACK</span> চলে রাহাত ফিরে পায় \(5000\), মীম \(2000\), মোট \(= 7000\) টাকা (ক্ষতি \(0\))।</li>
+  <li><b>রোলব্যাক OFF:</b> রাহাতের থাকে \(3500\), মীমের থাকে \(2000\), মোট \(= 5500\) টাকা—অর্থাৎ ৳1500 নিখোঁজ!</li>
+  <li><b>(খ) ৳5500 পাঠাতে চাইলে:</b> \(5500 &gt; 5000\) হওয়ায় ব্যালেন্স ঋণাত্মক (\(-500\)) হয়ে যেত। <b>Consistency (সামঞ্জস্যতা)</b> নীতি লেনদেনটি আগেই বাতিল করে দেয়।</li>
+</ol></div>
+<span class="ans">(ক) ON: A=5000, B=2000 (মোট 7000); OFF: A=3500, B=2000 (৳1500 নিখোঁজ) (খ) Consistency নীতি</span></div></details>
+</section>
+
+<section class="chap" id="security" data-title="ডেটা সিকিউরিটি ও এনক্রিপশন" data-n="৬.৯">
+<div class="sec-head"><span class="num">৬.৯</span><h2>ডেটা সিকিউরিটি ও এনক্রিপশন<span class="en">Database security, symmetric vs asymmetric encryption and Caesar shift</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ব্যাংকের গ্রাহক-তালিকা, হাসপাতালের রিপোর্ট বা বোর্ড পরীক্ষার নম্বর—এগুলো যদি ভুল মানুষের হাতে পড়ে বা বদলে যায়, তবে বড় ক্ষতি হয়ে যাবে। ডেটাবেজকে অননুমোদিত প্রবেশ, ডেটা হারানো (data loss) বা নষ্ট হওয়া (data corruption) থেকে রক্ষা করার ব্যবস্থাকেই বলে <b>ডেটা সিকিউরিটি (data security)</b>।</p>
 <ul>
-  <li><b>প্রমাণীকরণ ও অনুমতি নিয়ন্ত্রণ (Authentication &amp; Access Control):</b> পাসওয়ার্ড বা দুই-ধাপ যাচাই (2FA) দিয়ে পরিচয় নিশ্চিত করা এবং পদবি অনুযায়ী সীমিত অনুমতি দেওয়া—যেমন কলেজের শিক্ষার্থী শুধু নিজের নম্বর দেখতে পারবে (<span class="mono">SELECT</span>), কিন্তু বদলাতে (<span class="mono">UPDATE</span>) পারবে না।</li>
-  <li><b>ব্যাকআপ ও রিকভারি (Backup &amp; Recovery):</b> সার্ভার নষ্ট হলে বা ভুলবশত ডেটা মুছে গেলে সংরক্ষিত কপি থেকে তা ফিরিয়ে আনা।</li>
-  <li><b>এনক্রিপশন (Encryption):</b> মূল পাঠ্য বা <b>প্লেইনটেক্সট (plaintext)</b>-কে একটি গোপন <b>চাবি (key)</b> ও অ্যালগরিদম ব্যবহার করে দুর্বোধ্য সংকেত বা <b>সাইফারটেক্সট (ciphertext)</b>-এ রূপান্তর করা। চাবি ছাড়া কেউ ডেটাবেজ চুরি করলেও তা পড়তে পারবে না। পুনরায় মূল পাঠ্যে ফেরানোকে বলে <b>ডিক্রিপশন (decryption)</b>।</li>
+  <li><b>ব্যাকআপ ও রিকভারি (Backup &amp; Recovery):</b> হার্ড ডিস্ক নষ্ট হলে বা প্রাকৃতিক দুর্যোগে ডেটা হারালে তা ফেরত পেতে ভিন্ন ডিস্ক ও ভিন্ন শহরের ডেটা সেন্টারে নিয়মিত ব্যাকআপ রাখা হয়।</li>
+  <li><b>পাসওয়ার্ড ও পারমিশন (Authentication &amp; Permission):</b> ব্যবহারকারীর পরিচয় যাচাই করে পদবি অনুযায়ী অনুমতি সীমিত রাখা—যেমন শিক্ষার্থী শুধু নিজের নম্বর দেখতে পারবে (<span class="mono">SELECT</span>), কিন্তু <span class="mono">UPDATE</span> বা <span class="mono">DELETE</span> করতে পারবে না।</li>
+  <li><b>ডেটা এনক্রিপশন (Data Encryption / ক্রিপ্টোগ্রাফি):</b> মূল পাঠ্য বা <b>প্লেইনটেক্সট (plaintext)</b>-কে একটি গোপন <b>চাবি (key)</b> ও অ্যালগরিদম ব্যবহার করে দুর্বোধ্য সংকেত বা <b>সাইফারটেক্সট (ciphertext)</b>-এ রূপান্তর করা। পুনরায় মূল পাঠ্যে ফেরানোকে বলে <b>ডিক্রিপশন (decryption)</b>।</li>
 </ul>
-<p>এনক্রিপশনের একদম প্রাথমিক ধারণা বুঝতে নিচে <b>সিজার সাইফার (Caesar shift)</b> দেখো—যেখানে ইংরেজি বর্ণমালার প্রতিটি অক্ষরকে চাবি \(k\) (\(0\) থেকে \(25\)) ঘর সামনে সরিয়ে দেওয়া হয়: \(C = (P + k) \bmod 26\)। বাস্তব আধুনিক ডেটাবেজে (যেমন AES, RSA বা পাসওয়ার্ড হ্যাশিং) কীভাবে কাজ হয়, তা বিস্তারিত জানতে <a href="/explore/tech/how-encryption-works/">এনক্রিপশন কীভাবে কাজ করে</a> পাতাটি অবশ্যই দেখে নিয়ো।</p>
+
+<h3>সিমেট্রিক বনাম অ্যাসিমেট্রিক কি ক্রিপ্টোগ্রাফি</h3>
+<p>চাবি ব্যবহারের ধরন অনুযায়ী এনক্রিপশন মূলত দুই প্রকার:</p>
+<div class="tw"><table class="t" id="encTable">
+<tr><th>তুলনার বিষয়</th><th>সিমেট্রিক কি (Symmetric Key)</th><th>অ্যাসিমেট্রিক কি (Asymmetric Key)</th></tr>
+<tr><td>চাবির সংখ্যা</td><td><b>একই গোপন চাবি</b> দিয়ে এনক্রিপ্ট ও ডিক্রিপ্ট করা হয়</td><td><b>একজোড়া চাবি</b> থাকে: একটি <b>পাবলিক কি</b> (সবার জন্য উন্মুক্ত) ও একটি <b>প্রাইভেট কি</b> (গোপন)</td></tr>
+<tr><td>কীভাবে কাজ করে</td><td>প্রেরক ও প্রাপক উভয়ের কাছেই একই গোপন চাবি থাকতে হয়</td><td>প্রাপকের <b>পাবলিক কি</b> দিয়ে এনক্রিপ্ট করলে কেবল প্রাপকের <b>প্রাইভেট কি</b> দিয়েই ডিক্রিপ্ট করা যায়</td></tr>
+<tr><td>সুবিধা ও সীমাবদ্ধতা</td><td>দ্রুতগতির; কিন্তু নিরাপদে চাবি পৌঁছে দেওয়া ও হাজারো গ্রাহকের আলাদা চাবি রাখা কঠিন</td><td>নিরাপদ চাবি আদান-প্রদানে ঝামেলা নেই; তবে তুলনামূলকভাবে বেশি হিসাব ও সময় লাগে</td></tr>
+</table></div>
+<p>এনক্রিপশনের একদম প্রাথমিক ধারণা বুঝতে নিচে <b>সিজার সাইফার (Caesar shift)</b> দেখো—যেখানে ইংরেজি বর্ণমালার প্রতিটি অক্ষরকে চাবি \(k\) (\(0\) থেকে \(25\)) ঘর সামনে সরিয়ে দেওয়া হয়: \(C = (P + k) \bmod 26\)। আধুনিক ডেটাবেজ ও ইন্টারনেটে সিমেট্রিক (AES), অ্যাসিমেট্রিক (RSA) এবং পাসওয়ার্ড হ্যাশিং কীভাবে কাজ করে তা বিস্তারিত জানতে <a href="/explore/tech/how-encryption-works/">এনক্রিপশন কীভাবে কাজ করে</a> পাতাটি দেখে নিয়ো।</p>
 
 <div class="lab" id="cs">
   <div class="lab-head"><b>সিজার সাইফার এনক্রিপশন (চাবি 0 থেকে 25)</b><span class="tag">প্রাথমিক ধারণা · বাস্তব নিরাপত্তায় নয়</span></div>
@@ -540,7 +649,7 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
   </div>
 </div>
 
-<details class="ex"><summary><span class="q"><b>উদাহরণ ১১:</b> <span class="mono">A = 0, B = 1, …, Z = 25</span> ধরে <span class="mono">"DATA"</span> এবং <span class="mono">"XYZ"</span> শব্দ দুটিকে সিজার সাইফারে \(k = 3\) ঘর সরিয়ে এনক্রিপ্ট করো এবং <span class="mono">"GDWD"</span>-কে ডিক্রিপ্ট করে যাচাই করো।</span></summary><div class="sol">
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১৩:</b> <span class="mono">A = 0, B = 1, …, Z = 25</span> ধরে <span class="mono">"DATA"</span> এবং <span class="mono">"XYZ"</span> শব্দ দুটিকে সিজার সাইফারে \(k = 3\) ঘর সরিয়ে এনক্রিপ্ট করো এবং <span class="mono">"GDWD"</span>-কে ডিক্রিপ্ট করে যাচাই করো।</span></summary><div class="sol">
 <div class="row fm"><b>সূত্র</b><div>এনক্রিপশন: \(C = (P + k) \bmod 26\); ডিক্রিপশন: \(P = (C - k) \bmod 26\)।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
   <li><span class="mono">"DATA"</span> (\(k = 3\)): <span class="mono">D(3)+3 = 6(G)</span>, <span class="mono">A(0)+3 = 3(D)</span>, <span class="mono">T(19)+3 = 22(W)</span>, <span class="mono">A(0)+3 = 3(D)</span> → <span class="mono">"GDWD"</span>।</li>
@@ -550,16 +659,38 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
 <span class="ans">"DATA" → "GDWD"; "XYZ" → "ABC"; ডিক্রিপ্ট: "GDWD" → "DATA"</span></div></details>
 </section>
 
-<section class="chap" id="uses" data-title="ডেটাবেজের বাস্তব ব্যবহার" data-n="৬.৯">
-<div class="sec-head"><span class="num">৬.৯</span><h2>দৈনন্দিন জীবনে ডেটাবেজের ব্যবহার<span class="en">Real-world uses of databases</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
-<p>ডেটাবেজ শুধু পাঠ্যবইয়ের বিষয় নয়—তুমি প্রতিদিন সকালে ওঠা থেকে ঘুমানো পর্যন্ত অসংখ্য ডেটাবেজের সাথে কাজ করছ:</p>
+<section class="chap" id="nosql-bigdata" data-title="NoSQL ও বিগ ডেটা (৫টি V)" data-n="৬.১০">
+<div class="sec-head"><span class="num">৬.১০</span><h2>নোএসকিউএল (NoSQL) ও বিগ ডেটা (৫টি V)<span class="en">NoSQL databases and the 5 V's of Big Data</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রতি মিনিটে সোশ্যাল মিডিয়ায় লাখ লাখ পোস্ট, ছবি, ভিডিও, অনলাইন কেনাকাটা আর মোবাইল সেন্সরের তথ্য তৈরি হচ্ছে। এত বিশাল, দ্রুতগামী ও বৈচিত্র্যময় তথ্যভান্ডারকে বলে <b>বিগ ডেটা (Big Data)</b>—যা প্রচলিত একক টেবিল বা সাধারণ কম্পিউটারে সামলানো কঠিন। বিগ ডেটাকে পাঁচটি <b>V</b> দিয়ে চেনা যায়:</p>
+<div class="tw"><table class="t" id="bigDataTable">
+<tr><th>৫টি V</th><th>বাংলা অর্থ</th><th>কী বোঝায়</th></tr>
+<tr><td><b>Volume</b></td><td>পরিমাণ</td><td>টেরাবাইট, পেটাবাইট বা তারও বেশি বিপুল পরিমাণ ডেটা</td></tr>
+<tr><td><b>Velocity</b></td><td>গতি</td><td>অত্যন্ত দ্রুতগতিতে (রিয়েল-টাইমে) ডেটা তৈরি, সংগ্রহ ও বিশ্লেষণ</td></tr>
+<tr><td><b>Variety</b></td><td>বৈচিত্র্য</td><td>নানা ধরনের কাঠামোবদ্ধ ও অকাঠামোবদ্ধ ডেটা (টেক্সট, ছবি, অডিও, ভিডিও, লগ)</td></tr>
+<tr><td><b>Veracity</b></td><td>বিশ্বাসযোগ্যতা</td><td>ডেটার নির্ভুলতা ও নির্ভরযোগ্যতা যাচাই করে ভুয়া বা অসামঞ্জস্যপূর্ণ তথ্য (noise) ছেঁকে ফেলা</td></tr>
+<tr><td><b>Value</b></td><td>মূল্য</td><td>বিশাল ডেটা বিশ্লেষণ করে কার্যকর ও লাভজনক সিদ্ধান্ত বের করার ক্ষমতা</td></tr>
+</table></div>
+
+<h3>নোএসকিউএল (NoSQL) বনাম রিলেশনাল (RDBMS)</h3>
+<p>বিগ ডেটা ও বিশাল ওয়েব অ্যাপ্লিকেশনের চাহিদা মেটাতে তৈরি হয়েছে নন-রিলেশনাল বা <b>নোএসকিউএল (NoSQL — Not Only SQL)</b> ডেটাবেজ। এতে কঠোর সারি-কলামের স্কিমা বাধ্যতামূলক নয়; বরং ডেটা <b>কী-ভ্যালু (key-value)</b>, ডকুমেন্ট বা গ্রাফ আকারে রাখা যায় এবং প্রয়োজনে অনেক সার্ভারে ছড়িয়ে দ্রুত স্কেল করা (high scalability) সহজ।</p>
+<div class="tw"><table class="t">
+<tr><th>বিষয়</th><th>RDBMS (SQL)</th><th>NoSQL (নন-রিলেশনাল)</th></tr>
+<tr><td>কাঠামো</td><td>নির্দিষ্ট টেবিল, কলাম ও রিলেশন</td><td>নমনীয় (schemaless): কী-ভ্যালু, ডকুমেন্ট ইত্যাদি</td></tr>
+<tr><td>শক্তি</td><td>জটিল কুয়েরি, JOIN ও কঠোর ACID লেনদেন</td><td>অতি উচ্চ স্কেলেবিলিটি ও বৈচিত্র্যময় বিগ ডেটা</td></tr>
+<tr><td>কোথায় সেরা</td><td>ব্যাংক, ভর্তি, বেতন, ইনভেন্টরি ও হিসাবরক্ষণ</td><td>সোশ্যাল মিডিয়া, রিয়েল-টাইম ফিড, ক্যাশ ও সেন্সর লগ</td></tr>
+</table></div>
+</section>
+
+<section class="chap" id="uses" data-title="কর্পোরেট, সরকারি ও দৈনন্দিন ব্যবহার" data-n="৬.১১">
+<div class="sec-head"><span class="num">৬.১১</span><h2>কর্পোরেট, সরকারি ও দৈনন্দিন জীবনে ডেটাবেজ<span class="en">Corporate, government and everyday uses of databases</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ডেটাবেজ শুধু পাঠ্যবইয়ের বিষয় নয়—বড় ব্যবসা প্রতিষ্ঠান, রাষ্ট্রীয় সেবা থেকে শুরু করে তোমার রোজকার জীবন পর্যন্ত সবই ডেটাবেজের ওপর দাঁড়িয়ে আছে:</p>
 <div class="cards">
-  <div class="card"><h5>শিক্ষা ও বোর্ড রেজাল্ট</h5><p>এসএসসি ও এইচএসসি পরীক্ষার ফলাফল, কলেজ ভর্তি, উপস্থিতি ও লাইব্রেরির বইয়ের হিসাব লাখ লাখ রেকর্ড থেকে কয়েক সেকেন্ডে খুঁজে বের করা হয়।</p></div>
-  <div class="card"><h5>ব্যাংক ও মোবাইল ব্যাংকিং</h5><p>ব্যাংক অ্যাকাউন্ট, এটিএম উত্তোলন কিংবা বিকাশ-নগদ লেনদেনে প্রেরকের হিসাব থেকে টাকা কমা এবং প্রাপকের হিসাবে যোগ হওয়া—সবই নিরাপদ ডেটাবেজ লেনদেনে ঘটে।</p></div>
-  <div class="card"><h5>রেলওয়ে ও বাস ই-টিকিট</h5><p>একই সিট যাতে দুজন যাত্রীর কাছে বিক্রি না হয়ে যায়, তা নিশ্চিত করে কেন্দ্রীয় ডেটাবেজের লকিং ও তাৎক্ষণিক আপডেট ব্যবস্থা।</p></div>
-  <div class="card"><h5>হাসপাতাল ও স্বাস্থ্যসেবা</h5><p>রোগীর আগের প্রেসক্রিপশন, পরীক্ষার রিপোর্ট, রক্তের গ্রুপ ও ওষুধের মজুত সাজানো থাকায় জরুরি চিকিৎসায় সময় বাঁচে।</p></div>
-  <div class="card"><h5>জাতীয় পরিচয়পত্র (NID)</h5><p>দেশের কোটি কোটি নাগরিকের ছবি, আঙুলের ছাপ, জন্মতারিখ ও স্থায়ী ঠিকানা একটি অনন্য NID নম্বরকে প্রাইমারি কি ধরে সংরক্ষিত থাকে।</p></div>
-  <div class="card"><h5>ই-কমার্স ও ইনভেন্টরি</h5><p>অনলাইন দোকানে পণ্যের মজুত, দাম, অর্ডারের অবস্থা ও ডেলিভারি ট্র্যাকিং—প্রতিটি ধাপই রিলেশনাল ডেটাবেজের মাধ্যমে চলে।</p></div>
+  <div class="card"><h5>কর্পোরেট ডেটাবেজ (ERP ও CRM)</h5><p>বড় কোম্পানিগুলো বহু শাখার হিসাব (Accounts), মজুত (Inventory), বেতন (Payroll), গ্রাহকসেবা (CRM) ও সম্পদ পরিকল্পনা (ERP — Enterprise Resource Planning) এক কেন্দ্রীয় RDBMS-এর আওতায় পরিচালনা করে।</p></div>
+  <div class="card"><h5>সরকারি প্রতিষ্ঠানে ডেটাবেজ</h5><p>জাতীয় পরিচয়পত্র (NID), পাসপোর্ট, শিক্ষা বোর্ডের ফলাফল, ভর্তি পরীক্ষা, স্বাস্থ্য ও কৃষি তথ্যভান্ডারে ডেটাবেজ চলে। এর বড় চ্যালেঞ্জ হলো ডেটা নিরাপত্তা, দক্ষ জনবল এবং বিভিন্ন দপ্তরের মধ্যে সমন্বয়।</p></div>
+  <div class="card"><h5>ব্যাংক ও মোবাইল ব্যাংকিং</h5><p>ব্যাংক অ্যাকাউন্ট, এটিএম উত্তোলন কিংবা বিকাশ-নগদ লেনদেনে প্রেরকের হিসাব থেকে টাকা কমা ও প্রাপকের হিসাবে যোগ হওয়া—সবই ACID-সুরক্ষিত ডেটাবেজ ট্র্যানজ্যাকশনে ঘটে।</p></div>
+  <div class="card"><h5>রেলওয়ে ও বাস ই-টিকিট</h5><p>একই সিট যাতে দুজন যাত্রীর কাছে বিক্রি না হয়ে যায়, তা নিশ্চিত করে কেন্দ্রীয় ডেটাবেজের Isolation ও তাৎক্ষণিক আপডেট ব্যবস্থা।</p></div>
+  <div class="card"><h5>হাসপাতাল ও স্বাস্থ্যসেবা</h5><p>রোগীর আগের প্রেসক্রিপশন, পরীক্ষার রিপোর্ট, রক্তের গ্রুপ ও ওষুধের মজুত সাজানো থাকায় জরুরি চিকিৎসায় দ্রুত সঠিক সিদ্ধান্ত নেওয়া যায়।</p></div>
+  <div class="card"><h5>ই-কমার্স ও ইনভেন্টরি</h5><p>অনলাইন দোকানে পণ্যের মজুত, দাম, অর্ডারের অবস্থা ও ডেলিভারি ট্র্যাকিং—প্রতিটি ধাপই রিলেশনাল ও NoSQL ডেটাবেজের সমন্বয়ে চলে।</p></div>
 </div>
 </section>
 
@@ -569,18 +700,20 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
 <div class="flist" id="flist">
 <div class="fitem"><div class="fn">ডেটাবেজের স্তরক্রম (Hierarchy)</div><div class="eq">Bit → Byte → Field → Record → Table → Database</div><div class="fw">কলাম = ফিল্ড (অ্যাট্রিবিউট); সারি = রেকর্ড (টাপল)।</div></div>
 <div class="fitem"><div class="fn">টেবিলের ডেটা আকার (Storage)</div><div class="eq">মোট বাইট = প্রতি রেকর্ডের বাইট × সারি সংখ্যা</div><div class="fw">1 KB = 1000 bytes; 1 KiB = 1024 bytes।</div></div>
-<div class="fitem"><div class="fn">প্রাইমারি কি (Primary Key)</div><div class="eq">Unique (অনন্য) + NOT NULL (ফাঁকা নয়)</div><div class="fw">টেবিলে সর্বোচ্চ একটি প্রাইমারি কি থাকে।</div></div>
+<div class="fitem"><div class="fn">প্রাইমারি কি ও AUTO_INCREMENT</div><div class="eq">Unique + NOT NULL · <span class="mono">AUTO_INCREMENT</span></div><div class="fw">প্রতি নতুন রেকর্ডে স্বয়ংক্রিয়ভাবে ক্রমিক ID (1, 2, 3…) বসায়।</div></div>
 <div class="fitem"><div class="fn">কম্পোজিট প্রাইমারি কি</div><div class="eq">একাধিক ফিল্ড একত্রে = অনন্য + NOT NULL</div><div class="fw">যেমন (Section, ClassRoll) বা জাংশন টেবিলে (Roll, SubCode)।</div></div>
-<div class="fitem"><div class="fn">ফরেন কি ও রেফারেনশিয়াল ইন্টিগ্রিটি</div><div class="eq">Child.FK → Parent.PK</div><div class="fw">অন্য টেবিলের FK নির্দেশিত মূল সারি সরাসরি DELETE করা যায় না।</div></div>
+<div class="fitem"><div class="fn">প্যারেন্ট-চাইল্ড ও ফরেন কি</div><div class="eq">Child.FK → Parent.PK</div><div class="fw">প্যারেন্টে নেই এমন মান ঢুকতে দেয় না এবং নির্ভরশীল প্যারেন্ট সারি সরাসরি DELETE আটকে দেয়।</div></div>
 <div class="fitem"><div class="fn">রিলেশন (1:1, 1:N, N:N)</div><div class="eq">N:N = দুটি 1:N + মাঝখানে জাংশন টেবিল</div><div class="fw">1:N-এ “এক” দিকের PK বসে “বহু” দিকের টেবিলে FK হয়ে।</div></div>
-<div class="fitem"><div class="fn">NULL বনাম 0</div><div class="eq"><span class="mono">NULL ≠ 0</span> এবং <span class="mono">NULL ≠ ''</span></div><div class="fw">খুঁজতে <span class="mono">IS NULL</span> বা <span class="mono">IS NOT NULL</span> ব্যবহার করো।</div></div>
-<div class="fitem"><div class="fn">SQL DDL কমান্ড</div><div class="eq"><span class="mono">CREATE</span>, <span class="mono">ALTER</span>, <span class="mono">DROP</span></div><div class="fw">টেবিলের কাঠামো তৈরি, বদলানো বা মুছে ফেলা।</div></div>
-<div class="fitem"><div class="fn">SQL DML কমান্ড</div><div class="eq"><span class="mono">INSERT</span>, <span class="mono">UPDATE</span>, <span class="mono">DELETE</span></div><div class="fw">টেবিলের রেকর্ড যোগ, সংশোধন বা মোছা (<span class="mono">WHERE</span> ভুলো না!)।</div></div>
-<div class="fitem"><div class="fn">SQL SELECT কুয়েরি</div><div class="eq"><span class="mono">SELECT … FROM … WHERE … ORDER BY …</span></div><div class="fw">অপারেটর: <span class="mono">=, &gt;, &lt;, &gt;=, &lt;=, &lt;&gt;</span>; ক্রম <span class="mono">ASC</span> বা <span class="mono">DESC</span>।</div></div>
+<div class="fitem"><div class="fn">নাল ভ্যালু (NULL বনাম 0)</div><div class="eq"><span class="mono">NULL ≠ 0</span> এবং <span class="mono">NULL ≠ ''</span></div><div class="fw">খুঁজতে <span class="mono">IS NULL</span> বা <span class="mono">IS NOT NULL</span> ব্যবহার করো।</div></div>
+<div class="fitem"><div class="fn">ডিক্লারেটিভ SQL: DDL ও DML</div><div class="eq">DDL: <span class="mono">CREATE, ALTER, DROP</span><br>DML: <span class="mono">INSERT, SELECT, UPDATE, DELETE</span></div><div class="fw">কী চাই তা বলে দিতে হয়, কীভাবে করবে তা DBMS ঠিক করে।</div></div>
+<div class="fitem"><div class="fn">SQL SELECT, BETWEEN, IN, DISTINCT</div><div class="eq"><span class="mono">SELECT [DISTINCT] … WHERE … ORDER BY</span></div><div class="fw"><span class="mono">BETWEEN a AND b</span>, <span class="mono">IN (…)</span>, <span class="mono">AND/OR</span>, <span class="mono">&lt;&gt;</span>, <span class="mono">ASC/DESC</span>।</div></div>
+<div class="fitem"><div class="fn">দুটি টেবিল জয়েন (JOIN)</div><div class="eq"><span class="mono">FROM A INNER JOIN B ON A.id = B.id</span></div><div class="fw">সমতুল্য রূপ: <span class="mono">FROM A, B WHERE A.id = B.id</span>।</div></div>
 <div class="fitem"><div class="fn">রৈখিক বনাম বাইনারি অনুসন্ধান</div><div class="eq">রৈখিক: \(n\) · বাইনারি: \(\lfloor \log_2 n \rfloor + 1\)</div><div class="fw">সবচেয়ে খারাপ ক্ষেত্রে তুলনার সংখ্যা (1024 সারিতে 1024 বনাম 11)।</div></div>
-<div class="fitem"><div class="fn">সর্টিং বনাম ইনডেক্সিং</div><div class="eq">সর্টিং: মূল টেবিল বদলায় · ইনডেক্স: আলাদা সূচিপত্র</div><div class="fw">ইনডেক্স খোঁজা দ্রুত করে, তবে সামান্য বাড়তি মেমোরি ও লেখার সময় নেয়।</div></div>
-<div class="fitem"><div class="fn">সিজার সাইফার (Caesar shift)</div><div class="eq">\(C = (P + k)\bmod 26,\quad P = (C - k)\bmod 26\)</div><div class="fw">\(k \in [0, 25]\); \(k = 0\) হলে কোনো পরিবর্তন হয় না। শিক্ষামূলক উদাহরণ।</div></div>
-<div class="fitem"><div class="fn">ডেটাবেজ নিরাপত্তার তিন স্তম্ভ</div><div class="eq">অ্যাক্সেস কন্ট্রোল · এনক্রিপশন · ব্যাকআপ</div><div class="fw">অননুমোদিত প্রবেশ, তথ্য ফাঁস ও ডেটা হারানো ঠেকায়।</div></div>
+<div class="fitem"><div class="fn">ট্র্যানজ্যাকশন ও ACID প্রপার্টি</div><div class="eq">Atomicity · Consistency · Isolation · Durability</div><div class="fw">All or Nothing: সফল হলে <span class="mono">COMMIT</span>, মাঝপথে ব্যর্থ হলে <span class="mono">ROLLBACK</span>।</div></div>
+<div class="fitem"><div class="fn">সিমেট্রিক বনাম অ্যাসিমেট্রিক এনক্রিপশন</div><div class="eq">সিমেট্রিক: ১ চাবি · অ্যাসিমেট্রিক: পাবলিক + প্রাইভেট কি</div><div class="fw">পাবলিক কি দিয়ে এনক্রিপ্ট → প্রাইভেট কি দিয়ে ডিক্রিপ্ট।</div></div>
+<div class="fitem"><div class="fn">সিজার সাইফার (Caesar shift)</div><div class="eq">\(C = (P + k)\bmod 26\)<br>\(P = (C - k)\bmod 26\)</div><div class="fw">\(k \in [0, 25]\); \(k = 0\) হলে কোনো পরিবর্তন হয় না। শিক্ষামূলক উদাহরণ।</div></div>
+<div class="fitem"><div class="fn">বিগ ডেটার ৫টি V ও NoSQL</div><div class="eq">Volume · Velocity · Variety · Veracity · Value</div><div class="fw">NoSQL-এ কঠোর স্কিমা নেই; উচ্চ স্কেলেবিলিটি ও বৈচিত্র্যময় ডেটায় সেরা।</div></div>
+<div class="fitem"><div class="fn">ডেটাবেজ নিরাপত্তার তিন স্তম্ভ</div><div class="eq">পাসওয়ার্ড ও পারমিশন · এনক্রিপশন · ব্যাকআপ</div><div class="fw">অননুমোদিত প্রবেশ, তথ্য ফাঁস ও ডেটা হারানো ঠেকায়।</div></div>
 </div>
 <p class="small" id="fnone" hidden>কোনো নিয়ম বা সূত্র মেলেনি।</p>
 </section>
@@ -1221,22 +1354,23 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
   rlBuildRowButtons();
   rlDraw();
 
-  /* ---------- SQL DDL/DML/DQL sort game ---------- */
+  /* ---------- SQL DDL/DML sort game (follows NCTB 2026-2027 book grouping SELECT under DML) ---------- */
   sortGame($('#sqlSort'), $('#sqlSortScore'), [
     ['CREATE TABLE Student (...)', 'ddl', 'নতুন টেবিলের কাঠামো তৈরি করে, তাই DDL।'],
     ['INSERT INTO Student VALUES (...)', 'dml', 'টেবিলে নতুন রেকর্ড যোগ করে, তাই DML।'],
-    ['SELECT Name, GPA FROM Students', 'dql', 'ডেটা খুঁজে দেখানোর কুয়েরি, তাই DQL।'],
+    ['SELECT Name, GPA FROM Students', 'dml', 'টেবিল থেকে ডেটা পড়ে বা কুয়েরি করে—পাঠ্যবই অনুযায়ী এটি DML (আলাদাভাবে DQL-ও বলা হয়)।'],
     ['ALTER TABLE Book ADD Author VARCHAR(40)', 'ddl', 'টেবিলের কাঠামো বদলায় (কলাম যোগ), তাই DDL।'],
     ['UPDATE Book SET Price = 350 WHERE BookID = 201', 'dml', 'বিদ্যমান রেকর্ডের মান বদলায়, তাই DML।'],
     ['DROP TABLE OldData', 'ddl', 'পুরো টেবিল কাঠামোসহ মুছে দেয়, তাই DDL।'],
     ['DELETE FROM Book WHERE BookID = 205', 'dml', 'নির্দিষ্ট রেকর্ড মুছে দেয়, কাঠামো রাখে, তাই DML।'],
-    ['SELECT * FROM Students ORDER BY GPA DESC', 'dql', 'তথ্য অনুসন্ধান ও সাজিয়ে দেখায়, তাই DQL।']
-  ], [['ddl', 'DDL (কাঠামো)'], ['dml', 'DML (ডেটা পরিবর্তন)'], ['dql', 'DQL (কুয়েরি)']]);
+    ['SELECT DISTINCT Group FROM Students ORDER BY Group ASC', 'dml', 'অনন্য ডেটা কুয়েরি করে দেখায়—পাঠ্যবই অনুযায়ী DML (বা DQL)।']
+  ], [['ddl', 'DDL (কাঠামো)'], ['dml', 'DML (ডেটা ও কুয়েরি)']]);
 
   /* ---------- 4. SQL Query Builder lab (12 fixed students, no eval) ---------- */
   const qbSvg = $('#qbSvg'), qbWhereCol = $('#qbWhereCol'), qbWhereOp = $('#qbWhereOp'), qbWhereVal = $('#qbWhereVal'), qbValWrap = $('#qbValWrap'), qbOrderCol = $('#qbOrderCol'), qbSql = $('#qbSql'), qbMsg = $('#qbMsg');
   let qbCols = ['Roll', 'Name', 'Group', 'GPA', 'ICT', 'Scholarship'];
   let qbPreferStar = false;
+  let qbDistinct = false;
   let qbOrderDir = 'DESC';
 
   const QB_VAL_OPTIONS = {
@@ -1247,12 +1381,26 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
     Roll: [['101', '101'], ['105', '105'], ['110', '110'], ['120', '120 (নেই)']]
   };
 
-  // Build column toggles
+  // Build column toggles + DISTINCT button
+  const distBtn = document.createElement('button');
+  distBtn.type = 'button'; distBtn.className = 'b'; distBtn.dataset.col = 'DISTINCT'; distBtn.textContent = 'DISTINCT';
+  distBtn.addEventListener('click', () => {
+    qbDistinct = !qbDistinct;
+    if (qbDistinct && (qbPreferStar || qbCols.includes('Roll'))) {
+      qbPreferStar = false;
+      qbCols = ['Group'];
+      qbOrderCol.value = 'Group';
+      qbOrderDir = 'ASC';
+    }
+    qbDraw();
+  });
+  $('#qbCols').appendChild(distBtn);
   const starBtn = document.createElement('button');
   starBtn.type = 'button'; starBtn.className = 'b'; starBtn.dataset.col = '*'; starBtn.textContent = '* (সব)';
   starBtn.addEventListener('click', () => {
     qbCols = D.STUDENT_SCHEMA.map(c => c.key);
     qbPreferStar = true;
+    qbDistinct = false;
     qbDraw();
   });
   $('#qbCols').appendChild(starBtn);
@@ -1309,7 +1457,7 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
   function qbDraw() {
     $$('#qbCols button').forEach(b => {
       const c = b.dataset.col;
-      press(b, c === '*' ? qbPreferStar : (!qbPreferStar && qbCols.includes(c)));
+      press(b, c === 'DISTINCT' ? qbDistinct : c === '*' ? qbPreferStar : (!qbPreferStar && qbCols.includes(c)));
     });
     $$('#qbOrderDir button').forEach(b => press(b, b.dataset.d === qbOrderDir));
 
@@ -1320,6 +1468,7 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
     const r = D.runQuery({
       columns: qbPreferStar ? '*' : qbCols,
       preferStar: qbPreferStar,
+      distinct: qbDistinct,
       whereCol: col === 'ALL' ? null : col,
       whereOp: op,
       whereVal: val,
@@ -1456,6 +1605,7 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
     const b = e.target.closest('button'); if (!b) return;
     const p = b.dataset.p;
     qbPreferStar = false;
+    qbDistinct = false;
     if (p === 'top') { qbCols = ['Roll', 'Name', 'GPA']; qbWhereCol.value = 'GPA'; qbSyncWhereControls('>=', '4.75'); qbOrderCol.value = 'GPA'; qbOrderDir = 'DESC'; }
     else if (p === 'sci') { qbCols = ['Roll', 'Name', 'Group', 'GPA']; qbWhereCol.value = 'Group'; qbSyncWhereControls('=', 'Science'); qbOrderCol.value = 'GPA'; qbOrderDir = 'DESC'; }
     else if (p === 'empty') { qbCols = ['Roll', 'Name', 'GPA']; qbWhereCol.value = 'GPA'; qbSyncWhereControls('>', '5.00'); qbOrderCol.value = 'Roll'; qbOrderDir = 'ASC'; }
@@ -1619,7 +1769,166 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
   });
   irDraw();
 
-  /* ---------- 6. Caesar Shift lab (0 to 25) ---------- */
+  /* ---------- 6. ACID Transaction Transfer lab (Rollback ON vs OFF) ---------- */
+  const acSvg = $('#acSvg'), acAmt = $('#acAmt'), acMsg = $('#acMsg');
+  const AC_INIT_A = 5000, AC_INIT_B = 2000;
+  let acAmount = 1500, acFail = true, acRollback = true, acStage = 3, acAccum = 0;
+
+  function acDraw() {
+    acAmt.value = acAmount;
+    $('#acAmto').textContent = '৳' + acAmount;
+    $$('#acMode button').forEach(b => press(b, (b.dataset.fail === '1') === acFail));
+    $$('#acRoll button').forEach(b => press(b, (b.dataset.rb === '1') === acRollback));
+
+    const r = D.simulateTransfer(AC_INIT_A, AC_INIT_B, acAmount, acFail, acRollback);
+    if (!r) return;
+    acSvg.textContent = '';
+
+    // Current visible balances depending on animation stage (0=init, 1=after debit, 2=crash/credit, 3=final)
+    let showA = AC_INIT_A, showB = AC_INIT_B;
+    if (r.status === 'rejected-consistency') {
+      showA = AC_INIT_A; showB = AC_INIT_B;
+    } else if (acStage === 0) {
+      showA = AC_INIT_A; showB = AC_INIT_B;
+    } else if (acStage === 1) {
+      showA = r.afterDebitA; showB = AC_INIT_B;
+    } else if (acStage === 2) {
+      showA = r.afterDebitA; showB = r.status === 'committed' ? r.finalB : AC_INIT_B;
+    } else {
+      showA = r.finalA; showB = r.finalB;
+    }
+    const showTotal = showA + showB;
+    const totalBroken = showTotal !== r.initialTotal;
+
+    const headTxt = r.status === 'rejected-consistency'
+      ? 'Consistency বাধা: ব্যালেন্স ঋণাত্মক হতে পারবে না'
+      : r.status === 'committed'
+        ? 'স্বাভাবিক ট্র্যানজ্যাকশন: ধাপ ১ → ধাপ ২ → COMMIT'
+        : r.status === 'rolled-back'
+          ? 'মাঝপথে ক্র্যাশ + রোলব্যাক ON: টাকা নিরাপদে ফেরত'
+          : 'মাঝপথে ক্র্যাশ + রোলব্যাক OFF: টাকা নিখোঁজ!';
+    const headCol = r.status === 'corrupted' ? '--bad' : r.status === 'rejected-consistency' ? '--hl-ink' : '--a';
+    text(acSvg, 210, 20, headTxt, headCol, { 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(' + headCol + ')' });
+
+    // Account A box (left)
+    const aFill = r.status === 'rejected-consistency' ? '--butter' : (r.status === 'corrupted' && acStage >= 3) ? '--bad-bg' : '--sky';
+    const aStroke = r.status === 'rejected-consistency' ? '--b' : (r.status === 'corrupted' && acStage >= 3) ? '--bad' : '--a';
+    el('rect', { x: 16, y: 36, width: 132, height: 108, rx: 14, style: 'fill:var(' + aFill + ');stroke:var(' + aStroke + ')', 'stroke-width': 2 }, acSvg);
+    text(acSvg, 82, 58, 'রাহাত (Account A)', '--ink', { 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(--ink)' });
+    el('text', { x: 82, y: 94, 'text-anchor': 'middle', style: 'font:700 22px var(--mono);fill:var(' + aStroke + ')', text: '৳' + showA }, acSvg);
+    text(acSvg, 82, 118, 'শুরুতে: ৳' + AC_INIT_A, '--muted', { 'text-anchor': 'middle', style: 'font:600 11px var(--mono);fill:var(--muted)' });
+    text(acSvg, 82, 134, r.status === 'rejected-consistency' ? 'অপর্যাপ্ত ব্যালেন্স' : acStage >= 1 && showA < AC_INIT_A ? '−৳' + acAmount + ' কাটা হয়েছে' : 'অপরিবর্তিত', '--muted', { 'text-anchor': 'middle', style: 'font:600 10.5px var(--body);fill:var(--muted)' });
+
+    // Account B box (right)
+    const bFill = (r.status === 'committed' && acStage >= 2) ? '--good-bg' : '--mint';
+    const bStroke = (r.status === 'committed' && acStage >= 2) ? '--good' : '--r';
+    el('rect', { x: 272, y: 36, width: 132, height: 108, rx: 14, style: 'fill:var(' + bFill + ');stroke:var(' + bStroke + ')', 'stroke-width': 2 }, acSvg);
+    text(acSvg, 338, 58, 'মীম (Account B)', '--ink', { 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(--ink)' });
+    el('text', { x: 338, y: 94, 'text-anchor': 'middle', style: 'font:700 22px var(--mono);fill:var(' + bStroke + ')', text: '৳' + showB }, acSvg);
+    text(acSvg, 338, 118, 'শুরুতে: ৳' + AC_INIT_B, '--muted', { 'text-anchor': 'middle', style: 'font:600 11px var(--mono);fill:var(--muted)' });
+    text(acSvg, 338, 134, (r.status === 'committed' && acStage >= 2) ? '+৳' + acAmount + ' জমা হয়েছে' : 'কোনো টাকা জমা হয়নি', '--muted', { 'text-anchor': 'middle', style: 'font:600 10.5px var(--body);fill:var(--muted)' });
+
+    // Middle transfer arrows & crash/rollback badge
+    if (r.status === 'rejected-consistency') {
+      el('line', { x1: 154, y1: 88, x2: 266, y2: 88, style: 'stroke:var(--muted)', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, acSvg);
+      el('rect', { x: 168, y: 72, width: 84, height: 32, rx: 9, style: 'fill:var(--butter);stroke:var(--b)', 'stroke-width': 1.5 }, acSvg);
+      text(acSvg, 210, 92, '✕ বাতিল', '--hl-ink', { 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(--hl-ink)' });
+    } else if (r.status === 'committed') {
+      el('line', { x1: 154, y1: 88, x2: 264, y2: 88, style: 'stroke:var(--good)', 'stroke-width': 3, 'marker-end': 'url(#hR)' }, acSvg);
+      el('rect', { x: 168, y: 56, width: 84, height: 22, rx: 7, style: 'fill:var(--good-bg)' }, acSvg);
+      text(acSvg, 210, 71, '৳' + acAmount + ' →', '--good', { 'text-anchor': 'middle', style: 'font:700 12px var(--mono);fill:var(--good)' });
+      if (acStage >= 3) {
+        el('rect', { x: 166, y: 100, width: 88, height: 22, rx: 7, style: 'fill:var(--good-bg)' }, acSvg);
+        text(acSvg, 210, 115, '✓ COMMIT', '--good', { 'text-anchor': 'middle', style: 'font:700 11.5px var(--mono);fill:var(--good)' });
+      }
+    } else {
+      // Mid-way crash
+      el('line', { x1: 154, y1: 76, x2: 204, y2: 76, style: 'stroke:var(--bad)', 'stroke-width': 2.6 }, acSvg);
+      el('line', { x1: 218, y1: 76, x2: 264, y2: 76, style: 'stroke:var(--grid-strong)', 'stroke-width': 2, 'stroke-dasharray': '4 4' }, acSvg);
+      el('rect', { x: 168, y: 58, width: 84, height: 26, rx: 8, style: 'fill:var(--bad-bg);stroke:var(--bad)', 'stroke-width': 1.5 }, acSvg);
+      text(acSvg, 210, 75, '⚡ ক্র্যাশ!', '--bad', { 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(--bad)' });
+      if (acStage >= 3 && r.status === 'rolled-back') {
+        el('path', { d: 'M208,108 Q182,126 156,112', fill: 'none', style: 'stroke:var(--a)', 'stroke-width': 2.6, 'marker-end': 'url(#hA)' }, acSvg);
+        el('rect', { x: 162, y: 120, width: 96, height: 22, rx: 7, style: 'fill:var(--sky)' }, acSvg);
+        text(acSvg, 210, 135, '↺ ROLLBACK', '--a', { 'text-anchor': 'middle', style: 'font:700 11.5px var(--mono);fill:var(--a)' });
+      } else if (acStage >= 3 && r.status === 'corrupted') {
+        el('rect', { x: 160, y: 102, width: 100, height: 28, rx: 8, style: 'fill:var(--bad-bg);stroke:var(--bad)', 'stroke-width': 1.5 }, acSvg);
+        text(acSvg, 210, 120, '⚠ ৳' + r.moneyLost + ' উধাও!', '--bad', { 'text-anchor': 'middle', style: 'font:700 11.5px var(--body);fill:var(--bad)' });
+      }
+    }
+
+    // Step pipeline strip
+    const pipeY = 160;
+    const boxes = [
+      { lbl: '১. Debit (−A)', ok: r.status !== 'rejected-consistency' && acStage >= 1, bad: r.status === 'rejected-consistency' },
+      { lbl: acFail && r.status !== 'rejected-consistency' ? '২. ⚡ ক্র্যাশ' : '২. Credit (+B)', ok: r.status === 'committed' && acStage >= 2, bad: acFail && r.status !== 'rejected-consistency' && acStage >= 2 },
+      { lbl: r.status === 'committed' ? '৩. COMMIT' : r.status === 'rolled-back' ? '৩. ROLLBACK' : r.status === 'rejected-consistency' ? '৩. বাতিল' : '৩. ✕ ক্ষতি!', ok: (r.status === 'committed' || r.status === 'rolled-back') && acStage >= 3, bad: r.status === 'corrupted' && acStage >= 3 }
+    ];
+    boxes.forEach((bx, i) => {
+      const x = 16 + i * 132;
+      const fill = bx.bad ? '--bad-bg' : bx.ok ? '--good-bg' : '--sheet';
+      const stroke = bx.bad ? '--bad' : bx.ok ? '--good' : '--grid-strong';
+      const col = bx.bad ? '--bad' : bx.ok ? '--good' : '--muted';
+      el('rect', { x, y: pipeY, width: 124, height: 34, rx: 9, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ')', 'stroke-width': 1.4 }, acSvg);
+      text(acSvg, x + 62, pipeY + 21, bx.lbl, col, { 'text-anchor': 'middle', style: 'font:700 11.5px var(--body);fill:var(' + col + ')' });
+    });
+
+    // Bottom Total Money Integrity bar
+    const totBg = totalBroken ? '--bad-bg' : '--good-bg';
+    const totCol = totalBroken ? '--bad' : '--good';
+    el('rect', { x: 16, y: 210, width: 388, height: 42, rx: 11, style: 'fill:var(' + totBg + ');stroke:var(' + totCol + ')', 'stroke-width': 1.5 }, acSvg);
+    const totTxt = totalBroken
+      ? '✕ মোট টাকা বদলে গেছে: ৳' + r.initialTotal + ' → ৳' + showTotal + ' (৳' + (r.initialTotal - showTotal) + ' নিখোঁজ!)'
+      : '✓ মোট টাকা অক্ষুণ্ণ: ৳' + r.initialTotal + ' → ৳' + showTotal + ' (ACID সুরক্ষিত)';
+    text(acSvg, 210, 236, totTxt, totCol, { 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(' + totCol + ')' });
+
+    // Verdict banner
+    if (r.status === 'rejected-consistency') {
+      acMsg.className = 'verdict warn';
+      acMsg.textContent = 'Consistency বাধা: রাহাতের আছে ৳' + AC_INIT_A + ', তাই ৳' + acAmount + ' পাঠানো যাবে না (ব্যালেন্স ঋণাত্মক হতে পারবে না)।';
+    } else if (r.status === 'committed') {
+      acMsg.className = 'verdict ok';
+      acMsg.textContent = 'লেনদেন সফল (COMMIT)! দুই ধাপই শেষ হয়েছে এবং মোট টাকা ৳' + r.initialTotal + ' ঠিক আছে।';
+    } else if (r.status === 'rolled-back') {
+      acMsg.className = 'verdict ok';
+      acMsg.textContent = 'ক্র্যাশ হলেও রোলব্যাক ON থাকায় রাহাতের ৳' + acAmount + ' ফেরত এসেছে—অ্যাটমিকতা ও সামঞ্জস্যতা অক্ষুণ্ণ!';
+    } else {
+      acMsg.className = 'verdict no';
+      acMsg.textContent = 'রোলব্যাক OFF থাকায় রাহাতের ৳' + acAmount + ' কাটা গেছে কিন্তু মীম পায়নি! Atomicity ও Consistency দুটোই ভেঙেছে।';
+    }
+
+    readout($('#acOut'), [
+      ['রাহাত (A) শেষ ব্যালেন্স', '৳' + r.finalA + ' (শুরুতে ৳' + AC_INIT_A + ')'],
+      ['মীম (B) শেষ ব্যালেন্স', '৳' + r.finalB + ' (শুরুতে ৳' + AC_INIT_B + ')'],
+      ['মোট টাকা (A + B)', '৳' + r.finalTotal + ' (শুরুতে ৳' + r.initialTotal + ')'],
+      ['টাকা নিখোঁজ', r.moneyLost > 0 ? '৳' + r.moneyLost + ' (অসামঞ্জস্য!)' : '৳0 (সুরক্ষিত)'],
+      ['ACID অবস্থা', r.acidOk ? 'সুরক্ষিত ✓' : 'ভঙ্গ হয়েছে (' + r.violated.join(', ') + ')']
+    ]);
+
+    work($('#acWork'), r.steps.map(st => [st.label, '']));
+  }
+
+  const acLoop = loop(dt => {
+    acAccum += dt;
+    const nextStage = Math.min(3, Math.floor(acAccum / 0.65));
+    if (nextStage !== acStage) { acStage = nextStage; acDraw(); }
+    if (acAccum >= 2.0) { acStage = 3; acDraw(); acLoop.reset(); $('#acPlay').textContent = '▶ লেনদেন চালাও'; }
+  });
+  const acStop = () => { acLoop.reset(); acStage = 3; $('#acPlay').textContent = '▶ লেনদেন চালাও'; };
+
+  acAmt.addEventListener('input', () => { acStop(); acAmount = +acAmt.value; acDraw(); });
+  $('#acMode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { acStop(); acFail = b.dataset.fail === '1'; acDraw(); } });
+  $('#acRoll').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { acStop(); acRollback = b.dataset.rb === '1'; acDraw(); } });
+  $('#acPlay').addEventListener('click', () => {
+    if (acLoop.running) { acStop(); acDraw(); return; }
+    acLoop.reset(); acAccum = 0; acStage = 0; acDraw();
+    if (acLoop.start()) $('#acPlay').textContent = '❚❚ থামাও';
+    else { acStage = 3; acDraw(); }
+  });
+  $('#acReset').addEventListener('click', () => { acStop(); acAmount = 1500; acFail = true; acRollback = true; acStage = 3; acDraw(); });
+  acDraw();
+
+  /* ---------- 7. Caesar Shift lab (0 to 25) ---------- */
   const csSvg = $('#csSvg'), csText = $('#csText'), csK = $('#csK'), csMsg = $('#csMsg');
   let csMode = 'encrypt', csShift = 3;
 
@@ -1723,7 +2032,7 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
   $('#csKPre').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { csShift = +b.dataset.k; csDraw(); } });
   csDraw();
 
-  /* ---------- MCQ: 22 questions, balanced across ক/খ/গ/ঘ ---------- */
+  /* ---------- MCQ: 28 questions, exact 7/7/7/7 balance across ক/খ/গ/ঘ ---------- */
   const R = String.raw;
   const Q = [
     ['অসংগঠিত কাঁচা উপাত্ত প্রক্রিয়াকরণ করে অর্থবহ রূপে প্রকাশ করলে তাকে কী বলে?', ['ডেটা', 'ইনফরমেশন', 'ফিল্ড', 'এনটিটি'], 1, 'ডেটা প্রক্রিয়াকরণের পর যে অর্থবহ ফলাফল পাওয়া যায়, তা-ই ইনফরমেশন (তথ্য)। ডেটা হলো প্রক্রিয়াকরণের আগের কাঁচা উপাত্ত।'],
@@ -1747,7 +2056,13 @@ ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছো
     [R`1024টি সারির সাজানো ইনডেক্সে বাইনারি অনুসন্ধানে সবচেয়ে খারাপ ক্ষেত্রে সর্বোচ্চ কতবার তুলনা লাগবে?`, ['10 বার', '512 বার', '11 বার', '1024 বার'], 2, R`সূত্র হলো \(\lfloor \log_2 n \rfloor + 1 = \lfloor \log_2 1024 \rfloor + 1 = 10 + 1 = 11\) বার। অনেকেই +1 ভুলে 10 বার লিখে ভুল করে; 1024 বার লাগে রৈখিক অনুসন্ধানে।`],
     ['256টি সারির অসাজানো টেবিলে রৈখিক অনুসন্ধানে সবচেয়ে খারাপ ক্ষেত্রে কতবার তুলনা লাগে?', ['8 বার', '9 বার', '128 বার', '256 বার'], 3, 'অসাজানো টেবিলে কাঙ্ক্ষিত রেকর্ড শেষ সারিতে থাকলে বা টেবিলে না থাকলে প্রথম থেকে শেষ পর্যন্ত সব 256টি সারিই দেখতে হয়। 9 বার লাগে বাইনারি অনুসন্ধানে।'],
     ['ডেটাবেজে অতিরিক্ত ইনডেক্স তৈরি করার প্রধান অসুবিধা কী?', ['SELECT কুয়েরি ধীর হয়ে যায়', 'বাড়তি মেমোরি লাগে এবং INSERT/UPDATE/DELETE ধীর হয়', 'প্রাইমারি কি কাজ করে না', 'টেবিলের ডেটা মুছে যায়'], 1, 'প্রতিটি ইনডেক্স আলাদা জায়গা নেয় এবং ডেটা যোগ, পরিবর্তন বা মুছলে ইনডেক্সও আপডেট করতে হয় বলে লেখার কাজ কিছুটা ধীর হয়। তবে SELECT কুয়েরি বরং দ্রুত হয়।'],
-    ['A=0, B=1, …, Z=25 ধরে "DATA" শব্দটিকে সিজার সাইফারে k = 3 ঘর সরিয়ে এনক্রিপ্ট করলে কোনটি পাওয়া যাবে?', ['AXQX', 'ECUB', 'GDWD', 'HEXD'], 2, 'D(3)+3=G(6), A(0)+3=D(3), T(19)+3=W(22), A(0)+3=D(3) → "GDWD"। AXQX আসে ভুল করে +3 এর বদলে −3 বিয়োগ করলে (ডিক্রিপশন)।']
+    ['A=0, B=1, …, Z=25 ধরে "DATA" শব্দটিকে সিজার সাইফারে k = 3 ঘর সরিয়ে এনক্রিপ্ট করলে কোনটি পাওয়া যাবে?', ['AXQX', 'ECUB', 'GDWD', 'HEXD'], 2, 'D(3)+3=G(6), A(0)+3=D(3), T(19)+3=W(22), A(0)+3=D(3) → "GDWD"। AXQX আসে ভুল করে +3 এর বদলে −3 বিয়োগ করলে (ডিক্রিপশন)।'],
+    ['SQL-কে ডিক্লারেটিভ (declarative) ভাষা বলা হয় কেন?', ['এতে শুধু কী তথ্য চাই তা বলে দিতে হয়, কীভাবে খুঁজবে তা DBMS ঠিক করে', 'এতে প্রতিটি ধাপ ও লুপ প্রোগ্রামারকে হাতে লিখে দিতে হয়', 'এটি কেবল বাইনারি 0 ও 1 দিয়ে লেখা হয়', 'এতে কোনো শর্ত (WHERE) লেখা যায় না'], 0, 'ডিক্লারেটিভ ভাষায় কাঙ্ক্ষিত ফল কী তা বলে দেওয়া হয়; ধাপে ধাপে কীভাবে কাজ করবে তা বলা হয় প্রসিডিউরাল ভাষায় (যেমন সি বা পাইথনে)।'],
+    ['SELECT DISTINCT Group FROM Students; কুয়েরিটির কাজ কী?', ['সব শিক্ষার্থীর নাম বর্ণানুক্রমে সাজানো', 'Group কলামের পুনরাবৃত্তি বাদ দিয়ে শুধু অনন্য বিভাগগুলো দেখানো', 'Group কলামটি টেবিল থেকে মুছে ফেলা', 'যেসব সারিতে Group ফাঁকা (NULL) শুধু সেগুলো দেখানো'], 1, 'DISTINCT কীওয়ার্ড ডুপ্লিকেট মান বাদ দিয়ে প্রতিটি অনন্য মান একবার দেখায় (আমাদের ১২ সারির টেবিলে Science, Commerce ও Humanities—এই ৩টি সারি)।'],
+    ['Student ও Class দুটি টেবিলের সাধারণ ফিল্ড ClassID মিলিয়ে একসাথে তথ্য দেখার সঠিক SQL কোনটি?', ['SELECT * FROM Student ADD Class;', 'SELECT * FROM Student SORT Class;', 'SELECT Student.Name, Class.ClassName FROM Student INNER JOIN Class ON Student.ClassID = Class.ClassID;', 'SELECT * FROM Student DROP Class;'], 2, 'দুটি টেবিলের সাধারণ ফিল্ড মিলিয়ে একত্রে ডেটা আনতে INNER JOIN … ON (অথবা FROM Student, Class WHERE Student.ClassID = Class.ClassID) ব্যবহার করা হয়। ADD বা SORT বৈধ জয়েন নয়।'],
+    ['টাকা পাঠানোর সময় এক অ্যাকাউন্ট থেকে টাকা কাটার পর সার্ভার ক্র্যাশ করলে রোলব্যাক (ROLLBACK) করে আগের অবস্থায় ফেরানো ACID-এর কোন বৈশিষ্ট্য?', ['Atomicity (অ্যাটমিকতা)', 'Isolation (বিচ্ছিন্নতা)', 'Durability (স্থায়িত্ব)', 'Scalability (স্কেলেবিলিটি)'], 0, 'Atomicity মানে “সব নয়তো কিছুই নয়”—মাঝপথে ব্যর্থ হলে ROLLBACK করে পুরো লেনদেন বাতিল করে। Durability হলো COMMIT-এর পর স্থায়ী থাকা, আর Scalability ACID-এর অংশ নয়।'],
+    ['অ্যাসিমেট্রিক কি ক্রিপ্টোগ্রাফিতে প্রাপকের পাবলিক কি দিয়ে এনক্রিপ্ট করা তথ্য কোন চাবি দিয়ে ডিক্রিপ্ট করতে হয়?', ['যেকোনো পাবলিক কি দিয়ে', 'প্রেরকের পাবলিক কি দিয়ে', 'একই পাবলিক কি দিয়ে', 'প্রাপকের গোপন প্রাইভেট কি দিয়ে'], 3, 'অ্যাসিমেট্রিক এনক্রিপশনে পাবলিক কি দিয়ে এনক্রিপ্ট করা সাইফারটেক্সট কেবল সংশ্লিষ্ট প্রাপকের প্রাইভেট কি দিয়েই ডিক্রিপ্ট করা যায়। একই চাবিতে কাজ করে সিমেট্রিক এনক্রিপশন।'],
+    ['নিচের কোনটি বিগ ডেটার (Big Data) পাঁচটি V-এর অন্তর্ভুক্ত নয়?', ['Volume (পরিমাণ)', 'Velocity (গতি)', 'Veracity (বিশ্বাসযোগ্যতা)', 'Version (সংস্করণ)'], 3, 'বিগ ডেটার ৫টি V হলো Volume, Velocity, Variety, Veracity এবং Value। Version (সংস্করণ) এর অংশ নয়।']
   ];
   Scholar.mcq(Q);
 })();

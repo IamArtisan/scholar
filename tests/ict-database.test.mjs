@@ -108,13 +108,33 @@ test('runQuery: exhaustive lab combinations, NULL semantics, tie-sorting, empty 
   const sortSch = D.runQuery({ columns: ['Roll', 'Scholarship'], whereOp: 'ALL', orderBy: 'Scholarship', orderDir: 'ASC' });
   assert.deepEqual(sortSch.matchedRolls.slice(-3), [105, 109, 112]);
 
-  // 4. Invalid inputs return null (never execute or throw)
+  // 4. DISTINCT, BETWEEN, IN queries
+  const distGrp = D.runQuery({ columns: ['Group'], distinct: true, whereOp: 'ALL', orderBy: 'Group', orderDir: 'ASC' });
+  assertClean(distGrp, 'DISTINCT Group');
+  assert.equal(distGrp.matchedCount, 3);
+  assert.ok(distGrp.sql.startsWith('SELECT DISTINCT Group\n'));
+
+  const betGpa = D.runQuery({ columns: ['Roll', 'Name', 'GPA'], whereCol: 'GPA', whereOp: 'BETWEEN', whereVal: [4.75, 5.00], orderBy: 'Roll', orderDir: 'ASC' });
+  assertClean(betGpa, 'BETWEEN 4.75 AND 5.00');
+  assert.deepEqual(betGpa.matchedRolls, [101, 102, 104, 106, 108]);
+  assert.ok(betGpa.sql.includes('WHERE GPA BETWEEN 4.75 AND 5.00'));
+
+  const inGrp = D.runQuery({ columns: ['Roll', 'Group'], whereCol: 'Group', whereOp: 'IN', whereVal: ['Commerce', 'Humanities'], orderBy: 'Roll', orderDir: 'ASC' });
+  assertClean(inGrp, 'IN Commerce, Humanities');
+  assert.deepEqual(inGrp.matchedRolls, [103, 104, 107, 108, 109, 111, 112]);
+  assert.equal(inGrp.matchedCount, 7);
+  assert.ok(inGrp.sql.includes("WHERE Group IN ('Commerce', 'Humanities')"));
+
+  // 5. Invalid inputs return null (never execute or throw)
   for (const bad of [
     null,
     {},
     { columns: [] },
     { columns: ['Unknown'] },
     { columns: ['Roll'], whereCol: 'Group', whereOp: '>', whereVal: 'Science' },
+    { columns: ['Roll'], whereCol: 'Group', whereOp: 'BETWEEN', whereVal: ['A', 'Z'] },
+    { columns: ['Roll'], whereCol: 'GPA', whereOp: 'BETWEEN', whereVal: [5.00, 4.00] },
+    { columns: ['Roll'], whereCol: 'Group', whereOp: 'IN', whereVal: [] },
     { columns: ['Roll'], whereCol: 'GPA', whereOp: '=', whereVal: '' },
     { columns: ['Roll'], whereCol: 'GPA', whereOp: '=', whereVal: NaN },
     { columns: ['Roll'], whereCol: 'GPA', whereOp: 'LIKE', whereVal: '5' },
@@ -311,6 +331,73 @@ test('caesarShift: all shifts 0..25, round-trips, longest input, edge cases and 
   assert.equal(D.caesarShift('A'.repeat(61), 3, 'encrypt'), null);
 });
 
+test('joinStudentClass and simulateTransfer (ACID lab): full lab sweep, edge cases and invalid inputs', () => {
+  // INNER JOIN of Student and Class (C12A has no students so excluded)
+  const joined = D.joinStudentClass();
+  assert.equal(joined.length, 5);
+  joined.forEach((row, i) => assertClean(row, `joinStudentClass[${i}]`));
+  assert.ok(joined.every(r => r.ClassID === 'C11A' || r.ClassID === 'C11B'));
+  assert.equal(joined.some(r => r.ClassID === 'C12A'), false);
+
+  // Exhaustive sweep over all ACID lab controls: amount 500..6000 (step 500) × fail × rollback
+  for (let amt = 500; amt <= 6000; amt += 500) {
+    for (const fail of [false, true]) {
+      for (const rb of [false, true]) {
+        const res = D.simulateTransfer(5000, 2000, amt, fail, rb);
+        assertClean(res, `simulateTransfer(5000,2000,${amt},${fail},${rb})`);
+        assert.equal(res.initialTotal, 7000);
+        if (amt > 5000) {
+          assert.equal(res.status, 'rejected-consistency');
+          assert.equal(res.finalA, 5000);
+          assert.equal(res.finalB, 2000);
+          assert.equal(res.moneyLost, 0);
+          assert.equal(res.acidOk, true);
+        } else if (!fail) {
+          assert.equal(res.status, 'committed');
+          assert.equal(res.finalA, 5000 - amt);
+          assert.equal(res.finalB, 2000 + amt);
+          assert.equal(res.finalTotal, 7000);
+          assert.equal(res.moneyLost, 0);
+          assert.equal(res.acidOk, true);
+        } else if (rb) {
+          assert.equal(res.status, 'rolled-back');
+          assert.equal(res.finalA, 5000);
+          assert.equal(res.finalB, 2000);
+          assert.equal(res.finalTotal, 7000);
+          assert.equal(res.moneyLost, 0);
+          assert.equal(res.acidOk, true);
+        } else {
+          assert.equal(res.status, 'corrupted');
+          assert.equal(res.finalA, 5000 - amt);
+          assert.equal(res.finalB, 2000);
+          assert.equal(res.finalTotal, 7000 - amt);
+          assert.equal(res.moneyLost, amt);
+          assert.equal(res.acidOk, false);
+          assert.deepEqual(res.violated, ['Atomicity', 'Consistency']);
+        }
+      }
+    }
+  }
+
+  // Exact boundary: transferring entire balance (5000) succeeds
+  assert.equal(D.simulateTransfer(5000, 2000, 5000, false, true).finalA, 0);
+  assert.equal(D.simulateTransfer(5000, 2000, 5000, false, true).finalB, 7000);
+
+  // Invalid inputs return null
+  for (const args of [
+    [-1, 2000, 500, false, true],
+    [5000, -1, 500, false, true],
+    [5000, 2000, 0, false, true],
+    [5000, 2000, -500, false, true],
+    [NaN, 2000, 500, false, true],
+    [5000, Infinity, 500, false, true],
+    [5000, 2000, 500, 'yes', true],
+    [5000, 2000, 500, false, 1]
+  ]) {
+    assert.equal(D.simulateTransfer(...args), null);
+  }
+});
+
 test('recordStorage: normal, zero boundary and invalid inputs', () => {
   const r = D.recordStorage([4, 30, 10, 4], 500);
   assertClean(r, 'recordStorage ex1');
@@ -355,15 +442,34 @@ test('every worked example, creative question and numeric MCQ printed on the pag
   assert.equal(D.runQuery({ columns: ['Roll'], whereCol: 'GPA', whereOp: '>', whereVal: 5.00, orderBy: 'Roll', orderDir: 'ASC' }).matchedCount, 0);
   printed('103, 107, 111', '105, 109, 112');
 
-  // Ex 10 & CQ 3: 1024 rows -> linear 1024, binary 11, ratio 93.09, saved 1013
-  const ex10 = D.compareSearches(1024, 0);
-  assert.equal(ex10.linear.comparisons, 1024);
-  assert.equal(ex10.binary.comparisons, 11);
-  assert.equal(ex10.savedComparisons, 1013);
-  assert.equal(ex10.speedup.toFixed(2), '93.09');
+  // Ex 10: DISTINCT Group (3), BETWEEN 4.75..5.00 (5), IN Commerce/Humanities (7), INNER JOIN (5)
+  assert.equal(D.runQuery({ columns: ['Group'], distinct: true, whereOp: 'ALL', orderBy: 'Group', orderDir: 'ASC' }).matchedCount, 3);
+  assert.equal(D.runQuery({ columns: ['Roll'], whereCol: 'GPA', whereOp: 'BETWEEN', whereVal: [4.75, 5.00], orderBy: 'Roll', orderDir: 'ASC' }).matchedCount, 5);
+  assert.equal(D.runQuery({ columns: ['Roll'], whereCol: 'Group', whereOp: 'IN', whereVal: ['Commerce', 'Humanities'], orderBy: 'Roll', orderDir: 'ASC' }).matchedCount, 7);
+  assert.equal(D.joinStudentClass().length, 5);
+  printed('GPA BETWEEN 4.75 AND 5.00', 'INNER JOIN', 'C12A');
+
+  // Ex 11 & CQ 3: 1024 rows -> linear 1024, binary 11, ratio 93.09, saved 1013
+  const ex11 = D.compareSearches(1024, 0);
+  assert.equal(ex11.linear.comparisons, 1024);
+  assert.equal(ex11.binary.comparisons, 11);
+  assert.equal(ex11.savedComparisons, 1013);
+  assert.equal(ex11.speedup.toFixed(2), '93.09');
   printed('1024', '11', '93.09', '1013');
 
-  // Ex 11: DATA +3 -> GDWD, XYZ +3 -> ABC
+  // Ex 12: ACID transfer 5000/2000, amount 1500 crash (ON: 5000/2000 total 7000; OFF: 3500/2000 total 5500, 1500 lost) & 5500 rejected
+  const ex12On = D.simulateTransfer(5000, 2000, 1500, true, true);
+  assert.equal(ex12On.finalA, 5000);
+  assert.equal(ex12On.finalTotal, 7000);
+  const ex12Off = D.simulateTransfer(5000, 2000, 1500, true, false);
+  assert.equal(ex12Off.finalA, 3500);
+  assert.equal(ex12Off.finalTotal, 5500);
+  assert.equal(ex12Off.moneyLost, 1500);
+  const ex12Cons = D.simulateTransfer(5000, 2000, 5500, false, true);
+  assert.equal(ex12Cons.status, 'rejected-consistency');
+  printed('A=5000, B=2000', 'A=3500, B=2000', '৳1500 নিখোঁজ', 'Consistency');
+
+  // Ex 13: DATA +3 -> GDWD, XYZ +3 -> ABC
   assert.equal(D.caesarShift('DATA', 3, 'encrypt').output, 'GDWD');
   assert.equal(D.caesarShift('XYZ', 3, 'encrypt').output, 'ABC');
   printed('GDWD', 'ABC');
