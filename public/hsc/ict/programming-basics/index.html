@@ -192,6 +192,7 @@
   <li><b>(ক) কম্পাইলার:</b> লাইন ১ থেকে ২০ পর্যন্ত পুরো কোড পরীক্ষা করে লাইন ৪ এবং লাইন ১২—দুটি ভুলই একসাথে তালিকা আকারে দেখাবে। কোনো লাইনই তখন রান হবে না এবং অবজেক্ট ফাইল তৈরি হবে না।</li>
   <li><b>(খ) ইন্টারপ্রেটার:</b> লাইন ১, ২ ও ৩ ঠিক থাকলে সেগুলো সাথে সাথে চালিয়ে আউটপুট দেবে। লাইন ৪-এ পৌঁছে ভুল পেয়েই থেমে যাবে—লাইন ১২-এর ভুল তখনো দেখাবে না যতক্ষণ না লাইন ৪ ঠিক করে আবার চালানো হয়।</li>
 </ol></div>
+<div class="row idea"><b>বাড়তি জানা</b><div>এটি ইন্টারপ্রেটারের সাধারণ নিয়ম, পরীক্ষায় এটিই লিখবে। তবে আসল পাইথন ৩ চালানোর আগে পুরো ফাইলের ব্যাকরণ একবার দেখে নেয়। তাই সিনট্যাক্স ভুল থাকলে সে শুধু প্রথম ভুলটি দেখিয়ে থামে, ১–৩ নম্বর লাইনও চলে না। চলার সময়ের ভুল হলে (যেমন ৪ নম্বর লাইনে <span class="mono">10 / 0</span>) ১–৩ চলে, তারপর ৪-এ থামে।</div></div>
 <span class="ans">কম্পাইলার: ৪ ও ১২ নম্বর দুটি ভুল একসাথে দেখায়; ইন্টারপ্রেটার: ১–৩ চালিয়ে ৪ নম্বরেই থেমে যায়</span></div></details>
 </section>
 
@@ -222,10 +223,10 @@
 <h3>কম্পিউটেশনাল থিংকিং (Computational Thinking)</h3>
 <p>কোড লেখার আগেই সমস্যাটিকে এমনভাবে গুছিয়ে ভাবার কৌশলকে <b>কম্পিউটেশনাল থিংকিং</b> বলে, যেন কম্পিউটার দিয়ে তা সমাধান করা যায়। ধরো তুমি কলেজের বার্ষিক ক্রীড়া প্রতিযোগিতা আয়োজন করছ—চারটি ধাপে কাজটি সহজ হয়ে যাবে:</p>
 <ol class="method">
-  <li><b>সমস্যা ভাঙা (Decomposition):</b> পুরো অনুষ্ঠানকে নিবন্ধন, ইভেন্ট তালিকা, সময়সূচি ও পুরস্কার বিতরণ—এসব ছোট ভাগে ভেঙে ফেলা।</li>
-  <li><b>প্যাটার্ন বা মিল খোঁজা (Pattern Recognition):</b> দৌড়, লং জাম্প বা উচ্চ লাফ—সব ইভেন্টেই প্রথম, দ্বিতীয় ও তৃতীয় স্থান নির্ণয়ের একই ধরন খুঁজে বের করা।</li>
-  <li><b>বিমূর্তকরণ (Abstraction):</b> অপ্রয়োজনীয় খুঁটিনাটি (যেমন কে কোন রঙের জুতা পরেছে) বাদ দিয়ে শুধু দরকারি তথ্য (রোল, ইভেন্ট, সময়) রাখা।</li>
-  <li><b>অ্যালগরিদম ডিজাইন (Algorithm Design):</b> এবার ধাপে ধাপে স্পষ্ট নির্দেশিকা লেখা, যা অনুসরণ করলে যেকোনো স্বেচ্ছাসেবক বা কম্পিউটার সঠিক ফলাফল বের করতে পারবে।</li>
+  <li><span><b>সমস্যা ভাঙা (Decomposition):</b> পুরো অনুষ্ঠানকে নিবন্ধন, ইভেন্ট তালিকা, সময়সূচি ও পুরস্কার বিতরণ—এসব ছোট ভাগে ভেঙে ফেলা।</span></li>
+  <li><span><b>প্যাটার্ন বা মিল খোঁজা (Pattern Recognition):</b> দৌড়, লং জাম্প বা উচ্চ লাফ—সব ইভেন্টেই প্রথম, দ্বিতীয় ও তৃতীয় স্থান নির্ণয়ের একই ধরন খুঁজে বের করা।</span></li>
+  <li><span><b>বিমূর্তকরণ (Abstraction):</b> অপ্রয়োজনীয় খুঁটিনাটি (যেমন কে কোন রঙের জুতা পরেছে) বাদ দিয়ে শুধু দরকারি তথ্য (রোল, ইভেন্ট, সময়) রাখা।</span></li>
+  <li><span><b>অ্যালগরিদম ডিজাইন (Algorithm Design):</b> এবার ধাপে ধাপে স্পষ্ট নির্দেশিকা লেখা, যা অনুসরণ করলে যেকোনো স্বেচ্ছাসেবক বা কম্পিউটার সঠিক ফলাফল বের করতে পারবে।</span></li>
 </ol>
 
 <h3>সমস্যা বিশ্লেষণ ও IPO মডেল</h3>
@@ -1154,7 +1155,7 @@ HSC ICT 2026</pre></div>
     run.steps.slice(0, fcStepIdx + 1).forEach((st, i) => {
       const tr = document.createElement('tr');
       if (i === fcStepIdx) tr.className = 'cur';
-      const cells = [String(st.step), ...run.varCols.map(k => String(st.vars[k])), st.cond, st.output || '—'];
+      const cells = [String(st.step), ...run.varCols.map(k => String(st.vars[k])), st.cond, st.nodeId === 'end' ? '—' : st.output || '—'];
       cells.forEach(c => {
         const td = document.createElement('td'); td.textContent = c; tr.appendChild(td);
       });
@@ -1304,7 +1305,7 @@ HSC ICT 2026</pre></div>
       const txtCol = chk.valid ? (chk.warning ? '--ink' : '--good') : '--bad';
       el('rect', { x: 24, y: 22, width: 372, height: 84, rx: 18, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ');stroke-width:2.4' }, tbSvg);
       el('text', { x: 210, y: 56, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 20px var(--mono);fill:var(--ink)', text: name ? name + ' = 10' : '(খালি নাম)' }, tbSvg);
-      el('text', { x: 210, y: 86, 'text-anchor': 'middle', style: 'font:700 14px var(--body);fill:var(' + txtCol + ')', text: chk.valid ? (chk.warning ? 'বৈধ, তবে বিল্ট-ইন নাম — এড়িয়ে চলো!' : '✓ বৈধ চলকের নাম') : '✗ অবৈধ নাম (SyntaxError)' }, tbSvg);
+      el('text', { x: 210, y: 86, 'text-anchor': 'middle', style: 'font:700 14px var(--body);fill:var(' + txtCol + ')', text: chk.valid ? (chk.warning ? 'বৈধ, তবে বিল্ট-ইন নাম — এড়িয়ে চলো!' : '✓ বৈধ চলকের নাম') : chk.reason === 'non-english' ? '✗ বইয়ের নিয়মে চলে না' : '✗ অবৈধ নাম (SyntaxError)' }, tbSvg);
 
       // Draw 5 rule checks in SVG
       chk.rules.forEach((r, i) => {
@@ -1327,7 +1328,7 @@ HSC ICT 2026</pre></div>
 
       readout($('#tbOut'), [
         ['পরীক্ষিত নাম', esc(name || '(খালি)')],
-        ['ফলাফল', chk.valid ? (chk.warning ? 'বৈধ (সতর্কতা)' : 'বৈধ চলক') : 'অবৈধ (SyntaxError)']
+        ['ফলাফল', chk.valid ? (chk.warning ? 'বৈধ (সতর্কতা)' : 'বৈধ চলক') : chk.reason === 'non-english' ? 'বইয়ের নিয়মে অবৈধ' : 'অবৈধ (SyntaxError)']
       ]);
       work($('#tbWork'), [
         ['পাইথন নামকরণ যাচাই', esc(chk.message)],

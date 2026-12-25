@@ -212,11 +212,14 @@ test('type casting and concat-vs-add match Python 3 rules', () => {
   assert.equal(P.castInput('3.5', 'int').error, 'ValueError');
   assert.equal(P.castInput('abc', 'int').error, 'ValueError');
   assert.equal(P.castInput('', 'int').error, 'ValueError');
-  // Longest accepted input (24 digits / 40 chars) does not produce NaN or Infinity
-  const longDigits = '9'.repeat(24);
-  const longInt = P.castInput(longDigits, 'int');
-  assert.equal(longInt.ok, false);
-  assert.equal(longInt.error, 'RangeError');
+  // Whole numbers of any length stay exact, as in Python
+  assert.equal(P.castInput('9'.repeat(24), 'int').display, '9'.repeat(24));
+  assert.equal(P.compareConcatVsAdd('9'.repeat(24), '1').numeric.display, '1' + '0'.repeat(24));
+  // Python also reads Bengali digits and an underscore between digits
+  assert.equal(P.castInput('৫', 'int').value, 5);
+  assert.equal(P.castInput('-১২.৫', 'float').display, '-12.5');
+  assert.equal(P.castInput('1_000', 'int').value, 1000);
+  for (const bad of ['_1', '1_', '1__0', '+-5', '5 5']) assert.equal(P.castInput(bad, 'int').error, 'ValueError');
   assert.equal(P.castInput('a'.repeat(40), 'str').ok, true);
   assert.equal(P.castInput('a'.repeat(41), 'str'), null);
 
@@ -226,7 +229,18 @@ test('type casting and concat-vs-add match Python 3 rules', () => {
   assert.equal(P.castInput('-0.75', 'float').value, -0.75);
   assert.equal(P.castInput('abc', 'float').error, 'ValueError');
   assert.equal(P.castInput('', 'float').error, 'ValueError');
-  assert.equal(P.castInput('1e400', 'float').error, 'RangeError');
+  // Expected texts are real Python 3.13 output of repr(float(...))
+  for (const [raw, shown] of [
+    ['1e400', 'inf'], ['-inf', '-inf'], ['nan', 'nan'], ['0.00001', '1e-05'], ['0.0001', '0.0001'], ['1e16', '1e+16'],
+    ['1e15', '1000000000000000.0'], ['123456789012345678', '1.2345678901234568e+17'], ['2.3333333333333335', '2.3333333333333335'], ['-0', '-0.0']
+  ]) {
+    const r = P.castInput(raw, 'float');
+    assert.equal(r.ok, true);
+    assert.equal(r.display, shown);
+    assert.ok(r.value === null || Number.isFinite(r.value));
+  }
+  assert.equal(P.compareConcatVsAdd('0.1', '0.2').numeric.display, '0.30000000000000004');
+  assert.equal(P.evalExpression('true_div', 7, 3).result.display, '2.3333333333333335');
 
   // bool
   assert.equal(P.castInput('', 'bool').value, false);
@@ -255,6 +269,8 @@ test('type casting and concat-vs-add match Python 3 rules', () => {
 });
 
 test('identifier checker validates all 35 Python 3 keywords and naming rules', () => {
+  assert.equal(P.checkIdentifier('নাম').reason, 'non-english');
+  assert.equal(P.checkIdentifier('total@').reason, 'bad-char');
   assert.equal(P.PYTHON_KEYWORDS.length, 35);
   for (const kw of P.PYTHON_KEYWORDS) {
     const r = P.checkIdentifier(kw);

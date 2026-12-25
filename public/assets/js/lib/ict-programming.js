@@ -169,17 +169,24 @@
     return cleanZero(a - q * b);
   }
 
+  // Same text as Python's repr(float): shortest digits that round-trip, exponent form below 1e-04 and from 1e+16
+  function pyFloatRepr(x) {
+    if (Number.isNaN(x)) return 'nan';
+    if (x === Infinity) return 'inf';
+    if (x === -Infinity) return '-inf';
+    if (Object.is(x, -0)) return '-0.0';
+    if (x === 0) return '0.0';
+    const [mant, e] = x.toExponential().split('e');
+    const exp = Number(e);
+    if (exp < -4 || exp >= 16) return mant + 'e' + (exp < 0 ? '-' : '+') + String(Math.abs(exp)).padStart(2, '0');
+    return Number.isInteger(x) ? x.toFixed(1) : String(x);
+  }
+
   function pyFormat(val, type) {
     if (type === 'bool') return val ? 'True' : 'False';
     if (type === 'int') return String(cleanZero(val));
     if (type === 'float') {
-      if (!Number.isFinite(val)) return null;
-      if (Object.is(val, -0)) return '-0.0';
-      if (val === 0) return '0.0';
-      if (Number.isInteger(val)) return val.toFixed(1);
-      // Match Python's clean float representation without floating noise
-      const rounded = Number(val.toPrecision(12));
-      return Number.isInteger(rounded) ? rounded.toFixed(1) : String(rounded);
+      return Number.isFinite(val) ? pyFloatRepr(val) : null;
     }
     if (type === 'str') return '"' + String(val) + '"';
     return null;
@@ -261,7 +268,7 @@
       const init = `${A} % ${B}`;
       if (b === 0) {
         steps.push({ op: '%', precedence: 'মডুলাস', before: init, subExpr: init, value: null, type: 'error', display: 'ZeroDivisionError', after: 'ZeroDivisionError', note: 'শূন্য (0) দিয়ে ভাগশেষ বের করা যায় না; পাইথন ZeroDivisionError দেখায়।' });
-        return { id: exprId, code: meta.code, substituted: init, error: 'ZeroDivisionError', errorDetail: 'ZeroDivisionError: integer division or modulo by zero', result: null, steps };
+        return { id: exprId, code: meta.code, substituted: init, error: 'ZeroDivisionError', errorDetail: 'ZeroDivisionError: integer modulo by zero', result: null, steps };
       }
       const q = pyFloorDiv(a, b);
       const r = pyMod(a, b);
@@ -470,6 +477,27 @@
   /* ---------- 4. Type boxes: input() casting & identifier checker ---------- */
   const CAST_TARGETS = ['str', 'int', 'float', 'bool'];
 
+  // int() and float() in Python 3 also accept Bengali digits and an underscore between two digits
+  const normalizeDigits = s => s.trim()
+    .replace(/[০-৯]/g, d => String(d.charCodeAt(0) - 0x09E6))
+    .replace(/([0-9])_(?=[0-9])/g, '$1');
+
+  // Whole numbers of any length stay exact, as in Python
+  function parsePyInt(raw) {
+    const t = normalizeDigits(raw);
+    return /^[+-]?[0-9]+$/.test(t) ? BigInt(t.replace(/^\+/, '')) : null;
+  }
+
+  function parsePyFloat(raw) {
+    const t = normalizeDigits(raw);
+    if (/^[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$/.test(t)) return Number(t);
+    if (/^[+-]?(?:inf|infinity)$/i.test(t)) return t[0] === '-' ? -Infinity : Infinity;
+    if (/^[+-]?nan$/i.test(t)) return NaN;
+    return null;
+  }
+
+  const plainNumber = big => (Number.isSafeInteger(Number(big)) ? Number(big) : big);
+
   function castInput(raw, target) {
     if (typeof raw !== 'string' || raw.length > 40) return null;
     if (!CAST_TARGETS.includes(target)) return null;
@@ -511,22 +539,15 @@
           note: 'খালি লেখা থেকে পূর্ণসংখ্যা বানানো যায় না, তাই int() দিলে ValueError দেখায়।'
         };
       }
-      if (/^[+-]?[0-9]+$/.test(trimmed)) {
-        const num = Number(trimmed);
-        if (!Number.isSafeInteger(num)) {
-          return {
-            ok: false, raw, target: 'int', value: null, type: 'error', display: 'Overflow',
-            error: 'RangeError',
-            note: 'সংখ্যাটি এই ল্যাবের নিরাপদ পূর্ণসংখ্যার সীমার বাইরে (ছোট সংখ্যা দিয়ে চেষ্টা করো)।'
-          };
-        }
-        const v = cleanZero(num);
+      const big = parsePyInt(raw);
+      if (big !== null) {
+        const text = String(big);
         return {
-          ok: true, raw, target: 'int', value: v, type: 'int', display: String(v), error: null,
-          note: `"${raw}" বৈধ পূর্ণসংখ্যার লেখা, তাই int() একে পূর্ণসংখ্যা ${v}-এ রূপান্তর করেছে।`
+          ok: true, raw, target: 'int', value: plainNumber(big), type: 'int', display: text, error: null,
+          note: `"${raw}" বৈধ পূর্ণসংখ্যার লেখা, তাই int() একে পূর্ণসংখ্যা ${text}-এ রূপান্তর করেছে।`
         };
       }
-      if (/^[+-]?(?:[0-9]+\.[0-9]*|\.[0-9]+)$/.test(trimmed)) {
+      if (/^[+-]?(?:[0-9]+\.[0-9]*|\.[0-9]+)$/.test(normalizeDigits(raw))) {
         return {
           ok: false, raw, target: 'int', value: null, type: 'error', display: 'ValueError',
           error: 'ValueError',
@@ -548,19 +569,15 @@
           note: 'খালি লেখা থেকে দশমিক সংখ্যা বানানো যায় না → ValueError।'
         };
       }
-      if (/^[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$/.test(trimmed)) {
-        const num = Number(trimmed);
-        if (!Number.isFinite(num)) {
-          return {
-            ok: false, raw, target: 'float', value: null, type: 'error', display: 'Overflow',
-            error: 'RangeError',
-            note: 'সংখ্যাটি খুব বড় হওয়ায় সসীম float হিসেবে দেখানো যাচ্ছে না।'
-          };
-        }
-        const disp = pyFormat(num, 'float');
+      const num = parsePyFloat(raw);
+      if (num !== null) {
+        const disp = pyFloatRepr(num);
+        const finite = Number.isFinite(num);
         return {
-          ok: true, raw, target: 'float', value: num, type: 'float', display: disp, error: null,
-          note: `"${raw}" বৈধ সংখ্যা, তাই float() একে দশমিক মান ${disp}-এ রূপান্তর করেছে।`
+          ok: true, raw, target: 'float', value: finite ? num : null, type: 'float', display: disp, error: null,
+          note: finite
+            ? `"${raw}" বৈধ সংখ্যা, তাই float() একে দশমিক মান ${disp}-এ রূপান্তর করেছে।`
+            : `float("${raw}") কোনো ত্রুটি দেয় না, পাইথন একে বিশেষ float মান ${disp} হিসেবে রাখে।`
         };
       }
       return {
@@ -576,22 +593,20 @@
   function compareConcatVsAdd(rawA, rawB) {
     if (typeof rawA !== 'string' || typeof rawB !== 'string' || rawA.length > 40 || rawB.length > 40) return null;
     const concatVal = rawA + rawB;
-    const aInt = castInput(rawA, 'int');
-    const bInt = castInput(rawB, 'int');
-    if (aInt && aInt.ok && bInt && bInt.ok) {
-      const sum = cleanZero(aInt.value + bInt.value);
+    const aInt = parsePyInt(rawA), bInt = parsePyInt(rawB);
+    if (aInt !== null && bInt !== null) {
+      const sum = aInt + bInt;
       return {
         concat: { expr: `"${rawA}" + "${rawB}"`, display: `"${concatVal}"`, type: 'str' },
-        numeric: { ok: true, mode: 'int', expr: `int("${rawA}") + int("${rawB}")`, value: sum, display: String(sum), type: 'int' }
+        numeric: { ok: true, mode: 'int', expr: `int("${rawA}") + int("${rawB}")`, value: plainNumber(sum), display: String(sum), type: 'int' }
       };
     }
-    const aFlt = castInput(rawA, 'float');
-    const bFlt = castInput(rawB, 'float');
-    if (aFlt && aFlt.ok && bFlt && bFlt.ok) {
-      const sum = Number((aFlt.value + bFlt.value).toPrecision(12));
+    const aFlt = parsePyFloat(rawA), bFlt = parsePyFloat(rawB);
+    if (aFlt !== null && bFlt !== null) {
+      const sum = aFlt + bFlt;
       return {
         concat: { expr: `"${rawA}" + "${rawB}"`, display: `"${concatVal}"`, type: 'str' },
-        numeric: { ok: true, mode: 'float', expr: `float("${rawA}") + float("${rawB}")`, value: sum, display: pyFormat(sum, 'float'), type: 'float' }
+        numeric: { ok: true, mode: 'float', expr: `float("${rawA}") + float("${rawB}")`, value: Number.isFinite(sum) ? sum : null, display: pyFloatRepr(sum), type: 'float' }
       };
     }
     return {
@@ -636,6 +651,9 @@
     }
     if (startsDigit) {
       return { valid: false, reason: 'starts-digit', warning: null, name, rules, message: `"${name}" অঙ্ক (${name[0]}) দিয়ে শুরু হয়েছে! চলকের নাম কখনো অঙ্ক দিয়ে শুরু হতে পারে না → SyntaxError।` };
+    }
+    if (!asciiOk && /^[\p{L}_][\p{L}\p{M}\p{Nd}_]*$/u.test(name)) {
+      return { valid: false, reason: 'non-english', warning: null, name, rules, message: `"${name}"-এ ইংরেজি ছাড়া অন্য ভাষার অক্ষর আছে। বইয়ের নিয়মে এটি চলে না, তাই পরীক্ষায় ও নিজের কোডে শুধু ইংরেজি অক্ষর ব্যবহার করো। (বাড়তি জানা: পাইথন ৩ নিজে এমন নামও মেনে নেয়।)` };
     }
     if (!asciiOk) {
       const bad = (name.match(/[^A-Za-z0-9_]/) || [''])[0];
