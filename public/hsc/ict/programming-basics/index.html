@@ -1,0 +1,1451 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>প্রোগ্রামিংয়ের ধারণা ও পাইথনের শুরু · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC | Scholar</title>
+<meta name="description" content="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি অধ্যায় ৫ (অংশ ১): প্রোগ্রামিং ভাষার পাঁচ প্রজন্ম, অ্যাসেম্বলার-কম্পাইলার-ইন্টারপ্রেটার, প্রোগ্রাম ডিজাইন মডেল, কম্পিউটেশনাল থিংকিং, IPO, অ্যালগরিদম, ফ্লোচার্ট, ড্রাই রান, পাইথন ৩ চলক, ডেটা টাইপ, input(), টাইপ কাস্টিং ও অপারেটর। চারটি ইন্টারঅ্যাকটিভ ল্যাব, ১০টি উদাহরণ, ৪টি সৃজনশীল প্রশ্ন ও ২২টি MCQ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/ict/programming-basics/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="প্রোগ্রামিংয়ের ধারণা ও পাইথনের শুরু · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/ict/programming-basics/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+.stage svg{touch-action:auto}
+.mono,code,pre,.py-panel,.py-code,.work .calc,.readout dd,.txt-in,.code-txt,.expr-grid button.b,.trace-t td{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.work ol{grid-template-columns:minmax(0,1fr)}
+.work .calc{white-space:normal;overflow-wrap:anywhere}
+.btns button.b{min-height:44px;padding:6px 14px}
+.inp-row{display:grid;gap:4px}
+.inp-row label{font-weight:600;font-size:15px}
+.txt-in{width:100%;min-width:0;font-family:var(--mono);font-size:17px;padding:10px 14px;border:2px solid var(--grid-strong);border-radius:14px;background:var(--paper);color:var(--ink)}
+.txt-in:focus{outline:none;border-color:var(--a)}
+.verdict{font-weight:600;border-radius:14px;padding:10px 14px;margin:0;font-size:15px;line-height:1.55}
+.verdict.ok{background:var(--good-bg);color:var(--good)}
+.verdict.no{background:var(--bad-bg);color:var(--bad)}
+.verdict.warn{background:var(--butter);color:var(--ink)}
+.extra-tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--lilac);color:var(--c);margin-left:6px;vertical-align:2px}
+.py-block{background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:12px 16px;margin:12px 0;overflow-x:auto}
+.py-block pre{margin:0;font-family:var(--mono);font-size:14.5px;line-height:1.65;color:var(--ink)}
+.py-panel{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:8px 10px;font-family:var(--mono);font-size:13.5px;line-height:1.6;overflow-x:auto}
+.py-line{display:flex;gap:8px;padding:2px 6px;border-radius:8px;white-space:pre}
+.py-line .ln{color:var(--muted);min-width:18px;text-align:right;user-select:none}
+.py-line.active{background:var(--sky);color:var(--ink);font-weight:600}
+.tea-list{display:grid;gap:6px}
+.tea-item{display:flex;align-items:center;gap:8px;background:var(--paper);border:2px solid var(--rule);border-radius:14px;padding:6px 10px;font-size:14.5px}
+.tea-item.is-cur{border-color:var(--a);background:var(--sky)}
+.tea-item.is-ok{border-color:var(--good);background:var(--good-bg)}
+.tea-item.is-fail{border-color:var(--bad);background:var(--bad-bg)}
+.tea-item .tnum{font-family:var(--mono);font-weight:700;min-width:22px;color:var(--muted)}
+.tea-item .tlbl{flex:1;min-width:0;font-weight:500}
+.tea-item .tbtns{display:flex;gap:4px;flex:none}
+.tea-item .tbtns button{min-width:38px;min-height:38px;border:1px solid var(--grid-strong);background:var(--sheet);color:var(--ink);border-radius:10px;font:600 15px var(--body);cursor:pointer;padding:0 6px}
+.tea-item .tbtns button:hover:not(:disabled){border-color:var(--ink)}
+.tea-item .tbtns button:disabled{opacity:.35;cursor:not-allowed}
+.type-badge{display:inline-block;font-family:var(--mono);font-size:12.5px;font-weight:700;padding:1px 8px;border-radius:999px;vertical-align:1px}
+.t-int{background:var(--sky);color:var(--ink)}
+.t-float{background:var(--mint);color:var(--ink)}
+.t-str{background:var(--butter);color:var(--ink)}
+.t-bool{background:var(--lilac);color:var(--ink)}
+.t-err{background:var(--bad-bg);color:var(--bad)}
+.trace-wrap{margin:10px 14px 14px;background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:10px 12px;overflow-x:auto}
+.trace-wrap h6{margin:0 0 6px;font-family:var(--display);font-size:16px;font-weight:700}
+.trace-t{width:100%;border-collapse:collapse;font-size:13.5px}
+.trace-t th,.trace-t td{border-bottom:1px solid var(--rule);padding:5px 8px;text-align:left;font-family:var(--mono)}
+.trace-t th{color:var(--muted);font-family:var(--body);font-weight:600}
+.trace-t tr.cur td{background:var(--sky);color:var(--ink);font-weight:600}
+.sym-svg{width:76px;height:36px;display:block}
+.expr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:6px}
+.expr-grid button.b{font-family:var(--mono);font-size:13px;padding:6px 10px;min-height:42px;text-align:center}
+.rule-pills{display:flex;flex-wrap:wrap;gap:6px}
+.rule-pill{font-size:13.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--bad-bg);color:var(--bad)}
+.rule-pill.ok{background:var(--good-bg);color:var(--good)}
+.assign-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+@media (max-width:520px){.assign-box{grid-template-columns:minmax(0,1fr)}}
+.assign-card{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:10px 12px;font-size:14.5px}
+.assign-card .mono{font-weight:700;color:var(--a)}
+</style>
+</head>
+<body data-chapter="hsc/ict/programming-basics" data-chapter-title="প্রোগ্রামিংয়ের ধারণা ও পাইথনের শুরু" data-chapter-sub="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৫">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/ict/">তথ্য ও যোগাযোগ প্রযুক্তি</a><span class="sep">/</span><b aria-current="page">৫. প্রোগ্রামিংয়ের ধারণা ও পাইথনের শুরু</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৫ (অংশ ১ · পাইথন ৩)</div>
+  <h1>প্রোগ্রামিংয়ের ধারণা ও পাইথনের শুরু<span class="en">Programming Concepts and Python Basics</span></h1>
+  <p class="lead">কম্পিউটার নিজে থেকে কিছুই অনুমান করতে পারে না—তুমি ঠিক যে ক্রমে নির্দেশ দেবে, সে হুবহু তাই করবে। নিচের চা বানানোর রোবটের যেকোনো দুটি ধাপ অদলবদল করে <b>▶ চালাও</b> চাপো আর দেখো, নির্দেশের ক্রম একটু এলোমেলো হলে কী ঘটে!</p>
+
+  <div class="lab" id="tea">
+    <div class="lab-head"><b>চা বানানোর রোবট</b><span class="tag">ধাপের ক্রম বদলে দেখো অ্যালগরিদম কেন সুনির্দিষ্ট হতে হয়</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="teaSvg" viewBox="0 0 420 272" role="img" aria-label="চা বানানোর রোবট, কেটলি, চুলা ও কাপের ধাপে ধাপে অ্যানিমেশন"></svg></div>
+      <div class="controls">
+        <div class="btns" id="teaPre">
+          <button class="b on" type="button" data-p="correct">সঠিক ক্রম</button>
+          <button class="b" type="button" data-p="coldPour">না ফুটিয়েই ঢালো</button>
+          <button class="b" type="button" data-p="dryBoil">পানি ছাড়াই চুলা</button>
+          <button class="b" type="button" data-p="dryServe">আগেই পরিবেশন</button>
+        </div>
+        <div class="tea-list" id="teaList" aria-label="চা বানানোর ধাপগুলোর ক্রম"></div>
+        <div class="btns">
+          <button class="b on" type="button" id="teaRun">▶ চালাও</button>
+          <button class="b" type="button" id="teaStep">এক ধাপ এগোও</button>
+          <button class="b" type="button" id="teaReset">শুরুতে ফেরো</button>
+        </div>
+        <p class="verdict" id="teaMsg" aria-live="polite"></p>
+        <dl class="readout" id="teaOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>রোবট প্রতিটি ধাপে যা করল</h6>
+      <ol id="teaWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="languages" data-title="প্রোগ্রাম ও ভাষার ৫ প্রজন্ম" data-n="৫.১">
+<div class="sec-head"><span class="num">৫.১</span><h2>প্রোগ্রাম ও প্রোগ্রামিং ভাষার পাঁচ প্রজন্ম<span class="en">Program and Five Generations of Programming Languages</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কোনো নির্দিষ্ট সমস্যা সমাধানের জন্য কম্পিউটারকে যে ধারাবাহিক নির্দেশনা (instructions) দেওয়া হয়, তার সমষ্টিকে <b>প্রোগ্রাম (program)</b> বলে। যেমন, তুমি যখন বিকাশে টাকা পাঠাও বা অনলাইনে ট্রেনের টিকিট কাটো, তখন পেছনে একটি প্রোগ্রাম ব্যালেন্স যাচাই করে, আসন ফাঁকা আছে কি না দেখে এবং রসিদ তৈরি করে।</p>
+<p>মানুষ যেমন বাংলা বা ইংরেজিতে কথা বলে, তেমনি কম্পিউটারকে নির্দেশ দেওয়ার জন্য যে সুনির্দিষ্ট নিয়ম ও চিহ্নসমষ্টি ব্যবহার করা হয়, তাকে <b>প্রোগ্রামিং ভাষা (programming language)</b> বলে। প্রোগ্রামিং শেখার মাধ্যমে তুমি জটিল সমস্যার দ্রুত সমাধান, দৈনন্দিন কাজের অটোমেশন (automation) এবং সফটওয়্যার, ডেটা সায়েন্স বা কৃত্রিম বুদ্ধিমত্তায় নিজের দক্ষতা তৈরি করতে পারো।</p>
+
+<h3>প্রোগ্রামিং ভাষার পাঁচটি প্রজন্ম (1GL থেকে 5GL)</h3>
+<p>কম্পিউটারের প্রসেসর সরাসরি কেবল <span class="mono">0</span> আর <span class="mono">1</span>-এর সংকেত (বাইনারি—যার বিস্তারিত আছে <a href="/hsc/ict/number-systems/">সংখ্যা পদ্ধতি</a> অধ্যায়ে) বুঝতে পারে। কিন্তু মানুষের পক্ষে শুধু <span class="mono">0</span> ও <span class="mono">1</span> দিয়ে বড় প্রোগ্রাম লেখা অত্যন্ত কঠিন। তাই সময়ের সাথে প্রোগ্রামিং ভাষা ধাপে ধাপে মানুষের ভাষার কাছাকাছি এসেছে—একে পাঁচটি প্রজন্মে ভাগ করা হয়:</p>
+
+<div class="tw"><table class="t">
+<tr><th>প্রজন্ম</th><th>ভাষার নাম</th><th>কীভাবে লেখা হয়</th><th>অনুবাদক লাগে?</th><th>উদাহরণ</th></tr>
+<tr><td><b>১ম (1GL)</b></td><td>মেশিন ভাষা (Machine Language)</td><td>শুধু বাইনারি <span class="mono">0</span> ও <span class="mono">1</span> সংকেত</td><td>না (প্রসেসর সরাসরি বোঝে)</td><td>বাইনারি মেশিন কোড</td></tr>
+<tr><td><b>২য় (2GL)</b></td><td>অ্যাসেম্বলি ভাষা (Assembly Language)</td><td>সংক্ষিপ্ত সাংকেতিক শব্দ বা <b>নেমোনিক (mnemonic)</b>, যেমন <span class="mono">ADD</span>, <span class="mono">SUB</span>, <span class="mono">MOV</span></td><td>হ্যাঁ, অ্যাসেম্বলার</td><td>x86, ARM Assembly</td></tr>
+<tr><td><b>৩য় (3GL)</b></td><td>উচ্চস্তরের ভাষা (High-Level Language)</td><td>ইংরেজি শব্দের কাছাকাছি সহজ গঠন; যন্ত্রনির্ভর নয়</td><td>হ্যাঁ, কম্পাইলার বা ইন্টারপ্রেটার</td><td>Python, C, C++, Java</td></tr>
+<tr><td><b>৪র্থ (4GL)</b></td><td>অতি উচ্চস্তরের ভাষা (4GL)</td><td>ধাপে ধাপে না বলে মূলত কী ফলাফল চাই তা বলা হয় (নির্দিষ্ট কাজের জন্য)</td><td>হ্যাঁ (ইঞ্জিন/কোয়েরি প্রসেসর)</td><td>SQL, MATLAB</td></tr>
+<tr><td><b>৫ম (5GL)</b></td><td>স্বাভাবিক ভাষা (5GL)</td><td>কৃত্রিম বুদ্ধিমত্তা ও যুক্তিভিত্তিক; "কীভাবে" নয়, "কী সমাধান চাই" বলা হয়</td><td>হ্যাঁ (লজিক ইঞ্জিন)</td><td>Prolog, Mercury</td></tr>
+</table></div>
+
+<div class="note"><b>মনে রাখো:</b> মেশিন ও অ্যাসেম্বলি ভাষাকে একত্রে <b>নিম্নস্তরের ভাষা (Low-Level Language)</b> বলা হয়, কারণ এগুলো সরাসরি হার্ডওয়্যারের গঠনের ওপর নির্ভরশীল। আবার C ভাষায় উচ্চস্তরের সুবিধা ও হার্ডওয়্যার নিয়ন্ত্রণের ক্ষমতা দুটিই থাকায় অনেকে একে <b>মধ্যস্তরের ভাষা (Middle-Level Language)</b> বলে থাকেন।</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১:</b> নিচের চারটি কাজের প্রতিটির জন্য কোন প্রজন্মের ভাষা সবচেয়ে উপযুক্ত, কারণসহ চিহ্নিত করো: (ক) কলেজের শিক্ষার্থীদের ডেটাবেজ থেকে GPA 5 পাওয়াদের তালিকা খোঁজা, (খ) মাইক্রোপ্রসেসরের রেজিস্টার সরাসরি নিয়ন্ত্রণ করা, (গ) নতুন শিক্ষার্থী হিসেবে প্রথম প্রোগ্রাম লেখা, (ঘ) রোগের উপসর্গ থেকে সম্ভাব্য রোগ নির্ণয়ের যুক্তিভিত্তিক এক্সপার্ট সিস্টেম তৈরি।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>কাজের ধরন অনুযায়ী ভাষার প্রজন্ম বেছে নেওয়া হয়—হার্ডওয়্যার নিয়ন্ত্রণ হলে নিম্নস্তর (2GL), সাধারণ সফটওয়্যার হলে উচ্চস্তর (3GL), ডেটাবেজ হলে 4GL, আর যুক্তিভিত্তিক AI হলে 5GL।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b>(ক) ডেটাবেজ অনুসন্ধান:</b> ৪র্থ প্রজন্ম (4GL), যেমন <span class="mono">SQL</span>—এখানে শুধু কী তথ্য চাই তা লিখলেই হয়।</li>
+  <li><b>(খ) রেজিস্টার নিয়ন্ত্রণ:</b> ২য় প্রজন্ম (2GL), অর্থাৎ অ্যাসেম্বলি ভাষা—নেমোনিক (<span class="mono">MOV</span>, <span class="mono">ADD</span>) দিয়ে হার্ডওয়্যার সরাসরি চালানো যায়।</li>
+  <li><b>(গ) প্রথম প্রোগ্রাম লেখা:</b> ৩য় প্রজন্ম (3GL), যেমন <span class="mono">Python</span>—সহজবোধ্য, ইংরেজির মতো এবং ভুল ধরা সহজ।</li>
+  <li><b>(ঘ) যুক্তিভিত্তিক এক্সপার্ট সিস্টেম:</b> ৫ম প্রজন্ম (5GL), যেমন <span class="mono">Prolog</span>—নিয়ম ও যুক্তি থেকে সিদ্ধান্ত বের করে।</li>
+</ol></div>
+<span class="ans">(ক) 4GL (SQL), (খ) 2GL (Assembly), (গ) 3GL (Python), (ঘ) 5GL (Prolog)</span></div></details>
+</section>
+
+<section class="chap" id="translators" data-title="অনুবাদক প্রোগ্রাম" data-n="৫.২">
+<div class="sec-head"><span class="num">৫.২</span><h2>অনুবাদক প্রোগ্রাম: অ্যাসেম্বলার, কম্পাইলার ও ইন্টারপ্রেটার<span class="en">Assembler, Compiler and Interpreter</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>উচ্চস্তরের বা অ্যাসেম্বলি ভাষায় আমরা যে প্রোগ্রাম লিখি, তাকে বলে <b>সোর্স কোড (source code)</b>। কিন্তু কম্পিউটারের সিপিইউ শুধু মেশিন কোড (<span class="mono">0</span> ও <span class="mono">1</span>) বোঝে। তাই সোর্স কোডকে মেশিন কোডে রূপান্তর করার জন্য যে বিশেষ সফটওয়্যার ব্যবহৃত হয়, তাকে <b>অনুবাদক প্রোগ্রাম (translator program)</b> বলে।</p>
+<p>অনুবাদক প্রোগ্রাম তিন ধরনের:</p>
+<ul>
+  <li><b>অ্যাসেম্বলার (Assembler):</b> অ্যাসেম্বলি ভাষায় লেখা নেমোনিক কোডকে সরাসরি মেশিন কোডে অনুবাদ করে।</li>
+  <li><b>কম্পাইলার (Compiler):</b> পুরো সোর্স কোড একবারে পড়ে, সব ব্যাকরণগত ভুল (Syntax Error) একসাথে দেখায় এবং ভুল না থাকলে একটি আলাদা <b>অবজেক্ট ফাইল (object file)</b> বা মেশিন কোড তৈরি করে। একবার অনুবাদ হয়ে গেলে প্রোগ্রামটি খুব দ্রুত চলে। যেমন: C, C++।</li>
+  <li><b>ইন্টারপ্রেটার (Interpreter):</b> পুরো প্রোগ্রাম একবারে অনুবাদ না করে এক লাইন করে পড়ে আর সাথে সাথেই চালায়। কোনো আলাদা অবজেক্ট ফাইল তৈরি করে না। যে লাইনে প্রথম ভুল পায়, ঠিক সেখানেই থেমে যায়—তাই নতুনদের জন্য ভুল সংশোধন বা <b>ডিবাগিং (debugging)</b> খুব সহজ। যেমন: Python, Ruby।</li>
+</ul>
+
+<div class="def"><b>সহজ উপমা:</b> ধরো তুমি একটি বিদেশি নাটক দেখছ। পুরো নাটকের সংলাপ আগে অনুবাদ করে ছাপানো বই হাতে দিলে সেটি হলো <b>কম্পাইলার</b>—পড়তে দ্রুত লাগে। আর পাশে বসে একজন দোভাষী এক লাইন শুনে সাথে সাথে বাংলায় বলে দিলে সেটি হলো <b>ইন্টারপ্রেটার</b>—শুরুতে সময় লাগে না, কিন্তু প্রতিটি লাইন বলার সময় একটু ধীরে চলে।</div>
+
+<div class="tw"><table class="t">
+<tr><th>বৈশিষ্ট্য</th><th>কম্পাইলার (Compiler)</th><th>ইন্টারপ্রেটার (Interpreter)</th><th>অ্যাসেম্বলার (Assembler)</th></tr>
+<tr><td><b>উৎস ভাষা</b></td><td>উচ্চস্তরের ভাষা (3GL)</td><td>উচ্চস্তরের ভাষা (3GL)</td><td>অ্যাসেম্বলি ভাষা (2GL)</td></tr>
+<tr><td><b>কাজের পদ্ধতি</b></td><td>পুরো কোড একসাথে অনুবাদ করে</td><td>এক লাইন করে পড়ে ও চালায়</td><td>প্রতিটি নেমোনিক মেশিন কোডে নেয়</td></tr>
+<tr><td><b>অবজেক্ট ফাইল</b></td><td>আলাদা অবজেক্ট ফাইল তৈরি করে</td><td>আলাদা অবজেক্ট ফাইল তৈরি করে না</td><td>মেশিন কোড / অবজেক্ট ফাইল তৈরি করে</td></tr>
+<tr><td><b>নির্বাহের গতি</b></td><td>বেশি (দ্রুত চলে)</td><td>তুলনামূলক কম (ধীরে চলে)</td><td>খুব বেশি</td></tr>
+<tr><td><b>ডিবাগিং (ভুল খোঁজা)</b></td><td>সব ভুল একসাথে দেখায়</td><td>প্রথম ভুলেই থামে, সংশোধন সহজ</td><td>লাইনভিত্তিক সিনট্যাক্স ভুল দেখায়</td></tr>
+<tr><td><b>মেমোরি</b></td><td>তুলনামূলক বেশি মেমোরি লাগে</td><td>কম মেমোরি লাগে</td><td>খুব কম মেমোরি লাগে</td></tr>
+</table></div>
+
+<h3>নিজে যাচাই করো: কোন অনুবাদকের বৈশিষ্ট্য?</h3>
+<p>প্রতিটি বিবরণের পাশে সঠিক অনুবাদকটি বেছে নাও। <span class="small" id="trScore">০/০ সঠিক</span></p>
+<div class="sort" id="trSort"></div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ২:</b> একটি ২০ লাইনের প্রোগ্রামের ৪ নম্বর লাইন ও ১২ নম্বর লাইনে সিনট্যাক্স ভুল আছে। প্রোগ্রামটি (ক) কম্পাইলার দিয়ে এবং (খ) ইন্টারপ্রেটার দিয়ে চালালে দুটি অনুবাদক কীভাবে আচরণ করবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>কম্পাইলার পুরো কোড একসাথে স্ক্যান করে, কিন্তু ইন্টারপ্রেটার লাইন ১ থেকে ক্রমানুসারে পড়ে ও চালায়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b>(ক) কম্পাইলার:</b> লাইন ১ থেকে ২০ পর্যন্ত পুরো কোড পরীক্ষা করে লাইন ৪ এবং লাইন ১২—দুটি ভুলই একসাথে তালিকা আকারে দেখাবে। কোনো লাইনই তখন রান হবে না এবং অবজেক্ট ফাইল তৈরি হবে না।</li>
+  <li><b>(খ) ইন্টারপ্রেটার:</b> লাইন ১, ২ ও ৩ ঠিক থাকলে সেগুলো সাথে সাথে চালিয়ে আউটপুট দেবে। লাইন ৪-এ পৌঁছে ভুল পেয়েই থেমে যাবে—লাইন ১২-এর ভুল তখনো দেখাবে না যতক্ষণ না লাইন ৪ ঠিক করে আবার চালানো হয়।</li>
+</ol></div>
+<span class="ans">কম্পাইলার: ৪ ও ১২ নম্বর দুটি ভুল একসাথে দেখায়; ইন্টারপ্রেটার: ১–৩ চালিয়ে ৪ নম্বরেই থেমে যায়</span></div></details>
+</section>
+
+<section class="chap" id="design-models" data-title="ডিজাইন মডেল ও কম্পিউটেশনাল থিংকিং" data-n="৫.৩">
+<div class="sec-head"><span class="num">৫.৩</span><h2>প্রোগ্রাম ডিজাইন মডেল, কম্পিউটেশনাল থিংকিং ও IPO<span class="en">Program Design Models, Computational Thinking and IPO</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ছোট একটি যোগের প্রোগ্রাম কয়েক লাইনেই লেখা যায়। কিন্তু ব্যাংকের অ্যাপ বা স্কুলের রেজাল্ট সিস্টেমের মতো বড় সফটওয়্যার এলোমেলোভাবে লিখলে সামলানো অসম্ভব হয়ে পড়ে। তাই প্রোগ্রাম সাজানোর জন্য কিছু সুনির্দিষ্ট <b>প্রোগ্রাম ডিজাইন মডেল (program design model)</b> ব্যবহৃত হয়:</p>
+
+<ul>
+  <li><b>কাঠামোগত প্রোগ্রামিং (Structured Programming):</b> জটিল লাফালাফি বাদ দিয়ে তিনটি পরিষ্কার নিয়ন্ত্রণ কাঠামোয় প্রোগ্রাম সাজানো হয়—<b>অনুক্রম (Sequence)</b> অর্থাৎ একটার পর একটা ধাপ, <b>বাছাই (Selection)</b> যেমন <span class="mono">if-else</span> দিয়ে সিদ্ধান্ত নেওয়া, এবং <b>পুনরাবৃত্তি (Iteration)</b> অর্থাৎ <span class="mono">for</span> বা <span class="mono">while</span> লুপ।</li>
+  <li><b>মডুলার প্রোগ্রামিং (Modular Programming):</b> বড় একটি সমস্যাকে স্বাধীন ছোট ছোট অংশ বা <b>মডিউলে</b> ভাগ করা হয়, যেখানে প্রতিটি মডিউল সাধারণত এক বা একাধিক <b>ফাংশন (function)</b> দিয়ে একটি নির্দিষ্ট কাজ করে। এতে একাধিক প্রোগ্রামার একসাথে কাজ করতে পারে এবং ভুল খুঁজে বের করা সহজ হয়।</li>
+  <li><b>অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং (Object-Oriented Programming, OOP):</b> বাস্তব জগতের জিনিসের মতো করে <b>অবজেক্ট (object)</b> বানিয়ে প্রোগ্রাম লেখা হয়। প্রতিটি অবজেক্টের নিজস্ব ডেটা বা <b>অ্যাট্রিবিউট (attribute)</b> এবং কাজ করার নিয়ম বা <b>মেথড (method)</b> থাকে—যেমন একটি কলেজের <span class="mono">Student</span> অবজেক্টের অ্যাট্রিবিউট হতে পারে নাম ও রোল, আর মেথড হতে পারে <span class="mono">calculate_gpa()</span>। পাইথনে <span class="mono">class</span> ব্যবহার করে OOP লেখা যায়।</li>
+</ul>
+
+<h3>অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিংয়ের চারটি মূল নীতি</h3>
+<div class="cards">
+  <div class="card"><h5>এনক্যাপসুলেশন <small>Encapsulation</small></h5><p>অবজেক্টের ডেটা ও কাজ করার ফাংশনকে একসাথে একটি খোলসে সুরক্ষিত রাখা, যাতে বাইরে থেকে অযাচিতভাবে ডেটা নষ্ট না হয়।</p></div>
+  <div class="card"><h5>অ্যাবস্ট্রাকশন <small>Abstraction</small></h5><p>ভেতরের জটিল প্রক্রিয়া লুকিয়ে রেখে ব্যবহারকারীকে শুধু প্রয়োজনীয় অংশ দেখানো—যেমন এটিএম বুথে বোতাম চাপলেই টাকা আসে, ভেতরের কোড জানতে হয় না।</p></div>
+  <div class="card"><h5>ইনহ্যারিটেন্স <small>Inheritance</small></h5><p>একটি মূল (প্যারেন্ট) ক্লাসের বৈশিষ্ট্য নতুন (চাইল্ড) ক্লাসে উত্তরাধিকারসূত্রে পাওয়া, যাতে একই কোড বারবার লিখতে না হয়।</p></div>
+  <div class="card"><h5>পলিমরফিজম <small>Polymorphism</small></h5><p>একই নামের কাজ বা মেথডের ভিন্ন ভিন্ন রূপে আচরণ করা—যেমন <span class="mono">+</span> অপারেটর দুটি সংখ্যায় যোগ করে, কিন্তু দুটি স্ট্রিংয়ে জোড়া লাগায়।</p></div>
+</div>
+
+<p>প্রোগ্রাম নকশা করার দুটি জনপ্রিয় কৌশল হলো:</p>
+<ul>
+  <li><b>টপ-ডাউন ডিজাইন (Top-Down Design):</b> ওপরের মূল বড় সমস্যাটি থেকে শুরু করে ধাপে ধাপে ছোট ছোট উপ-সমস্যায় ভেঙে সমাধান করা।</li>
+  <li><b>বটম-আপ ডিজাইন (Bottom-Up Design):</b> আগে ছোট ছোট প্রয়োজনীয় অংশ (মডিউল বা অবজেক্ট) তৈরি করে পরে সেগুলোকে জোড়া লাগিয়ে সম্পূর্ণ প্রোগ্রাম বানানো।</li>
+</ul>
+
+<h3>কম্পিউটেশনাল থিংকিং (Computational Thinking)</h3>
+<p>কোড লেখার আগেই সমস্যাটিকে এমনভাবে গুছিয়ে ভাবার কৌশলকে <b>কম্পিউটেশনাল থিংকিং</b> বলে, যেন কম্পিউটার দিয়ে তা সমাধান করা যায়। ধরো তুমি কলেজের বার্ষিক ক্রীড়া প্রতিযোগিতা আয়োজন করছ—চারটি ধাপে কাজটি সহজ হয়ে যাবে:</p>
+<ol class="method">
+  <li><b>সমস্যা ভাঙা (Decomposition):</b> পুরো অনুষ্ঠানকে নিবন্ধন, ইভেন্ট তালিকা, সময়সূচি ও পুরস্কার বিতরণ—এসব ছোট ভাগে ভেঙে ফেলা।</li>
+  <li><b>প্যাটার্ন বা মিল খোঁজা (Pattern Recognition):</b> দৌড়, লং জাম্প বা উচ্চ লাফ—সব ইভেন্টেই প্রথম, দ্বিতীয় ও তৃতীয় স্থান নির্ণয়ের একই ধরন খুঁজে বের করা।</li>
+  <li><b>বিমূর্তকরণ (Abstraction):</b> অপ্রয়োজনীয় খুঁটিনাটি (যেমন কে কোন রঙের জুতা পরেছে) বাদ দিয়ে শুধু দরকারি তথ্য (রোল, ইভেন্ট, সময়) রাখা।</li>
+  <li><b>অ্যালগরিদম ডিজাইন (Algorithm Design):</b> এবার ধাপে ধাপে স্পষ্ট নির্দেশিকা লেখা, যা অনুসরণ করলে যেকোনো স্বেচ্ছাসেবক বা কম্পিউটার সঠিক ফলাফল বের করতে পারবে।</li>
+</ol>
+
+<h3>সমস্যা বিশ্লেষণ ও IPO মডেল</h3>
+<p>সমস্যাটি পরিষ্কার হলে সেটিকে তিনটি অংশে সাজানোকে <b>IPO (Input–Process–Output) মডেল</b> বলে—আর এই তিন অংশের সারণিই হলো <b>IPO টেবিল</b>। যেমন, কলেজ ক্যান্টিনে খাবারের দাম ও পরিমাণ থেকে ৫% ভ্যাটসহ মোট বিল হিসাবের IPO টেবিল:</p>
+<div class="tw"><table class="t">
+<tr><th>অংশ</th><th>মূল প্রশ্ন</th><th>ক্যান্টিন বিল হিসাবের উদাহরণ</th></tr>
+<tr><td><b>Input (ইনপুট)</b></td><td>ব্যবহারকারীর কাছ থেকে কী কী ডেটা নিতে হবে?</td><td>একটির দাম (<span class="mono">unit_price</span>), পরিমাণ (<span class="mono">qty</span>)</td></tr>
+<tr><td><b>Process (প্রসেস)</b></td><td>ইনপুট নিয়ে কী হিসাব বা সিদ্ধান্ত নিতে হবে?</td><td>১) <span class="mono">subtotal = unit_price * qty</span><br>২) <span class="mono">vat = subtotal * 0.05</span><br>৩) <span class="mono">bill = subtotal + vat</span></td></tr>
+<tr><td><b>Output (আউটপুট)</b></td><td>শেষে পর্দায় কী ফলাফল দেখাতে হবে?</td><td>মোট প্রদেয় বিল: <span class="mono">bill</span></td></tr>
+</table></div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৩:</b> একটি স্টেশনারি দোকানে ক্রেতা খাতার দাম, সংখ্যা এবং শতকরা ছাড় (discount %) দিলে চূড়ান্ত বিল হিসাব করতে হবে। এর জন্য IPO টেবিল সাজাও এবং <span class="mono">price = 60</span>, <span class="mono">count = 5</span>, <span class="mono">disc_pct = 10</span> হলে ফলাফল বের করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">price = 60</span> টাকা, <span class="mono">count = 5</span>টি, <span class="mono">disc_pct = 10</span>%।</div></div>
+<div class="row idea"><b>ধারণা</b><div>IPO মডেলের তিনটি স্তম্ভ: ইনপুট গ্রহণ → প্রক্রিয়াকরণ (মোট ও ছাড় বাদ) → চূড়ান্ত বিল প্রদর্শন।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b>Input:</b> <span class="mono">price</span>, <span class="mono">count</span>, <span class="mono">disc_pct</span>।</li>
+  <li><b>Process:</b> <span class="mono">total = price * count = 60 * 5 = 300</span>; <span class="mono">discount = total * disc_pct / 100 = 300 * 10 / 100 = 30.0</span>; <span class="mono">final_bill = total - discount = 300 - 30.0 = 270.0</span>।</li>
+  <li><b>Output:</b> চূড়ান্ত বিল = <span class="mono">270.0</span> টাকা।</li>
+</ol></div>
+<span class="ans">Input: price, count, disc_pct · Output: 270.0 টাকা</span></div></details>
+</section>
+
+<section class="chap" id="flowchart" data-title="অ্যালগরিদম, ফ্লোচার্ট ও ড্রাই রান" data-n="৫.৪">
+<div class="sec-head"><span class="num">৫.৪</span><h2>অ্যালগরিদম, প্রবাহচিত্র (ফ্লোচার্ট) ও ড্রাই রান<span class="en">Algorithm, Flowchart and Dry Run</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>অ্যালগরিদম (Algorithm):</b> কোনো সমস্যা সমাধানের জন্য যুক্তিসংগত, স্পষ্ট এবং সসীম সংখ্যক পর্যায়ক্রমিক ধাপের বর্ণনাকে অ্যালগরিদম বলে।</div>
+<p>একটি ভালো অ্যালগরিদমের প্রতিটি ধাপ দ্ব্যর্থহীন (স্পষ্ট) হয় এবং সসীম ধাপ শেষে অবশ্যই একটি নির্দিষ্ট ফলাফল দিয়ে শেষ হয়। যেমন, “ধাপ ১: সামনে হাঁটো; ধাপ ২: আবার ধাপ ১-এ যাও”—এটি অ্যালগরিদম নয়, কারণ এটি কখনো শেষ হয় না। প্রোগ্রামিং কোডের আদলে কিন্তু কোনো নির্দিষ্ট ভাষার কঠোর নিয়ম ছাড়া সহজ ভাষায় অ্যালগরিদম লেখাকে <b>সিউডোকোড (pseudocode)</b> বলে।</p>
+
+<h3>প্রবাহচিত্র বা ফ্লোচার্টের প্রতীকসমূহ</h3>
+<p>অ্যালগরিদমের ধাপগুলোকে নির্দিষ্ট জ্যামিতিক চিহ্নের সাহায্যে চিত্র আকারে প্রকাশ করলে তাকে <b>প্রবাহচিত্র বা ফ্লোচার্ট (flowchart)</b> বলে। ফ্লোচার্ট দেখেই একনজরে বোঝা যায় প্রোগ্রামের প্রবাহ কোন দিক থেকে কোন দিকে যাচ্ছে:</p>
+<div class="tw"><table class="t">
+<tr><th>প্রতীক</th><th>নাম</th><th>কাজ</th></tr>
+<tr>
+  <td><svg class="sym-svg" viewBox="0 0 76 36" role="img" aria-label="টার্মিনেটর ওভাল প্রতীক"><rect x="6" y="4" width="64" height="28" rx="14" style="fill:var(--sky);stroke:var(--a);stroke-width:2"/></svg></td>
+  <td><b>টার্মিনেটর (Terminator)</b></td>
+  <td>প্রোগ্রাম শুরু (Start) এবং শেষ (End) নির্দেশ করে।</td>
+</tr>
+<tr>
+  <td><svg class="sym-svg" viewBox="0 0 76 36" role="img" aria-label="ইনপুট ও আউটপুট সামান্তরিক প্রতীক"><polygon points="14,5 70,5 62,31 6,31" style="fill:var(--mint);stroke:var(--r);stroke-width:2"/></svg></td>
+  <td><b>ইনপুট / আউটপুট (Input/Output)</b></td>
+  <td>ব্যবহারকারীর কাছ থেকে ডেটা গ্রহণ বা ফলাফল প্রদর্শন করে।</td>
+</tr>
+<tr>
+  <td><svg class="sym-svg" viewBox="0 0 76 36" role="img" aria-label="প্রসেস আয়তক্ষেত্র প্রতীক"><rect x="6" y="5" width="64" height="26" rx="4" style="fill:var(--sheet);stroke:var(--ink);stroke-width:2"/></svg></td>
+  <td><b>প্রসেস (Process)</b></td>
+  <td>গাণিতিক হিসাব বা চলকে মান নির্ধারণ (assignment) নির্দেশ করে।</td>
+</tr>
+<tr>
+  <td><svg class="sym-svg" viewBox="0 0 76 36" role="img" aria-label="সিদ্ধান্ত রম্বস প্রতীক"><polygon points="38,3 70,18 38,33 6,18" style="fill:var(--butter);stroke:var(--b);stroke-width:2"/></svg></td>
+  <td><b>সিদ্ধান্ত (Decision)</b></td>
+  <td>শর্ত যাচাই করে (হ্যাঁ/না বা True/False)—দুটি আলাদা পথে শাখা তৈরি হয়।</td>
+</tr>
+<tr>
+  <td><svg class="sym-svg" viewBox="0 0 76 36" role="img" aria-label="প্রবাহ দিক তীরচিহ্ন"><line x1="8" y1="18" x2="64" y2="18" style="stroke:var(--a);stroke-width:2.5" marker-end="url(#hA)"/></svg></td>
+  <td><b>প্রবাহ দিক (Flow Arrow)</b></td>
+  <td>এক ধাপ থেকে পরের কোন ধাপে প্রবাহ যাবে তার দিক দেখায়।</td>
+</tr>
+<tr>
+  <td><svg class="sym-svg" viewBox="0 0 76 36" role="img" aria-label="সংযোগকারী বৃত্ত প্রতীক"><circle cx="38" cy="18" r="12" style="fill:var(--lilac);stroke:var(--c);stroke-width:2"/></svg></td>
+  <td><b>সংযোগকারী (Connector)</b> <span class="extra-tag">বাড়তি জানা</span></td>
+  <td>বড় ফ্লোচার্টে একাধিক প্রবাহ রেখা এক বিন্দুতে যুক্ত করতে ব্যবহৃত হয়।</td>
+</tr>
+</table></div>
+
+<h3>ড্রাই রান ও ট্রেস টেবিল (Dry Run &amp; Trace Table)</h3>
+<p>কম্পিউটারে কোড লেখার আগেই খাতা-কলমে হাতে ধরে ইনপুট বসিয়ে অ্যালগরিদম বা ফ্লোচার্ট চালিয়ে দেখাকে <b>ড্রাই রান (dry run)</b> বলে। এই সময় প্রতিটি ধাপে প্রতিটি চলকের মান, শর্তের ফল ও আউটপুট যে সারণিতে লিখে রাখা হয়, তাকে বলে <b>ট্রেস টেবিল (trace table)</b>। এতে যুক্তিগত ভুল (logic bug) আগেই ধরা পড়ে।</p>
+
+<div class="lab" id="fc">
+  <div class="lab-head"><b>ফ্লোচার্ট রানার ও লাইভ ট্রেস টেবিল</b><span class="tag">টোকেন হাঁটবে ফ্লোচার্টে, সাথে জ্বলবে পাইথন কোড ও ট্রেস টেবিল</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="fcSvg" viewBox="0 0 420 340" role="img" aria-label="ইন্টারঅ্যাকটিভ ফ্লোচার্ট যেখানে সক্রিয় ধাপ আলোকিত হয়"></svg></div>
+    <div class="controls">
+      <div class="btns" id="fcProb">
+        <button class="b on" type="button" data-p="rect">আয়তক্ষেত্রের ক্ষেত্রফল</button>
+        <button class="b" type="button" data-p="max2">দুটি সংখ্যার বড়টি</button>
+        <button class="b" type="button" data-p="parity">জোড় না বিজোড়</button>
+      </div>
+      <div class="ctl" id="fcCtl1"><label for="fcIn1"><span id="fcLbl1">দৈর্ঘ্য (length)</span> <output id="fcIn1o">12</output></label><input type="range" id="fcIn1" min="-99" max="99" step="1" value="12"></div>
+      <div class="ctl" id="fcCtl2"><label for="fcIn2"><span id="fcLbl2">প্রস্থ (width)</span> <output id="fcIn2o">7</output></label><input type="range" id="fcIn2" min="-99" max="99" step="1" value="7"></div>
+      <div class="btns" id="fcPre"></div>
+      <div class="btns">
+        <button class="b" type="button" id="fcPrev">← আগের ধাপ</button>
+        <button class="b on" type="button" id="fcNext">পরের ধাপ →</button>
+        <button class="b" type="button" id="fcPlay">▶ চালাও</button>
+        <button class="b" type="button" id="fcReset">রিসেট</button>
+      </div>
+      <div class="py-panel" id="fcCode" aria-label="সংশ্লিষ্ট পাইথন ৩ কোড"></div>
+      <dl class="readout" id="fcOut"></dl>
+    </div>
+  </div>
+  <div class="trace-wrap">
+    <h6>ট্রেস টেবিল (Trace Table)</h6>
+    <table class="trace-t" id="fcTrace"></table>
+  </div>
+  <div class="work">
+    <h6>ধাপে ধাপে ড্রাই রান ব্যাখ্যা</h6>
+    <ol id="fcWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৪:</b> একটি ত্রিভুজের ভূমি (<span class="mono">base</span>) ও উচ্চতা (<span class="mono">height</span>) ইনপুট নিয়ে ক্ষেত্রফল নির্ণয়ের অ্যালগরিদম লেখো এবং <span class="mono">base = 12</span>, <span class="mono">height = 7</span> ধরে ট্রেস টেবিল দেখাও।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">base = 12</span>, <span class="mono">height = 7</span>।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\text{area} = 0.5 \times \text{base} \times \text{height}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b>ধাপ ১:</b> শুরু।</li>
+  <li><b>ধাপ ২:</b> <span class="mono">base</span> এবং <span class="mono">height</span> ইনপুট নাও।</li>
+  <li><b>ধাপ ৩:</b> <span class="mono">area = 0.5 * base * height</span> হিসাব করো।</li>
+  <li><b>ধাপ ৪:</b> <span class="mono">area</span>-এর মান প্রিন্ট করো।</li>
+  <li><b>ধাপ ৫:</b> শেষ।</li>
+  <li><b>ড্রাই রান (ট্রেস টেবিল):</b> ধাপ ২-এ <span class="mono">base = 12, height = 7</span> → ধাপ ৩-এ <span class="mono">area = 0.5 * 12 * 7 = 42.0</span> (<span class="mono">float</span>) → ধাপ ৪-এ আউটপুট <span class="mono">42.0</span>।</li>
+</ol></div>
+<span class="ans">আউটপুট: 42.0 (float)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৫:</b> দুটি ঋণাত্মক সংখ্যা <span class="mono">x = -14</span> ও <span class="mono">y = -9</span>-এর মধ্যে বড়টি নির্ণয়ের জন্য ড্রাই রান ও ট্রেস টেবিল তৈরি করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">x = -14</span>, <span class="mono">y = -9</span>।</div></div>
+<div class="row idea"><b>ধারণা</b><div>সংখ্যারেখায় <span class="mono">-9</span> আছে <span class="mono">-14</span>-এর ডানে, তাই <span class="mono">-9 &gt; -14</span>। সমান হলে আলাদা শাখা থাকা উচিত।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b>ধাপ ১ (ইনপুট):</b> <span class="mono">x = -14</span>, <span class="mono">y = -9</span>।</li>
+  <li><b>ধাপ ২ (প্রথম সিদ্ধান্ত <span class="mono">x &gt; y</span>?):</b> <span class="mono">-14 &gt; -9</span> → <span class="mono">False</span> (না পথে যাবে)।</li>
+  <li><b>ধাপ ৩ (দ্বিতীয় সিদ্ধান্ত <span class="mono">y &gt; x</span>?):</b> <span class="mono">-9 &gt; -14</span> → <span class="mono">True</span> (হ্যাঁ পথে যাবে)।</li>
+  <li><b>ধাপ ৪ (আউটপুট):</b> প্রিন্ট করে <span class="mono">বড় সংখ্যা = -9</span>।</li>
+</ol></div>
+<span class="ans">বড় সংখ্যা = -9</span></div></details>
+</section>
+
+<section class="chap" id="python-setup" data-title="পাইথন পরিবেশ ও প্রথম প্রোগ্রাম" data-n="৫.৫">
+<div class="sec-head"><span class="num">৫.৫</span><h2>পাইথন পরিবেশ ও প্রথম প্রোগ্রাম<span class="en">Python Environment and First Program</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একাদশ-দ্বাদশ শ্রেণির নতুন পাঠ্যবইয়ে আমরা <b>পাইথন ৩ (Python 3)</b> শিখব। পাইথন একটি আধুনিক, উচ্চস্তরের ও ইন্টারপ্রেটেড ভাষা—এর কোড পড়তে অনেকটা সহজ ইংরেজির মতো, তাই নতুনদের জন্য শেখা খুব সহজ। আবার ওয়েব ডেভেলপমেন্ট, ডেটা সায়েন্স, অটোমেশন ও কৃত্রিম বুদ্ধিমত্তাতেও এটি বিশ্বের অন্যতম জনপ্রিয় ভাষা।</p>
+
+<h3>কোথায় ও কীভাবে পাইথন লিখবে?</h3>
+<p>কম্পিউটারে পাইথন চালাতে একটি <b>পাইথন ইন্টারপ্রেটার</b> এবং কোড লেখার জন্য একটি <b>এডিটর বা IDE (Integrated Development Environment)</b> দরকার।</p>
+<ul>
+  <li><b>কম্পিউটারে ইনস্টলেশন:</b> <span class="mono">python.org</span> থেকে পাইথনের সর্বশেষ সংস্করণ ডাউনলোড করো। উইন্ডোজে ইনস্টলের সময় নিচের <b>Add Python to PATH</b> ঘরে অবশ্যই টিক চিহ্ন দাও। শেষে কমান্ড প্রম্পটে <span class="mono">python --version</span> লিখে ভার্সন দেখা যাচ্ছে কি না যাচাই করো।</li>
+  <li><b>IDLE:</b> পাইথনের সাথেই ডিফল্ট হিসেবে আসে; নতুনদের দ্রুত অনুশীলনের জন্য একদম সহজ।</li>
+  <li><b>Thonny:</b> শিক্ষার্থীদের জন্য দারুণ একটি IDE (<span class="mono">thonny.org</span>)—এখানে কোড ধাপে ধাপে চালানোর সময় চলকের মান লাইভ দেখা যায়।</li>
+  <li><b>VS Code:</b> বড় প্রজেক্ট ও পেশাদার প্রোগ্রামারদের জনপ্রিয় কোড এডিটর।</li>
+  <li><b>মোবাইল (Android):</b> কম্পিউটার না থাকলে গুগল প্লে স্টোর থেকে <b>Pydroid 3</b> অ্যাপ ইনস্টল করে অফলাইনেই পাইথন চালানো যায়।</li>
+  <li><b>ব্রাউজার (অনলাইন):</b> কোনো কিছু ইনস্টল না করেই <b>Google Colab</b> বা অনলাইন পাইথন এডিটরে কোড চালানো যায়।</li>
+</ul>
+
+<h3>তোমার প্রথম পাইথন প্রোগ্রাম</h3>
+<p>পর্দায় কোনো লেখা বা ফলাফল দেখানোর জন্য পাইথনে <span class="mono">print()</span> ফাংশন ব্যবহার করা হয়। কোডের কোনো লাইন মানুষ পড়ার জন্য ব্যাখ্যা হিসেবে রাখতে চাইলে সামনে <span class="mono">#</span> চিহ্ন দিয়ে <b>মন্তব্য (comment)</b> লেখা হয়—পাইথন ইন্টারপ্রেটার মন্তব্যের অংশটুকু এড়িয়ে চলে।</p>
+<div class="py-block"><pre># এটি একটি মন্তব্য (comment) — প্রোগ্রাম এটি চালায় না
+print(&quot;স্বাগতম পাইথনে!&quot;)
+print(&quot;HSC&quot;, &quot;ICT&quot;, 2026)</pre></div>
+<p>ওপরের কোডটি চালালে আউটপুট আসবে:</p>
+<div class="py-block"><pre>স্বাগতম পাইথনে!
+HSC ICT 2026</pre></div>
+<div class="note"><b>বাড়তি জানা:</b> <span class="mono">print()</span>-এ কমা দিয়ে একাধিক মান লিখলে মাঝখানে স্বয়ংক্রিয়ভাবে একটি স্পেস বসে এবং শেষে নতুন লাইন তৈরি হয়। চাইলে <span class="mono">sep=&quot;-&quot;</span> দিয়ে মাঝখানের চিহ্ন বা <span class="mono">end=&quot; &quot;</span> দিয়ে লাইনের শেষ বদলানো যায়।</div>
+</section>
+
+<section class="chap" id="variables-types" data-title="চলক, নামকরণ ও ডেটা টাইপ" data-n="৫.৬">
+<div class="sec-head"><span class="num">৫.৬</span><h2>চলক, নামকরণের নিয়ম ও ডেটা টাইপ<span class="en">Variables, Naming Rules and Data Types</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="def"><b>চলক বা ভ্যারিয়েবল (Variable):</b> প্রোগ্রাম চলাকালে মেমোরিতে কোনো ডেটা বা মান জমা রাখার জন্য যে নামযুক্ত পাত্র বা অবস্থান ব্যবহার করা হয়, তাকে চলক বা ভ্যারিয়েবল বলে। এর মান প্রোগ্রামের বিভিন্ন ধাপে বদলাতে পারে।</div>
+<p>পাইথন <b>ডায়নামিক্যালি টাইপড (dynamically typed)</b> ভাষা—অর্থাৎ চলক বানানোর আগে তার ডেটা টাইপ ঘোষণা করতে হয় না। শুধু একটি নাম লিখে সমান চিহ্ন (<span class="mono">=</span>) দিয়ে মান বসালেই চলক তৈরি হয়ে যায়। আর যে মান প্রোগ্রাম চলাকালে বদলাতে চাও না (অর্থাৎ <b>ধ্রুবক বা constant</b>), পাইথনে প্রথা অনুযায়ী তার নাম সব বড় হাতের অক্ষরে লেখা হয়, যেমন <span class="mono">PI = 3.1416</span> বা <span class="mono">PASS_MARKS = 33</span>।</p>
+
+<h3>চলকের নামকরণের নিয়ম (Identifier Rules)</h3>
+<ol>
+  <li>নামে ইংরেজি অক্ষর (<span class="mono">A–Z</span>, <span class="mono">a–z</span>), অঙ্ক (<span class="mono">0–9</span>) এবং আন্ডারস্কোর (<span class="mono">_</span>) ব্যবহার করা যায়।</li>
+  <li>নাম কখনো <b>অঙ্ক দিয়ে শুরু করা যাবে না</b>। যেমন <span class="mono">2marks</span> অবৈধ (<span class="mono">SyntaxError</span>), কিন্তু <span class="mono">marks2</span> বা <span class="mono">_2marks</span> বৈধ।</li>
+  <li>নামের মাঝে ফাঁকা স্থান (space) বা বিশেষ চিহ্ন (<span class="mono">-</span>, <span class="mono">@</span>, <span class="mono">$</span>, <span class="mono">%</span>) থাকা যাবে না। যেমন <span class="mono">total-bill</span> অবৈধ, কিন্তু <span class="mono">total_bill</span> বৈধ।</li>
+  <li>পাইথন <b>কেস-সেন্সিটিভ (case-sensitive)</b>: <span class="mono">Score</span>, <span class="mono">score</span> এবং <span class="mono">SCORE</span> তিনটি সম্পূর্ণ আলাদা চলক।</li>
+  <li>পাইথনের <b>সংরক্ষিত শব্দ বা কীওয়ার্ড (keyword)</b>—যেমন <span class="mono">if</span>, <span class="mono">else</span>, <span class="mono">for</span>, <span class="mono">while</span>, <span class="mono">class</span>, <span class="mono">def</span>, <span class="mono">True</span>, <span class="mono">False</span>, <span class="mono">None</span>, <span class="mono">and</span>, <span class="mono">or</span>, <span class="mono">not</span>—কখনো চলকের নাম হিসেবে ব্যবহার করা যাবে না।</li>
+</ol>
+
+<h3>পাইথনের চারটি প্রধান ডেটা টাইপ</h3>
+<p>যেকোনো চলকে কী ধরনের ডেটা আছে তা জানতে <span class="mono">type()</span> ফাংশন ব্যবহার করা হয়।</p>
+<div class="tw"><table class="t">
+<tr><th>ডেটা টাইপ</th><th>কী ধরনের মান</th><th>উদাহরণ</th><th><span class="mono">type()</span> আউটপুট</th></tr>
+<tr><td><b>Integer (<span class="mono">int</span>)</b></td><td>দশমিক ছাড়া পূর্ণসংখ্যা (ধনাত্মক, ঋণাত্মক বা শূন্য)</td><td><span class="mono">42</span>, <span class="mono">-18</span>, <span class="mono">0</span></td><td><span class="mono">&lt;class 'int'&gt;</span></td></tr>
+<tr><td><b>Floating Point (<span class="mono">float</span>)</b></td><td>দশমিক বিন্দুযুক্ত বাস্তব সংখ্যা</td><td><span class="mono">3.14</span>, <span class="mono">-0.75</span>, <span class="mono">25.0</span></td><td><span class="mono">&lt;class 'float'&gt;</span></td></tr>
+<tr><td><b>String (<span class="mono">str</span>)</b></td><td>একক (<span class="mono">'...'</span>) বা দ্বৈত (<span class="mono">&quot;...&quot;</span>) উদ্ধৃতির ভেতরের টেক্সট</td><td><span class="mono">&quot;Dhaka&quot;</span>, <span class="mono">'ক'</span>, <span class="mono">&quot;25&quot;</span></td><td><span class="mono">&lt;class 'str'&gt;</span></td></tr>
+<tr><td><b>Boolean (<span class="mono">bool</span>)</b></td><td>যৌক্তিক সত্য বা মিথ্যা (প্রথম অক্ষর অবশ্যই বড় হাতের)</td><td><span class="mono">True</span>, <span class="mono">False</span></td><td><span class="mono">&lt;class 'bool'&gt;</span></td></tr>
+</table></div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৬:</b> নিচের ছয়টি চলকের নাম বৈধ না অবৈধ তা কারণসহ লেখো: <span class="mono">_roll</span>, <span class="mono">3rd_term</span>, <span class="mono">total_marks</span>, <span class="mono">for</span>, <span class="mono">student-id</span>, <span class="mono">Age</span>।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>শুধু ইংরেজি অক্ষর, অঙ্ক ও আন্ডারস্কোর চলবে; অঙ্ক দিয়ে শুরু নয় এবং পাইথনের কীওয়ার্ড নয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">_roll</span> — <b>বৈধ:</b> আন্ডারস্কোর দিয়ে শুরু করা অনুমোদিত।</li>
+  <li><span class="mono">3rd_term</span> — <b>অবৈধ:</b> অঙ্ক (<span class="mono">3</span>) দিয়ে শুরু হয়েছে।</li>
+  <li><span class="mono">total_marks</span> — <b>বৈধ:</b> অক্ষর ও আন্ডারস্কোর আছে, কোনো স্পেস নেই।</li>
+  <li><span class="mono">for</span> — <b>অবৈধ:</b> এটি পাইথনের সংরক্ষিত কীওয়ার্ড।</li>
+  <li><span class="mono">student-id</span> — <b>অবৈধ:</b> হাইফেন (<span class="mono">-</span>) বিয়োগ চিহ্ন হিসেবে ধরা হয়, চলকের নামে বৈধ নয়।</li>
+  <li><span class="mono">Age</span> — <b>বৈধ:</b> বড় হাতের অক্ষর দিয়ে শুরু করা সম্পূর্ণ বৈধ (তবে <span class="mono">age</span> থেকে এটি আলাদা চলক)।</li>
+</ol></div>
+<span class="ans">বৈধ: _roll, total_marks, Age · অবৈধ: 3rd_term, for, student-id</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৭:</b> <span class="mono">x = 25</span>, <span class="mono">y = 25.0</span>, <span class="mono">z = &quot;25&quot;</span> এবং <span class="mono">ok = True</span>—প্রতিটির ডেটা টাইপ কী? এবং <span class="mono">z == x</span> লিখলে পাইথন কী উত্তর দেবে?</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">type(x)</span> → <span class="mono">int</span> (দশমিক নেই)।</li>
+  <li><span class="mono">type(y)</span> → <span class="mono">float</span> (দশমিক বিন্দু আছে, যদিও মান ২৫)।</li>
+  <li><span class="mono">type(z)</span> → <span class="mono">str</span> (উদ্ধৃতি চিহ্নের ভেতর থাকায় এটি সংখ্যা নয়, দুটি অক্ষরের টেক্সট)।</li>
+  <li><span class="mono">type(ok)</span> → <span class="mono">bool</span>।</li>
+  <li><span class="mono">z == x</span> অর্থাৎ <span class="mono">&quot;25&quot; == 25</span>-এর ফল <span class="mono">False</span>, কারণ একটি টেক্সট (<span class="mono">str</span>) আর একটি সংখ্যা (<span class="mono">int</span>) কখনো সমান নয়।</li>
+</ol></div>
+<span class="ans">int, float, str, bool; এবং z == x এর ফল False</span></div></details>
+</section>
+
+<section class="chap" id="io-casting" data-title="ইনপুট, আউটপুট ও টাইপ কাস্টিং" data-n="৫.৭">
+<div class="sec-head"><span class="num">৫.৭</span><h2>ইনপুট, আউটপুট ও টাইপ কাস্টিং<span class="en">Input, Output and Type Casting</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রোগ্রাম চলাকালে ব্যবহারকারীর কাছ থেকে কিবোর্ডের মাধ্যমে ডেটা নেওয়ার জন্য <span class="mono">input()</span> ফাংশন ব্যবহার করা হয়। কিন্তু নতুন শিক্ষার্থীরা এখানেই সবচেয়ে বড় ফাঁদে পড়ে:</p>
+
+<div class="note"><b>গুরুত্বপূর্ণ নিয়ম:</b> তুমি কিবোর্ডে যা-ই টাইপ করো—এমনকি <span class="mono">5</span> বা <span class="mono">98.5</span> লিখলেও—<span class="mono">input()</span> সব সময় সেটিকে <b>স্ট্রিং (<span class="mono">str</span>)</b> হিসেবে ফিরিয়ে দেয়! তাই টাইপ কাস্টিং না করে দুটি ইনপুট যোগ করলে <span class="mono">&quot;5&quot; + &quot;5&quot;</span> হয়ে যায় <span class="mono">&quot;55&quot;</span> (জোড়া লাগানো), গাণিতিক যোগফল <span class="mono">10</span> নয়!</div>
+
+<p>এক ডেটা টাইপ থেকে অন্য ডেটা টাইপে রূপান্তর করাকে <b>টাইপ কাস্টিং (type casting)</b> বলে। পাইথনের চারটি প্রধান কাস্টিং ফাংশন হলো:</p>
+<ul>
+  <li><b><span class="mono">int(x)</span>:</b> পূর্ণসংখ্যায় রূপান্তর করে। যেমন <span class="mono">int(&quot;42&quot;)</span> → <span class="mono">42</span>, <span class="mono">int(&quot;-7&quot;)</span> → <span class="mono">-7</span>। কিন্তু দশমিক বিন্দুযুক্ত স্ট্রিং দিলে, যেমন <span class="mono">int(&quot;3.5&quot;)</span>, পাইথন সরাসরি <b><span class="mono">ValueError</span></b> দেখায়! (তখন আগে <span class="mono">float(&quot;3.5&quot;)</span> তারপর <span class="mono">int()</span> করতে হয়, যাতে ফল হয় <span class="mono">3</span>।)</li>
+  <li><b><span class="mono">float(x)</span>:</b> দশমিক সংখ্যায় রূপান্তর করে। যেমন <span class="mono">float(&quot;3.5&quot;)</span> → <span class="mono">3.5</span>, <span class="mono">float(&quot;12&quot;)</span> → <span class="mono">12.0</span>। অক্ষরযুক্ত লেখা (<span class="mono">&quot;abc&quot;</span>) দিলে <b><span class="mono">ValueError</span></b> হয়।</li>
+  <li><b><span class="mono">str(x)</span>:</b> যেকোনো মানকে স্ট্রিংয়ে রূপান্তর করে। যেমন <span class="mono">str(2026)</span> → <span class="mono">&quot;2026&quot;</span>।</li>
+  <li><b><span class="mono">bool(x)</span>:</b> সত্য বা মিথ্যায় রূপান্তর করে। স্ট্রিংয়ের বেলায় নিয়মটি খুব অদ্ভুত মনে হতে পারে: শুধু খালি স্ট্রিং <span class="mono">&quot;&quot;</span>-এর জন্য <span class="mono">bool(&quot;&quot;)</span> হয় <span class="mono">False</span>; ভেতরে একটি অক্ষরও থাকলে—এমনকি <span class="mono">&quot;0&quot;</span> বা <span class="mono">&quot;False&quot;</span> হলেও—<span class="mono">bool(&quot;False&quot;)</span> হয় <b><span class="mono">True</span></b>!</li>
+</ul>
+
+<div class="lab" id="tb">
+  <div class="lab-head"><b>টাইপ বাক্স ও চলক যাচাইকারী ল্যাব</b><span class="tag">input() থেকে আসা str কীভাবে কাস্ট হয় আর কোন নাম বৈধ, হাতে-কলমে দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="tbSvg" viewBox="0 0 420 268" role="img" aria-label="input() থেকে আসা স্ট্রিংয়ের টাইপ কাস্টিং এবং চলকের নাম যাচাইয়ের চিত্র"></svg></div>
+    <div class="controls">
+      <div class="btns" id="tbMode">
+        <button class="b on" type="button" data-m="cast">টাইপ কাস্টিং বাক্স</button>
+        <button class="b" type="button" data-m="ident">চলকের নাম ও = বনাম ==</button>
+      </div>
+
+      <div id="tbCastBox">
+        <div class="inp-row">
+          <label for="tbIn">ধরো ব্যবহারকারী input()-এ লিখল (সর্বোচ্চ ২৪ অক্ষর):</label>
+          <input type="text" id="tbIn" class="txt-in" value="5" maxlength="24" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="btns" id="tbPre" style="margin-top:8px">
+          <button class="b" type="button" data-v="5">&quot;5&quot;</button>
+          <button class="b" type="button" data-v="3.5">&quot;3.5&quot;</button>
+          <button class="b" type="button" data-v="-12">&quot;-12&quot;</button>
+          <button class="b" type="button" data-v="False">&quot;False&quot;</button>
+          <button class="b" type="button" data-v="">&quot;&quot; (খালি)</button>
+          <button class="b" type="button" data-v="abc">&quot;abc&quot;</button>
+        </div>
+        <div class="btns" id="tbTarget" style="margin-top:8px">
+          <button class="b" type="button" data-t="str">str()</button>
+          <button class="b on" type="button" data-t="int">int()</button>
+          <button class="b" type="button" data-t="float">float()</button>
+          <button class="b" type="button" data-t="bool">bool()</button>
+        </div>
+      </div>
+
+      <div id="tbIdentBox" hidden>
+        <div class="inp-row">
+          <label for="tbName">চলকের নাম পরীক্ষা করো (সর্বোচ্চ ২৪ অক্ষর):</label>
+          <input type="text" id="tbName" class="txt-in" value="2marks" maxlength="24" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="btns" id="tbNamePre" style="margin-top:8px">
+          <button class="b" type="button" data-n="student_age">student_age</button>
+          <button class="b" type="button" data-n="2marks">2marks</button>
+          <button class="b" type="button" data-n="for">for</button>
+          <button class="b" type="button" data-n="total-bill">total-bill</button>
+          <button class="b" type="button" data-n="_score">_score</button>
+          <button class="b" type="button" data-n="print">print</button>
+        </div>
+        <div class="rule-pills" id="tbRules" style="margin-top:8px"></div>
+        <div class="assign-box">
+          <div class="assign-card"><span class="mono">x = 5</span><br><b>মান নির্ধারণ (Assignment):</b> বাক্স <span class="mono">x</span>-এর ভেতর <span class="mono">5</span> রাখা হলো।</div>
+          <div class="assign-card"><span class="mono">x == 5</span><br><b>তুলনা (Comparison):</b> <span class="mono">x</span>-এর মান <span class="mono">5</span>-এর সমান কি না যাচাই (<span class="mono">True</span>/<span class="mono">False</span>)।</div>
+        </div>
+      </div>
+
+      <p class="verdict" id="tbMsg" aria-live="polite"></p>
+      <dl class="readout" id="tbOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>পাইথনের ভেতরে যা ঘটল</h6>
+    <ol id="tbWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৮:</b> ব্যবহারকারী দুটি <span class="mono">input()</span>-এ <span class="mono">15</span> এবং <span class="mono">25</span> দিল। (ক) টাইপ কাস্টিং না করে যোগ করলে কী আসবে? (খ) <span class="mono">int()</span> দিয়ে কাস্ট করে যোগ করলে কী আসবে? (গ) <span class="mono">int(&quot;7.5&quot;)</span> লিখলে কী ঘটবে এবং কীভাবে এটি ঠিক করা যাবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>প্রথম ইনপুট <span class="mono">&quot;15&quot;</span>, দ্বিতীয় ইনপুট <span class="mono">&quot;25&quot;</span>; এবং তৃতীয় স্ট্রিং <span class="mono">&quot;7.5&quot;</span>।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b>(ক) কাস্টিং ছাড়া:</b> <span class="mono">&quot;15&quot; + &quot;25&quot;</span> দুটি স্ট্রিং জোড়া লাগিয়ে দেবে <span class="mono">&quot;1525&quot;</span> (<span class="mono">str</span>)।</li>
+  <li><b>(খ) <span class="mono">int()</span> কাস্টিংসহ:</b> <span class="mono">int(&quot;15&quot;) + int(&quot;25&quot;) = 15 + 25 = 40</span> (<span class="mono">int</span>)।</li>
+  <li><b>(গ) <span class="mono">int(&quot;7.5&quot;)</span>:</b> স্ট্রিংয়ের ভেতর দশমিক বিন্দু থাকায় সরাসরি <span class="mono">ValueError</span> দেখাবে। সমাধান: আগে <span class="mono">float(&quot;7.5&quot;)</span> → <span class="mono">7.5</span>, তারপর পূর্ণসংখ্যা চাইলে <span class="mono">int(float(&quot;7.5&quot;))</span> → <span class="mono">7</span>।</li>
+</ol></div>
+<span class="ans">(ক) &quot;1525&quot; (str), (খ) 40 (int), (গ) ValueError; সমাধান: int(float(&quot;7.5&quot;)) = 7</span></div></details>
+</section>
+
+<section class="chap" id="operators" data-title="অপারেটর ও প্রাধান্যক্রম" data-n="৫.৮">
+<div class="sec-head"><span class="num">৫.৮</span><h2>পাইথনের অপারেটর ও প্রাধান্যক্রম<span class="en">Operators and Precedence</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>গাণিতিক হিসাব, তুলনা এবং যৌক্তিক সিদ্ধান্ত নেওয়ার জন্য যে চিহ্ন বা কীওয়ার্ড ব্যবহৃত হয়, তাকে <b>অপারেটর (operator)</b> বলে। যে মানগুলোর ওপর অপারেটর কাজ করে, তাদের বলে <b>অপারেন্ড (operand)</b>।</p>
+
+<h3>১. গাণিতিক অপারেটর (Arithmetic Operators)</h3>
+<div class="tw"><table class="t">
+<tr><th>অপারেটর</th><th>নাম</th><th>কাজ</th><th>উদাহরণ (পাইথন ৩)</th><th>ফলাফল ও টাইপ</th></tr>
+<tr><td><span class="mono">+</span></td><td>যোগ</td><td>দুটি সংখ্যা যোগ করে</td><td><span class="mono">14 + 5</span></td><td><span class="mono">19</span> <span class="type-badge t-int">int</span></td></tr>
+<tr><td><span class="mono">-</span></td><td>বিয়োগ</td><td>প্রথমটি থেকে দ্বিতীয়টি বিয়োগ করে</td><td><span class="mono">14 - 5</span></td><td><span class="mono">9</span> <span class="type-badge t-int">int</span></td></tr>
+<tr><td><span class="mono">*</span></td><td>গুণ</td><td>গুণফল নির্ণয় করে</td><td><span class="mono">14 * 5</span></td><td><span class="mono">70</span> <span class="type-badge t-int">int</span></td></tr>
+<tr><td><span class="mono">/</span></td><td>ভাগ (True Division)</td><td>দশমিকসহ ভাগফল দেয় (সর্বদা <span class="mono">float</span>)</td><td><span class="mono">7 / 2</span> এবং <span class="mono">8 / 2</span></td><td><span class="mono">3.5</span> ও <span class="mono">4.0</span> <span class="type-badge t-float">float</span></td></tr>
+<tr><td><span class="mono">//</span></td><td>ফ্লোর ডিভিশন (Floor Division)</td><td>ভাগফলকে ঠিক নিচের পূর্ণসংখ্যায় (floor) নামায়</td><td><span class="mono">7 // 2</span> এবং <span class="mono">-7 // 2</span></td><td><span class="mono">3</span> ও <span class="mono">-4</span> <span class="type-badge t-int">int</span></td></tr>
+<tr><td><span class="mono">%</span></td><td>মডুলাস (Modulus)</td><td>ভাগশেষ নির্ণয় করে (ভাজকের চিহ্ন ধরে রাখে)</td><td><span class="mono">7 % 2</span> এবং <span class="mono">-7 % 2</span></td><td><span class="mono">1</span> ও <span class="mono">1</span> <span class="type-badge t-int">int</span></td></tr>
+<tr><td><span class="mono">**</span></td><td>এক্সপোনেন্ট (Exponent)</td><td>সূচক বা ঘাত নির্ণয় করে (ডান থেকে বাঁয়ে চলে)</td><td><span class="mono">2 ** 3 ** 2</span></td><td><span class="mono">512</span> <span class="type-badge t-int">int</span></td></tr>
+</table></div>
+
+<div class="note"><b>খুব গুরুত্বপূর্ণ তিনটি পাইথন ৩ নিয়ম:</b><br>
+১. <b>ঋণাত্মক ফ্লোর ডিভিশন ও মডুলাস:</b> ধনাত্মক সংখ্যায় <span class="mono">7 // 2 = 3</span> দেখে মনে হতে পারে শুধু দশমিক বাদ পড়েছে। কিন্তু ঋণাত্মক সংখ্যায় <span class="mono">-7 / 2 = -3.5</span>—সংখ্যারেখায় <span class="mono">-3.5</span>-এর ঠিক <i>নিচের</i> পূর্ণসংখ্যা হলো <span class="mono">-4</span> (<span class="mono">-3</span> নয়)! তাই <span class="mono">-7 // 2 = -4</span>। আর পাইথনে সব সময় <span class="mono">a == (a // b) * b + (a % b)</span> সত্য থাকে, তাই <span class="mono">-7 % 2 = -7 - (-4) * 2 = 1</span>।<br>
+২. <b>সূচক (<span class="mono">**</span>) ডান থেকে বাঁয়ে চলে:</b> <span class="mono">2 ** 3 ** 2</span> মানে <span class="mono">2 ** (3 ** 2) = 2 ** 9 = 512</span> (কখনোই <span class="mono">(2 ** 3) ** 2 = 64</span> নয়)।<br>
+৩. <b>শূন্য দিয়ে ভাগ:</b> <span class="mono">/</span>, <span class="mono">//</span> বা <span class="mono">%</span>-এর ডানে <span class="mono">0</span> থাকলে পাইথন <b><span class="mono">ZeroDivisionError</span></b> দেখায়।</div>
+
+<h3>২. তুলনামূলক অপারেটর (Comparison Operators)</h3>
+<p>দুটি মান তুলনা করতে <span class="mono">==</span> (সমান), <span class="mono">!=</span> (সমান নয়), <span class="mono">&gt;</span> (বড়), <span class="mono">&lt;</span> (ছোট), <span class="mono">&gt;=</span> (বড় বা সমান) এবং <span class="mono">&lt;=</span> (ছোট বা সমান) ব্যবহৃত হয়। এদের ফলাফল সব সময় বুলিয়ান (<span class="mono">True</span> বা <span class="mono">False</span>)।</p>
+<p>খেয়াল রেখো: একটি <span class="mono">=</span> মানে চলকে মান রাখা (assignment), আর দুটি <span class="mono">==</span> মানে দুটি মান সমান কি না পরীক্ষা করা। পাইথনের একটি দারুণ সুবিধা হলো <b>চেইনড তুলনা (chained comparison)</b> <span class="extra-tag">বাড়তি জানা</span>: তুমি গণিতের মতো সরাসরি <span class="mono">0 &lt; a &lt; 10</span> লিখতে পারো, যার অর্থ <span class="mono">(0 &lt; a) and (a &lt; 10)</span>।</p>
+
+<h3>৩. লজিক্যাল অপারেটর (Logical Operators) ও সত্যক সারণি</h3>
+<p>একাধিক শর্ত যুক্ত বা উল্টে দেওয়ার জন্য <span class="mono">and</span>, <span class="mono">or</span> এবং <span class="mono">not</span> ব্যবহৃত হয়। নিচে এদের সম্পূর্ণ <b>সত্যক সারণি (truth table)</b>:</p>
+<div class="tw"><table class="t c" id="logicTT">
+<tr><th><span class="mono">P</span></th><th><span class="mono">Q</span></th><th><span class="mono">P and Q</span> (দুটিই সত্য হলে True)</th><th><span class="mono">P or Q</span> (কমপক্ষে একটি সত্য হলে True)</th><th><span class="mono">not P</span> (উল্টো মান)</th></tr>
+<tr><td class="mono">True</td><td class="mono">True</td><td class="mono">True</td><td class="mono">True</td><td class="mono">False</td></tr>
+<tr><td class="mono">True</td><td class="mono">False</td><td class="mono">False</td><td class="mono">True</td><td class="mono">False</td></tr>
+<tr><td class="mono">False</td><td class="mono">True</td><td class="mono">False</td><td class="mono">True</td><td class="mono">True</td></tr>
+<tr><td class="mono">False</td><td class="mono">False</td><td class="mono">False</td><td class="mono">False</td><td class="mono">True</td></tr>
+</table></div>
+
+<h3>অপারেটরের প্রাধান্যক্রম (Operator Precedence)</h3>
+<p>একই এক্সপ্রেশনে একাধিক অপারেটর থাকলে পাইথন কোনটি আগে হিসাব করবে, তা নিচের ক্রমে ঠিক হয় (ওপর থেকে নিচে প্রাধান্য কমে):</p>
+<ol>
+  <li><b>বন্ধনী:</b> <span class="mono">()</span> — সবার আগে।</li>
+  <li><b>সূচক:</b> <span class="mono">**</span> — ডান থেকে বাঁয়ে।</li>
+  <li><b>একক চিহ্ন:</b> <span class="mono">+x</span>, <span class="mono">-x</span>।</li>
+  <li><b>গুণ ও ভাগ গোষ্ঠী:</b> <span class="mono">*</span>, <span class="mono">/</span>, <span class="mono">//</span>, <span class="mono">%</span> — বাঁ থেকে ডানে।</li>
+  <li><b>যোগ ও বিয়োগ:</b> <span class="mono">+</span>, <span class="mono">-</span> — বাঁ থেকে ডানে।</li>
+  <li><b>তুলনামূলক:</b> <span class="mono">&lt;</span>, <span class="mono">&lt;=</span>, <span class="mono">&gt;</span>, <span class="mono">&gt;=</span>, <span class="mono">==</span>, <span class="mono">!=</span>।</li>
+  <li><b>লজিক্যাল:</b> আগে <span class="mono">not</span> → তারপর <span class="mono">and</span> → সবার শেষে <span class="mono">or</span>।</li>
+</ol>
+
+<div class="lab" id="ex">
+  <div class="lab-head"><b>পাইথন ৩ এক্সপ্রেশন ইভ্যালুয়েটর</b><span class="tag">প্রতি ধাপে কোন অপারেটর আগে চলে এবং মানের টাইপ কী হয় দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="exSvg" viewBox="0 0 420 296" role="img" aria-label="পাইথন এক্সপ্রেশনের ধাপে ধাপে প্রাধান্যক্রম ও ডেটা টাইপ বিশ্লেষণ"></svg></div>
+    <div class="controls">
+      <div class="expr-grid" id="exList" aria-label="পাইথন এক্সপ্রেশন বেছে নাও"></div>
+      <div class="ctl"><label for="exA">a (-20 থেকে 20) <output id="exAo">7</output></label><input type="range" id="exA" min="-20" max="20" step="1" value="7"></div>
+      <div class="ctl"><label for="exB">b (-20 থেকে 20) <output id="exBo">2</output></label><input type="range" id="exB" min="-20" max="20" step="1" value="2"></div>
+      <div class="btns" id="exPre">
+        <button class="b" type="button" data-a="7" data-b="2">a=7, b=2</button>
+        <button class="b" type="button" data-a="-7" data-b="2">a=-7, b=2</button>
+        <button class="b" type="button" data-a="10" data-b="0">b=0 (ত্রুটি)</button>
+        <button class="b" type="button" data-a="0" data-b="3">a=0, b=3</button>
+        <button class="b" type="button" data-a="5" data-b="4">a=5, b=4</button>
+      </div>
+      <p class="verdict" id="exMsg" aria-live="polite" hidden></p>
+      <dl class="readout" id="exOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>প্রাধান্যক্রমে ধাপে ধাপে মূল্যায়ন</h6>
+    <ol id="exWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৯:</b> পাইথন ৩-এ <span class="mono">-7 // 2</span>, <span class="mono">-7 % 2</span>, <span class="mono">7 / 2</span>, <span class="mono">8 / 2</span> এবং <span class="mono">2 ** 3 ** 2</span>—প্রতিটির মান ও ডেটা টাইপ নির্ণয় করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div><span class="mono">/</span> সর্বদা <span class="mono">float</span> দেয়; <span class="mono">//</span> নিচের পূর্ণসংখ্যায় নামায়; <span class="mono">%</span>-এ <span class="mono">a == (a // b) * b + (a % b)</span> সত্য থাকে; <span class="mono">**</span> ডান থেকে বাঁয়ে চলে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">-7 // 2</span>: প্রকৃত ভাগফল <span class="mono">-3.5</span>; এর নিচের পূর্ণসংখ্যা <span class="mono">-4</span> (<span class="mono">int</span>)।</li>
+  <li><span class="mono">-7 % 2</span>: <span class="mono">-7 - (-4) * 2 = -7 + 8 = 1</span> (<span class="mono">int</span>)।</li>
+  <li><span class="mono">7 / 2 = 3.5</span> (<span class="mono">float</span>) এবং <span class="mono">8 / 2 = 4.0</span> (<span class="mono">float</span>, পূর্ণসংখ্যা হলেও <span class="mono">float</span> হয়)।</li>
+  <li><span class="mono">2 ** 3 ** 2</span>: ডান থেকে বাঁয়ে <span class="mono">3 ** 2 = 9</span>, এরপর <span class="mono">2 ** 9 = 512</span> (<span class="mono">int</span>)।</li>
+</ol></div>
+<span class="ans">-4 (int), 1 (int), 3.5 (float), 4.0 (float), 512 (int)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১০:</b> <span class="mono">a = 6</span> এবং <span class="mono">b = -3</span> হলে <span class="mono">0 &lt; a &lt; 10 and not (b &gt; 0)</span> এক্সপ্রেশনটির মান ধাপে ধাপে নির্ণয় করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">a = 6</span>, <span class="mono">b = -3</span>।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>বন্ধনীর ভেতরে <span class="mono">(b &gt; 0)</span> অর্থাৎ <span class="mono">(-3 &gt; 0)</span> → <span class="mono">False</span>।</li>
+  <li>চেইনড তুলনা <span class="mono">0 &lt; 6 &lt; 10</span> → <span class="mono">(0 &lt; 6) and (6 &lt; 10)</span> → <span class="mono">True and True</span> → <span class="mono">True</span>।</li>
+  <li>এবার <span class="mono">not False</span> → <span class="mono">True</span> (<span class="mono">and</span>-এর আগে <span class="mono">not</span> চলে)।</li>
+  <li>শেষে <span class="mono">True and True</span> → <span class="mono">True</span> (<span class="mono">bool</span>)।</li>
+</ol></div>
+<span class="ans">True (bool)</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="নিয়ম ও অপারেটর সারসংক্ষেপ" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় নিয়ম, প্রতীক ও অপারেটর সারসংক্ষেপ<span class="en">Quick reference sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="বিষয় বা অপারেটর খোঁজো, যেমন ফ্লোর, OOP, ফ্লোচার্ট বা input" aria-label="নিয়ম খোঁজো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">ভাষার ৫ প্রজন্ম (1GL–5GL)</div><div class="eq mono">মেশিন · অ্যাসেম্বলি · উচ্চস্তর · 4GL · 5GL</div><div class="fw">1GL: 0/1; 2GL: নেমোনিক; 3GL: Python/C/Java; 4GL: SQL/MATLAB; 5GL: Prolog।</div></div>
+<div class="fitem"><div class="fn">অনুবাদক প্রোগ্রাম (Translators)</div><div class="eq mono">অ্যাসেম্বলার · কম্পাইলার · ইন্টারপ্রেটার</div><div class="fw">কম্পাইলার পুরো কোড একসাথে (অবজেক্ট ফাইল বানায়); ইন্টারপ্রেটার লাইন-বাই-লাইন (Python)।</div></div>
+<div class="fitem"><div class="fn">কাঠামোগত প্রোগ্রামিং (Structured)</div><div class="eq mono">অনুক্রম · বাছাই · পুনরাবৃত্তি</div><div class="fw">Sequence, Selection (if-else) ও Iteration (for/while)।</div></div>
+<div class="fitem"><div class="fn">OOP-এর ৪ মূল নীতি</div><div class="eq mono">এনক্যাপসুলেশন · অ্যাবস্ট্রাকশন · ইনহ্যারিটেন্স · পলিমরফিজম</div><div class="fw">অবজেক্টের থাকে অ্যাট্রিবিউট (ডেটা) ও মেথড (কাজ)।</div></div>
+<div class="fitem"><div class="fn">ডিজাইন কৌশল</div><div class="eq mono">টপ-ডাউন বনাম বটম-আপ</div><div class="fw">টপ-ডাউন: বড় সমস্যা থেকে ছোট ভাগে; বটম-আপ: ছোট অংশ জুড়ে বড় প্রোগ্রাম।</div></div>
+<div class="fitem"><div class="fn">কম্পিউটেশনাল থিংকিং (৪ ধাপ)</div><div class="eq mono">সমস্যা ভাঙা → প্যাটার্ন → বিমূর্তকরণ → অ্যালগরিদম</div><div class="fw">Decomposition, Pattern Recognition, Abstraction, Algorithm Design।</div></div>
+<div class="fitem"><div class="fn">IPO মডেল</div><div class="eq mono">Input → Process → Output</div><div class="fw">কী নেব, কী হিসাব করব, শেষে কী দেখাব—তা ছকে সাজানো।</div></div>
+<div class="fitem"><div class="fn">ফ্লোচার্টের প্রতীক (Flowchart)</div><div class="eq mono">ওভাল · সামান্তরিক · আয়তক্ষেত্র · রম্বস · তীর</div><div class="fw">শুরু/শেষ, ইনপুট/আউটপুট, প্রসেস, সিদ্ধান্ত (হ্যাঁ/না), প্রবাহ দিক।</div></div>
+<div class="fitem"><div class="fn">চলক নামকরণের নিয়ম</div><div class="eq mono">A–Z, a–z, 0–9, _ (অঙ্ক দিয়ে শুরু নয়)</div><div class="fw">স্পেস বা হাইফেন নেই, কেস-সেন্সিটিভ, পাইথন কীওয়ার্ড নিষিদ্ধ।</div></div>
+<div class="fitem"><div class="fn">৪টি মৌলিক ডেটা টাইপ</div><div class="eq mono">int · float · str · bool</div><div class="fw">টাইপ দেখতে <span class="mono">type(x)</span>; যেমন <span class="mono">25</span> int, <span class="mono">25.0</span> float, <span class="mono">&quot;25&quot;</span> str।</div></div>
+<div class="fitem"><div class="fn">input() ও টাইপ কাস্টিং</div><div class="eq mono">int() · float() · str() · bool()</div><div class="fw"><span class="mono">input()</span> সব সময় <span class="mono">str</span> দেয়; <span class="mono">int(&quot;3.5&quot;)</span> → ValueError; <span class="mono">bool(&quot;False&quot;)</span> → True।</div></div>
+<div class="fitem"><div class="fn">ভাগ, ফ্লোর ডিভিশন ও মডুলাস</div><div class="eq mono">a == (a // b) * b + (a % b)</div><div class="fw"><span class="mono">7/2 = 3.5</span> (float), <span class="mono">-7//2 = -4</span> (int), <span class="mono">-7%2 = 1</span> (int); <span class="mono">b=0</span> হলে ZeroDivisionError।</div></div>
+<div class="fitem"><div class="fn">সূচক (Exponentiation)</div><div class="eq mono">2 ** 3 ** 2 = 2 ** 9 = 512</div><div class="fw"><span class="mono">**</span> ডান থেকে বাঁয়ে (right-associative) হিসাব হয়।</div></div>
+<div class="fitem"><div class="fn">= বনাম == এবং চেইনড তুলনা</div><div class="eq mono">x = 5 (মান রাখা) · x == 5 (যাচাই)</div><div class="fw">চেইনড তুলনা: <span class="mono">0 &lt; a &lt; 10</span> মানে <span class="mono">(0 &lt; a) and (a &lt; 10)</span>।</div></div>
+<div class="fitem"><div class="fn">অপারেটর প্রাধান্যক্রম</div><div class="eq mono">() → ** → * / // % → + - → তুলনা → not → and → or</div><div class="fw">একই প্রাধান্যে <span class="mono">**</span> ছাড়া বাকিগুলো বাঁ থেকে ডানে চলে।</div></div>
+<div class="fitem"><div class="fn">সাধারণ ত্রুটি (Errors)</div><div class="eq mono">SyntaxError · ValueError · ZeroDivisionError</div><div class="fw">ভুল ব্যাকরণ/চলক নামে SyntaxError; অবৈধ কাস্টিংয়ে ValueError; 0 দিয়ে ভাগে ZeroDivisionError।</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো নিয়ম বা অপারেটর মেলেনি।</p>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions (board-style)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রশ্নগুলো বোর্ডের ধাঁচে এই পাঠের জন্য নতুন করে তৈরি। আগে নিজে খাতায় উত্তর সাজাও, তারপর সমাধান খুলে মিলিয়ে নাও।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> কলেজের বিজ্ঞান ক্লাবের জন্য দুটি সফটওয়্যার বানানো হচ্ছে। রাইসা তার প্রোগ্রামটি এমন এক উচ্চস্তরের ভাষায় লিখছে যা এক লাইন করে পড়ে ও চালায় এবং আলাদা অবজেক্ট ফাইল তৈরি করে না। অন্যদিকে নাবিলের ব্যবহৃত ভাষায় পুরো সোর্স কোড একবারে অনুবাদ হয়ে অবজেক্ট ফাইল তৈরি হয়। পরে পুরো প্রকল্পটি বড় হওয়ায় তারা <span class="mono">Student</span> ও <span class="mono">Event</span> নামে আলাদা অবজেক্ট বানিয়ে কাজ ভাগ করে নিল।<br>(ক) অ্যাসেম্বলি ভাষায় নেমোনিক (mnemonic) কী? (খ) উচ্চস্তরের ভাষায় লেখা সোর্স কোড সরাসরি প্রসেসরে চালানো যায় না কেন? (গ) রাইসা ও নাবিলের ব্যবহৃত অনুবাদক প্রোগ্রাম দুটির মধ্যে চারটি পার্থক্য লেখো। (ঘ) বড় প্রকল্পের জন্য তারা যে প্রোগ্রাম ডিজাইন মডেলটি বেছে নিল, তার চারটি মূল নীতির আলোকে এর উপযোগিতা বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>অ্যাসেম্বলি ভাষায় (2GL) জটিল বাইনারি নির্দেশের বদলে সহজে মনে রাখার জন্য ব্যবহৃত সংক্ষিপ্ত ইংরেজি সাংকেতিক শব্দকে (যেমন <span class="mono">ADD</span>, <span class="mono">SUB</span>, <span class="mono">MOV</span>) নেমোনিক বলে।</div></div>
+<div class="row"><b>(খ)</b><div>কম্পিউটারের প্রসেসর কেবল বাইনারি <span class="mono">0</span> ও <span class="mono">1</span> দিয়ে গঠিত মেশিন কোড বুঝতে পারে। উচ্চস্তরের ভাষায় লেখা সোর্স কোড মানুষের বোধগম্য ইংরেজি শব্দ ও গাণিতিক চিহ্নে লেখা থাকে, তাই কম্পাইলার বা ইন্টারপ্রেটার দিয়ে মেশিন কোডে অনুবাদ না করা পর্যন্ত প্রসেসর তা নির্বাহ করতে পারে না।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>রাইসা ব্যবহার করছে <b>ইন্টারপ্রেটার</b> (যেমন পাইথনে) এবং নাবিল ব্যবহার করছে <b>কম্পাইলার</b>।</li>
+  <li><b>অনুবাদ পদ্ধতি:</b> ইন্টারপ্রেটার এক লাইন করে পড়ে ও চালায়; কম্পাইলার পুরো সোর্স কোড একবারে অনুবাদ করে।</li>
+  <li><b>অবজেক্ট ফাইল:</b> ইন্টারপ্রেটার আলাদা অবজেক্ট ফাইল তৈরি করে না; কম্পাইলার আলাদা অবজেক্ট ফাইল তৈরি করে।</li>
+  <li><b>গতি ও ডিবাগিং:</b> কম্পাইলারের প্রোগ্রাম দ্রুত চলে এবং সব ভুল একসাথে দেখায়; ইন্টারপ্রেটার তুলনামূলক ধীরে চলে তবে প্রথম ভুলেই থেমে যাওয়ায় ডিবাগিং সহজ হয়।</li>
+  <li><b>মেমোরি:</b> ইন্টারপ্রেটারে কম মেমোরি লাগে, কম্পাইলারে তুলনামূলক বেশি মেমোরি লাগে।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>তারা <b>অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিং (OOP)</b> মডেল বেছে নিয়েছে, যেখানে <span class="mono">Student</span> ও <span class="mono">Event</span> হলো অবজেক্ট।</li>
+  <li><b>এনক্যাপসুলেশন:</b> প্রতিটি অবজেক্টের ডেটা (অ্যাট্রিবিউট) ও কাজ (মেথড) একসাথে সুরক্ষিত থাকায় এক অংশের পরিবর্তনে অন্য অংশের ডেটা নষ্ট হয় না।</li>
+  <li><b>অ্যাবস্ট্রাকশন:</b> ভেতরের জটিল হিসাব লুকিয়ে শুধু প্রয়োজনীয় ইন্টারফেস দেখানো যায়, ফলে দলের সবাই সহজে একসাথে কাজ করতে পারে।</li>
+  <li><b>ইনহ্যারিটেন্স:</b> সাধারণ বৈশিষ্ট্য একটি মূল ক্লাসে রেখে নতুন ক্লাসে উত্তরাধিকারসূত্রে পাওয়া যায়—কোড পুনরায় লিখতে হয় না।</li>
+  <li><b>পলিমরফিজম:</b> একই নামের মেথড ভিন্ন অবজেক্টে নিজস্বভাবে কাজ করতে পারে। ফলে বড় সফটওয়্যার রক্ষণাবেক্ষণ ও সম্প্রসারণ অনেক সহজ হয়।</li>
+</ol></div>
+<span class="ans">(গ) রাইসা: ইন্টারপ্রেটার, নাবিল: কম্পাইলার (ঘ) OOP-এর চার নীতি: এনক্যাপসুলেশন, অ্যাবস্ট্রাকশন, ইনহ্যারিটেন্স, পলিমরফিজম</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> একটি অনলাইন বইয়ের দোকান বইয়ের একক দাম (<span class="mono">price</span>) ও সংখ্যা (<span class="mono">qty</span>) ইনপুট নিয়ে মোট দাম হিসাব করে। মোট দাম <span class="mono">500</span> টাকা বা তার বেশি হলে <span class="mono">10%</span> ছাড় দেয়, নতুবা ছাড় <span class="mono">0</span>। শেষে প্রদেয় বিল (<span class="mono">payable</span>) প্রিন্ট করে।<br>(ক) সিউডোকোড কী? (খ) কোড লেখার আগে ড্রাই রান করা গুরুত্বপূর্ণ কেন? (গ) সমস্যাটির জন্য IPO টেবিল ও অ্যালগরিদম লেখো। (ঘ) দুটি ভিন্ন ক্রয়—(১) <span class="mono">price = 180, qty = 3</span> এবং (২) <span class="mono">price = 200, qty = 2</span>—এর জন্য পাইথন কোডের ধাপসহ ট্রেস টেবিল তৈরি করে প্রদেয় বিল নির্ণয় করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>কোনো নির্দিষ্ট প্রোগ্রামিং ভাষার কঠোর ব্যাকরণ অনুসরণ না করে সহজ ভাষায় প্রোগ্রামের আদলে অ্যালগরিদম লেখার পদ্ধতিকে সিউডোকোড বলে।</div></div>
+<div class="row"><b>(খ)</b><div>ড্রাই রান হলো খাতা-কলমে নমুনা ইনপুট বসিয়ে অ্যালগরিদম চালিয়ে দেখা। এতে চলকের মান প্রতিটি ধাপে ঠিকমতো বদলাচ্ছে কি না এবং শর্তের শাখা সঠিক পথে যাচ্ছে কি না তা কোড লেখার আগেই যাচাই করা যায়—ফলে যুক্তিগত ভুল আগেই ধরা পড়ে।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li><b>IPO টেবিল:</b> Input: <span class="mono">price</span>, <span class="mono">qty</span>। Process: <span class="mono">subtotal = price * qty</span>; যদি <span class="mono">subtotal &gt;= 500</span> হয় তবে <span class="mono">discount = subtotal * 0.10</span>, নতুবা <span class="mono">discount = 0</span>; <span class="mono">payable = subtotal - discount</span>। Output: <span class="mono">payable</span>।</li>
+  <li><b>অ্যালগরিদম:</b> ধাপ ১: শুরু। ধাপ ২: <span class="mono">price</span> ও <span class="mono">qty</span> ইনপুট নাও। ধাপ ৩: <span class="mono">subtotal = price * qty</span> হিসাব করো। ধাপ ৪: যদি <span class="mono">subtotal &gt;= 500</span> হয় তবে <span class="mono">discount = subtotal * 0.10</span> ধরো, নতুবা <span class="mono">discount = 0</span> ধরো। ধাপ ৫: <span class="mono">payable = subtotal - discount</span> বের করো। ধাপ ৬: <span class="mono">payable</span> প্রিন্ট করো। ধাপ ৭: শেষ।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li><b>পাইথন কোডের মূল অংশ:</b> <span class="mono">subtotal = price * qty</span> → <span class="mono">if subtotal &gt;= 500: discount = subtotal * 0.10</span> → <span class="mono">else: discount = 0</span> → <span class="mono">payable = subtotal - discount</span> → <span class="mono">print(payable)</span>।</li>
+  <li><b>ট্রেস ১ (<span class="mono">price = 180, qty = 3</span>):</b> <span class="mono">subtotal = 540</span> → শর্ত <span class="mono">540 &gt;= 500</span> (<span class="mono">True</span>) → <span class="mono">discount = 540 * 0.10 = 54.0</span> → <span class="mono">payable = 540 - 54.0 = 486.0</span>।</li>
+  <li><b>ট্রেস ২ (<span class="mono">price = 200, qty = 2</span>):</b> <span class="mono">subtotal = 400</span> → শর্ত <span class="mono">400 &gt;= 500</span> (<span class="mono">False</span>) → <span class="mono">discount = 0</span> → <span class="mono">payable = 400 - 0 = 400</span>।</li>
+</ol></div>
+<span class="ans">(ঘ) প্রথম ক্রয়ে প্রদেয় বিল 486.0 টাকা (ছাড় 54.0); দ্বিতীয় ক্রয়ে 400 টাকা (ছাড় 0)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> সাদিয়া দুটি বিষয়ের নম্বর যোগ করার জন্য নিচের পাইথন কোডটি লিখল:<br><span class="mono">m1 = input(&quot;প্রথম নম্বর: &quot;)</span><br><span class="mono">m2 = input(&quot;দ্বিতীয় নম্বর: &quot;)</span><br><span class="mono">total = m1 + m2</span><br><span class="mono">print(total)</span><br>সে <span class="mono">75</span> এবং <span class="mono">80</span> ইনপুট দিয়ে ফলাফল পেল <span class="mono">7580</span>! অন্যদিকে তার ভাই তানভীর <span class="mono">int(&quot;82.5&quot;)</span> চালাতে গিয়ে <span class="mono">ValueError</span> পেল।<br>(ক) টাইপ কাস্টিং কী? (খ) পাইথনে <span class="mono">bool(&quot;False&quot;)</span>-এর মান <span class="mono">True</span> হয় কেন? (গ) সাদিয়ার প্রোগ্রামে <span class="mono">7580</span> আসার কারণ ব্যাখ্যা করে <span class="mono">75</span> ও <span class="mono">80</span>-এর সঠিক মোট ও গড় নির্ণয়ের পাইথন কোড লেখো। (ঘ) তানভীরের <span class="mono">ValueError</span>-এর কারণ বিশ্লেষণ করো এবং <span class="mono">82.5</span> ও <span class="mono">77.5</span> দশমিক নম্বরের সঠিক মোট, গড় ও তাদের ডেটা টাইপ দেখাও।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>এক ডেটা টাইপের মানকে ফাংশন (যেমন <span class="mono">int()</span>, <span class="mono">float()</span>, <span class="mono">str()</span>, <span class="mono">bool()</span>) ব্যবহার করে অন্য ডেটা টাইপে রূপান্তর করাকে টাইপ কাস্টিং বলে।</div></div>
+<div class="row"><b>(খ)</b><div>স্ট্রিংয়ের ক্ষেত্রে <span class="mono">bool()</span> শুধু দেখে স্ট্রিংটি খালি (<span class="mono">&quot;&quot;</span>) কি না। <span class="mono">&quot;False&quot;</span> শব্দের ভেতরে ৫টি অক্ষর আছে—এটি খালি নয়। তাই <span class="mono">bool(&quot;False&quot;)</span>-এর মান <span class="mono">True</span> হয়।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li><b>কারণ:</b> <span class="mono">input()</span> সব সময় <span class="mono">str</span> দেয়। তাই <span class="mono">m1 = &quot;75&quot;</span> ও <span class="mono">m2 = &quot;80&quot;</span> স্ট্রিং হিসেবে জোড়া লেগে <span class="mono">&quot;75&quot; + &quot;80&quot; = &quot;7580&quot;</span> হয়েছে।</li>
+  <li><b>সঠিক কোড:</b> <span class="mono">m1 = int(input(&quot;প্রথম নম্বর: &quot;))</span>; <span class="mono">m2 = int(input(&quot;দ্বিতীয় নম্বর: &quot;))</span>; <span class="mono">total = m1 + m2</span>; <span class="mono">avg = total / 2</span>; <span class="mono">print(total, avg)</span>।</li>
+  <li><b>ফলাফল:</b> <span class="mono">total = 75 + 80 = 155</span> (<span class="mono">int</span>), <span class="mono">avg = 155 / 2 = 77.5</span> (<span class="mono">float</span>)।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li><b>কারণ:</b> <span class="mono">int()</span> কেবল পূর্ণসংখ্যার স্ট্রিং (যেমন <span class="mono">&quot;82&quot;</span>) গ্রহণ করে; স্ট্রিংয়ের ভেতরে দশমিক বিন্দু (<span class="mono">.</span>) থাকায় <span class="mono">int(&quot;82.5&quot;)</span> সরাসরি <span class="mono">ValueError</span> দেখায়।</li>
+  <li><b>সমাধান:</b> দশমিক নম্বর নিতে <span class="mono">float()</span> ব্যবহার করতে হবে: <span class="mono">t1 = float(&quot;82.5&quot;)</span>, <span class="mono">t2 = float(&quot;77.5&quot;)</span>।</li>
+  <li><b>হিসাব ও টাইপ:</b> <span class="mono">total = 82.5 + 77.5 = 160.0</span> (<span class="mono">float</span>) এবং <span class="mono">avg = 160.0 / 2 = 80.0</span> (<span class="mono">float</span>)। (শুধু পূর্ণ অংশ চাইলে <span class="mono">int(float(&quot;82.5&quot;)) = 82</span> করা যায়।)</li>
+</ol></div>
+<span class="ans">(গ) মোট 155 (int), গড় 77.5 (float) (ঘ) float() ব্যবহারে মোট 160.0 (float), গড় 80.0 (float)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> একটি পাইথন ৩ প্রোগ্রামে <span class="mono">x = -13</span>, <span class="mono">y = 4</span> এবং <span class="mono">z = 2</span> ধরে নিচের পাঁচটি এক্সপ্রেশন লেখা হলো:<br>(i) <span class="mono">x / y</span> &nbsp; (ii) <span class="mono">x // y</span> &nbsp; (iii) <span class="mono">x % y</span> &nbsp; (iv) <span class="mono">2 ** 3 ** z</span> &nbsp; (v) <span class="mono">0 &lt; y &lt; 10 and not (x &gt; 0)</span><br>(ক) অপারেটরের প্রাধান্যক্রম (precedence) কী? (খ) পাইথনে <span class="mono">=</span> এবং <span class="mono">==</span>-এর পার্থক্য উদাহরণসহ লেখো। (গ) প্রথম চারটি এক্সপ্রেশনের মান ও ডেটা টাইপ ধাপে ধাপে নির্ণয় করো। (ঘ) পঞ্চম এক্সপ্রেশনটির মান ধাপে ধাপে নির্ণয় করো এবং <span class="mono">y = 0</span> হলে (i)–(iii) এক্সপ্রেশনগুলোতে কী ঘটবে তা বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>একটি এক্সপ্রেশনে একাধিক অপারেটর থাকলে কোন অপারেটরের কাজ আগে এবং কোনটির কাজ পরে সম্পন্ন হবে, তার নির্ধারিত অগ্রাধিকার ক্রমকে অপারেটরের প্রাধান্যক্রম বলে।</div></div>
+<div class="row"><b>(খ)</b><div><span class="mono">=</span> হলো অ্যাসাইনমেন্ট অপারেটর, যা ডান পাশের মান বাঁ পাশের চলকে জমা রাখে (যেমন <span class="mono">age = 17</span>)। আর <span class="mono">==</span> হলো তুলনামূলক অপারেটর, যা দুই পাশের মান সমান কি না যাচাই করে <span class="mono">True</span> বা <span class="mono">False</span> দেয় (যেমন <span class="mono">age == 17</span> → <span class="mono">True</span>)।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li><b>(i) <span class="mono">x / y</span>:</b> <span class="mono">-13 / 4 = -3.25</span> (<span class="mono">float</span>)।</li>
+  <li><b>(ii) <span class="mono">x // y</span>:</b> <span class="mono">-3.25</span>-এর ঠিক নিচের পূর্ণসংখ্যা <span class="mono">-4</span>, তাই <span class="mono">-13 // 4 = -4</span> (<span class="mono">int</span>)।</li>
+  <li><b>(iii) <span class="mono">x % y</span>:</b> <span class="mono">-13 - (-4) * 4 = -13 + 16 = 3</span> (<span class="mono">int</span>)। যাচাই: <span class="mono">(-4) * 4 + 3 = -13</span>।</li>
+  <li><b>(iv) <span class="mono">2 ** 3 ** z</span>:</b> <span class="mono">**</span> ডান থেকে বাঁয়ে চলে, তাই আগে <span class="mono">3 ** 2 = 9</span>, এরপর <span class="mono">2 ** 9 = 512</span> (<span class="mono">int</span>)।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li><b>পঞ্চম এক্সপ্রেশন:</b> <span class="mono">0 &lt; 4 &lt; 10 and not (-13 &gt; 0)</span>।</li>
+  <li>বন্ধনীর ভেতরে <span class="mono">(-13 &gt; 0)</span> → <span class="mono">False</span>; চেইনড তুলনা <span class="mono">0 &lt; 4 &lt; 10</span> → <span class="mono">True</span>।</li>
+  <li><span class="mono">not False</span> → <span class="mono">True</span>; শেষে <span class="mono">True and True</span> → <span class="mono">True</span> (<span class="mono">bool</span>)।</li>
+  <li><b><span class="mono">y = 0</span> হলে:</b> (i) <span class="mono">-13 / 0</span>, (ii) <span class="mono">-13 // 0</span> এবং (iii) <span class="mono">-13 % 0</span>—তিনটিতেই ভাজক শূন্য হওয়ায় পাইথন <b><span class="mono">ZeroDivisionError</span></b> দেখিয়ে প্রোগ্রাম থামিয়ে দেবে।</li>
+</ol></div>
+<span class="ans">(গ) -3.25 (float), -4 (int), 3 (int), 512 (int) (ঘ) True (bool); y=0 হলে তিনটিতেই ZeroDivisionError</span></div></details>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই সঠিক উত্তর, যুক্তি এবং সবচেয়ে প্রলুব্ধকর ভুল অপশনটি কেন ভুল তা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/ict/">← সব অধ্যায়: তথ্য ও যোগাযোগ প্রযুক্তি</a> · <a href="/hsc/ict/number-systems/">আগের পাঠ: সংখ্যা পদ্ধতি</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/ict-programming.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, el, arrow, text, readout, work, loop, sortGame } = Scholar;
+  const P = window.IctProgramming;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const press = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+
+  /* ---------- 1. Hero hook: Tea-making robot ---------- */
+  const teaSvg = $('#teaSvg'), teaList = $('#teaList'), teaMsg = $('#teaMsg');
+  let teaOrder = P.TEA_DEFAULT_ORDER.slice();
+  let teaSim = P.simulateTea(teaOrder);
+  let teaStepIdx = 5; // 0 = before step 1, 1..5 = after step k
+  let teaAccum = 0;
+
+  function teaDrawSvg(st, curStep, isDone, isFail) {
+    teaSvg.textContent = '';
+    // Kitchen counter
+    el('rect', { x: 16, y: 204, width: 388, height: 14, rx: 7, style: 'fill:var(--grid-strong)' }, teaSvg);
+    el('rect', { x: 24, y: 218, width: 372, height: 40, rx: 10, style: 'fill:var(--sheet);stroke:var(--rule)' }, teaSvg);
+
+    // Robot head & body (left)
+    const robCol = isFail ? '--bad' : (st.served ? '--good' : '--a');
+    el('rect', { x: 34, y: 74, width: 72, height: 62, rx: 16, style: 'fill:var(--sky);stroke:var(' + robCol + ');stroke-width:2.4' }, teaSvg);
+    el('line', { x1: 70, y1: 74, x2: 70, y2: 56, style: 'stroke:var(' + robCol + ');stroke-width:2.5' }, teaSvg);
+    el('circle', { cx: 70, cy: 52, r: 6, style: 'fill:var(' + robCol + ')' }, teaSvg);
+    // Eyes
+    if (isFail) {
+      el('text', { x: 56, y: 108, 'text-anchor': 'middle', style: 'font:700 16px var(--mono);fill:var(--bad)', text: 'X' }, teaSvg);
+      el('text', { x: 84, y: 108, 'text-anchor': 'middle', style: 'font:700 16px var(--mono);fill:var(--bad)', text: 'X' }, teaSvg);
+      el('path', { d: 'M55,124 Q70,114 85,124', fill: 'none', style: 'stroke:var(--bad);stroke-width:2.4' }, teaSvg);
+    } else {
+      el('circle', { cx: 56, cy: 101, r: 5, style: 'fill:var(--ink)' }, teaSvg);
+      el('circle', { cx: 84, cy: 101, r: 5, style: 'fill:var(--ink)' }, teaSvg);
+      el('path', { d: st.served ? 'M54,118 Q70,130 86,118' : 'M58,120 L82,120', fill: 'none', style: 'stroke:var(--ink);stroke-width:2.4;stroke-linecap:round' }, teaSvg);
+    }
+    el('rect', { x: 44, y: 140, width: 52, height: 64, rx: 12, style: 'fill:var(--sheet);stroke:var(' + robCol + ');stroke-width:2' }, teaSvg);
+    el('text', { x: 70, y: 176, 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(--ink)', text: 'রোবট' }, teaSvg);
+
+    // Stove & Kettle (middle)
+    el('rect', { x: 148, y: 186, width: 100, height: 18, rx: 6, style: 'fill:var(--muted)' }, teaSvg);
+    if (st.waterBoiled || st.kettleBurnt) {
+      // Flame
+      el('path', { d: 'M172,186 Q180,166 188,186 Q198,162 208,186 Q216,166 224,186 Z', style: 'fill:var(--b)' }, teaSvg);
+    }
+    // Kettle body
+    const kFill = st.kettleBurnt ? '--bad-bg' : (st.kettleWater ? '--sky' : '--paper');
+    const kStroke = st.kettleBurnt ? '--bad' : '--ink';
+    el('rect', { x: 162, y: 112, width: 72, height: 62, rx: 14, style: 'fill:var(' + kFill + ');stroke:var(' + kStroke + ');stroke-width:2.2' }, teaSvg);
+    el('path', { d: 'M234,126 L252,118 L248,132 L234,138', fill: 'none', style: 'stroke:var(' + kStroke + ');stroke-width:2.2' }, teaSvg);
+    el('path', { d: 'M162,124 Q146,142 162,160', fill: 'none', style: 'stroke:var(' + kStroke + ');stroke-width:2.2' }, teaSvg);
+    if (st.kettleWater && !st.kettleBurnt) {
+      el('rect', { x: 166, y: 142, width: 64, height: 28, rx: 8, style: 'fill:var(--a);opacity:.35' }, teaSvg);
+      el('text', { x: 198, y: 160, 'text-anchor': 'middle', style: 'font:600 11.5px var(--body);fill:var(--ink)', text: st.waterBoiled ? 'ফুটন্ত পানি' : 'ঠান্ডা পানি' }, teaSvg);
+    } else if (st.kettleBurnt) {
+      el('text', { x: 198, y: 148, 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(--bad)', text: 'খালি পুড়েছে!' }, teaSvg);
+    } else {
+      el('text', { x: 198, y: 148, 'text-anchor': 'middle', style: 'font:600 11.5px var(--body);fill:var(--muted)', text: 'খালি কেটলি' }, teaSvg);
+    }
+    // Boiling steam
+    if (st.waterBoiled) {
+      el('path', { d: 'M182,106 Q178,92 186,82', fill: 'none', style: 'stroke:var(--a);stroke-width:2;stroke-linecap:round' }, teaSvg);
+      el('path', { d: 'M200,106 Q196,90 204,78', fill: 'none', style: 'stroke:var(--a);stroke-width:2;stroke-linecap:round' }, teaSvg);
+      el('path', { d: 'M216,106 Q212,92 220,82', fill: 'none', style: 'stroke:var(--a);stroke-width:2;stroke-linecap:round' }, teaSvg);
+    }
+
+    // Pour stream if active step is 'pour' and kettle had water
+    if (curStep && curStep.id === 'pour' && st.kettleWater) {
+      el('path', { d: 'M250,122 Q294,116 324,146', fill: 'none', style: 'stroke:var(' + (st.waterBoiled ? '--b' : '--a') + ');stroke-width:4;stroke-dasharray:6 4' }, teaSvg);
+    }
+
+    // Cup (right)
+    const cupReady = st.hotWaterInCup && st.teaInCup;
+    const cupLiquid = cupReady ? '--butter' : (st.waterInCup ? '--sky' : '--paper');
+    el('path', { d: 'M292,142 L364,142 L356,200 L300,200 Z', style: 'fill:var(' + cupLiquid + ');stroke:var(--ink);stroke-width:2.2' }, teaSvg);
+    el('path', { d: 'M362,152 Q382,152 382,170 Q382,186 358,186', fill: 'none', style: 'stroke:var(--ink);stroke-width:2.4' }, teaSvg);
+    if (st.teaInCup) {
+      el('rect', { x: 314, y: 170, width: 22, height: 22, rx: 4, style: 'fill:var(--b);opacity:.75' }, teaSvg);
+      el('line', { x1: 325, y1: 170, x2: 334, y2: 140, style: 'stroke:var(--ink);stroke-width:1.4' }, teaSvg);
+    }
+    if (cupReady) {
+      el('path', { d: 'M314,134 Q310,120 318,110', fill: 'none', style: 'stroke:var(--r);stroke-width:2;stroke-linecap:round' }, teaSvg);
+      el('path', { d: 'M336,134 Q332,118 340,106', fill: 'none', style: 'stroke:var(--r);stroke-width:2;stroke-linecap:round' }, teaSvg);
+    }
+    const cupLbl = st.served ? 'গরম চা তৈরি!' : (st.waterInCup && !st.hotWaterInCup ? 'ঠান্ডা পানি' : (st.waterInCup ? (st.teaInCup ? 'গরম চা' : 'শুধু পানি') : (st.teaInCup ? 'শুকনো টি-ব্যাগ' : 'খালি কাপ')));
+    el('text', { x: 328, y: 242, 'text-anchor': 'middle', style: 'font:600 12.5px var(--body);fill:var(--ink)', text: cupLbl }, teaSvg);
+
+    // Top status banner inside SVG
+    const bannerFill = isFail ? '--bad-bg' : (st.served ? '--good-bg' : '--sky');
+    const bannerTxtCol = isFail ? '--bad' : (st.served ? '--good' : '--ink');
+    const bannerTxt = curStep
+      ? 'ধাপ ' + bn(curStep.stepNum) + ': ' + curStep.label
+      : 'প্রস্তুত — ধাপ বদলে ▶ চালাও চাপো';
+    el('rect', { x: 16, y: 12, width: 388, height: 32, rx: 12, style: 'fill:var(' + bannerFill + ')' }, teaSvg);
+    el('text', { x: 210, y: 33, 'text-anchor': 'middle', style: 'font:700 13.5px var(--body);fill:var(' + bannerTxtCol + ')', text: bannerTxt }, teaSvg);
+    el('text', { x: 198, y: 242, 'text-anchor': 'middle', style: 'font:600 12.5px var(--body);fill:var(--muted)', text: 'চুলা ও কেটলি' }, teaSvg);
+    el('text', { x: 70, y: 242, 'text-anchor': 'middle', style: 'font:600 12.5px var(--body);fill:var(--muted)', text: isFail ? 'ত্রুটিতে থেমেছে' : (isDone ? 'কাজ শেষ' : 'চলছে...') }, teaSvg);
+  }
+
+  function teaRender() {
+    teaSim = P.simulateTea(teaOrder);
+    const maxRun = teaSim.failedAt === -1 ? teaSim.steps.length : teaSim.failedAt + 1;
+    const shown = Math.min(teaStepIdx, maxRun);
+    const curStep = shown > 0 ? teaSim.steps[shown - 1] : null;
+    const stateNow = curStep ? curStep.state : { kettleWater: false, waterBoiled: false, teaInCup: false, waterInCup: false, hotWaterInCup: false, served: false, kettleBurnt: false };
+    const isFail = !!(curStep && curStep.status === 'fail');
+    const isDone = shown === maxRun && !isFail && teaSim.ok;
+
+    // Preset highlight
+    $$('#teaPre button').forEach(b => {
+      const pre = P.TEA_PRESETS[b.dataset.p];
+      press(b, pre && pre.order.join(',') === teaOrder.join(','));
+    });
+
+    // Step list with up/down swap controls
+    teaList.textContent = '';
+    teaOrder.forEach((id, idx) => {
+      const meta = P.TEA_STEPS.find(s => s.id === id);
+      const stepRes = teaSim.steps[idx];
+      const div = document.createElement('div');
+      let cls = 'tea-item';
+      if (shown > 0 && idx === shown - 1) {
+        cls += stepRes.status === 'fail' ? ' is-fail' : ' is-cur';
+      } else if (idx < shown) {
+        cls += stepRes.status === 'ok' ? ' is-ok' : ' is-fail';
+      }
+      div.className = cls;
+
+      const num = document.createElement('span');
+      num.className = 'tnum';
+      num.textContent = bn(idx + 1) + '.';
+
+      const lbl = document.createElement('span');
+      lbl.className = 'tlbl';
+      lbl.textContent = meta.label;
+
+      const btns = document.createElement('span');
+      btns.className = 'tbtns';
+      const up = document.createElement('button');
+      up.type = 'button'; up.textContent = '↑'; up.setAttribute('aria-label', meta.label + ' এক ধাপ ওপরে নাও');
+      up.disabled = idx === 0;
+      up.addEventListener('click', () => teaSwap(idx, idx - 1));
+      const dn = document.createElement('button');
+      dn.type = 'button'; dn.textContent = '↓'; dn.setAttribute('aria-label', meta.label + ' এক ধাপ নিচে নাও');
+      dn.disabled = idx === teaOrder.length - 1;
+      dn.addEventListener('click', () => teaSwap(idx, idx + 1));
+
+      btns.append(up, dn);
+      div.append(num, lbl, btns);
+      teaList.appendChild(div);
+    });
+
+    teaDrawSvg(stateNow, curStep, isDone, isFail);
+
+    if (isFail) {
+      teaMsg.className = 'verdict no';
+      teaMsg.textContent = 'ধাপ ' + bn(curStep.stepNum) + '-এ ব্যর্থ: ' + curStep.note;
+    } else if (isDone) {
+      teaMsg.className = 'verdict ok';
+      teaMsg.textContent = 'সফল! ৫টি ধাপ সঠিক যৌক্তিক ক্রমে চলায় গরম চা তৈরি হয়েছে।';
+    } else if (shown === 0) {
+      teaMsg.className = 'verdict warn';
+      teaMsg.textContent = 'রোবট শুরুর অবস্থানে আছে। ▶ চালাও বা এক ধাপ এগোও চাপো।';
+    } else {
+      teaMsg.className = 'verdict warn';
+      teaMsg.textContent = 'ধাপ ' + bn(curStep.stepNum) + ' সম্পন্ন: ' + curStep.note;
+    }
+
+    readout($('#teaOut'), [
+      ['চলমান ধাপ', bn(shown) + ' / ' + bn(teaOrder.length)],
+      ['ফলাফল', isFail ? 'ত্রুটি (থেমেছে)' : (isDone ? 'চা তৈরি' : 'চলমান')]
+    ]);
+
+    const wSteps = [];
+    for (let i = 0; i < shown; i++) {
+      const s = teaSim.steps[i];
+      wSteps.push(['ধাপ ' + bn(s.stepNum) + ': ' + esc(s.label), esc(s.note)]);
+    }
+    if (!wSteps.length) wSteps.push(['এখনো কোনো ধাপ চালানো হয়নি।', '▶ চালাও বা এক ধাপ এগোও চাপো।']);
+    work($('#teaWork'), wSteps);
+  }
+
+  const teaLoop = loop(dt => {
+    teaAccum += dt;
+    if (teaAccum >= 0.75) {
+      teaAccum -= 0.75;
+      const maxRun = teaSim.failedAt === -1 ? teaSim.steps.length : teaSim.failedAt + 1;
+      if (teaStepIdx < maxRun) {
+        teaStepIdx++;
+        teaRender();
+      } else {
+        $('#teaRun').textContent = '▶ চালাও';
+        return false;
+      }
+    }
+  });
+  const teaStop = () => { teaLoop.reset(); teaAccum = 0; $('#teaRun').textContent = '▶ চালাও'; };
+
+  function teaSwap(i, j) {
+    teaStop();
+    const tmp = teaOrder[i]; teaOrder[i] = teaOrder[j]; teaOrder[j] = tmp;
+    teaSim = P.simulateTea(teaOrder);
+    teaStepIdx = teaSim.failedAt === -1 ? teaSim.steps.length : teaSim.failedAt + 1;
+    teaRender();
+  }
+
+  $('#teaPre').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const pre = P.TEA_PRESETS[b.dataset.p]; if (!pre) return;
+    teaStop();
+    teaOrder = pre.order.slice();
+    teaSim = P.simulateTea(teaOrder);
+    teaStepIdx = teaSim.failedAt === -1 ? teaSim.steps.length : teaSim.failedAt + 1;
+    teaRender();
+  });
+  $('#teaRun').addEventListener('click', () => {
+    if (teaLoop.running) { teaStop(); return; }
+    teaStepIdx = 0;
+    teaRender();
+    teaAccum = 0;
+    if (teaLoop.start()) $('#teaRun').textContent = '❚❚ থামাও';
+    else {
+      teaStepIdx = teaSim.failedAt === -1 ? teaSim.steps.length : teaSim.failedAt + 1;
+      teaRender();
+    }
+  });
+  $('#teaStep').addEventListener('click', () => {
+    teaStop();
+    const maxRun = teaSim.failedAt === -1 ? teaSim.steps.length : teaSim.failedAt + 1;
+    teaStepIdx = teaStepIdx >= maxRun ? 1 : teaStepIdx + 1;
+    teaRender();
+  });
+  $('#teaReset').addEventListener('click', () => { teaStop(); teaStepIdx = 0; teaRender(); });
+  teaRender();
+
+  /* ---------- Translator sort game ---------- */
+  sortGame($('#trSort'), $('#trScore'), [
+    ['পুরো সোর্স কোড একবারে অনুবাদ করে আলাদা অবজেক্ট ফাইল তৈরি করে', 'cmp', 'এটি কম্পাইলারের মূল বৈশিষ্ট্য।'],
+    ['এক লাইন করে কোড পড়ে এবং সাথে সাথে চালায় (যেমন পাইথন)', 'int', 'ইন্টারপ্রেটার লাইন-বাই-লাইন চালায়।'],
+    ['ADD, SUB, MOV-এর মতো নেমোনিককে মেশিন কোডে রূপান্তর করে', 'asm', 'অ্যাসেম্বলি ভাষার অনুবাদক হলো অ্যাসেম্বলার।'],
+    ['প্রথম ভুল লাইনেই থেমে যায়, তাই নতুনদের জন্য ডিবাগিং সহজ', 'int', 'লাইনভিত্তিক থামার কারণে ইন্টারপ্রেটারে ভুল ধরা সহজ।'],
+    ['অনুবাদ শেষ হলে প্রোগ্রামটি সবচেয়ে দ্রুতগতিতে চলে (উচ্চস্তর)', 'cmp', 'কম্পাইল করা মেশিন কোড সরাসরি চলায় গতি বেশি।'],
+    ['আলাদা কোনো অবজেক্ট ফাইল তৈরি করে না, মেমোরি কম লাগে', 'int', 'ইন্টারপ্রেটার সরাসরি চালায়, অবজেক্ট ফাইল রাখে না।'],
+    ['পুরো কোডের সব সিনট্যাক্স ভুল একসাথে তালিকা আকারে দেখায়', 'cmp', 'কম্পাইলার সম্পূর্ণ প্রোগ্রাম পড়ে একসাথে সব ভুল দেখায়।'],
+    ['দ্বিতীয় প্রজন্মের (2GL) ভাষা অনুবাদে ব্যবহৃত হয়', 'asm', '2GL হলো অ্যাসেম্বলি ভাষা, যার অনুবাদক অ্যাসেম্বলার।']
+  ], [['asm', 'অ্যাসেম্বলার'], ['cmp', 'কম্পাইলার'], ['int', 'ইন্টারপ্রেটার']]);
+
+  /* ---------- 2. Flowchart runner ---------- */
+  const fcSvg = $('#fcSvg'), fcCode = $('#fcCode'), fcTrace = $('#fcTrace');
+  const fcIn1 = $('#fcIn1'), fcIn2 = $('#fcIn2'), fcIn1o = $('#fcIn1o'), fcIn2o = $('#fcIn2o');
+  let fcProbId = 'rect';
+  let fcVals = { length: 12, width: 7, a: 18, b: 25, n: -7 };
+  let fcStepIdx = 0;
+  let fcAccum = 0;
+
+  const FC_PRESETS = {
+    rect: [
+      { label: '12 × 7 (বৈধ)', v1: 12, v2: 7 },
+      { label: '0 × 8 (অবৈধ)', v1: 0, v2: 8 },
+      { label: '-5 × 6 (ঋণাত্মক)', v1: -5, v2: 6 }
+    ],
+    max2: [
+      { label: '18 ও 25', v1: 18, v2: 25 },
+      { label: '-14 ও -9', v1: -14, v2: -9 },
+      { label: '10 ও 10 (সমান)', v1: 10, v2: 10 }
+    ],
+    parity: [
+      { label: 'n = 14 (জোড়)', v1: 14 },
+      { label: 'n = -7 (বিজোড়)', v1: -7 },
+      { label: 'n = 0 (জোড়)', v1: 0 }
+    ]
+  };
+
+  function fcDrawNode(svg, type, cx, cy, w, h, label, active, visited) {
+    const fill = active ? '--hl' : (visited ? '--sky' : '--paper');
+    const stroke = active ? '--a' : (visited ? '--a' : '--muted');
+    const sw = active ? 3 : 1.8;
+    const txtCol = active ? '--hl-ink' : '--ink';
+    if (type === 'oval') {
+      el('rect', { x: cx - w / 2, y: cy - h / 2, width: w, height: h, rx: h / 2, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ');stroke-width:' + sw }, svg);
+    } else if (type === 'io') {
+      const sk = 10;
+      const pts = `${cx - w / 2 + sk},${cy - h / 2} ${cx + w / 2},${cy - h / 2} ${cx + w / 2 - sk},${cy + h / 2} ${cx - w / 2},${cy + h / 2}`;
+      el('polygon', { points: pts, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ');stroke-width:' + sw }, svg);
+    } else if (type === 'rect') {
+      el('rect', { x: cx - w / 2, y: cy - h / 2, width: w, height: h, rx: 6, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ');stroke-width:' + sw }, svg);
+    } else if (type === 'dec') {
+      const pts = `${cx},${cy - h / 2} ${cx + w / 2},${cy} ${cx},${cy + h / 2} ${cx - w / 2},${cy}`;
+      el('polygon', { points: pts, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ');stroke-width:' + sw }, svg);
+    }
+    el('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 12px var(--mono);fill:var(' + txtCol + ')', text: label }, svg);
+    if (active) {
+      el('circle', { cx: cx - w / 2 - 10, cy, r: 6, style: 'fill:var(--b)' }, svg);
+    }
+  }
+
+  function fcDrawEdge(svg, pts, taken, lbl, lx, ly) {
+    const col = taken ? '--a' : '--grid-strong';
+    const mk = taken ? 'hA' : 'hK';
+    const sw = taken ? 2.6 : 1.6;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+      const line = el('line', { x1, y1, x2, y2, style: 'stroke:var(' + col + ');stroke-width:' + sw }, svg);
+      if (i === pts.length - 2) line.setAttribute('marker-end', 'url(#' + mk + ')');
+    }
+    if (lbl) {
+      el('text', { x: lx, y: ly, 'text-anchor': 'middle', style: 'font:700 11.5px var(--body);fill:var(' + (taken ? '--a' : '--muted') + ')', text: lbl }, svg);
+    }
+  }
+
+  function fcDrawChart(run, activeNode, visitedSet) {
+    fcSvg.textContent = '';
+    const has = id => visitedSet.has(id);
+
+    if (fcProbId === 'rect') {
+      fcDrawEdge(fcSvg, [[210, 42], [210, 62]], has('input'));
+      fcDrawEdge(fcSvg, [[210, 94], [210, 114]], has('check'));
+      fcDrawEdge(fcSvg, [[122, 146], [96, 146], [96, 178]], has('calc'), 'হ্যাঁ', 108, 138);
+      fcDrawEdge(fcSvg, [[96, 210], [96, 232]], has('out_ok'));
+      fcDrawEdge(fcSvg, [[96, 264], [96, 308], [160, 308]], has('out_ok') && has('end'));
+      fcDrawEdge(fcSvg, [[298, 146], [322, 146], [322, 200]], has('out_err'), 'না', 310, 138);
+      fcDrawEdge(fcSvg, [[322, 234], [322, 308], [260, 308]], has('out_err') && has('end'));
+
+      fcDrawNode(fcSvg, 'oval', 210, 26, 100, 30, 'শুরু (Start)', activeNode === 'start', has('start'));
+      fcDrawNode(fcSvg, 'io', 210, 78, 194, 32, 'ইনপুট: length, width', activeNode === 'input', has('input'));
+      fcDrawNode(fcSvg, 'dec', 210, 146, 176, 62, 'length>0 & width>0?', activeNode === 'check', has('check'));
+      fcDrawNode(fcSvg, 'rect', 96, 194, 152, 32, 'area = length*width', activeNode === 'calc', has('calc'));
+      fcDrawNode(fcSvg, 'io', 96, 248, 136, 32, 'প্রিন্ট: area', activeNode === 'out_ok', has('out_ok'));
+      fcDrawNode(fcSvg, 'io', 322, 217, 158, 34, 'প্রিন্ট: ধনাত্মক দাও', activeNode === 'out_err', has('out_err'));
+      fcDrawNode(fcSvg, 'oval', 210, 308, 100, 30, 'শেষ (End)', activeNode === 'end', has('end'));
+    } else if (fcProbId === 'max2') {
+      fcDrawEdge(fcSvg, [[210, 40], [210, 56]], has('input'));
+      fcDrawEdge(fcSvg, [[210, 86], [210, 102]], has('check1'));
+      fcDrawEdge(fcSvg, [[144, 128], [86, 128], [86, 192]], has('out_a'), 'হ্যাঁ', 110, 120);
+      fcDrawEdge(fcSvg, [[276, 128], [308, 128], [308, 152]], has('check2'), 'না', 296, 120);
+      fcDrawEdge(fcSvg, [[248, 178], [216, 178], [216, 224]], has('out_b'), 'হ্যাঁ', 232, 170);
+      fcDrawEdge(fcSvg, [[368, 178], [386, 178], [386, 240], [372, 240]], has('out_eq'), 'না', 384, 170);
+      fcDrawEdge(fcSvg, [[86, 224], [86, 308], [160, 308]], has('out_a') && has('end'));
+      fcDrawEdge(fcSvg, [[216, 256], [216, 293]], has('out_b') && has('end'));
+      fcDrawEdge(fcSvg, [[330, 256], [330, 308], [260, 308]], has('out_eq') && has('end'));
+
+      fcDrawNode(fcSvg, 'oval', 210, 25, 100, 28, 'শুরু (Start)', activeNode === 'start', has('start'));
+      fcDrawNode(fcSvg, 'io', 210, 71, 160, 30, 'ইনপুট: a, b', activeNode === 'input', has('input'));
+      fcDrawNode(fcSvg, 'dec', 210, 128, 132, 52, 'a > b ?', activeNode === 'check1', has('check1'));
+      fcDrawNode(fcSvg, 'io', 86, 208, 118, 32, 'প্রিন্ট: a বড়', activeNode === 'out_a', has('out_a'));
+      fcDrawNode(fcSvg, 'dec', 308, 178, 120, 50, 'b > a ?', activeNode === 'check2', has('check2'));
+      fcDrawNode(fcSvg, 'io', 216, 240, 116, 32, 'প্রিন্ট: b বড়', activeNode === 'out_b', has('out_b'));
+      fcDrawNode(fcSvg, 'io', 330, 240, 104, 32, 'প্রিন্ট: সমান', activeNode === 'out_eq', has('out_eq'));
+      fcDrawNode(fcSvg, 'oval', 210, 308, 100, 28, 'শেষ (End)', activeNode === 'end', has('end'));
+    } else {
+      fcDrawEdge(fcSvg, [[210, 40], [210, 56]], has('input'));
+      fcDrawEdge(fcSvg, [[210, 86], [210, 104]], has('calc'));
+      fcDrawEdge(fcSvg, [[210, 134], [210, 152]], has('check'));
+      fcDrawEdge(fcSvg, [[138, 180], [98, 180], [98, 224]], has('out_even'), 'হ্যাঁ', 114, 172);
+      fcDrawEdge(fcSvg, [[282, 180], [322, 180], [322, 224]], has('out_odd'), 'না', 306, 172);
+      fcDrawEdge(fcSvg, [[98, 256], [98, 308], [160, 308]], has('out_even') && has('end'));
+      fcDrawEdge(fcSvg, [[322, 256], [322, 308], [260, 308]], has('out_odd') && has('end'));
+
+      fcDrawNode(fcSvg, 'oval', 210, 25, 100, 28, 'শুরু (Start)', activeNode === 'start', has('start'));
+      fcDrawNode(fcSvg, 'io', 210, 71, 146, 30, 'ইনপুট: n', activeNode === 'input', has('input'));
+      fcDrawNode(fcSvg, 'rect', 210, 119, 146, 30, 'rem = n % 2', activeNode === 'calc', has('calc'));
+      fcDrawNode(fcSvg, 'dec', 210, 180, 144, 56, 'rem == 0 ?', activeNode === 'check', has('check'));
+      fcDrawNode(fcSvg, 'io', 98, 240, 134, 32, 'প্রিন্ট: জোড়', activeNode === 'out_even', has('out_even'));
+      fcDrawNode(fcSvg, 'io', 322, 240, 134, 32, 'প্রিন্ট: বিজোড়', activeNode === 'out_odd', has('out_odd'));
+      fcDrawNode(fcSvg, 'oval', 210, 308, 100, 28, 'শেষ (End)', activeNode === 'end', has('end'));
+    }
+  }
+
+  function fcSetupControls() {
+    const prob = P.FLOWCHART_PROBLEMS.find(p => p.id === fcProbId);
+    $$('#fcProb button').forEach(b => press(b, b.dataset.p === fcProbId));
+    const in1 = prob.inputs[0], in2 = prob.inputs[1];
+    $('#fcLbl1').textContent = in1.label;
+    fcIn1.value = fcVals[in1.key];
+    fcIn1o.textContent = fcVals[in1.key];
+    if (in2) {
+      $('#fcCtl2').hidden = false;
+      $('#fcLbl2').textContent = in2.label;
+      fcIn2.value = fcVals[in2.key];
+      fcIn2o.textContent = fcVals[in2.key];
+    } else {
+      $('#fcCtl2').hidden = true;
+    }
+    const preWrap = $('#fcPre');
+    preWrap.textContent = '';
+    FC_PRESETS[fcProbId].forEach(pr => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'b'; b.textContent = pr.label;
+      b.addEventListener('click', () => {
+        fcStop();
+        fcVals[in1.key] = pr.v1;
+        fcIn1.value = pr.v1; fcIn1o.textContent = pr.v1;
+        if (in2) { fcVals[in2.key] = pr.v2; fcIn2.value = pr.v2; fcIn2o.textContent = pr.v2; }
+        fcStepIdx = 0;
+        fcDraw();
+      });
+      preWrap.appendChild(b);
+    });
+  }
+
+  function fcDraw() {
+    const prob = P.FLOWCHART_PROBLEMS.find(p => p.id === fcProbId);
+    const run = P.runFlowchart(fcProbId, fcVals);
+    if (!run) return;
+    if (fcStepIdx >= run.steps.length) fcStepIdx = run.steps.length - 1;
+    const cur = run.steps[fcStepIdx];
+    const visited = new Set(run.steps.slice(0, fcStepIdx + 1).map(s => s.nodeId));
+
+    fcDrawChart(run, cur.nodeId, visited);
+
+    // Highlight matching Python lines
+    fcCode.textContent = '';
+    prob.codeLines.forEach((line, idx) => {
+      const div = document.createElement('div');
+      div.className = 'py-line' + (cur.pyLines.includes(idx + 1) ? ' active' : '');
+      const ln = document.createElement('span');
+      ln.className = 'ln'; ln.textContent = String(idx + 1);
+      const codeSpan = document.createElement('span');
+      codeSpan.textContent = line;
+      div.append(ln, codeSpan);
+      fcCode.appendChild(div);
+    });
+
+    // Trace table up to current step
+    fcTrace.textContent = '';
+    const thead = document.createElement('thead');
+    const hr = document.createElement('tr');
+    ['ধাপ', ...run.varCols, 'শর্ত যাচাই', 'আউটপুট'].forEach(h => {
+      const th = document.createElement('th'); th.textContent = h; hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    fcTrace.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    run.steps.slice(0, fcStepIdx + 1).forEach((st, i) => {
+      const tr = document.createElement('tr');
+      if (i === fcStepIdx) tr.className = 'cur';
+      const cells = [String(st.step), ...run.varCols.map(k => String(st.vars[k])), st.cond, st.output || '—'];
+      cells.forEach(c => {
+        const td = document.createElement('td'); td.textContent = c; tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    fcTrace.appendChild(tbody);
+
+    readout($('#fcOut'), [
+      ['চলমান ধাপ', bn(cur.step) + ' / ' + bn(run.steps.length)],
+      ['চূড়ান্ত আউটপুট', cur.output ? esc(cur.output) : 'এখনো প্রিন্ট হয়নি']
+    ]);
+
+    work($('#fcWork'), run.steps.slice(0, fcStepIdx + 1).map(s => [
+      'ধাপ ' + bn(s.step) + (s.cond !== '—' ? ' (সিদ্ধান্ত)' : ''),
+      esc(s.note)
+    ]));
+  }
+
+  const fcLoop = loop(dt => {
+    fcAccum += dt;
+    if (fcAccum >= 0.85) {
+      fcAccum -= 0.85;
+      const run = P.runFlowchart(fcProbId, fcVals);
+      if (fcStepIdx < run.steps.length - 1) {
+        fcStepIdx++;
+        fcDraw();
+      } else {
+        $('#fcPlay').textContent = '▶ চালাও';
+        return false;
+      }
+    }
+  });
+  const fcStop = () => { fcLoop.reset(); fcAccum = 0; $('#fcPlay').textContent = '▶ চালাও'; };
+
+  $('#fcProb').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    fcStop(); fcProbId = b.dataset.p; fcStepIdx = 0; fcSetupControls(); fcDraw();
+  });
+  fcIn1.addEventListener('input', () => {
+    fcStop();
+    const prob = P.FLOWCHART_PROBLEMS.find(p => p.id === fcProbId);
+    fcVals[prob.inputs[0].key] = +fcIn1.value;
+    fcIn1o.textContent = fcIn1.value;
+    fcStepIdx = 0;
+    fcDraw();
+  });
+  fcIn2.addEventListener('input', () => {
+    fcStop();
+    const prob = P.FLOWCHART_PROBLEMS.find(p => p.id === fcProbId);
+    if (prob.inputs[1]) {
+      fcVals[prob.inputs[1].key] = +fcIn2.value;
+      fcIn2o.textContent = fcIn2.value;
+      fcStepIdx = 0;
+      fcDraw();
+    }
+  });
+  $('#fcNext').addEventListener('click', () => {
+    fcStop();
+    const run = P.runFlowchart(fcProbId, fcVals);
+    fcStepIdx = Math.min(fcStepIdx + 1, run.steps.length - 1);
+    fcDraw();
+  });
+  $('#fcPrev').addEventListener('click', () => { fcStop(); fcStepIdx = Math.max(fcStepIdx - 1, 0); fcDraw(); });
+  $('#fcReset').addEventListener('click', () => { fcStop(); fcStepIdx = 0; fcDraw(); });
+  $('#fcPlay').addEventListener('click', () => {
+    if (fcLoop.running) { fcStop(); return; }
+    fcStepIdx = 0; fcDraw(); fcAccum = 0;
+    if (fcLoop.start()) $('#fcPlay').textContent = '❚❚ থামাও';
+    else { const run = P.runFlowchart(fcProbId, fcVals); fcStepIdx = run.steps.length - 1; fcDraw(); }
+  });
+  fcSetupControls();
+  fcStepIdx = P.runFlowchart(fcProbId, fcVals).steps.length - 1;
+  fcDraw();
+
+  /* ---------- 3. Type boxes & Identifier checker ---------- */
+  const tbSvg = $('#tbSvg'), tbIn = $('#tbIn'), tbName = $('#tbName'), tbMsg = $('#tbMsg');
+  let tbMode = 'cast', tbTarget = 'int';
+
+  function tbDraw() {
+    $$('#tbMode button').forEach(b => press(b, b.dataset.m === tbMode));
+    $('#tbCastBox').hidden = tbMode !== 'cast';
+    $('#tbIdentBox').hidden = tbMode !== 'ident';
+    tbSvg.textContent = '';
+
+    if (tbMode === 'cast') {
+      $$('#tbTarget button').forEach(b => press(b, b.dataset.t === tbTarget));
+      const raw = tbIn.value;
+      const res = P.castInput(raw, tbTarget);
+      const cmp = P.compareConcatVsAdd(raw, raw);
+      if (!res || !cmp) return;
+
+      // Left box: input() -> always str
+      el('text', { x: 88, y: 28, 'text-anchor': 'middle', style: 'font:700 13px var(--body);fill:var(--muted)', text: 'input() থেকে এল' }, tbSvg);
+      el('rect', { x: 18, y: 40, width: 140, height: 84, rx: 16, style: 'fill:var(--butter);stroke:var(--ink);stroke-width:2' }, tbSvg);
+      const rawDisp = '"' + (raw.length > 10 ? raw.slice(0, 9) + '…' : raw) + '"';
+      el('text', { x: 88, y: 80, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 16px var(--mono);fill:var(--ink)', text: rawDisp }, tbSvg);
+      el('rect', { x: 58, y: 94, width: 60, height: 22, rx: 11, style: 'fill:var(--paper)' }, tbSvg);
+      el('text', { x: 88, y: 109, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 12px var(--mono);fill:var(--ink)', text: 'str' }, tbSvg);
+
+      // Middle funnel: cast function
+      arrow(tbSvg, 160, 82, 184, 82, '--a', 'hA');
+      el('rect', { x: 186, y: 54, width: 70, height: 56, rx: 14, style: 'fill:var(--sky);stroke:var(--a);stroke-width:2' }, tbSvg);
+      el('text', { x: 221, y: 87, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 14px var(--mono);fill:var(--a)', text: tbTarget + '()' }, tbSvg);
+      arrow(tbSvg, 258, 82, 282, 82, res.ok ? '--r' : '--b', res.ok ? 'hR' : 'hB');
+
+      // Right box: output value + type
+      const outFill = res.ok ? (tbTarget === 'int' ? '--sky' : tbTarget === 'float' ? '--mint' : tbTarget === 'bool' ? '--lilac' : '--butter') : '--bad-bg';
+      const outStroke = res.ok ? '--good' : '--bad';
+      el('text', { x: 344, y: 28, 'text-anchor': 'middle', style: 'font:700 13px var(--body);fill:var(--muted)', text: res.ok ? 'রূপান্তরিত মান' : 'ত্রুটি (Error)' }, tbSvg);
+      el('rect', { x: 284, y: 40, width: 120, height: 84, rx: 16, style: 'fill:var(' + outFill + ');stroke:var(' + outStroke + ');stroke-width:2.2' }, tbSvg);
+      const outDisp = res.display.length > 11 ? res.display.slice(0, 10) + '…' : res.display;
+      el('text', { x: 344, y: 80, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 ' + (outDisp.length > 9 ? 13 : 16) + 'px var(--mono);fill:var(' + (res.ok ? '--ink' : '--bad') + ')', text: outDisp }, tbSvg);
+      el('rect', { x: 310, y: 94, width: 68, height: 22, rx: 11, style: 'fill:var(--paper)' }, tbSvg);
+      el('text', { x: 344, y: 109, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 12px var(--mono);fill:var(' + (res.ok ? '--good' : '--bad') + ')', text: res.ok ? res.type : 'Error' }, tbSvg);
+
+      // Bottom comparison: x + x as str vs number
+      el('rect', { x: 18, y: 146, width: 386, height: 108, rx: 16, style: 'fill:var(--sheet);stroke:var(--rule)' }, tbSvg);
+      el('text', { x: 34, y: 168, style: 'font:700 13px var(--body);fill:var(--muted)', text: 'একই মান দুবার যোগ (+) করলে পার্থক্য:' }, tbSvg);
+      const cDisp = cmp.concat.display.length > 22 ? cmp.concat.display.slice(0, 21) + '…"' : cmp.concat.display;
+      el('text', { x: 34, y: 196, class: 'code-txt', style: 'font:600 13px var(--mono);fill:var(--ink)', text: 'কাস্টিং ছাড়া (str): ' + cDisp }, tbSvg);
+      const nLine = cmp.numeric.ok
+        ? 'সংখ্যা কাস্টে (' + cmp.numeric.type + '): ' + cmp.numeric.display
+        : 'সংখ্যা কাস্টে: ValueError (সংখ্যা নয়)';
+      el('text', { x: 34, y: 226, class: 'code-txt', style: 'font:700 13px var(--mono);fill:var(' + (cmp.numeric.ok ? '--good' : '--bad') + ')', text: nLine }, tbSvg);
+
+      tbMsg.className = 'verdict ' + (res.ok ? (tbTarget === 'bool' && (raw === 'False' || raw === '0') ? 'warn' : 'ok') : 'no');
+      tbMsg.textContent = res.note;
+
+      readout($('#tbOut'), [
+        ['ইনপুট (str)', esc('"' + raw + '"')],
+        [tbTarget + '(raw)', esc(res.display) + ' (' + (res.ok ? res.type : 'Error') + ')'],
+        ['raw + raw', esc(cmp.concat.display) + ' (str)']
+      ]);
+      work($('#tbWork'), [
+        ['ধাপ ১: কিবোর্ড ইনপুট সর্বদা টেক্সট হিসেবে আসে', 'raw = "' + esc(raw) + '"  # type: str'],
+        ['ধাপ ২: ' + tbTarget + '(raw) প্রয়োগ', res.ok ? (tbTarget + '("' + esc(raw) + '") → ' + esc(res.display) + '  # type: ' + res.type) : (tbTarget + '("' + esc(raw) + '") → ' + res.error)],
+        ['ধাপ ৩: + অপারেটরের পার্থক্য', esc(cmp.concat.expr) + ' → ' + esc(cmp.concat.display) + '  |  ' + esc(cmp.numeric.expr) + ' → ' + esc(cmp.numeric.display)]
+      ]);
+    } else {
+      const name = tbName.value;
+      const chk = P.checkIdentifier(name);
+      if (!chk) return;
+
+      // Draw identifier card in SVG
+      const fill = chk.valid ? (chk.warning ? '--butter' : '--good-bg') : '--bad-bg';
+      const stroke = chk.valid ? (chk.warning ? '--a' : '--good') : '--bad';
+      const txtCol = chk.valid ? (chk.warning ? '--ink' : '--good') : '--bad';
+      el('rect', { x: 24, y: 22, width: 372, height: 84, rx: 18, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ');stroke-width:2.4' }, tbSvg);
+      el('text', { x: 210, y: 56, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 20px var(--mono);fill:var(--ink)', text: name ? name + ' = 10' : '(খালি নাম)' }, tbSvg);
+      el('text', { x: 210, y: 86, 'text-anchor': 'middle', style: 'font:700 14px var(--body);fill:var(' + txtCol + ')', text: chk.valid ? (chk.warning ? 'বৈধ, তবে বিল্ট-ইন নাম — এড়িয়ে চলো!' : '✓ বৈধ চলকের নাম') : '✗ অবৈধ নাম (SyntaxError)' }, tbSvg);
+
+      // Draw 5 rule checks in SVG
+      chk.rules.forEach((r, i) => {
+        const y = 122 + i * 27;
+        el('rect', { x: 24, y, width: 372, height: 22, rx: 8, style: 'fill:var(' + (r.pass ? '--good-bg' : '--bad-bg') + ')' }, tbSvg);
+        el('text', { x: 38, y: y + 15, style: 'font:700 12.5px var(--body);fill:var(' + (r.pass ? '--good' : '--bad') + ')', text: (r.pass ? '✓ ' : '✗ ') + r.label }, tbSvg);
+      });
+
+      const rulesBox = $('#tbRules');
+      rulesBox.textContent = '';
+      chk.rules.forEach(r => {
+        const sp = document.createElement('span');
+        sp.className = 'rule-pill' + (r.pass ? ' ok' : '');
+        sp.textContent = (r.pass ? '✓ ' : '✗ ') + r.label;
+        rulesBox.appendChild(sp);
+      });
+
+      tbMsg.className = 'verdict ' + (chk.valid ? (chk.warning ? 'warn' : 'ok') : 'no');
+      tbMsg.textContent = chk.message;
+
+      readout($('#tbOut'), [
+        ['পরীক্ষিত নাম', esc(name || '(খালি)')],
+        ['ফলাফল', chk.valid ? (chk.warning ? 'বৈধ (সতর্কতা)' : 'বৈধ চলক') : 'অবৈধ (SyntaxError)']
+      ]);
+      work($('#tbWork'), [
+        ['পাইথন নামকরণ যাচাই', esc(chk.message)],
+        ['মনে রাখো: = বনাম ==', 'score = 85 মানে মান রাখা; score == 85 মানে সমান কি না যাচাই করা (True/False)।']
+      ]);
+    }
+  }
+
+  $('#tbMode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tbMode = b.dataset.m; tbDraw(); } });
+  $('#tbTarget').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tbTarget = b.dataset.t; tbDraw(); } });
+  $('#tbPre').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tbIn.value = b.dataset.v; tbDraw(); } });
+  $('#tbNamePre').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tbName.value = b.dataset.n; tbDraw(); } });
+  tbIn.addEventListener('input', tbDraw);
+  tbName.addEventListener('input', tbDraw);
+  tbDraw();
+
+  /* ---------- 4. Expression evaluator ---------- */
+  const exSvg = $('#exSvg'), exA = $('#exA'), exB = $('#exB'), exAo = $('#exAo'), exBo = $('#exBo'), exMsg = $('#exMsg');
+  let exId = 'floor_div';
+
+  const exList = $('#exList');
+  P.EXPRESSIONS.forEach(e => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'b'; b.dataset.id = e.id; b.textContent = e.title;
+    b.addEventListener('click', () => { exId = e.id; exDraw(); });
+    exList.appendChild(b);
+  });
+
+  const TYPE_FILL = { int: '--sky', float: '--mint', bool: '--lilac', str: '--butter', error: '--bad-bg' };
+  const TYPE_TXT = { int: '--ink', float: '--ink', bool: '--ink', str: '--ink', error: '--bad' };
+
+  function exDraw() {
+    $$('#exList button').forEach(b => press(b, b.dataset.id === exId));
+    const a = +exA.value, b = +exB.value;
+    exAo.textContent = String(a);
+    exBo.textContent = String(b);
+    const ev = P.evalExpression(exId, a, b);
+    if (!ev) return;
+
+    exSvg.textContent = '';
+    // Header expression box
+    el('rect', { x: 16, y: 12, width: 388, height: 42, rx: 14, style: 'fill:var(--sheet);stroke:var(--grid-strong);stroke-width:1.6' }, exSvg);
+    el('text', { x: 210, y: 38, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 15px var(--mono);fill:var(--ink)', text: ev.substituted }, exSvg);
+
+    const n = ev.steps.length;
+    const stepH = Math.min(48, Math.floor(170 / Math.max(n, 1)) - 6);
+    ev.steps.forEach((st, i) => {
+      const y = 66 + i * (stepH + 8);
+      arrow(exSvg, 210, y - 9, 210, y, '--a', 'hA');
+      const fill = TYPE_FILL[st.type] || '--sheet';
+      const tCol = TYPE_TXT[st.type] || '--ink';
+      el('rect', { x: 16, y, width: 388, height: stepH, rx: 12, style: 'fill:var(' + fill + ');stroke:var(--rule)' }, exSvg);
+      el('text', { x: 28, y: y + 18, style: 'font:700 11.5px var(--body);fill:var(--muted)', text: 'ধাপ ' + bn(i + 1) + ' (' + st.precedence + ')' }, exSvg);
+      el('text', { x: 28, y: y + stepH - 10, class: 'code-txt', style: 'font:700 13px var(--mono);fill:var(' + tCol + ')', text: st.subExpr + '  →  ' + st.display }, exSvg);
+      // Type pill on right
+      el('rect', { x: 332, y: y + (stepH - 22) / 2, width: 62, height: 22, rx: 11, style: 'fill:var(--paper)' }, exSvg);
+      el('text', { x: 363, y: y + (stepH - 22) / 2 + 15, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 11.5px var(--mono);fill:var(' + (st.type === 'error' ? '--bad' : '--a') + ')', text: st.type === 'error' ? 'Error' : st.type }, exSvg);
+    });
+
+    // Final result banner
+    const fy = Math.min(244, 66 + n * (stepH + 8) + 10);
+    arrow(exSvg, 210, fy - 12, 210, fy, ev.error ? '--b' : '--r', ev.error ? 'hB' : 'hR');
+    if (ev.error) {
+      el('rect', { x: 16, y: fy, width: 388, height: 40, rx: 14, style: 'fill:var(--bad-bg);stroke:var(--bad);stroke-width:2' }, exSvg);
+      el('text', { x: 210, y: fy + 25, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 14.5px var(--mono);fill:var(--bad)', text: 'ত্রুটি: ZeroDivisionError' }, exSvg);
+      exMsg.hidden = false; exMsg.className = 'verdict no';
+      exMsg.textContent = 'শূন্য (0) দিয়ে ভাগ করা অসম্ভব! পাইথন ZeroDivisionError দেখিয়ে থেমে যায়।';
+      readout($('#exOut'), [
+        ['এক্সপ্রেশন', esc(ev.substituted)],
+        ['ফলাফল', 'ZeroDivisionError'],
+        ['টাইপ', 'Error']
+      ]);
+    } else {
+      el('rect', { x: 16, y: fy, width: 388, height: 40, rx: 14, style: 'fill:var(--good-bg);stroke:var(--good);stroke-width:2' }, exSvg);
+      el('text', { x: 210, y: fy + 25, 'text-anchor': 'middle', class: 'code-txt', style: 'font:700 15.5px var(--mono);fill:var(--good)', text: 'চূড়ান্ত মান = ' + ev.result.display + '   (' + ev.result.type + ')' }, exSvg);
+      exMsg.hidden = true;
+      readout($('#exOut'), [
+        ['এক্সপ্রেশন', esc(ev.substituted)],
+        ['চূড়ান্ত মান', esc(ev.result.display)],
+        ['পাইথন টাইপ', '<span class="type-badge t-' + ev.result.type + '">' + ev.result.type + '</span>']
+      ]);
+    }
+
+    work($('#exWork'), ev.steps.map((s, i) => [
+      'ধাপ ' + bn(i + 1) + ': ' + esc(s.note),
+      esc(s.before) + '  ⇒  ' + esc(s.subExpr) + ' = ' + esc(s.display) + (s.type !== 'error' ? ' (' + s.type + ')' : '')
+    ]));
+  }
+
+  exA.addEventListener('input', exDraw);
+  exB.addEventListener('input', exDraw);
+  $('#exPre').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    exA.value = b.dataset.a; exB.value = b.dataset.b; exDraw();
+  });
+  exA.value = -7; exB.value = 2;
+  exDraw();
+
+  /* ---------- MCQ: 22 questions, balanced across ক(0):6, খ(1):6, গ(2):5, ঘ(3):5 ---------- */
+  const R = String.raw;
+  const Q = [
+    ['কোন প্রজন্মের প্রোগ্রামিং ভাষা অনুবাদক ছাড়াই প্রসেসর সরাসরি বুঝতে পারে?', ['দ্বিতীয় প্রজন্ম (অ্যাসেম্বলি ভাষা)', 'প্রথম প্রজন্ম (মেশিন ভাষা)', 'তৃতীয় প্রজন্ম (উচ্চস্তরের ভাষা)', 'চতুর্থ প্রজন্ম (SQL)'], 1, 'মেশিন ভাষা (1GL) শুধু 0 ও 1 দিয়ে লেখা হওয়ায় প্রসেসর সরাসরি তা চালায়। অ্যাসেম্বলি ভাষার (2GL) জন্য অ্যাসেম্বলার লাগে।'],
+    ['অ্যাসেম্বলি ভাষায় ADD, SUB বা MOV-এর মতো সংক্ষিপ্ত সাংকেতিক শব্দকে কী বলা হয়?', ['কীওয়ার্ড', 'কম্পাইলার', 'নেমোনিক (Mnemonic)', 'সিউডোকোড'], 2, 'অ্যাসেম্বলি ভাষার সংক্ষিপ্ত সাংকেতিক নির্দেশকে নেমোনিক বলে। কীওয়ার্ড হলো উচ্চস্তরের ভাষার সংরক্ষিত শব্দ (যেমন Python-এ if, for)।'],
+    ['নিচের কোনটি ৪র্থ প্রজন্মের (4GL) ভাষার উদাহরণ?', ['SQL', 'Prolog', 'Python', 'C'], 0, 'SQL ডেটাবেজের ৪র্থ প্রজন্মের ভাষা (4GL), যেখানে ধাপে ধাপে না বলে কী ফলাফল চাই তা বলা হয়। Prolog হলো 5GL এবং Python ও C হলো 3GL।'],
+    ['কম্পাইলার ও ইন্টারপ্রেটারের মধ্যে মূল পার্থক্য কোনটি?', ['কম্পাইলার শুধু অ্যাসেম্বলি ভাষা অনুবাদ করে', 'ইন্টারপ্রেটার আলাদা অবজেক্ট ফাইল তৈরি করে', 'কম্পাইলার লাইন-বাই-লাইন চালায়', 'কম্পাইলার পুরো কোড একসাথে অনুবাদ করে, ইন্টারপ্রেটার লাইন-বাই-লাইন চালায়'], 3, 'কম্পাইলার পুরো সোর্স কোড একবারে অনুবাদ করে অবজেক্ট ফাইল বানায়; ইন্টারপ্রেটার এক লাইন করে পড়ে ও চালায়। অ্যাসেম্বলি ভাষা অনুবাদ করে অ্যাসেম্বলার।'],
+    ['অবজেক্ট ওরিয়েন্টেড প্রোগ্রামিংয়ে (OOP) একই নামের মেথড ভিন্ন ভিন্ন রূপে কাজ করার ক্ষমতাকে কী বলে?', ['এনক্যাপসুলেশন', 'পলিমরফিজম', 'ইনহ্যারিটেন্স', 'অ্যাবস্ট্রাকশন'], 1, 'পলিমরফিজম অর্থ বহুরূপতা—একই অপারেটর বা মেথড ভিন্ন ডেটায় ভিন্ন আচরণ করে। ইনহ্যারিটেন্স হলো এক ক্লাসের বৈশিষ্ট্য অন্য ক্লাসে পাওয়া।'],
+    ['বড় কোনো জটিল সমস্যাকে ছোট ছোট পরিচালনাযোগ্য অংশে ভাগ করাকে কম্পিউটেশনাল থিংকিংয়ের কোন ধাপ বলে?', ['সমস্যা ভাঙা (Decomposition)', 'প্যাটার্ন রিকগনিশন', 'বিমূর্তকরণ (Abstraction)', 'অ্যালগরিদম ডিজাইন'], 0, 'সমস্যাকে ছোট উপ-অংশে ভাগ করাই Decomposition। বিমূর্তকরণে (Abstraction) অপ্রয়োজনীয় খুঁটিনাটি বাদ দেওয়া হয়।'],
+    ['ফ্লোচার্টে শর্ত যাচাই বা সিদ্ধান্ত (Decision) বোঝাতে কোন জ্যামিতিক প্রতীক ব্যবহার করা হয়?', ['আয়তক্ষেত্র', 'সামান্তরিক', 'ওভাল', 'রম্বস (হীরক)'], 3, 'রম্বস প্রতীকে হ্যাঁ/না বা True/False শর্ত যাচাই করা হয়। সামান্তরিক ব্যবহৃত হয় ইনপুট/আউটপুটের জন্য এবং আয়তক্ষেত্র প্রসেসের জন্য।'],
+    ['ফ্লোচার্টে ইনপুট গ্রহণ ও আউটপুট প্রদর্শনের জন্য কোন প্রতীক ব্যবহৃত হয়?', ['ওভাল (টার্মিনেটর)', 'আয়তক্ষেত্র', 'সামান্তরিক', 'বৃত্ত'], 2, 'ডেটা ইনপুট ও আউটপুট দুটিই সামান্তরিক প্রতীকে দেখানো হয়। ওভাল শুধু শুরু ও শেষ (টার্মিনেটর) নির্দেশ করে।'],
+    ['কোড রান করার আগে খাতা-কলমে প্রতিটি ধাপে চলকের মান লিখে যাচাই করাকে কী বলে?', ['ড্রাই রান ও ট্রেস টেবিল', 'কম্পাইলেশন', 'টাইপ কাস্টিং', 'এনক্যাপসুলেশন'], 0, 'কাগজ-কলমে অ্যালগরিদম চালিয়ে দেখা হলো ড্রাই রান, আর ধাপভিত্তিক মানের ছকটি হলো ট্রেস টেবিল। কম্পাইলেশন হলো অনুবাদ প্রক্রিয়া।'],
+    ['অ্যান্ড্রয়েড মোবাইলে অফলাইনে পাইথন কোড লেখার জনপ্রিয় অ্যাপ কোনটি?', ['VS Code', 'Pydroid 3', 'SQLite', 'Notepad'], 1, 'অ্যান্ড্রয়েড ফোনে অফলাইনে পাইথন চালানোর জন্য Pydroid 3 বহুল ব্যবহৃত। VS Code ডেস্কটপ এডিটর, আর Google Colab চলে অনলাইনে।'],
+    ['নিচের কোনটি পাইথনে একটি বৈধ চলকের (variable) নাম?', ['2nd_score', 'total-marks', 'class', '_student_id'], 3, 'আন্ডারস্কোর (_) দিয়ে চলকের নাম শুরু করা বৈধ, তাই _student_id সঠিক। 2nd_score অঙ্ক দিয়ে শুরু, total-marks-এ হাইফেন আছে, আর class পাইথনের কীওয়ার্ড।'],
+    ['পাইথনে x = 25.0 লিখলে type(x) কী দেখাবে?', ['int', 'str', 'float', 'bool'], 2, 'দশমিক বিন্দু (.0) থাকায় পাইথন 25.0-কে float হিসেবে ধরে, যদিও এর গাণিতিক মান ২৫। int হতে হলে দশমিক ছাড়া 25 লিখতে হতো।'],
+    ['ব্যবহারকারী input()-এ 8 এবং 4 দিলে a = input(); b = input(); print(a + b) কী প্রিন্ট করবে?', ['12', '84', '8+4', 'ValueError'], 1, 'input() সব সময় str দেয়, তাই "8" + "4" জোড়া লেগে "84" প্রিন্ট করে। 12 পেতে হলে int(a) + int(b) করতে হতো।'],
+    ['পাইথন ৩-এ int("3.5") চালালে কী ফলাফল পাওয়া যাবে?', ['ValueError', '3', '3.5', '4'], 0, 'int() সরাসরি দশমিক বিন্দুযুক্ত স্ট্রিং রূপান্তর করতে পারে না, তাই ValueError হয়। 3 পেতে হলে int(float("3.5")) লিখতে হয়।'],
+    ['পাইথন ৩-এ bool("False") এবং bool("")-এর মান যথাক্রমে কী?', ['False এবং False', 'True এবং True', 'True এবং False', 'False এবং True'], 2, '"False" খালি স্ট্রিং নয় (৫টি অক্ষর আছে), তাই bool("False") হয় True; আর খালি স্ট্রিং ""-এর জন্য bool("") হয় False। অনেকে "False" লেখা দেখে ভুল করে False ভাবে।'],
+    ['পাইথন ৩-এ 8 / 2-এর ফলাফল ও ডেটা টাইপ কোনটি?', ['4 (int)', '4 (float)', '4.0 (int)', '4.0 (float)'], 3, 'পাইথন ৩-এ সাধারণ ভাগ (/) নিঃশেষে বিভাজ্য হলেও সর্বদা float দেয়, তাই 8 / 2 = 4.0 (float)। পূর্ণসংখ্যা 4 (int) পেতে 8 // 2 লিখতে হয়।'],
+    ['পাইথন ৩-এ -7 // 2-এর মান কত?', ['-4', '-3', '-3.5', '3'], 0, 'ফ্লোর ডিভিশন (//) সংখ্যারেখায় ভাগফলের নিচের পূর্ণসংখ্যা নেয়; -3.5-এর নিচের পূর্ণসংখ্যা -4। -3 হলো শুধু দশমিক বাদ দেওয়ার (truncation) ভুল উত্তর।'],
+    ['পাইথন ৩-এ -7 % 2-এর মান কত?', ['-1', '1', '0', '-3'], 1, 'পাইথনে a == (a // b) * b + (a % b) সত্য থাকে। যেহেতু -7 // 2 = -4, তাই -7 % 2 = -7 - (-4) * 2 = 1। -1 ভুল, কারণ পাইথনে মডুলাসের চিহ্ন ভাজক (2)-এর মতো ধনাত্মক হয়।'],
+    ['পাইথন ৩-এ 2 ** 3 ** 2-এর মান কত?', ['64', '36', '512', '12'], 2, 'সূচক (**) ডান থেকে বাঁয়ে চলে: আগে 3 ** 2 = 9, তারপর 2 ** 9 = 512। বাঁ থেকে ডানে করলে ভুল উত্তর (2 ** 3) ** 2 = 64 আসে।'],
+    ['পাইথন ৩-এ 10 // 0 চালালে কী ঘটে?', ['0 দেখায়', 'Infinity দেখায়', 'None দেখায়', 'ZeroDivisionError দেখায়'], 3, 'শূন্য দিয়ে ভাগ (/ বা // বা %) অসংজ্ঞায়িত, তাই পাইথন ZeroDivisionError দেখিয়ে থেমে যায়; কখনো 0 বা Infinity দেখায় না।'],
+    ['a = 5 হলে পাইথন ৩-এ 0 < a < 10 এক্সপ্রেশনটির মান কত?', ['True', 'False', 'SyntaxError', '5'], 0, 'পাইথন চেইনড তুলনা সমর্থন করে: 0 < 5 < 10 অর্থ (0 < 5) and (5 < 10), যা True and True = True।'],
+    ['পাইথন ৩-এ 3 + 4 * 2 == 14 or not (5 > 2)-এর ফলাফল কী?', ['True', 'False', '11', 'SyntaxError'], 1, 'আগে 4 * 2 = 8, তারপর 3 + 8 = 11; 11 == 14 → False। আবার 5 > 2 → True, তাই not True → False। শেষে False or False → False। যোগ আগে করলে ভুল করে (3+4)*2 = 14 → True মনে হতে পারে।']
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
