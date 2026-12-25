@@ -218,6 +218,24 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 
 ## Week of 2026-12-21
 
+### সংখ্যা পদ্ধতি (Number Systems), HSC ICT, Chapter 3
+- **Date and route:** 2026-12-25 · [/hsc/ict/number-systems/](https://scholar.iamartisan.dev/hsc/ict/number-systems/)
+- **Track and topic:** HSC · ICT · Chapter 3 (Part 1, 11 sections): positional and non-positional systems, bases 2/8/10/16, conversions both ways with fractions, 3-bit and 4-bit grouping shortcuts, binary addition and subtraction, signed numbers, 1's and 2's complement, 8-bit 2's complement subtraction and overflow, codes (8421 BCD, ASCII, EBCDIC, Unicode/UTF-8), formula sheet, 4 creative questions, 22 MCQs. First HSC ICT module, so `/hsc/ict/` goes live with it.
+- **Status:** `auto-published`, `publishedAt: 2026-12-25`
+- **Interactive visuals added:**
+  - চার পদ্ধতির ওডোমিটার (hero): value 0 to 255 (slider, −1, +1, 0, animated play, rollover jump presets 7/9/15/255), synchronized wheels for bases 2 (8 bits), 8 (3 digits), 10 (3 digits) and 16 (2 digits) with rollover highlights and step panel.
+  - যেকোনো ভিত্তি রূপান্তরকারী: text input (whole 0–4095, fraction up to 4 digits, Latin or Bengali digits), from-base and to-base toggles (2, 8, 10, 16), five presets including repeating `0.1` (stops after 8 places with "চলতেই থাকবে"; a fraction that ends, such as hexadecimal `0.ABCD`, is written in full) and invalid octal `78`; live diagram (division/multiplication ladder, bit-grouping bridge or place-value blocks) and step panel.
+  - ২-এর পরিপূরক সংখ্যা-বৃত্ত: 4-bit (−8 to +7) or 8-bit (−128 to +127) width toggle, value slider and step/boundary buttons, animated flip-then-add-1 demonstration (`Scholar.loop`), circular dial and live bit boxes.
+  - ৮-বিট ২-এর পরিপূরক বিয়োগ ও যোগ: A − B (default) or A + B, A and B sliders from −128 to +127, five presets (`35 − 22`, `18 − 30`, `100 + 50`, `100 − (−50)`, `0 − (−128)`), column-wise 8-bit addition with 9th carry-out visually dropped and overflow flagged separately.
+  - অক্ষর ও BCD কোড ভিউয়ার: character mode (any typed character + presets `A`, `a`, `5`, `অ`, `ক`, `৳`, `😊`) showing Unicode `U+XXXX`, ASCII-7/8, EBCDIC, UTF-16 and colour-coded UTF-8 bytes; BCD mode (0 to 999999 + invalid preset `12A`) showing digit-by-digit 4-bit 8421 BCD nibbles alongside pure binary.
+  - Sort game: matching 8 properties to BCD, ASCII, EBCDIC and Unicode.
+- **Formulas and worked examples:** \(N = \sum d_i b^i\), unsigned range \(0..2^n-1\), repeated division/multiplication with exact rational arithmetic, \(8=2^3\) and \(16=2^4\) grouping, binary add/sub with carry/borrow, 1's and 2's complement, signed range \(-2^{n-1}..2^{n-1}-1\), \(A - B = A + (-B)\), carry-out vs overflow, 8421 BCD, ASCII-7/8, EBCDIC, UTF-8/UTF-16. 12 worked examples, 4 creative questions, 22 MCQs. Library `public/assets/js/lib/ict-numbers.js` (UMD `IctNumbers`, reuses `Logic` from `public/assets/js/lib/logic.js`), checked by `tests/ict-numbers.test.mjs` (9 tests including exhaustive 65,536-pair sweeps for 8-bit `sub` and `add`, all 128 ASCII and 128 Bengali Unicode code points, BCD 0–9999, every table row and every printed answer).
+- **Review notes and edge cases to spot-check:**
+  - Scope not checked against the NCTB textbook (`sources/` was empty); follows `ICT-PLAN.md` section 1.
+  - Terms to confirm against the NCTB book: র‍্যাডিক্স পয়েন্ট, চিহ্ন-মান গঠন (sign-magnitude), বোরো/ধার (borrow), ক্যারি-আউট বনাম ওভারফ্লো, বর্ধিত ASCII (ASCII-8). All fixed terms from `AGENTS.md` section 7 are used verbatim.
+  - Extra topics kept brief and tagged `বাড়তি জানা`: 2421 and Excess-3 BCD variants. UTF-8 bit-level byte encoding is shown in the code viewer lab as required by the plan.
+  - Edge cases verified: 0, repeating fraction `0.1` in binary, illegal digit `8` in octal, −8 / −128 having no positive partner in 4/8 bits (sign-magnitude and 1's complement show "সম্ভব নয়"), carry-out dropped without overflow (`35 − 22`), overflow without carry-out (`100 + 50`), and `0 − (−128)` overflow detected via exact hardware `A + (~B) + 1` carry-in ≠ carry-out.
+
 ### কিস্তি ও লোন কীভাবে হিসাব হয় (How loan EMIs work), Explore · Money, Topic 3
 - **Date and route:** 2026-12-24 · [/explore/money/loan-emi/](https://scholar.iamartisan.dev/explore/money/loan-emi/)
 - **Track and topic:** জেনে রাখো (general knowledge) · Money. 8 sections: interest on the outstanding principal, the EMI formula and where it comes from, the amortisation table, flat rate vs reducing balance, a loan calculator, tenure and extra payments, a formula sheet and 16 MCQs. Links to the compound interest page, which now links back.

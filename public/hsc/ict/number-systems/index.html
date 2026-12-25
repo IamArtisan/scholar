@@ -1,0 +1,1333 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>সংখ্যা পদ্ধতি · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC | Scholar</title>
+<meta name="description" content="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি অধ্যায় ৩ (সংখ্যা পদ্ধতি): পজিশনাল ও নন-পজিশনাল পদ্ধতি, ভিত্তি ২, ৮, ১০ ও ১৬-এ ভগ্নাংশসহ রূপান্তর, বাইনারি যোগ-বিয়োগ, চিহ্নযুক্ত সংখ্যা, ১-এর ও ২-এর পরিপূরক, ওভারফ্লো এবং BCD, ASCII, EBCDIC ও ইউনিকোড। পাঁচটি ইন্টারঅ্যাকটিভ ল্যাব, ১২টি উদাহরণ, ৪টি সৃজনশীল ও ২২টি MCQ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/ict/number-systems/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="সংখ্যা পদ্ধতি · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/ict/number-systems/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+.stage svg{touch-action:auto}
+.work ol{grid-template-columns:minmax(0,1fr)}
+.big{font-family:var(--mono);font-size:21px;font-weight:600;line-height:1.4;overflow-wrap:anywhere;color:var(--a)}
+.big sub,.readout sub{font-size:.65em}
+.inp-row{display:grid;gap:4px}
+.inp-row label{font-weight:600;font-size:15px}
+.txt-in{width:100%;min-width:0;font-family:var(--mono);font-size:18px;padding:9px 14px;border:2px solid var(--grid-strong);border-radius:14px;background:var(--paper);color:var(--ink)}
+.txt-in:focus{outline:none;border-color:var(--a)}
+.base-row{display:grid;gap:4px}
+.base-row span{font-size:14px;font-weight:600;color:var(--muted)}
+.btns button.b{min-height:40px;padding:6px 14px}
+.verdict{font-weight:600;border-radius:14px;padding:8px 12px;margin:0;font-size:15px;line-height:1.5}
+.verdict.ok{background:var(--good-bg);color:var(--good)}
+.verdict.no{background:var(--bad-bg);color:var(--bad)}
+.verdict.warn{background:var(--butter);color:var(--hl-ink)}
+.extra-tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--lilac);color:var(--c);margin-left:6px;vertical-align:2px}
+table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
+</style>
+</head>
+<body data-chapter="hsc/ict/number-systems" data-chapter-title="সংখ্যা পদ্ধতি" data-chapter-sub="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৩">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/ict/">তথ্য ও যোগাযোগ প্রযুক্তি</a><span class="sep">/</span><b aria-current="page">৩. সংখ্যা পদ্ধতি</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৩ (অংশ ১)</div>
+  <h1>সংখ্যা পদ্ধতি<span class="en">Number Systems</span></h1>
+  <p class="lead">একই সংখ্যাকে মানুষ লেখে দশটি অঙ্কে, কিন্তু কম্পিউটার লেখে মাত্র দুটি অঙ্কে। নিচের ওডোমিটারে <b>+1</b> বোতামে চাপ দাও আর দেখো, বাইনারি, অক্টাল, দশমিক ও হেক্সাডেসিমেলের চাকাগুলো ঠিক কখন ঘুরে 0-এ ফিরে আসে!</p>
+
+  <div class="lab" id="od">
+    <div class="lab-head"><b>চার পদ্ধতির ওডোমিটার</b><span class="tag"><span style="color:var(--b)">●</span> চাকা ঘুরে 0 হলে পাশের ঘর +1 হয়</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="odSvg" viewBox="0 0 420 264" role="img" aria-label="একই সংখ্যার বাইনারি, অক্টাল, দশমিক এবং হেক্সাডেসিমেল চারটি ওডোমিটার চাকা"></svg></div>
+      <div class="controls">
+        <div class="btns">
+          <button class="b" type="button" id="odDec" aria-label="এক কমাও">−1</button>
+          <button class="b on" type="button" id="odInc" aria-label="এক বাড়াও">+1</button>
+          <button class="b" type="button" id="odZero">0</button>
+          <button class="b" type="button" id="odPlay">▶ গুনতে থাকো</button>
+        </div>
+        <div class="ctl"><label for="odN">সংখ্যা (0 থেকে 255) <output id="odNo"></output></label><input type="range" id="odN" min="0" max="255" step="1" value="7"></div>
+        <div class="base-row"><span>চাকা ঘোরার ঠিক আগে যাও:</span>
+          <div class="btns" id="odJump">
+            <button class="b" type="button" data-v="7">7→8</button>
+            <button class="b" type="button" data-v="9">9→10</button>
+            <button class="b" type="button" data-v="15">15→16</button>
+            <button class="b" type="button" data-v="255">255→0</button>
+          </div>
+        </div>
+        <dl class="readout" id="odOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কোন চাকা কখন ঘুরল</h6>
+      <ol id="odWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="systems" data-title="সংখ্যা পদ্ধতির ধারণা" data-n="৩.১">
+<div class="sec-head"><span class="num">৩.১</span><h2>সংখ্যা পদ্ধতির ধারণা ও প্রকারভেদ<span class="en">Positional and non-positional systems</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কোনো সংখ্যা লেখা ও প্রকাশ করার সুনির্দিষ্ট নিয়মকেই বলে <b>সংখ্যা পদ্ধতি (number system)</b>। পাড়ার মুদি দোকানের বাকির খাতায় দাগ কেটে হিসাব রাখা, কিংবা তোমার মোবাইলের ব্যালেন্সে <span class="mono">254</span> টাকা লেখা—দুটিই সংখ্যা লেখার উপায়, তবে নিয়ম আলাদা।</p>
+<p>সংখ্যা পদ্ধতি মূলত দুই ধরনের:</p>
+<ul>
+  <li><b>নন-পজিশনাল সংখ্যা পদ্ধতি (non-positional):</b> এখানে প্রতিটি প্রতীকের মান নির্দিষ্ট, সে কোথায় বসেছে তার ওপর মান বদলায় না। যেমন ট্যালি দাগ (||||), প্রাচীন মিশরীয় হায়ারোগ্লিফিক্স বা রোমান সংখ্যা। এতে বড় যোগ-বিয়োগ বা গুণ করা খুব কঠিন।</li>
+  <li><b>পজিশনাল সংখ্যা পদ্ধতি (positional):</b> এখানে একটি অঙ্কের মান নির্ভর করে তিনটি জিনিসের ওপর—অঙ্কটির <b>নিজস্ব মান</b>, সংখ্যা পদ্ধতির <b>ভিত্তি (base বা radix)</b> এবং অঙ্কটি কোন অবস্থানে বসেছে তার <b>স্থানীয় মান (place value)</b>।</li>
+</ul>
+<div class="def"><b>ভিত্তি (base):</b> কোনো পজিশনাল সংখ্যা পদ্ধতিতে মোট যতগুলো মৌলিক অঙ্ক বা প্রতীক ব্যবহৃত হয়, সেই সংখ্যাকে ওই পদ্ধতির ভিত্তি বলে। ভিত্তি \(b\) হলে অঙ্ক থাকে \(0\) থেকে \(b-1\) পর্যন্ত।</div>
+<p>দশমিক সংখ্যা <span class="mono">254.35</span>-এর মাঝের বিন্দুটিকে বলে <b>র‍্যাডিক্স পয়েন্ট (radix point)</b>। এর বাঁ দিকের অংশ হলো <b>পূর্ণ অংশ (integer part)</b> আর ডান দিকের অংশ হলো <b>ভগ্নাংশ (fractional part)</b>। সবচেয়ে বাঁয়ের অঙ্কটির গুরুত্ব সবচেয়ে বেশি, একে বলে <b>MSB (Most Significant Bit/Digit)</b>; আর সবচেয়ে ডানের অঙ্কটিকে বলে <b>LSB (Least Significant Bit/Digit)</b>।</p>
+<p>তথ্য ও যোগাযোগ প্রযুক্তিতে চারটি পজিশনাল সংখ্যা পদ্ধতি সবচেয়ে বেশি ব্যবহৃত হয়:</p>
+<div class="tw"><table class="t">
+<tr><th>সংখ্যা পদ্ধতি</th><th>ভিত্তি (base)</th><th>মৌলিক অঙ্ক</th><th>উদাহরণ</th></tr>
+<tr><td><b>দশমিক (Decimal)</b></td><td>10</td><td><span class="mono">0, 1, 2, 3, 4, 5, 6, 7, 8, 9</span></td><td>\(254_{10}\)</td></tr>
+<tr><td><b>বাইনারি (Binary)</b></td><td>2</td><td><span class="mono">0, 1</span></td><td>\(10110_2\)</td></tr>
+<tr><td><b>অক্টাল (Octal)</b></td><td>8</td><td><span class="mono">0, 1, 2, 3, 4, 5, 6, 7</span></td><td>\(347_8\)</td></tr>
+<tr><td><b>হেক্সাডেসিমেল (Hexadecimal)</b></td><td>16</td><td><span class="mono">0–9</span> এবং <span class="mono">A=10, B=11, C=12, D=13, E=14, F=15</span></td><td>\(2\text{AF}_{16}\)</td></tr>
+</table></div>
+<div class="note"><b>মনে রাখো:</b> কোনো পদ্ধতির ভিত্তির সমান বা তার বড় অঙ্ক ওই পদ্ধতিতে বৈধ নয়। যেমন অক্টালে (ভিত্তি 8) কখনো <span class="mono">8</span> বা <span class="mono">9</span> থাকতে পারে না; <span class="mono">78<sub>8</sub></span> একটি অবৈধ সংখ্যা। বাইনারি ও সুইচের মূল ধারণা আরও সহজভাবে দেখতে চাইলে <a href="/explore/computing/binary-and-logic/">বাইনারি সংখ্যা ও লজিক গেট</a> পাতাটি দেখে নিতে পারো।</div>
+
+<h3>0 থেকে 15 পর্যন্ত চার পদ্ধতির তুলনা</h3>
+<p>নিচের সারণিটি ভালো করে চিনে রাখো। বাইনারি, অক্টাল ও হেক্সাডেসিমেলের দ্রুত রূপান্তরে এটি প্রতি ধাপে কাজে লাগবে।</p>
+<div class="tw"><table class="t c mono-t" id="baseTable">
+<tr><th>দশমিক (10)</th><th>বাইনারি (2)</th><th>অক্টাল (8)</th><th>হেক্সাডেসিমেল (16)</th></tr>
+<tr><td>0</td><td>0000</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0001</td><td>1</td><td>1</td></tr>
+<tr><td>2</td><td>0010</td><td>2</td><td>2</td></tr>
+<tr><td>3</td><td>0011</td><td>3</td><td>3</td></tr>
+<tr><td>4</td><td>0100</td><td>4</td><td>4</td></tr>
+<tr><td>5</td><td>0101</td><td>5</td><td>5</td></tr>
+<tr><td>6</td><td>0110</td><td>6</td><td>6</td></tr>
+<tr><td>7</td><td>0111</td><td>7</td><td>7</td></tr>
+<tr><td>8</td><td>1000</td><td>10</td><td>8</td></tr>
+<tr><td>9</td><td>1001</td><td>11</td><td>9</td></tr>
+<tr><td>10</td><td>1010</td><td>12</td><td>A</td></tr>
+<tr><td>11</td><td>1011</td><td>13</td><td>B</td></tr>
+<tr><td>12</td><td>1100</td><td>14</td><td>C</td></tr>
+<tr><td>13</td><td>1101</td><td>15</td><td>D</td></tr>
+<tr><td>14</td><td>1110</td><td>16</td><td>E</td></tr>
+<tr><td>15</td><td>1111</td><td>17</td><td>F</td></tr>
+</table></div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১:</b> \((254.35)_{10}\) এবং \((1101.1)_2\)-এ প্রতিটি অঙ্কের স্থানীয় মান লিখে সংখ্যা দুটির মান যাচাই করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>র‍্যাডিক্স পয়েন্টের বাঁ দিকে ভিত্তির ঘাত \(0, 1, 2, \dots\) আর ডান দিকে \(-1, -2, \dots\)।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(N = \sum d_i \times b^i\) (যেখানে \(d_i\) হলো \(i\)-তম অবস্থানের অঙ্ক এবং \(b\) হলো ভিত্তি)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>\((254.35)_{10} = 2\times 10^2 + 5\times 10^1 + 4\times 10^0 + 3\times 10^{-1} + 5\times 10^{-2} = 200 + 50 + 4 + 0.3 + 0.05 = 254.35\)</li>
+  <li>\((1101.1)_2 = 1\times 2^3 + 1\times 2^2 + 0\times 2^1 + 1\times 2^0 + 1\times 2^{-1} = 8 + 4 + 0 + 1 + 0.5 = 13.5_{10}\)</li>
+</ol></div>
+<span class="ans">\((254.35)_{10} = 254.35\) এবং \((1101.1)_2 = (13.5)_{10}\)</span></div></details>
+</section>
+
+<section class="chap" id="dec-convert" data-title="দশমিক থেকে রূপান্তর" data-n="৩.২">
+<div class="sec-head"><span class="num">৩.২</span><h2>দশমিক থেকে বাইনারি, অক্টাল ও হেক্সাডেসিমেলে রূপান্তর<span class="en">Decimal to other bases (with fractions)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বিকাশ অ্যাপে ব্যালেন্স বা পরীক্ষার নম্বর তুমি দেখো দশমিকে, কিন্তু ফোনের প্রসেসর তা রাখে বাইনারিতে। দশমিক সংখ্যাকে অন্য যেকোনো ভিত্তি \(b\)-এ রূপান্তর করতে পূর্ণ অংশ আর ভগ্নাংশ—দুটির জন্য আলাদা দুটি নিয়ম চলে:</p>
+<ol class="method">
+  <li><span><b>পূর্ণ অংশ:</b> ভাগফল 0 না হওয়া পর্যন্ত সংখ্যাটিকে বারবার কাঙ্ক্ষিত ভিত্তি \(b\) দিয়ে ভাগ করো এবং প্রতিবারের <b>ভাগশেষ (remainder)</b> লিখে রাখো। শেষে ভাগশেষগুলো <b>নিচ থেকে ওপরে</b> (MSB থেকে LSB) সাজাও।</span></li>
+  <li><span><b>ভগ্নাংশ:</b> ভগ্নাংশটিকে বারবার ভিত্তি \(b\) দিয়ে গুণ করো। প্রতি গুণফলের পূর্ণ অংশটি আলাদা করে রাখো, আর বাকি ভগ্নাংশকে আবার \(b\) দিয়ে গুণ করো। ভগ্নাংশ 0 হলে থামো এবং পূর্ণ অংশগুলো <b>ওপর থেকে নিচে</b> সাজাও।</span></li>
+</ol>
+<div class="note"><b>সব ভগ্নাংশ কি শেষ হয়?</b> না! দশমিকে যেমন \(\frac{1}{3} = 0.333\dots\) কখনো শেষ হয় না, তেমনি \((0.1)_{10}\)-কে বাইনারিতে রূপান্তর করলে গুণফল কখনো 0 হয় না: \((0.1)_{10} = (0.000110011001\dots)_2\)—এটি চলতেই থাকে! তাই সাধারণত নির্দিষ্ট ঘর (যেমন ৮ ঘর) পর্যন্ত নিয়ে পাশে <span class="mono">…</span> (প্রায়) লেখা হয়।</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ২:</b> \((45.625)_{10}\)-কে বাইনারিতে রূপান্তর করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>পূর্ণ অংশ \(45\), ভগ্নাংশ \(0.625\), কাঙ্ক্ষিত ভিত্তি \(2\)।</div></div>
+<div class="row idea"><b>ধারণা</b><div>পূর্ণ অংশকে 2 দিয়ে বারবার ভাগ (ভাগশেষ নিচ থেকে ওপরে), ভগ্নাংশকে 2 দিয়ে বারবার গুণ (পূর্ণ অংশ ওপর থেকে নিচে)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>পূর্ণ অংশ: \(45 \div 2 = 22\), ভাগশেষ 1; \(22 \div 2 = 11\), ভাগশেষ 0; \(11 \div 2 = 5\), ভাগশেষ 1; \(5 \div 2 = 2\), ভাগশেষ 1; \(2 \div 2 = 1\), ভাগশেষ 0; \(1 \div 2 = 0\), ভাগশেষ 1। নিচ থেকে ওপরে: \(101101_2\)।</li>
+  <li>ভগ্নাংশ: \(0.625 \times 2 = 1.25\) (পূর্ণ 1); \(0.25 \times 2 = 0.50\) (পূর্ণ 0); \(0.50 \times 2 = 1.00\) (পূর্ণ 1, শেষ)। ওপর থেকে নিচে: \(.101_2\)।</li>
+</ol></div>
+<span class="ans">\((45.625)_{10} = (101101.101)_2\)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৩:</b> \((295.25)_{10}\)-কে অক্টাল ও হেক্সাডেসিমেলে রূপান্তর করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\((295.25)_{10}\)</div></div>
+<div class="row idea"><b>ধারণা</b><div>অক্টালের জন্য 8 দিয়ে এবং হেক্সাডেসিমেলের জন্য 16 দিয়ে একই ভাগ ও গুণের নিয়ম।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b>অক্টাল (পূর্ণ):</b> \(295 \div 8 = 36\), ভাগশেষ 7; \(36 \div 8 = 4\), ভাগশেষ 4; \(4 \div 8 = 0\), ভাগশেষ 4 → \(447_8\)।</li>
+  <li><b>অক্টাল (ভগ্নাংশ):</b> \(0.25 \times 8 = 2.00\) → পূর্ণ 2, শেষ → \((447.2)_8\)।</li>
+  <li><b>হেক্স (পূর্ণ):</b> \(295 \div 16 = 18\), ভাগশেষ 7; \(18 \div 16 = 1\), ভাগশেষ 2; \(1 \div 16 = 0\), ভাগশেষ 1 → \(127_{16}\)।</li>
+  <li><b>হেক্স (ভগ্নাংশ):</b> \(0.25 \times 16 = 4.00\) → পূর্ণ 4, শেষ → \((127.4)_{16}\)।</li>
+</ol></div>
+<span class="ans">\((447.2)_8\) এবং \((127.4)_{16}\)</span></div></details>
+</section>
+
+<section class="chap" id="any-convert" data-title="যেকোনো ভিত্তি রূপান্তর ও ল্যাব" data-n="৩.৩">
+<div class="sec-head"><span class="num">৩.৩</span><h2>যেকোনো পদ্ধতি থেকে রূপান্তর ও দলবদ্ধ শর্টকাট<span class="en">Any-to-any conversion and grouping</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p><b>অন্য যেকোনো ভিত্তি থেকে দশমিক:</b> প্রতিটি অঙ্ককে তার স্থানীয় মান (\(b^i\)) দিয়ে গুণ করে সব যোগ করো। যেমন হেক্সাডেসিমেলে <span class="mono">A</span>-এর মান 10, <span class="mono">F</span>-এর মান 15।</p>
+<p><b>বাইনারি, অক্টাল ও হেক্সাডেসিমেলের সরাসরি রূপান্তর:</b> যেহেতু \(8 = 2^3\) এবং \(16 = 2^4\), তাই এদের মাঝে রূপান্তর করতে দশমিকে যাওয়ার দরকার নেই!</p>
+<ul>
+  <li><b>বাইনারি ↔ অক্টাল:</b> র‍্যাডিক্স পয়েন্ট থেকে পূর্ণ অংশে <b>ডান থেকে বাঁয়ে</b> এবং ভগ্নাংশে <b>বাঁ থেকে ডানে</b> <b>৩ বিট</b> করে দল বানাও। প্রান্তে বিট কম পড়লে 0 বসাও।</li>
+  <li><b>বাইনারি ↔ হেক্সাডেসিমেল:</b> একইভাবে র‍্যাডিক্স পয়েন্ট থেকে দুই পাশে <b>৪ বিট</b> করে দল বানাও।</li>
+  <li><b>অক্টাল ↔ হেক্সাডেসিমেল:</b> প্রথমে প্রতি অক্টাল অঙ্ককে ৩-বিট (অথবা প্রতি হেক্স অঙ্ককে ৪-বিট) বাইনারিতে ভাঙো, তারপর আবার ৪-বিট (অথবা ৩-বিট) দল বেঁধে নাও!</li>
+</ul>
+
+<div class="lab" id="cv">
+  <div class="lab-head"><b>যেকোনো ভিত্তি রূপান্তরকারী</b><span class="tag">পূর্ণ 0–4095, ভগ্নাংশ সর্বোচ্চ ৪ অঙ্ক</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="cvSvg" viewBox="0 0 420 286" role="img" aria-label="যেকোনো ভিত্তি থেকে অন্য ভিত্তিতে রূপান্তরের ধাপচিত্র"></svg></div>
+    <div class="controls">
+      <div class="inp-row">
+        <label for="cvIn">সংখ্যা লেখো (দশমিক বিন্দু . ব্যবহার করা যাবে)</label>
+        <input type="text" id="cvIn" class="txt-in" value="45.625" autocomplete="off" spellcheck="false" aria-describedby="cvMsg">
+      </div>
+      <div class="base-row"><span>কোন ভিত্তি থেকে:</span>
+        <div class="btns" id="cvFrom">
+          <button class="b" type="button" data-b="2">বাইনারি (2)</button>
+          <button class="b" type="button" data-b="8">অক্টাল (8)</button>
+          <button class="b on" type="button" data-b="10">দশমিক (10)</button>
+          <button class="b" type="button" data-b="16">হেক্স (16)</button>
+        </div>
+      </div>
+      <div class="base-row"><span>কোন ভিত্তিতে নেবে:</span>
+        <div class="btns" id="cvTo">
+          <button class="b on" type="button" data-b="2">বাইনারি (2)</button>
+          <button class="b" type="button" data-b="8">অক্টাল (8)</button>
+          <button class="b" type="button" data-b="10">দশমিক (10)</button>
+          <button class="b" type="button" data-b="16">হেক্স (16)</button>
+        </div>
+      </div>
+      <div class="base-row"><span>নমুনা পরীক্ষা করো:</span>
+        <div class="btns" id="cvPre">
+          <button class="b" type="button" data-v="45.625" data-f="10" data-t="2">45.625</button>
+          <button class="b" type="button" data-v="0.1" data-f="10" data-t="2">0.1 (অসীম)</button>
+          <button class="b" type="button" data-v="3F.A" data-f="16" data-t="8">3F.A (16→8)</button>
+          <button class="b" type="button" data-v="78" data-f="8" data-t="10">78 (ভুল অক্টাল)</button>
+          <button class="b" type="button" data-v="4095" data-f="10" data-t="16">4095</button>
+        </div>
+      </div>
+      <p class="verdict" id="cvMsg" aria-live="polite" hidden></p>
+      <dl class="readout" id="cvOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ধাপে ধাপে রূপান্তর</h6>
+    <ol id="cvWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৪:</b> \((2\text{A}.8)_{16}\)-কে দশমিকে রূপান্তর করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\((2\text{A}.8)_{16}\), যেখানে \(\text{A} = 10\)।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(N = \sum d_i \times 16^i\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>\(2\times 16^1 + 10\times 16^0 + 8\times 16^{-1}\)</li>
+  <li>\(= 32 + 10 + \dfrac{8}{16} = 42 + 0.5 = 42.5\)</li>
+</ol></div>
+<span class="ans">\((2\text{A}.8)_{16} = (42.5)_{10}\)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৫:</b> \((752.34)_8\)-কে সরাসরি বাইনারি ও হেক্সাডেসিমেলে রূপান্তর করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>প্রতি অক্টাল অঙ্ক = ৩ বিট। তারপর র‍্যাডিক্স পয়েন্ট থেকে দুই পাশে ৪ বিট করে দল বাঁধলে হেক্সাডেসিমেল।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>অক্টাল → বাইনারি (৩ বিট করে): \(7=111,\ 5=101,\ 2=010\) এবং \(3=011,\ 4=100\)।</li>
+  <li>একসাথে: \((111101010.011100)_2 = (111101010.0111)_2\) (ভগ্নাংশের ডানের বাড়তি শূন্য বাদ দেওয়া যায়)।</li>
+  <li>৪ বিট করে দল: <span class="mono">0001 | 1110 | 1010 . 0111</span></li>
+  <li>প্রতি দলের হেক্স অঙ্ক: <span class="mono">0001 = 1</span>, <span class="mono">1110 = 14 = E</span>, <span class="mono">1010 = 10 = A</span>, <span class="mono">0111 = 7</span>।</li>
+</ol></div>
+<span class="ans">\((111101010.0111)_2\) এবং \((1\text{EA}.7)_{16}\)</span></div></details>
+</section>
+
+<section class="chap" id="binary-arith" data-title="বাইনারি যোগ ও বিয়োগ" data-n="৩.৪">
+<div class="sec-head"><span class="num">৩.৪</span><h2>বাইনারি যোগ ও বিয়োগ<span class="en">Binary addition and subtraction</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বাজারের হিসাবে দশমিকে \(7 + 5 = 12\) হলে আমরা এককের ঘরে 2 লিখি আর হাতে 1 (অর্থাৎ ভিত্তি 10) পাশের ঘরে পাঠাই। বাইনারিতেও নিয়ম একদম এক, শুধু যোগফল ভিত্তি 2 (অর্থাৎ <span class="mono">10<sub>2</sub></span>) হলেই হাতে 1 যায়। হাতে থাকা এই বিটকে বলে <b>ক্যারি (carry)</b>।</p>
+<div class="tw"><table class="t c mono-t" id="addTable">
+<tr><th>বাইনারি যোগ</th><th>দশমিক মান</th><th>যোগফল (Sum)</th><th>ক্যারি (Carry)</th></tr>
+<tr><td>0 + 0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0 + 1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1 + 0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1 + 1</td><td>2 (10₂)</td><td>0</td><td>1</td></tr>
+<tr><td>1 + 1 + 1</td><td>3 (11₂)</td><td>1</td><td>1</td></tr>
+</table></div>
+<p>একইভাবে <b>বাইনারি বিয়োগে</b> ছোট বিট 0 থেকে বড় বিট 1 বিয়োগ করতে হলে বাঁয়ের ঘর থেকে 1 ধার বা <b>বোরো (borrow)</b> নিতে হয়। দশমিকে পাশের ঘর থেকে 1 ধার নিলে তা 10 হয়ে আসে; বাইনারিতে ভিত্তি 2 বলে তা <b>2 (<span class="mono">10<sub>2</sub></span>)</b> হয়ে আসে। তখন \(2 - 1 = 1\)!</p>
+<div class="tw"><table class="t c mono-t" id="subTable">
+<tr><th>বাইনারি বিয়োগ</th><th>বিয়োগফল (Diff)</th><th>ধার (Borrow)</th></tr>
+<tr><td>0 − 0</td><td>0</td><td>0</td></tr>
+<tr><td>1 − 0</td><td>1</td><td>0</td></tr>
+<tr><td>1 − 1</td><td>0</td><td>0</td></tr>
+<tr><td>0 − 1</td><td>1</td><td>1 (পাশের ঘর থেকে 2 ধার)</td></tr>
+</table></div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৬:</b> \((11011.101)_2 + (10110.11)_2\) যোগ করো এবং দশমিকে মিলিয়ে দেখো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>র‍্যাডিক্স পয়েন্ট বরাবর সাজিয়ে ভগ্নাংশে ডানে 0 বসিয়ে ঘর সমান করো, তারপর ডান থেকে বাঁয়ে ক্যারি নিয়ে যোগ করো।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>সাজিয়ে লিখি: <span class="mono">11011.101 + 10110.110</span></li>
+  <li>ভগ্নাংশের ঘর: \(1+0=1\), \(0+1=1\), \(1+1=0\) (ক্যারি 1 পূর্ণ অংশের প্রথম ঘরে)।</li>
+  <li>পূর্ণ অংশ: \(1+0+1=0\) (ক্যারি 1), \(1+1+1=1\) (ক্যারি 1), \(0+1+1=0\) (ক্যারি 1), \(1+0+1=0\) (ক্যারি 1), \(1+1+1=1\) (শেষ ক্যারি 1 বাঁয়ে নামে)।</li>
+  <li>যাচাই: \(27.625 + 22.75 = 50.375 = (110010.011)_2\)।</li>
+</ol></div>
+<span class="ans">\((110010.011)_2\)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৭:</b> \((10110)_2 - (01101)_2\) বিয়োগ করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ডান থেকে বাঁয়ে এক ঘর করে বিয়োগ; 0 থেকে 1 বাদ দিতে পাশের ঘর থেকে ধার নাও।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>১-এর ঘর: \(0 - 1\) যায় না; ২-এর ঘর থেকে 1 ধার নিলে \(2 - 1 = 1\) (বোরো 1)।</li>
+  <li>২-এর ঘর: \(1 - 1(\text{ধার}) - 0 = 0\)।</li>
+  <li>৪-এর ঘর: \(1 - 1 = 0\)।</li>
+  <li>৮-এর ঘর: \(0 - 1\) যায় না; ১৬-এর ঘর থেকে ধার নিলে \(2 - 1 = 1\) (বোরো 1)।</li>
+  <li>১৬-এর ঘর: \(1 - 1(\text{ধার}) - 0 = 0\)। যাচাই: \(22 - 13 = 9 = (01001)_2\)।</li>
+</ol></div>
+<span class="ans">\((01001)_2\) বা \((1001)_2\)</span></div></details>
+</section>
+
+<section class="chap" id="signed" data-title="চিহ্নযুক্ত সংখ্যা ও পরিপূরক" data-n="৩.৫">
+<div class="sec-head"><span class="num">৩.৫</span><h2>চিহ্নযুক্ত সংখ্যা, ১-এর পরিপূরক ও ২-এর পরিপূরক<span class="en">Signed numbers, 1's and 2's complement</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ব্যাংক অ্যাকাউন্টে টাকা জমা হলে ধনাত্মক (<span class="mono">+500</span>), আর ধার বা ওভারড্রাফট হলে ঋণাত্মক (<span class="mono">−500</span>)। কিন্তু কম্পিউটারের মেমোরিতে <span class="mono">+</span> বা <span class="mono">−</span> লেখার কোনো সুইচ নেই—আছে শুধু 0 আর 1। ধনাত্মক ও ঋণাত্মক চিহ্নসহ বাইনারি সংখ্যা প্রকাশ করার ব্যবস্থাকে বলে <b>চিহ্নযুক্ত সংখ্যা (signed number)</b>।</p>
+<p>ধরো একটি ৮-বিট রেজিস্টার আছে। সবচেয়ে বাঁয়ের বিটটি (MSB) হলো <b>চিহ্ন বিট (sign bit)</b>: এটি <b>0</b> হলে সংখ্যাটি ধনাত্মক, আর <b>1</b> হলে সংখ্যাটি ঋণাত্মক। ঋণাত্মক সংখ্যা লেখার তিনটি পদ্ধতি আছে:</p>
+<ol class="method">
+  <li><span><b>চিহ্ন-মান গঠন (Sign-Magnitude):</b> চিহ্ন বিট 1 বসিয়ে বাকি ৭ বিটে সংখ্যাটির সাধারণ মান লেখা হয়। যেমন \(+25 = 00011001_2\), তাই \(-25 = 10011001_2\)। সমস্যা: এতে শূন্যের দুটি রূপ থাকে (<span class="mono">00000000</span> = +0 এবং <span class="mono">10000000</span> = −0)।</span></li>
+  <li><span><b>১-এর পরিপূরক (1's Complement):</b> ধনাত্মক সংখ্যাটির প্রতিটি বিট উল্টে দাও (0 হবে 1, 1 হবে 0)। যেমন \(+25 = 00011001_2\) থেকে \(-25 = 11100110_2\)। এতেও শূন্যের দুটি রূপ (<span class="mono">00000000</span> ও <span class="mono">11111111</span>)।</span></li>
+  <li><span><b>২-এর পরিপূরক (2's Complement):</b> ১-এর পরিপূরকের সাথে <b>1 যোগ</b> করো! এতে শূন্যের রূপ মাত্র একটি (<span class="mono">00000000</span>), একটি অতিরিক্ত ঋণাত্মক সংখ্যা ধরে, আর যোগের বর্তনী দিয়েই বিয়োগ করা যায়। আধুনিক সব কম্পিউটার এটাই ব্যবহার করে।</span></li>
+</ol>
+<div class="def"><b>\(n\) বিটে ২-এর পরিপূরক সংখ্যার পরিসর:</b> \(-2^{n-1}\) থেকে \(+(2^{n-1}-1)\)<br>
+• <b>৪ বিটে:</b> \(-8\) থেকে \(+7\) (মোট ১৬টি সংখ্যা)<br>
+• <b>৮ বিটে:</b> \(-128\) থেকে \(+127\) (মোট ২৫৬টি সংখ্যা)</div>
+<div class="note"><b>মজার প্রান্ত-ঘটনা (−128):</b> ৮ বিটে <span class="mono">−128</span> হলো <span class="mono">10000000</span>, কিন্তু <span class="mono">+128</span> লেখার কোনো জায়গা নেই (সর্বোচ্চ ধনাত্মক সংখ্যা +127)! তাই ৮ বিটে <span class="mono">−128</span>-এর কোনো ধনাত্মক সঙ্গী নেই। <span class="mono">10000000</span>-এর ২-এর পরিপূরক নিলে (<span class="mono">01111111 + 1</span>) আবার <span class="mono">10000000</span>-ই ফিরে আসে!</div>
+
+<div class="lab" id="cc">
+  <div class="lab-head"><b>২-এর পরিপূরক সংখ্যা-বৃত্ত</b><span class="tag"><span style="color:var(--a)">●</span> ধনাত্মক (0…) · <span style="color:var(--b)">●</span> ঋণাত্মক (1…)</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="ccSvg" viewBox="0 0 420 340" role="img" aria-label="২-এর পরিপূরক সংখ্যা-বৃত্ত এবং বিট উল্টে ১ যোগ করার ধাপ"></svg></div>
+    <div class="controls">
+      <div class="btns" id="ccW">
+        <button class="b on" type="button" data-w="4">৪ বিট (−8 থেকে +7)</button>
+        <button class="b" type="button" data-w="8">৮ বিট (−128 থেকে +127)</button>
+      </div>
+      <div class="ctl"><label for="ccV">সংখ্যা <output id="ccVo"></output></label><input type="range" id="ccV" min="-8" max="7" step="1" value="-5"></div>
+      <div class="btns">
+        <button class="b" type="button" id="ccDec">−1</button>
+        <button class="b" type="button" id="ccInc">+1</button>
+        <button class="b" type="button" id="ccMin">সর্বনিম্ন (−8)</button>
+        <button class="b" type="button" id="ccZero">0</button>
+        <button class="b" type="button" id="ccMax">সর্বোচ্চ (+7)</button>
+      </div>
+      <div class="btns">
+        <button class="b on" type="button" id="ccAnim">▶ উল্টে +1 দেখাও</button>
+      </div>
+      <dl class="readout" id="ccOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>বিট কীভাবে তৈরি হলো</h6>
+    <ol id="ccWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৮:</b> ৮-বিট রেজিস্টারে \((-25)_{10}\)-কে চিহ্ন-মান, ১-এর পরিপূরক ও ২-এর পরিপূরক গঠনে লেখো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(-25_{10}\), রেজিস্টার দৈর্ঘ্য ৮ বিট।</div></div>
+<div class="row idea"><b>ধারণা</b><div>আগে \(+25\)-কে ৮ বিটে লেখো, তারপর তিন নিয়মে \(-25\) বের করো।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>\(+25_{10} = 16+8+1 = (00011001)_2\)</li>
+  <li><b>চিহ্ন-মান:</b> শুধু MSB-কে 1 করো → <span class="mono">10011001</span></li>
+  <li><b>১-এর পরিপূরক:</b> সব বিট উল্টে দাও → <span class="mono">11100110</span></li>
+  <li><b>২-এর পরিপূরক:</b> ১-এর পরিপূরক + 1 = <span class="mono">11100110 + 1 = 11100111</span></li>
+</ol></div>
+<span class="ans">চিহ্ন-মান: 10011001, ১-এর পরিপূরক: 11100110, ২-এর পরিপূরক: 11100111</span></div></details>
+</section>
+
+<section class="chap" id="twos-sub" data-title="২-এর পরিপূরকে বিয়োগ ও ওভারফ্লো" data-n="৩.৬">
+<div class="sec-head"><span class="num">৩.৬</span><h2>২-এর পরিপূরক পদ্ধতিতে বিয়োগ ও ওভারফ্লো<span class="en">Subtraction by 2's complement and overflow</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কম্পিউটারের প্রসেসরে বিয়োগ করার জন্য আলাদা কোনো বড় যন্ত্র বানাতে হয় না। কারণ বিয়োগকে যোগে রূপান্তর করা যায়: \(A - B = A + (-B)\)। এখানে \(-B\) মানেই \(B\)-এর ২-এর পরিপূরক!</p>
+<ol class="method">
+  <li><span>\(A\) এবং \(B\)-কে একই বিট দৈর্ঘ্যে (সাধারণত ৮ বিট) চিহ্নযুক্ত বাইনারিতে লেখো।</span></li>
+  <li><span>\(B\)-এর ২-এর পরিপূরক বের করে \(-B\) বানাও।</span></li>
+  <li><span>\(A\) ও \(-B\) বাইনারি নিয়মে যোগ করো।</span></li>
+  <li><span><b>ক্যারি বাদ দাও:</b> যোগফলে ৯ম বিট (ক্যারি-আউট) এলে তা বাদ যাবে—এটি ভুল নয়! বাকি ৮ বিটই উত্তর। ফলের MSB যদি 1 হয়, তবে উত্তর ঋণাত্মক; তার মান জানতে ওই ৮ বিটের আবার ২-এর পরিপূরক নাও।</span></li>
+</ol>
+
+<div class="def"><b>ক্যারি-আউট (carry-out) বনাম ওভারফ্লো (overflow):</b><br>
+• <b>ক্যারি-আউট:</b> ৯ম বিটে বের হওয়া ক্যারি। ২-এর পরিপূরক বিয়োগে (যেমন \(35 - 22 = 13\)) এটি প্রায়ই 1 হয় এবং বাদ দিলেই সঠিক উত্তর মেলে।<br>
+• <b>ওভারফ্লো:</b> প্রকৃত ফল ৮-বিট পরিসর \([-128, +127]\)-এর বাইরে চলে গেলে ওভারফ্লো হয়! চেনার সহজ উপায়: দুটি ধনাত্মক সংখ্যা যোগ করে ফল ঋণাত্মক (MSB = 1) এলে, অথবা দুটি ঋণাত্মক সংখ্যা যোগ করে ফল ধনাত্মক (MSB = 0) এলে ওভারফ্লো ঘটেছে। যেমন \(100 + 50 = 150 &gt; 127\) (৮ বিটে দেখায় \(-106\))!</div>
+
+<div class="lab" id="ts">
+  <div class="lab-head"><b>৮-বিট ২-এর পরিপূরক বিয়োগ ও যোগ</b><span class="tag"><span style="color:var(--muted)">✕</span> ৯ম ক্যারি বাদ · <span style="color:var(--bad)">⚠</span> ওভারফ্লো যাচাই</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="tsSvg" viewBox="0 0 420 272" role="img" aria-label="৮ বিটে ২-এর পরিপূরক পদ্ধতিতে A বিয়োগ B বা A যোগ B এবং ক্যারি ও ওভারফ্লো চিত্র"></svg></div>
+    <div class="controls">
+      <div class="btns" id="tsOp">
+        <button class="b on" type="button" data-op="sub">বিয়োগ: A − B</button>
+        <button class="b" type="button" data-op="add">যোগ: A + B</button>
+      </div>
+      <div class="ctl"><label for="tsA">A (−128 থেকে +127) <output id="tsAo"></output></label><input type="range" id="tsA" min="-128" max="127" step="1" value="35"></div>
+      <div class="ctl"><label for="tsB">B (−128 থেকে +127) <output id="tsBo"></output></label><input type="range" id="tsB" min="-128" max="127" step="1" value="22"></div>
+      <div class="base-row"><span>গুরুত্বপূর্ণ কেস দেখো:</span>
+        <div class="btns" id="tsPre">
+          <button class="b" type="button" data-op="sub" data-a="35" data-b="22">35 − 22</button>
+          <button class="b" type="button" data-op="sub" data-a="18" data-b="30">18 − 30</button>
+          <button class="b" type="button" data-op="add" data-a="100" data-b="50">100 + 50</button>
+          <button class="b" type="button" data-op="sub" data-a="100" data-b="-50">100 − (−50)</button>
+          <button class="b" type="button" data-op="sub" data-a="0" data-b="-128">0 − (−128)</button>
+        </div>
+      </div>
+      <p class="verdict" id="tsVerdict" aria-live="polite"></p>
+      <dl class="readout" id="tsOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ধাপে ধাপে হিসাব</h6>
+    <ol id="tsWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৯:</b> ৮-বিট ২-এর পরিপূরক পদ্ধতিতে \(35_{10} - 22_{10}\) নির্ণয় করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(A = +35,\ B = +22\) (৮ বিট)।</div></div>
+<div class="row idea"><b>ধারণা</b><div>\(35 - 22 = 35 + (-22)\)। ৯ম বিট ক্যারি এলে তা বাদ যাবে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>\(+35 = 00100011_2\), \(+22 = 00010110_2\)।</li>
+  <li>\(22\)-এর ১-এর পরিপূরক = <span class="mono">11101001</span>; + 1 করে \(-22 = 11101010_2\)।</li>
+  <li>যোগ: <span class="mono">00100011 + 11101010 = 1 00001101</span>।</li>
+  <li>৯ম বিট ক্যারি 1 বাদ দিলে থাকে <span class="mono">00001101</span>। চিহ্ন বিট 0 (ধনাত্মক), মান \(8+4+1 = +13\)।</li>
+</ol></div>
+<span class="ans">\((00001101)_2 = +13_{10}\)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১০:</b> ৮-বিট ২-এর পরিপূরক পদ্ধতিতে \(18_{10} - 30_{10}\) নির্ণয় করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(A = +18,\ B = +30\) (৮ বিট)।</div></div>
+<div class="row idea"><b>ধারণা</b><div>ছোট সংখ্যা থেকে বড় সংখ্যা বিয়োগ করলে ফল ঋণাত্মক হবে (MSB = 1, ক্যারি-আউট = 0)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>\(+18 = 00010010_2\), \(+30 = 00011110_2\)।</li>
+  <li>\(-30\)-এর ২-এর পরিপূরক = <span class="mono">11100001 + 1 = 11100010</span>।</li>
+  <li>যোগ: <span class="mono">00010010 + 11100010 = 11110100</span> (কোনো ক্যারি-আউট নেই)।</li>
+  <li>চিহ্ন বিট 1, তাই ফল ঋণাত্মক। প্রকৃত মান জানতে <span class="mono">11110100</span>-এর ২-এর পরিপূরক = <span class="mono">00001011 + 1 = 00001100 = 12</span>। অর্থাৎ ফল \(-12\)।</li>
+</ol></div>
+<span class="ans">\((11110100)_2 = -12_{10}\)</span></div></details>
+</section>
+
+<section class="chap" id="codes" data-title="ডিজিটাল কোড: BCD, ASCII, EBCDIC" data-n="৩.৭">
+<div class="sec-head"><span class="num">৩.৭</span><h2>ডিজিটাল কোড: BCD, ASCII ও EBCDIC<span class="en">BCD, ASCII and EBCDIC codes</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কম্পিউটারে শুধু সংখ্যা নয়—তোমার নাম, কলেজ রোল, ফোন নম্বর আর যতিচিহ্নও রাখতে হয়। প্রতিটি অঙ্ক, অক্ষর বা চিহ্নকে একটি নির্দিষ্ট বাইনারি বিন্যাসে সাজানোর নিয়মকেই বলে <b>কোড (code)</b>।</p>
+
+<h3>১. BCD (Binary Coded Decimal)</h3>
+<p>বাস কাউন্টারের ডিজিটাল ঘড়ি বা ক্যালকুলেটরের পর্দায় প্রতিটি দশমিক অঙ্ক আলাদাভাবে দেখানো হয়। <b>BCD</b> কোডে একটি দশমিক সংখ্যার প্রতিটি অঙ্ক (0 থেকে 9)-কে আলাদাভাবে <b>৪ বিট</b> বাইনারিতে লেখা হয়। সবচেয়ে প্রচলিত BCD হলো <b>8421 BCD</b>, যেখানে চারটি বিটের স্থানীয় মান যথাক্রমে 8, 4, 2, 1।</p>
+<div class="tw"><table class="t c mono-t" id="bcdTable">
+<tr><th>দশমিক অঙ্ক</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+<tr><td>8421 BCD</td><td>0000</td><td>0001</td><td>0010</td><td>0011</td><td>0100</td><td>0101</td><td>0110</td><td>0111</td><td>1000</td><td>1001</td></tr>
+</table></div>
+<div class="note"><b>BCD কিন্তু সাধারণ বাইনারি নয়!</b> যেমন <span class="mono">12<sub>10</sub></span> সাধারণ বাইনারিতে <span class="mono">1100</span> (৪ বিট), কিন্তু BCD-তে <span class="mono">0001 0010</span> (৮ বিট)। কারণ BCD-তে ৪ বিটের <span class="mono">1010</span> থেকে <span class="mono">1111</span> পর্যন্ত ৬টি বিন্যাস অবৈধ/অব্যবহৃত থাকে, তাই একই সংখ্যা লিখতে BCD-তে বিট বেশি লাগে। <span class="extra-tag">বাড়তি জানা</span> 8421 ছাড়াও 2421 ও Excess-3 ধরনের BCD আছে।</div>
+
+<h3>২. ASCII (American Standard Code for Information Interchange)</h3>
+<p>ইংরেজি অক্ষর (A–Z, a–z), অঙ্ক (0–9) এবং চিহ্ন প্রকাশের সবচেয়ে জনপ্রিয় কোড হলো <b>ASCII</b>।</p>
+<ul>
+  <li><b>ASCII-7:</b> ৭ বিটের কোড, মোট \(2^7 = 128\)টি অক্ষর ও নিয়ন্ত্রণ সংকেত প্রকাশ করে (0 থেকে 127)। চেনা মান: স্পেস = <span class="mono">32</span>, <span class="mono">'0'</span> = <span class="mono">48</span> (<span class="mono">'0'–'9'</span> হলো 48–57), <span class="mono">'A'</span> = <span class="mono">65</span> (<span class="mono">'A'–'Z'</span> হলো 65–90), <span class="mono">'a'</span> = <span class="mono">97</span> (<span class="mono">'a'–'z'</span> হলো 97–122)। লক্ষ্য করো, বড় হাত ও ছোট হাতের অক্ষরের পার্থক্য ঠিক <span class="mono">32</span>!</li>
+  <li><b>ASCII-8 (বর্ধিত ASCII):</b> বাঁয়ে আরও একটি বিট (প্যারিটি বা অতিরিক্ত চিহ্নের জন্য) যোগ করে ৮ বিটে \(2^8 = 256\)টি অক্ষর প্রকাশ করা হয়।</li>
+</ul>
+
+<h3>৩. EBCDIC (Extended Binary Coded Decimal Interchange Code)</h3>
+<p>IBM-এর বড় মেইনফ্রেম ও মিনি কম্পিউটারে ব্যবহৃত <b>৮ বিটের</b> আলফানিউমেরিক কোড, যা \(2^8 = 256\)টি অক্ষর প্রকাশ করতে পারে। এতে অঙ্ক <span class="mono">0–9</span> শুরু হয় হেক্সাডেসিমেল <span class="mono">F0</span> (<span class="mono">1111 0000</span>) থেকে এবং <span class="mono">'A'</span> হলো <span class="mono">C1</span>।</p>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১১:</b> \((59)_{10}\)-কে 8421 BCD এবং সাধারণ বাইনারিতে প্রকাশ করে বিট সংখ্যা তুলনা করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\((59)_{10}\)</div></div>
+<div class="row idea"><b>ধারণা</b><div>BCD-তে প্রতিটি অঙ্ককে আলাদাভাবে ৪ বিটে লেখো; বাইনারিতে পুরো সংখ্যাকে ২ দিয়ে ভাগ করো।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b>BCD:</b> \(5 = 0101\), \(9 = 1001\) → <span class="mono">0101 1001</span> (মোট ৮ বিট)।</li>
+  <li><b>সাধারণ বাইনারি:</b> \(59 = 32+16+8+2+1 = (111011)_2\) (মোট ৬ বিট)।</li>
+  <li>তুলনা: BCD-তে \(8 - 6 = 2\) বিট বেশি লাগে, তবে দশমিকের সাথে রূপান্তর সরাসরি ও দ্রুত।</li>
+</ol></div>
+<span class="ans">BCD: 0101 1001 (৮ বিট), বাইনারি: 111011 (৬ বিট); BCD-তে ২ বিট বেশি</span></div></details>
+</section>
+
+<section class="chap" id="unicode" data-title="ইউনিকোড ও কোড ভিউয়ার ল্যাব" data-n="৩.৮">
+<div class="sec-head"><span class="num">৩.৮</span><h2>ইউনিকোড ও বাংলা অক্ষরের এনকোডিং<span class="en">Unicode, UTF-8 and the code viewer lab</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ASCII বা EBCDIC-এ মাত্র ১২৮ বা ২৫৬টি অক্ষর ধরে—তাতে ইংরেজি চললেও বাংলা, আরবি, জাপানি বা ইমোজি লেখার জায়গা নেই। পৃথিবীর সব ভাষার সব অক্ষরকে একটি অভিন্ন সংখ্যা দেওয়ার আন্তর্জাতিক মানদণ্ডের নাম <b>ইউনিকোড (Unicode)</b>।</p>
+<ul>
+  <li>ইউনিকোড মূলত ১৬-বিট হিসেবে শুরু হলেও বর্তমানে এটি ২১ বিট পর্যন্ত (মোট ১১ লক্ষের বেশি কোড পয়েন্ট, <span class="mono">U+0000</span> থেকে <span class="mono">U+10FFFF</span>) সমর্থন করে।</li>
+  <li>ইউনিকোডে <b>বাংলা বর্ণমালার ব্লক</b> হলো <span class="mono">U+0980</span> থেকে <span class="mono">U+09FF</span>। যেমন <span class="mono">অ = U+0985</span> (দশমিক 2437), <span class="mono">ক = U+0995</span> (দশমিক 2453), টাকার চিহ্ন <span class="mono">৳ = U+09F3</span> (দশমিক 2547)।</li>
+  <li>ইউনিকোড অক্ষর মেমোরিতে সংরক্ষণের তিনটি প্রচলিত রূপ আছে: <b>UTF-8</b> (১ থেকে ৪ বাইট—ইংরেজি ASCII-এর সাথে হুবহু মিলে ১ বাইট নেয়, আর বাংলা অক্ষর নেয় ৩ বাইট), <b>UTF-16</b> (২ বা ৪ বাইট) এবং <b>UTF-32</b> (সব সময় ৪ বাইট)।</li>
+</ul>
+
+<div class="tw"><table class="t">
+<tr><th>কোড</th><th>বিট / বাইট</th><th>সর্বোচ্চ অক্ষর</th><th>প্রধান ব্যবহার</th></tr>
+<tr><td><b>8421 BCD</b></td><td>প্রতি অঙ্কে ৪ বিট</td><td>শুধু অঙ্ক 0–9</td><td>ক্যালকুলেটর, ডিজিটাল ঘড়ি, ডিসপ্লে</td></tr>
+<tr><td><b>ASCII-7 / 8</b></td><td>৭ বা ৮ বিট</td><td>128 / 256</td><td>ইংরেজি লেখা, কীবোর্ড, প্রোগ্রামিং</td></tr>
+<tr><td><b>EBCDIC</b></td><td>৮ বিট</td><td>256</td><td>IBM মেইনফ্রেম কম্পিউটার</td></tr>
+<tr><td><b>Unicode</b></td><td>UTF-8 (১–৪ বাইট) / UTF-16 / UTF-32</td><td>11,14,112 কোড পয়েন্ট</td><td>বাংলাসহ বিশ্বের সব ভাষা, ওয়েব ও মোবাইল</td></tr>
+</table></div>
+
+<div class="lab" id="cd">
+  <div class="lab-head"><b>অক্ষর ও BCD কোড ভিউয়ার</b><span class="tag">অক্ষর বা সংখ্যা লিখে বিট ও বাইট দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="cdSvg" viewBox="0 0 420 256" role="img" aria-label="অক্ষরের ASCII, ইউনিকোড, UTF-8 বাইট অথবা সংখ্যার 8421 BCD বিট বিশ্লেষণ"></svg></div>
+    <div class="controls">
+      <div class="btns" id="cdMode">
+        <button class="b on" type="button" data-m="char">অক্ষর (ASCII / Unicode)</button>
+        <button class="b" type="button" data-m="bcd">সংখ্যা (BCD বনাম বাইনারি)</button>
+      </div>
+      <div id="cdCharBox">
+        <div class="inp-row">
+          <label for="cdChar">একটি অক্ষর বা চিহ্ন লেখো</label>
+          <input type="text" id="cdChar" class="txt-in" value="অ" maxlength="4" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="btns" id="cdCharPre" style="margin-top:8px">
+          <button class="b" type="button" data-c="A">A</button>
+          <button class="b" type="button" data-c="a">a</button>
+          <button class="b" type="button" data-c="5">5</button>
+          <button class="b" type="button" data-c="অ">অ</button>
+          <button class="b" type="button" data-c="ক">ক</button>
+          <button class="b" type="button" data-c="৳">৳</button>
+          <button class="b" type="button" data-c="😊">😊</button>
+        </div>
+      </div>
+      <div id="cdBcdBox" hidden>
+        <div class="inp-row">
+          <label for="cdNum">দশমিক সংখ্যা লেখো (0 থেকে 999999)</label>
+          <input type="text" id="cdNum" class="txt-in" value="59" inputmode="numeric" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="btns" id="cdBcdPre" style="margin-top:8px">
+          <button class="b" type="button" data-v="59">59</button>
+          <button class="b" type="button" data-v="89">89</button>
+          <button class="b" type="button" data-v="2026">2026</button>
+          <button class="b" type="button" data-v="0">0</button>
+          <button class="b" type="button" data-v="12A">12A (ভুল)</button>
+        </div>
+      </div>
+      <p class="verdict" id="cdMsg" aria-live="polite" hidden></p>
+      <dl class="readout" id="cdOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কোডের ভেতরের হিসাব</h6>
+    <ol id="cdWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১২:</b> ইংরেজি <span class="mono">'A'</span> এবং বাংলা <span class="mono">'অ'</span>-এর কোড পয়েন্ট, বাইনারি ও UTF-8 বাইট বের করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>0–127 পর্যন্ত অক্ষর UTF-8-এ ১ বাইট (ASCII-এর সমান); বাংলা ব্লক (\(U+0980\)–\(U+09FF\)) UTF-8-এ ৩ বাইট নেয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">'A'</span>: ASCII / ইউনিকোড = <span class="mono">65</span> (<span class="mono">U+0041</span>)। ASCII-7 = <span class="mono">1000001</span>; UTF-8 = ১ বাইট <span class="mono">01000001</span> (হেক্স <span class="mono">41</span>)।</li>
+  <li><span class="mono">'অ'</span>: ইউনিকোড = <span class="mono">2437</span> (<span class="mono">U+0985</span>), বাইনারি = <span class="mono">1001 1000 0101</span>।</li>
+  <li>৩-বাইট UTF-8 ছাঁচে (<span class="mono">1110xxxx 10xxxxxx 10xxxxxx</span>) বসালে হয় <span class="mono">11100000 10100110 10000101</span> = হেক্স <span class="mono">E0 A6 85</span>।</li>
+</ol></div>
+<span class="ans">'A': U+0041 (UTF-8: 41, ১ বাইট); 'অ': U+0985 (UTF-8: E0 A6 85, ৩ বাইট)</span></div></details>
+
+<h3>নিজে যাচাই করো: কোন কোডের বৈশিষ্ট্য?</h3>
+<p>প্রতিটি তথ্যের সাথে সঠিক কোডটি মেলাও। <span class="small" id="codeScore">০/০ সঠিক</span></p>
+<div class="sort" id="codeSort"></div>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্র ও নিয়মাবলি<span class="en">Formula and rule sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো, যেমন পরিপূরক বা BCD" aria-label="সূত্র খোঁজো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">স্থানীয় মান (Positional value)</div><div class="eq">\(N = \sum d_i \times b^i\)</div><div class="fw">র‍্যাডিক্স পয়েন্টের বাঁয়ে \(i=0,1,2\dots\), ডানে \(i=-1,-2\dots\)।</div></div>
+<div class="fitem"><div class="fn">চিহ্নহীন সংখ্যার পরিসর (Unsigned range)</div><div class="eq">\(0\) থেকে \(2^n - 1\)</div><div class="fw">\(n\) বিটে মোট \(2^n\)টি সংখ্যা; ৮ বিটে 0 থেকে 255।</div></div>
+<div class="fitem"><div class="fn">দশমিক → অন্য ভিত্তি (পূর্ণ অংশ)</div><div class="eq">ভিত্তি \(b\) দিয়ে বারবার ভাগ</div><div class="fw">ভাগফল 0 হওয়া পর্যন্ত; ভাগশেষ <b>নিচ থেকে ওপরে</b> পড়ো।</div></div>
+<div class="fitem"><div class="fn">দশমিক → অন্য ভিত্তি (ভগ্নাংশ)</div><div class="eq">ভিত্তি \(b\) দিয়ে বারবার গুণ</div><div class="fw">প্রতি ধাপের পূর্ণ অংশ <b>ওপর থেকে নিচে</b> পড়ো।</div></div>
+<div class="fitem"><div class="fn">বাইনারি ↔ অক্টাল দল</div><div class="eq">\(8 = 2^3\) (৩ বিট = ১ অঙ্ক)</div><div class="fw">র‍্যাডিক্স পয়েন্ট থেকে দুই পাশে ৩ বিট করে দল বানাও।</div></div>
+<div class="fitem"><div class="fn">বাইনারি ↔ হেক্সাডেসিমেল দল</div><div class="eq">\(16 = 2^4\) (৪ বিট = ১ অঙ্ক)</div><div class="fw">র‍্যাডিক্স পয়েন্ট থেকে দুই পাশে ৪ বিট করে দল বানাও।</div></div>
+<div class="fitem"><div class="fn">বাইনারি যোগ (Binary addition)</div><div class="eq">\(1+1=10_2,\quad 1+1+1=11_2\)</div><div class="fw">যোগফল 2 হলে 0 লিখে ক্যারি 1; 3 হলে 1 লিখে ক্যারি 1।</div></div>
+<div class="fitem"><div class="fn">বাইনারি বিয়োগ (Binary subtraction)</div><div class="eq">\(0 - 1 = 1\) (ধার 1)</div><div class="fw">পাশের ঘর থেকে 1 ধার নিলে তা 2 হয়ে আসে।</div></div>
+<div class="fitem"><div class="fn">১-এর পরিপূরক (1's complement)</div><div class="eq">\(0 \leftrightarrow 1\) (সব বিট উল্টানো)</div><div class="fw">\(n\) বিটে পরিসর \(-(2^{n-1}-1)\) থেকে \(+(2^{n-1}-1)\)।</div></div>
+<div class="fitem"><div class="fn">২-এর পরিপূরক (2's complement)</div><div class="eq">\(\text{২-এর পরিপূরক} = \text{১-এর পরিপূরক} + 1\)</div><div class="fw">শূন্যের রূপ একটাই; ঋণাত্মক সংখ্যা ও বিয়োগে ব্যবহৃত।</div></div>
+<div class="fitem"><div class="fn">২-এর পরিপূরক পরিসর (Signed range)</div><div class="eq">\(-2^{n-1}\) থেকে \(2^{n-1} - 1\)</div><div class="fw">৪ বিটে \(-8..+7\), ৮ বিটে \(-128..+127\)।</div></div>
+<div class="fitem"><div class="fn">২-এর পরিপূরকে বিয়োগ ও ওভারফ্লো</div><div class="eq">\(A - B = A + (-B)\)</div><div class="fw">৯ম ক্যারি বাদ; একই চিহ্নের যোগে উল্টো চিহ্ন এলে ওভারফ্লো।</div></div>
+<div class="fitem"><div class="fn">8421 BCD</div><div class="eq">প্রতি দশমিক অঙ্ক = ৪ বিট (0000–1001)</div><div class="fw">1010 থেকে 1111 অবৈধ; \(k\) অঙ্কের সংখ্যায় \(4k\) বিট।</div></div>
+<div class="fitem"><div class="fn">ASCII, EBCDIC ও Unicode</div><div class="eq">ASCII: ৭/৮ বিট · EBCDIC: ৮ বিট · Unicode: UTF-8 (১–৪ বাইট)</div><div class="fw">'A'=65, 'a'=97, '0'=48; বাংলা ইউনিকোড U+0980–U+09FF।</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions (board-style)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রশ্নগুলো বোর্ডের ধাঁচে এই পাতার জন্য নতুন করে লেখা। আগে খাতায় নিজে সমাধান করো, তারপর উত্তর খুলে মিলিয়ে নাও।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> কলেজের আইসিটি প্রজেক্টের তিনটি ফোল্ডারের আকার দুই বন্ধু আলাদা সংখ্যা পদ্ধতিতে লিখেছে: রাফি প্রথমটির আকার লিখেছে \((3\text{D}.4)_{16}\ \text{MB}\), তানিয়া দ্বিতীয়টির আকার লিখেছে \((75.2)_8\ \text{MB}\), আর তৃতীয় ফোল্ডারটির আকার \((110101.1)_2\ \text{MB}\)।<br>(ক) সংখ্যা পদ্ধতির ভিত্তি কী? (খ) নন-পজিশনাল সংখ্যা পদ্ধতিতে বড় হিসাব করা কঠিন কেন? (গ) প্রথম ও দ্বিতীয় ফোল্ডারের আকার সমান কি না, দশমিকে রূপান্তর করে যাচাই করো। (ঘ) তিনটি ফোল্ডারের মোট আকার বাইনারি যোগের মাধ্যমে বের করে অক্টাল ও হেক্সাডেসিমেলে প্রকাশ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>কোনো পজিশনাল সংখ্যা পদ্ধতিতে মোট যতগুলো মৌলিক অঙ্ক বা প্রতীক ব্যবহৃত হয়, সেই সংখ্যাকে ওই সংখ্যা পদ্ধতির ভিত্তি (base) বলে।</div></div>
+<div class="row"><b>(খ)</b><div>নন-পজিশনাল পদ্ধতিতে অঙ্কের কোনো স্থানীয় মান নেই; প্রতিটি প্রতীকের মান সব জায়গায় একই থাকে। ফলে বড় সংখ্যা লিখতে অনেক প্রতীক লাগে এবং হাতে রেখে (ক্যারি নিয়ে) যোগ-বিয়োগ বা গুণ করার সহজ নিয়ম খাটে না।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>প্রথম ফোল্ডার: \((3\text{D}.4)_{16} = 3\times 16^1 + 13\times 16^0 + 4\times 16^{-1} = 48 + 13 + 0.25 = 61.25_{10}\ \text{MB}\)।</li>
+  <li>দ্বিতীয় ফোল্ডার: \((75.2)_8 = 7\times 8^1 + 5\times 8^0 + 2\times 8^{-1} = 56 + 5 + 0.25 = 61.25_{10}\ \text{MB}\)।</li>
+  <li>দুটিরই দশমিক মান \(61.25\ \text{MB}\), তাই প্রথম ও দ্বিতীয় ফোল্ডারের আকার সমান।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>সরাসরি বাইনারিতে: \((3\text{D}.4)_{16} = (0011\,1101.0100)_2 = (111101.01)_2\)। একইভাবে \((75.2)_8 = (111101.01)_2\)।</li>
+  <li>প্রথম ও দ্বিতীয়ের বাইনারি যোগ: \(111101.01_2 + 111101.01_2 = 1111010.10_2\) (\(122.5_{10}\))।</li>
+  <li>তৃতীয় ফোল্ডার \((110101.10)_2\) যোগ করলে: \(1111010.10_2 + 110101.10_2 = 10110000.00_2 = (10110000)_2\ \text{MB}\) (যাচাই: \(122.5 + 53.5 = 176\))।</li>
+  <li>অক্টালে (৩ বিট দল): <span class="mono">010 | 110 | 000</span> = \((260)_8\ \text{MB}\)।</li>
+  <li>হেক্সাডেসিমেলে (৪ বিট দল): <span class="mono">1011 | 0000</span> = \((\text{B0})_{16}\ \text{MB}\)।</li>
+</ol></div>
+<span class="ans">(গ) সমান, দুটিই 61.25 MB (ঘ) মোট (10110000)₂ = (260)₈ = (B0)₁₆ MB</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> আইসিটি ক্লাসে শিক্ষক ৮-বিট রেজিস্টারে দুটি সংখ্যা \(P = 45_{10}\) এবং \(Q = 68_{10}\) নিয়ে ২-এর পরিপূরক পদ্ধতি অনুশীলন করতে বললেন।<br>(ক) চিহ্নযুক্ত সংখ্যা কী? (খ) ৮-বিট ২-এর পরিপূরক পদ্ধতিতে \(-128\) লেখা গেলেও \(+128\) লেখা যায় না কেন? (গ) ২-এর পরিপূরক পদ্ধতিতে \(P - Q\) নির্ণয় করো। (ঘ) ওই ৮-বিট রেজিস্টারে \(P + Q\) এবং \(70 + 68\) আলাদাভাবে যোগ করলে কোনটিতে ওভারফ্লো ঘটবে? বাইনারি যোগ দেখিয়ে বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>বাইনারি সংখ্যার সবচেয়ে বাঁয়ের বিটকে ধনাত্মক (0) বা ঋণাত্মক (1) চিহ্ন হিসেবে ব্যবহার করে যে সংখ্যা প্রকাশ করা হয়, তাকে চিহ্নযুক্ত সংখ্যা বলে।</div></div>
+<div class="row"><b>(খ)</b><div>৮ বিটে মোট \(2^8 = 256\)টি ভিন্ন বিন্যাস আছে। এর মধ্যে MSB = 0 থাকা ১২৮টি বিন্যাস \(0\) থেকে \(+127\) পর্যন্ত ব্যবহৃত হয় (শূন্য নিজেই ধনাত্মক ভাগে একটি জায়গা নেয়)। ফলে MSB = 1 থাকা বাকি ১২৮টি বিন্যাস \(-1\) থেকে \(-128\) পর্যন্ত ধারণ করে। তাই \(+128\) লেখার জায়গা থাকে না।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>\(+45 = (00101101)_2\) এবং \(+68 = (01000100)_2\)।</li>
+  <li>\(-68\)-এর জন্য \(+68\)-এর ১-এর পরিপূরক = <span class="mono">10111011</span>; + 1 করে \(-68 = (10111100)_2\)।</li>
+  <li>\(P + (-Q) = 00101101 + 10111100 = (11101001)_2\) (ক্যারি-আউট = 0)।</li>
+  <li>চিহ্ন বিট 1 (ঋণাত্মক)। মান জানতে <span class="mono">11101001</span>-এর ২-এর পরিপূরক = <span class="mono">00010110 + 1 = 00010111 = 23</span>। তাই ফল \(-23\)।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li><b>\(P + Q = 45 + 68\):</b> <span class="mono">00101101 + 01000100 = 01110001</span>। চিহ্ন বিট 0 (ধনাত্মক), মান \(+113\), যা \([-128, +127]\) পরিসরের ভেতরে। তাই ওভারফ্লো ঘটেনি।</li>
+  <li><b>\(70 + 68\):</b> \(+70 = 01000110_2\), \(+68 = 01000100_2\)। যোগফল = <span class="mono">10001010</span>।</li>
+  <li>এখানে দুটি ধনাত্মক সংখ্যা যোগ করে চিহ্ন বিট 1 (ঋণাত্মক, ২-এর পরিপূরকে \(-118\)) এসেছে, কারণ প্রকৃত যোগফল \(138 &gt; 127\)।</li>
+  <li>সিদ্ধান্ত: \(P + Q\) নিরাপদ, কিন্তু \(70 + 68\) যোগে ওভারফ্লো ঘটেছে।</li>
+</ol></div>
+<span class="ans">(গ) (11101001)₂ = −23 (ঘ) 45 + 68 = +113 (ওভারফ্লো নেই); 70 + 68-এ ওভারফ্লো ঘটে (10001010 → −118)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> শায়লার জন্মসাল \((7\text{D}9)_{16}\) এবং তার ছোট ভাইয়ের বয়স \((15)_8\) বছর।<br>(ক) র‍্যাডিক্স পয়েন্ট কী? (খ) \((0.1)_{10}\)-কে বাইনারিতে রূপান্তর করলে গুণফল কখনো শূন্য হয় না কেন? (গ) শায়লার জন্মসাল দশমিকে নির্ণয় করো এবং ৮-বিট ২-এর পরিপূরকে \(20_{10} - (15)_8\) বের করো। (ঘ) শায়লার ছোট ভাইয়ের বয়সকে 8421 BCD ও সাধারণ বাইনারিতে রূপান্তর করে কোনটিতে বেশি বিট লাগে এবং কেন, ব্যাখ্যা করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>পজিশনাল সংখ্যায় পূর্ণ অংশ ও ভগ্নাংশকে আলাদা করার জন্য মাঝখানে যে বিন্দু (.) বসানো হয়, তাকে র‍্যাডিক্স পয়েন্ট বলে।</div></div>
+<div class="row"><b>(খ)</b><div>\(0.1 = \frac{1}{10} = \frac{1}{2\times 5}\)। হরে 5 মৌলিক উৎপাদকটি আছে, কিন্তু বাইনারির ভিত্তি 2 দিয়ে যতবারই গুণ করা হোক, হরের 5 কখনো কাটাকাটি হয় না। ফলে ভগ্নাংশ বারবার ঘুরে ফিরে আসে (\(0.000110011001\dots_2\)) এবং কখনো 0 হয় না।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>জন্মসাল: \((7\text{D}9)_{16} = 7\times 16^2 + 13\times 16^1 + 9\times 16^0 = 1792 + 208 + 9 = 2009\)।</li>
+  <li>ভাইয়ের বয়স: \((15)_8 = 1\times 8 + 5 = 13_{10}\)।</li>
+  <li>\(+20 = 00010100_2\), \(+13 = 00001101_2\), তাই \(-13 = 11110010 + 1 = 11110011_2\)।</li>
+  <li>\(20 + (-13) = 00010100 + 11110011 = 1\,00000111\)। ৯ম ক্যারি 1 বাদ দিলে \((00000111)_2 = +7\)।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>ভাইয়ের বয়স \(13_{10}\)।</li>
+  <li><b>8421 BCD:</b> \(1 = 0001\), \(3 = 0011\) → <span class="mono">0001 0011</span> (মোট ৮ বিট)।</li>
+  <li><b>সাধারণ বাইনারি:</b> \(13 = 8+4+1 = (1101)_2\) (মোট ৪ বিট)।</li>
+  <li>সিদ্ধান্ত: BCD-তে দ্বিগুণ বিট (৪ বিট বেশি) লাগে, কারণ BCD প্রতিটি দশমিক অঙ্কের জন্য আলাদা ৪ বিট ধরে রাখে এবং প্রতি ৪ বিটের ৬টি বিন্যাস (<span class="mono">1010</span>–<span class="mono">1111</span>) অব্যবহৃত থেকে যায়।</li>
+</ol></div>
+<span class="ans">(গ) জন্মসাল 2009; বিয়োগফল (00000111)₂ = +7 (ঘ) BCD-তে ৮ বিট, বাইনারিতে ৪ বিট; BCD-তে ৪ বিট বেশি</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> একটি বাংলা ই-বুক অ্যাপে ইংরেজি শব্দ <span class="mono">"Hi"</span> এবং বাংলা অক্ষর <span class="mono">"ক"</span> সংরক্ষণ করা হচ্ছে। পাশাপাশি ব্যাংকের একটি ডিজিটাল টোকেন মেশিনে টোকেন নম্বর <span class="mono">89</span> দেখানো হয়।<br>(ক) ইউনিকোড কী? (খ) বাংলা ভাষার সব অক্ষর ASCII কোডে প্রকাশ করা সম্ভব নয় কেন? (গ) টোকেন নম্বর <span class="mono">89</span>-কে 8421 BCD ও সাধারণ বাইনারিতে প্রকাশ করে পার্থক্য দেখাও। (ঘ) <span class="mono">"Hi"</span> এবং <span class="mono">"ক"</span> সংরক্ষণে UTF-8 এনকোডিংয়ে আলাদাভাবে মোট কত বাইট জায়গা লাগবে? কোড পয়েন্ট বিশ্লেষণ করে ব্যাখ্যা করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>বিশ্বের সব ভাষার অক্ষর, অঙ্ক ও প্রতীককে কম্পিউটারে একটি অভিন্ন কোডের মাধ্যমে প্রকাশ করার আন্তর্জাতিক মানদণ্ডকে ইউনিকোড (Unicode) বলে।</div></div>
+<div class="row"><b>(খ)</b><div>ASCII-7 মাত্র ১২৮টি (এবং ASCII-8 সর্বোচ্চ ২৫৬টি) অক্ষর ধারণ করতে পারে, যার বেশির ভাগ ইংরেজি বর্ণ, অঙ্ক ও নিয়ন্ত্রণ চিহ্নের জন্য নির্ধারিত। বাংলাসহ পৃথিবীর অসংখ্য ভাষার হাজার হাজার অক্ষর ও যুক্তবর্ণের জন্য এতে পর্যাপ্ত কোড পয়েন্ট নেই।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li><b>8421 BCD:</b> \(8 = 1000\), \(9 = 1001\) → <span class="mono">1000 1001</span> (মোট ৮ বিট)।</li>
+  <li><b>সাধারণ বাইনারি:</b> \(89 = 64+16+8+1 = (1011001)_2\) (মোট ৭ বিট)।</li>
+  <li>পার্থক্য: BCD-তে ১ বিট বেশি লাগে, তবে ডিসপ্লেতে প্রতিটি অঙ্ক সরাসরি দেখানো সহজ হয়।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li><span class="mono">'H'</span> = ASCII 72 (<span class="mono">U+0048</span>) → UTF-8-এ ১ বাইট (<span class="mono">48</span>)।</li>
+  <li><span class="mono">'i'</span> = ASCII 105 (<span class="mono">U+0069</span>) → UTF-8-এ ১ বাইট (<span class="mono">69</span>)। তাই <span class="mono">"Hi"</span> = মোট <b>২ বাইট</b> (১৬ বিট)।</li>
+  <li><span class="mono">'ক'</span> = ইউনিকোড <span class="mono">U+0995</span> (দশমিক 2453), যা <span class="mono">U+0800</span>–<span class="mono">U+FFFF</span> পরিসরের ভেতরে। ফলে UTF-8-এ <span class="mono">'ক'</span> নেয় <b>৩ বাইট</b> (<span class="mono">E0 A6 95</span>, ২৪ বিট)।</li>
+  <li>সিদ্ধান্ত: দুটি ইংরেজি অক্ষর <span class="mono">"Hi"</span> (২ বাইট)-এর চেয়ে একটিমাত্র বাংলা অক্ষর <span class="mono">"ক"</span> (৩ বাইট) সংরক্ষণে ১ বাইট বেশি জায়গা লাগে।</li>
+</ol></div>
+<span class="ans">(গ) BCD: 1000 1001 (৮ বিট), বাইনারি: 1011001 (৭ বিট) (ঘ) "Hi" = ২ বাইট, "ক" = ৩ বাইট</span></div></details>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই সঠিক উত্তর, যুক্তি এবং ভুল অপশনটি কেন ভুল তা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/ict/">← সব অধ্যায়: তথ্য ও যোগাযোগ প্রযুক্তি</a> · <a href="/explore/computing/binary-and-logic/">সহজ পাঠ: বাইনারি সংখ্যা ও লজিক গেট</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/logic.js"></script>
+<script src="/assets/js/lib/ict-numbers.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, el, text, readout, work, loop, sortGame } = Scholar;
+  const N = window.IctNumbers;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const press = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); };
+  const sub = (v, b) => esc(v) + '<sub>' + b + '</sub>';
+  const BASE_NAME = { 2: 'বাইনারি', 8: 'অক্টাল', 10: 'দশমিক', 16: 'হেক্সাডেসিমেল' };
+  const BASE_COL = { 2: '--a', 8: '--r', 10: '--ink', 16: '--c' };
+
+  /* ---------- 1. Hero: Four-base odometer ---------- */
+  const odSvg = $('#odSvg'), odN = $('#odN');
+  let odVal = 7, odPrev = null, odAccum = 0;
+
+  function odDraw() {
+    const st = N.odometer(odVal, odPrev);
+    if (!st) return;
+    odN.value = odVal;
+    $('#odNo').textContent = odVal;
+    odSvg.textContent = '';
+
+    const rows = [
+      { b: 2, label: 'বাইনারি (2)', col: '--a', y: 18 },
+      { b: 8, label: 'অক্টাল (8)', col: '--r', y: 80 },
+      { b: 10, label: 'দশমিক (10)', col: '--ink', y: 142 },
+      { b: 16, label: 'হেক্সাডেসিমেল (16)', col: '--c', y: 204 }
+    ];
+    rows.forEach(row => {
+      const digits = st.wheels[row.b], rolled = st.rolled[row.b], changed = st.changed[row.b];
+      const w = row.b === 2 ? 31 : 40, gap = 5;
+      text(odSvg, 12, row.y + 27, row.label, row.col, { style: 'font:700 14px var(--body);fill:var(' + row.col + ')' });
+      const totalW = digits.length * (w + gap) - gap;
+      const x0 = 408 - totalW;
+      digits.forEach((d, i) => {
+        const x = x0 + i * (w + gap);
+        const isRoll = rolled[i], isChg = changed[i];
+        const fill = isRoll ? '--hl' : isChg ? '--sky' : '--sheet';
+        const stroke = isRoll ? '--b' : isChg ? row.col : '--grid-strong';
+        el('rect', { x, y: row.y, width: w, height: 42, rx: 9, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ')', 'stroke-width': isRoll ? 2.4 : 1.4 }, odSvg);
+        el('text', { x: x + w / 2, y: row.y + 29, 'text-anchor': 'middle', style: 'font:700 22px var(--mono);fill:var(' + (isRoll ? '--hl-ink' : '--ink') + ')', text: d }, odSvg);
+        if (isRoll) {
+          el('text', { x: x + w / 2, y: row.y - 3, 'text-anchor': 'middle', style: 'font:700 11px var(--mono);fill:var(--b)', text: '↻' }, odSvg);
+        }
+      });
+    });
+
+    readout($('#odOut'), [
+      ['দশমিক (10)', sub(st.dec, 10)],
+      ['বাইনারি (2)', sub(st.bin, 2)],
+      ['অক্টাল (8)', sub(st.oct, 8)],
+      ['হেক্সাডেসিমেল (16)', sub(st.hex, 16)]
+    ]);
+
+    const steps = [];
+    if (odPrev === null) {
+      steps.push(['+1 চাপো আর দেখো অক্টাল (7→10) আর বাইনারি (111→1000) একসাথে কীভাবে ঘুরে যায়!', 'এখন মান = ' + odVal]);
+    } else if (st.rolledBases.length) {
+      const names = st.rolledBases.map(b => BASE_NAME[b] + ' (ভিত্তি ' + b + ')').join(', ');
+      steps.push([odPrev + ' থেকে ' + odVal + ' হওয়ার সময় চাকা ঘুরে 0-এ ফিরল: ' + names, st.rolledBases.map(b => BASE_NAME[b] + ': ' + N.odometer(odPrev).wheels[b].join('') + ' → ' + st.wheels[b].join('')).join('  |  ')]);
+      if (odVal === 0 && odPrev === 255) {
+        steps.push(['৮ বিটের সর্বোচ্চ মান 255 (11111111) পেরিয়ে সব চাকা 0-এ ফিরেছে (ওভারফ্লো)!', '2⁸ − 1 = 255 → 0']);
+      } else {
+        steps.push(['নিয়ম: ভিত্তি b হলে সর্বোচ্চ অঙ্ক (b − 1)-এর পরের ধাপেই চাকা 0-এ ফিরে পাশের ঘরে 1 যোগ করে।', '']);
+      }
+    } else {
+      steps.push([odPrev + ' থেকে ' + odVal + ' হয়েছে; এই ধাপে কোনো চাকা পুরো ঘুরে 0 হয়নি।', 'বাইনারি: ' + st.bin + ', অক্টাল: ' + st.oct + ', হেক্স: ' + st.hex]);
+    }
+    work($('#odWork'), steps);
+  }
+
+  const odLoop = loop(dt => {
+    odAccum += dt;
+    if (odAccum >= 0.55) {
+      odAccum -= 0.55;
+      odPrev = odVal;
+      odVal = (odVal + 1) % 256;
+      odDraw();
+    }
+  });
+  const odStop = () => { odLoop.reset(); odAccum = 0; $('#odPlay').textContent = '▶ গুনতে থাকো'; };
+  const odStep = next => { odStop(); odPrev = odVal; odVal = (next + 256) % 256; odDraw(); };
+
+  $('#odInc').addEventListener('click', () => odStep(odVal + 1));
+  $('#odDec').addEventListener('click', () => odStep(odVal - 1));
+  $('#odZero').addEventListener('click', () => { odStop(); odPrev = null; odVal = 0; odDraw(); });
+  $('#odPlay').addEventListener('click', () => {
+    if (odLoop.running) { odStop(); return; }
+    odLoop.reset(); odAccum = 0;
+    if (odLoop.start()) $('#odPlay').textContent = '❚❚ থামাও';
+    else odStep(odVal + 1);
+  });
+  odN.addEventListener('input', () => { odStop(); odPrev = odVal; odVal = +odN.value; odDraw(); });
+  $('#odJump').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    odStop(); odPrev = null; odVal = +b.dataset.v; odDraw();
+  });
+  odDraw();
+
+  /* ---------- 2. Any-to-any converter with fractions ---------- */
+  const cvSvg = $('#cvSvg'), cvIn = $('#cvIn'), cvMsg = $('#cvMsg');
+  let cvFrom = 10, cvTo = 2;
+
+  function cvErrorText(d, base) {
+    const name = BASE_NAME[base];
+    if (d.reason === 'empty') return 'একটি ধনাত্মক সংখ্যা লেখো (যেমন 45.625 বা 3F.A)।';
+    if (d.reason === 'sign') return 'এই রূপান্তরকারীতে ধনাত্মক সংখ্যা দাও; ঋণাত্মক সংখ্যার জন্য নিচে ২-এর পরিপূরক ল্যাব দেখো।';
+    if (d.reason === 'dots') return 'একটির বেশি দশমিক বিন্দু (.) দেওয়া যাবে না।';
+    if (d.reason === 'bad-digit') {
+      const range = base === 2 ? '0 ও 1' : base === 8 ? '0 থেকে 7' : base === 10 ? '0 থেকে 9' : '0 থেকে 9 এবং A থেকে F';
+      return name + ' (ভিত্তি ' + base + ') পদ্ধতিতে "' + d.badDigit + '" অঙ্কটি বৈধ নয়; শুধু ' + range + ' লেখা যাবে।';
+    }
+    if (d.reason === 'too-many-frac') return 'ভগ্নাংশে সর্বোচ্চ ৪ অঙ্ক পর্যন্ত দেওয়া যাবে।';
+    if (d.reason === 'too-large') return 'পূর্ণ অংশের মান সর্বোচ্চ 4095 (দশমিক) পর্যন্ত হতে পারবে।';
+    return 'সঠিক সংখ্যা দাও।';
+  }
+
+  function cvDraw() {
+    $$('#cvFrom button').forEach(b => press(b, +b.dataset.b === cvFrom));
+    $$('#cvTo button').forEach(b => press(b, +b.dataset.b === cvTo));
+    const raw = cvIn.value;
+    const r = N.convert(raw, cvFrom, cvTo, 8);
+    cvSvg.textContent = '';
+
+    if (!r) {
+      const diag = N.diagnoseInput(raw, cvFrom);
+      const errTxt = cvErrorText(diag, cvFrom);
+      cvMsg.hidden = false;
+      cvMsg.className = 'verdict no';
+      cvMsg.textContent = errTxt;
+      text(cvSvg, 210, 138, 'অবৈধ ইনপুট: নিচে কারণ দেখো', '--bad', { 'text-anchor': 'middle', style: 'font:600 15px var(--body);fill:var(--bad)' });
+      readout($('#cvOut'), [['অবস্থা', 'অবৈধ ইনপুট']]);
+      work($('#cvWork'), [[esc(errTxt), '']]);
+      return;
+    }
+
+    cvMsg.hidden = !r.repeating;
+    if (r.repeating) {
+      cvMsg.className = 'verdict warn';
+      cvMsg.textContent = 'ভগ্নাংশটি ' + BASE_NAME[cvTo] + ' পদ্ধতিতে কখনো শেষ হয় না (চলতেই থাকবে); ৮ ঘর পর্যন্ত দেখানো হয়েছে।';
+    }
+
+    // Draw SVG depending on conversion type
+    const tMono = (x, y, s, col, size, anchor) => el('text', { x, y, 'text-anchor': anchor || 'middle', style: 'font:600 ' + (size || 14) + 'px var(--mono);fill:var(' + col + ')', text: s }, cvSvg);
+
+    if (cvFrom === 10 && cvTo !== 10) {
+      // Left: repeated division ladder, Right: repeated multiplication
+      const divs = r.wholeDivisions, fracs = r.fracSteps;
+      const hasFrac = fracs.length > 0;
+      const leftX = hasFrac ? 105 : 210;
+      text(cvSvg, leftX, 22, 'পূর্ণ অংশ: ' + cvTo + ' দিয়ে ভাগ', '--a', { 'text-anchor': 'middle', style: 'font:700 13.5px var(--body);fill:var(--a)' });
+      const shownDivs = divs.slice(0, 9);
+      const rowH = Math.min(25, Math.floor(220 / Math.max(shownDivs.length, 1)));
+      shownDivs.forEach((d, i) => {
+        const y = 46 + i * rowH;
+        const remDig = d.r.toString(cvTo).toUpperCase();
+        tMono(leftX - 42, y, d.n + '÷' + cvTo + '=' + d.q, '--ink', 12.5, 'middle');
+        el('rect', { x: leftX + 20, y: y - 14, width: 38, height: 19, rx: 6, style: 'fill:var(--rose)' }, cvSvg);
+        tMono(leftX + 39, y, remDig === String(d.r) ? remDig : d.r + '=' + remDig, '--b', 12);
+      });
+      if (divs.length > 9) tMono(leftX, 46 + 9 * rowH, '… (' + divs.length + ' ধাপ)', '--muted', 11.5);
+      if (shownDivs.length > 1) {
+        const yBot = 42 + (shownDivs.length - 1) * rowH;
+        el('line', { x1: leftX + 68, y1: yBot, x2: leftX + 68, y2: 36, style: 'stroke:var(--b)', 'stroke-width': 2.4, 'marker-end': 'url(#hB)' }, cvSvg);
+      }
+
+      if (hasFrac) {
+        el('line', { x1: 210, y1: 12, x2: 210, y2: 268, style: 'stroke:var(--rule)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' }, cvSvg);
+        text(cvSvg, 315, 22, 'ভগ্নাংশ: ' + cvTo + ' দিয়ে গুণ', '--r', { 'text-anchor': 'middle', style: 'font:700 13.5px var(--body);fill:var(--r)' });
+        const fH = Math.min(25, Math.floor(205 / Math.max(fracs.length, 1)));
+        fracs.forEach((f, i) => {
+          const y = 46 + i * fH;
+          tMono(282, y, fmt(f.inDec, 4) + '×' + cvTo + '=' + fmt(f.prodDec, 3), '--ink', 11.5, 'middle');
+          el('rect', { x: 356, y: y - 14, width: 28, height: 19, rx: 6, style: 'fill:var(--mint)' }, cvSvg);
+          tMono(370, y, f.digit, '--r', 12.5);
+        });
+        if (fracs.length > 1) {
+          const yBot = 42 + (fracs.length - 1) * fH;
+          el('line', { x1: 396, y1: 36, x2: 396, y2: yBot, style: 'stroke:var(--r)', 'stroke-width': 2.4, 'marker-end': 'url(#hR)' }, cvSvg);
+        }
+        if (r.repeating) {
+          el('rect', { x: 244, y: 248, width: 146, height: 24, rx: 10, style: 'fill:var(--butter)' }, cvSvg);
+          text(cvSvg, 317, 264, 'চলতেই থাকবে (…)', '--hl-ink', { 'text-anchor': 'middle', style: 'font:700 12.5px var(--body);fill:var(--hl-ink)' });
+        }
+      }
+    } else if (r.grouping && (cvFrom === 2 || cvTo === 2 || (cvFrom !== 10 && cvTo !== 10))) {
+      // Bit-grouping diagram
+      text(cvSvg, 210, 24, BASE_NAME[cvFrom] + ' → বাইনারি → ' + BASE_NAME[cvTo] + ' (দলবদ্ধ নিয়ম)', '--a', { 'text-anchor': 'middle', style: 'font:700 14px var(--body);fill:var(--a)' });
+      el('rect', { x: 18, y: 42, width: 384, height: 50, rx: 14, style: 'fill:var(--sky)' }, cvSvg);
+      text(cvSvg, 32, 62, 'ইনপুট (' + BASE_NAME[cvFrom] + ')', '--muted', { style: 'font:600 12px var(--body);fill:var(--muted)' });
+      tMono(210, 82, r.normalized + '  (ভিত্তি ' + cvFrom + ')', '--ink', 17);
+
+      el('line', { x1: 210, y1: 94, x2: 210, y2: 118, style: 'stroke:var(--a)', 'stroke-width': 2.4, 'marker-end': 'url(#hA)' }, cvSvg);
+
+      const gBin = r.grouping.binaryFrac ? r.grouping.binaryWhole + '.' + r.grouping.binaryFrac : r.grouping.binaryWhole;
+      const bridgeLbl = cvFrom !== 2 && cvTo !== 2
+        ? 'বাইনারি রূপ (' + (cvFrom === 16 ? '৪→৩' : '৩→৪') + ' বিট দলবদ্ধ)'
+        : 'বাইনারি রূপ (প্রতি অঙ্ক ' + (cvTo === 16 || cvFrom === 16 ? '৪' : '৩') + ' বিট দলে)';
+      el('rect', { x: 18, y: 122, width: 384, height: 54, rx: 14, style: 'fill:var(--sheet);stroke:var(--grid-strong)' }, cvSvg);
+      text(cvSvg, 32, 142, bridgeLbl, '--muted', { style: 'font:600 12px var(--body);fill:var(--muted)' });
+      tMono(210, 164, gBin, '--a', gBin.length > 20 ? 13.5 : 16);
+
+      el('line', { x1: 210, y1: 178, x2: 210, y2: 202, style: 'stroke:var(--r)', 'stroke-width': 2.4, 'marker-end': 'url(#hR)' }, cvSvg);
+
+      el('rect', { x: 18, y: 206, width: 384, height: 56, rx: 14, style: 'fill:var(--mint)' }, cvSvg);
+      text(cvSvg, 32, 226, 'ফলাফল (' + BASE_NAME[cvTo] + ')', '--muted', { style: 'font:600 12px var(--body);fill:var(--muted)' });
+      tMono(210, 249, r.result + '  (ভিত্তি ' + cvTo + ')', '--good', r.result.length > 18 ? 14 : 18);
+    } else {
+      // Any base -> decimal (or same base): place-value boxes
+      text(cvSvg, 210, 24, 'স্থানীয় মানের যোগফল (' + BASE_NAME[cvFrom] + ' → ' + BASE_NAME[cvTo] + ')', '--a', { 'text-anchor': 'middle', style: 'font:700 14px var(--body);fill:var(--a)' });
+      const terms = r.terms.slice(0, 10);
+      const boxW = Math.min(54, Math.floor(388 / Math.max(terms.length, 1)) - 4);
+      const totalW = terms.length * (boxW + 4) - 4;
+      const x0 = 210 - totalW / 2;
+      terms.forEach((tm, i) => {
+        const x = x0 + i * (boxW + 4);
+        el('rect', { x, y: 46, width: boxW, height: 92, rx: 10, style: 'fill:var(' + (tm.isFrac ? '--mint' : '--sky') + ')' }, cvSvg);
+        tMono(x + boxW / 2, 72, tm.digit, '--ink', 18);
+        tMono(x + boxW / 2, 96, cvFrom + '^' + tm.power, '--muted', 10.5);
+        tMono(x + boxW / 2, 124, fmt(tm.termVal, 3), tm.isFrac ? '--r' : '--a', 11);
+      });
+      if (r.terms.length > 10) tMono(210, 156, '… আরও ' + (r.terms.length - 10) + 'টি অঙ্ক', '--muted', 12);
+      el('rect', { x: 24, y: 176, width: 372, height: 82, rx: 16, style: 'fill:var(--sheet);stroke:var(--grid-strong)' }, cvSvg);
+      text(cvSvg, 210, 202, 'দশমিক মান', '--muted', { 'text-anchor': 'middle', style: 'font:600 13px var(--body);fill:var(--muted)' });
+      tMono(210, 238, r.allBases[10] + '  (ভিত্তি 10)', '--ink', 21);
+    }
+
+    readout($('#cvOut'), [
+      ['ফলাফল', sub(r.normalized, cvFrom) + ' = ' + sub(r.result, cvTo)],
+      ['বাইনারি (2)', sub(r.allBases[2], 2)],
+      ['অক্টাল (8)', sub(r.allBases[8], 8)],
+      ['দশমিক (10)', sub(r.allBases[10], 10)],
+      ['হেক্সাডেসিমেল (16)', sub(r.allBases[16], 16)]
+    ]);
+
+    const steps = [];
+    if (cvFrom === cvTo) {
+      steps.push(['একই ভিত্তি (' + cvFrom + ') নির্বাচন করেছ, তাই মান অপরিবর্তিত।', esc(r.normalized) + ' = ' + esc(r.result)]);
+    } else {
+      if (cvFrom !== 10) {
+        const expr = r.terms.map(tm => tm.digitVal + '×' + cvFrom + '^' + tm.power).join(' + ');
+        steps.push(['ধাপ ১: ' + BASE_NAME[cvFrom] + ' থেকে দশমিক (স্থানীয় মান যোগ)', expr + ' = ' + fmt(r.decimalValue, 6)]);
+      }
+      if (r.grouping) {
+        const g = r.grouping;
+        if (g.fromGroups) {
+          const wMap = g.fromGroups.wholeGroups.map(x => x.digit + '→' + x.bits).join(', ');
+          const fMap = g.fromGroups.fracGroups.length ? '  .  ' + g.fromGroups.fracGroups.map(x => x.digit + '→' + x.bits).join(', ') : '';
+          steps.push(['শর্টকাট (বাইনারি বিস্তার, প্রতি অঙ্ক ' + bn(g.fromGroups.groupSize) + ' বিট)', wMap + fMap]);
+        }
+        if (g.toGroups) {
+          const wMap = g.toGroups.wholeGroups.map(x => x.bits + '→' + x.digit).join(', ');
+          const fMap = g.toGroups.fracGroups.length ? '  .  ' + g.toGroups.fracGroups.map(x => x.bits + '→' + x.digit).join(', ') : '';
+          steps.push(['শর্টকাট (' + bn(g.toGroups.groupSize) + ' বিট দলবদ্ধ → ' + BASE_NAME[cvTo] + ')', wMap + fMap]);
+        }
+      }
+      if (cvTo !== 10) {
+        const dTxt = r.wholeDivisions.map(d => d.n + '÷' + cvTo + '=' + d.q + ' (ভাগশেষ ' + d.r.toString(cvTo).toUpperCase() + ')').join('; ');
+        steps.push(['পূর্ণ অংশ ' + r.wholeDec + '-কে ' + cvTo + ' দিয়ে বারবার ভাগ (নিচ থেকে ওপরে: ' + r.wholeOut + ')', dTxt]);
+        if (r.fracSteps.length) {
+          const fTxt = r.fracSteps.map(f => fmt(f.inDec, 10) + '×' + cvTo + '=' + fmt(f.prodDec, 10) + '→' + f.digit).join('; ');
+          steps.push(['ভগ্নাংশকে ' + cvTo + ' দিয়ে বারবার গুণ (ওপর থেকে নিচে: .' + r.fracOut + (r.repeating ? '…' : '') + ')', fTxt]);
+          if (r.repeating) steps.push(['গুণফল 0 হয়নি, তাই ৮ ঘর পরে থামানো হয়েছে: চলতেই থাকবে!', 'ফল ≈ ' + r.result]);
+        }
+      }
+    }
+    work($('#cvWork'), steps);
+  }
+
+  cvIn.addEventListener('input', cvDraw);
+  $('#cvFrom').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cvFrom = +b.dataset.b; cvDraw(); } });
+  $('#cvTo').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cvTo = +b.dataset.b; cvDraw(); } });
+  $('#cvPre').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    cvIn.value = b.dataset.v; cvFrom = +b.dataset.f; cvTo = +b.dataset.t; cvDraw();
+  });
+  cvDraw();
+
+  /* ---------- 3. 2's complement number circle ---------- */
+  const ccSvg = $('#ccSvg'), ccV = $('#ccV');
+  let ccW = 4, ccStage = 3, ccAnimT = 0; // stages: 0 = |v|, 1 = 1's comp (flip), 2 = +1, 3 = final
+
+  function ccDraw() {
+    const v = +ccV.value, info = N.signedForm(v, ccW);
+    if (!info) return;
+    $('#ccVo').textContent = (v > 0 ? '+' : '') + v;
+    $$('#ccW button').forEach(b => press(b, +b.dataset.w === ccW));
+    $('#ccMin').textContent = 'সর্বনিম্ন (' + info.min + ')';
+    $('#ccMax').textContent = 'সর্বোচ্চ (+' + info.max + ')';
+
+    ccSvg.textContent = '';
+    const cx = 210, cy = 122, R = 88;
+    // Outer ring halves: right half positive (--a), left half negative (--b)
+    el('path', { d: `M${cx},${cy - R} A${R},${R} 0 0,1 ${cx},${cy + R}`, fill: 'none', style: 'stroke:var(--a);opacity:.35', 'stroke-width': 14 }, ccSvg);
+    el('path', { d: `M${cx},${cy + R} A${R},${R} 0 0,1 ${cx},${cy - R}`, fill: 'none', style: 'stroke:var(--b);opacity:.35', 'stroke-width': 14 }, ccSvg);
+    // Discontinuity seam at bottom between +max and min
+    el('line', { x1: cx, y1: cy + R - 13, x2: cx, y2: cy + R + 13, style: 'stroke:var(--bad)', 'stroke-width': 2.5, 'stroke-dasharray': '3 2' }, ccSvg);
+
+    const count = 2 ** ccW;
+    const angleFor = u => (-90 + (u / count) * 360) * Math.PI / 180;
+
+    if (ccW === 4) {
+      const pts = N.circlePoints(4);
+      pts.forEach(pt => {
+        const th = angleFor(pt.unsigned);
+        const px = cx + R * Math.cos(th), py = cy + R * Math.sin(th);
+        const lx = cx + (R + 22) * Math.cos(th), ly = cy + (R + 22) * Math.sin(th) + 4;
+        const active = pt.value === v;
+        el('circle', { cx: px, cy: py, r: active ? 7 : 3.5, style: 'fill:var(' + (active ? '--hl' : pt.value < 0 ? '--b' : '--a') + ');stroke:var(--ink)', 'stroke-width': active ? 2 : 0 }, ccSvg);
+        el('text', { x: lx, y: ly, 'text-anchor': 'middle', style: 'font:' + (active ? '700 13px' : '600 11px') + ' var(--mono);fill:var(' + (active ? '--ink' : pt.value < 0 ? '--b' : '--a') + ')', text: (pt.value > 0 ? '+' : '') + pt.value }, ccSvg);
+      });
+    } else {
+      const marks = [0, 32, 64, 96, 127, -128, -96, -64, -32];
+      marks.forEach(m => {
+        const u = m < 0 ? m + 256 : m;
+        const th = angleFor(u);
+        const px = cx + R * Math.cos(th), py = cy + R * Math.sin(th);
+        const lx = cx + (R + 24) * Math.cos(th) + (m === 127 ? 12 : m === -128 ? -14 : 0);
+        const ly = cy + (R + 20) * Math.sin(th) + 4;
+        el('circle', { cx: px, cy: py, r: 3.5, style: 'fill:var(' + (m < 0 ? '--b' : '--a') + ')' }, ccSvg);
+        el('text', { x: lx, y: ly, 'text-anchor': 'middle', style: 'font:600 10.5px var(--mono);fill:var(' + (m < 0 ? '--b' : '--a') + ')', text: (m > 0 ? '+' : '') + m }, ccSvg);
+      });
+    }
+
+    // Pointer to current value
+    const curTh = angleFor(info.unsigned);
+    const tipX = cx + (R - 10) * Math.cos(curTh), tipY = cy + (R - 10) * Math.sin(curTh);
+    el('line', { x1: cx, y1: cy, x2: tipX, y2: tipY, style: 'stroke:var(' + (v < 0 ? '--b' : '--a') + ')', 'stroke-width': 3, 'stroke-linecap': 'round' }, ccSvg);
+    el('circle', { cx: cx + R * Math.cos(curTh), cy: cy + R * Math.sin(curTh), r: 7, style: 'fill:var(--hl);stroke:var(--ink)', 'stroke-width': 2 }, ccSvg);
+    el('circle', { cx, cy, r: 28, style: 'fill:var(--paper);stroke:var(--grid-strong)', 'stroke-width': 1.5 }, ccSvg);
+    el('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', style: 'font:700 16px var(--mono);fill:var(' + (v < 0 ? '--b' : '--a') + ')', text: (v > 0 ? '+' : '') + v }, ccSvg);
+
+    // Bottom panel: flip-then-add-1 visual bit strip
+    let showBits = info.twosBits, stageLbl = '২-এর পরিপূরক (' + bn(ccW) + ' বিট)', isFlipStage = false;
+    if (v < 0 && !info.isMinEdge) {
+      if (ccStage === 0) { showBits = info.posBits; stageLbl = 'ধাপ ১: ধনাত্মক +' + Math.abs(v) + '-এর বাইনারি'; }
+      else if (ccStage === 1) { showBits = info.flippedBits; stageLbl = 'ধাপ ২: সব বিট উল্টাও (১-এর পরিপূরক)'; isFlipStage = true; }
+      else if (ccStage === 2) { showBits = info.twosBits; stageLbl = 'ধাপ ৩: +1 যোগ করে ২-এর পরিপূরক = ' + v; }
+      else { showBits = info.twosBits; stageLbl = 'চূড়ান্ত ২-এর পরিপূরক (' + v + ')'; }
+    } else if (info.isMinEdge) {
+      const selfComp = N.twosComplementBits(info.twosStr);
+      if (ccStage === 0) { showBits = info.twosBits; stageLbl = 'ধাপ ১: ' + info.min + '-এর বাইনারি (' + info.twosStr + ')'; }
+      else if (ccStage === 1) { showBits = selfComp.onesBits; stageLbl = 'ধাপ ২: সব বিট উল্টে ১-এর পরিপূরক (' + selfComp.ones + ')'; isFlipStage = true; }
+      else if (ccStage === 2) { showBits = selfComp.twosBits; stageLbl = 'ধাপ ৩: +1 যোগ করে আবার ' + selfComp.twos + ' (' + info.min + ')!'; }
+      else { showBits = info.twosBits; stageLbl = 'বিশেষ প্রান্ত: ' + info.min + '-এর ধনাত্মক সঙ্গী (+' + Math.abs(info.min) + ') ' + bn(ccW) + ' বিটে ধরে না!'; }
+    }
+    el('rect', { x: 14, y: 242, width: 392, height: 92, rx: 16, style: 'fill:var(--sheet);stroke:var(--grid-strong)' }, ccSvg);
+    text(ccSvg, 210, 262, stageLbl, v < 0 ? '--b' : '--a', { 'text-anchor': 'middle', style: 'font:700 12.5px var(--body);fill:var(' + (v < 0 ? '--b' : '--a') + ')' });
+    const bw = ccW === 4 ? 48 : 38, bgap = 6, bTotal = ccW * (bw + bgap) - bgap, bx0 = 210 - bTotal / 2;
+    showBits.forEach((bit, i) => {
+      const x = bx0 + i * (bw + bgap);
+      const isSign = i === 0;
+      const fill = isSign ? (bit ? '--rose' : '--sky') : (isFlipStage ? '--butter' : '--paper');
+      el('rect', { x, y: 272, width: bw, height: 38, rx: 8, style: 'fill:var(' + fill + ');stroke:var(' + (isSign ? (bit ? '--b' : '--a') : '--grid-strong') + ')', 'stroke-width': isSign ? 2 : 1.2 }, ccSvg);
+      el('text', { x: x + bw / 2, y: 298, 'text-anchor': 'middle', style: 'font:700 20px var(--mono);fill:var(--ink)', text: bit }, ccSvg);
+    });
+    text(ccSvg, bx0 + bw / 2, 325, 'চিহ্ন', '--muted', { 'text-anchor': 'middle', style: 'font:600 11px var(--body);fill:var(--muted)' });
+
+    readout($('#ccOut'), [
+      ['চিহ্ন বিট (MSB)', info.signBit + (info.signBit ? ' (ঋণাত্মক)' : ' (ধনাত্মক / শূন্য)')],
+      ['২-এর পরিপূরক', info.twosStr],
+      ['১-এর পরিপূরক', info.onesStr === null ? 'সম্ভব নয় (' + bn(ccW) + ' বিটে ধরে না)' : info.onesStr],
+      ['চিহ্ন-মান গঠন', info.signMagStr === null ? 'সম্ভব নয় (' + bn(ccW) + ' বিটে ধরে না)' : info.signMagStr],
+      ['হেক্সাডেসিমেল', '0x' + info.hex]
+    ]);
+
+    const w = [];
+    if (v === 0) {
+      w.push(['শূন্যের ২-এর পরিপূরক রূপ মাত্র একটিই', info.twosStr + ' (সব বিট 0; চিহ্ন বিট 0)']);
+      w.push(['0-এর সব বিট উল্টে +1 করলেও আবার 0-ই আসে (ক্যারি বাদ দিয়ে)', '1'.repeat(ccW) + ' + 1 = ' + info.twosStr]);
+    } else if (v > 0) {
+      w.push(['ধনাত্মক সংখ্যায় চিহ্ন-মান, ১-এর পরিপূরক ও ২-এর পরিপূরক—তিনটিই এক', '+' + v + ' = ' + info.twosStr]);
+      w.push(['বৃত্তে 0 থেকে ঘড়ির কাঁটার দিকে ' + bn(v) + ' ধাপ গেলে এই বিট বিন্যাসটি মেলে।', 'পরিসর: ' + info.min + ' থেকে +' + info.max]);
+    } else if (info.isMinEdge) {
+      w.push([info.min + ' হলো ' + bn(ccW) + ' বিটের সবচেয়ে ছোট সংখ্যা', info.twosStr + ' (শুধু MSB = 1, বাকি সব 0)']);
+      w.push(['+' + Math.abs(info.min) + ' লিখতে কমপক্ষে ' + bn(ccW + 1) + ' বিট লাগে, তাই ' + bn(ccW) + ' বিটে এর ধনাত্মক সঙ্গী নেই!', 'এর ২-এর পরিপূরক নিলেও ' + info.twosStr + ' নিজেই ফিরে আসে']);
+    } else {
+      w.push(['ধাপ ১: ধনাত্মক +' + Math.abs(v) + ' লিখি', info.posStr]);
+      w.push(['ধাপ ২: সব বিট উল্টে ১-এর পরিপূরক', info.flippedStr]);
+      w.push(['ধাপ ৩: এর সাথে 1 যোগ করলে ২-এর পরিপূরক', info.flippedStr + ' + 1 = ' + info.twosStr + ' (' + v + ')']);
+    }
+    work($('#ccWork'), w);
+  }
+
+  const ccLoop = loop(dt => {
+    ccAnimT += dt;
+    const nextStage = ccAnimT < 0.9 ? 0 : ccAnimT < 1.9 ? 1 : ccAnimT < 2.9 ? 2 : 3;
+    if (nextStage !== ccStage) { ccStage = nextStage; ccDraw(); }
+    if (ccAnimT >= 3.1) { ccStop(); return false; }
+  });
+  const ccStop = () => { ccLoop.reset(); ccAnimT = 0; ccStage = 3; $('#ccAnim').textContent = '▶ উল্টে +1 দেখাও'; };
+
+  function setCcWidth(w) {
+    ccStop();
+    ccW = w;
+    const min = -(2 ** (w - 1)), max = 2 ** (w - 1) - 1;
+    ccV.min = min; ccV.max = max;
+    const cur = +ccV.value;
+    ccV.value = Math.max(min, Math.min(max, cur));
+    ccDraw();
+  }
+  $('#ccW').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setCcWidth(+b.dataset.w); });
+  ccV.addEventListener('input', () => { ccStop(); ccDraw(); });
+  $('#ccDec').addEventListener('click', () => { ccStop(); ccV.value = Math.max(+ccV.min, +ccV.value - 1); ccDraw(); });
+  $('#ccInc').addEventListener('click', () => { ccStop(); ccV.value = Math.min(+ccV.max, +ccV.value + 1); ccDraw(); });
+  $('#ccMin').addEventListener('click', () => { ccStop(); ccV.value = ccV.min; ccDraw(); });
+  $('#ccZero').addEventListener('click', () => { ccStop(); ccV.value = 0; ccDraw(); });
+  $('#ccMax').addEventListener('click', () => { ccStop(); ccV.value = ccV.max; ccDraw(); });
+  $('#ccAnim').addEventListener('click', () => {
+    if (ccLoop.running) { ccStop(); ccDraw(); return; }
+    if (+ccV.value >= 0) ccV.value = ccW === 4 ? -5 : -25;
+    ccAnimT = 0; ccStage = 0; ccDraw();
+    if (ccLoop.start()) $('#ccAnim').textContent = '❚❚ থামাও';
+    else { ccStage = 3; ccDraw(); }
+  });
+  ccDraw();
+
+  /* ---------- 4. 8-bit 2's complement subtraction & overflow ---------- */
+  const tsSvg = $('#tsSvg'), tsA = $('#tsA'), tsB = $('#tsB'), tsVerdict = $('#tsVerdict');
+  let tsOp = 'sub';
+
+  function tsDraw() {
+    const a = +tsA.value, b = +tsB.value, r = N.twosArithmetic(a, b, tsOp, 8);
+    if (!r) return;
+    $('#tsAo').textContent = (a > 0 ? '+' : '') + a;
+    $('#tsBo').textContent = (b > 0 ? '+' : '') + b;
+    $$('#tsOp button').forEach(btn => press(btn, btn.dataset.op === tsOp));
+
+    tsSvg.textContent = '';
+    const X = i => 378 - i * 36; // i = 0 is LSB, i = 7 is MSB, i = 8 is dropped carry-out
+    const drawBit = (x, y, ch, col, fill, strike) => {
+      if (fill) el('rect', { x: x - 14, y: y - 20, width: 28, height: 28, rx: 7, style: 'fill:var(' + fill + ')' }, tsSvg);
+      el('text', { x, y, 'text-anchor': 'middle', style: 'font:700 18px var(--mono);fill:var(' + col + ')', text: ch }, tsSvg);
+      if (strike) {
+        el('line', { x1: x - 12, y1: y - 16, x2: x + 12, y2: y + 5, style: 'stroke:var(--bad)', 'stroke-width': 2.2 }, tsSvg);
+      }
+    };
+
+    // Bit labels at top
+    text(tsSvg, X(8), 22, '৯ম ক্যারি', '--muted', { 'text-anchor': 'middle', style: 'font:600 10.5px var(--body);fill:var(--muted)' });
+    text(tsSvg, X(7), 22, 'চিহ্ন', '--b', { 'text-anchor': 'middle', style: 'font:700 11px var(--body);fill:var(--b)' });
+    for (let i = 0; i < 7; i++) {
+      el('text', { x: X(i), y: 22, 'text-anchor': 'middle', class: 'tick', text: 'b' + i }, tsSvg);
+    }
+
+    // Row labels on far left
+    text(tsSvg, 8, 54, 'ক্যারি', '--muted', { style: 'font:600 13px var(--body);fill:var(--muted)' });
+    text(tsSvg, 8, 96, 'A', '--a', { style: 'font:700 15px var(--mono);fill:var(--a)' });
+    text(tsSvg, 8, 134, tsOp === 'sub' ? '−B' : '+B', '--c', { style: 'font:700 15px var(--mono);fill:var(--c)' });
+    text(tsSvg, 8, 184, 'ফল', r.overflow ? '--bad' : '--r', { style: 'font:700 14px var(--body);fill:var(' + (r.overflow ? '--bad' : '--r') + ')' });
+
+    // Columns (r.columns[0] is LSB)
+    r.columns.forEach((c, i) => {
+      if (c.cin) drawBit(X(i), 56, 1, i === 7 ? '--b' : '--muted', i === 7 ? '--butter' : null, false);
+      drawBit(X(i), 96, c.a, i === 7 ? '--b' : '--a', i === 7 ? '--sky' : null, false);
+      drawBit(X(i), 134, c.b, i === 7 ? '--b' : '--c', i === 7 ? '--lilac' : null, false);
+      drawBit(X(i), 184, c.sum, '--ink', r.overflow ? '--bad-bg' : '--mint', false);
+    });
+
+    // Divider line
+    el('line', { x1: 68, y1: 152, x2: 398, y2: 152, style: 'stroke:var(--ink)', 'stroke-width': 2 }, tsSvg);
+
+    // 9th bit carry-out (shown dropping off!)
+    if (r.carryOut) {
+      el('rect', { x: X(8) - 16, y: 162, width: 32, height: 30, rx: 7, style: 'fill:var(--sheet);stroke:var(--bad);stroke-dasharray:4 2' }, tsSvg);
+      drawBit(X(8), 184, 1, '--muted', null, true);
+      text(tsSvg, X(8), 208, 'বাদ', '--bad', { 'text-anchor': 'middle', style: 'font:700 11.5px var(--body);fill:var(--bad)' });
+    } else {
+      drawBit(X(8), 184, 0, '--muted', null, false);
+    }
+
+    // Status banner at bottom of SVG
+    const bannerFill = r.overflow ? '--bad-bg' : '--good-bg';
+    const bannerCol = r.overflow ? '--bad' : '--good';
+    el('rect', { x: 14, y: 222, width: 392, height: 38, rx: 12, style: 'fill:var(' + bannerFill + ')' }, tsSvg);
+    const exprStr = a + (tsOp === 'sub' ? ' − ' : ' + ') + (b < 0 ? '(' + b + ')' : b);
+    const bannerTxt = r.overflow
+      ? '⚠ ওভারফ্লো! প্রকৃত ফল ' + r.exact + ', কিন্তু ৮ বিটে দেখাচ্ছে ' + r.resultSigned
+      : '✓ সঠিক! ' + exprStr + ' = ' + r.resultSigned + (r.carryOut ? ' (৯ম ক্যারি বাদ)' : '');
+    text(tsSvg, 210, 246, bannerTxt, bannerCol, { 'text-anchor': 'middle', style: 'font:700 13.5px var(--body);fill:var(' + bannerCol + ')' });
+
+    tsVerdict.className = 'verdict ' + (r.overflow ? 'no' : 'ok');
+    tsVerdict.textContent = r.overflow
+      ? 'ওভারফ্লো ঘটেছে! প্রকৃত উত্তর ' + r.exact + ' (−128 থেকে +127 পরিসরের বাইরে), তাই ৮-বিট ফল ভুল (' + r.resultSigned + ') দেখাচ্ছে।'
+      : 'কোনো ওভারফ্লো নেই। ' + (r.carryOut ? '৯ম বিটের ক্যারি 1 বাদ দিয়ে সঠিক ফল পাওয়া গেছে।' : '৮ বিটের ফলই প্রকৃত উত্তর।');
+
+    readout($('#tsOut'), [
+      ['প্রকৃত গাণিতিক ফল', exprStr + ' = ' + r.exact],
+      ['৮-বিট বাইনারি ফল', r.sumBits + ' (= ' + r.resultSigned + ')'],
+      ['৯ম বিট ক্যারি-আউট', r.carryOut ? '1 (বাদ দেওয়া হয়েছে)' : '0 (নেই)'],
+      ['ওভারফ্লো (Overflow)', r.overflow ? '<span style="color:var(--bad)">হ্যাঁ (সীমার বাইরে!)</span>' : '<span style="color:var(--good)">না (সঠিক)</span>']
+    ]);
+
+    const w = [];
+    w.push(['A = ' + a + ' (৮ বিটে)', r.aBits]);
+    if (tsOp === 'sub') {
+      w.push(['B = ' + b + ' (৮ বিটে)', r.bBits]);
+      if (r.bIsMinEdge) {
+        w.push(['সতর্কতা: B = −128-এর ধনাত্মক সঙ্গী (+128) ৮ বিটে নেই!', '১-এর পরিপূরক ' + r.bOnesBits + ' + 1 = ' + r.op2Bits + ' (নিজেই ফিরে আসে)']);
+      } else {
+        w.push(['−B বের করি (B-এর ১-এর পরিপূরক + 1)', r.bOnesBits + ' + 1 = ' + r.op2Bits + ' (= ' + (-b) + ')']);
+      }
+      w.push(['যোগ করি: A + (−B)', r.aBits + ' + ' + r.op2Bits + ' = ' + (r.carryOut ? '(1) ' : '') + r.sumBits]);
+    } else {
+      w.push(['B = ' + b + ' (৮ বিটে)', r.bBits]);
+      w.push(['যোগ করি: A + B', r.aBits + ' + ' + r.op2Bits + ' = ' + (r.carryOut ? '(1) ' : '') + r.sumBits]);
+    }
+    if (r.overflow) {
+      w.push(['ওভারফ্লো যাচাই: প্রকৃত ফল ' + r.exact + ' আট বিটের সীমা [−128, +127]-এর বাইরে!', 'হার্ডওয়্যার ক্যারি: MSB-এ ঢুকেছে ' + r.hwCarryIntoMsb + ' ≠ বেরিয়েছে ' + r.hwCarryOut]);
+    } else {
+      if (r.resultSigned < 0 && r.resultNegMag) {
+        w.push(['ফলের MSB = 1 (ঋণাত্মক); মান জানতে আবার ২-এর পরিপূরক নাও', r.sumBits + ' → ' + r.resultNegMag + ' (= ' + Math.abs(r.resultSigned) + '), তাই উত্তর ' + r.resultSigned]);
+      } else {
+        w.push(['ফলের MSB = ' + r.sumBits[0] + ', তাই উত্তর ' + r.resultSigned + (r.carryOut ? ' (৯ম ক্যারি 1 বাদ দেওয়া বৈধ)' : ''), 'হার্ডওয়্যার ক্যারি: MSB-এ ঢুকেছে ' + r.hwCarryIntoMsb + ' = বেরিয়েছে ' + r.hwCarryOut]);
+      }
+    }
+    work($('#tsWork'), w);
+  }
+
+  $('#tsOp').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tsOp = b.dataset.op; tsDraw(); } });
+  tsA.addEventListener('input', tsDraw);
+  tsB.addEventListener('input', tsDraw);
+  $('#tsPre').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    tsOp = b.dataset.op; tsA.value = b.dataset.a; tsB.value = b.dataset.b; tsDraw();
+  });
+  tsDraw();
+
+  /* ---------- 5. Character (ASCII / Unicode / UTF-8) & BCD Code Viewer ---------- */
+  const cdSvg = $('#cdSvg'), cdChar = $('#cdChar'), cdNum = $('#cdNum'), cdMsg = $('#cdMsg');
+  let cdMode = 'char';
+
+  function cdDraw() {
+    $$('#cdMode button').forEach(b => press(b, b.dataset.m === cdMode));
+    $('#cdCharBox').hidden = cdMode !== 'char';
+    $('#cdBcdBox').hidden = cdMode !== 'bcd';
+    cdSvg.textContent = '';
+    cdMsg.hidden = true;
+
+    if (cdMode === 'char') {
+      const info = N.charCodeInfo(cdChar.value);
+      if (!info) {
+        cdMsg.hidden = false; cdMsg.className = 'verdict no';
+        cdMsg.textContent = 'যেকোনো একটি অক্ষর, অঙ্ক বা চিহ্ন লেখো (যেমন A, 5, অ, ৳)।';
+        text(cdSvg, 210, 128, 'অক্ষর লিখলে এখানে কোড ও বিট দেখাবে', '--muted', { 'text-anchor': 'middle', style: 'font:600 15px var(--body);fill:var(--muted)' });
+        readout($('#cdOut'), [['অবস্থা', 'অক্ষর দেওয়া হয়নি']]);
+        work($('#cdWork'), [['ওপরের ঘরে একটি অক্ষর লেখো বা নিচের কোনো বোতামে চাপ দাও।', '']]);
+        return;
+      }
+
+      // Glyph card on top-left + Unicode summary on top-right
+      el('rect', { x: 16, y: 14, width: 76, height: 76, rx: 16, style: 'fill:var(--sky);stroke:var(--a)', 'stroke-width': 2 }, cdSvg);
+      el('text', { x: 54, y: 66, 'text-anchor': 'middle', style: 'font:700 38px var(--body);fill:var(--ink)', text: info.char }, cdSvg);
+
+      el('rect', { x: 106, y: 14, width: 298, height: 76, rx: 16, style: 'fill:var(--sheet);stroke:var(--grid-strong)' }, cdSvg);
+      text(cdSvg, 122, 37, 'ইউনিকোড কোড পয়েন্ট', '--muted', { style: 'font:600 12.5px var(--body);fill:var(--muted)' });
+      el('text', { x: 122, y: 62, style: 'font:700 20px var(--mono);fill:var(--a)', text: info.unicodeHex + '  (দশমিক ' + info.codePoint + ')' }, cdSvg);
+      const badgeTxt = info.isAscii ? 'ASCII পরিসরের ভেতরে (0–127)' : info.isBengali ? 'বাংলা ইউনিকোড ব্লক (U+0980–U+09FF)' : 'ইউনিকোড (ASCII-এর বাইরে)';
+      text(cdSvg, 122, 81, badgeTxt, info.isAscii ? '--r' : '--c', { style: 'font:600 12px var(--body);fill:var(' + (info.isAscii ? '--r' : '--c') + ')' });
+
+      // UTF-8 bytes visual
+      text(cdSvg, 16, 114, 'UTF-8 এনকোডিং: ' + bn(info.utf8Bytes.length) + ' বাইট (' + bn(info.utf8Bytes.length * 8) + ' বিট)', '--ink', { style: 'font:700 13px var(--body);fill:var(--ink)' });
+      text(cdSvg, 404, 114, 'বেগুনি = প্রিফিক্স · নীল = ডেটা', '--muted', { 'text-anchor': 'end', style: 'font:600 11px var(--body);fill:var(--muted)' });
+
+      const nB = info.utf8Bytes.length;
+      const yStep = nB <= 3 ? 38 : 30;
+      info.utf8Bytes.forEach((b, idx) => {
+        const y = 126 + idx * yStep;
+        el('text', { x: 16, y: y + 20, style: 'font:700 13px var(--mono);fill:var(--muted)', text: 'B' + (idx + 1) + ' (' + b.hex + ')' }, cdSvg);
+        for (let k = 0; k < 8; k++) {
+          const x = 96 + k * 37;
+          const isPre = k < b.prefixLen;
+          el('rect', { x, y, width: 32, height: yStep - 8, rx: 6, style: 'fill:var(' + (isPre ? '--lilac' : '--sky') + ');stroke:var(' + (isPre ? '--c' : '--a') + ')', 'stroke-width': 1.2 }, cdSvg);
+          el('text', { x: x + 16, y: y + (yStep - 8) * 0.7, 'text-anchor': 'middle', style: 'font:700 15px var(--mono);fill:var(--ink)', text: b.bits[k] }, cdSvg);
+        }
+      });
+
+      const rows = [
+        ['ইউনিকোড', info.unicodeHex + ' (দশমিক ' + info.codePoint + ')'],
+        ['ASCII-7 / ASCII-8', info.isAscii ? info.ascii7 + ' / ' + info.ascii8 : 'ASCII-তে নেই (> 127)'],
+        ['UTF-8 বাইট (হেক্স)', info.utf8Hex + ' (' + bn(info.utf8Bytes.length) + ' বাইট)'],
+        ['UTF-16 (হেক্স)', info.utf16Hex],
+        ['EBCDIC', info.ebcdic ? info.ebcdic.hex + ' (' + info.ebcdic.bits + ')' : 'মানক তালিকাভুক্ত নয়']
+      ];
+      if (info.bcd) rows.push(['8421 BCD (অঙ্ক ' + info.bcd.digit + ')', info.bcd.bits]);
+      readout($('#cdOut'), rows);
+
+      const w = [];
+      w.push(['অক্ষর "' + esc(info.char) + '"-এর ইউনিকোড কোড পয়েন্ট', info.unicodeHex + ' = ' + info.codePoint + ' (বাইনারি: ' + info.codePointBits + ')']);
+      if (info.isAscii) {
+        w.push(['কোড পয়েন্ট 127 বা তার কম, তাই ASCII ও UTF-8 হুবহু এক (১ বাইট)', 'ASCII-7: ' + info.ascii7 + ' · UTF-8: ' + info.utf8Bytes[0].bits + ' (0x' + info.utf8Bytes[0].hex + ')']);
+      } else {
+        w.push(['কোড পয়েন্ট > 127, তাই ASCII-তে রাখা যায় না; UTF-8-এ ' + bn(info.utf8Bytes.length) + ' বাইট লাগে', info.utf8Bytes.map((b, i) => 'বাইট ' + (i + 1) + ': ' + b.bits + ' (' + b.hex + ')').join(' | ')]);
+      }
+      if (info.bcd) w.push(['এটি একটি দশমিক অঙ্ক, তাই এর ৪-বিট 8421 BCD', info.bcd.digit + ' → ' + info.bcd.bits]);
+      work($('#cdWork'), w);
+    } else {
+      const bcd = N.bcdEncode(cdNum.value);
+      if (!bcd) {
+        cdMsg.hidden = false; cdMsg.className = 'verdict no';
+        cdMsg.textContent = 'শুধু 0 থেকে 9 পর্যন্ত অঙ্ক দিয়ে একটি পূর্ণ সংখ্যা লেখো (সর্বোচ্চ ৬ অঙ্ক)।';
+        text(cdSvg, 210, 128, 'অবৈধ সংখ্যা: শুধু 0–9 অঙ্ক দাও', '--bad', { 'text-anchor': 'middle', style: 'font:600 15px var(--body);fill:var(--bad)' });
+        readout($('#cdOut'), [['অবস্থা', 'অবৈধ ইনপুট']]);
+        work($('#cdWork'), [['8421 BCD-তে শুধু ধনাত্মক পূর্ণ সংখ্যার প্রতিটি অঙ্ক (0–9) চার বিটে লেখা হয়।', '']]);
+        return;
+      }
+
+      text(cdSvg, 16, 24, '8421 BCD: প্রতিটি অঙ্কের জন্য আলাদা ৪ বিট (মোট ' + bn(bcd.bcdBits) + ' বিট)', '--a', { style: 'font:700 13.5px var(--body);fill:var(--a)' });
+      const nD = bcd.digits.length;
+      const gW = Math.min(86, Math.floor(388 / nD) - 6);
+      const totalW = nD * (gW + 6) - 6;
+      const x0 = 210 - totalW / 2;
+      bcd.digits.forEach((d, i) => {
+        const x = x0 + i * (gW + 6);
+        el('rect', { x, y: 36, width: gW, height: 82, rx: 12, style: 'fill:var(--sky);stroke:var(--a)', 'stroke-width': 1.5 }, cdSvg);
+        el('text', { x: x + gW / 2, y: 66, 'text-anchor': 'middle', style: 'font:700 24px var(--mono);fill:var(--ink)', text: d.digit }, cdSvg);
+        el('text', { x: x + gW / 2, y: 84, 'text-anchor': 'middle', style: 'font:600 10px var(--mono);fill:var(--muted)', text: '8 4 2 1' }, cdSvg);
+        el('text', { x: x + gW / 2, y: 106, 'text-anchor': 'middle', style: 'font:700 ' + (gW < 64 ? 13 : 16) + 'px var(--mono);fill:var(--a)', text: d.bits }, cdSvg);
+      });
+
+      // Pure binary bar below
+      text(cdSvg, 16, 150, 'সাধারণ বাইনারি: পুরো সংখ্যা একসাথে (মোট ' + bn(bcd.binaryBits) + ' বিট)', '--r', { style: 'font:700 13.5px var(--body);fill:var(--r)' });
+      el('rect', { x: 16, y: 162, width: 388, height: 50, rx: 14, style: 'fill:var(--mint);stroke:var(--r)', 'stroke-width': 1.5 }, cdSvg);
+      el('text', { x: 210, y: 194, 'text-anchor': 'middle', style: 'font:700 ' + (bcd.binaryStr.length > 16 ? 16 : 20) + 'px var(--mono);fill:var(--ink)', text: bcd.binaryStr }, cdSvg);
+
+      const cmpTxt = bcd.extraBits > 0
+        ? 'BCD-তে ' + bn(bcd.extraBits) + ' বিট বেশি লেগেছে (' + bn(bcd.bcdBits) + ' বনাম ' + bn(bcd.binaryBits) + ' বিট)'
+        : 'এক অঙ্কের সংখ্যা হওয়ায় BCD ও ৪-বিট বাইনারি সমান!';
+      text(cdSvg, 210, 236, cmpTxt, '--muted', { 'text-anchor': 'middle', style: 'font:600 13px var(--body);fill:var(--muted)' });
+
+      readout($('#cdOut'), [
+        ['দশমিক সংখ্যা', bcd.input],
+        ['8421 BCD', bcd.bcdStr + ' (' + bn(bcd.bcdBits) + ' বিট)'],
+        ['সাধারণ বাইনারি', bcd.binaryStr + ' (' + bn(bcd.binaryBits) + ' বিট)'],
+        ['বাড়তি বিট', bn(bcd.extraBits) + ' বিট']
+      ]);
+
+      work($('#cdWork'), [
+        ['প্রতিটি অঙ্কের ৪-বিট 8421 মান', bcd.digits.map(d => d.digit + ' → ' + d.bits).join(', ')],
+        ['একসাথে BCD', bcd.bcdStr + ' (মোট ' + bn(bcd.bcdBits) + ' বিট)'],
+        ['তুলনা: সাধারণ বাইনারি (' + bcd.decimal + ')', bcd.binaryStr + ' (' + bn(bcd.binaryBits) + ' বিট; পার্থক্য ' + bn(bcd.extraBits) + ' বিট)']
+      ]);
+    }
+  }
+
+  $('#cdMode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cdMode = b.dataset.m; cdDraw(); } });
+  cdChar.addEventListener('input', cdDraw);
+  cdNum.addEventListener('input', cdDraw);
+  $('#cdCharPre').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cdChar.value = b.dataset.c; cdDraw(); } });
+  $('#cdBcdPre').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cdNum.value = b.dataset.v; cdDraw(); } });
+  cdDraw();
+
+  /* ---------- Codes sort game ---------- */
+  sortGame($('#codeSort'), $('#codeScore'), [
+    ['প্রতিটি দশমিক অঙ্ক আলাদাভাবে ৪ বিটে লেখা হয়', 'bcd', '8421 BCD-তে 0–9 প্রতিটি অঙ্ক ৪ বিট করে।'],
+    ['বাংলা অক্ষর "অ" (U+0985) প্রকাশ করতে পারে', 'uni', 'বাংলাসহ বিশ্বের সব ভাষা ইউনিকোডে আছে।'],
+    ['৭ বিটে মোট ১২৮টি ইংরেজি অক্ষর ও সংকেত ধরে', 'asc', 'এটি ASCII-7 এর বৈশিষ্ট্য।'],
+    ['IBM মেইনফ্রেম কম্পিউটারে ব্যবহৃত ৮-বিট কোড', 'ebc', 'EBCDIC মূলত IBM মেইনফ্রেমে চলে।'],
+    ['1010 থেকে 1111 পর্যন্ত ৬টি বিট-বিন্যাস অবৈধ', 'bcd', 'দশমিক অঙ্ক 9 (1001)-এর বেশি হয় না, তাই BCD-তে এগুলো অবৈধ।'],
+    ['বড় হাতের A = 65 এবং ছোট হাতের a = 97', 'asc', 'ASCII (এবং ইউনিকোডের প্রথম 128)-এ A=65, a=97।'],
+    ['UTF-8, UTF-16 ও UTF-32 এনকোডিং ব্যবহার করে', 'uni', 'ইউনিকোড কোড পয়েন্ট মেমোরিতে রাখার রূপ এগুলো।'],
+    ['অঙ্ক 0–9 শুরু হয় হেক্স F0 (1111 0000) থেকে', 'ebc', 'EBCDIC-এ অঙ্কগুলো F0–F9; ASCII-তে 30–39।']
+  ], [['bcd', 'BCD'], ['asc', 'ASCII'], ['ebc', 'EBCDIC'], ['uni', 'ইউনিকোড']]);
+
+  /* ---------- MCQ: 22 questions, balanced across ক/খ/গ/ঘ ---------- */
+  const R = String.raw;
+  const Q = [
+    ['কোনটি নন-পজিশনাল সংখ্যা পদ্ধতির উদাহরণ?', ['হায়ারোগ্লিফিক্স ও ট্যালি দাগ', 'অক্টাল সংখ্যা', 'হেক্সাডেসিমেল সংখ্যা', 'বাইনারি সংখ্যা'], 0, 'হায়ারোগ্লিফিক্স ও ট্যালি দাগে প্রতীকের স্থানীয় মান থাকে না। বাকি তিনটি পজিশনাল সংখ্যা পদ্ধতি।'],
+    ['নিচের কোন সংখ্যাটি অক্টাল পদ্ধতিতে অবৈধ?', ['705', '127', '650', '384'], 3, 'অক্টালের ভিত্তি 8, তাই শুধু 0 থেকে 7 অঙ্ক বৈধ। 384 সংখ্যায় 8 আছে, যা অক্টালে সম্ভব নয়। 705-এ সব অঙ্ক 7 বা কম, তাই সেটি বৈধ।'],
+    [R`হেক্সাডেসিমেল সংখ্যা \((1\text{F})_{16}\)-এর ঠিক পরের সংখ্যাটি কত?`, [R`\((1\text{G})_{16}\)`, R`\((20)_{16}\)`, R`\((110)_{16}\)`, R`\((2\text{A})_{16}\)`], 1, R`হেক্সাডেসিমেলে F = 15 সর্বোচ্চ অঙ্ক। এর পর F ঘুরে 0 হয় এবং পাশের ঘর 1 থেকে 2 হয়, অর্থাৎ \((20)_{16}\) (= 32)। G হেক্সাডেসিমেলের কোনো অঙ্কই নয়।`],
+    [R`\((45.625)_{10}\)-এর বাইনারি মান কোনটি?`, ['101101.101', '101101.011', '110101.101', '101011.101'], 0, R`45 = 32+8+4+1 = 101101 এবং 0.625 = 0.5 + 0.125 = .101। 101101.011 হলো ভগ্নাংশের গুণফল ভুল করে নিচ থেকে ওপরে পড়ার ফল।`],
+    [R`\((0.1)_{10}\)-কে বাইনারিতে রূপান্তর করলে কী ঘটে?`, ['ঠিক .1 হয়', 'ঠিক .01 হয়', 'তিন ঘরে শেষ হয়', 'অসীম আবৃত্ত ভগ্নাংশ হয়'], 3, R`0.1 = 1/10-এর হরে 5 আছে, যা 2 দিয়ে গুণ করলে কখনো শেষ হয় না; ফল হয় \(0.000110011001\dots_2\)। .1 হলে তার মান হতো 0.5।`],
+    [R`\((2\text{A}.8)_{16}\) দশমিকে কত?`, ['42.8', '42.5', '38.5', '40.5'], 1, R`\(2\times 16 + 10\times 1 + 8\times 16^{-1} = 32 + 10 + 0.5 = 42.5\)। 42.8 ভুল, কারণ ভগ্নাংশের 8-কে 10 নয়, 16 দিয়ে ভাগ করতে হয়।`],
+    [R`\((752)_8\)-কে সরাসরি বাইনারিতে লিখলে কী হবে?`, ['111101010', '111110010', '101111010', '111101100'], 0, 'প্রতি অক্টাল অঙ্ক ৩ বিট: 7=111, 5=101, 2=010 → 111101010। 111110010 হলো 762-এর বাইনারি।'],
+    [R`\((11011110)_2\) হেক্সাডেসিমেলে কত?`, ['ED', 'CE', 'DF', 'DE'], 3, 'ডান থেকে ৪ বিট দল: 1101 = 13 = D, 1110 = 14 = E → DE। ED হলো দল দুটি উল্টে পড়ার ভুল।'],
+    [R`\((3\text{D}.4)_{16}\) এবং \((75.2)_8\)-এর মধ্যে সম্পর্ক কী?`, ['প্রথমটি বড়', 'দ্বিতীয়টি বড়', 'দুটি সমান', 'তুলনা করা যায় না'], 2, R`\(3\times 16 + 13 + 4/16 = 61.25\) এবং \(7\times 8 + 5 + 2/8 = 61.25\)। তাই দুটি সংখ্যা সমান। ভিন্ন ভিত্তি দেখে অনেকে প্রথমটিকে বড় ভেবে ভুল করে।`],
+    [R`বাইনারি যোগে \((1101)_2 + (1011)_2\) কত?`, ['11000', '10110', '10000', '11010'], 0, '13 + 11 = 24 = 16 + 8 = 11000₂। প্রতি ঘরের ক্যারি যোগ করতে ভুলে গেলে 10110 বা 10000 আসতে পারে।'],
+    [R`বাইনারি বিয়োগে \((10110)_2 - (01101)_2\) কত?`, ['01011', '01001', '00111', '01101'], 1, '22 − 13 = 9 = 01001₂। 01011 (= 11) আসে ধার নেওয়ার পর পাশের ঘর থেকে 1 বাদ দিতে ভুলে গেলে।'],
+    ['কোন চিহ্নযুক্ত সংখ্যা পদ্ধতিতে শূন্যের মাত্র একটি রূপ থাকে?', ['২-এর পরিপূরক', 'চিহ্ন-মান গঠন', '১-এর পরিপূরক', 'সবগুলোতেই দুটি রূপ'], 0, '২-এর পরিপূরকে 00000000-ই একমাত্র শূন্য। চিহ্ন-মান (00000000, 10000000) ও ১-এর পরিপূরকে (00000000, 11111111) শূন্যের দুটি রূপ থাকে।'],
+    ['৮-বিট ২-এর পরিপূরক রেজিস্টারে সংখ্যার বৈধ পরিসর কত?', ['0 থেকে 255', '−127 থেকে +127', '−128 থেকে +128', '−128 থেকে +127'], 3, R`\(n\) বিটে পরিসর \(-2^{n-1}\) থেকে \(2^{n-1}-1\); তাই ৮ বিটে −128 থেকে +127। −127 থেকে +127 হলো ১-এর পরিপূরকের পরিসর।`],
+    [R`৮-বিট রেজিস্টারে \((-25)_{10}\)-এর ২-এর পরিপূরক কোনটি?`, ['10011001', '11100110', '11100111', '00011001'], 2, '+25 = 00011001 → ১-এর পরিপূরক 11100110 → +1 করে ২-এর পরিপূরক 11100111। 11100110 হলো ১-এর পরিপূরক আর 10011001 হলো চিহ্ন-মান গঠন।'],
+    ['৪-বিট ২-এর পরিপূরকে 1000-এর দশমিক মান কত?', ['+8', '−8', '−0', '−7'], 1, R`৪ বিটে পরিসর −8 থেকে +7; 1000 হলো সবচেয়ে ছোট ঋণাত্মক সংখ্যা −8 (যেহেতু \(-2^3 = -8\))। +8 চার বিটের চিহ্নযুক্ত সংখ্যায় ধরে না।`],
+    ['৮-বিট ২-এর পরিপূরকে 35 − 22 করার সময় ৯ম বিটে 1 ক্যারি এলে কী করতে হয়?', ['ওভারফ্লো ধরে উত্তর বাতিল করতে হয়', 'ক্যারিটিকে ১-এর ঘরে আবার যোগ করতে হয়', 'ক্যারিটি বাদ দিয়ে বাকি ৮ বিট উত্তর ধরতে হয়', 'উত্তরটি ঋণাত্মক ধরতে হয়'], 2, '২-এর পরিপূরকে ৯ম বিট ক্যারি-আউট বাদ দেওয়া হয়; বাকি 00001101 (+13) সঠিক উত্তর। ক্যারি ১-এর ঘরে যোগ করা হয় ১-এর পরিপূরক বিয়োগে, ২-এর পরিপূরকে নয়।'],
+    ['৮-বিট ২-এর পরিপূরকে নিচের কোন যোগফলে ওভারফ্লো ঘটবে?', ['45 + 68', '−50 + 30', '−40 − 60', '100 + 50'], 3, '100 + 50 = 150, যা ৮-বিট সীমা +127-এর চেয়ে বড়, তাই ওভারফ্লো হয় (10010110 = −106 দেখায়)। বাকি তিনটির ফল (+113, −20, −100) সীমার ভেতরে।'],
+    ['৮-বিট ২-এর পরিপূরকে −128 (10000000)-এর ২-এর পরিপূরক নিলে কী পাওয়া যায়?', ['10000000 (−128)', '01111111 (+127)', '00000000 (0)', '11111111 (−1)'], 0, '10000000-এর বিট উল্টে 01111111, তার সাথে +1 করলে আবার 10000000-ই হয়, কারণ +128 আট বিটে ধরে না। অনেকে ভুল করে +127 ভেবে বসে।'],
+    [R`\((59)_{10}\)-এর 8421 BCD কোড কোনটি?`, ['111011', '0101 1010', '0011 1011', '0101 1001'], 3, 'BCD-তে 5 = 0101 এবং 9 = 1001, তাই 0101 1001 (৮ বিট)। 111011 হলো সাধারণ বাইনারি, BCD নয়।'],
+    ['নিচের কোনটি ৪-বিট 8421 BCD কোডে অবৈধ?', ['1001', '0111', '1010', '0000'], 2, '8421 BCD-তে শুধু 0 (0000) থেকে 9 (1001) বৈধ। 1010 (= 10) থেকে 1111 (= 15) পর্যন্ত ৬টি বিন্যাস অবৈধ।'],
+    ['ASCII-7 কোডে মোট কতটি অক্ষর ও সংকেত প্রকাশ করা যায়?', ['64', '128', '256', '65536'], 1, R`৭ বিটে \(2^7 = 128\)টি ভিন্ন কোড হয় (0 থেকে 127)। 256 হলো ASCII-8 বা EBCDIC-এর ধারণক্ষমতা।`],
+    ['UTF-8 এনকোডিংয়ে একটি বাংলা অক্ষর (যেমন "ক", U+0995) সাধারণত কত বাইট জায়গা নেয়?', ['১ বাইট', '২ বাইট', '৩ বাইট', '৪ বাইট'], 2, 'বাংলা ইউনিকোড ব্লক U+0980 থেকে U+09FF, যা U+0800–U+FFFF পরিসরে পড়ে; তাই UTF-8-এ প্রতিটি বাংলা অক্ষর ৩ বাইট নেয়। ১ বাইট নেয় শুধু ASCII অক্ষর, আর ২ বাইট (UTF-16)-এর সাথে অনেকে UTF-8 গুলিয়ে ফেলে।']
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
