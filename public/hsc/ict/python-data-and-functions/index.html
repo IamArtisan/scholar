@@ -1,0 +1,1829 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>পাইথনে ডেটা স্ট্রাকচার, ফাংশন ও ফাইল · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC | Scholar</title>
+<meta name="description" content="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি অধ্যায় ৫ (অংশ ৩): পাইথন ৩-এ লিস্ট, ইনডেক্সিং, স্লাইসিং, টাপল, স্ট্রিং, ডিকশনারি, সেট, ফাংশন, লোকাল ও গ্লোবাল স্কোপ এবং টেক্সট ও CSV ফাইল প্রক্রিয়াকরণ। ছয়টি ইন্টারঅ্যাকটিভ ল্যাব, ১২টি উদাহরণ, ৪টি সৃজনশীল প্রশ্ন ও ২৪টি MCQ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/ict/python-data-and-functions/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="পাইথনে ডেটা স্ট্রাকচার, ফাংশন ও ফাইল · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/ict/python-data-and-functions/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+.stage svg{touch-action:auto}
+.work ol{grid-template-columns:minmax(0,1fr)}
+.btns button.b{min-height:44px;padding:6px 14px}
+.verdict{font-weight:600;border-radius:14px;padding:8px 12px;margin:0;font-size:15px;line-height:1.5}
+.verdict.ok{background:var(--good-bg);color:var(--good)}
+.verdict.no{background:var(--bad-bg);color:var(--bad)}
+.verdict.warn{background:var(--butter);color:var(--ink)}
+pre.code,.mono,.work .calc,.fitem .eq,.py-out,.code-pill,svg text.lbl,svg text.py-svg{font-variant-ligatures:none!important}
+.work .calc{white-space:normal;overflow-wrap:anywhere}
+.mono{overflow-wrap:anywhere}
+pre.code{background:var(--sheet);border:1.5px solid var(--rule);border-radius:16px;padding:12px 16px;margin:10px 0;overflow-x:auto;font-family:var(--mono);font-size:13.8px;line-height:1.6;color:var(--ink);white-space:pre}
+.lab pre.code{background:var(--paper);margin:0;font-size:12.8px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.py-out{background:var(--paper);border:1.5px solid var(--rule);border-radius:14px;padding:8px 12px;font-family:var(--mono);font-size:13.8px;line-height:1.55;overflow-wrap:anywhere;color:var(--ink)}
+.ctl-row{display:grid;gap:4px}
+.ctl-row label,.ctl-row .lbl-s{font-weight:600;font-size:14.5px;color:var(--muted)}
+.sel{width:100%;min-width:0;min-height:44px;font-family:var(--body);font-size:15.5px;padding:8px 12px;border:2px solid var(--grid-strong);border-radius:14px;background:var(--paper);color:var(--ink)}
+.sel:focus{outline:none;border-color:var(--a)}
+.sl-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.sl-row .none-btn{min-height:40px;padding:4px 12px;font-size:13.5px}
+.lk-btn{cursor:pointer}
+.lk-btn:focus{outline:none}
+.lk-btn:focus-visible rect.lk-box{stroke:var(--ink);stroke-width:3}
+.trace-wrap{margin-top:10px}
+table.t.mono-t td{font-family:var(--mono);font-size:13.8px;overflow-wrap:anywhere}
+.fitem .eq{font-family:var(--mono);font-size:13.5px;overflow-wrap:anywhere}
+.badge-err{display:inline-block;font-family:var(--mono);font-size:13px;font-weight:600;background:var(--bad-bg);color:var(--bad);border-radius:999px;padding:1px 10px}
+.badge-ok{display:inline-block;font-family:var(--mono);font-size:13px;font-weight:600;background:var(--good-bg);color:var(--good);border-radius:999px;padding:1px 10px}
+.badge-hl{display:inline-block;font-family:var(--mono);font-size:13px;font-weight:600;background:var(--hl);color:var(--hl-ink);border-radius:999px;padding:1px 10px}
+.note{color:var(--ink)}
+.cq-box{background:var(--sheet);border-radius:20px;padding:16px 20px;margin:16px 0}
+.cq-box .stem{margin:0 0 10px}
+.cq-box ol.parts{margin:0 0 10px;padding-left:1.3em}
+.cq-box details.ex{background:var(--paper);margin:8px 0 0}
+</style>
+</head>
+<body data-chapter="hsc/ict/python-data-and-functions" data-chapter-title="পাইথনে ডেটা স্ট্রাকচার, ফাংশন ও ফাইল" data-chapter-sub="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৫">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/ict/">তথ্য ও যোগাযোগ প্রযুক্তি</a><span class="sep">/</span><b aria-current="page">৫. পাইথনে ডেটা স্ট্রাকচার, ফাংশন ও ফাইল</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৫ (অংশ ৩ · পাইথন ৩)</div>
+  <h1>পাইথনে ডেটা স্ট্রাকচার, ফাংশন ও ফাইল<span class="en">Data Structures, Functions and Files in Python</span></h1>
+  <p class="lead">একটি চলকে একটা মান রাখা সহজ, কিন্তু ক্লাসের ষাটজন শিক্ষার্থীর নম্বর, ক্যান্টিনের প্রতিদিনের বিক্রি কিংবা কলেজের লকারের সারি রাখবে কীভাবে? নিচের কলেজ লকারগুলোর যেকোনো একটিতে ট্যাপ করো আর দেখো—পাইথন একই বাক্সকে সামনে থেকে পজিটিভ নম্বর আর পেছন থেকে নেগেটিভ নম্বর দিয়ে কীভাবে চেনে!</p>
+
+  <div class="lab" id="hook">
+    <div class="lab-head"><b>কলেজ লকার ও দ্বিমুখী ইনডেক্স</b><span class="tag">যেকোনো লকারে ট্যাপ করো</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="lkSvg" viewBox="0 0 460 244" role="group" aria-label="কলেজের লকারের সারি, ওপরে পজিটিভ ইনডেক্স এবং নিচে নেগেটিভ ইনডেক্স"></svg></div>
+      <div class="controls">
+        <div class="ctl-row">
+          <span class="lbl-s">ডেটা বেছে নাও:</span>
+          <div class="btns" id="lkPre">
+            <button class="b on" type="button" data-p="books">বইয়ের লকার (৬টি)</button>
+            <button class="b" type="button" data-p="word">শব্দ &quot;BANGLA&quot;</button>
+            <button class="b" type="button" data-p="cities">শহর (৫টি)</button>
+          </div>
+        </div>
+        <div class="btns">
+          <button class="b" type="button" id="lkPrev">← আগের লকার</button>
+          <button class="b" type="button" id="lkNext">পরের লকার →</button>
+          <button class="b" type="button" id="lkOob">সীমার বাইরে পরীক্ষা</button>
+        </div>
+        <p class="verdict ok" id="lkMsg" aria-live="polite"></p>
+        <dl class="readout" id="lkOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>একই লকারে দুই ঠিকানা কীভাবে মেলে</h6>
+      <ol id="lkWork"></ol>
+    </div>
+  </div>
+</header>
+
+<!-- Section 5.1 -->
+<section class="chap" id="lists" data-title="লিস্ট, ইনডেক্সিং ও স্লাইসিং" data-n="৫.১">
+<div class="sec-head"><span class="num">৫.১</span><h2>লিস্ট, ইনডেক্সিং ও স্লাইসিং<span class="en">Lists, indexing, slicing and linear search</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একজন শিক্ষার্থীর ছয়টি বিষয়ের নম্বর আলাদা ছয়টি চলকে (<span class="mono">m1, m2, ..., m6</span>) রাখলে কাজ করা ঝামেলার। যদি ক্লাসে একশ শিক্ষার্থী থাকে, তাহলে একশটি আলাদা চলক বানানো প্রায় অসম্ভব! একাধিক ডেটা একসাথে গুছিয়ে রাখার এই কাঠামোকেই বলে <b>ডেটা স্ট্রাকচার (data structure)</b>।</p>
+<div class="def"><b>লিস্ট (List):</b> পাইথনে তৃতীয় বন্ধনী <span class="mono">[ ]</span>-এর ভেতর কমা দিয়ে সাজানো একাধিক মানের ক্রমবদ্ধ সংগ্রহ। লিস্ট <b>পরিবর্তনযোগ্য (mutable)</b>—অর্থাৎ তৈরি করার পরও এর ভেতরের মান বদলানো, যোগ করা বা মুছে ফেলা যায়।</div>
+<p>কলেজের লকারের মতোই লিস্টের প্রতিটি ঘরের দুটি ঠিকানা বা <b>ইনডেক্স (index)</b> আছে:</p>
+<ul>
+  <li><b>পজিটিভ ইনডেক্স (Positive index):</b> বাম দিক থেকে শুরু হয় <span class="mono">0</span> দিয়ে (<span class="mono">0, 1, 2, ..., len(a) - 1</span>)। প্রথম উপাদান সব সময় <span class="mono">a[0]</span>।</li>
+  <li><b>নেগেটিভ ইনডেক্স (Negative index):</b> ডান দিক থেকে শুরু হয় <span class="mono">-1</span> দিয়ে (<span class="mono">-1, -2, ..., -len(a)</span>)। শেষ উপাদান সব সময় <span class="mono">a[-1]</span>।</li>
+  <li>দুটো ইনডেক্সের সম্পর্ক সহজ: দৈর্ঘ্য \(n\) হলে \(\text{negative index} = \text{positive index} - n\)।</li>
+</ul>
+<pre class="code">marks = [72, 85, 64, 91, 78, 88]
+print(len(marks))   # 6
+print(marks[0])     # 72 (প্রথম মান)
+print(marks[-1])    # 88 (শেষ মান)
+marks[2] = 70       # পরিবর্তনযোগ্য (mutable)</pre>
+
+<h3>স্লাইসিং (Slicing): লিস্টের নির্দিষ্ট অংশ কেটে নেওয়া</h3>
+<p>পুরো লিস্ট থেকে এক টুকরো অংশ কেটে নতুন লিস্ট বানাতে <b>স্লাইসিং (slicing)</b> ব্যবহার হয়। এর সাধারণ রূপ <span class="mono">seq[start:stop:step]</span>:</p>
+<ul>
+  <li><b><span class="mono">start</span>:</b> কোথা থেকে শুরু হবে (এই ঘরটি <b>ভেতরে থাকে</b>)। ফাঁকা রাখলে ধনাত্মক ধাপে <span class="mono">0</span>, ঋণাত্মক ধাপে শেষ ঘর।</li>
+  <li><b><span class="mono">stop</span>:</b> কোথায় থামবে (এই ঘরটি <b>বাদ পড়ে</b>—এর ঠিক আগ পর্যন্ত নেয়)।</li>
+  <li><b><span class="mono">step</span>:</b> প্রতিবারে কত ঘর করে লাফাবে (ডিফল্ট <span class="mono">1</span>)। <span class="mono">step = -1</span> হলে পুরো ক্রম উল্টে যায় (<span class="mono">seq[::-1]</span>)। তবে <span class="mono">step = 0</span> দিলে পাইথন <span class="badge-err">ValueError</span> দেখায়!</li>
+</ul>
+<div class="note"><b>গুরুত্বপূর্ণ পার্থক্য:</b> একক ইনডেক্স সীমার বাইরে গেলে (<span class="mono">marks[10]</span>) পাইথন <span class="badge-err">IndexError</span> দেয়। কিন্তু <b>স্লাইস সীমার বাইরে গেলে কোনো এরর দেয় না</b>—যতটুকু আছে ততটুকু ফেরত দেয়, আর কিছু না মিললে খালি লিস্ট <span class="mono">[]</span> দেয়! যেমন <span class="mono">marks[3:20]</span> দেবে <span class="mono">[91, 78, 88]</span>।</div>
+
+<div class="lab" id="slicerLab">
+  <div class="lab-head"><b>স্লাইসার ল্যাব</b><span class="tag"><span class="mono">[start:stop:step]</span> যে অংশ কাটে তা জ্বলে উঠবে</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="slSvg" viewBox="0 0 460 218" role="img" aria-label="স্লাইসিংয়ের ফলে নির্বাচিত উপাদানগুলো ও তাদের ক্রম"></svg></div>
+    <div class="controls">
+      <div class="ctl-row">
+        <span class="lbl-s">ডেটা বেছে নাও:</span>
+        <div class="btns" id="slData">
+          <button class="b on" type="button" data-d="nums">[10..60] (৬টি)</button>
+          <button class="b" type="button" data-d="word">&quot;DHAKA26&quot; (৭টি)</button>
+          <button class="b" type="button" data-d="letters">['A'..'H'] (৮টি)</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <label for="slStart">start (শুরু) <output id="slStarto"></output></label>
+        <div class="sl-row">
+          <input type="range" id="slStart" min="-8" max="8" step="1" value="1">
+          <button class="b none-btn" type="button" id="slStartN">ফাঁকা</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <label for="slStop">stop (শেষ, বাদ পড়ে) <output id="slStopo"></output></label>
+        <div class="sl-row">
+          <input type="range" id="slStop" min="-8" max="8" step="1" value="5">
+          <button class="b none-btn" type="button" id="slStopN">ফাঁকা</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <label for="slStep">step (ধাপ) <output id="slStepo"></output></label>
+        <div class="sl-row">
+          <input type="range" id="slStep" min="-8" max="8" step="1" value="1">
+          <button class="b none-btn" type="button" id="slStepN">ফাঁকা</button>
+        </div>
+      </div>
+      <div class="btns" id="slPresets">
+        <button class="b" type="button" data-p="first3">প্রথম ৩টি [:3]</button>
+        <button class="b" type="button" data-p="rev">উল্টাও [::-1]</button>
+        <button class="b" type="button" data-p="even">১ ঘর পর [::2]</button>
+        <button class="b" type="button" data-p="oob">সীমার বাইরে [3:8]</button>
+        <button class="b" type="button" data-p="zero">step=0 (এরর)</button>
+      </div>
+      <p class="verdict ok" id="slMsg" aria-live="polite"></p>
+      <dl class="readout" id="slOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>পাইথন যেভাবে স্লাইস হিসাব করল</h6>
+    <ol id="slWork"></ol>
+  </div>
+</div>
+
+<h3>লিস্টে লুপ, গড় নির্ণয় ও লিনিয়ার সার্চ</h3>
+<p>লিস্টের সব উপাদানের ওপর কাজ করতে <span class="mono">for</span> লুপ সবচেয়ে সহজ। আর কোনো নির্দিষ্ট মান লিস্টের কোথায় আছে তা শুরু থেকে একে একে মিলিয়ে খোঁজার পদ্ধতিকে বলে <b>লিনিয়ার সার্চ (Linear Search)</b>।</p>
+<pre class="code"># লিনিয়ার সার্চ: রোল 125 কোন অবস্থানে আছে?
+rolls = [104, 112, 108, 125, 119]
+target = 125
+found_idx = -1
+for i in range(len(rolls)):
+    if rolls[i] == target:
+        found_idx = i
+        break
+print(&quot;অবস্থান:&quot;, found_idx)   # অবস্থান: 3
+
+# খালি লিস্টের গার্ডসহ গড় নির্ণয়
+scores = [74, 82, 68, 90, 86]
+if len(scores) == 0:
+    print(&quot;কোনো নম্বর নেই&quot;)
+else:
+    avg = sum(scores) / len(scores)
+    print(&quot;গড়:&quot;, avg)          # গড়: 80.0</pre>
+<p>লক্ষ্য করো, <span class="mono">scores = []</span> হলে সরাসরি <span class="mono">sum(scores) / len(scores)</span> লিখলে <span class="mono">0 / 0</span> হয়ে <span class="badge-err">ZeroDivisionError</span> দেখাবে। তাই ভাগ করার আগেই <span class="mono">if len(scores) == 0:</span> দিয়ে যাচাই করা ভালো অভ্যাস।</p>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১:</b> <span class="mono">marks = [72, 85, 64, 91, 78, 88]</span> হলে <span class="mono">marks[0]</span>, <span class="mono">marks[-1]</span>, <span class="mono">marks[-3]</span>, <span class="mono">marks[1:4]</span>, <span class="mono">marks[::2]</span>, <span class="mono">marks[::-1]</span> এবং <span class="mono">marks[3:20]</span>-এর মান নির্ণয় করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">marks = [72, 85, 64, 91, 78, 88]</span>, দৈর্ঘ্য \(n = 6\)।</div></div>
+<div class="row idea"><b>ধারণা</b><div>পজিটিভ ইনডেক্স <span class="mono">0..5</span>, নেগেটিভ ইনডেক্স <span class="mono">-6..-1</span>। স্লাইসে <span class="mono">stop</span> বাদ পড়ে এবং সীমার বাইরে গেলে এরর দেয় না।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">marks[0] = 72</span> (প্রথম উপাদান), <span class="mono">marks[-1] = 88</span> (শেষ উপাদান)।</li>
+  <li><span class="mono">marks[-3]</span> মানে পজিটিভ ইনডেক্স <span class="mono">-3 + 6 = 3</span>, তাই মান <span class="mono">91</span>।</li>
+  <li><span class="mono">marks[1:4]</span> নেয় ইনডেক্স <span class="mono">1, 2, 3</span> → <span class="mono">[85, 64, 91]</span>।</li>
+  <li><span class="mono">marks[::2]</span> প্রতি ২ ঘর পর নেয় (<span class="mono">0, 2, 4</span>) → <span class="mono">[72, 64, 78]</span>।</li>
+  <li><span class="mono">marks[::-1]</span> পুরো লিস্ট উল্টে দেয় → <span class="mono">[88, 78, 91, 64, 85, 72]</span>।</li>
+  <li><span class="mono">marks[3:20]</span> ইনডেক্স <span class="mono">3</span> থেকে শেষ পর্যন্ত নেয় (কোনো এরর নয়) → <span class="mono">[91, 78, 88]</span>।</li>
+</ol></div>
+<span class="ans">72, 88, 91, [85, 64, 91], [72, 64, 78], [88, 78, 91, 64, 85, 72], [91, 78, 88]</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ২:</b> <span class="mono">rolls = [104, 112, 108, 125, 119]</span> লিস্টে লিনিয়ার সার্চ করে <span class="mono">125</span> খুঁজতে কয়টি তুলনা লাগবে? আর <span class="mono">scores = [74, 82, 68, 90, 86]</span>-এর গড় কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">rolls = [104, 112, 108, 125, 119]</span>, লক্ষ্য <span class="mono">125</span>; এবং <span class="mono">scores = [74, 82, 68, 90, 86]</span>।</div></div>
+<div class="row idea"><b>ধারণা</b><div>লিনিয়ার সার্চ ইনডেক্স <span class="mono">0</span> থেকে একে একে মিলিয়ে দেখে, মিললেই <span class="mono">break</span> করে থামে। গড় বের করার আগে দৈর্ঘ্য শূন্য কি না দেখতে হয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">i=0</span>: <span class="mono">104 == 125</span> (মিথ্যা), <span class="mono">i=1</span>: <span class="mono">112 == 125</span> (মিথ্যা), <span class="mono">i=2</span>: <span class="mono">108 == 125</span> (মিথ্যা), <span class="mono">i=3</span>: <span class="mono">125 == 125</span> (সত্য!)।</li>
+  <li>মোট ৪টি তুলনার পর ইনডেক্স <span class="mono">3</span>-এ পাওয়া গেছে।</li>
+  <li><span class="mono">len(scores) = 5 &gt; 0</span>; যোগফল \(= 74 + 82 + 68 + 90 + 86 = 400\)।</li>
+  <li>গড় \(= \dfrac{400}{5} = 80.0\)।</li>
+</ol></div>
+<span class="ans">ইনডেক্স 3 (৪টি তুলনা), এবং গড় 80.0</span></div></details>
+</section>
+
+<!-- Section 5.2 -->
+<section class="chap" id="list-ops-tuple" data-title="লিস্ট অপারেশন ও টাপল" data-n="৫.২">
+<div class="sec-head"><span class="num">৫.২</span><h2>লিস্ট অপারেশন ও টাপল<span class="en">List methods and tuples</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কলেজের ক্যান্টিনের লাইনে নতুন কেউ শেষে দাঁড়াতে পারে, মাঝে ঢুকতে পারে, বা কেউ লাইন ছেড়ে বেরিয়ে যেতে পারে। পাইথনের লিস্টেও ঠিক একই কাজগুলো করার জন্য চারটি মূল মেথড আছে:</p>
+<div class="tw"><table class="t">
+<tr><th>মেথড</th><th>কী কাজ করে</th><th>সতর্কতা (Edge case)</th></tr>
+<tr><td><span class="mono">a.append(x)</span></td><td>লিস্টের একদম শেষে নতুন উপাদান <span class="mono">x</span> যোগ করে।</td><td>সর্বদা শেষে বসে, অন্য ঘর নড়ে না।</td></tr>
+<tr><td><span class="mono">a.insert(i, x)</span></td><td>নির্দিষ্ট ইনডেক্স <span class="mono">i</span>-এ <span class="mono">x</span> বসায়, পরের সব উপাদান ডানে ১ ঘর সরে যায়।</td><td><span class="mono">i</span> বড় হলে শেষে বসে, এরর দেয় না।</td></tr>
+<tr><td><span class="mono">a.remove(x)</span></td><td>মান <span class="mono">x</span>-এর প্রথম উপস্থিতি মুছে ফেলে; পরের উপাদানগুলো বামে সরে আসে।</td><td>মানটি লিস্টে না থাকলে <span class="badge-err">ValueError</span>!</td></tr>
+<tr><td><span class="mono">a.pop(i)</span></td><td>ইনডেক্স <span class="mono">i</span>-এর উপাদানটি মুছে সেটি <b>ফেরত দেয়</b> (<span class="mono">i</span> না দিলে শেষেরটি)।</td><td>লিস্ট খালি থাকলে বা ইনডেক্স বাইরে হলে <span class="badge-err">IndexError</span>!</td></tr>
+</table></div>
+
+<h3>টাপল (Tuple): তালাবদ্ধ ক্রমবদ্ধ তালিকা</h3>
+<div class="def"><b>টাপল (Tuple):</b> প্রথম বন্ধনী <span class="mono">( )</span> দিয়ে লেখা একাধিক মানের ক্রমবদ্ধ সংগ্রহ, যা <b>অপরিবর্তনযোগ্য (immutable)</b>। একবার তৈরি করলে এর ভেতরের কোনো মান বদলানো, যোগ করা বা মুছে ফেলা যায় না।</div>
+<p>টাপল দেখতে লিস্টের মতোই—এতেও পজিটিভ ও নেগেটিভ ইনডেক্সিং এবং স্লাইসিং চলে। তবে বাংলাদেশের কোনো শহরের অক্ষাংশ-দ্রাঘিমাংশ <span class="mono">(23.81, 90.41)</span> বা কলেজের স্থায়ী কোডের মতো যে তথ্য ভুল করেও বদলানো উচিত নয়, তা টাপলে রাখা নিরাপদ।</p>
+<div class="note"><b>এক উপাদানের টাপলে কমা ভুলো না!</b> শুধু <span class="mono">(42)</span> লিখলে পাইথন ওটাকে সাধারণ পূর্ণসংখ্যা (<span class="mono">int</span>) ধরে। এক উপাদানের টাপল বানাতে শেষে একটি কমা দিতেই হয়: <span class="mono">(42,)</span>। আর টাপলের উপাদান বদলাতে চাইলে <span class="mono">t[0] = 99</span> দেয় <span class="badge-err">TypeError</span>, আর <span class="mono">t.append(99)</span> দেয় <span class="badge-err">AttributeError</span>।</div>
+
+<div class="lab" id="listOpsLab">
+  <div class="lab-head"><b>লিস্ট বনাম টাপল অপারেশন ল্যাব</b><span class="tag">প্রতিটি বাক্স কীভাবে সরে দেখো; টাপলে তালা ঝুলে যায়</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="loSvg" viewBox="0 0 460 205" role="img" aria-label="লিস্ট বা টাপলের উপাদানগুলোর বাক্স ও পরিবর্তনের প্রভাব"></svg></div>
+    <div class="controls">
+      <div class="ctl-row">
+        <span class="lbl-s">ধরন বদলাও:</span>
+        <div class="btns" id="loMode">
+          <button class="b on" type="button" data-m="list">list (পরিবর্তনযোগ্য)</button>
+          <button class="b" type="button" data-m="tuple">tuple (তালাবদ্ধ)</button>
+        </div>
+      </div>
+      <div class="ctl-row">
+        <label for="loVal">মান (value) ও অবস্থান (index):</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <select id="loVal" class="sel" aria-label="মান নির্বাচন">
+            <option value="20">20</option>
+            <option value="25">25</option>
+            <option value="40">40</option>
+            <option value="70" selected>70</option>
+            <option value="99">99 (তালিকায় নেই)</option>
+          </select>
+          <select id="loIdx" class="sel" aria-label="ইনডেক্স নির্বাচন">
+            <option value="0">index 0</option>
+            <option value="1" selected>index 1</option>
+            <option value="2">index 2</option>
+            <option value="-1">index -1 (শেষ)</option>
+          </select>
+        </div>
+      </div>
+      <div class="btns" id="loOps">
+        <button class="b" type="button" data-op="append">append(মান)</button>
+        <button class="b" type="button" data-op="insert">insert(ইনডেক্স, মান)</button>
+        <button class="b" type="button" data-op="remove">remove(মান)</button>
+        <button class="b" type="button" data-op="pop">pop(ইনডেক্স)</button>
+        <button class="b" type="button" data-op="set">[ইনডেক্স] = মান</button>
+      </div>
+      <div class="btns">
+        <button class="b" type="button" id="loEmptyPop">খালি করে pop() পরীক্ষা</button>
+        <button class="b" type="button" id="loReset">রিসেট [15, 25, 40, 55]</button>
+      </div>
+      <p class="verdict ok" id="loMsg" aria-live="polite"></p>
+      <dl class="readout" id="loOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কোন অপারেশন কী বদল আনল</h6>
+    <ol id="loWork"></ol>
+  </div>
+</div>
+
+<div class="tw"><table class="t">
+<tr><th>বৈশিষ্ট্য</th><th>লিস্ট (<span class="mono">list</span>)</th><th>টাপল (<span class="mono">tuple</span>)</th></tr>
+<tr><td>বন্ধনী</td><td>তৃতীয় বন্ধনী <span class="mono">[15, 25, 40]</span></td><td>প্রথম বন্ধনী <span class="mono">(15, 25, 40)</span></td></tr>
+<tr><td>পরিবর্তনযোগ্যতা</td><td><b>পরিবর্তনযোগ্য (Mutable)</b></td><td><b>অপরিবর্তনযোগ্য (Immutable)</b></td></tr>
+<tr><td>মেথড</td><td><span class="mono">append, insert, remove, pop</span> আছে</td><td>পরিবর্তনমূলক মেথড নেই</td></tr>
+<tr><td>মেমোরি ও গতি</td><td>তুলনামূলক একটু বেশি মেমোরি নেয়</td><td>হালকা ও কিছুটা দ্রুত, ডেটা নিরাপদ</td></tr>
+</table></div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৩:</b> <span class="mono">nums = [15, 25, 40, 55]</span>-এ পরপর <span class="mono">nums.append(70)</span>, <span class="mono">nums.insert(1, 20)</span>, <span class="mono">nums.remove(40)</span> এবং <span class="mono">popped = nums.pop(2)</span> চালালে <span class="mono">nums</span> ও <span class="mono">popped</span>-এর মান কী হবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>শুরুতে <span class="mono">nums = [15, 25, 40, 55]</span>।</div></div>
+<div class="row idea"><b>ধারণা</b><div>প্রতিটি মেথড মূল লিস্টটিকেই বদলে দেয় এবং পরের ধাপ আগের বদলানো লিস্টের ওপর কাজ করে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">nums.append(70)</span> → শেষে <span class="mono">70</span> বসে: <span class="mono">[15, 25, 40, 55, 70]</span>।</li>
+  <li><span class="mono">nums.insert(1, 20)</span> → ইনডেক্স <span class="mono">1</span>-এ <span class="mono">20</span> বসে, বাকিরা ডানে সরে: <span class="mono">[15, 20, 25, 40, 55, 70]</span>।</li>
+  <li><span class="mono">nums.remove(40)</span> → মান <span class="mono">40</span> মুছে যায়: <span class="mono">[15, 20, 25, 55, 70]</span>।</li>
+  <li><span class="mono">popped = nums.pop(2)</span> → ইনডেক্স <span class="mono">2</span>-এর মান <span class="mono">25</span> মুছে <span class="mono">popped</span>-এ জমা হয়; বাকি থাকে <span class="mono">[15, 20, 55, 70]</span>।</li>
+</ol></div>
+<span class="ans">nums = [15, 20, 55, 70] এবং popped = 25</span></div></details>
+</section>
+
+<!-- Section 5.3 -->
+<section class="chap" id="strings" data-title="স্ট্রিং ও টেক্সট প্রক্রিয়াকরণ" data-n="৫.৩">
+<div class="sec-head"><span class="num">৫.৩</span><h2>স্ট্রিং ও টেক্সট প্রক্রিয়াকরণ<span class="en">Strings, methods and palindrome check</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কলেজের ভর্তি ফর্মে নাম লেখা, ইমেইল ঠিকানা যাচাই করা কিংবা কমা দিয়ে আলাদা করা ডেটা ভাঙা—সবই <b>স্ট্রিং (string)</b>-এর কাজ। সিঙ্গেল কোট (<span class="mono">'...'</span>) বা ডাবল কোট (<span class="mono">&quot;...&quot;</span>)-এর ভেতর লেখা অক্ষরের ক্রমই স্ট্রিং।</p>
+<div class="def"><b>স্ট্রিং অপরিবর্তনযোগ্য (Immutable):</b> টাপলের মতোই স্ট্রিংয়ের কোনো অক্ষর সরাসরি বদলানো যায় না। <span class="mono">s = &quot;Dhaka&quot;; s[0] = &quot;B&quot;</span> লিখলে <span class="badge-err">TypeError</span> হবে। স্ট্রিংয়ের যেকোনো মেথড (যেমন <span class="mono">.upper()</span> বা <span class="mono">.replace()</span>) মূল স্ট্রিং না বদলে একটি <b>নতুন স্ট্রিং</b> ফেরত দেয়।</div>
+<p>স্ট্রিংয়েও লিস্টের মতো পজিটিভ ও নেগেটিভ ইনডেক্সিং এবং স্লাইসিং কাজ করে। নিচের মেথডগুলো বাস্তব প্রোগ্রামিং ও পরীক্ষায় সবচেয়ে বেশি আসে:</p>
+<div class="tw"><table class="t">
+<tr><th>ফাংশন / মেথড</th><th>কাজ</th><th>উদাহরণ ও ফলাফল</th></tr>
+<tr><td><span class="mono">len(s)</span></td><td>মোট অক্ষরের সংখ্যা (স্পেসসহ) দেয়।</td><td><span class="mono">len(&quot;ICT 5&quot;)</span> → <span class="mono">5</span></td></tr>
+<tr><td><span class="mono">s.upper()</span> / <span class="mono">s.lower()</span></td><td>সব অক্ষর বড় হাতের / ছোট হাতের করে।</td><td><span class="mono">&quot;Dhaka&quot;.upper()</span> → <span class="mono">'DHAKA'</span></td></tr>
+<tr><td><span class="mono">s.title()</span></td><td>প্রতিটি শব্দের প্রথম অক্ষর বড় হাতের করে।</td><td><span class="mono">&quot;dhaka board&quot;.title()</span> → <span class="mono">'Dhaka Board'</span></td></tr>
+<tr><td><span class="mono">s.strip()</span></td><td>শুরু ও শেষের বাড়তি স্পেস ও নিউলাইন (<span class="mono">\n</span>) সরায়।</td><td><span class="mono">&quot;  hi \n&quot;.strip()</span> → <span class="mono">'hi'</span></td></tr>
+<tr><td><span class="mono">s.replace(a, b)</span></td><td><span class="mono">a</span>-কে <span class="mono">b</span> দিয়ে প্রতিস্থাপন করে নতুন স্ট্রিং দেয়।</td><td><span class="mono">&quot;2026&quot;.replace(&quot;6&quot;, &quot;7&quot;)</span> → <span class="mono">'2027'</span></td></tr>
+<tr><td><span class="mono">s.find(sub)</span></td><td><span class="mono">sub</span> প্রথম যে ইনডেক্সে আছে তা দেয়; না পেলে <span class="mono">-1</span>।</td><td><span class="mono">&quot;bangla&quot;.find(&quot;la&quot;)</span> → <span class="mono">4</span>, না পেলে <span class="mono">-1</span></td></tr>
+<tr><td><span class="mono">s.count(sub)</span></td><td><span class="mono">sub</span> মোট কতবার আছে তা গুনে দেয়।</td><td><span class="mono">&quot;banana&quot;.count(&quot;a&quot;)</span> → <span class="mono">3</span></td></tr>
+<tr><td><span class="mono">s.split(sep)</span></td><td>নির্দিষ্ট চিহ্ন ধরে ভেঙে একটি <b>লিস্ট</b> ফেরত দেয়।</td><td><span class="mono">&quot;A,B,C&quot;.split(&quot;,&quot;)</span> → <span class="mono">['A', 'B', 'C']</span></td></tr>
+</table></div>
+<div class="note"><b><span class="mono">.split(&quot;,&quot;)</span>-এ সূক্ষ্ম ফাঁদ:</b> <span class="mono">&quot;Tania, 18, Cumilla&quot;.split(&quot;,&quot;)</span> করলে দ্বিতীয় উপাদান হয় <span class="mono">' 18'</span> (সামনে একটি স্পেস রয়ে যায়!)। তাই <span class="mono">split()</span>-এর পর প্রতিটি অংশে <span class="mono">.strip()</span> চালালে পরিষ্কার <span class="mono">'18'</span> পাওয়া যায়।</div>
+
+<h3>প্যালিনড্রোম যাচাই (Palindrome Check)</h3>
+<p>যে শব্দ বা বাক্যাংশ সামনে থেকে পড়লে আর পেছন থেকে উল্টে পড়লে হুবহু একই হয়, তাকে বলে <b>প্যালিনড্রোম (palindrome)</b>—যেমন <span class="mono">&quot;madam&quot;</span>, <span class="mono">&quot;level&quot;</span>, <span class="mono">&quot;radar&quot;</span>। পাইথনে স্লাইস <span class="mono">[::-1]</span> দিয়ে মাত্র কয়েক লাইনেই এটি যাচাই করা যায়:</p>
+<pre class="code">word = &quot;Madam&quot;
+clean = word.replace(&quot; &quot;, &quot;&quot;).lower()   # স্পেস ও বড়-ছোট হাতের ভেদ সরানো
+if clean == clean[::-1]:
+    print(&quot;প্যালিনড্রোম&quot;)
+else:
+    print(&quot;প্যালিনড্রোম নয়&quot;)</pre>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৪:</b> <span class="mono">raw = &quot;   dhaka board 2026   &quot;</span>-এর ওপর <span class="mono">.strip()</span>, <span class="mono">.title()</span>, <span class="mono">.replace(&quot;2026&quot;, &quot;2027&quot;)</span>, <span class="mono">.find(&quot;board&quot;)</span>, <span class="mono">.find(&quot;sylhet&quot;)</span> এবং <span class="mono">.count(&quot;a&quot;)</span> চালালে কী কী ফলাফল পাওয়া যাবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">raw = &quot;   dhaka board 2026   &quot;</span> (শুরুতে ৩টি ও শেষে ৩টি স্পেস; মোট দৈর্ঘ্য <span class="mono">22</span>)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">clean = raw.strip()</span> → <span class="mono">'dhaka board 2026'</span> (দৈর্ঘ্য <span class="mono">16</span>)।</li>
+  <li><span class="mono">clean.title()</span> → <span class="mono">'Dhaka Board 2026'</span>।</li>
+  <li><span class="mono">clean.replace(&quot;2026&quot;, &quot;2027&quot;)</span> → <span class="mono">'dhaka board 2027'</span>।</li>
+  <li><span class="mono">clean.find(&quot;board&quot;)</span> → <span class="mono">6</span> (কারণ <span class="mono">0..4</span> হলো <span class="mono">dhaka</span>, <span class="mono">5</span> হলো স্পেস, <span class="mono">6</span> থেকে <span class="mono">board</span>)।</li>
+  <li><span class="mono">clean.find(&quot;sylhet&quot;)</span> → <span class="mono">-1</span> (নেই বলে <span class="mono">-1</span> দেয়, এরর নয়)।</li>
+  <li><span class="mono">clean.count(&quot;a&quot;)</span> → <span class="mono">3</span> (<span class="mono">dhaka</span>-তে ২টি ও <span class="mono">board</span>-এ ১টি)।</li>
+</ol></div>
+<span class="ans">দৈর্ঘ্য 16, 'Dhaka Board 2026', 'dhaka board 2027', find=6 ও -1, count=3</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৫:</b> <span class="mono">&quot;Madam&quot;</span>, <span class="mono">&quot;Dhaka&quot;</span> এবং <span class="mono">&quot;Nurses run&quot;</span>—এই তিনটি স্ট্রিং প্যালিনড্রোম কি না তা ধাপে ধাপে যাচাই করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>আগে <span class="mono">.replace(&quot; &quot;, &quot;&quot;).lower()</span> করে স্পেস ও বড়-ছোট অক্ষর একরকম করতে হবে, তারপর <span class="mono">clean == clean[::-1]</span> মেলাতে হবে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">&quot;Madam&quot;</span> → পরিষ্কার রূপ <span class="mono">'madam'</span>, উল্টো <span class="mono">'madam'</span> → সমান, তাই <span class="mono">True</span> (প্যালিনড্রোম)।</li>
+  <li><span class="mono">&quot;Dhaka&quot;</span> → পরিষ্কার রূপ <span class="mono">'dhaka'</span>, উল্টো <span class="mono">'akahd'</span> → অসমান, তাই <span class="mono">False</span> (প্যালিনড্রোম নয়)।</li>
+  <li><span class="mono">&quot;Nurses run&quot;</span> → স্পেস বাদ দিয়ে <span class="mono">'nursesrun'</span>, উল্টো <span class="mono">'nursesrun'</span> → সমান, তাই <span class="mono">True</span> (প্যালিনড্রোম)।</li>
+</ol></div>
+<span class="ans">&quot;Madam&quot; ও &quot;Nurses run&quot; প্যালিনড্রোম (True); &quot;Dhaka&quot; নয় (False)</span></div></details>
+</section>
+
+<!-- Section 5.4 -->
+<section class="chap" id="dictionaries" data-title="ডিকশনারি ও ফ্রিকোয়েন্সি কাউন্ট" data-n="৫.৪">
+<div class="sec-head"><span class="num">৫.৪</span><h2>ডিকশনারি ও ফ্রিকোয়েন্সি কাউন্ট<span class="en">Dictionaries, get(), items() and frequency counting</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>লিস্টে মান খুঁজতে হয় অবস্থান নম্বর (<span class="mono">0, 1, 2</span>) দিয়ে। কিন্তু ফোনের কন্টাক্ট লিস্টে তুমি বন্ধুর নম্বর খোঁজো তার <b>নাম</b> দিয়ে, ক্রমিক নম্বর দিয়ে নয়! ঠিক এই কাজের জন্যই পাইথনে আছে <b>ডিকশনারি (dictionary বা <span class="mono">dict</span>)</b>।</p>
+<div class="def"><b>ডিকশনারি (<span class="mono">dict</span>):</b> দ্বিতীয় বন্ধনী <span class="mono">{ }</span>-এর ভেতর <b>কী: মান (key: value)</b> জোড়ায় সাজানো পরিবর্তনযোগ্য ডেটা স্ট্রাকচার। প্রতিটি কী অদ্বিতীয় (unique) হতে হয়।</div>
+<pre class="code">marks = {&quot;ICT&quot;: 88, &quot;Math&quot;: 92}
+print(marks[&quot;ICT&quot;])            # 88 (মান পড়া)
+marks[&quot;ICT&quot;] = 95              # মান বদলানো
+marks[&quot;Physics&quot;] = 84          # নতুন কী-ভ্যালু যোগ
+print(marks.get(&quot;Bio&quot;, 0))     # 0 (কী না থাকলেও এরর দেয় না!)
+
+for subject, score in marks.items():
+    print(subject, &quot;-&gt;&quot;, score)</pre>
+<div class="note"><b><span class="mono">d[key]</span> বনাম <span class="mono">d.get(key, default)</span>:</b> যে কী ডিকশনারিতে নেই তা <span class="mono">marks[&quot;Bio&quot;]</span> দিয়ে পড়তে গেলে প্রোগ্রাম <span class="badge-err">KeyError</span> দিয়ে থেমে যায়। কিন্তু <span class="mono">marks.get(&quot;Bio&quot;, 0)</span> কোনো এরর না দিয়ে নিরাপদে ডিফল্ট মান <span class="mono">0</span> ফেরত দেয়।</div>
+<p>একটি তালিকায় কোন জিনিস কতবার এসেছে তা গোনার জনপ্রিয় পদ্ধতি হলো <b>ফ্রিকোয়েন্সি কাউন্ট (frequency count)</b>। নিচের এক লাইনেই পুরো জাদুটা ঘটে:</p>
+<pre class="code">counts[item] = counts.get(item, 0) + 1</pre>
+<p>যদি <span class="mono">item</span> আগে না থাকে, <span class="mono">.get(item, 0)</span> দেবে <span class="mono">0</span>, তার সাথে <span class="mono">1</span> যোগ হয়ে হবে <span class="mono">1</span>। আগে থাকলে পুরোনো সংখ্যার সাথে <span class="mono">1</span> যোগ হবে!</p>
+
+<div class="lab" id="freqLab">
+  <div class="lab-head"><b>ফ্রিকোয়েন্সি কাউন্টার ল্যাব</b><span class="tag">ঝুড়িতে ফল যোগ করো, ডিকশনারি ও ট্রেস টেবিল বাড়তে দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="frSvg" viewBox="0 0 460 220" role="img" aria-label="প্রতিটি ফলের সংখ্যা দেখানো বার চার্ট এবং ডিকশনারির অবস্থা"></svg></div>
+    <div class="controls">
+      <div class="ctl-row">
+        <span class="lbl-s">ঝুড়িতে একটি করে ফল যোগ করো:</span>
+        <div class="btns" id="frAdd">
+          <button class="b" type="button" data-f="Mango">+ Mango (আম)</button>
+          <button class="b" type="button" data-f="Litchi">+ Litchi (লিচু)</button>
+          <button class="b" type="button" data-f="Guava">+ Guava (পেয়ারা)</button>
+          <button class="b" type="button" data-f="Jamun">+ Jamun (জাম)</button>
+          <button class="b" type="button" data-f="Banana">+ Banana (কলা)</button>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="b" type="button" id="frPreset">নমুনা ঝুড়ি (৬টি)</button>
+        <button class="b" type="button" id="frClear">ঝুড়ি খালি করো</button>
+      </div>
+      <div class="ctl-row">
+        <span class="lbl-s">না থাকা কী <span class="mono">&quot;Papaya&quot;</span> খোঁজার পরীক্ষা:</span>
+        <div class="btns">
+          <button class="b" type="button" id="frTryBracket">counts[&quot;Papaya&quot;]</button>
+          <button class="b" type="button" id="frTryGet">counts.get(&quot;Papaya&quot;, 0)</button>
+        </div>
+      </div>
+      <p class="verdict ok" id="frMsg" aria-live="polite"></p>
+      <dl class="readout" id="frOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ধাপে ধাপে ট্রেস টেবিল (<span class="mono">counts[item] = counts.get(item, 0) + 1</span>)</h6>
+    <ol id="frWork"></ol>
+    <div class="tw trace-wrap"><table class="t mono-t" id="frTable"></table></div>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৬:</b> <span class="mono">orders = [&quot;Mango&quot;, &quot;Litchi&quot;, &quot;Mango&quot;, &quot;Guava&quot;, &quot;Litchi&quot;, &quot;Mango&quot;]</span> তালিকা থেকে ফ্রিকোয়েন্সি ডিকশনারি তৈরি করো এবং <span class="mono">counts[&quot;Papaya&quot;]</span> বনাম <span class="mono">counts.get(&quot;Papaya&quot;, 0)</span>-এর পার্থক্য দেখাও।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>৬টি অর্ডারের লিস্ট <span class="mono">orders</span> এবং খালি ডিকশনারি <span class="mono">counts = {}</span>।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">&quot;Mango&quot;</span>: <span class="mono">0 + 1 = 1</span> → <span class="mono">{'Mango': 1}</span></li>
+  <li><span class="mono">&quot;Litchi&quot;</span>: <span class="mono">0 + 1 = 1</span> → <span class="mono">{'Mango': 1, 'Litchi': 1}</span></li>
+  <li><span class="mono">&quot;Mango&quot;</span>: <span class="mono">1 + 1 = 2</span> → <span class="mono">{'Mango': 2, 'Litchi': 1}</span></li>
+  <li><span class="mono">&quot;Guava&quot;</span>: <span class="mono">0 + 1 = 1</span> → <span class="mono">{'Mango': 2, 'Litchi': 1, 'Guava': 1}</span></li>
+  <li><span class="mono">&quot;Litchi&quot;</span>: <span class="mono">1 + 1 = 2</span> → <span class="mono">{'Mango': 2, 'Litchi': 2, 'Guava': 1}</span></li>
+  <li><span class="mono">&quot;Mango&quot;</span>: <span class="mono">2 + 1 = 3</span> → <span class="mono">{'Mango': 3, 'Litchi': 2, 'Guava': 1}</span></li>
+  <li>এখন <span class="mono">counts[&quot;Papaya&quot;]</span> চালালে <span class="mono">KeyError: 'Papaya'</span> হবে; কিন্তু <span class="mono">counts.get(&quot;Papaya&quot;, 0)</span> নিরাপদে <span class="mono">0</span> ফেরত দেবে।</li>
+</ol></div>
+<span class="ans">counts = {'Mango': 3, 'Litchi': 2, 'Guava': 1}; .get() দেয় 0, বন্ধনী দেয় KeyError</span></div></details>
+</section>
+
+<!-- Section 5.5 -->
+<section class="chap" id="sets-choice" data-title="সেট ও ডেটা স্ট্রাকচার নির্বাচন" data-n="৫.৫">
+<div class="sec-head"><span class="num">৫.৫</span><h2>সেট ও সঠিক ডেটা স্ট্রাকচার নির্বাচন<span class="en">Sets and choosing the right data structure</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কলেজের বিজ্ঞান মেলায় নিবন্ধনের তালিকায় একই শিক্ষার্থীর নাম দুই-তিনবার চলে আসতে পারে। সব পুনরাবৃত্তি (duplicate) ঝটপট বাদ দিয়ে কেবল অনন্য (unique) নামগুলো আলাদা করতে পাইথনে আছে <b>সেট (set)</b>।</p>
+<div class="def"><b>সেট (<span class="mono">set</span>):</b> অনন্য উপাদানের অক্রম (unordered) সংগ্রহ। সেটে কোনো ডুপ্লিকেট থাকে না এবং নির্দিষ্ট কোনো ইনডেক্স (<span class="mono">s[0]</span>) নেই।</div>
+<div class="note"><b>খুব গুরুত্বপূর্ণ সতর্কতা:</b> খালি দ্বিতীয় বন্ধনী <span class="mono">{}</span> বানালে তা হয় একটি <b>খালি ডিকশনারি (<span class="mono">dict</span>)</b>, সেট নয়! খালি সেট বানাতে লিখতে হয় <span class="mono">set()</span>। অর্থাৎ <span class="mono">type({})</span> হলো <span class="mono">dict</span>, আর <span class="mono">type(set())</span> হলো <span class="mono">set</span>।</div>
+<p>গণিতের সেটের মতোই পাইথনে দুটি সেটের ওপর তিনটি মূল অপারেশন এক চিহ্নেই করা যায়:</p>
+<ul>
+  <li><b>সংযোগ / ইউনিয়ন (<span class="mono">A | B</span>):</b> দুই সেটের সব অনন্য উপাদান একসাথে।</li>
+  <li><b>ছেদ / ইন্টারসেকশন (<span class="mono">A &amp; B</span>):</b> যে উপাদানগুলো <b>উভয়</b> সেটেই কমন আছে।</li>
+  <li><b>পার্থক্য / ডিফারেন্স (<span class="mono">A - B</span>):</b> যে উপাদানগুলো <span class="mono">A</span>-তে আছে কিন্তু <span class="mono">B</span>-তে নেই।</li>
+</ul>
+<pre class="code">sci = {&quot;Nabil&quot;, &quot;Tithi&quot;, &quot;Siam&quot;, &quot;Mim&quot;}
+deb = {&quot;Siam&quot;, &quot;Mim&quot;, &quot;Rafi&quot;, &quot;Farhana&quot;}
+print(sci | deb)   # সব সদস্য (মোট ৬ জন)
+print(sci &amp; deb)   # উভয় ক্লাবে আছে: {'Siam', 'Mim'}
+print(sci - deb)   # শুধু বিজ্ঞান ক্লাবে: {'Nabil', 'Tithi'}</pre>
+
+<h3>কোন ডেটা স্ট্রাকচার কখন বেছে নেবে?</h3>
+<p>ভালো প্রোগ্রামার শুধু সিনট্যাক্স জানেন না, সমস্যার ধরন দেখে সঠিক ডেটা স্ট্রাকচারটিও বেছে নেন। নিচের সারণিটি মনে রেখো:</p>
+<div class="tw"><table class="t">
+<tr><th>ডেটা স্ট্রাকচার</th><th>প্রতীক / খালি রূপ</th><th>ক্রমবদ্ধ?</th><th>পরিবর্তনযোগ্য?</th><th>ডুপ্লিকেট?</th><th>কখন ব্যবহার করবে</th></tr>
+<tr><td><b><span class="mono">list</span></b></td><td><span class="mono">[...]</span> / <span class="mono">[]</span></td><td>হ্যাঁ</td><td>হ্যাঁ (Mutable)</td><td>হ্যাঁ</td><td>মানের তালিকা যা পরে বাড়বে-কমবে বা বদলাবে (যেমন পরীক্ষার নম্বর)</td></tr>
+<tr><td><b><span class="mono">tuple</span></b></td><td><span class="mono">(...)</span> / <span class="mono">()</span></td><td>হ্যাঁ</td><td>না (Immutable)</td><td>হ্যাঁ</td><td>স্থায়ী ক্রমবদ্ধ তথ্য যা বদলানো যাবে না (যেমন স্থানাঙ্ক, জন্মতারিখ)</td></tr>
+<tr><td><b><span class="mono">str</span></b></td><td><span class="mono">&quot;...&quot;</span> / <span class="mono">&quot;&quot;</span></td><td>হ্যাঁ</td><td>না (Immutable)</td><td>হ্যাঁ</td><td>যেকোনো লেখা, নাম, ঠিকানা বা লাইন প্রক্রিয়াকরণ</td></tr>
+<tr><td><b><span class="mono">dict</span></b></td><td><span class="mono">{k: v}</span> / <span class="mono">{}</span></td><td>হ্যাঁ (কী অনুযায়ী)</td><td>হ্যাঁ (Mutable)</td><td>কী অনন্য</td><td>নাম/রোল দিয়ে দ্রুত মান খোঁজা বা ফ্রিকোয়েন্সি গোনা</td></tr>
+<tr><td><b><span class="mono">set</span></b></td><td><span class="mono">{a, b}</span> / <span class="mono">set()</span></td><td>না</td><td>হ্যাঁ (Mutable)</td><td>না</td><td>ডুপ্লিকেট বাদ দেওয়া বা দুটি দলের কমন/পার্থক্য বের করা</td></tr>
+</table></div>
+
+<h3>যাচাই করো: সঠিক ডেটা স্ট্রাকচার বাছো</h3>
+<p>নিচের প্রতিটি বাস্তব পরিস্থিতির জন্য সবচেয়ে উপযুক্ত ডেটা স্ট্রাকচারটি বেছে নাও:</p>
+<div class="sort" id="dsSort"></div>
+<p class="small" id="dsScore" aria-live="polite"></p>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৭:</b> <span class="mono">raw_ids = [101, 105, 101, 108, 105, 112]</span>-এ কয়টি অনন্য আইডি আছে? এবং <span class="mono">sci = {&quot;Nabil&quot;, &quot;Tithi&quot;, &quot;Siam&quot;, &quot;Mim&quot;}</span> ও <span class="mono">deb = {&quot;Siam&quot;, &quot;Mim&quot;, &quot;Rafi&quot;, &quot;Farhana&quot;}</span> হলে <span class="mono">len(sci | deb)</span>, <span class="mono">sci &amp; deb</span> ও <span class="mono">deb - sci</span> নির্ণয় করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>লিস্টকে <span class="mono">set()</span>-এ রূপান্তর করলেই ডুপ্লিকেট বাদ পড়ে। ইউনিয়ন সব অনন্য উপাদান নেয়, ছেদ শুধু কমন নেয়, আর <span class="mono">deb - sci</span> শুধু <span class="mono">deb</span>-এর নিজস্ব উপাদান নেয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">set(raw_ids)</span> = <span class="mono">{101, 105, 108, 112}</span> → অনন্য আইডি <span class="mono">4</span>টি।</li>
+  <li><span class="mono">sci | deb</span>-এ মোট ৬ জন (<span class="mono">Nabil, Tithi, Siam, Mim, Rafi, Farhana</span>) → <span class="mono">len = 6</span>।</li>
+  <li><span class="mono">sci &amp; deb</span> = <span class="mono">{'Siam', 'Mim'}</span> (২ জন উভয় ক্লাবে)।</li>
+  <li><span class="mono">deb - sci</span> = <span class="mono">{'Rafi', 'Farhana'}</span> (শুধু বিতর্ক ক্লাবে)।</li>
+</ol></div>
+<span class="ans">অনন্য আইডি 4টি; len(sci | deb) = 6; কমন {'Siam', 'Mim'}; deb - sci = {'Rafi', 'Farhana'}</span></div></details>
+</section>
+
+<!-- Section 5.6 -->
+<section class="chap" id="functions" data-title="ফাংশন, রিটার্ন ও স্কোপ" data-n="৫.৬">
+<div class="sec-head"><span class="num">৫.৬</span><h2>ফাংশন, রিটার্ন ও স্কোপ<span class="en">Functions, return vs print, contracts and scope</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একই প্রোগ্রামে যদি পাঁচ জায়গায় ভ্যাট হিসাব করতে হয়, তাহলে পাঁচবার একই সূত্র লেখা ক্লান্তিকর—আর ভ্যাটের হার বদলালে পাঁচ জায়গাতেই বদলাতে হবে! তাই নির্দিষ্ট একটি কাজকে একটি নামের ভেতর গুছিয়ে রাখাকে বলে <b>ফাংশন (function)</b>। পাইথনে <span class="mono">def</span> কীওয়ার্ড দিয়ে ফাংশন তৈরি করা হয়।</p>
+<div class="def"><b>প্যারামিটার বনাম আর্গুমেন্ট:</b> ফাংশন সংজ্ঞায়িত করার সময় বন্ধনীর ভেতরে যে চলকের নাম লেখা হয় তা হলো <b>প্যারামিটার (parameter)</b> (যেমন <span class="mono">def calc_vat(price):</span>-এ <span class="mono">price</span>)। আর ফাংশন কল করার সময় যে প্রকৃত মান পাঠানো হয় তা হলো <b>আর্গুমেন্ট (argument)</b> (যেমন <span class="mono">calc_vat(200)</span>-এ <span class="mono">200</span>)।</div>
+
+<h3><span class="mono">return</span> বনাম <span class="mono">print</span> — সবচেয়ে বড় বিভ্রান্তি</h3>
+<ul>
+  <li><b><span class="mono">print()</span>:</b> মানটি শুধু পর্দায় দেখিয়ে দেয়, প্রোগ্রামের হাতে কোনো ফলাফল তুলে দেয় না। কোনো ফাংশনে <span class="mono">return</span> না থাকলে পাইথন স্বয়ংক্রিয়ভাবে <b><span class="mono">None</span></b> ফেরত দেয়!</li>
+  <li><b><span class="mono">return</span>:</b> ফাংশনের কাজ শেষ করে হিসাব করা মানটি কলকারীকে ফেরত দেয়, যাতে সেটি চলকে রাখা যায় বা পরের হিসাবে ব্যবহার করা যায়।</li>
+</ul>
+<pre class="code">def calc_vat(price):
+    return round(price + price * 0.15, 2)
+
+def show_vat(price):
+    print(round(price + price * 0.15, 2))
+
+a = calc_vat(200)   # a = 230.0 (পরে যোগ-বিয়োগ করা যাবে)
+b = show_vat(200)   # পর্দায় 230.0 ছাপে, কিন্তু b = None!</pre>
+
+<h3>ফাংশন কন্ট্রাক্ট, লোকাল-গ্লোবাল স্কোপ ও সমস্যা বিভাজন</h3>
+<ul>
+  <li><b>ফাংশন কন্ট্রাক্ট (Function contract):</b> প্রতিটি ভালো ফাংশনের তিনটি পরিষ্কার প্রতিশ্রুতি থাকে—কী <b>ইনপুট</b> নেবে, কী <b>আউটপুট</b> ফেরত দেবে, এবং বিশেষ বা সীমান্ত শর্তে (<b>precondition</b>, যেমন খালি লিস্ট <span class="mono">[]</span>) কী আচরণ করবে।</li>
+  <li><b>লোকাল ও গ্লোবাল স্কোপ (Local &amp; global scope):</b> ফাংশনের ভেতরে তৈরি চলককে বলে <b>লোকাল চলক (local variable)</b>—এটি কেবল ফাংশন চলাকালীন বেঁচে থাকে, ফাংশন শেষ হলেই মুছে যায় এবং বাইরে থেকে ব্যবহার করলে <span class="badge-err">NameError</span> হয়। ফাংশনের বাইরে তৈরি চলক হলো <b>গ্লোবাল চলক (global variable)</b>। ভেতরে একই নামে নতুন লোকাল চলক বানালেও গ্লোবাল চলক অক্ষত থাকে!</li>
+  <li><b>সমস্যা বিভাজন (Decomposition):</b> বড় একটি সমস্যাকে ছোট ছোট পরিষ্কার ফাংশনে ভাগ করলে কোড পড়া, পরীক্ষা করা ও ভুল খোঁজা অনেক সহজ হয়—যেমন একটি ফাংশন <span class="mono">is_pass(m)</span> যাচাই করবে পাস কি না, আরেকটি <span class="mono">pass_summary(marks)</span> সেটি ব্যবহার করে মোট পাস ও গড় বের করবে।</li>
+</ul>
+
+<div class="lab" id="fnLab">
+  <div class="lab-head"><b>ফাংশন মেশিন ও স্কোপ ল্যাব</b><span class="tag">আর্গুমেন্ট ঢোকে, লোকাল ফ্রেম তৈরি হয়, রিটার্নের পর মুছে যায়</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="fnSvg" viewBox="0 0 460 245" role="img" aria-label="গ্লোবাল ফ্রেম, লোকাল ফ্রেম, পর্দার আউটপুট এবং রিটার্ন মানের চিত্র"></svg></div>
+    <div class="controls">
+      <div class="ctl-row">
+        <label for="fnPre">ফাংশন বেছে নাও:</label>
+        <select id="fnPre" class="sel">
+          <option value="calc_vat">calc_vat(price) — return ব্যবহার করে</option>
+          <option value="show_vat">show_vat(price) — শুধু print (None ফেরে)</option>
+          <option value="scope_demo">scope_demo(x) — লোকাল বনাম গ্লোবাল</option>
+          <option value="safe_avg">safe_avg(nums) — খালি লিস্ট গার্ড</option>
+        </select>
+      </div>
+      <div class="ctl" id="fnNumWrap">
+        <label for="fnArg">আর্গুমেন্টের মান <output id="fnArgo"></output></label>
+        <input type="range" id="fnArg" min="0" max="200" step="10" value="100">
+      </div>
+      <div class="ctl-row" id="fnListWrap" hidden>
+        <label for="fnListSel">লিস্ট আর্গুমেন্ট বেছে নাও:</label>
+        <select id="fnListSel" class="sel">
+          <option value="0">[80, 90, 70]</option>
+          <option value="1">[64, 76]</option>
+          <option value="2">[50]</option>
+          <option value="3">[] (খালি লিস্ট)</option>
+        </select>
+      </div>
+      <div class="btns">
+        <button class="b on" type="button" id="fnStep">পরের ধাপ →</button>
+        <button class="b" type="button" id="fnRunAll">সব ধাপ দেখাও</button>
+        <button class="b" type="button" id="fnReset">রিসেট</button>
+      </div>
+      <pre class="code" id="fnCode"></pre>
+      <p class="verdict ok" id="fnMsg" aria-live="polite"></p>
+      <dl class="readout" id="fnOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ফাংশন কলের ধাপ</h6>
+    <ol id="fnWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৮:</b> <span class="mono">a = calc_vat(200)</span> এবং <span class="mono">b = show_vat(200)</span> চালালে <span class="mono">a</span>, <span class="mono">b</span> ও <span class="mono">a + 50</span>-এর মান কী হবে? <span class="mono">b + 50</span> চালালে কী ঘটবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">calc_vat(price)</span> ১৫% ভ্যাট যোগ করে <span class="mono">return</span> করে; <span class="mono">show_vat(price)</span> শুধু <span class="mono">print</span> করে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">200 + 200 * 0.15 = 200 + 30.0 = 230.0</span>।</li>
+  <li><span class="mono">calc_vat(200)</span> রিটার্ন করে <span class="mono">230.0</span>, তাই <span class="mono">a = 230.0</span> এবং <span class="mono">a + 50 = 280.0</span>।</li>
+  <li><span class="mono">show_vat(200)</span> পর্দায় <span class="mono">230.0</span> ছাপে কিন্তু কোনো <span class="mono">return</span> না থাকায় <span class="mono">b = None</span> হয়।</li>
+  <li><span class="mono">b + 50</span> অর্থ <span class="mono">None + 50</span>, যা পাইথনে <span class="mono">TypeError</span> দেয়!</li>
+</ol></div>
+<span class="ans">a = 230.0, b = None, a + 50 = 280.0; এবং b + 50 দিলে TypeError</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৯:</b> গ্লোবাল <span class="mono">bonus = 100</span> রেখে <span class="mono">scope_demo(20)</span> চালালে <span class="mono">ans</span> ও গ্লোবাল <span class="mono">bonus</span> কত হবে? আর <span class="mono">is_pass(m)</span> ব্যবহার করে <span class="mono">[35, 72, 28, 84, 56, 40]</span>-এর পাস সংখ্যা ও গড় বের করো।</span></summary><div class="sol">
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">scope_demo(20)</span>-এর ভেতরে লোকাল <span class="mono">bonus = 20 * 2 = 40</span> তৈরি হয়, তারপর <span class="mono">res = 40 + 5 = 45</span> রিটার্ন হয়।</li>
+  <li>ফাংশন শেষ হলেই লোকাল <span class="mono">bonus</span> মুছে যায়, তাই গ্লোবাল <span class="mono">bonus</span> অপরিবর্তিত থাকে (<span class="mono">100</span>)।</li>
+  <li><span class="mono">is_pass(m)</span> শর্ত <span class="mono">m &gt;= 40</span> দিয়ে পাস করা নম্বরগুলো হলো <span class="mono">[72, 84, 56, 40]</span> (মোট ৪ জন)।</li>
+  <li>তাদের যোগফল \(= 72 + 84 + 56 + 40 = 252\), গড় \(= \dfrac{252}{4} = 63.0\)।</li>
+</ol></div>
+<span class="ans">ans = 45, গ্লোবাল bonus = 100; পাস ৪ জন, গড় 63.0</span></div></details>
+</section>
+
+<!-- Section 5.7 -->
+<section class="chap" id="files" data-title="ফাইল ও ডেটা পাইপলাইন" data-n="৫.৭">
+<div class="sec-head"><span class="num">৫.৭</span><h2>ফাইল, মোড ও ডেটা প্রসেসিং পাইপলাইন<span class="en">Files, modes, CSV and data pipeline</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রোগ্রাম চলাকালীন সব চলক থাকে কম্পিউটারের অস্থায়ী মেমোরি RAM-এ—প্রোগ্রাম বন্ধ হলেই সব হারিয়ে যায়। পরীক্ষার নম্বর, প্রতিদিনের খরচ বা নোট স্থায়ীভাবে স্টোরেজে জমা রাখতে <b>ফাইল (file)</b> ব্যবহার করা হয়। আমরা মূলত দুই ধরনের ফাইল নিয়ে কাজ করি: সাধারণ <b>টেক্সট ফাইল (<span class="mono">.txt</span>)</b> এবং কমা-বিভক্ত টেবিল <b>CSV ফাইল (<span class="mono">.csv</span> — Comma Separated Values)</b>।</p>
+<div class="def"><b>নিরাপদ ফাইল খোলা (<span class="mono">with open(...) as f:</span>):</b> পাইথনে <span class="mono">open(filename, mode, encoding=&quot;utf-8&quot;)</span> দিয়ে ফাইল খোলা হয়। <span class="mono">with</span> কনটেক্সট ম্যানেজার ব্যবহার করলে ব্লক শেষ হওয়া মাত্রই ফাইলটি স্বয়ংক্রিয়ভাবে <span class="mono">close()</span> হয়ে যায়—বাংলা লেখা সংরক্ষণে <span class="mono">encoding=&quot;utf-8&quot;</span> দেওয়া ভালো অভ্যাস।</div>
+<div class="tw"><table class="t">
+<tr><th>মোড</th><th>নাম</th><th>আচরণ</th></tr>
+<tr><td><span class="mono">&quot;w&quot;</span></td><td>রাইট মোড (Write)</td><td>নতুন ফাইল তৈরি করে। ফাইল আগে থেকেই থাকলে <b>আগের সব লেখা মুছে ফেলে</b> নতুন করে লেখে!</td></tr>
+<tr><td><span class="mono">&quot;a&quot;</span></td><td>অ্যাপেন্ড মোড (Append)</td><td>আগের লেখা অক্ষত রেখে ফাইলের <b>শেষে নতুন লেখা যোগ করে</b>। ফাইল না থাকলে নতুন বানায়।</td></tr>
+<tr><td><span class="mono">&quot;r&quot;</span></td><td>রিড মোড (Read)</td><td>শুধু পড়ার জন্য ফাইল খোলে। ফাইল না থাকলে <span class="badge-err">FileNotFoundError</span> দেয়।</td></tr>
+</table></div>
+<p>ছোট ফাইল একসাথে পড়তে <span class="mono">f.read()</span> চলে, তবে বড় ফাইলের জন্য <span class="mono">for line in f:</span> দিয়ে <b>এক লাইন করে পড়া</b> মেমোরি সাশ্রয়ী। প্রতিটি লাইনের শেষে থাকা <span class="mono">\n</span> সরাতে <span class="mono">line.strip()</span> ব্যবহার হয়।</p>
+
+<div class="lab" id="fileLab">
+  <div class="lab-head"><b>ফাইল মোড সিমুলেটর (&quot;w&quot;, &quot;a&quot;, &quot;r&quot;)</b><span class="tag">একই ফাইলে &quot;w&quot; বনাম &quot;a&quot; চালিয়ে পার্থক্য দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="flSvg" viewBox="0 0 460 228" role="img" aria-label="পাইথন প্রোগ্রাম থেকে কাল্পনিক diary.txt ফাইলে লেখা ও পড়ার অবস্থা"></svg></div>
+    <div class="controls">
+      <div class="ctl-row">
+        <span class="lbl-s">মোড বেছে নাও:</span>
+        <div class="btns" id="flModes">
+          <button class="b on" type="button" data-m="w">&quot;w&quot; (নতুন/মুছে লেখো)</button>
+          <button class="b" type="button" data-m="a">&quot;a&quot; (শেষে যোগ)</button>
+          <button class="b" type="button" data-m="r">&quot;r&quot; (লাইন ধরে পড়ো)</button>
+        </div>
+      </div>
+      <div class="ctl-row" id="flBatchWrap">
+        <label for="flBatch">যে ২টি লাইন লিখবে:</label>
+        <select id="flBatch" class="sel">
+          <option value="b1">Day 1: List / Day 2: Dict</option>
+          <option value="b2">Day 3: File / Day 4: CSV</option>
+        </select>
+      </div>
+      <div class="btns">
+        <button class="b on" type="button" id="flRun">▶ কোড চালাও</button>
+        <button class="b" type="button" id="flDel">ফাইল মুছে ফেলো</button>
+        <button class="b" type="button" id="flReset">রিসেট</button>
+      </div>
+      <pre class="code" id="flCode"></pre>
+      <p class="verdict ok" id="flMsg" aria-live="polite"></p>
+      <dl class="readout" id="flOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ফাইল অপারেশনের বিবরণ</h6>
+    <ol id="flWork"></ol>
+  </div>
+</div>
+
+<h3>ডেটা প্রসেসিং পাইপলাইন (Read → Clean → Process → Output) ও CSV</h3>
+<p>বাস্তব ফাইলে বাড়তি স্পেস, খালি লাইন বা কমা-বিভক্ত লেখা থাকে। তাই ফাইল থেকে তথ্য বিশ্লেষণে চার ধাপের <b>ডেটা প্রসেসিং পাইপলাইন</b> অনুসরণ করা হয়:</p>
+<ol class="method">
+  <li><span><b>পড়া (Read):</b> <span class="mono">with open(...) as f:</span> দিয়ে ফাইল থেকে এক লাইন করে কাঁচা ডেটা নেওয়া।</span></li>
+  <li><span><b>পরিষ্কার করা (Clean):</b> <span class="mono">line.strip()</span> দিয়ে বাড়তি স্পেস ও <span class="mono">\n</span> সরানো, খালি লাইন বাদ দেওয়া (<span class="mono">if not clean: continue</span>), এবং কমা দিয়ে ভাগ (<span class="mono">.split(&quot;,&quot;)</span>) করা।</span></li>
+  <li><span><b>প্রক্রিয়া করা (Process):</b> টেক্সটকে <span class="mono">int()</span>/<span class="mono">float()</span>-এ নিয়ে যোগফল, গড় বা ফ্রিকোয়েন্সি হিসাব করা।</span></li>
+  <li><span><b>আউটপুট (Output):</b> চূড়ান্ত ফলাফল পর্দায় দেখানো বা নতুন ফাইলে সংরক্ষণ করা।</span></li>
+</ol>
+<p>টেবিল-ধাঁচের CSV ফাইল পড়তে পাইথনের বিল্ট-ইন <span class="mono">csv</span> মডিউলের <span class="mono">csv.DictReader(f)</span> ব্যবহার করলে প্রথম সারিটি (হেডার) কী হয়ে প্রতিটি সারি ডিকশনারি আকারে আসে:</p>
+<pre class="code"># results.csv:
+# Name,Roll,Score
+# Tania,201,84
+# Farid,202,76
+# Nusrat,203,92
+
+import csv
+
+total, count = 0, 0
+with open(&quot;results.csv&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        total += int(row[&quot;Score&quot;])
+        count += 1
+
+if count &gt; 0:
+    print(&quot;গড় নম্বর:&quot;, total / count)   # গড় নম্বর: 84.0
+else:
+    print(&quot;ফাইলে কোনো রেকর্ড নেই&quot;)</pre>
+<p>লক্ষ্য করো, CSV-র প্রতিটি ঘর স্ট্রিং হিসেবে আসে, তাই যোগ করার আগে <span class="mono">int(row[&quot;Score&quot;])</span> দিয়ে সংখ্যায় রূপান্তর করতে হয়েছে। আর <span class="mono">count &gt; 0</span> যাচাই থাকায় খালি ফাইলেও <span class="mono">ZeroDivisionError</span> হয় না।</p>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১০:</b> <span class="mono">diary.txt</span> ফাইলে প্রথমে <span class="mono">&quot;w&quot;</span> মোডে ২ লাইন (<span class="mono">Day 1: List</span>, <span class="mono">Day 2: Dict</span>), এরপর <span class="mono">&quot;a&quot;</span> মোডে ১ লাইন (<span class="mono">Day 3: File</span>), এবং শেষে আবার <span class="mono">&quot;w&quot;</span> মোডে ১ লাইন (<span class="mono">Day 4: CSV</span>) লিখলে প্রতি ধাপের পর ফাইলে কী কী লাইন থাকবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div><span class="mono">&quot;w&quot;</span> আগের সব লেখা মুছে নতুন শুরু করে; <span class="mono">&quot;a&quot;</span> আগের লেখার শেষে নতুন লাইন জোড়ে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>প্রথম <span class="mono">&quot;w&quot;</span> শেষে ২ লাইন: <span class="mono">['Day 1: List', 'Day 2: Dict']</span>।</li>
+  <li>এরপর <span class="mono">&quot;a&quot;</span> শেষে আগের ২ লাইনের সাথে ১ লাইন যোগ হয়ে ৩ লাইন: <span class="mono">['Day 1: List', 'Day 2: Dict', 'Day 3: File']</span>।</li>
+  <li>শেষে আবার <span class="mono">&quot;w&quot;</span> চালালে আগের ৩ লাইনই মুছে গিয়ে থাকে মাত্র ১ লাইন: <span class="mono">['Day 4: CSV']</span>।</li>
+</ol></div>
+<span class="ans">ধাপ ১: ২ লাইন → ধাপ ২: ৩ লাইন → ধাপ ৩: শুধু ['Day 4: CSV'] (১ লাইন)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১১:</b> <span class="mono">stationery.txt</span> ফাইলে লাইনগুলো হলো <span class="mono">&quot;Khata, 45\n&quot;</span>, <span class="mono">&quot;  \n&quot;</span>, <span class="mono">&quot;Marker, 30\n&quot;</span>, <span class="mono">&quot;Khata, 25\n&quot;</span>, <span class="mono">&quot;Ruler, 15\n&quot;</span>। Read → Clean → Process → Output পাইপলাইন চালিয়ে প্রতিটি পণ্যের মোট বিক্রি ও সর্বমোট টাকা বের করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>খালি লাইন <span class="mono">.strip()</span> করার পর ফাঁকা স্ট্রিং হয়, তাই বাদ যাবে। বাকিগুলো কমা দিয়ে ভেঙে ডিকশনারিতে যোগ হবে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">&quot;Khata, 45&quot;</span> → <span class="mono">totals = {'Khata': 45}</span></li>
+  <li><span class="mono">&quot;  \n&quot;</span> → <span class="mono">.strip()</span> হলো <span class="mono">''</span> → বাদ।</li>
+  <li><span class="mono">&quot;Marker, 30&quot;</span> → <span class="mono">totals = {'Khata': 45, 'Marker': 30}</span></li>
+  <li><span class="mono">&quot;Khata, 25&quot;</span> → <span class="mono">45 + 25 = 70</span> → <span class="mono">totals = {'Khata': 70, 'Marker': 30}</span></li>
+  <li><span class="mono">&quot;Ruler, 15&quot;</span> → <span class="mono">totals = {'Khata': 70, 'Marker': 30, 'Ruler': 15}</span></li>
+  <li>সর্বমোট বিক্রি \(= 70 + 30 + 15 = 115\) টাকা।</li>
+</ol></div>
+<span class="ans">{'Khata': 70, 'Marker': 30, 'Ruler': 15}, সর্বমোট 115 টাকা</span></div></details>
+</section>
+
+<!-- Section 5.8 -->
+<section class="chap" id="pitfalls" data-title="সাধারণ ভুল ও এরর" data-n="৫.৮">
+<div class="sec-head"><span class="num">৫.৮</span><h2>প্রচলিত ভুল ও পাইথন এরর চেনার কৌশল<span class="en">Common edge cases and Python errors</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বোর্ড পরীক্ষার খাতায় বা ল্যাবে কোড চালানোর সময় সবচেয়ে বেশি নম্বর কাটা যায় নিচের সাতটি সূক্ষ্ম ভুলে। প্রতিটি এররের নাম আর নিরাপদ সমাধান একনজরে দেখে নাও:</p>
+<div class="tw"><table class="t">
+<tr><th>ভুল কোড / পরিস্থিতি</th><th>পাইথনের প্রতিক্রিয়া</th><th>সঠিক ও নিরাপদ উপায়</th></tr>
+<tr><td><span class="mono">a = [10, 20]; a[5]</span></td><td><span class="badge-err">IndexError</span> (কিন্তু <span class="mono">a[1:5]</span> এরর নয়!)</td><td>ইনডেক্স যেন <span class="mono">-len(a)</span> থেকে <span class="mono">len(a)-1</span>-এর ভেতর থাকে।</td></tr>
+<tr><td><span class="mono">d = {&quot;a&quot;: 1}; d[&quot;b&quot;]</span></td><td><span class="badge-err">KeyError</span></td><td><span class="mono">d.get(&quot;b&quot;, 0)</span> ব্যবহার করো।</td></tr>
+<tr><td><span class="mono">[1, 2].remove(9)</span></td><td><span class="badge-err">ValueError</span></td><td>আগে <span class="mono">if 9 in a:</span> দিয়ে যাচাই করো।</td></tr>
+<tr><td><span class="mono">[].pop()</span></td><td><span class="badge-err">IndexError</span></td><td>আগে <span class="mono">if len(a) &gt; 0:</span> যাচাই করো।</td></tr>
+<tr><td><span class="mono">s = {}; s.add(5)</span></td><td><span class="badge-err">AttributeError</span> (<span class="mono">{}</span> হলো <span class="mono">dict</span>!)</td><td>খালি সেটের জন্য <span class="mono">s = set()</span> লেখো।</td></tr>
+<tr><td><span class="mono">sum([]) / len([])</span></td><td><span class="badge-err">ZeroDivisionError</span></td><td><span class="mono">if len(nums) == 0:</span> গার্ড বসাও।</td></tr>
+<tr><td><span class="mono">t = (1, 2); t[0] = 9</span> বা ফাংশনে <span class="mono">return</span> ছাড়া যোগ</td><td><span class="badge-err">TypeError</span></td><td>বদলাতে চাইলে <span class="mono">list</span> নাও; মান ফেরত নিতে <span class="mono">return</span> লেখো।</td></tr>
+</table></div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১২:</b> নিচের কোডটিতে ৩টি ভুল আছে—ভুলগুলো চিহ্নিত করে এররের নাম বলো এবং সঠিক কোড লেখো:<br><span class="mono">s = {}; s.add(&quot;ICT&quot;)</span> | <span class="mono">d = {&quot;ICT&quot;: 88}; print(d[&quot;Math&quot;])</span> | <span class="mono">nums = []; print(sum(nums)/len(nums))</span></span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>প্রতিটি অংশেই একটি করে প্রচলিত এজ-কেস লুকিয়ে আছে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b>ভুল ১:</b> <span class="mono">{}</span> একটি খালি ডিকশনারি, সেট নয়; তাই <span class="mono">s.add(&quot;ICT&quot;)</span> দেবে <span class="mono">AttributeError</span>। সমাধান: <span class="mono">s = set(); s.add(&quot;ICT&quot;)</span>।</li>
+  <li><b>ভুল ২:</b> <span class="mono">&quot;Math&quot;</span> কী নেই, তাই <span class="mono">d[&quot;Math&quot;]</span> দেবে <span class="mono">KeyError</span>। সমাধান: <span class="mono">print(d.get(&quot;Math&quot;, 0))</span> → আউটপুট <span class="mono">0</span>।</li>
+  <li><b>ভুল ৩:</b> <span class="mono">nums</span> খালি বলে <span class="mono">len(nums) == 0</span>, ফলে <span class="mono">ZeroDivisionError</span> হবে। সমাধান: <span class="mono">if len(nums) &gt; 0: ... else: print(&quot;কোনো ডেটা নেই&quot;)</span>।</li>
+</ol></div>
+<span class="ans">১. set() না লেখা (AttributeError), ২. KeyError → .get(), ৩. ZeroDivisionError → len গার্ড</span></div></details>
+</section>
+
+<!-- Formula / Rule sheet -->
+<section class="chap" id="formulas" data-title="নিয়ম ও ফাংশন তালিকা" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় নিয়ম ও সিনট্যাক্স তালিকা<span class="en">Quick reference sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="লিস্ট, স্লাইস, টাপল, ডিকশনারি, সেট, ফাংশন বা ফাইল খুঁজো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">দ্বিমুখী ইনডেক্সিং</div><div class="eq">neg = pos - len(seq)</div><div class="fw">প্রথম উপাদান <span class="mono">[0]</span> বা <span class="mono">[-n]</span>; শেষ উপাদান <span class="mono">[n-1]</span> বা <span class="mono">[-1]</span>।</div></div>
+<div class="fitem"><div class="fn">স্লাইসিং</div><div class="eq">seq[start:stop:step]</div><div class="fw"><span class="mono">stop</span> বাদ পড়ে; <span class="mono">[::-1]</span> উল্টায়; <span class="mono">step=0</span> হলে <span class="mono">ValueError</span>; সীমার বাইরে এরর নয়।</div></div>
+<div class="fitem"><div class="fn">লিস্ট মেথড</div><div class="eq">append(x), insert(i, x), remove(x), pop(i)</div><div class="fw">লিস্ট পরিবর্তনযোগ্য; না থাকা মান <span class="mono">remove</span> → <span class="mono">ValueError</span>; খালি লিস্টে <span class="mono">pop</span> → <span class="mono">IndexError</span>।</div></div>
+<div class="fitem"><div class="fn">টাপল (এক উপাদানসহ)</div><div class="eq">t = (10, 20) | single = (42,)</div><div class="fw">অপরিবর্তনযোগ্য (immutable); এক উপাদানের টাপলে কমা বাধ্যতামূলক।</div></div>
+<div class="fitem"><div class="fn">স্ট্রিং মেথড</div><div class="eq">strip(), lower(), upper(), title(), replace(), find(), count(), split()</div><div class="fw">মূল স্ট্রিং বদলায় না, নতুন স্ট্রিং (বা <span class="mono">split</span>-এ লিস্ট) ফেরত দেয়। <span class="mono">find</span> না পেলে <span class="mono">-1</span>।</div></div>
+<div class="fitem"><div class="fn">প্যালিনড্রোম যাচাই</div><div class="eq">clean = s.replace(&quot; &quot;, &quot;&quot;).lower(); clean == clean[::-1]</div><div class="fw">স্পেস ও কেস সরিয়ে উল্টো স্ট্রিংয়ের সাথে সমতা যাচাই।</div></div>
+<div class="fitem"><div class="fn">ডিকশনারি নিরাপদ পাঠ ও লুপ</div><div class="eq">d.get(k, 0) | for k, v in d.items():</div><div class="fw"><span class="mono">d[k]</span> না থাকলে <span class="mono">KeyError</span> দেয়; <span class="mono">.get()</span> ডিফল্ট মান দেয়।</div></div>
+<div class="fitem"><div class="fn">ফ্রিকোয়েন্সি কাউন্ট</div><div class="eq">counts[x] = counts.get(x, 0) + 1</div><div class="fw">প্রতিটি আইটেম কতবার এসেছে তা এক লাইনে গোনার পদ্ধতি।</div></div>
+<div class="fitem"><div class="fn">সেট ও খালি সেট</div><div class="eq">empty_set = set() | A | B, A &amp; B, A - B</div><div class="fw"><span class="mono">{}</span> হলো খালি <span class="mono">dict</span>, খালি সেট নয়। সেটে ডুপ্লিকেট থাকে না।</div></div>
+<div class="fitem"><div class="fn">ফাংশন ও রিটার্ন</div><div class="eq">def fn(param): return result</div><div class="fw"><span class="mono">return</span> না থাকলে ফাংশন <span class="mono">None</span> ফেরত দেয়। লোকাল চলক ফাংশন শেষে মুছে যায়।</div></div>
+<div class="fitem"><div class="fn">খালি লিস্টের গড় গার্ড</div><div class="eq">avg = sum(a) / len(a) if len(a) &gt; 0 else None</div><div class="fw"><span class="mono">len(a) == 0</span> হলে <span class="mono">ZeroDivisionError</span> এড়াতে শর্ত দেওয়া।</div></div>
+<div class="fitem"><div class="fn">ফাইল খোলা ও মোড</div><div class="eq">with open(&quot;f.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:</div><div class="fw"><span class="mono">&quot;w&quot;</span> মুছে নতুন লেখে, <span class="mono">&quot;a&quot;</span> শেষে যোগ করে, <span class="mono">&quot;r&quot;</span> পড়ে; <span class="mono">with</span> নিজেই ফাইল বন্ধ করে।</div></div>
+<div class="fitem"><div class="fn">ডেটা পাইপলাইন ও CSV</div><div class="eq">Read -&gt; Clean (strip/split) -&gt; Process -&gt; Output | csv.DictReader(f)</div><div class="fw">প্রতিটি সারি হেডার অনুযায়ী ডিকশনারি হয়; সংখ্যা হিসেবে ব্যবহারে <span class="mono">int()</span>/<span class="mono">float()</span> লাগে।</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো নিয়ম মেলেনি।</p>
+</section>
+
+<!-- Creative Questions -->
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্ন ও সমাধান<span class="en">Creative questions with full solutions</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রতিটি উদ্দীপক মনোযোগ দিয়ে পড়ো, আগে নিজে খাতায় ক, খ, গ, ঘ-এর উত্তর ও পাইথন কোড লেখো, তারপর সমাধান খুলে মিলিয়ে নাও।</p>
+
+<div class="cq-box">
+  <p class="stem"><b>সৃজনশীল প্রশ্ন ১:</b> একজন কলেজ শিক্ষক ছয়জন শিক্ষার্থীর আইসিটি ক্লাস টেস্টের নম্বর একটি পাইথন লিস্টে সংরক্ষণ করেছেন: <span class="mono">marks = [68, 84, 52, 91, 75, 80]</span>। তিনি গড় নম্বর, ৮০ বা তার বেশি নম্বর পাওয়া শিক্ষার্থীর সংখ্যা এবং দ্বিতীয় থেকে চতুর্থ শিক্ষার্থীর নম্বরের অংশ আলাদা করতে চান।</p>
+  <ol class="parts">
+    <li><b>ক)</b> ডেটা স্ট্রাকচার কী? (১)</li>
+    <li><b>খ)</b> লিস্ট ও টাপলের মধ্যে দুটি মূল পার্থক্য লেখো। (২)</li>
+    <li><b>গ)</b> উদ্দীপকের লিস্ট থেকে <span class="mono">marks[1:4]</span>, <span class="mono">marks[::-1]</span> এবং <span class="mono">marks[-2]</span>-এর ফলাফল ব্যাখ্যাসহ নির্ণয় করো। (৩)</li>
+    <li><b>ঘ)</b> খালি লিস্টের গার্ডসহ গড় নম্বর ও ৮০ বা তার বেশি পাওয়া শিক্ষার্থীর সংখ্যা নির্ণয়ের সম্পূর্ণ পাইথন প্রোগ্রাম লেখো এবং উদ্দীপকের ডেটায় ফলাফল দেখাও। (৪)</li>
+  </ol>
+  <details class="ex"><summary><span class="q">সম্পূর্ণ উত্তর দেখো (ক, খ, গ, ঘ)</span></summary><div class="sol">
+    <div class="row"><b>ক)</b><div>কম্পিউটারের মেমোরিতে একাধিক ডেটা সুশৃঙ্খলভাবে সাজিয়ে রাখা ও দ্রুত প্রক্রিয়া করার কাঠামোকেই ডেটা স্ট্রাকচার বলে।</div></div>
+    <div class="row"><b>খ)</b><div>(১) লিস্ট তৃতীয় বন্ধনী <span class="mono">[ ]</span>-এ লেখা হয় এবং এটি পরিবর্তনযোগ্য (mutable); টাপল প্রথম বন্ধনী <span class="mono">( )</span>-এ লেখা হয় এবং এটি অপরিবর্তনযোগ্য (immutable)। (২) লিস্টে <span class="mono">append, insert, remove, pop</span> মেথড চলে, কিন্তু টাপলে উপাদান বদলানোর কোনো মেথড নেই।</div></div>
+    <div class="row"><b>গ)</b><div><span class="mono">marks = [68, 84, 52, 91, 75, 80]</span> (দৈর্ঘ্য <span class="mono">6</span>):<br>• <span class="mono">marks[1:4]</span> ইনডেক্স <span class="mono">1, 2, 3</span> নেয় (<span class="mono">4</span> বাদ পড়ে) → <span class="mono">[84, 52, 91]</span>।<br>• <span class="mono">marks[::-1]</span> ধাপ <span class="mono">-1</span> হওয়ায় শেষ থেকে শুরু পর্যন্ত উল্টে যায় → <span class="mono">[80, 75, 91, 52, 84, 68]</span>।<br>• <span class="mono">marks[-2]</span> পজিটিভ ইনডেক্স <span class="mono">6 - 2 = 4</span>-কে বোঝায় → <span class="mono">75</span>।</div></div>
+    <div class="row"><b>ঘ)</b><div>
+<pre class="code">marks = [68, 84, 52, 91, 75, 80]
+
+if len(marks) == 0:
+    print(&quot;তালিকাটি খালি&quot;)
+else:
+    total = 0
+    high_count = 0
+    for m in marks:
+        total += m
+        if m &gt;= 80:
+            high_count += 1
+    avg = total / len(marks)
+    print(&quot;মোট:&quot;, total)
+    print(&quot;গড়:&quot;, avg)
+    print(&quot;৮০ বা তার বেশি:&quot;, high_count)</pre>
+      মোট \(= 68 + 84 + 52 + 91 + 75 + 80 = 450\), গড় \(= \dfrac{450}{6} = 75.0\), এবং ৮০ বা তার বেশি নম্বর (<span class="mono">84, 91, 80</span>) পেয়েছে মোট <span class="mono">3</span> জন।
+    </div></div>
+  </div></details>
+</div>
+
+<div class="cq-box">
+  <p class="stem"><b>সৃজনশীল প্রশ্ন ২:</b> কলেজের প্রযুক্তি উৎসবে অংশগ্রহণের জন্য সংগৃহীত নামের তালিকায় পুনরাবৃত্তি রয়েছে: <span class="mono">raw_reg = [&quot;Anika&quot;, &quot;Sajid&quot;, &quot;Mitu&quot;, &quot;Sajid&quot;, &quot;Rohan&quot;, &quot;Anika&quot;, &quot;Tarek&quot;]</span>। পরে তাদের মধ্য থেকে দুটি দল গঠন করা হলো: <span class="mono">robotics = {&quot;Anika&quot;, &quot;Sajid&quot;, &quot;Rohan&quot;}</span> এবং <span class="mono">coding = {&quot;Sajid&quot;, &quot;Rohan&quot;, &quot;Mitu&quot;, &quot;Tarek&quot;}</span>।</p>
+  <ol class="parts">
+    <li><b>ক)</b> পাইথনে সেট (set) কী? (১)</li>
+    <li><b>খ)</b> পাইথনে <span class="mono">{}</span> ও <span class="mono">set()</span>-এর মধ্যে পার্থক্য ব্যাখ্যা করো। (২)</li>
+    <li><b>গ)</b> <span class="mono">raw_reg</span> তালিকা থেকে পুনরাবৃত্তি বাদ দিয়ে অনন্য শিক্ষার্থীর তালিকা তৈরির অ্যালগরিদম ও পাইথন কোড লেখো। (৩)</li>
+    <li><b>ঘ)</b> <span class="mono">robotics</span> ও <span class="mono">coding</span> সেটের ওপর <span class="mono">&amp;</span>, <span class="mono">-</span> ও <span class="mono">|</span> অপারেশন প্রয়োগ করে উভয় দলের সদস্য, শুধু রোবোটিক্সের সদস্য এবং মোট অনন্য অংশগ্রহণকারী বের করার প্রোগ্রাম ও ফলাফল বিশ্লেষণ করো। (৪)</li>
+  </ol>
+  <details class="ex"><summary><span class="q">সম্পূর্ণ উত্তর দেখো (ক, খ, গ, ঘ)</span></summary><div class="sol">
+    <div class="row"><b>ক)</b><div>পাইথনে সেট হলো অনন্য (unique) উপাদানের একটি অক্রম (unordered) সংগ্রহ, যেখানে কোনো মান একাধিকবার থাকতে পারে না।</div></div>
+    <div class="row"><b>খ)</b><div><span class="mono">{}</span> একটি খালি ডিকশনারি (<span class="mono">dict</span>) তৈরি করে, সেট নয়। খালি সেট তৈরি করতে হলে অবশ্যই <span class="mono">set()</span> লিখতে হয়। <span class="mono">{}</span>-এ <span class="mono">.add()</span> চালালে <span class="mono">AttributeError</span> হয়, কিন্তু <span class="mono">set()</span>-এ সঠিকভাবে উপাদান যোগ হয়।</div></div>
+    <div class="row"><b>গ)</b><div><b>অ্যালগরিদম:</b> ধাপ ১: <span class="mono">raw_reg</span> লিস্ট ইনপুট নাও। ধাপ ২: <span class="mono">set(raw_reg)</span> ব্যবহার করে ডুপ্লিকেট বাদ দাও। ধাপ ৩: অনন্য সদস্য ও মোট সংখ্যা প্রদর্শন করো।
+<pre class="code">raw_reg = [&quot;Anika&quot;, &quot;Sajid&quot;, &quot;Mitu&quot;, &quot;Sajid&quot;, &quot;Rohan&quot;, &quot;Anika&quot;, &quot;Tarek&quot;]
+unique_reg = set(raw_reg)
+print(&quot;অনন্য সদস্য সংখ্যা:&quot;, len(unique_reg))   # 5
+print(&quot;সাজানো তালিকা:&quot;, sorted(unique_reg))</pre>
+      মোট ৭টি নাম থেকে ২টি পুনরাবৃত্তি বাদ গিয়ে অনন্য শিক্ষার্থী পাওয়া যায় <span class="mono">5</span> জন (<span class="mono">['Anika', 'Mitu', 'Rohan', 'Sajid', 'Tarek']</span>)।
+    </div></div>
+    <div class="row"><b>ঘ)</b><div>
+<pre class="code">robotics = {&quot;Anika&quot;, &quot;Sajid&quot;, &quot;Rohan&quot;}
+coding = {&quot;Sajid&quot;, &quot;Rohan&quot;, &quot;Mitu&quot;, &quot;Tarek&quot;}
+
+both = robotics &amp; coding          # {'Sajid', 'Rohan'}
+only_robotics = robotics - coding # {'Anika'}
+all_members = robotics | coding   # মোট ৫ জন
+
+print(&quot;উভয় দলে:&quot;, sorted(both))
+print(&quot;শুধু রোবোটিক্স:&quot;, sorted(only_robotics))
+print(&quot;মোট অনন্য সদস্য:&quot;, len(all_members))</pre>
+      ছেদ (<span class="mono">&amp;</span>) দেয় উভয় দলের কমন ২ জন (<span class="mono">Rohan, Sajid</span>), পার্থক্য (<span class="mono">-</span>) দেয় শুধু রোবোটিক্সে থাকা ১ জন (<span class="mono">Anika</span>), এবং সংযোগ (<span class="mono">|</span>) দেয় মোট অনন্য <span class="mono">5</span> জন।
+    </div></div>
+  </div></details>
+</div>
+
+<div class="cq-box">
+  <p class="stem"><b>সৃজনশীল প্রশ্ন ৩:</b> কলেজ ক্যান্টিনের খাবারের দামের তালিকা একটি ডিকশনারিতে রাখা আছে: <span class="mono">prices = {&quot;Singara&quot;: 12, &quot;Samosa&quot;: 15, &quot;Tea&quot;: 10, &quot;Juice&quot;: 25}</span>। টিফিন বিরতিতে বিক্রির তালিকা হলো <span class="mono">sold = [&quot;Singara&quot;, &quot;Tea&quot;, &quot;Singara&quot;, &quot;Samosa&quot;, &quot;Tea&quot;, &quot;Singara&quot;]</span>। ক্যান্টিন ম্যানেজার প্রতিটি আইটেম কয়টি বিক্রি হয়েছে এবং মোট কত টাকা আয় হয়েছে তা ফাংশন ব্যবহার করে হিসাব করতে চান।</p>
+  <ol class="parts">
+    <li><b>ক)</b> ফাংশন কী? (১)</li>
+    <li><b>খ)</b> ফাংশনে <span class="mono">return</span> ও <span class="mono">print</span>-এর মধ্যে পার্থক্য উদাহরণসহ ব্যাখ্যা করো। (২)</li>
+    <li><b>গ)</b> <span class="mono">sold</span> তালিকা থেকে <span class="mono">.get()</span> ব্যবহার করে প্রতিটি খাবারের ফ্রিকোয়েন্সি ডিকশনারি তৈরির কোড ও ট্রেস দেখাও। (৩)</li>
+    <li><b>ঘ)</b> <span class="mono">total_revenue(freq_map, price_map)</span> নামে একটি ফাংশন লিখে মোট আয় নির্ণয় করো এবং না থাকা আইটেমের জন্য কেন <span class="mono">.get()</span> নিরাপদ তা বিশ্লেষণ করো। (৪)</li>
+  </ol>
+  <details class="ex"><summary><span class="q">সম্পূর্ণ উত্তর দেখো (ক, খ, গ, ঘ)</span></summary><div class="sol">
+    <div class="row"><b>ক)</b><div>নির্দিষ্ট একটি কাজ সম্পাদনের জন্য একটি নামের অধীনে সাজানো পুনর্ব্যবহারযোগ্য কোডের ব্লককে ফাংশন বলে।</div></div>
+    <div class="row"><b>খ)</b><div><span class="mono">print()</span> কেবল পর্দায় মান দেখায় এবং ফাংশনে <span class="mono">return</span> না থাকলে ফলাফল হয় <span class="mono">None</span>। অপরদিকে <span class="mono">return</span> হিসাব করা মানটি কলকারীকে ফেরত দেয়, যা পরে চলকে রাখা বা নতুন হিসাবে ব্যবহার করা যায়।</div></div>
+    <div class="row"><b>গ)</b><div>
+<pre class="code">sold = [&quot;Singara&quot;, &quot;Tea&quot;, &quot;Singara&quot;, &quot;Samosa&quot;, &quot;Tea&quot;, &quot;Singara&quot;]
+freq = {}
+for item in sold:
+    freq[item] = freq.get(item, 0) + 1
+print(freq)</pre>
+      ধাপে ধাপে মান বাড়ে: <span class="mono">Singara</span> (১→২→৩), <span class="mono">Tea</span> (১→২), <span class="mono">Samosa</span> (১)। চূড়ান্ত ডিকশনারি: <span class="mono">{'Singara': 3, 'Tea': 2, 'Samosa': 1}</span>।
+    </div></div>
+    <div class="row"><b>ঘ)</b><div>
+<pre class="code">prices = {&quot;Singara&quot;: 12, &quot;Samosa&quot;: 15, &quot;Tea&quot;: 10, &quot;Juice&quot;: 25}
+
+def total_revenue(freq_map, price_map):
+    total = 0
+    for item, qty in freq_map.items():
+        unit_price = price_map.get(item, 0)
+        total += qty * unit_price
+    return total
+
+income = total_revenue(freq, prices)
+print(&quot;মোট আয়:&quot;, income, &quot;টাকা&quot;)</pre>
+      হিসাব: \(3 \times 12 + 2 \times 10 + 1 \times 15 = 36 + 20 + 15 = 71\) টাকা। তালিকায় ভুলবশত মূল্যতালিকার বাইরের কোনো আইটেম চলে এলেও <span class="mono">price_map.get(item, 0)</span> ব্যবহার করায় <span class="mono">KeyError</span> না হয়ে প্রোগ্রাম নিরাপদে চলে।
+    </div></div>
+  </div></details>
+</div>
+
+<div class="cq-box">
+  <p class="stem"><b>সৃজনশীল প্রশ্ন ৪:</b> কলেজের পরীক্ষার ফলাফল <span class="mono">exam.csv</span> ফাইলে এভাবে সংরক্ষিত আছে:<br><span class="mono">Name,Roll,Score</span><br><span class="mono">Mahi,301,78</span><br><span class="mono">Sadia,302,94</span><br><span class="mono">Imran,303,65</span><br><span class="mono">Rupa,304,87</span></p>
+  <ol class="parts">
+    <li><b>ক)</b> CSV-এর পূর্ণরূপ কী? (১)</li>
+    <li><b>খ)</b> ফাইল খোলার ক্ষেত্রে <span class="mono">&quot;w&quot;</span> ও <span class="mono">&quot;a&quot;</span> মোডের পার্থক্য লেখো। (২)</li>
+    <li><b>গ)</b> ডেটা প্রসেসিং পাইপলাইনের চারটি ধাপ সংক্ষেপে ব্যাখ্যা করো এবং <span class="mono">with open(...)</span> ব্যবহারের সুবিধা লেখো। (৩)</li>
+    <li><b>ঘ)</b> <span class="mono">csv.DictReader</span> ব্যবহার করে <span class="mono">exam.csv</span> ফাইল থেকে গড় নম্বর এবং ৮০ বা তার বেশি পাওয়া শিক্ষার্থীদের নামের তালিকা বের করার সম্পূর্ণ পাইথন প্রোগ্রাম লেখো ও আউটপুট দেখাও। (৪)</li>
+  </ol>
+  <details class="ex"><summary><span class="q">সম্পূর্ণ উত্তর দেখো (ক, খ, গ, ঘ)</span></summary><div class="sol">
+    <div class="row"><b>ক)</b><div>CSV-এর পূর্ণরূপ হলো <b>Comma Separated Values</b>।</div></div>
+    <div class="row"><b>খ)</b><div><span class="mono">&quot;w&quot;</span> (Write) মোড ফাইল আগে থেকে থাকলে পুরোনো সব লেখা মুছে ফেলে নতুন করে লেখে। কিন্তু <span class="mono">&quot;a&quot;</span> (Append) মোড পুরোনো লেখা ঠিক রেখে ফাইলের শেষে নতুন লেখা যোগ করে।</div></div>
+    <div class="row"><b>গ)</b><div>চারটি ধাপ হলো: (১) <b>পড়া (Read)</b>—ফাইল থেকে কাঁচা লাইন সংগ্রহ; (২) <b>পরিষ্কার করা (Clean)</b>—<span class="mono">.strip()</span>, খালি লাইন বাদ ও <span class="mono">.split()</span>; (৩) <b>প্রক্রিয়া করা (Process)</b>—সংখ্যায় রূপান্তর করে যোগ/গড়/ফিল্টার; (৪) <b>আউটপুট (Output)</b>—ফল দেখানো বা সংরক্ষণ। আর <span class="mono">with open(...) as f:</span> ব্যবহার করলে ব্লক শেষ হলেই ফাইল স্বয়ংক্রিয়ভাবে <span class="mono">close()</span> হয়, ডেটা ক্ষতির ঝুঁকি থাকে না।</div></div>
+    <div class="row"><b>ঘ)</b><div>
+<pre class="code">import csv
+
+total = 0
+count = 0
+above80 = []
+
+with open(&quot;exam.csv&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        score = int(row[&quot;Score&quot;].strip())
+        total += score
+        count += 1
+        if score &gt;= 80:
+            above80.append(row[&quot;Name&quot;].strip())
+
+if count &gt; 0:
+    print(&quot;গড় নম্বর:&quot;, total / count)
+    print(&quot;৮০+ শিক্ষার্থী:&quot;, above80)
+else:
+    print(&quot;কোনো রেকর্ড নেই&quot;)</pre>
+      মোট \(= 78 + 94 + 65 + 87 = 324\), গড় \(= \dfrac{324}{4} = 81.0\), এবং ৮০ বা তার বেশি পাওয়া শিক্ষার্থীরা হলো <span class="mono">['Sadia', 'Rupa']</span>।
+    </div></div>
+  </div></details>
+</div>
+</section>
+
+<!-- MCQ Section -->
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">24 practice MCQs with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল, সঠিক উত্তরের কারণ এবং সবচেয়ে বিভ্রান্তিকর ভুল অপশনটি কেন ভুল তা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/ict/">← সব অধ্যায়: তথ্য ও যোগাযোগ প্রযুক্তি</a> · <a href="/hsc/ict/number-systems/">সংখ্যা পদ্ধতি</a> · <a href="/hsc/ict/database-management-system/">ডেটাবেজ ম্যানেজমেন্ট সিস্টেম</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/ict-py-data.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, el, arrow, text, readout, work } = Scholar;
+  const L = IctPyData;
+
+  /* ---------- Lab 1 (Hero): College Lockers ---------- */
+  const LK_PRESETS = {
+    books: { name: 'lockers', items: ['Math', 'ICT', 'Phy', 'Chem', 'Bio', 'Eng'] },
+    word: { name: 'word', items: ['B', 'A', 'N', 'G', 'L', 'A'], isStr: true, raw: 'BANGLA' },
+    cities: { name: 'cities', items: ['Dhaka', 'Sylhet', 'Khulna', 'Raj', 'Bari'] }
+  };
+  let lkKey = 'books';
+  let lkPos = 2;
+  let lkOobMode = false;
+
+  function drawLockers() {
+    const pre = LK_PRESETS[lkKey];
+    const items = pre.items;
+    const n = items.length;
+    if (lkPos >= n) lkPos = n - 1;
+    if (lkPos < 0) lkPos = 0;
+
+    const svg = $('#lkSvg');
+    svg.textContent = '';
+
+    const repr = pre.isStr ? pre.name + ' = "' + pre.raw + '"' : pre.name + ' = ' + L.pyRepr(items);
+    el('text', { x: 230, y: 19, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600, style: 'fill:var(--ink)', text: repr }, svg);
+    el('text', { x: 18, y: 39, 'font-size': 11.5, 'font-weight': 600, style: 'fill:var(--a)', text: 'পজিটিভ ইনডেক্স (সামনে) →' }, svg);
+
+    const gap = 8;
+    const totalW = 424;
+    const boxW = (totalW - gap * (n - 1)) / n;
+    const boxY = 74;
+    const boxH = 88;
+
+    items.forEach((val, i) => {
+      const x = 18 + i * (boxW + gap);
+      const cx = x + boxW / 2;
+      const neg = i - n;
+      const selected = !lkOobMode && i === lkPos;
+
+      const g = el('g', {
+        class: 'lk-btn',
+        tabindex: '0',
+        role: 'button',
+        'aria-label': 'লকার ' + i + ' (নেগেটিভ ' + neg + '): ' + val
+      }, svg);
+
+      // Positive index pill
+      el('text', {
+        x: cx, y: 65, class: 'py-svg', 'text-anchor': 'middle',
+        'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 700,
+        style: 'fill:var(' + (selected ? '--a' : '--muted') + ')',
+        text: String(i)
+      }, g);
+
+      // Locker body
+      el('rect', {
+        x, y: boxY, width: boxW, height: boxH, rx: 10, class: 'lk-box',
+        style: 'fill:var(' + (selected ? '--hl' : '--sheet') + ');stroke:var(' + (selected ? '--ink' : '--grid-strong') + ');stroke-width:' + (selected ? 2.4 : 1.5)
+      }, g);
+
+      // Locker vents
+      el('line', { x1: x + 12, y1: boxY + 12, x2: x + boxW - 12, y2: boxY + 12, style: 'stroke:var(' + (selected ? '--hl-ink' : '--muted') + ');opacity:.45', 'stroke-width': 2, 'stroke-linecap': 'round' }, g);
+      el('line', { x1: x + 12, y1: boxY + 18, x2: x + boxW - 12, y2: boxY + 18, style: 'stroke:var(' + (selected ? '--hl-ink' : '--muted') + ');opacity:.45', 'stroke-width': 2, 'stroke-linecap': 'round' }, g);
+
+      // Locker handle
+      el('circle', { cx: x + boxW - 9, cy: boxY + 74, r: 3, style: 'fill:var(' + (selected ? '--hl-ink' : '--muted') + ');opacity:.6' }, g);
+
+      // Value text
+      el('text', {
+        x: cx, y: boxY + 54, class: 'py-svg', 'text-anchor': 'middle',
+        'font-family': 'var(--mono)', 'font-size': val.length > 5 ? 11.5 : 13, 'font-weight': 700,
+        style: 'fill:var(' + (selected ? '--hl-ink' : '--ink') + ')',
+        text: val
+      }, g);
+
+      // Negative index below
+      el('text', {
+        x: cx, y: boxY + boxH + 18, class: 'py-svg', 'text-anchor': 'middle',
+        'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 700,
+        style: 'fill:var(' + (selected ? '--b' : '--muted') + ')',
+        text: String(neg)
+      }, g);
+
+      const pick = () => { lkOobMode = false; lkPos = i; drawLockers(); };
+      g.addEventListener('click', pick);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+    });
+
+    el('text', { x: 18, y: 204, 'font-size': 11.5, 'font-weight': 600, style: 'fill:var(--b)', text: '← নেগেটিভ ইনডেক্স (পেছনে)' }, svg);
+
+    if (lkOobMode) {
+      const res = L.lockerIndex(pre.isStr ? pre.raw : items, n);
+      el('rect', { x: 18, y: 216, width: 424, height: 22, rx: 6, style: 'fill:var(--bad-bg)' }, svg);
+      el('text', { x: 230, y: 231, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 700, style: 'fill:var(--bad)', text: pre.name + '[' + n + '] -> IndexError: ' + res.message }, svg);
+
+      const msg = $('#lkMsg');
+      msg.className = 'verdict no';
+      msg.textContent = 'IndexError! মোট ঘর ' + bn(n) + 'টি (0 থেকে ' + (n - 1) + ')। ইনডেক্স ' + n + ' নামে কোনো লকার নেই।';
+      readout($('#lkOut'), [
+        ['চেষ্টা করা এক্সপ্রেশন', pre.name + '[' + n + ']'],
+        ['বৈধ পজিটিভ সীমা', '0 থেকে ' + (n - 1)],
+        ['বৈধ নেগেটিভ সীমা', (-n) + ' থেকে -1'],
+        ['পাইথনের ফলাফল', 'IndexError']
+      ]);
+      work($('#lkWork'), [
+        ['মোট দৈর্ঘ্য len(' + pre.name + ') হলো ' + n + ', তাই শেষ পজিটিভ ইনডেক্স হলো ' + (n - 1) + '।', 'max_index = len(' + pre.name + ') - 1 = ' + (n - 1)],
+        ['ইনডেক্স ' + n + ' সীমার বাইরে হওয়ায় পাইথন প্রোগ্রাম থামিয়ে এরর দেয়।', pre.name + '[' + n + '] -> IndexError: ' + res.message]
+      ]);
+      return;
+    }
+
+    const info = L.lockerIndex(pre.isStr ? pre.raw : items, lkPos);
+    const posExpr = pre.name + '[' + info.pos + ']';
+    const negExpr = pre.name + '[' + info.neg + ']';
+    const valRepr = L.pyRepr(info.value);
+
+    const msg = $('#lkMsg');
+    msg.className = 'verdict ok';
+    msg.textContent = posExpr + ' এবং ' + negExpr + ' — দুটোই একই লকার (' + valRepr + ') খোলে!';
+
+    readout($('#lkOut'), [
+      ['ভেতরের মান', valRepr],
+      ['পজিটিভ ঠিকানা', posExpr],
+      ['নেগেটিভ ঠিকানা', negExpr],
+      ['সম্পর্ক (neg = pos - len)', info.pos + ' - ' + info.length + ' = ' + info.neg]
+    ]);
+    work($('#lkWork'), [
+      ['সামনে থেকে ' + bn(info.pos + 1) + ' নম্বর লকারের পজিটিভ ইনডেক্স ' + info.pos + ' (কারণ গোনা শুরু 0 থেকে)।', posExpr + ' == ' + valRepr],
+      ['পেছন থেকে গোনার জন্য দৈর্ঘ্য ' + info.length + ' বাদ দিলেই নেগেটিভ ইনডেক্স মেলে।', info.pos + ' - ' + info.length + ' = ' + info.neg + '  =>  ' + negExpr + ' == ' + valRepr]
+    ]);
+  }
+
+  $$('#lkPre button').forEach(btn => btn.addEventListener('click', () => {
+    $$('#lkPre button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    lkKey = btn.dataset.p;
+    lkPos = 0;
+    lkOobMode = false;
+    drawLockers();
+  }));
+  $('#lkPrev').addEventListener('click', () => {
+    const n = LK_PRESETS[lkKey].items.length;
+    lkOobMode = false;
+    lkPos = (lkPos - 1 + n) % n;
+    drawLockers();
+  });
+  $('#lkNext').addEventListener('click', () => {
+    const n = LK_PRESETS[lkKey].items.length;
+    lkOobMode = false;
+    lkPos = (lkPos + 1) % n;
+    drawLockers();
+  });
+  $('#lkOob').addEventListener('click', () => { lkOobMode = true; drawLockers(); });
+  drawLockers();
+
+  /* ---------- Lab 2: Python Slicer ---------- */
+  const SL_DATA = {
+    nums: { name: 'nums', seq: [10, 20, 30, 40, 50, 60] },
+    word: { name: 'word', seq: 'DHAKA26' },
+    letters: { name: 'arr', seq: ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] }
+  };
+  let slKey = 'nums';
+  const slNull = { start: false, stop: false, step: true };
+
+  function syncSliceControls() {
+    const sInp = $('#slStart'), eInp = $('#slStop'), stInp = $('#slStep');
+    $('#slStartN').classList.toggle('on', slNull.start);
+    $('#slStopN').classList.toggle('on', slNull.stop);
+    $('#slStepN').classList.toggle('on', slNull.step);
+    sInp.disabled = slNull.start;
+    eInp.disabled = slNull.stop;
+    stInp.disabled = slNull.step;
+    $('#slStarto').textContent = slNull.start ? 'ফাঁকা (None)' : sInp.value;
+    $('#slStopo').textContent = slNull.stop ? 'ফাঁকা (None)' : eInp.value;
+    $('#slStepo').textContent = slNull.step ? 'ফাঁকা (1)' : stInp.value;
+  }
+
+  function drawSlicer() {
+    syncSliceControls();
+    const spec = SL_DATA[slKey];
+    const seq = spec.seq;
+    const start = slNull.start ? null : Number($('#slStart').value);
+    const stop = slNull.stop ? null : Number($('#slStop').value);
+    const step = slNull.step ? null : Number($('#slStep').value);
+
+    const res = L.pySlice(seq, start, stop, step, spec.name);
+    const svg = $('#slSvg');
+    svg.textContent = '';
+
+    // Header expression
+    el('text', { x: 230, y: 22, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 14.5, 'font-weight': 700, style: 'fill:var(' + (res.ok ? '--a' : '--bad') + ')', text: res.expr }, svg);
+
+    const items = Array.isArray(seq) ? seq : Array.from(seq);
+    const n = items.length;
+    const gap = 6;
+    const totalW = 436;
+    const boxW = (totalW - gap * (n - 1)) / n;
+    const boxY = 58;
+    const boxH = 56;
+
+    const orderMap = new Map();
+    if (res.ok) res.indices.forEach((idx, k) => orderMap.set(idx, k + 1));
+
+    items.forEach((val, i) => {
+      const x = 12 + i * (boxW + gap);
+      const cx = x + boxW / 2;
+      const ord = orderMap.get(i);
+      const hit = ord !== undefined;
+
+      // Positive index
+      el('text', { x: cx, y: 50, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600, style: 'fill:var(' + (hit ? '--a' : '--muted') + ')', text: String(i) }, svg);
+
+      // Item box
+      el('rect', {
+        x, y: boxY, width: boxW, height: boxH, rx: 10,
+        style: 'fill:var(' + (hit ? '--hl' : '--sheet') + ');stroke:var(' + (hit ? '--ink' : '--grid-strong') + ');stroke-width:' + (hit ? 2.2 : 1.3)
+      }, svg);
+
+      // Value
+      el('text', {
+        x: cx, y: boxY + 34, class: 'py-svg', 'text-anchor': 'middle',
+        'font-family': 'var(--mono)', 'font-size': 14, 'font-weight': 700,
+        style: 'fill:var(' + (hit ? '--hl-ink' : '--ink') + ')',
+        text: String(val)
+      }, svg);
+
+      // Negative index
+      el('text', { x: cx, y: boxY + boxH + 18, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 11.5, style: 'fill:var(--muted)', text: String(i - n) }, svg);
+
+      // Order badge when picked
+      if (hit) {
+        el('rect', { x: cx - 13, y: 146, width: 26, height: 20, rx: 10, style: 'fill:var(--a)' }, svg);
+        el('text', { x: cx, y: 160, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 11, 'font-weight': 700, style: 'fill:var(--on-a)', text: '#' + ord }, svg);
+      }
+    });
+
+    // Bottom direction / result bar
+    if (!res.ok) {
+      el('rect', { x: 18, y: 182, width: 424, height: 26, rx: 8, style: 'fill:var(--bad-bg)' }, svg);
+      el('text', { x: 230, y: 199, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 700, style: 'fill:var(--bad)', text: 'ValueError: ' + res.message }, svg);
+
+      $('#slMsg').className = 'verdict no';
+      $('#slMsg').textContent = 'ValueError: স্লাইসের ধাপ (step) কখনো 0 হতে পারে না!';
+      readout($('#slOut'), [
+        ['এক্সপ্রেশন', res.expr],
+        ['ফলাফল', 'ValueError'],
+        ['কারণ', 'step = 0 নিষিদ্ধ']
+      ]);
+      work($('#slWork'), [
+        ['step = 0 হলে পরের অবস্থানে এগোনো যায় না, তাই পাইথন সঙ্গে সঙ্গে এরর দেয়।', res.expr + ' -> ValueError: slice step cannot be zero']
+      ]);
+      return;
+    }
+
+    const dirLabel = res.step > 0
+      ? 'বাম থেকে ডানে (step = +' + res.step + ') · নির্বাচিত: ' + res.indices.length + 'টি'
+      : 'ডান থেকে বামে উল্টো দিকে (step = ' + res.step + ') · নির্বাচিত: ' + res.indices.length + 'টি';
+    el('rect', { x: 18, y: 182, width: 424, height: 26, rx: 8, style: 'fill:var(--sheet)' }, svg);
+    el('text', { x: 230, y: 199, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, style: 'fill:var(--ink)', text: dirLabel }, svg);
+
+    const msg = $('#slMsg');
+    if (res.outOfBounds) {
+      msg.className = 'verdict warn';
+      msg.textContent = 'সীমার বাইরে স্লাইস কোনো এরর দেয় না! পাইথন নিজেই সীমা ঠিক করে ফলাফল দিল: ' + res.resultRepr;
+    } else if (res.indices.length === 0) {
+      msg.className = 'verdict warn';
+      msg.textContent = 'কোনো উপাদান মেলেনি, তাই খালি ফলাফল: ' + res.resultRepr;
+    } else {
+      msg.className = 'verdict ok';
+      msg.textContent = 'ফলাফল: ' + res.resultRepr + ' (মোট ' + bn(res.indices.length) + 'টি উপাদান)';
+    }
+
+    readout($('#slOut'), [
+      ['এক্সপ্রেশন', res.expr],
+      ['ফলাফল', res.resultRepr],
+      ['নির্বাচিত ইনডেক্স', res.indices.length ? '[' + res.indices.join(', ') + ']' : '[]'],
+      ['দৈর্ঘ্য', String(res.indices.length)]
+    ]);
+    work($('#slWork'), [
+      ['পাইথন start, stop ও step স্বাভাবিক সীমায় এনে নেয় (দৈর্ঘ্য ' + res.length + ')।', 'start -> ' + res.startNorm + ', stop -> ' + res.stopNorm + ', step = ' + res.step],
+      ['এই ধাপে যে ইনডেক্সগুলো পাওয়া গেছে (stop বাদ দিয়ে):', res.indices.length ? res.indices.join(' -> ') : 'কোনো ইনডেক্স নেই'],
+      ['নির্বাচিত মানগুলো নিয়ে চূড়ান্ত স্লাইস:', res.expr + ' == ' + res.resultRepr]
+    ]);
+  }
+
+  $$('#slData button').forEach(btn => btn.addEventListener('click', () => {
+    $$('#slData button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    slKey = btn.dataset.d;
+    drawSlicer();
+  }));
+  $('#slStart').addEventListener('input', drawSlicer);
+  $('#slStop').addEventListener('input', drawSlicer);
+  $('#slStep').addEventListener('input', drawSlicer);
+  $('#slStartN').addEventListener('click', () => { slNull.start = !slNull.start; drawSlicer(); });
+  $('#slStopN').addEventListener('click', () => { slNull.stop = !slNull.stop; drawSlicer(); });
+  $('#slStepN').addEventListener('click', () => { slNull.step = !slNull.step; drawSlicer(); });
+
+  $$('#slPresets button').forEach(btn => btn.addEventListener('click', () => {
+    const p = btn.dataset.p;
+    if (p === 'first3') { slNull.start = true; slNull.stop = false; slNull.step = true; $('#slStop').value = '3'; }
+    else if (p === 'rev') { slNull.start = true; slNull.stop = true; slNull.step = false; $('#slStep').value = '-1'; }
+    else if (p === 'even') { slNull.start = true; slNull.stop = true; slNull.step = false; $('#slStep').value = '2'; }
+    else if (p === 'oob') { slNull.start = false; slNull.stop = false; slNull.step = true; $('#slStart').value = '3'; $('#slStop').value = '8'; }
+    else if (p === 'zero') { slNull.start = true; slNull.stop = true; slNull.step = false; $('#slStep').value = '0'; }
+    drawSlicer();
+  }));
+  drawSlicer();
+
+  /* ---------- Lab 3: List Operations vs Tuple ---------- */
+  const LO_INIT = [15, 25, 40, 55];
+  let loItems = LO_INIT.slice();
+  let loIsTuple = false;
+  let loLast = null;
+
+  function drawListOps() {
+    const svg = $('#loSvg');
+    svg.textContent = '';
+
+    const headText = loIsTuple
+      ? 'tuple (অপরিবর্তনযোগ্য · তালাবদ্ধ)'
+      : 'list (পরিবর্তনযোগ্য · মোট ' + loItems.length + 'টি উপাদান)';
+    el('text', { x: 230, y: 22, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, style: 'fill:var(' + (loIsTuple ? '--b' : '--good') + ')', text: headText }, svg);
+
+    // Outer container frame
+    el('rect', {
+      x: 16, y: 38, width: 428, height: 118, rx: 16,
+      style: 'fill:var(--sheet);stroke:var(' + (loIsTuple ? '--b' : '--grid-strong') + ');stroke-width:' + (loIsTuple ? 2 : 1.5),
+      'stroke-dasharray': loIsTuple ? '6,4' : ''
+    }, svg);
+
+    // Bracket symbols
+    el('text', { x: 28, y: 108, class: 'py-svg', 'font-family': 'var(--mono)', 'font-size': 28, 'font-weight': 700, style: 'fill:var(--muted)', text: loIsTuple ? '(' : '[' }, svg);
+    el('text', { x: 432, y: 108, class: 'py-svg', 'text-anchor': 'end', 'font-family': 'var(--mono)', 'font-size': 28, 'font-weight': 700, style: 'fill:var(--muted)', text: loIsTuple ? ')' : ']' }, svg);
+
+    const n = loItems.length;
+    if (n === 0) {
+      el('text', { x: 230, y: 102, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 600, style: 'fill:var(--muted)', text: 'খালি তালিকা [] — এখন pop() করলে IndexError হবে!' }, svg);
+    } else {
+      const innerW = 368;
+      const gap = 8;
+      const boxW = Math.min(56, (innerW - gap * (n - 1)) / n);
+      const rowW = n * boxW + (n - 1) * gap;
+      const startX = 230 - rowW / 2;
+
+      loItems.forEach((v, i) => {
+        const x = startX + i * (boxW + gap);
+        const cx = x + boxW / 2;
+        const isHi = loLast && loLast.ok && loLast.highlightIndex === i;
+        const isShift = loLast && loLast.ok && Array.isArray(loLast.shifted) && loLast.shifted.includes(i);
+
+        // Index above
+        el('text', { x: cx, y: 60, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 600, style: 'fill:var(--muted)', text: String(i) }, svg);
+
+        // Box
+        const fillVar = isHi ? '--good-bg' : isShift ? '--sky' : '--paper';
+        const strokeVar = isHi ? '--good' : isShift ? '--a' : '--grid-strong';
+        el('rect', { x, y: 68, width: boxW, height: 54, rx: 10, style: 'fill:var(' + fillVar + ');stroke:var(' + strokeVar + ');stroke-width:' + (isHi || isShift ? 2.2 : 1.5) }, svg);
+
+        // Value
+        el('text', { x: cx, y: 101, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 15, 'font-weight': 700, style: 'fill:var(' + (isHi ? '--good' : '--ink') + ')', text: String(v) }, svg);
+
+        // Shift arrow hint
+        if (isShift) {
+          el('text', { x: cx, y: 142, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 700, style: 'fill:var(--a)', text: loLast.shiftDir > 0 ? 'সরল →' : '← সরল' }, svg);
+        } else if (isHi) {
+          el('text', { x: cx, y: 142, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, style: 'fill:var(--good)', text: 'নতুন' }, svg);
+        }
+      });
+    }
+
+    // Bottom status bar
+    const curRepr = (loIsTuple ? 't = ' + L.pyTupleRepr(loItems) : 'nums = ' + L.pyRepr(loItems));
+    const isErr = loLast && !loLast.ok;
+    el('rect', { x: 16, y: 168, width: 428, height: 28, rx: 8, style: 'fill:var(' + (isErr ? '--bad-bg' : '--paper') + ');stroke:var(' + (isErr ? '--bad' : '--rule') + ');stroke-width:1.2' }, svg);
+    el('text', {
+      x: 230, y: 186, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 700,
+      style: 'fill:var(' + (isErr ? '--bad' : '--ink') + ')',
+      text: isErr ? (loLast.error + ': ' + loLast.message) : curRepr
+    }, svg);
+
+    const msg = $('#loMsg');
+    if (!loLast) {
+      msg.className = 'verdict ok';
+      msg.textContent = loIsTuple
+        ? 'টাপল মোড চালু আছে। যেকোনো পরিবর্তন বোতামে চাপ দিয়ে দেখো পাইথন কেন বাধা দেয়!'
+        : 'লিস্ট মোড চালু আছে। নিচের যেকোনো অপারেশনে চাপ দাও।';
+      readout($('#loOut'), [
+        ['বর্তমান ডেটা', curRepr],
+        ['ধরন', loIsTuple ? 'tuple (অপরিবর্তনযোগ্য)' : 'list (পরিবর্তনযোগ্য)'],
+        ['দৈর্ঘ্য', String(loItems.length)]
+      ]);
+      work($('#loWork'), [
+        ['যেকোনো একটি মেথড বোতামে চাপ দিলে ধাপে ধাপে কোড ও পরিবর্তন এখানে দেখা যাবে।', curRepr]
+      ]);
+      return;
+    }
+
+    if (!loLast.ok) {
+      msg.className = 'verdict no';
+      msg.textContent = loLast.error + ': ' + loLast.message;
+      readout($('#loOut'), [
+        ['চেষ্টা করা কোড', loLast.code],
+        ['এররের ধরন', loLast.error],
+        ['বর্তমান ডেটা (অক্ষত)', curRepr]
+      ]);
+      const reason = loIsTuple
+        ? 'টাপল অপরিবর্তনযোগ্য (immutable), তাই তৈরি হওয়ার পর এর ভেতরে কোনো পরিবর্তন করা যায় না।'
+        : loLast.error === 'ValueError'
+          ? 'যে মানটি মুছতে চেয়েছ তা লিস্টের কোথাও নেই, তাই remove() ValueError দিয়েছে।'
+          : 'লিস্ট খালি বা ইনডেক্স সীমার বাইরে থাকায় IndexError হয়েছে।';
+      work($('#loWork'), [
+        [reason, loLast.code + ' -> ' + loLast.error + ': ' + loLast.message],
+        ['ডেটা আগের মতোই অক্ষত রয়েছে।', curRepr]
+      ]);
+    } else {
+      msg.className = 'verdict ok';
+      const extraPop = loLast.op === 'pop' ? ' (ফেরত মান: ' + loLast.removedValue + ')' : '';
+      msg.textContent = 'সফল: ' + loLast.code + extraPop;
+      readout($('#loOut'), [
+        ['চালানো কোড', loLast.code],
+        ['নতুন লিস্ট', curRepr],
+        ['সরানো/ফেরত মান', loLast.removedValue !== undefined ? String(loLast.removedValue) : '—'],
+        ['নতুন দৈর্ঘ্য', String(loItems.length)]
+      ]);
+      const steps = [
+        ['কোডটি লিস্টের ওপর চালানো হলো:', loLast.code],
+        [loLast.shifted.length ? 'পরের ' + bn(loLast.shifted.length) + 'টি উপাদানের ইনডেক্স সরে গেছে।' : 'অন্য উপাদানগুলোর ইনডেক্স অপরিবর্তিত আছে।', curRepr]
+      ];
+      if (loLast.op === 'pop') steps.push(['pop() মুছে ফেলা মানটি ফেরতও দেয়, চাইলে চলকে রাখা যায়।', 'removed = ' + loLast.removedValue]);
+      work($('#loWork'), steps);
+    }
+  }
+
+  $$('#loMode button').forEach(btn => btn.addEventListener('click', () => {
+    $$('#loMode button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    loIsTuple = btn.dataset.m === 'tuple';
+    loLast = null;
+    drawListOps();
+  }));
+
+  $$('#loOps button').forEach(btn => btn.addEventListener('click', () => {
+    const op = btn.dataset.op;
+    const val = Number($('#loVal').value);
+    const idx = Number($('#loIdx').value);
+    if (!loIsTuple && (op === 'append' || op === 'insert') && loItems.length >= 7) {
+      loLast = null;
+      $('#loMsg').className = 'verdict warn';
+      $('#loMsg').textContent = 'ল্যাবে সর্বোচ্চ ৭টি উপাদান দেখানো যায়—আগে একটি remove/pop করো বা রিসেট চাপো।';
+      return;
+    }
+    let res;
+    if (op === 'append' || op === 'remove') res = L.applyListOp(loItems, loIsTuple, op, val);
+    else if (op === 'pop') res = L.applyListOp(loItems, loIsTuple, 'pop', idx);
+    else res = L.applyListOp(loItems, loIsTuple, op, idx, val);
+    if (res && res.ok) loItems = res.items;
+    loLast = res;
+    drawListOps();
+  }));
+
+  $('#loEmptyPop').addEventListener('click', () => {
+    loIsTuple = false;
+    $$('#loMode button').forEach(b => b.classList.toggle('on', b.dataset.m === 'list'));
+    loItems = [];
+    loLast = L.applyListOp(loItems, false, 'pop', null);
+    drawListOps();
+  });
+  $('#loReset').addEventListener('click', () => {
+    loItems = LO_INIT.slice();
+    loLast = null;
+    drawListOps();
+  });
+  drawListOps();
+
+  /* ---------- Lab 4: Frequency Counter (Dictionary) ---------- */
+  const FR_KEYS = ['Mango', 'Litchi', 'Guava', 'Jamun', 'Banana'];
+  let frBasket = ['Mango', 'Litchi', 'Mango'];
+  let frLookupRes = null;
+
+  function drawFreq() {
+    const tr = L.frequencyTrace(frBasket);
+    const svg = $('#frSvg');
+    svg.textContent = '';
+
+    el('text', { x: 230, y: 20, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, style: 'fill:var(--ink)', text: 'counts ডিকশনারির বর্তমান মান (মোট ' + tr.total + 'টি আইটেম)' }, svg);
+
+    const maxCount = Math.max(4, ...FR_KEYS.map(k => tr.counts[k] || 0));
+    const lastAdded = frBasket.length ? frBasket[frBasket.length - 1] : null;
+
+    FR_KEYS.forEach((k, i) => {
+      const y = 36 + i * 32;
+      const cnt = tr.counts[k] || 0;
+      const barW = cnt > 0 ? Math.max(14, (cnt / maxCount) * 276) : 0;
+      const isLast = k === lastAdded && cnt > 0;
+
+      el('text', { x: 96, y: y + 16, class: 'py-svg', 'text-anchor': 'end', 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 600, style: 'fill:var(' + (cnt > 0 ? '--ink' : '--muted') + ')', text: "'" + k + "'" }, svg);
+      el('rect', { x: 108, y, width: 280, height: 22, rx: 7, style: 'fill:var(--sheet);stroke:var(--rule);stroke-width:1' }, svg);
+      if (barW > 0) {
+        el('rect', { x: 108, y, width: barW, height: 22, rx: 7, style: 'fill:var(' + (isLast ? '--r' : '--a') + ')' }, svg);
+      }
+      el('text', { x: 398, y: y + 16, class: 'py-svg', 'font-family': 'var(--mono)', 'font-size': 13, 'font-weight': 700, style: 'fill:var(' + (cnt > 0 ? '--ink' : '--muted') + ')', text: String(cnt) }, svg);
+    });
+
+    el('text', { x: 230, y: 210, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 11.8, 'font-weight': 600, style: 'fill:var(--muted)', text: 'len(counts) = ' + tr.uniqueCount + ' অনন্য কী | মোট ঝুড়িতে = ' + tr.total }, svg);
+
+    const msg = $('#frMsg');
+    if (frLookupRes) {
+      if (!frLookupRes.ok) {
+        msg.className = 'verdict no';
+        msg.textContent = frLookupRes.code + ' -> ' + frLookupRes.message + ' (কী না থাকায় এরর!)';
+      } else {
+        msg.className = 'verdict ok';
+        msg.textContent = frLookupRes.code + ' -> ' + frLookupRes.repr + ' (কী না থাকলেও নিরাপদে ডিফল্ট মান দিল!)';
+      }
+    } else if (frBasket.length === 0) {
+      msg.className = 'verdict warn';
+      msg.textContent = 'ঝুড়ি এখন খালি: counts = {}। ওপরের বোতামে ট্যাপ করে ফল যোগ করো।';
+    } else {
+      const lastStep = tr.steps[tr.steps.length - 1];
+      msg.className = 'verdict ok';
+      msg.textContent = 'সর্বশেষ "' + lastStep.item + '" যোগ হলো: ' + lastStep.prev + ' + 1 = ' + lastStep.next;
+    }
+
+    readout($('#frOut'), [
+      ['counts ডিকশনারি', tr.repr],
+      ['মোট আইটেম', String(tr.total)],
+      ['অনন্য কী (len)', String(tr.uniqueCount)]
+    ]);
+
+    if (tr.steps.length === 0) {
+      work($('#frWork'), [['কোনো আইটেম নেই, তাই ডিকশনারি খালি।', 'counts = {}']]);
+      $('#frTable').innerHTML = '<tr><th>ধাপ</th><th>item</th><th>আগে</th><th>নতুন</th><th>counts অবস্থা</th></tr><tr><td colspan="5">ঝুড়িতে ফল যোগ করলে ট্রেস টেবিল দেখা যাবে।</td></tr>';
+    } else {
+      const last = tr.steps[tr.steps.length - 1];
+      work($('#frWork'), [
+        ['সর্বশেষ ধাপ ' + bn(last.step) + '-এ item = "' + last.item + '":', 'counts["' + last.item + '"] = counts.get("' + last.item + '", 0) + 1 = ' + last.prev + ' + 1 = ' + last.next],
+        ['চূড়ান্ত ডিকশনারি:', 'counts = ' + tr.repr]
+      ]);
+      const head = '<tr><th>ধাপ</th><th>item</th><th>আগের মান</th><th>নতুন মান</th><th>counts অবস্থা</th></tr>';
+      const rows = tr.steps.map(s => '<tr><td>' + s.step + '</td><td>' + L.pyStr(s.item) + '</td><td>' + s.prev + '</td><td>' + s.next + '</td><td>' + s.snapshotRepr + '</td></tr>').join('');
+      $('#frTable').innerHTML = head + rows;
+    }
+  }
+
+  $$('#frAdd button').forEach(btn => btn.addEventListener('click', () => {
+    frLookupRes = null;
+    if (frBasket.length >= 12) {
+      $('#frMsg').className = 'verdict warn';
+      $('#frMsg').textContent = 'ঝুড়িতে সর্বোচ্চ ১২টি ফল নেওয়া যাবে—নতুন করে শুরু করতে খালি করো।';
+      return;
+    }
+    frBasket.push(btn.dataset.f);
+    drawFreq();
+  }));
+  $('#frPreset').addEventListener('click', () => {
+    frLookupRes = null;
+    frBasket = ['Mango', 'Litchi', 'Mango', 'Guava', 'Litchi', 'Mango'];
+    drawFreq();
+  });
+  $('#frClear').addEventListener('click', () => {
+    frLookupRes = null;
+    frBasket = [];
+    drawFreq();
+  });
+  $('#frTryBracket').addEventListener('click', () => {
+    const tr = L.frequencyTrace(frBasket);
+    frLookupRes = L.dictLookup(tr.counts, 'Papaya', false);
+    drawFreq();
+  });
+  $('#frTryGet').addEventListener('click', () => {
+    const tr = L.frequencyTrace(frBasket);
+    frLookupRes = L.dictLookup(tr.counts, 'Papaya', true, 0);
+    drawFreq();
+  });
+  drawFreq();
+
+  /* ---------- Sort Game: Choose the right data structure ---------- */
+  Scholar.sortGame($('#dsSort'), $('#dsScore'),
+    [
+      ['প্রতি সপ্তাহে বদলানো বাজারের তালিকা', 'list', 'আইটেম যোগ-বাদ ও পরিবর্তন করতে হয়, তাই পরিবর্তনযোগ্য list সেরা।'],
+      ['বাংলাদেশের জাতীয় সংসদের স্থায়ী স্থানাঙ্ক (অক্ষাংশ, দ্রাঘিমাংশ)', 'tuple', 'স্থায়ী তথ্য যা ভুল করে বদলানো যাবে না—তাই অপরিবর্তনযোগ্য tuple।'],
+      ['রোল নম্বর দিয়ে শিক্ষার্থীর নাম দ্রুত খুঁজে বের করা', 'dict', 'রোল (key) থেকে নাম (value) সরাসরি পেতে dict সবচেয়ে উপযুক্ত।'],
+      ['বিজ্ঞান মেলায় নিবন্ধনের তালিকা থেকে ডুপ্লিকেট নাম বাদ দেওয়া', 'set', 'পুনরাবৃত্তি স্বয়ংক্রিয়ভাবে বাদ দিতে set সবচেয়ে সহজ।'],
+      ['কোন বই কয় কপি বিক্রি হয়েছে তার ফ্রিকোয়েন্সি হিসাব', 'dict', 'বইয়ের নাম key আর বিক্রির সংখ্যা value হিসেবে dict-এ রাখা হয়।'],
+      ['দুটি ক্লাবের কমন সদস্য (ছেদ) খুঁজে বের করা', 'set', 'সেটের &amp; অপারেটর দিয়ে এক লাইনেই কমন সদস্য বের করা যায়।']
+    ],
+    [
+      ['list', 'list'],
+      ['tuple', 'tuple'],
+      ['dict', 'dict'],
+      ['set', 'set']
+    ]
+  );
+
+  /* ---------- Lab 5: Function Machine & Scope ---------- */
+  let fnId = 'calc_vat';
+  let fnPhase = 2; // 0 = before call, 1 = inside local frame, 2 = returned (local vanished)
+
+  function currentFnArg() {
+    const spec = L.FN_PRESETS[fnId];
+    if (spec.argType === 'list') {
+      const idx = Number($('#fnListSel').value);
+      return spec.choices[idx].value;
+    }
+    return Number($('#fnArg').value);
+  }
+
+  function syncFnInputs() {
+    const spec = L.FN_PRESETS[fnId];
+    const isList = spec.argType === 'list';
+    $('#fnNumWrap').hidden = isList;
+    $('#fnListWrap').hidden = !isList;
+    if (!isList) {
+      const inp = $('#fnArg');
+      inp.min = String(spec.min);
+      inp.max = String(spec.max);
+      inp.step = String(spec.step);
+      if (Number(inp.value) > spec.max) inp.value = String(spec.defaultArg);
+      $('#fnArgo').textContent = inp.value;
+    }
+  }
+
+  function drawFnMachine() {
+    syncFnInputs();
+    const spec = L.FN_PRESETS[fnId];
+    const arg = currentFnArg();
+    const res = L.runFunctionPreset(fnId, arg);
+
+    // Code block
+    $('#fnCode').textContent = spec.lines.map(ln => ln.replace('ARG', res.argRepr)).join('\n');
+
+    const svg = $('#fnSvg');
+    svg.textContent = '';
+
+    // Zone titles (clear of boxes)
+    el('text', { x: 74, y: 20, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, style: 'fill:var(--ink)', text: 'গ্লোবাল ফ্রেম' }, svg);
+    el('text', { x: 234, y: 20, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, style: 'fill:var(--a)', text: 'লোকাল ফ্রেম (' + res.name + ')' }, svg);
+    el('text', { x: 392, y: 20, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, style: 'fill:var(--r)', text: 'আউটপুট / রিটার্ন' }, svg);
+
+    // 1. Global frame box
+    el('rect', { x: 10, y: 30, width: 128, height: 184, rx: 12, style: 'fill:var(--sheet);stroke:var(--grid-strong);stroke-width:1.6' }, svg);
+    const globals = fnPhase === 2 ? res.globalsAfter : res.globalsBefore;
+    const gEntries = Object.entries(globals);
+    if (gEntries.length === 0) {
+      el('text', { x: 74, y: 122, 'text-anchor': 'middle', 'font-size': 11.5, style: 'fill:var(--muted)', text: '(কোনো চলক নেই)' }, svg);
+    } else {
+      gEntries.forEach(([k, v], idx) => {
+        const ry = 56 + idx * 36;
+        el('rect', { x: 18, y: ry - 16, width: 112, height: 28, rx: 8, style: 'fill:var(--paper);stroke:var(--rule);stroke-width:1.2' }, svg);
+        el('text', { x: 74, y: ry + 2, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 700, style: 'fill:var(--ink)', text: k + ' = ' + L.pyRepr(v) }, svg);
+      });
+    }
+
+    // 2. Local frame box
+    const localActive = fnPhase === 1;
+    const localGone = fnPhase === 2;
+    el('rect', {
+      x: 162, y: 30, width: 144, height: 184, rx: 12,
+      style: 'fill:var(' + (localActive ? '--sky' : '--paper') + ');stroke:var(' + (localActive ? '--a' : '--muted') + ');stroke-width:' + (localActive ? 2.2 : 1.5),
+      'stroke-dasharray': localActive ? '' : '5,4'
+    }, svg);
+
+    if (fnPhase === 0) {
+      el('text', { x: 234, y: 114, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 600, style: 'fill:var(--muted)', text: 'কল করার অপেক্ষায়' }, svg);
+      el('text', { x: 234, y: 134, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 11, style: 'fill:var(--muted)', text: res.name + '(' + res.argRepr + ')' }, svg);
+    } else if (localActive) {
+      const lEntries = Object.entries(res.localsDuring);
+      lEntries.forEach(([k, v], idx) => {
+        const ry = 56 + idx * 36;
+        el('rect', { x: 172, y: ry - 16, width: 124, height: 28, rx: 8, style: 'fill:var(--paper);stroke:var(--a);stroke-width:1.2' }, svg);
+        el('text', { x: 234, y: ry + 2, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 11.2, 'font-weight': 700, style: 'fill:var(--ink)', text: k + ' = ' + L.pyRepr(v) }, svg);
+      });
+      el('text', { x: 234, y: 198, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, style: 'fill:var(--a)', text: 'লোকাল চলক সক্রিয়' }, svg);
+    } else if (localGone) {
+      el('text', { x: 234, y: 108, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, style: 'fill:var(--bad)', text: 'লোকাল ফ্রেম মুছে গেছে!' }, svg);
+      el('text', { x: 234, y: 132, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 10.8, style: 'fill:var(--muted)', text: res.localNames.join(', ') }, svg);
+      el('text', { x: 234, y: 152, 'text-anchor': 'middle', 'font-size': 11, style: 'fill:var(--muted)', text: 'বাইরে ডাকলে NameError' }, svg);
+    }
+
+    // 3. Right zone: Console print (top) + Return value (bottom)
+    el('rect', { x: 332, y: 30, width: 120, height: 82, rx: 12, style: 'fill:var(--sheet);stroke:var(--grid-strong);stroke-width:1.4' }, svg);
+    el('text', { x: 392, y: 50, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, style: 'fill:var(--muted)', text: 'পর্দায় print' }, svg);
+    const conTxt = fnPhase >= 1 && res.consoleOut.length ? res.consoleOut.join(', ') : 'কিছু নয়';
+    el('text', { x: 392, y: 84, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 13.5, 'font-weight': 700, style: 'fill:var(' + (fnPhase >= 1 && res.consoleOut.length ? '--b' : '--muted') + ')', text: conTxt }, svg);
+
+    const retHi = fnPhase === 2;
+    el('rect', { x: 332, y: 128, width: 120, height: 86, rx: 12, style: 'fill:var(' + (retHi ? '--hl' : '--sheet') + ');stroke:var(' + (retHi ? '--ink' : '--grid-strong') + ');stroke-width:' + (retHi ? 2 : 1.4) }, svg);
+    el('text', { x: 392, y: 148, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, style: 'fill:var(' + (retHi ? '--hl-ink' : '--muted') + ')', text: 'return মান' }, svg);
+    el('text', { x: 392, y: 184, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 14.5, 'font-weight': 700, style: 'fill:var(' + (retHi ? '--hl-ink' : '--muted') + ')', text: retHi ? res.returnRepr : '—' }, svg);
+
+    // Clean arrows in gutters
+    if (fnPhase >= 1) arrow(svg, 140, 122, 160, 122, '--a', 'hA');
+    if (fnPhase === 2) arrow(svg, 308, 171, 330, 171, '--r', 'hR');
+
+    const phaseText = ['ধাপ ১/৩: ফাংশন কল করার আগের অবস্থা', 'ধাপ ২/৩: আর্গুমেন্ট ঢুকে লোকাল ফ্রেম তৈরি হয়েছে', 'ধাপ ৩/৩: মান রিটার্ন হয়েছে ও লোকাল ফ্রেম মুছে গেছে'][fnPhase];
+    el('text', { x: 230, y: 234, 'text-anchor': 'middle', 'font-size': 11.8, 'font-weight': 600, style: 'fill:var(--muted)', text: phaseText }, svg);
+
+    const msg = $('#fnMsg');
+    if (fnPhase < 2) {
+      msg.className = 'verdict ok';
+      msg.textContent = fnPhase === 0 ? 'পরের ধাপ চেপে আর্গুমেন্ট ' + res.argRepr + ' ফাংশনের ভেতরে পাঠাও।' : 'লোকাল ফ্রেমের ভেতরে হিসাব চলছে! পরের ধাপে দেখো রিটার্নের পর কী হয়।';
+    } else if (!res.usesReturn) {
+      msg.className = 'verdict warn';
+      msg.textContent = 'সতর্কতা! show_vat শুধু print করেছে, কোনো return নেই—তাই bill = None জমা হয়েছে!';
+    } else if (res.guardedEmpty) {
+      msg.className = 'verdict warn';
+      msg.textContent = 'খালি লিস্ট [] হওয়ায় গার্ড শর্ত ধরে ফেলেছে: ZeroDivisionError ছাড়াই নিরাপদে None ফিরেছে।';
+    } else if (fnId === 'scope_demo') {
+      msg.className = 'verdict ok';
+      msg.textContent = 'লোকাল bonus মুছে গেছে, কিন্তু গ্লোবাল bonus = 100 একদম অক্ষত! ans = ' + res.returnRepr;
+    } else {
+      msg.className = 'verdict ok';
+      msg.textContent = 'return মান ' + res.returnRepr + ' সফলভাবে গ্লোবাল চলকে জমা হয়েছে।';
+    }
+
+    readout($('#fnOut'), [
+      ['প্যারামিটার <- আর্গুমেন্ট', res.paramName + ' = ' + res.argRepr],
+      ['পর্দায় print', res.consoleOut.length ? res.consoleOut.join(', ') : 'কিছু নয়'],
+      ['return মান', fnPhase === 2 ? res.returnRepr : 'চলমান'],
+      ['কল এক্সপ্রেশন', res.callExpr]
+    ]);
+    work($('#fnWork'), [
+      ['আর্গুমেন্ট পাঠানো হলো প্যারামিটারে:', res.paramName + ' = ' + res.argRepr],
+      ['লোকাল ফ্রেমে হিসাব:', Object.entries(res.localsDuring).map(([k, v]) => k + '=' + L.pyRepr(v)).join(', ')],
+      ['ফাংশন শেষে রিটার্ন ও লোকাল চলক মুছে যাওয়া:', 'return -> ' + res.returnRepr + ' | গ্লোবাল: ' + Object.entries(res.globalsAfter).map(([k, v]) => k + '=' + L.pyRepr(v)).join(', ')]
+    ]);
+  }
+
+  $('#fnPre').addEventListener('change', () => {
+    fnId = $('#fnPre').value;
+    const spec = L.FN_PRESETS[fnId];
+    if (spec.argType === 'number') $('#fnArg').value = String(spec.defaultArg);
+    fnPhase = 2;
+    drawFnMachine();
+  });
+  $('#fnArg').addEventListener('input', () => { fnPhase = 2; drawFnMachine(); });
+  $('#fnListSel').addEventListener('change', () => { fnPhase = 2; drawFnMachine(); });
+  $('#fnStep').addEventListener('click', () => { fnPhase = (fnPhase + 1) % 3; drawFnMachine(); });
+  $('#fnRunAll').addEventListener('click', () => { fnPhase = 2; drawFnMachine(); });
+  $('#fnReset').addEventListener('click', () => { fnPhase = 0; drawFnMachine(); });
+  drawFnMachine();
+
+  /* ---------- Lab 6: File Modes Simulator ---------- */
+  const FL_BATCHES = {
+    b1: ['Day 1: List\n', 'Day 2: Dict\n'],
+    b2: ['Day 3: File\n', 'Day 4: CSV\n']
+  };
+  let flState = { exists: true, lines: ['Day 1: List\n', 'Day 2: Dict\n'] };
+  let flMode = 'a';
+  let flLast = null;
+
+  function buildFileCode(mode, batchKey) {
+    const ls = FL_BATCHES[batchKey];
+    if (mode === 'r') {
+      return 'with open("diary.txt", "r", encoding="utf-8") as f:\n    for line in f:\n        print(line.strip())';
+    }
+    return 'with open("diary.txt", "' + mode + '", encoding="utf-8") as f:\n    f.write(' + L.pyStr(ls[0]) + ')\n    f.write(' + L.pyStr(ls[1]) + ')';
+  }
+
+  function drawFileLab() {
+    const batchKey = $('#flBatch').value;
+    $('#flBatchWrap').hidden = flMode === 'r';
+    $('#flCode').textContent = buildFileCode(flMode, batchKey);
+
+    const svg = $('#flSvg');
+    svg.textContent = '';
+
+    // Top status banner
+    let banner = 'ডিস্কে diary.txt ফাইলটি প্রস্তুত';
+    let banColor = '--muted';
+    if (flLast) {
+      if (!flLast.ok) { banner = 'FileNotFoundError: ফাইলটি ডিস্কে নেই!'; banColor = '--bad'; }
+      else if (flLast.mode === 'w' && flLast.overwritten) { banner = '"w" মোড: আগের ' + flLast.overwrittenCount + ' লাইন মুছে নতুন লেখা হয়েছে!'; banColor = '--bad'; }
+      else if (flLast.mode === 'w') { banner = '"w" মোড: নতুন ফাইল তৈরি করে লেখা হয়েছে'; banColor = '--good'; }
+      else if (flLast.mode === 'a') { banner = '"a" মোড: আগের লেখার শেষে ' + flLast.writtenCount + ' লাইন যোগ হয়েছে'; banColor = '--good'; }
+      else if (flLast.mode === 'r') { banner = '"r" মোড: ফাইল থেকে ' + flLast.readLines.length + ' লাইন পড়া হয়েছে'; banColor = '--a'; }
+    }
+    el('text', { x: 230, y: 20, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, style: 'fill:var(' + banColor + ')', text: banner }, svg);
+
+    // Left: Python program box
+    el('rect', { x: 12, y: 34, width: 162, height: 160, rx: 12, style: 'fill:var(--sheet);stroke:var(--grid-strong);stroke-width:1.5' }, svg);
+    el('text', { x: 93, y: 55, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, style: 'fill:var(--ink)', text: 'পাইথন প্রোগ্রাম' }, svg);
+    el('rect', { x: 46, y: 66, width: 94, height: 24, rx: 12, style: 'fill:var(' + (flMode === 'w' ? '--bad-bg' : flMode === 'a' ? '--good-bg' : '--sky') + ')' }, svg);
+    el('text', { x: 93, y: 82, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 12, 'font-weight': 700, style: 'fill:var(' + (flMode === 'w' ? '--bad' : flMode === 'a' ? '--good' : '--a') + ')', text: 'mode = "' + flMode + '"' }, svg);
+
+    const pLines = flMode === 'r' ? ['for line in f:', '  line.strip()'] : FL_BATCHES[batchKey].map(s => s.trim());
+    pLines.forEach((t, i) => {
+      el('text', { x: 24, y: 116 + i * 24, class: 'py-svg', 'font-family': 'var(--mono)', 'font-size': 11, style: 'fill:var(--ink)', text: t }, svg);
+    });
+
+    // Arrow between program and disk
+    if (flMode === 'r') {
+      el('text', { x: 202, y: 98, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, style: 'fill:var(--a)', text: 'পড়া' }, svg);
+      arrow(svg, 226, 114, 178, 114, '--a', 'hA');
+    } else {
+      el('text', { x: 202, y: 98, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, style: 'fill:var(' + (flMode === 'w' ? '--b' : '--r') + ')', text: flMode === 'w' ? 'মুছে লেখা' : 'যোগ করা' }, svg);
+      arrow(svg, 178, 114, 226, 114, flMode === 'w' ? '--b' : '--r', flMode === 'w' ? 'hB' : 'hR');
+    }
+
+    // Right: Disk file box
+    const fileMissing = !flState.exists;
+    el('rect', {
+      x: 230, y: 34, width: 218, height: 160, rx: 12,
+      style: 'fill:var(' + (fileMissing ? '--bad-bg' : '--paper') + ');stroke:var(' + (fileMissing ? '--bad' : '--grid-strong') + ');stroke-width:1.6',
+      'stroke-dasharray': fileMissing ? '5,4' : ''
+    }, svg);
+    el('text', { x: 339, y: 55, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 700, style: 'fill:var(' + (fileMissing ? '--bad' : '--ink') + ')', text: 'diary.txt (' + (fileMissing ? 'নেই' : flState.lines.length + ' লাইন') + ')' }, svg);
+
+    if (fileMissing) {
+      el('text', { x: 339, y: 118, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 600, style: 'fill:var(--bad)', text: 'ফাইলটি ডিস্কে নেই' }, svg);
+    } else if (flState.lines.length === 0) {
+      el('text', { x: 339, y: 118, 'text-anchor': 'middle', 'font-size': 12, style: 'fill:var(--muted)', text: '(ফাঁকা ফাইল)' }, svg);
+    } else {
+      const shown = flState.lines.slice(-5);
+      const offset = flState.lines.length - shown.length;
+      shown.forEach((raw, idx) => {
+        const lineNo = offset + idx + 1;
+        const ry = 76 + idx * 22;
+        const isReading = flLast && flLast.ok && flLast.mode === 'r';
+        if (isReading) el('rect', { x: 240, y: ry - 14, width: 198, height: 19, rx: 5, style: 'fill:var(--sky)' }, svg);
+        el('text', { x: 246, y: ry, class: 'py-svg', 'font-family': 'var(--mono)', 'font-size': 11.2, style: 'fill:var(--ink)', text: lineNo + ': ' + raw.replace('\n', '\\n') }, svg);
+      });
+      if (offset > 0) {
+        el('text', { x: 339, y: 186, 'text-anchor': 'middle', 'font-size': 10.5, style: 'fill:var(--muted)', text: '(ওপরে আরও ' + bn(offset) + ' লাইন আছে)' }, svg);
+      }
+    }
+
+    el('text', { x: 230, y: 214, 'text-anchor': 'middle', 'font-size': 11.5, style: 'fill:var(--muted)', text: 'with ব্লক শেষ হলেই ফাইল স্বয়ংক্রিয়ভাবে close() হয়' }, svg);
+
+    const msg = $('#flMsg');
+    if (!flLast) {
+      msg.className = 'verdict ok';
+      msg.textContent = 'মোড বেছে নিয়ে "কোড চালাও" চাপো এবং ফাইল বাফারের পরিবর্তন দেখো।';
+    } else if (!flLast.ok) {
+      msg.className = 'verdict no';
+      msg.textContent = flLast.error + ': ' + flLast.message;
+    } else if (flLast.mode === 'w' && flLast.overwritten) {
+      msg.className = 'verdict warn';
+      msg.textContent = 'সতর্কতা! "w" মোডে আগের ' + bn(flLast.overwrittenCount) + 'টি লাইন মুছে নতুন ' + bn(flLast.writtenCount) + 'টি লাইন লেখা হয়েছে।';
+    } else if (flLast.mode === 'a') {
+      msg.className = 'verdict ok';
+      msg.textContent = '"a" মোডে আগের লেখা ঠিক রেখে শেষে ' + bn(flLast.writtenCount) + 'টি লাইন যোগ হয়েছে।';
+    } else if (flLast.mode === 'r') {
+      msg.className = 'verdict ok';
+      msg.textContent = '"r" মোডে মোট ' + bn(flLast.readLines.length) + 'টি লাইন পরিষ্কার করে পড়া হয়েছে।';
+    } else {
+      msg.className = 'verdict ok';
+      msg.textContent = '"w" মোডে নতুন diary.txt তৈরি করে ' + bn(flLast.writtenCount) + 'টি লাইন লেখা হয়েছে।';
+    }
+
+    readout($('#flOut'), [
+      ['ফাইলের অস্তিত্ব', flState.exists ? 'আছে (diary.txt)' : 'নেই'],
+      ['মোট লাইন', String(flState.lines.length)],
+      ['নির্বাচিত মোড', '"' + flMode + '"']
+    ]);
+
+    if (!flLast) {
+      work($('#flWork'), [['বর্তমান ফাইলের লাইনগুলো:', flState.lines.map(s => s.trim()).join(' | ') || '(খালি)']]);
+    } else if (!flLast.ok) {
+      work($('#flWork'), [
+        ['"r" মোডে ফাইল না থাকলে নতুন ফাইল তৈরি হয় না, বরং FileNotFoundError হয়।', flLast.error + ': ' + flLast.message]
+      ]);
+    } else if (flLast.mode === 'r') {
+      const steps = flLast.readLines.map(r => ['লাইন ' + bn(r.lineNo) + ' পড়া হলো (.strip() দিয়ে \\n সরানো):', L.pyStr(r.raw) + ' -> ' + L.pyStr(r.cleaned)]);
+      work($('#flWork'), steps.length ? steps : [['ফাইলটি খালি, কোনো লাইন নেই।', '[]']]);
+    } else {
+      work($('#flWork'), [
+        ['আগের অবস্থা (' + bn(flLast.prevLines.length) + ' লাইন):', flLast.prevLines.map(s => s.trim()).join(' | ') || '(খালি / নেই)'],
+        ['নতুন অবস্থা (' + bn(flState.lines.length) + ' লাইন):', flState.lines.map(s => s.trim()).join(' | ')]
+      ]);
+    }
+  }
+
+  $$('#flModes button').forEach(btn => btn.addEventListener('click', () => {
+    $$('#flModes button').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    flMode = btn.dataset.m;
+    drawFileLab();
+  }));
+  $('#flBatch').addEventListener('change', drawFileLab);
+  $('#flRun').addEventListener('click', () => {
+    const batch = FL_BATCHES[$('#flBatch').value];
+    if (flMode === 'a' && flState.lines.length >= 10) {
+      $('#flMsg').className = 'verdict warn';
+      $('#flMsg').textContent = 'ল্যাবে সর্বোচ্চ ১০ লাইন পর্যন্ত যোগ করা যায়—নতুন করে দেখতে "w" চালাও বা রিসেট চাপো।';
+      return;
+    }
+    const res = L.simulateFileOp(flState, flMode, batch);
+    flState = res.state;
+    flLast = res;
+    drawFileLab();
+  });
+  $('#flDel').addEventListener('click', () => {
+    flState = { exists: false, lines: [] };
+    flLast = null;
+    drawFileLab();
+  });
+  $('#flReset').addEventListener('click', () => {
+    flState = { exists: true, lines: ['Day 1: List\n', 'Day 2: Dict\n'] };
+    flLast = null;
+    drawFileLab();
+  });
+  drawFileLab();
+
+  /* ---------- MCQ: 24 questions (6 each across ক, খ, গ, ঘ) ---------- */
+  const R = String.raw;
+  const Q = [
+    [R`a = [12, 24, 36, 48, 60] হলে a[-2]-এর মান কত?`, ['24', '48', '36', '60'], 1, R`নেগেটিভ ইনডেক্স ডান দিক থেকে -1 দিয়ে শুরু হয়: a[-1] = 60 এবং a[-2] = 48। বাম থেকে গুনে 24 বেছে নেওয়া সবচেয়ে প্রচলিত ভুল—24 হলো a[1]।`],
+    [R`nums = [10, 20, 30] হলে nums[1:10]-এর ফলাফল কী হবে?`, ['IndexError', '[10, 20, 30]', '[]', '[20, 30]'], 3, R`স্লাইসিংয়ে stop সীমার বাইরে গেলে এরর দেয় না, শেষ উপাদান পর্যন্ত নিয়ে [20, 30] ফেরত দেয়। একক ইনডেক্স nums[10] দিলে তবেই IndexError হতো।`],
+    [R`s = "DHAKA" হলে s[::-1]-এর মান কী?`, ['"AKAHD"', '"DHAKA"', '"AKAH"', 'ValueError'], 0, R`step = -1 হলে স্ট্রিংটি শেষ থেকে শুরু পর্যন্ত উল্টে যায়, তাই "AKAHD" হয়। প্রথম অক্ষর বাদ পড়বে ভেবে "AKAH" ভাবা ভুল।`],
+    [R`কোনো লিস্টে a[::0] চালালে পাইথন কী দেখাবে?`, ['খালি লিস্ট []', 'সম্পূর্ণ লিস্ট', 'ValueError', 'IndexError'], 2, R`স্লাইসের ধাপ (step) কখনো 0 হতে পারে না, তাই পাইথন ValueError: slice step cannot be zero দেখায়। এটি সীমার বাইরের সমস্যা নয়, তাই IndexError নয়।`],
+    [R`a = [5, 10, 15]-এ a.insert(1, 8) চালালে a কী হবে?`, ['[8, 5, 10, 15]', '[5, 8, 10, 15]', '[5, 10, 8, 15]', '[5, 10, 15, 8]'], 1, R`ইনডেক্স 0 থেকে শুরু হয়; তাই insert(1, 8) ইনডেক্স 1-এ (10-এর আগে) 8 বসিয়ে [5, 8, 10, 15] করে। ১-ভিত্তিক গোনার ভুলে [8, 5, 10, 15] নির্বাচন করা ভুল।`],
+    [R`লিস্টে নেই এমন কোনো মান remove() দিয়ে মুছতে চাইলে কোন এরর হয়?`, ['ValueError', 'IndexError', 'KeyError', 'কোনো এরর হয় না'], 0, R`remove(x) মানটি খুঁজে না পেলে ValueError: list.remove(x): x not in list দেয়। KeyError হয় ডিকশনারির ক্ষেত্রে, লিস্টে নয়।`],
+    [R`x = [4, 7, 9] হলে v = x.pop() চালানোর পর v এবং x-এর মান কত?`, ['v = 4, x = [7, 9]', 'v = None, x = [4, 7]', 'v = 9, x = [4, 7, 9]', 'v = 9, x = [4, 7]'], 3, R`আর্গুমেন্ট ছাড়া pop() শেষ উপাদান (9) মুছে তা ফেরত দেয়; তাই v = 9 এবং x = [4, 7]। remove()-এর মতো pop() কখনো None ফেরত দেয় না।`],
+    [R`নিচের কোনটি একটি এক-উপাদানের টাপল (tuple)?`, ['(7)', '[7]', '(7,)', '{7}'], 2, R`এক উপাদানের টাপল বানাতে শেষে কমা দিতেই হয়: (7,)। শুধু (7) লিখলে পাইথন ওটাকে সাধারণ int হিসেবে ধরে।`],
+    [R`t = (2, 4, 6) লিখে পরের লাইনে t[1] = 8 লিখলে কী ঘটবে?`, ['TypeError হবে', 't হবে (2, 8, 6)', 'KeyError হবে', 'ValueError হবে'], 0, R`টাপল অপরিবর্তনযোগ্য (immutable), তাই উপাদান বদলাতে চাইলে TypeError: 'tuple' object does not support item assignment হয়। লিস্টের মতো (2, 8, 6) হয়ে যাবে ভাবা ভুল।`],
+    [R`len("  hi  ".strip())-এর মান কত?`, ['6', '2', '4', '0'], 1, R`.strip() শুরু ও শেষের সব বাড়তি স্পেস সরিয়ে "hi" বানায়, যার দৈর্ঘ্য 2। স্পেসসহ 6 গোনা ভুল, কারণ আগে .strip() চলেছে।`],
+    [R`"bangla".find("xyz")-এর ফলাফল কী?`, ['0', 'ValueError', '-1', 'None'], 2, R`সাবস্ট্রিং না পেলে .find() কোনো এরর না দিয়ে -1 ফেরত দেয়। 0 মানে প্রথম ইনডেক্সে পাওয়া গেছে—তাই 0 ভাবা ভুল।`],
+    [R`"A,B,C".split(",") কী ফেরত দেয়?`, ['("A", "B", "C")', '{"A", "B", "C"}', '"A B C"', "['A', 'B', 'C']"], 3, R`.split(",") কমা ধরে স্ট্রিং ভেঙে সব সময় একটি লিস্ট ফেরত দেয়: ['A', 'B', 'C']। এটি টাপল বা সেট ফেরত দেয় না।`],
+    [R`নিচের কোন শব্দটি প্যালিনড্রোম (palindrome)?`, ['"table"', '"dhaka"', '"radar"', '"python"'], 2, R`"radar"-কে উল্টে লিখলেও "radar" হয় (s == s[::-1])। "table"-এর উল্টো "elbat", যা মূল শব্দের সমান নয়।`],
+    [R`d = {"a": 1} হলে d["x"] এবং d.get("x", 0)-এর ফলাফল যথাক্রমে কী?`, ['KeyError ও 0', '0 ও KeyError', 'None ও 0', 'IndexError ও 0'], 0, R`না থাকা কী বন্ধনী দিয়ে পড়লে KeyError হয়, আর .get("x", 0) এরর না দিয়ে ডিফল্ট 0 ফেরত দেয়। প্রথমটিতে None দেবে ভাবা সবচেয়ে বড় ভুল।`],
+    [R`ডিকশনারির .items() মেথড লুপে প্রতিবার কী দেয়?`, ['শুধু কী (key)', 'শুধু মান (value)', 'মোট উপাদানের সংখ্যা', '(key, value) জোড়া'], 3, R`for k, v in d.items(): লুপে প্রতিবারে প্রতিটি কী ও তার মান একসাথে (key, value) জোড়ায় পাওয়া যায়। শুধু key পেতে for k in d: লেখা হয়।`],
+    [R`পাইথনে {} এবং set()-এর টাইপ যথাক্রমে কী?`, ['set ও set', 'dict ও set', 'dict ও list', 'set ও dict'], 1, R`খালি {} সব সময় একটি খালি ডিকশনারি (dict); খালি সেট তৈরি করতে set() লিখতে হয়। দুটোই set ভাবা পরীক্ষার সবচেয়ে সাধারণ ফাঁদ।`],
+    [R`{1, 2, 3, 4} & {3, 4, 5}-এর ফলাফল কোনটি?`, ['{1, 2, 3, 4, 5}', '{1, 2}', '{5}', '{3, 4}'], 3, R`& হলো ছেদ (intersection), যা শুধু উভয় সেটে কমন উপাদান {3, 4} নেয়। {1, 2, 3, 4, 5} হলো সংযোগ (|) অপারেশনের ফল।`],
+    [R`{10, 20, 30} - {20, 40}-এর মান কী?`, ['{20}', '{40}', '{10, 30}', '{10, 30, 40}'], 2, R`A - B প্রথম সেটে আছে কিন্তু দ্বিতীয় সেটে নেই এমন উপাদান নেয়; 20 বাদ গিয়ে থাকে {10, 30}। দ্বিতীয় সেটের 40 ফলাফলে আসে না।`],
+    [R`অনেক শিক্ষার্থীর নিবন্ধন তালিকা থেকে ডুপ্লিকেট রোল বাদ দিতে কোন ডেটা স্ট্রাকচার সবচেয়ে উপযোগী?`, ['tuple', 'set', 'list', 'str'], 1, R`সেট (set) স্বয়ংক্রিয়ভাবে সব ডুপ্লিকেট বাদ দিয়ে শুধু অনন্য মান রাখে। list ও tuple ডুপ্লিকেট রেখে দেয়।`],
+    [R`def add(x, y): এবং add(4, 5)—এখানে x, y ও 4, 5 যথাক্রমে কী?`, ['প্যারামিটার ও আর্গুমেন্ট', 'আর্গুমেন্ট ও প্যারামিটার', 'গ্লোবাল ও লোকাল চলক', 'কী ও ভ্যালু'], 0, R`ফাংশন সংজ্ঞার চলক (x, y) হলো প্যারামিটার, আর কলের সময় পাঠানো প্রকৃত মান (4, 5) হলো আর্গুমেন্ট। এই দুটি উল্টে ফেলা খুব সাধারণ ভুল।`],
+    [R`def f(): print(10) — এই ফাংশনে res = f() চালালে res-এর মান কী হবে?`, ['10', '0', 'None', 'TypeError'], 2, R`f() পর্দায় 10 ছাপলেও এতে কোনো return নেই, তাই পাইথন None ফেরত দেয়। পর্দায় 10 দেখা যায় বলেই res = 10 হয়ে যাবে ভাবা ভুল।`],
+    [R`g = 50; def h(): g = 99; return g — এখন h() কল করার পর গ্লোবাল g-এর মান কত থাকবে?`, ['99', '149', 'None', '50'], 3, R`h()-এর ভেতরে g = 99 একটি নতুন লোকাল চলক বানায়, যা ফাংশন শেষে মুছে যায়; গ্লোবাল g = 50 অপরিবর্তিত থাকে। গ্লোবাল বদলে 99 হয়ে যাবে ভাবা ভুল।`],
+    [R`আগের লেখা না মুছে ফাইলের শেষে নতুন লাইন যোগ করতে open()-এ কোন মোড দিতে হয়?`, ['"a"', '"w"', '"r"', '"x"'], 0, R`"a" (Append) মোড পুরোনো লেখা রেখে শেষে যোগ করে। "w" (Write) মোড পুরোনো সব লেখা মুছে ফেলে—এটিই সবচেয়ে বিপজ্জনক ভুল।`],
+    [R`ফাইল থেকে তথ্য বিশ্লেষণের ডেটা প্রসেসিং পাইপলাইনের সঠিক ক্রম কোনটি?`, ['Clean → Read → Process → Output', 'Read → Clean → Process → Output', 'Read → Process → Clean → Output', 'Process → Read → Clean → Output'], 1, R`আগে ফাইল থেকে কাঁচা ডেটা পড়া (Read), তারপর .strip()/.split() দিয়ে পরিষ্কার (Clean), এরপর হিসাব (Process) এবং শেষে ফলাফল (Output)। না পড়ে পরিষ্কার করা যায় না।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
