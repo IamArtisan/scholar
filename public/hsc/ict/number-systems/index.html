@@ -140,7 +140,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 
 <details class="ex"><summary><span class="q"><b>উদাহরণ ১:</b> \((254.35)_{10}\) এবং \((1101.1)_2\)-এ প্রতিটি অঙ্কের স্থানীয় মান লিখে সংখ্যা দুটির মান যাচাই করো।</span></summary><div class="sol">
 <div class="row idea"><b>ধারণা</b><div>র‍্যাডিক্স পয়েন্টের বাঁ দিকে ভিত্তির ঘাত \(0, 1, 2, \dots\) আর ডান দিকে \(-1, -2, \dots\)।</div></div>
-<div class="row fm"><b>সূত্র</b><div>\(N = \sum d_i \times b^i\)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(N = \sum d_i \times b^i\) (যেখানে \(d_i\) হলো \(i\)-তম অবস্থানের অঙ্ক এবং \(b\) হলো ভিত্তি)</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
   <li>\((254.35)_{10} = 2\times 10^2 + 5\times 10^1 + 4\times 10^0 + 3\times 10^{-1} + 5\times 10^{-2} = 200 + 50 + 4 + 0.3 + 0.05 = 254.35\)</li>
   <li>\((1101.1)_2 = 1\times 2^3 + 1\times 2^2 + 0\times 2^1 + 1\times 2^0 + 1\times 2^{-1} = 8 + 4 + 0 + 1 + 0.5 = 13.5_{10}\)</li>
@@ -304,8 +304,8 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
   <li><span><b>২-এর পরিপূরক (2's Complement):</b> ১-এর পরিপূরকের সাথে <b>1 যোগ</b> করো! এতে শূন্যের রূপ মাত্র একটি (<span class="mono">00000000</span>), একটি অতিরিক্ত ঋণাত্মক সংখ্যা ধরে, আর যোগের বর্তনী দিয়েই বিয়োগ করা যায়। আধুনিক সব কম্পিউটার এটাই ব্যবহার করে।</span></li>
 </ol>
 <div class="def"><b>\(n\) বিটে ২-এর পরিপূরক সংখ্যার পরিসর:</b> \(-2^{n-1}\) থেকে \(+(2^{n-1}-1)\)<br>
-• <b>৪ বিটে:</b> \(-8\) থেকে \(+7\) (মোট 16টি সংখ্যা)<br>
-• <b>৮ বিটে:</b> \(-128\) থেকে \(+127\) (মোট 256টি সংখ্যা)</div>
+• <b>৪ বিটে:</b> \(-8\) থেকে \(+7\) (মোট ১৬টি সংখ্যা)<br>
+• <b>৮ বিটে:</b> \(-128\) থেকে \(+127\) (মোট ২৫৬টি সংখ্যা)</div>
 <div class="note"><b>মজার প্রান্ত-ঘটনা (−128):</b> ৮ বিটে <span class="mono">−128</span> হলো <span class="mono">10000000</span>, কিন্তু <span class="mono">+128</span> লেখার কোনো জায়গা নেই (সর্বোচ্চ ধনাত্মক সংখ্যা +127)! তাই ৮ বিটে <span class="mono">−128</span>-এর কোনো ধনাত্মক সঙ্গী নেই। <span class="mono">10000000</span>-এর ২-এর পরিপূরক নিলে (<span class="mono">01111111 + 1</span>) আবার <span class="mono">10000000</span>-ই ফিরে আসে!</div>
 
 <div class="lab" id="cc">
@@ -426,7 +426,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 <tr><th>দশমিক অঙ্ক</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
 <tr><td>8421 BCD</td><td>0000</td><td>0001</td><td>0010</td><td>0011</td><td>0100</td><td>0101</td><td>0110</td><td>0111</td><td>1000</td><td>1001</td></tr>
 </table></div>
-<div class="note"><b>BCD কিন্তু সাধারণ বাইনারি নয়!</b> যেমন <span class="mono">12<sub>10</sub></span> সাধারণ বাইনারিতে <span class="mono">1100</span> (৪ বিট), কিন্তু BCD-তে <span class="mono">0001 0010</span> (৮ বিট)। কারণ BCD-তে 4 বিটের <span class="mono">1010</span> থেকে <span class="mono">1111</span> পর্যন্ত ৬টি বিন্যাস অবৈধ/অব্যবহৃত থাকে, তাই একই সংখ্যা লিখতে BCD-তে বিট বেশি লাগে। <span class="extra-tag">বাড়তি জানা</span> 8421 ছাড়াও 2421 ও Excess-3 ধরনের BCD আছে।</div>
+<div class="note"><b>BCD কিন্তু সাধারণ বাইনারি নয়!</b> যেমন <span class="mono">12<sub>10</sub></span> সাধারণ বাইনারিতে <span class="mono">1100</span> (৪ বিট), কিন্তু BCD-তে <span class="mono">0001 0010</span> (৮ বিট)। কারণ BCD-তে ৪ বিটের <span class="mono">1010</span> থেকে <span class="mono">1111</span> পর্যন্ত ৬টি বিন্যাস অবৈধ/অব্যবহৃত থাকে, তাই একই সংখ্যা লিখতে BCD-তে বিট বেশি লাগে। <span class="extra-tag">বাড়তি জানা</span> 8421 ছাড়াও 2421 ও Excess-3 ধরনের BCD আছে।</div>
 
 <h3>২. ASCII (American Standard Code for Information Interchange)</h3>
 <p>ইংরেজি অক্ষর (A–Z, a–z), অঙ্ক (0–9) এবং চিহ্ন প্রকাশের সবচেয়ে জনপ্রিয় কোড হলো <b>ASCII</b>।</p>
@@ -442,18 +442,18 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 <div class="row"><b>প্রদত্ত</b><div>\((59)_{10}\)</div></div>
 <div class="row idea"><b>ধারণা</b><div>BCD-তে প্রতিটি অঙ্ককে আলাদাভাবে ৪ বিটে লেখো; বাইনারিতে পুরো সংখ্যাকে ২ দিয়ে ভাগ করো।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
-  <li><b>BCD:</b> \(5 = 0101\), \(9 = 1001\) → <span class="mono">0101 1001</span> (মোট 8 বিট)।</li>
-  <li><b>সাধারণ বাইনারি:</b> \(59 = 32+16+8+2+1 = (111011)_2\) (মোট 6 বিট)।</li>
+  <li><b>BCD:</b> \(5 = 0101\), \(9 = 1001\) → <span class="mono">0101 1001</span> (মোট ৮ বিট)।</li>
+  <li><b>সাধারণ বাইনারি:</b> \(59 = 32+16+8+2+1 = (111011)_2\) (মোট ৬ বিট)।</li>
   <li>তুলনা: BCD-তে \(8 - 6 = 2\) বিট বেশি লাগে, তবে দশমিকের সাথে রূপান্তর সরাসরি ও দ্রুত।</li>
 </ol></div>
-<span class="ans">BCD: 0101 1001 (8 বিট), বাইনারি: 111011 (6 বিট); BCD-তে 2 বিট বেশি</span></div></details>
+<span class="ans">BCD: 0101 1001 (৮ বিট), বাইনারি: 111011 (৬ বিট); BCD-তে ২ বিট বেশি</span></div></details>
 </section>
 
 <section class="chap" id="unicode" data-title="ইউনিকোড ও কোড ভিউয়ার ল্যাব" data-n="৩.৮">
 <div class="sec-head"><span class="num">৩.৮</span><h2>ইউনিকোড ও বাংলা অক্ষরের এনকোডিং<span class="en">Unicode, UTF-8 and the code viewer lab</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
-<p>ASCII বা EBCDIC-এ মাত্র 128 বা 256টি অক্ষর ধরে—তাতে ইংরেজি চললেও বাংলা, আরবি, জাপানি বা ইমোজি লেখার জায়গা নেই। পৃথিবীর সব ভাষার সব অক্ষরকে একটি অভিন্ন সংখ্যা দেওয়ার আন্তর্জাতিক মানদণ্ডের নাম <b>ইউনিকোড (Unicode)</b>।</p>
+<p>ASCII বা EBCDIC-এ মাত্র ১২৮ বা ২৫৬টি অক্ষর ধরে—তাতে ইংরেজি চললেও বাংলা, আরবি, জাপানি বা ইমোজি লেখার জায়গা নেই। পৃথিবীর সব ভাষার সব অক্ষরকে একটি অভিন্ন সংখ্যা দেওয়ার আন্তর্জাতিক মানদণ্ডের নাম <b>ইউনিকোড (Unicode)</b>।</p>
 <ul>
-  <li>ইউনিকোড মূলত 16-বিট হিসেবে শুরু হলেও বর্তমানে এটি ২১ বিট পর্যন্ত (মোট 11 লক্ষের বেশি কোড পয়েন্ট, <span class="mono">U+0000</span> থেকে <span class="mono">U+10FFFF</span>) সমর্থন করে।</li>
+  <li>ইউনিকোড মূলত ১৬-বিট হিসেবে শুরু হলেও বর্তমানে এটি ২১ বিট পর্যন্ত (মোট ১১ লক্ষের বেশি কোড পয়েন্ট, <span class="mono">U+0000</span> থেকে <span class="mono">U+10FFFF</span>) সমর্থন করে।</li>
   <li>ইউনিকোডে <b>বাংলা বর্ণমালার ব্লক</b> হলো <span class="mono">U+0980</span> থেকে <span class="mono">U+09FF</span>। যেমন <span class="mono">অ = U+0985</span> (দশমিক 2437), <span class="mono">ক = U+0995</span> (দশমিক 2453), টাকার চিহ্ন <span class="mono">৳ = U+09F3</span> (দশমিক 2547)।</li>
   <li>ইউনিকোড অক্ষর মেমোরিতে সংরক্ষণের তিনটি প্রচলিত রূপ আছে: <b>UTF-8</b> (১ থেকে ৪ বাইট—ইংরেজি ASCII-এর সাথে হুবহু মিলে ১ বাইট নেয়, আর বাংলা অক্ষর নেয় ৩ বাইট), <b>UTF-16</b> (২ বা ৪ বাইট) এবং <b>UTF-32</b> (সব সময় ৪ বাইট)।</li>
 </ul>
@@ -463,7 +463,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 <tr><td><b>8421 BCD</b></td><td>প্রতি অঙ্কে ৪ বিট</td><td>শুধু অঙ্ক 0–9</td><td>ক্যালকুলেটর, ডিজিটাল ঘড়ি, ডিসপ্লে</td></tr>
 <tr><td><b>ASCII-7 / 8</b></td><td>৭ বা ৮ বিট</td><td>128 / 256</td><td>ইংরেজি লেখা, কীবোর্ড, প্রোগ্রামিং</td></tr>
 <tr><td><b>EBCDIC</b></td><td>৮ বিট</td><td>256</td><td>IBM মেইনফ্রেম কম্পিউটার</td></tr>
-<tr><td><b>Unicode</b></td><td>UTF-8 (1–4 বাইট) / UTF-16 / UTF-32</td><td>11,14,112 কোড পয়েন্ট</td><td>বাংলাসহ বিশ্বের সব ভাষা, ওয়েব ও মোবাইল</td></tr>
+<tr><td><b>Unicode</b></td><td>UTF-8 (১–৪ বাইট) / UTF-16 / UTF-32</td><td>11,14,112 কোড পয়েন্ট</td><td>বাংলাসহ বিশ্বের সব ভাষা, ওয়েব ও মোবাইল</td></tr>
 </table></div>
 
 <div class="lab" id="cd">
@@ -520,7 +520,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
   <li><span class="mono">'অ'</span>: ইউনিকোড = <span class="mono">2437</span> (<span class="mono">U+0985</span>), বাইনারি = <span class="mono">1001 1000 0101</span>।</li>
   <li>৩-বাইট UTF-8 ছাঁচে (<span class="mono">1110xxxx 10xxxxxx 10xxxxxx</span>) বসালে হয় <span class="mono">11100000 10100110 10000101</span> = হেক্স <span class="mono">E0 A6 85</span>।</li>
 </ol></div>
-<span class="ans">'A': U+0041 (UTF-8: 41, 1 বাইট); 'অ': U+0985 (UTF-8: E0 A6 85, 3 বাইট)</span></div></details>
+<span class="ans">'A': U+0041 (UTF-8: 41, ১ বাইট); 'অ': U+0985 (UTF-8: E0 A6 85, ৩ বাইট)</span></div></details>
 
 <h3>নিজে যাচাই করো: কোন কোডের বৈশিষ্ট্য?</h3>
 <p>প্রতিটি তথ্যের সাথে সঠিক কোডটি মেলাও। <span class="small" id="codeScore">০/০ সঠিক</span></p>
@@ -544,7 +544,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 <div class="fitem"><div class="fn">২-এর পরিপূরক পরিসর (Signed range)</div><div class="eq">\(-2^{n-1}\) থেকে \(2^{n-1} - 1\)</div><div class="fw">৪ বিটে \(-8..+7\), ৮ বিটে \(-128..+127\)।</div></div>
 <div class="fitem"><div class="fn">২-এর পরিপূরকে বিয়োগ ও ওভারফ্লো</div><div class="eq">\(A - B = A + (-B)\)</div><div class="fw">৯ম ক্যারি বাদ; একই চিহ্নের যোগে উল্টো চিহ্ন এলে ওভারফ্লো।</div></div>
 <div class="fitem"><div class="fn">8421 BCD</div><div class="eq">প্রতি দশমিক অঙ্ক = ৪ বিট (0000–1001)</div><div class="fw">1010 থেকে 1111 অবৈধ; \(k\) অঙ্কের সংখ্যায় \(4k\) বিট।</div></div>
-<div class="fitem"><div class="fn">ASCII, EBCDIC ও Unicode</div><div class="eq">ASCII: 7/8 বিট · EBCDIC: 8 বিট · Unicode: UTF-8 (1–4 বাইট)</div><div class="fw">'A'=65, 'a'=97, '0'=48; বাংলা ইউনিকোড U+0980–U+09FF।</div></div>
+<div class="fitem"><div class="fn">ASCII, EBCDIC ও Unicode</div><div class="eq">ASCII: ৭/৮ বিট · EBCDIC: ৮ বিট · Unicode: UTF-8 (১–৪ বাইট)</div><div class="fw">'A'=65, 'a'=97, '0'=48; বাংলা ইউনিকোড U+0980–U+09FF।</div></div>
 </div>
 <p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
 </section>
@@ -572,7 +572,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 
 <details class="ex"><summary><span class="q"><b>২.</b> আইসিটি ক্লাসে শিক্ষক ৮-বিট রেজিস্টারে দুটি সংখ্যা \(P = 45_{10}\) এবং \(Q = 68_{10}\) নিয়ে ২-এর পরিপূরক পদ্ধতি অনুশীলন করতে বললেন।<br>(ক) চিহ্নযুক্ত সংখ্যা কী? (খ) ৮-বিট ২-এর পরিপূরক পদ্ধতিতে \(-128\) লেখা গেলেও \(+128\) লেখা যায় না কেন? (গ) ২-এর পরিপূরক পদ্ধতিতে \(P - Q\) নির্ণয় করো। (ঘ) ওই ৮-বিট রেজিস্টারে \(P + Q\) এবং \(70 + 68\) আলাদাভাবে যোগ করলে কোনটিতে ওভারফ্লো ঘটবে? বাইনারি যোগ দেখিয়ে বিশ্লেষণ করো।</span></summary><div class="sol">
 <div class="row"><b>(ক)</b><div>বাইনারি সংখ্যার সবচেয়ে বাঁয়ের বিটকে ধনাত্মক (0) বা ঋণাত্মক (1) চিহ্ন হিসেবে ব্যবহার করে যে সংখ্যা প্রকাশ করা হয়, তাকে চিহ্নযুক্ত সংখ্যা বলে।</div></div>
-<div class="row"><b>(খ)</b><div>৮ বিটে মোট \(2^8 = 256\)টি ভিন্ন বিন্যাস আছে। এর মধ্যে MSB = 0 থাকা 128টি বিন্যাস \(0\) থেকে \(+127\) পর্যন্ত ব্যবহৃত হয় (শূন্য নিজেই ধনাত্মক ভাগে একটি জায়গা নেয়)। ফলে MSB = 1 থাকা বাকি 128টি বিন্যাস \(-1\) থেকে \(-128\) পর্যন্ত ধারণ করে। তাই \(+128\) লেখার জায়গা থাকে না।</div></div>
+<div class="row"><b>(খ)</b><div>৮ বিটে মোট \(2^8 = 256\)টি ভিন্ন বিন্যাস আছে। এর মধ্যে MSB = 0 থাকা ১২৮টি বিন্যাস \(0\) থেকে \(+127\) পর্যন্ত ব্যবহৃত হয় (শূন্য নিজেই ধনাত্মক ভাগে একটি জায়গা নেয়)। ফলে MSB = 1 থাকা বাকি ১২৮টি বিন্যাস \(-1\) থেকে \(-128\) পর্যন্ত ধারণ করে। তাই \(+128\) লেখার জায়গা থাকে না।</div></div>
 <div class="row"><b>(গ)</b><ol class="steps">
   <li>\(+45 = (00101101)_2\) এবং \(+68 = (01000100)_2\)।</li>
   <li>\(-68\)-এর জন্য \(+68\)-এর ১-এর পরিপূরক = <span class="mono">10111011</span>; + 1 করে \(-68 = (10111100)_2\)।</li>
@@ -598,27 +598,27 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 </ol></div>
 <div class="row"><b>(ঘ)</b><ol class="steps">
   <li>ভাইয়ের বয়স \(13_{10}\)।</li>
-  <li><b>8421 BCD:</b> \(1 = 0001\), \(3 = 0011\) → <span class="mono">0001 0011</span> (মোট 8 বিট)।</li>
-  <li><b>সাধারণ বাইনারি:</b> \(13 = 8+4+1 = (1101)_2\) (মোট 4 বিট)।</li>
+  <li><b>8421 BCD:</b> \(1 = 0001\), \(3 = 0011\) → <span class="mono">0001 0011</span> (মোট ৮ বিট)।</li>
+  <li><b>সাধারণ বাইনারি:</b> \(13 = 8+4+1 = (1101)_2\) (মোট ৪ বিট)।</li>
   <li>সিদ্ধান্ত: BCD-তে ৪ বিট (দ্বিগুণ) বেশি লাগে, কারণ BCD প্রতিটি দশমিক অঙ্কের জন্য আলাদা ৪ বিট ধরে রাখে এবং প্রতি ৪ বিটের ৬টি বিন্যাস (<span class="mono">1010</span>–<span class="mono">1111</span>) অব্যবহৃত থেকে যায়।</li>
 </ol></div>
-<span class="ans">(গ) জন্মসাল 2009; বিয়োগফল (00000111)₂ = +7 (ঘ) BCD-তে 8 বিট, বাইনারিতে 4 বিট; BCD-তে 4 বিট বেশি</span></div></details>
+<span class="ans">(গ) জন্মসাল 2009; বিয়োগফল (00000111)₂ = +7 (ঘ) BCD-তে ৮ বিট, বাইনারিতে ৪ বিট; BCD-তে ৪ বিট বেশি</span></div></details>
 
 <details class="ex"><summary><span class="q"><b>৪.</b> একটি বাংলা ই-বুক অ্যাপে ইংরেজি শব্দ <span class="mono">"Hi"</span> এবং বাংলা অক্ষর <span class="mono">"ক"</span> সংরক্ষণ করা হচ্ছে। পাশাপাশি ব্যাংকের একটি ডিজিটাল টোকেন মেশিনে টোকেন নম্বর <span class="mono">89</span> দেখানো হয়।<br>(ক) ইউনিকোড কী? (খ) বাংলা ভাষার সব অক্ষর ASCII কোডে প্রকাশ করা সম্ভব নয় কেন? (গ) টোকেন নম্বর <span class="mono">89</span>-কে 8421 BCD ও সাধারণ বাইনারিতে প্রকাশ করে পার্থক্য দেখাও। (ঘ) <span class="mono">"Hi"</span> এবং <span class="mono">"ক"</span> সংরক্ষণে UTF-8 এনকোডিংয়ে আলাদাভাবে মোট কত বাইট জায়গা লাগবে? কোড পয়েন্ট বিশ্লেষণ করে ব্যাখ্যা করো।</span></summary><div class="sol">
 <div class="row"><b>(ক)</b><div>বিশ্বের সব ভাষার অক্ষর, অঙ্ক ও প্রতীককে কম্পিউটারে একটি অভিন্ন কোডের মাধ্যমে প্রকাশ করার আন্তর্জাতিক মানদণ্ডকে ইউনিকোড (Unicode) বলে।</div></div>
-<div class="row"><b>(খ)</b><div>ASCII-7 মাত্র 128টি (এবং ASCII-8 সর্বোচ্চ 256টি) অক্ষর ধারণ করতে পারে, যার বেশির ভাগ ইংরেজি বর্ণ, অঙ্ক ও নিয়ন্ত্রণ চিহ্নের জন্য নির্ধারিত। বাংলাসহ পৃথিবীর অসংখ্য ভাষার হাজার হাজার অক্ষর ও যুক্তবর্ণের জন্য এতে পর্যাপ্ত কোড পয়েন্ট নেই।</div></div>
+<div class="row"><b>(খ)</b><div>ASCII-7 মাত্র ১২৮টি (এবং ASCII-8 সর্বোচ্চ ২৫৬টি) অক্ষর ধারণ করতে পারে, যার বেশির ভাগ ইংরেজি বর্ণ, অঙ্ক ও নিয়ন্ত্রণ চিহ্নের জন্য নির্ধারিত। বাংলাসহ পৃথিবীর অসংখ্য ভাষার হাজার হাজার অক্ষর ও যুক্তবর্ণের জন্য এতে পর্যাপ্ত কোড পয়েন্ট নেই।</div></div>
 <div class="row"><b>(গ)</b><ol class="steps">
-  <li><b>8421 BCD:</b> \(8 = 1000\), \(9 = 1001\) → <span class="mono">1000 1001</span> (মোট 8 বিট)।</li>
-  <li><b>সাধারণ বাইনারি:</b> \(89 = 64+16+8+1 = (1011001)_2\) (মোট 7 বিট)।</li>
+  <li><b>8421 BCD:</b> \(8 = 1000\), \(9 = 1001\) → <span class="mono">1000 1001</span> (মোট ৮ বিট)।</li>
+  <li><b>সাধারণ বাইনারি:</b> \(89 = 64+16+8+1 = (1011001)_2\) (মোট ৭ বিট)।</li>
   <li>পার্থক্য: BCD-তে ১ বিট বেশি লাগে, তবে ডিসপ্লেতে প্রতিটি অঙ্ক সরাসরি দেখানো সহজ হয়।</li>
 </ol></div>
 <div class="row"><b>(ঘ)</b><ol class="steps">
   <li><span class="mono">'H'</span> = ASCII 72 (<span class="mono">U+0048</span>) → UTF-8-এ ১ বাইট (<span class="mono">48</span>)।</li>
-  <li><span class="mono">'i'</span> = ASCII 105 (<span class="mono">U+0069</span>) → UTF-8-এ ১ বাইট (<span class="mono">69</span>)। তাই <span class="mono">"Hi"</span> = মোট <b>2 বাইট</b> (16 বিট)।</li>
-  <li><span class="mono">'ক'</span> = ইউনিকোড <span class="mono">U+0995</span> (দশমিক 2453), যা <span class="mono">U+0800</span>–<span class="mono">U+FFFF</span> পরিসরের ভেতরে। ফলে UTF-8-এ <span class="mono">'ক'</span> নেয় <b>3 বাইট</b> (<span class="mono">E0 A6 95</span>, 24 বিট)।</li>
-  <li>সিদ্ধান্ত: দুটি ইংরেজি অক্ষর <span class="mono">"Hi"</span> (2 বাইট)-এর চেয়ে একটিমাত্র বাংলা অক্ষর <span class="mono">"ক"</span> (3 বাইট) সংরক্ষণে ১ বাইট বেশি জায়গা লাগে।</li>
+  <li><span class="mono">'i'</span> = ASCII 105 (<span class="mono">U+0069</span>) → UTF-8-এ ১ বাইট (<span class="mono">69</span>)। তাই <span class="mono">"Hi"</span> = মোট <b>২ বাইট</b> (১৬ বিট)।</li>
+  <li><span class="mono">'ক'</span> = ইউনিকোড <span class="mono">U+0995</span> (দশমিক 2453), যা <span class="mono">U+0800</span>–<span class="mono">U+FFFF</span> পরিসরের ভেতরে। ফলে UTF-8-এ <span class="mono">'ক'</span> নেয় <b>৩ বাইট</b> (<span class="mono">E0 A6 95</span>, ২৪ বিট)।</li>
+  <li>সিদ্ধান্ত: দুটি ইংরেজি অক্ষর <span class="mono">"Hi"</span> (২ বাইট)-এর চেয়ে একটিমাত্র বাংলা অক্ষর <span class="mono">"ক"</span> (৩ বাইট) সংরক্ষণে ১ বাইট বেশি জায়গা লাগে।</li>
 </ol></div>
-<span class="ans">(গ) BCD: 1000 1001 (8 বিট), বাইনারি: 1011001 (7 বিট) (ঘ) "Hi" = 2 বাইট, "ক" = 3 বাইট</span></div></details>
+<span class="ans">(গ) BCD: 1000 1001 (৮ বিট), বাইনারি: 1011001 (৭ বিট) (ঘ) "Hi" = ২ বাইট, "ক" = ৩ বাইট</span></div></details>
 </section>
 
 <section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
@@ -831,8 +831,11 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
       el('line', { x1: 210, y1: 94, x2: 210, y2: 118, style: 'stroke:var(--a)', 'stroke-width': 2.4, 'marker-end': 'url(#hA)' }, cvSvg);
 
       const gBin = r.grouping.binaryFrac ? r.grouping.binaryWhole + '.' + r.grouping.binaryFrac : r.grouping.binaryWhole;
+      const bridgeLbl = cvFrom !== 2 && cvTo !== 2
+        ? 'বাইনারি রূপ (' + (cvFrom === 16 ? '৪→৩' : '৩→৪') + ' বিট দলবদ্ধ)'
+        : 'বাইনারি রূপ (প্রতি অঙ্ক ' + (cvTo === 16 || cvFrom === 16 ? '৪' : '৩') + ' বিট দলে)';
       el('rect', { x: 18, y: 122, width: 384, height: 54, rx: 14, style: 'fill:var(--sheet);stroke:var(--grid-strong)' }, cvSvg);
-      text(cvSvg, 32, 142, 'বাইনারি রূপ (প্রতি অঙ্ক ' + (cvTo === 16 || cvFrom === 16 ? '৪' : '৩') + ' বিট দলে)', '--muted', { style: 'font:600 12px var(--body);fill:var(--muted)' });
+      text(cvSvg, 32, 142, bridgeLbl, '--muted', { style: 'font:600 12px var(--body);fill:var(--muted)' });
       tMono(210, 164, gBin.length > 28 ? gBin.slice(0, 27) + '…' : gBin, '--a', gBin.length > 20 ? 13.5 : 16);
 
       el('line', { x1: 210, y1: 178, x2: 210, y2: 202, style: 'stroke:var(--r)', 'stroke-width': 2.4, 'marker-end': 'url(#hR)' }, cvSvg);
@@ -966,14 +969,18 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
     el('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', style: 'font:700 16px var(--mono);fill:var(' + (v < 0 ? '--b' : '--a') + ')', text: (v > 0 ? '+' : '') + v }, ccSvg);
 
     // Bottom panel: flip-then-add-1 visual bit strip
-    let showBits = info.twosBits, stageLbl = '২-এর পরিপূরক (' + ccW + ' বিট)';
+    let showBits = info.twosBits, stageLbl = '২-এর পরিপূরক (' + bn(ccW) + ' বিট)', isFlipStage = false;
     if (v < 0 && !info.isMinEdge) {
       if (ccStage === 0) { showBits = info.posBits; stageLbl = 'ধাপ ১: ধনাত্মক +' + Math.abs(v) + '-এর বাইনারি'; }
-      else if (ccStage === 1) { showBits = info.flippedBits; stageLbl = 'ধাপ ২: সব বিট উল্টাও (১-এর পরিপূরক)'; }
+      else if (ccStage === 1) { showBits = info.flippedBits; stageLbl = 'ধাপ ২: সব বিট উল্টাও (১-এর পরিপূরক)'; isFlipStage = true; }
       else if (ccStage === 2) { showBits = info.twosBits; stageLbl = 'ধাপ ৩: +1 যোগ করে ২-এর পরিপূরক = ' + v; }
       else { showBits = info.twosBits; stageLbl = 'চূড়ান্ত ২-এর পরিপূরক (' + v + ')'; }
     } else if (info.isMinEdge) {
-      stageLbl = 'বিশেষ প্রান্ত: ' + info.min + '-এর ধনাত্মক সঙ্গী (+' + Math.abs(info.min) + ') ' + bn(ccW) + ' বিটে ধরে না!';
+      const selfComp = N.twosComplementBits(info.twosStr);
+      if (ccStage === 0) { showBits = info.twosBits; stageLbl = 'ধাপ ১: ' + info.min + '-এর বাইনারি (' + info.twosStr + ')'; }
+      else if (ccStage === 1) { showBits = selfComp.onesBits; stageLbl = 'ধাপ ২: সব বিট উল্টে ১-এর পরিপূরক (' + selfComp.ones + ')'; isFlipStage = true; }
+      else if (ccStage === 2) { showBits = selfComp.twosBits; stageLbl = 'ধাপ ৩: +1 যোগ করে আবার ' + selfComp.twos + ' (' + info.min + ')!'; }
+      else { showBits = info.twosBits; stageLbl = 'বিশেষ প্রান্ত: ' + info.min + '-এর ধনাত্মক সঙ্গী (+' + Math.abs(info.min) + ') ' + bn(ccW) + ' বিটে ধরে না!'; }
     }
     el('rect', { x: 14, y: 242, width: 392, height: 92, rx: 16, style: 'fill:var(--sheet);stroke:var(--grid-strong)' }, ccSvg);
     text(ccSvg, 210, 262, stageLbl, v < 0 ? '--b' : '--a', { 'text-anchor': 'middle', style: 'font:700 12.5px var(--body);fill:var(' + (v < 0 ? '--b' : '--a') + ')' });
@@ -981,7 +988,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
     showBits.forEach((bit, i) => {
       const x = bx0 + i * (bw + bgap);
       const isSign = i === 0;
-      const fill = isSign ? (bit ? '--rose' : '--sky') : (ccStage === 1 && v < 0 && !info.isMinEdge ? '--butter' : '--paper');
+      const fill = isSign ? (bit ? '--rose' : '--sky') : (isFlipStage ? '--butter' : '--paper');
       el('rect', { x, y: 272, width: bw, height: 38, rx: 8, style: 'fill:var(' + fill + ');stroke:var(' + (isSign ? (bit ? '--b' : '--a') : '--grid-strong') + ')', 'stroke-width': isSign ? 2 : 1.2 }, ccSvg);
       el('text', { x: x + bw / 2, y: 298, 'text-anchor': 'middle', style: 'font:700 20px var(--mono);fill:var(--ink)', text: bit }, ccSvg);
     });
@@ -1268,8 +1275,8 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 
       work($('#cdWork'), [
         ['প্রতিটি অঙ্কের ৪-বিট 8421 মান', bcd.digits.map(d => d.digit + ' → ' + d.bits).join(', ')],
-        ['একসাথে BCD', bcd.bcdStr + ' (মোট ' + bcd.bcdBits + ' বিট)'],
-        ['তুলনা: সাধারণ বাইনারি (' + bcd.decimal + ')', bcd.binaryStr + ' (' + bcd.binaryBits + ' বিট; পার্থক্য ' + bcd.extraBits + ' বিট)']
+        ['একসাথে BCD', bcd.bcdStr + ' (মোট ' + bn(bcd.bcdBits) + ' বিট)'],
+        ['তুলনা: সাধারণ বাইনারি (' + bcd.decimal + ')', bcd.binaryStr + ' (' + bn(bcd.binaryBits) + ' বিট; পার্থক্য ' + bn(bcd.extraBits) + ' বিট)']
       ]);
     }
   }
@@ -1285,7 +1292,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
   sortGame($('#codeSort'), $('#codeScore'), [
     ['প্রতিটি দশমিক অঙ্ক আলাদাভাবে ৪ বিটে লেখা হয়', 'bcd', '8421 BCD-তে 0–9 প্রতিটি অঙ্ক ৪ বিট করে।'],
     ['বাংলা অক্ষর "অ" (U+0985) প্রকাশ করতে পারে', 'uni', 'বাংলাসহ বিশ্বের সব ভাষা ইউনিকোডে আছে।'],
-    ['৭ বিটে মোট 128টি ইংরেজি অক্ষর ও সংকেত ধরে', 'asc', 'এটি ASCII-7 এর বৈশিষ্ট্য।'],
+    ['৭ বিটে মোট ১২৮টি ইংরেজি অক্ষর ও সংকেত ধরে', 'asc', 'এটি ASCII-7 এর বৈশিষ্ট্য।'],
     ['IBM মেইনফ্রেম কম্পিউটারে ব্যবহৃত ৮-বিট কোড', 'ebc', 'EBCDIC মূলত IBM মেইনফ্রেমে চলে।'],
     ['1010 থেকে 1111 পর্যন্ত ৬টি বিট-বিন্যাস অবৈধ', 'bcd', 'দশমিক অঙ্ক 9 (1001)-এর বেশি হয় না, তাই BCD-তে এগুলো অবৈধ।'],
     ['বড় হাতের A = 65 এবং ছোট হাতের a = 97', 'asc', 'ASCII (এবং ইউনিকোডের প্রথম 128)-এ A=65, a=97।'],
@@ -1314,10 +1321,10 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
     ['৮-বিট ২-এর পরিপূরকে 35 − 22 করার সময় ৯ম বিটে 1 ক্যারি এলে কী করতে হয়?', ['ওভারফ্লো ধরে উত্তর বাতিল করতে হয়', 'ক্যারিটিকে ১-এর ঘরে আবার যোগ করতে হয়', 'ক্যারিটি বাদ দিয়ে বাকি ৮ বিট উত্তর ধরতে হয়', 'উত্তরটি ঋণাত্মক ধরতে হয়'], 2, '২-এর পরিপূরকে ৯ম বিট ক্যারি-আউট বাদ দেওয়া হয়; বাকি 00001101 (+13) সঠিক উত্তর। ক্যারি ১-এর ঘরে যোগ করা হয় ১-এর পরিপূরক বিয়োগে, ২-এর পরিপূরকে নয়।'],
     ['৮-বিট ২-এর পরিপূরকে নিচের কোন যোগফলে ওভারফ্লো ঘটবে?', ['45 + 68', '−50 + 30', '−40 − 60', '100 + 50'], 3, '100 + 50 = 150, যা ৮-বিট সীমা +127-এর চেয়ে বড়, তাই ওভারফ্লো হয় (10010110 = −106 দেখায়)। বাকি তিনটির ফল (+113, −20, −100) সীমার ভেতরে।'],
     ['৮-বিট ২-এর পরিপূরকে −128 (10000000)-এর ২-এর পরিপূরক নিলে কী পাওয়া যায়?', ['10000000 (−128)', '01111111 (+127)', '00000000 (0)', '11111111 (−1)'], 0, '10000000-এর বিট উল্টে 01111111, তার সাথে +1 করলে আবার 10000000-ই হয়, কারণ +128 আট বিটে ধরে না। অনেকে ভুল করে +127 ভেবে বসে।'],
-    [R`\((59)_{10}\)-এর 8421 BCD কোড কোনটি?`, ['111011', '0101 1010', '0011 1011', '0101 1001'], 3, 'BCD-তে 5 = 0101 এবং 9 = 1001, তাই 0101 1001 (8 বিট)। 111011 হলো সাধারণ বাইনারি, BCD নয়।'],
+    [R`\((59)_{10}\)-এর 8421 BCD কোড কোনটি?`, ['111011', '0101 1010', '0011 1011', '0101 1001'], 3, 'BCD-তে 5 = 0101 এবং 9 = 1001, তাই 0101 1001 (৮ বিট)। 111011 হলো সাধারণ বাইনারি, BCD নয়।'],
     ['নিচের কোনটি ৪-বিট 8421 BCD কোডে অবৈধ?', ['1001', '0111', '1010', '0000'], 2, '8421 BCD-তে শুধু 0 (0000) থেকে 9 (1001) বৈধ। 1010 (= 10) থেকে 1111 (= 15) পর্যন্ত ৬টি বিন্যাস অবৈধ।'],
     ['ASCII-7 কোডে মোট কতটি অক্ষর ও সংকেত প্রকাশ করা যায়?', ['64', '128', '256', '65536'], 1, R`৭ বিটে \(2^7 = 128\)টি ভিন্ন কোড হয় (0 থেকে 127)। 256 হলো ASCII-8 বা EBCDIC-এর ধারণক্ষমতা।`],
-    ['UTF-8 এনকোডিংয়ে একটি বাংলা অক্ষর (যেমন "ক", U+0995) সাধারণত কত বাইট জায়গা নেয়?', ['1 বাইট', '2 বাইট', '3 বাইট', '4 বাইট'], 2, 'বাংলা ইউনিকোড ব্লক U+0980 থেকে U+09FF, যা U+0800–U+FFFF পরিসরে পড়ে; তাই UTF-8-এ প্রতিটি বাংলা অক্ষর ৩ বাইট নেয়। ১ বাইট নেয় শুধু ASCII অক্ষর, আর ২ বাইট (UTF-16)-এর সাথে অনেকে UTF-8 গুলিয়ে ফেলে।']
+    ['UTF-8 এনকোডিংয়ে একটি বাংলা অক্ষর (যেমন "ক", U+0995) সাধারণত কত বাইট জায়গা নেয়?', ['১ বাইট', '২ বাইট', '৩ বাইট', '৪ বাইট'], 2, 'বাংলা ইউনিকোড ব্লক U+0980 থেকে U+09FF, যা U+0800–U+FFFF পরিসরে পড়ে; তাই UTF-8-এ প্রতিটি বাংলা অক্ষর ৩ বাইট নেয়। ১ বাইট নেয় শুধু ASCII অক্ষর, আর ২ বাইট (UTF-16)-এর সাথে অনেকে UTF-8 গুলিয়ে ফেলে।']
   ];
   Scholar.mcq(Q);
 })();

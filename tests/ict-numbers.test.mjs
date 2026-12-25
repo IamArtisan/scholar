@@ -127,8 +127,10 @@ test('signedForm, twosComplementBits, fromTwosComplement and circlePoints: all 4
         assert.equal(f.isMinEdge, true);
         assert.equal(f.signMagStr, null);
         assert.equal(f.onesStr, null);
-        // Taking 2's complement of min returns min itself
-        assert.equal(N.twosComplementBits(f.twosStr).twos, f.twosStr);
+        // Taking 2's complement of min returns min itself (1's comp is 0111...1, +1 returns 1000...0)
+        const selfComp = N.twosComplementBits(f.twosStr);
+        assert.equal(selfComp.ones, '0' + '1'.repeat(w - 1));
+        assert.equal(selfComp.twos, f.twosStr);
       } else {
         assert.equal(f.isMinEdge, false);
         assert.equal(f.signMagStr.length, w);

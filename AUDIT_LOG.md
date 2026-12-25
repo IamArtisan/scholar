@@ -221,6 +221,7 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 ### সংখ্যা পদ্ধতি (Number Systems), HSC ICT, Chapter 3
 - **Date and route:** 2026-12-25 · [/hsc/ict/number-systems/](https://scholar.iamartisan.dev/hsc/ict/number-systems/)
 - **Track and topic:** HSC · ICT · Chapter 3 (Part 1, 11 sections): positional and non-positional systems, bases 2/8/10/16, conversions both ways with fractions, 3-bit and 4-bit grouping shortcuts, binary addition and subtraction, signed numbers, 1's and 2's complement, 8-bit 2's complement subtraction and overflow, codes (8421 BCD, ASCII, EBCDIC, Unicode/UTF-8), formula sheet, 4 creative questions, 22 MCQs. First HSC ICT module, so `/hsc/ict/` goes live with it.
+- **Status:** `auto-published`, `publishedAt: 2026-12-25`
 - **Interactive visuals added:**
   - চার পদ্ধতির ওডোমিটার (hero): value 0 to 255 (slider, −1, +1, 0, animated play, rollover jump presets 7/9/15/255), synchronized wheels for bases 2 (8 bits), 8 (3 digits), 10 (3 digits) and 16 (2 digits) with rollover highlights and step panel.
   - যেকোনো ভিত্তি রূপান্তরকারী: text input (whole 0–4095, fraction up to 4 digits, Latin or Bengali digits), from-base and to-base toggles (2, 8, 10, 16), five presets including repeating `0.1` (stops after 8 places with "চলতেই থাকবে") and invalid octal `78`; live diagram (division/multiplication ladder, bit-grouping bridge or place-value blocks) and step panel.
