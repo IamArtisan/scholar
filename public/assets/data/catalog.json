@@ -781,7 +781,31 @@
                 { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
               ]
             },
-            { "n": 3, "slug": "digital-devices", "kind": "chapter", "title": "ডিজিটাল ডিভাইস", "en": "Digital Devices", "status": "soon" },
+            {
+              "n": 3,
+              "slug": "digital-devices",
+              "kind": "chapter",
+              "title": "ডিজিটাল ডিভাইস",
+              "en": "Digital Devices",
+              "status": "auto-published",
+              "publishedAt": "2026-12-25",
+              "sections": 12,
+              "summary": "বুলিয়ান অ্যালজেবরা, স্বতঃসিদ্ধ, উপপাদ্য ও ডি মরগান, মৌলিক-সার্বজনীন-বিশেষ লজিক গেট, সত্যক সারণি, সমীকরণ থেকে বর্তনী ও সরলীকরণ, শুধু NAND ও NOR বাস্তবায়ন, হাফ-ফুল-প্যারালাল অ্যাডার, এনকোডার, ডিকোডার, ফ্লিপ-ফ্লপ (SR, JK, D, T), রেজিস্টার ও কাউন্টার। সিঁড়ির বাতি হিরোসহ ৮টি ইন্টারঅ্যাকটিভ ল্যাব, ১২টি উদাহরণ, ৪টি সৃজনশীল ও ২৪টি MCQ।",
+              "topics": [
+                { "t": "বুলিয়ান অ্যালজেবরা ও উপপাদ্য", "a": "boolean-algebra", "k": "বুলিয়ান অ্যালজেবরা স্বতঃসিদ্ধ উপপাদ্য ডি মরগান সত্যক সারণি দ্বৈততা Boolean algebra postulates De Morgan truth table duality" },
+                { "t": "মৌলিক, সার্বজনীন ও বিশেষ গেট", "a": "logic-gates", "k": "লজিক গেট মৌলিক গেট সার্বজনীন গেট বিশেষ গেট AND OR NOT NAND NOR XOR XNOR logic gate" },
+                { "t": "সমীকরণ ও লজিক বর্তনী", "a": "expr-circuit", "k": "সমীকরণ থেকে বর্তনী বর্তনী থেকে সমীকরণ লজিক সার্কিট expression to circuit truth table equivalence" },
+                { "t": "বুলিয়ান সরলীকরণ", "a": "simplification", "k": "বুলিয়ান সরলীকরণ বণ্টন শোষণ পূরক আইডেম্পোটেন্ট Boolean simplification laws steps" },
+                { "t": "সার্বজনীন গেট দিয়ে বাস্তবায়ন", "a": "universal-gates", "k": "সার্বজনীন গেট শুধু NAND শুধু NOR বাস্তবায়ন universal gate NAND-only NOR-only implementation" },
+                { "t": "হাফ, ফুল ও প্যারালাল অ্যাডার", "a": "adders", "k": "অ্যাডার হাফ অ্যাডার ফুল অ্যাডার প্যারালাল অ্যাডার রিপল ক্যারি ওভারফ্লো half adder full adder 4-bit parallel ripple carry" },
+                { "t": "এনকোডার ও ডিকোডার", "a": "encoder-decoder", "k": "এনকোডার ডিকোডার ৩-থেকে-৮ ৮-থেকে-৩ প্রায়োরিটি encoder decoder 3-to-8 8-to-3" },
+                { "t": "ফ্লিপ-ফ্লপ (SR, JK, D, T)", "a": "flip-flops", "k": "ফ্লিপ-ফ্লপ অনুক্রমিক বর্তনী ক্লক পালস নিষিদ্ধ অবস্থা টগল SR JK D T flip-flop sequential clock toggle forbidden" },
+                { "t": "রেজিস্টার ও কাউন্টার", "a": "registers-counters", "k": "রেজিস্টার শিফট রেজিস্টার কাউন্টার রিপল সিনক্রোনাস মডুলাস রোলওভার টাইমিং ডায়াগ্রাম register shift counter ripple synchronous modulus rollover timing diagram" },
+                { "t": "সূত্রাবলি", "a": "formulas", "k": "সূত্র নিয়মাবলি formula sheet" },
+                { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative questions" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
+              ]
+            },
             { "n": 4, "slug": "web-design-and-html", "kind": "chapter", "title": "ওয়েব ডিজাইন পরিচিতি ও HTML", "en": "Web Design and HTML", "status": "soon" },
             { "n": 5, "slug": "programming-basics", "kind": "chapter", "title": "প্রোগ্রামিংয়ের ধারণা ও সি ভাষার শুরু", "en": "Programming Concepts and C Basics", "status": "soon" },
             { "n": 5, "slug": "c-loops-arrays-functions", "kind": "chapter", "title": "সি ভাষায় লুপ, অ্যারে ও ফাংশন", "en": "Loops, Arrays and Functions in C", "status": "soon" },

@@ -1,0 +1,1636 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ডিজিটাল ডিভাইস · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC | Scholar</title>
+<meta name="description" content="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি অধ্যায় ৩ (ডিজিটাল ডিভাইস): বুলিয়ান অ্যালজেবরা, ডি মরগান, মৌলিক-সার্বজনীন-বিশেষ লজিক গেট, সরলীকরণ, NAND/NOR বাস্তবায়ন, হাফ-ফুল-প্যারালাল অ্যাডার, এনকোডার, ডিকোডার, ফ্লিপ-ফ্লপ, রেজিস্টার ও কাউন্টার। ৮টি ইন্টারঅ্যাকটিভ ল্যাব, ১২টি উদাহরণ, ৪টি সৃজনশীল ও ২৪টি MCQ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/ict/digital-devices/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="ডিজিটাল ডিভাইস · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/ict/digital-devices/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+.stage svg{touch-action:auto}
+.work ol{grid-template-columns:minmax(0,1fr)}
+.big{font-family:var(--mono);font-size:20px;font-weight:600;line-height:1.45;overflow-wrap:anywhere;color:var(--a)}
+.big sub,.readout sub{font-size:.65em}
+.bar{font-style:normal;border-top:1.6px solid currentColor;padding-top:1px;display:inline-block;line-height:1.18}
+.bar:has(.bar){padding-top:4px}
+.btns button.b{min-height:42px;padding:6px 14px}
+.grp-lbl{font-size:14px;font-weight:600;color:var(--muted);margin:2px 0 -4px}
+table.t.tt{margin:0;font-family:var(--mono);font-size:14px}
+table.t.tt th,table.t.tt td{padding:3px 6px}
+table.t.tt th{color:var(--ink)}
+.tt .now td{background:var(--hl);color:var(--hl-ink)}
+.tt .match-col{color:var(--good);font-weight:700}
+table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
+.verdict{font-weight:600;border-radius:14px;padding:9px 13px;margin:0;font-size:15px;line-height:1.5}
+.verdict.ok{background:var(--good-bg);color:var(--good)}
+.verdict.no{background:var(--bad-bg);color:var(--bad)}
+.verdict.warn{background:var(--butter);color:var(--hl-ink)}
+.extra-tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--lilac);color:var(--c);margin-left:6px;vertical-align:2px}
+svg .handle{cursor:pointer}
+.handle:focus-visible .fr{stroke:var(--ink);stroke-width:3}
+.simp-card{background:var(--paper);border-radius:16px;padding:12px 14px;border:2px solid var(--grid-strong)}
+.simp-expr{font-family:var(--mono);font-size:20px;font-weight:600;line-height:1.6;color:var(--ink);text-align:center;margin:4px 0}
+.simp-expr mark{background:var(--hl);color:var(--hl-ink);padding:1px 5px;border-radius:7px}
+.simp-choices{display:grid;grid-template-columns:1fr;gap:8px}
+.simp-choices button.b{text-align:left;width:100%;justify-content:flex-start}
+</style>
+</head>
+<body data-chapter="hsc/ict/digital-devices" data-chapter-title="ডিজিটাল ডিভাইস" data-chapter-sub="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৩">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/ict/">তথ্য ও যোগাযোগ প্রযুক্তি</a><span class="sep">/</span><b aria-current="page">৩. ডিজিটাল ডিভাইস</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৩ (অংশ ২)</div>
+  <h1>ডিজিটাল ডিভাইস<span class="en">Digital Devices</span></h1>
+  <p class="lead">দোতলা বাড়ির সিঁড়ির বাতিটি নিচতলা থেকে জ্বালাতে পারো, আবার দোতলায় উঠে ওখানকার সুইচ চেপে নিভিয়ে দিতে পারো—কোনো প্রোগ্রাম ছাড়াই! নিচের যেকোনো একটি সুইচে চাপ দাও আর দেখো, দুটি সুইচের যুক্তি মিলে কীভাবে বাতিকে নিয়ন্ত্রণ করে।</p>
+
+  <div class="lab" id="sl">
+    <div class="lab-head"><b>দোতলা বাড়ির সিঁড়ির বাতি (XOR)</b><span class="tag">যেকোনো সুইচে চাপ দাও</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="slSvg" viewBox="0 0 420 264" role="group" aria-label="দোতলা বাড়ির সিঁড়ির বাতি এবং নিচতলা ও দোতলার দুটি সুইচ"></svg></div>
+      <div class="controls">
+        <div class="btns">
+          <button class="b" type="button" id="slBtnA">নিচতলার সুইচ A: 0</button>
+          <button class="b" type="button" id="slBtnB">দোতলার সুইচ B: 1</button>
+        </div>
+        <div class="big" id="slBig" aria-live="polite"></div>
+        <div id="slTable" class="tw"></div>
+        <dl class="readout" id="slOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>সিঁড়ির বাতি কীভাবে সিদ্ধান্ত নিল</h6>
+      <ol id="slWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="boolean-algebra" data-title="বুলিয়ান অ্যালজেবরা ও উপপাদ্য" data-n="৩.১">
+<div class="sec-head"><span class="num">৩.১</span><h2>বুলিয়ান অ্যালজেবরা, স্বতঃসিদ্ধ ও ডি মরগান<span class="en">Boolean algebra, postulates, theorems and De Morgan</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ওপরের সিঁড়ির বাতি শুধু দুটি কথা বোঝে—সুইচ ওপরে (<span class="mono">1</span>) না নিচে (<span class="mono">0</span>), বাতি জ্বলছে (<span class="mono">1</span>) না নেভা (<span class="mono">0</span>)। ইংরেজ গণিতবিদ জর্জ বুল (১৮৫৪) সত্য (<span class="mono">1</span>) ও মিথ্যা (<span class="mono">0</span>) নিয়ে যুক্তির যে বীজগণিত তৈরি করেন, তাকে বলে <b>বুলিয়ান অ্যালজেবরা (Boolean algebra)</b>। পরে ১৯৩৭ সালে ক্লড শ্যানন দেখান, বৈদ্যুতিক সুইচের বর্তনী দিয়েই এই অ্যালজেবরা চালানো যায়।</p>
+<ul>
+  <li><b>বুলিয়ান চলক (Boolean variable):</b> যে প্রতীকের মান কেবল <span class="mono">0</span> অথবা <span class="mono">1</span> হতে পারে (যেমন \(A, B, C\))।</li>
+  <li><b>বুলিয়ান ধ্রুবক (Boolean constant):</b> স্থির দুটি মান—<span class="mono">0</span> (মিথ্যা বা নিম্ন ভোল্টেজ) ও <span class="mono">1</span> (সত্য বা উচ্চ ভোল্টেজ)।</li>
+  <li><b>বুলিয়ান পূরক (Complement):</b> কোনো চলক \(A\)-এর বিপরীত মানকে \(\overline{A}\) (বা \(A'\)) লেখা হয়; \(A=0\) হলে \(\overline{A}=1\), আর \(A=1\) হলে \(\overline{A}=0\)।</li>
+</ul>
+<div class="def"><b>বুলিয়ান স্বতঃসিদ্ধ (Boolean postulates):</b> বুলিয়ান অ্যালজেবরায় তিনটি মৌলিক ক্রিয়া চলে—যৌক্তিক যোগ (<b>OR</b>, চিহ্ন \(+\)), যৌক্তিক গুণ (<b>AND</b>, চিহ্ন \(\cdot\)) এবং পূরক (<b>NOT</b>, চিহ্ন \(\overline{\phantom{A}}\))। এখানে সাধারণ বিয়োগ বা ভাগ নেই।
+<div class="tw"><table class="t c mono-t">
+<tr><th>যৌক্তিক যোগ (OR)</th><th>যৌক্তিক গুণ (AND)</th><th>পূরক (NOT)</th></tr>
+<tr><td>0 + 0 = 0</td><td>0 · 0 = 0</td><td><i class="bar">0</i> = 1</td></tr>
+<tr><td>0 + 1 = 1</td><td>0 · 1 = 0</td><td><i class="bar">1</i> = 0</td></tr>
+<tr><td>1 + 0 = 1</td><td>1 · 0 = 0</td><td>—</td></tr>
+<tr><td>1 + 1 = 1</td><td>1 · 1 = 1</td><td>—</td></tr>
+</table></div>
+খেয়াল করো: বাইনারি যোগে \(1+1=10_2\) (ক্যারি 1), কিন্তু বুলিয়ান OR-এ \(1+1=1\)! সংখ্যা পদ্ধতির বাইনারি যোগ দেখতে <a href="/hsc/ict/number-systems/#binary-arith">সংখ্যা পদ্ধতি অধ্যায়টি</a> ঝালিয়ে নিতে পারো।</div>
+
+<h3>বুলিয়ান উপপাদ্য ও দ্বৈততা নীতি</h3>
+<p>যেকোনো জটিল লজিক সমীকরণ ছোট করার জন্য নিচের উপপাদ্যগুলো প্রতি ধাপে কাজে লাগে। প্রতিটি সূত্রের বাঁ পাশের (+ যুক্ত) আর ডান পাশের (· যুক্ত) রূপ একে অপরের <b>দ্বৈত (dual)</b>—একে বলে <b>দ্বৈততা নীতি (Duality principle)</b>: কোনো বৈধ সমীকরণে \(+\) ও \(\cdot\) অদলবদল করলে এবং \(0\) ও \(1\) অদলবদল করলে আরেকটি বৈধ সমীকরণ পাওয়া যায়।</p>
+<div class="tw"><table class="t">
+<tr><th>উপপাদ্যের নাম</th><th>OR রূপ (+)</th><th>AND রূপ (·)</th></tr>
+<tr><td><b>অভেদ সূত্র (Identity)</b></td><td>\(A + 0 = A\)</td><td>\(A \cdot 1 = A\)</td></tr>
+<tr><td><b>শূন্য/এক সূত্র (Null / Annulment)</b></td><td>\(A + 1 = 1\)</td><td>\(A \cdot 0 = 0\)</td></tr>
+<tr><td><b>আইডেম্পোটেন্ট সূত্র (Idempotent)</b></td><td>\(A + A = A\)</td><td>\(A \cdot A = A\)</td></tr>
+<tr><td><b>পূরক সূত্র (Complement)</b></td><td>\(A + \overline{A} = 1\)</td><td>\(A \cdot \overline{A} = 0\)</td></tr>
+<tr><td><b>দ্বি-পূরক সূত্র (Involution)</b></td><td colspan="2">\(\overline{\overline{A}} = A\)</td></tr>
+<tr><td><b>বিনিময় সূত্র (Commutative)</b></td><td>\(A + B = B + A\)</td><td>\(A \cdot B = B \cdot A\)</td></tr>
+<tr><td><b>সংযোজন সূত্র (Associative)</b></td><td>\((A+B)+C = A+(B+C)\)</td><td>\((A\cdot B)\cdot C = A\cdot(B\cdot C)\)</td></tr>
+<tr><td><b>বণ্টন সূত্র (Distributive)</b></td><td>\(A\cdot(B+C) = A\cdot B + A\cdot C\)</td><td>\(A + B\cdot C = (A+B)\cdot(A+C)\)</td></tr>
+<tr><td><b>শোষণ সূত্র (Absorption)</b></td><td>\(A + A\cdot B = A\)</td><td>\(A\cdot(A + B) = A\)</td></tr>
+<tr><td><b>সহায়ক উপপাদ্য (Redundancy)</b></td><td>\(A + \overline{A}\cdot B = A + B\)</td><td>\(A\cdot(\overline{A} + B) = A\cdot B\)</td></tr>
+</table></div>
+
+<h3>সত্যক সারণি ও ডি মরগানের উপপাদ্য</h3>
+<p>কোনো বুলিয়ান সমীকরণের সব সম্ভাব্য ইনপুট সমন্বয়ের বিপরীতে আউটপুট সাজিয়ে যে ছক তৈরি হয়, তাকে বলে <b>সত্যক সারণি (truth table)</b>। ইনপুট চলক \(n\)টি হলে সারণিতে সারি থাকে \(2^n\)টি—২ চলকে ৪ সারি, ৩ চলকে ৮ সারি, ৪ চলকে ১৬ সারি।</p>
+<p>ক্লাসে “কলম <i>অথবা</i> খাতা কোনোটাই আনিনি” বলা আর “কলমও আনিনি <i>এবং</i> খাতাও আনিনি” বলা একই কথা। গণিতবিদ অগাস্টাস ডি মরগান এই যুক্তিই দুটি বিখ্যাত সূত্রে বেঁধেছেন:</p>
+<div class="def"><b>ডি মরগানের উপপাদ্য (De Morgan's theorems):</b><br>
+• <b>২ চলকের জন্য:</b> \(\overline{A+B} = \overline{A}\cdot\overline{B}\) এবং \(\overline{A\cdot B} = \overline{A}+\overline{B}\)<br>
+• <b>৩ চলকের জন্য:</b> \(\overline{A+B+C} = \overline{A}\cdot\overline{B}\cdot\overline{C}\) এবং \(\overline{A\cdot B\cdot C} = \overline{A}+\overline{B}+\overline{C}\)<br>
+মনে রাখার কৌশল: <b>“লম্বা বার ভাঙলে মাঝের চিহ্ন বদলায়”</b> (\(+\) হয় \(\cdot\), আর \(\cdot\) হয় \(+\))।</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১:</b> সত্যক সারণির সাহায্যে ২ চলকের জন্য ডি মরগানের দুটি উপপাদ্য প্রমাণ করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>২টি চলকের জন্য \(2^2 = 4\)টি সম্ভাব্য মান (00, 01, 10, 11) বসিয়ে বামপক্ষ ও ডানপক্ষের কলাম মেলাও।</div></div>
+<div class="tw"><table class="t c mono-t" id="dmTable">
+<tr><th>\(A\)</th><th>\(B\)</th><th>\(\overline{A}\)</th><th>\(\overline{B}\)</th><th>\(\overline{A+B}\)</th><th>\(\overline{A}\cdot\overline{B}\)</th><th>\(\overline{A\cdot B}\)</th><th>\(\overline{A}+\overline{B}\)</th></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</table></div>
+<span class="ans">৫ম ও ৬ষ্ঠ কলাম সমান (\(\overline{A+B}=\overline{A}\cdot\overline{B}\)), এবং ৭ম ও ৮ম কলাম সমান (\(\overline{A\cdot B}=\overline{A}+\overline{B}\))—প্রমাণিত</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ২:</b> ২য় বণ্টন সূত্র \((A + B)\cdot(A + C) = A + B\cdot C\) বীজগাণিতিকভাবে প্রমাণ করো এবং এর দ্বৈত রূপ লেখো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>বামপক্ষ গুণ করে বুলিয়ান আইডেম্পোটেন্ট ও শোষণ সূত্র প্রয়োগ করো।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>\((A+B)\cdot(A+C) = A\cdot A + A\cdot C + B\cdot A + B\cdot C\)</li>
+  <li>আইডেম্পোটেন্ট (\(A\cdot A = A\)) ও বিনিময় সূত্র: \(= A + A\cdot C + A\cdot B + B\cdot C\)</li>
+  <li>প্রথম তিন পদ থেকে \(A\) কমন: \(= A\cdot(1 + C + B) + B\cdot C\)</li>
+  <li>শূন্য/এক সূত্র (\(1 + C + B = 1\)) ও অভেদ সূত্র (\(A\cdot 1 = A\)): \(= A + B\cdot C\)</li>
+  <li>দ্বৈত রূপ (\(+\) ও \(\cdot\) অদলবদল): \(A\cdot B + A\cdot C = A\cdot(B + C)\)</li>
+</ol></div>
+<span class="ans">প্রমাণিত; দ্বৈত রূপ \(A\cdot(B+C)=A\cdot B+A\cdot C\)</span></div></details>
+</section>
+
+<section class="chap" id="logic-gates" data-title="মৌলিক, সার্বজনীন ও বিশেষ গেট" data-n="৩.২">
+<div class="sec-head"><span class="num">৩.২</span><h2>মৌলিক, সার্বজনীন ও বিশেষ লজিক গেট<span class="en">Basic, universal and special logic gates</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বুলিয়ান অ্যালজেবরার নিয়মগুলো বাস্তবে চালানোর জন্য যে ইলেকট্রনিক বর্তনী ব্যবহার করা হয়, তাকে বলে <b>লজিক গেট (logic gate)</b>। গেটগুলো তৈরি হয় অতি ক্ষুদ্র ট্রানজিস্টর সুইচ দিয়ে—ট্রানজিস্টর কীভাবে সুইচ হিসেবে কাজ করে তা দেখতে পারো <a href="/hsc/physics/2nd-paper/semiconductors-and-electronics/#amplifier">সেমিকন্ডাক্টর ও ইলেকট্রনিক্স</a> অধ্যায়ে। আর মৌলিক গেট হাতে-কলমে নেড়েচেড়ে দেখতে <a href="/explore/computing/binary-and-logic/#gates">বাইনারি সংখ্যা ও লজিক গেট</a> পাতাটিও দারুণ সহায়ক।</p>
+<p>লজিক গেট তিন শ্রেণির:</p>
+<ul>
+  <li><b>মৌলিক গেট (Basic gates — ৩টি):</b>
+    <ul>
+      <li><b>OR গেট (\(Y = A + B\)):</b> যেকোনো একটি ইনপুট 1 হলেই আউটপুট 1। যেমন বাসের দুই দরজার কলিং বেল—যেকোনো একটি চাপলেই বেল বাজে।</li>
+      <li><b>AND গেট (\(Y = A \cdot B\)):</b> সব ইনপুট 1 হলে তবেই আউটপুট 1। যেমন ব্যাংকের ভল্ট—ম্যানেজারের চাবি <i>আর</i> গ্রাহকের চাবি দুটোই লাগে।</li>
+      <li><b>NOT গেট বা ইনভার্টার (\(Y = \overline{A}\)):</b> একটিমাত্র ইনপুটকে উল্টে দেয় (0 হলে 1, 1 হলে 0)। যেমন রাস্তার স্বয়ংক্রিয় বাতি—দিনের আলো না থাকলে (0) বাতি জ্বলে (1)।</li>
+    </ul>
+  </li>
+  <li><b>সার্বজনীন গেট (Universal gates — ২টি):</b>
+    <ul>
+      <li><b>NAND গেট (\(Y = \overline{A \cdot B}\)):</b> AND-এর পরে NOT। সব ইনপুট 1 হলে তবেই আউটপুট 0, নইলে 1।</li>
+      <li><b>NOR গেট (\(Y = \overline{A + B}\)):</b> OR-এর পরে NOT। সব ইনপুট 0 হলে তবেই আউটপুট 1, নইলে 0।</li>
+    </ul>
+  </li>
+  <li><b>বিশেষ গেট (Special gates — ২টি):</b>
+    <ul>
+      <li><b>XOR গেট (\(Y = A \oplus B = \overline{A}B + A\overline{B}\)):</b> দুই ইনপুট <b>আলাদা</b> (অর্থাৎ বিজোড় সংখ্যক 1) হলে আউটপুট 1, একই হলে 0। আমাদের হিরোর দোতলা সিঁড়ির বাতি ঠিক এটাই!</li>
+      <li><b>XNOR গেট (\(Y = \overline{A \oplus B} = A\cdot B + \overline{A}\cdot\overline{B}\)):</b> দুই ইনপুট <b>একই</b> হলে আউটপুট 1, আলাদা হলে 0। পাসওয়ার্ড বা বিট মিলিয়ে দেখার (comparator) কাজে এটি লাগে।</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>এক নজরে ২-ইনপুট সব গেটের সত্যক সারণি</h3>
+<div class="tw"><table class="t c mono-t" id="allGatesTable">
+<tr><th>A</th><th>B</th><th>AND<br>\(A\cdot B\)</th><th>OR<br>\(A+B\)</th><th>NAND<br>\(\overline{A\cdot B}\)</th><th>NOR<br>\(\overline{A+B}\)</th><th>XOR<br>\(A\oplus B\)</th><th>XNOR<br>\(\overline{A\oplus B}\)</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+</table></div>
+<div class="note"><b>সাবধান! ৩-ইনপুট XOR বনাম XNOR:</b> ২ ইনপুটের ক্ষেত্রে XOR-এ বিজোড় সংখ্যক 1 থাকলেই আউটপুট 1 হয়। ৩ ইনপুটের ক্ষেত্রেও \(A \oplus B \oplus C = 1\) হয় ঠিক যখন <b>বিজোড় সংখ্যক</b> (১টি বা ৩টি) ইনপুট 1 থাকে! কিন্তু XNOR-এ ৩ ইনপুটের বেলায় \(\overline{A \oplus B \oplus C} = 1\) হয় যখন <b>জোড় সংখ্যক</b> (০টি বা ২টি) ইনপুট 1 থাকে।</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৩:</b> \(A = 1,\ B = 0,\ C = 1\) হলে (i) \(Y_1 = \overline{A\cdot B} + C\) এবং (ii) \(Y_2 = (A \oplus B) \odot C\) (যেখানে \(\odot\) মানে XNOR)-এর মান কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(A = 1,\ B = 0,\ C = 1\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>\(Y_1 = \overline{1\cdot 0} + 1 = \overline{0} + 1 = 1 + 1 = 1\)</li>
+  <li>\(A \oplus B = 1 \oplus 0 = 1\)</li>
+  <li>\(Y_2 = 1 \odot 1 = \overline{1 \oplus 1} = \overline{0} = 1\) (দুই ইনপুট সমান বলে XNOR-এর ফল 1)</li>
+</ol></div>
+<span class="ans">\(Y_1 = 1\) এবং \(Y_2 = 1\)</span></div></details>
+</section>
+
+<section class="chap" id="expr-circuit" data-title="সমীকরণ ও লজিক বর্তনী" data-n="৩.৩">
+<div class="sec-head"><span class="num">৩.৩</span><h2>সমীকরণ থেকে বর্তনী ও বর্তনী থেকে সমীকরণ<span class="en">Circuits from expressions and back</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি বুলিয়ান সমীকরণ দেখে <b>বর্তনী (circuit)</b> আঁকতে হলে কাজের অগ্রাধিকার (precedence) মনে রাখবে: প্রথমে <b>বন্ধনী</b>, তারপর <b>NOT</b>, এরপর <b>AND</b> এবং শেষে <b>OR</b>। উল্টো দিকে, আঁকা বর্তনী থেকে সমীকরণ বের করতে হলে বাঁ দিকের ইনপুট থেকে শুরু করে প্রতিটি গেটের আউটপুটে তার ছোট সমীকরণ লিখতে লিখতে ডান দিকের চূড়ান্ত আউটপুটে পৌঁছাতে হয়।</p>
+<p>নিচের ল্যাবে ৮টি পরিচিত ৩-চলক সমীকরণের যেকোনো একটি বেছে নাও। বাঁয়ের <span class="mono">A, B, C</span> সুইচে চাপ দাও, তারপর <b>“সরলীকৃত রূপ দেখাও”</b> বোতামে চাপ দিয়ে দেখো—গেট অনেক কমে গেলেও পুরো ৮ সারির সত্যক সারণি এক চুলও বদলায় না!</p>
+
+<div class="lab" id="ec">
+  <div class="lab-head"><b>সমীকরণ থেকে বর্তনী ল্যাব</b><span class="tag"><span style="color:var(--r)">━</span> 1 (চালু) · <span style="color:var(--muted)">━</span> 0 (বন্ধ)</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="ecSvg" viewBox="0 0 444 252" role="group" aria-label="তিন চলক A, B, C এর সমীকরণ থেকে আঁকা লজিক বর্তনী"></svg></div>
+    <div class="controls">
+      <div class="grp-lbl">৮টি সমীকরণ থেকে বেছে নাও:</div>
+      <div class="btns" id="ecPicks"></div>
+      <div class="btns">
+        <button class="b" type="button" id="ecSimp">সরলীকৃত রূপ দেখাও</button>
+        <button class="b" type="button" id="ecTogA">A: 1</button>
+        <button class="b" type="button" id="ecTogB">B: 0</button>
+        <button class="b" type="button" id="ecTogC">C: 1</button>
+      </div>
+      <div class="big" id="ecExpr" aria-live="polite"></div>
+      <p class="verdict ok" id="ecMsg" aria-live="polite"></p>
+      <div id="ecTable" class="tw"></div>
+    </div>
+  </div>
+  <div class="work">
+    <h6>বর্তনীর ভেতরের সিগন্যাল</h6>
+    <ol id="ecWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৪:</b> একটি বর্তনীতে প্রথম ধাপে \(A\) ও \(B\) একটি OR গেটে যায় (\(g_1\)) এবং \(C\) একটি NOT গেটে যায় (\(g_2\))। দ্বিতীয় ধাপে \(g_1\) ও \(g_2\) একটি NAND গেটে ঢুকে আউটপুট \(Y\) দেয়। বর্তনীটির সমীকরণ লেখো এবং \(A=0, B=1, C=0\) হলে \(Y\) নির্ণয় করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>বাঁ থেকে ডানে প্রতিটি গেটের আউটপুট আলাদাভাবে লিখে চূড়ান্ত গেটে বসাও।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>প্রথম OR গেট: \(g_1 = A + B\)</li>
+  <li>NOT গেট: \(g_2 = \overline{C}\)</li>
+  <li>শেষ NAND গেট: \(Y = \overline{g_1 \cdot g_2} = \overline{(A + B)\cdot \overline{C}}\)</li>
+  <li>মান বসিয়ে (\(A=0, B=1, C=0\)): \(g_1 = 0+1 = 1\), \(g_2 = \overline{0} = 1\), তাই \(Y = \overline{1\cdot 1} = \overline{1} = 0\)।</li>
+</ol></div>
+<span class="ans">\(Y = \overline{(A+B)\cdot\overline{C}}\); প্রদত্ত মানে \(Y = 0\)</span></div></details>
+</section>
+
+<section class="chap" id="simplification" data-title="বুলিয়ান সরলীকরণ" data-n="৩.৪">
+<div class="sec-head"><span class="num">৩.৪</span><h2>বুলিয়ান সমীকরণের সরলীকরণ<span class="en">Boolean simplification step by step</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি মোবাইল প্রসেসরে শত শত কোটি গেট থাকে। বুলিয়ান সরলীকরণ করে যদি ১০টি গেটের কাজ ৩টি গেটে সারা যায়, তবে চিপের আকার কমে, খরচ কমে, বিদ্যুৎ কম পোড়ে আর গতিও বাড়ে। সরলীকরণের কার্যকর চার ধাপ:</p>
+<ol class="method">
+  <li><span>লম্বা পূরক (বার) থাকলে আগে <b>ডি মরগানের উপপাদ্য</b> দিয়ে ভেঙে নাও, আর জোড়া বার থাকলে <b>দ্বি-পূরক সূত্রে</b> কাটো।</span></li>
+  <li><span>সাধারণ চলক (কমন) থাকলে <b>বণ্টন সূত্রে</b> কমন নাও, অথবা বন্ধনী গুণ করে ছড়াও।</span></li>
+  <li><span><b>পূরক সূত্র</b> (\(A+\overline{A}=1\), \(A\cdot\overline{A}=0\)), <b>আইডেম্পোটেন্ট</b> (\(A+A=A\)) ও <b>শোষণ সূত্র</b> (\(A+AB=A\)) লাগিয়ে বাড়তি পদ বাদ দাও।</span></li>
+  <li><span>সব শেষে ২–৩টি মান বসিয়ে বা সত্যক সারণি দিয়ে মূল ও সরলীকৃত সমীকরণ সমান কি না যাচাই করো।</span></li>
+</ol>
+
+<div class="lab" id="sp">
+  <div class="lab-head"><b>ধাপে ধাপে সরলীকরণ অনুশীলন</b><span class="tag">প্রতি ধাপে ঠিক পরের সূত্রটি বেছে নাও</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="spSvg" viewBox="0 0 420 284" role="img" aria-label="বুলিয়ান সরলীকরণের ধাপে ধাপে সিঁড়ি"></svg></div>
+    <div class="controls">
+      <div class="grp-lbl">সমস্যা বেছে নাও (৬টি):</div>
+      <div class="btns" id="spProbs"></div>
+      <div class="simp-card">
+        <div class="small" id="spStepLbl">ধাপ ১</div>
+        <div class="simp-expr" id="spCur" aria-live="polite"></div>
+      </div>
+      <div class="grp-lbl">হলুদ অংশে কোন সূত্র খাটবে?</div>
+      <div class="simp-choices" id="spChoices"></div>
+      <p class="verdict" id="spMsg" aria-live="polite" hidden></p>
+      <div class="btns">
+        <button class="b" type="button" id="spHint">ইঙ্গিত দেখো</button>
+        <button class="b" type="button" id="spReveal">ধাপটি দেখাও</button>
+        <button class="b" type="button" id="spReset">আবার শুরু</button>
+      </div>
+      <dl class="readout" id="spOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>এখন পর্যন্ত প্রয়োগ করা সূত্রগুলো</h6>
+    <ol id="spWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৫:</b> সরল করো: \(F = \overline{A}\cdot B + A\cdot\overline{B} + A\cdot B\)</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>\(A\cdot B\)-কে আইডেম্পোটেন্ট সূত্রে দুবার লিখে (অথবা শেষ দুই পদ থেকে \(A\) কমন নিয়ে) পূরক সূত্র লাগাও।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>শেষ দুই পদ থেকে \(A\) কমন: \(F = \overline{A}\cdot B + A\cdot(\overline{B} + B)\)</li>
+  <li>পূরক ও অভেদ সূত্র (\(\overline{B}+B=1\), \(A\cdot 1=A\)): \(F = \overline{A}\cdot B + A = A + \overline{A}\cdot B\)</li>
+  <li>সহায়ক উপপাদ্য (\(A + \overline{A}\cdot B = A + B\)): \(F = A + B\)</li>
+</ol></div>
+<span class="ans">\(F = A + B\)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৬:</b> সরল করো: \(F = \overline{\overline{A+B} + \overline{A+C}}\)</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>প্রথমে সবচেয়ে ওপরের বার ভাঙো (ডি মরগান), তারপর জোড়া বার কাটো, শেষে ২য় বণ্টন সূত্র লাগাও।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>ডি মরগান: \(F = \overline{\overline{A+B}} \cdot \overline{\overline{A+C}}\)</li>
+  <li>দ্বি-পূরক সূত্র (\(\overline{\overline{X}}=X\)): \(F = (A+B)\cdot(A+C)\)</li>
+  <li>২য় বণ্টন সূত্র: \(F = A + B\cdot C\)</li>
+</ol></div>
+<span class="ans">\(F = A + B\cdot C\)</span></div></details>
+</section>
+
+<section class="chap" id="universal-gates" data-title="সার্বজনীন গেট দিয়ে বাস্তবায়ন" data-n="৩.৫">
+<div class="sec-head"><span class="num">৩.৫</span><h2>শুধু NAND ও শুধু NOR গেট দিয়ে বাস্তবায়ন<span class="en">NAND-only and NOR-only implementations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>চিপ তৈরির কারখানায় অনেক রকম গেট আলাদাভাবে বানানোর চেয়ে এক ধরনের গেট কোটি কোটি বানানো অনেক সস্তা ও নির্ভরযোগ্য। যেহেতু শুধু <b>NAND</b> গেট দিয়েই NOT, AND, OR—অর্থাৎ যেকোনো বুলিয়ান ফাংশন বানানো যায়, আবার শুধু <b>NOR</b> গেট দিয়েও সব বানানো যায়, তাই NAND ও NOR-কে <b>সার্বজনীন গেট (universal gate)</b> বলে।</p>
+<p><b>রূপান্তরের মূল কৌশল:</b> সমীকরণের ওপর পরপর <b>দুটি পূরক (ডাবল বার)</b> বসাও (\(\overline{\overline{Y}} = Y\))। ভেতরের একটি বার ডি মরগান দিয়ে ভাঙলে NAND-এর বেলায় সব \(+\) বদলে \(\cdot\) (NAND আকার) হয়, আর NOR-এর বেলায় সব \(\cdot\) বদলে \(+\) (NOR আকার) হয়।</p>
+
+<div class="tw"><table class="t c" id="uniTable">
+<tr><th>কাঙ্ক্ষিত গেট</th><th>শুধু NAND গেটের সংখ্যা</th><th>শুধু NOR গেটের সংখ্যা</th><th>মূল কৌশল</th></tr>
+<tr><td><b>NOT</b></td><td>1</td><td>1</td><td>একই ইনপুট দুই পিনে: \(\overline{A\cdot A}=\overline{A}\) বা \(\overline{A+A}=\overline{A}\)</td></tr>
+<tr><td><b>AND</b></td><td>2</td><td>3</td><td>NAND-এর পর NOT; NOR-এ \(\overline{\overline{A}+\overline{B}}\)</td></tr>
+<tr><td><b>OR</b></td><td>3</td><td>2</td><td>NAND-এ \(\overline{\overline{A}\cdot\overline{B}}\); NOR-এর পর NOT</td></tr>
+<tr><td><b>XOR</b></td><td>4</td><td>5</td><td>NAND-এ ৪টি; NOR-এ XNOR (৪টি) + NOT (১টি) = ৫টি</td></tr>
+<tr><td><b>XNOR</b></td><td>5</td><td>4</td><td>NAND-এ XOR (৪টি) + NOT (১টি) = ৫টি; NOR-এ ৪টি</td></tr>
+</table></div>
+
+<div class="lab" id="ug">
+  <div class="lab-head"><b>শুধু NAND বা শুধু NOR ল্যাব</b><span class="tag">পরিবার ও গেট বেছে ইনপুটে চাপ দাও</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="ugSvg" viewBox="0 0 460 250" role="group" aria-label="শুধু NAND অথবা শুধু NOR গেট দিয়ে অন্য গেট তৈরির বর্তনী"></svg></div>
+    <div class="controls">
+      <div class="grp-lbl">কোন সার্বজনীন গেট ব্যবহার করবে:</div>
+      <div class="btns" id="ugFam">
+        <button class="b on" type="button" data-f="NAND">শুধু NAND</button>
+        <button class="b" type="button" data-f="NOR">শুধু NOR</button>
+      </div>
+      <div class="grp-lbl">কোন গেট বানাবে:</div>
+      <div class="btns" id="ugTgt"></div>
+      <dl class="readout" id="ugOut"></dl>
+      <div id="ugTable" class="tw"></div>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কেন এটি আসল গেটের সমান</h6>
+    <ol id="ugWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৭:</b> \(Y = A + B\cdot C\) সমীকরণটিকে শুধু <b>NAND</b> গেট দিয়ে প্রকাশ করো এবং মোট কয়টি NAND গেট লাগবে নির্ণয় করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ওপরে ডাবল বার বসিয়ে ভেতরের বারটি ডি মরগান দিয়ে ভাঙো যেন কোথাও \(+\) না থাকে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>ডাবল বার: \(Y = \overline{\overline{A + B\cdot C}}\)</li>
+  <li>ভেতরের বারে ডি মরগান: \(Y = \overline{\overline{A} \cdot \overline{B\cdot C}}\)</li>
+  <li>গেট গণনা: (১) \(\overline{A} = \overline{A\cdot A}\) বানাতে ১টি NAND, (২) \(\overline{B\cdot C}\) বানাতে ১টি NAND, (৩) দুটির NAND করে \(Y\) পেতে ১টি NAND।</li>
+</ol></div>
+<span class="ans">\(Y = \overline{\overline{A}\cdot\overline{B\cdot C}}\); মোট ৩টি NAND গেট</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৮:</b> \(Y = A\cdot B + C\) সমীকরণটিকে শুধু <b>NOR</b> গেট দিয়ে প্রকাশ করো এবং মোট কয়টি NOR গেট লাগবে নির্ণয় করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>প্রতিটি গুণফল (\(\cdot\))-কে ডি মরগান দিয়ে যোগফলের পূরকে (\(+\) আকারে) নিয়ে যাও।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>প্রথমে \(A\cdot B = \overline{\overline{A} + \overline{B}}\) (এতে \(\overline{A}\), \(\overline{B}\) ও তাদের NOR মিলে ৩টি NOR গেট)।</li>
+  <li>এখন \(Y = \overline{\overline{A} + \overline{B}} + C\)।</li>
+  <li>পুরোটার ওপর ডাবল বার: \(Y = \overline{\overline{\overline{\overline{A}+\overline{B}} + C}}\) (আরও ২টি NOR গেট—একটি যোগ করে উল্টাতে, শেষেরটি আবার উল্টাতে)।</li>
+  <li>মোট NOR গেট = \(3 + 2 = 5\)টি।</li>
+</ol></div>
+<span class="ans">\(Y = \overline{\overline{\overline{\overline{A}+\overline{B}} + C}}\); মোট ৫টি NOR গেট</span></div></details>
+</section>
+
+<section class="chap" id="adders" data-title="হাফ, ফুল ও প্যারালাল অ্যাডার" data-n="৩.৬">
+<div class="sec-head"><span class="num">৩.৬</span><h2>অ্যাডার: হাফ অ্যাডার, ফুল অ্যাডার ও প্যারালাল অ্যাডার<span class="en">Half adder, full adder and 4-bit parallel adder</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ক্যালকুলেটর বা প্রসেসরের গাণিতিক যুক্তি অংশ (ALU)-এর সবচেয়ে মৌলিক কাজ হলো বাইনারি যোগ। যে সমবায় বর্তনী (combinational circuit) বাইনারি বিট যোগ করে যোগফল (Sum, \(S\)) ও হাতে থাকা বিট বা <b>ক্যারি (carry, \(C\))</b> বের করে, তাকে বলে <b>অ্যাডার (adder)</b>।</p>
+<ul>
+  <li><b>হাফ অ্যাডার (Half Adder):</b> ২টি বিট (\(A, B\)) যোগ করে। আগের ঘর থেকে আসা কোনো ক্যারি এটি নিতে পারে না। এতে লাগে ১টি XOR এবং ১টি AND গেট।</li>
+  <li><b>ফুল অ্যাডার (Full Adder):</b> ৩টি বিট (\(A, B\) এবং আগের ঘরের ক্যারি \(C_{in}\)) যোগ করে যোগফল \(S\) ও পরের ঘরের ক্যারি \(C_{out}\) বের করে। <b>২টি হাফ অ্যাডার ও ১টি OR গেট</b> জুড়ে একটি ফুল অ্যাডার তৈরি করা যায়!</li>
+  <li><b>৪-বিট প্যারালাল অ্যাডার (4-bit Parallel / Ripple-Carry Adder):</b> ৪টি ফুল অ্যাডার পাশাপাশি বসিয়ে প্রতিটি ঘরের \(C_{out}\)-কে পরের ঘরের \(C_{in}\)-এ দিলে ৪ বিটের দুটি সংখ্যা (\(0\) থেকে \(15\)) একসাথে যোগ করা যায়। প্রথম ঘরের \(C_{in} = 0\) থাকে, আর শেষ ঘরের ক্যারি \(C_4 = 1\) হলে ৪ বিটে <b>ওভারফ্লো (overflow)</b> ঘটে (যেমন \(15 + 1 = 16 = 10000_2\))।</li>
+</ul>
+<div class="def"><b>অ্যাডারের সমীকরণ:</b><br>
+• <b>হাফ অ্যাডার:</b> \(S = A \oplus B,\qquad C = A\cdot B\)<br>
+• <b>ফুল অ্যাডার:</b> \(S = A \oplus B \oplus C_{in},\qquad C_{out} = A\cdot B + (A \oplus B)\cdot C_{in}\)</div>
+
+<div class="lab" id="ad">
+  <div class="lab-head"><b>হাফ, ফুল ও ৪-বিট প্যারালাল অ্যাডার ল্যাব</b><span class="tag">মোড বেছে বিট যোগ করো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="adSvg" viewBox="0 0 460 284" role="group" aria-label="হাফ অ্যাডার, ফুল অ্যাডার অথবা ৪-বিট প্যারালাল অ্যাডারের বর্তনী"></svg></div>
+    <div class="controls">
+      <div class="btns" id="adMode">
+        <button class="b on" type="button" data-m="half">হাফ অ্যাডার</button>
+        <button class="b" type="button" data-m="full">ফুল অ্যাডার</button>
+        <button class="b" type="button" data-m="par">৪-বিট প্যারালাল</button>
+      </div>
+      <div id="adSingleBox">
+        <div class="big" id="adBig" aria-live="polite"></div>
+        <div id="adTable" class="tw"></div>
+      </div>
+      <div id="adParBox" hidden>
+        <div class="ctl"><label for="adA">সংখ্যা A (0 থেকে 15) <output id="adAo"></output></label><input type="range" id="adA" min="0" max="15" step="1" value="11"></div>
+        <div class="ctl"><label for="adB">সংখ্যা B (0 থেকে 15) <output id="adBo"></output></label><input type="range" id="adB" min="0" max="15" step="1" value="6"></div>
+        <div class="btns">
+          <button class="b" type="button" id="adStep">এক ঘর করে দেখাও</button>
+          <button class="b" type="button" data-pa="11" data-pb="6">11 + 6</button>
+          <button class="b" type="button" data-pa="15" data-pb="1">15 + 1</button>
+          <button class="b" type="button" data-pa="15" data-pb="15">15 + 15</button>
+          <button class="b" type="button" data-pa="0" data-pb="0">0 + 0</button>
+        </div>
+        <p class="verdict" id="adMsg" aria-live="polite" hidden></p>
+        <dl class="readout" id="adOut"></dl>
+      </div>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ধাপে ধাপে যোগের হিসাব</h6>
+    <ol id="adWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৯:</b> দুটি হাফ অ্যাডার ও একটি OR গেট দিয়ে কীভাবে একটি ফুল অ্যাডার তৈরি হয়, সমীকরণসহ দেখাও এবং \(A=1, B=1, C_{in}=1\) বসিয়ে যাচাই করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>১ম হাফ অ্যাডারে \(A, B\) যোগ করো; তার যোগফল \(S_1\) ও \(C_{in}\) ২য় হাফ অ্যাডারে দাও; দুই ক্যারি OR করো।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>১ম হাফ অ্যাডার: \(S_1 = A \oplus B\) এবং \(C_1 = A\cdot B\)।</li>
+  <li>২য় হাফ অ্যাডার (\(S_1\) ও \(C_{in}\)): \(S = S_1 \oplus C_{in} = A \oplus B \oplus C_{in}\) এবং \(C_2 = S_1 \cdot C_{in} = (A \oplus B)\cdot C_{in}\)।</li>
+  <li>OR গেট: \(C_{out} = C_1 + C_2 = A\cdot B + (A \oplus B)\cdot C_{in}\)।</li>
+  <li>যাচাই (\(1, 1, 1\)): \(S_1 = 1\oplus 1 = 0\), \(C_1 = 1\cdot 1 = 1\); \(S = 0\oplus 1 = 1\), \(C_2 = 0\cdot 1 = 0\); \(C_{out} = 1 + 0 = 1\)। অর্থাৎ \(1+1+1 = 11_2 = 3\)।</li>
+</ol></div>
+<span class="ans">\(S=1,\ C_{out}=1\) (সঠিক)</span></div></details>
+</section>
+
+<section class="chap" id="encoder-decoder" data-title="এনকোডার ও ডিকোডার" data-n="৩.৭">
+<div class="sec-head"><span class="num">৩.৭</span><h2>এনকোডার ও ডিকোডার<span class="en">Encoder and decoder</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কীবোর্ডে তুমি যখন একটি বোতাম চাপো, তখন অনেকগুলো তারের মধ্য থেকে নির্দিষ্ট একটি তারে সিগন্যাল যায়, আর ভেতরের বর্তনী সেটিকে ছোট একটি বাইনারি কোডে বদলে প্রসেসরে পাঠায়—এটাই <b>এনকোডার (encoder)</b>। ঠিক উল্টো দিকে, প্রসেসর থেকে আসা ছোট একটি বাইনারি কোড পড়ে নির্দিষ্ট একটি ডিসপ্লে লাইন বা মেমোরি ঘর চালু করে দেয় <b>ডিকোডার (decoder)</b>।</p>
+
+<div class="tw"><table class="t">
+<tr><th>বৈশিষ্ট্য</th><th>এনকোডার (Encoder)</th><th>ডিকোডার (Decoder)</th></tr>
+<tr><td><b>কাজ</b></td><td>মানুষের বোধগম্য সিগন্যালকে বাইনারি কোডে রূপান্তর</td><td>বাইনারি কোডকে মানুষের বোধগম্য আউটপুট লাইনে রূপান্তর</td></tr>
+<tr><td><b>ইনপুট → আউটপুট</b></td><td>সর্বোচ্চ \(2^n\)টি ইনপুট → \(n\)টি আউটপুট (যেমন \(8 \to 3\))</td><td>\(n\)টি ইনপুট → সর্বোচ্চ \(2^n\)টি আউটপুট (যেমন \(3 \to 8\))</td></tr>
+<tr><td><b>প্রধান গেট</b></td><td>মূলত OR গেট</td><td>NOT ও AND গেট</td></tr>
+<tr><td><b>ব্যবহার</b></td><td>কীবোর্ড, ইনপুট ডিভাইস, ডেটা সংকোচন</td><td>ডিসপ্লে ড্রাইভার, মেমোরি ঠিকানা নির্বাচন (RAM), আউটপুট ডিভাইস</td></tr>
+</table></div>
+
+<div class="def"><b>৮-থেকে-৩ এনকোডার (অক্টাল-টু-বাইনারি) সমীকরণ:</b> (এক সময়ে ঠিক একটি ইনপুট লাইন 1 ধরলে)<br>
+\(X = D_4 + D_5 + D_6 + D_7\)<br>
+\(Y = D_2 + D_3 + D_6 + D_7\)<br>
+\(Z = D_1 + D_3 + D_5 + D_7\)<br>
+<b>৩-থেকে-৮ ডিকোডার (বাইনারি-টু-অক্টাল):</b> ইনপুট \(A, B, C\) হলে ঠিক একটি লাইন \(D_i = 1\) হয়; যেমন \(D_0 = \overline{A}\cdot\overline{B}\cdot\overline{C}\), \(D_5 = A\cdot\overline{B}\cdot C\), \(D_7 = A\cdot B\cdot C\)।</div>
+
+<div class="lab" id="ed">
+  <div class="lab-head"><b>৩-থেকে-৮ ডিকোডার ও ৮-থেকে-৩ এনকোডার ল্যাব</b><span class="tag">ছবির লাইনে বা বোতামে চাপ দাও</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="edSvg" viewBox="0 0 440 288" role="group" aria-label="৩-থেকে-৮ ডিকোডার ও ৮-থেকে-৩ এনকোডারের ইন্টারঅ্যাকটিভ ব্লক চিত্র"></svg></div>
+    <div class="controls">
+      <div class="btns" id="edMode">
+        <button class="b on" type="button" data-m="dec">৩-থেকে-৮ ডিকোডার</button>
+        <button class="b" type="button" data-m="enc">৮-থেকে-৩ এনকোডার</button>
+      </div>
+      <div id="edDecBox">
+        <div class="grp-lbl">বাইনারি ইনপুট A, B, C বদলাও:</div>
+        <div class="btns">
+          <button class="b" type="button" id="edA">A: 1</button>
+          <button class="b" type="button" id="edB">B: 0</button>
+          <button class="b" type="button" id="edC">C: 1</button>
+        </div>
+        <div class="big" id="edMin" aria-live="polite"></div>
+      </div>
+      <div id="edEncBox" hidden>
+        <div class="grp-lbl">ইনপুট লাইন D₀–D₇ ট্যাপ করো (একাধিক বা ০টি পরীক্ষা করো!):</div>
+        <div class="btns" id="edLines"></div>
+        <div class="btns">
+          <button class="b" type="button" id="edPreOne">শুধু D5</button>
+          <button class="b" type="button" id="edPreZero">০টি ইনপুট</button>
+          <button class="b" type="button" id="edPreTwo">D2 ও D4 একসাথে</button>
+        </div>
+      </div>
+      <p class="verdict" id="edMsg" aria-live="polite" hidden></p>
+      <dl class="readout" id="edOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ভেতরের লজিক সমীকরণ</h6>
+    <ol id="edWork"></ol>
+  </div>
+</div>
+
+<div class="note"><b>সাধারণ এনকোডারের দুটি সীমাবদ্ধতা:</b> (১) কোনো ইনপুটই চালু না থাকলে (\(0\)টি সক্রিয়) আউটপুট <span class="mono">000</span> দেখায়, যা \(D_0 = 1\)-এর সাথে আলাদা করা যায় না! (২) একসাথে দুটি ইনপুট চাপলে (যেমন \(D_2\) ও \(D_4\)) OR গেটগুলো মিলে <span class="mono">110</span> (অর্থাৎ ভুল করে \(6\)) দেখায়! <span class="extra-tag">বাড়তি জানা</span> বাস্তব সার্কিটে এই দুই সমস্যা এড়াতে <b>প্রায়োরিটি এনকোডার (Priority Encoder)</b> ব্যবহার করা হয়, যা সর্বোচ্চ নম্বরের সক্রিয় ইনপুটটি বেছে নেয় এবং একটি আলাদা Valid (\(V\)) বিট দেয়।</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১০:</b> (i) ১৬টি মেমোরি লাইন নির্বাচন করতে কত-থেকে-কত ডিকোডার লাগবে? (ii) একটি সাধারণ ৮-থেকে-৩ এনকোডারে শুধু \(D_6 = 1\) হলে আউটপুট কত হবে, আর ভুলবশত \(D_1 = 1\) ও \(D_4 = 1\) একসাথে চালু হলে আউটপুট কত দেখাবে?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>ডিকোডারে \(2^n\) আউটপুটের জন্য \(n\)টি ইনপুট; এনকোডারে \(X=D_4+D_5+D_6+D_7\), \(Y=D_2+D_3+D_6+D_7\), \(Z=D_1+D_3+D_5+D_7\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>\(2^n = 16 = 2^4 \Rightarrow n = 4\)। তাই <b>৪-থেকে-১৬ ডিকোডার</b> লাগবে।</li>
+  <li>শুধু \(D_6 = 1\) হলে: \(X = 1,\ Y = 1,\ Z = 0 \Rightarrow (110)_2 = 6\) (সঠিক)।</li>
+  <li>\(D_1 = 1\) ও \(D_4 = 1\) একসাথে হলে: \(X = D_4 = 1,\ Y = 0,\ Z = D_1 = 1 \Rightarrow (101)_2 = 5\) (ভুল কোড, সংঘর্ষ ঘটেছে!)।</li>
+</ol></div>
+<span class="ans">(i) ৪-থেকে-১৬ ডিকোডার; (ii) D₆-এ 110 (6), কিন্তু D₁ ও D₄ একসাথে দিলে ভুল করে 101 (5) দেখায়</span></div></details>
+</section>
+
+<section class="chap" id="flip-flops" data-title="ফ্লিপ-ফ্লপ (SR, JK, D, T)" data-n="৩.৮">
+<div class="sec-head"><span class="num">৩.৮</span><h2>ফ্লিপ-ফ্লপ: বিট মনে রাখার বর্তনী<span class="en">Sequential circuits and flip-flops (SR, JK, D, T)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>অ্যাডার, এনকোডার বা ডিকোডারের আউটপুট শুধু <b>বর্তমান ইনপুটের</b> ওপর নির্ভর করে; ইনপুট বদলালেই আউটপুট সাথে সাথে বদলে যায়—এগুলো <b>সমবায় বর্তনী (combinational circuit)</b>। কিন্তু কম্পিউটারকে তো আগের তথ্য মনে রাখতে হয়! যে বর্তনীর আউটপুট বর্তমান ইনপুটের পাশাপাশি <b>আগের অবস্থার (মেমোরি)</b> ওপরও নির্ভর করে, তাকে বলে <b>অনুক্রমিক বর্তনী (sequential circuit)</b>।</p>
+<div class="def"><b>ফ্লিপ-ফ্লপ (Flip-Flop):</b> এক বিট (<span class="mono">0</span> বা <span class="mono">1</span>) তথ্য স্থায়ীভাবে (বিদ্যুৎ থাকা পর্যন্ত) ধরে রাখতে পারে এমন ক্লক-নিয়ন্ত্রিত মেমোরি বর্তনীকে ফ্লিপ-ফ্লপ বলে। এর দুটি পরস্পর বিপরীত আউটপুট থাকে—\(Q\) এবং \(\overline{Q}\)। সাধারণত একটি নিয়মিত স্পন্দন বা <b>ক্লক পালস (clock pulse, CLK)</b> এলে তবেই এর অবস্থা বদলায়।</div>
+
+<p>পাঠ্যসূচিতে চার ধরনের ফ্লিপ-ফ্লপ গুরুত্বপূর্ণ:</p>
+<ul>
+  <li><b>SR ফ্লিপ-ফ্লপ (Set–Reset):</b> \(S=1, R=0\) দিলে \(Q=1\) (সেট); \(S=0, R=1\) দিলে \(Q=0\) (রিসেট); \(S=0, R=0\) দিলে আগের মান ধরে রাখে (Hold)। কিন্তু <b>\(S=1, R=1\) হলো নিষিদ্ধ (Forbidden) অবস্থা</b>—এতে \(Q\) ও \(\overline{Q}\) আর পরস্পরের বিপরীত থাকে না এবং ইনপুট 0,0 করলে ফলাফল অনিশ্চিত হয়ে পড়ে।</li>
+  <li><b>JK ফ্লিপ-ফ্লপ:</b> SR-এর নিষিদ্ধ অবস্থার সমাধান! এখানে \(J=1, K=1\) দিলে আউটপুট অচল না হয়ে প্রতি ক্লক পালসে উল্টে যায়—একে বলে <b>টগল (Toggle)</b> (\(Q_{\text{next}} = \overline{Q}\))।</li>
+  <li><b>D ফ্লিপ-ফ্লপ (Data / Delay):</b> একটিমাত্র ইনপুট \(D\) (ভেতরে \(K = \overline{D}\) সংযুক্ত)। ক্লক এলে সরাসরি \(Q_{\text{next}} = D\) হয়—কোনো নিষিদ্ধ অবস্থা নেই। মেমোরি ও রেজিস্টার তৈরিতে এটি সেরা।</li>
+  <li><b>T ফ্লিপ-ফ্লপ (Toggle):</b> JK-এর দুই পিন একসাথে জুড়ে (\(J=K=T\)) তৈরি। \(T=0\) হলে মান ধরে রাখে, \(T=1\) হলে প্রতি ক্লকে টগল করে (\(Q_{\text{next}} = Q \oplus T\))। কাউন্টার তৈরিতে এটি মূল ভিত্তি।</li>
+</ul>
+
+<div class="lab" id="ff">
+  <div class="lab-head"><b>ফ্লিপ-ফ্লপ ও ক্লক পালস ল্যাব</b><span class="tag">ইনপুট ঠিক করে ⚡ ক্লক পালস চাপো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="ffSvg" viewBox="0 0 420 278" role="img" aria-label="SR, JK, D এবং T ফ্লিপ-ফ্লপের অবস্থা ও ক্লক ইতিহাস"></svg></div>
+    <div class="controls">
+      <div class="btns" id="ffType">
+        <button class="b on" type="button" data-t="SR">SR</button>
+        <button class="b" type="button" data-t="JK">JK</button>
+        <button class="b" type="button" data-t="D">D</button>
+        <button class="b" type="button" data-t="T">T</button>
+      </div>
+      <div class="btns" id="ffIns"></div>
+      <div class="btns">
+        <button class="b on" type="button" id="ffClk">⚡ ক্লক পালস দাও (CLK)</button>
+        <button class="b" type="button" id="ffReset">রিসেট (Q = 0)</button>
+      </div>
+      <p class="verdict" id="ffMsg" aria-live="polite" hidden></p>
+      <dl class="readout" id="ffOut"></dl>
+      <div id="ffTable" class="tw"></div>
+    </div>
+  </div>
+  <div class="work">
+    <h6>শেষ ক্লক পালসে কী ঘটল</h6>
+    <ol id="ffWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১১:</b> একটি JK ফ্লিপ-ফ্লপের প্রাথমিক অবস্থা \(Q = 0\)। পরপর ৪টি ক্লক পালসে ইনপুট \((J, K)\) যথাক্রমে \((1, 0)\), \((1, 1)\), \((0, 0)\) এবং \((1, 1)\) দেওয়া হলে প্রতিটি পালসের পর \(Q\)-এর মান কত হবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>প্রাথমিক \(Q_0 = 0\); ইনপুট ক্রম: \((1,0), (1,1), (0,0), (1,1)\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>১ম পালস \((J=1, K=0)\) → Set: \(Q_1 = 1\)</li>
+  <li>২য় পালস \((J=1, K=1)\) → Toggle: \(Q_2 = \overline{1} = 0\)</li>
+  <li>৩য় পালস \((J=0, K=0)\) → Hold (অপরিবর্তিত): \(Q_3 = 0\)</li>
+  <li>৪র্থ পালস \((J=1, K=1)\) → Toggle: \(Q_4 = \overline{0} = 1\)</li>
+</ol></div>
+<span class="ans">পরপর মান: 1, 0, 0, 1</span></div></details>
+</section>
+
+<section class="chap" id="registers-counters" data-title="রেজিস্টার ও কাউন্টার" data-n="৩.৯">
+<div class="sec-head"><span class="num">৩.৯</span><h2>রেজিস্টার ও কাউন্টার<span class="en">Registers and 3-bit counters with timing diagram</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি ফ্লিপ-ফ্লপ মাত্র ১ বিট মনে রাখতে পারে। তাহলে প্রসেসর ৮ বিট বা ৬৪ বিট সংখ্যা কোথায় রাখে? অনেকগুলো ফ্লিপ-ফ্লপ একসাথে জুড়ে!</p>
+
+<h3>রেজিস্টার (Register)</h3>
+<p><b>রেজিস্টার</b> হলো একাধিক ফ্লিপ-ফ্লপের (সাধারণত D ফ্লিপ-ফ্লপ) সমষ্টি, যা একসাথে একাধিক বিটের বাইনারি তথ্য অস্থায়ীভাবে ধারণ করে। প্রসেসরের ভেতরের সবচেয়ে দ্রুতগতির খসড়া খাতাই হলো রেজিস্টার। \(n\)-বিট রেজিস্টার বানাতে ঠিক \(n\)টি ফ্লিপ-ফ্লপ লাগে। ডেটা ঢোকানো ও বের করার ধরন অনুযায়ী <b>শিফট রেজিস্টার (Shift Register)</b> চার রকম:</p>
+<ul>
+  <li><b>SISO</b> (Serial-In Serial-Out) — এক বিট করে ঢোকে, এক বিট করে বের হয়।</li>
+  <li><b>SIPO</b> (Serial-In Parallel-Out) — এক বিট করে ঢোকে, সব বিট একসাথে বের হয়।</li>
+  <li><b>PISO</b> (Parallel-In Serial-Out) — সব বিট একসাথে ঢোকে, এক বিট করে বের হয়।</li>
+  <li><b>PIPO</b> (Parallel-In Parallel-Out) বা <b>বাফার রেজিস্টার</b> — সব বিট একসাথে ঢোকে ও একসাথে বের হয়।</li>
+</ul>
+
+<h3>কাউন্টার (Counter)</h3>
+<p>ক্লক পালসের সংখ্যা গোনার জন্য ফ্লিপ-ফ্লপ (মূলত JK বা T, যেখানে \(J=K=1\) বা \(T=1\)) দিয়ে তৈরি অনুক্রমিক বর্তনীকে <b>কাউন্টার (counter)</b> বলে। যেমন গার্মেন্টসের প্যাকিং লাইনে কয়টি শার্ট পেরোল তা গোনা বা ডিজিটাল ঘড়ির সেকেন্ড গোনা।</p>
+<ul>
+  <li><b>অ্যাসিনক্রোনাস বা রিপল কাউন্টার (Asynchronous / Ripple):</b> ক্লক পালস শুধু প্রথম ফ্লিপ-ফ্লপে (\(Q_0\)) ঢোকে, আর প্রতিটি ফ্লিপ-ফ্লপের আউটপুট পরেরটির ক্লক হিসেবে কাজ করে। গঠন সহজ, তবে ঢেউয়ের মতো দেরি (propagation delay) জমে বলে গতি তুলনামূলক কম।</li>
+  <li><b>সিনক্রোনাস কাউন্টার (Synchronous):</b> সব ফ্লিপ-ফ্লপে একসাথে একই ক্লক পালস দেওয়া হয়—তাই অনেক দ্রুত চলে।</li>
+  <li><b>মডুলাস (Modulus / Mod-N):</b> একটি কাউন্টার শূন্যে ফিরে আসার আগে মোট যতটি আলাদা সংখ্যা গুনতে পারে, তাকে এর মডুলাস বলে। \(n\)টি ফ্লিপ-ফ্লপ দিয়ে সর্বোচ্চ \(2^n\)টি অবস্থা (\(0\) থেকে \(2^n-1\)) গোনা যায়। যেমন ৩-বিট কাউন্টারের মডুলাস \(2^3 = 8\) (Mod-8), যা <span class="mono">000</span> থেকে <span class="mono">111</span> (0 থেকে 7) গুনে পরের পালসে আবার <span class="mono">000</span>-এ ফিরে আসে (<b>রোলওভার / rollover</b>)। আর ০ থেকে ৯ গোনার <b>ডিকেড কাউন্টার (Mod-10)</b> বানাতে লাগে ৪টি ফ্লিপ-ফ্লপ (\(2^3 &lt; 10 \le 2^4\))।</li>
+  <li><b>কম্পাঙ্ক বিভাজন:</b> প্রতিটি ফ্লিপ-ফ্লপ ইনপুট ক্লকের কম্পাঙ্ক অর্ধেক করে দেয়! তাই \(k\)-তম ধাপের (\(k=1,2,3\dots\)) আউটপুট কম্পাঙ্ক \(f_k = \dfrac{f_{\text{clk}}}{2^k}\)।</li>
+</ul>
+
+<div class="lab" id="ct">
+  <div class="lab-head"><b>৩-বিট কাউন্টার ও টাইমিং ডায়াগ্রাম</b><span class="tag">0 থেকে 7 গুনে আবার 0-এ ফেরা (Rollover) দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="ctSvg" viewBox="0 0 420 302" role="img" aria-label="৩-বিট কাউন্টারের Q2, Q1, Q0 অবস্থা ও ক্লক টাইমিং ডায়াগ্রাম"></svg></div>
+    <div class="controls">
+      <div class="btns" id="ctDir">
+        <button class="b on" type="button" data-d="up">আপ কাউন্টার (0→7)</button>
+        <button class="b" type="button" data-d="down">ডাউন কাউন্টার (7→0)</button>
+      </div>
+      <div class="btns">
+        <button class="b on" type="button" id="ctClk">⚡ ক্লক পালস (+1)</button>
+        <button class="b" type="button" id="ctPlay">▶ অটো ক্লক</button>
+        <button class="b" type="button" id="ctRoll">7→0 রোলওভার</button>
+        <button class="b" type="button" id="ctReset">রিসেট (000)</button>
+      </div>
+      <p class="verdict" id="ctMsg" aria-live="polite" hidden></p>
+      <dl class="readout" id="ctOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কাউন্টারের ধাপ ও টগল বিশ্লেষণ</h6>
+    <ol id="ctWork"></ol>
+  </div>
+</div>
+
+<h3>নিজে যাচাই করো: সমবায় না অনুক্রমিক?</h3>
+<p>প্রতিটি ডিজিটাল বর্তনী কোন শ্রেণির, বেছে নাও। <span class="small" id="csScore">০/০ সঠিক</span></p>
+<div class="sort" id="csBox"></div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১২:</b> (i) Mod-10 (ডিকেড) ও Mod-16 কাউন্টার বানাতে ন্যূনতম কয়টি ফ্লিপ-ফ্লপ লাগবে? (ii) একটি ৩-বিট রিপল কাউন্টারের ইনপুট ক্লক কম্পাঙ্ক 800 Hz হলে \(Q_0, Q_1\) ও \(Q_2\)-এর আউটপুট কম্পাঙ্ক কত?</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>\(2^n \ge N\) এবং \(k\)-তম ধাপের কম্পাঙ্ক \(f_k = \dfrac{f_{\text{clk}}}{2^k}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>Mod-10: \(2^3 = 8 &lt; 10 \le 16 = 2^4 \Rightarrow\) ন্যূনতম ৪টি ফ্লিপ-ফ্লপ।</li>
+  <li>Mod-16: \(2^4 = 16 \Rightarrow\) ৪টি ফ্লিপ-ফ্লপ।</li>
+  <li>\(Q_0\) (১ম ধাপ): \(800 / 2^1 = 400\ \text{Hz}\)</li>
+  <li>\(Q_1\) (২য় ধাপ): \(800 / 2^2 = 200\ \text{Hz}\)</li>
+  <li>\(Q_2\) (৩য় ধাপ): \(800 / 2^3 = 100\ \text{Hz}\)</li>
+</ol></div>
+<span class="ans">(i) দুটির জন্যই ৪টি ফ্লিপ-ফ্লপ; (ii) 400 Hz, 200 Hz, 100 Hz</span></div></details>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্র ও নিয়মাবলি<span class="en">Formula and rule sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো, যেমন ডি মরগান বা কাউন্টার" aria-label="সূত্র খোঁজো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">অভেদ ও শূন্য/এক সূত্র (Identity &amp; Null)</div><div class="eq">\(A+0=A,\ A\cdot 1=A;\quad A+1=1,\ A\cdot 0=0\)</div><div class="fw">বুলিয়ান সরলীকরণের প্রাথমিক নিয়ম</div></div>
+<div class="fitem"><div class="fn">আইডেম্পোটেন্ট ও পূরক সূত্র (Idempotent &amp; Complement)</div><div class="eq">\(A+A=A,\ A\cdot A=A;\quad A+\overline{A}=1,\ A\cdot\overline{A}=0\)</div><div class="fw">একই পদ বা বিপরীত পদ একত্র করতে</div></div>
+<div class="fitem"><div class="fn">বণ্টন ও শোষণ সূত্র (Distributive &amp; Absorption)</div><div class="eq">\((A+B)(A+C)=A+BC;\quad A+AB=A\)</div><div class="fw">বন্ধনী খোলা ও বাড়তি পদ বাদ দিতে</div></div>
+<div class="fitem"><div class="fn">সহায়ক ও ঐকমত্য উপপাদ্য (Redundancy &amp; Consensus)</div><div class="eq">\(A+\overline{A}B=A+B;\quad AB+\overline{A}C+BC=AB+\overline{A}C\)</div><div class="fw">অতিরিক্ত গুণফল বাদ দিতে</div></div>
+<div class="fitem"><div class="fn">ডি মরগানের উপপাদ্য (De Morgan)</div><div class="eq">\(\overline{A+B}=\overline{A}\cdot\overline{B},\quad \overline{A\cdot B}=\overline{A}+\overline{B}\)</div><div class="fw">লম্বা বার ভাঙলে \(+\) ও \(\cdot\) বদলায়</div></div>
+<div class="fitem"><div class="fn">সত্যক সারণির সারি সংখ্যা (Truth table rows)</div><div class="eq">\(2^n\)</div><div class="fw">\(n\)টি ইনপুট চলকের জন্য; ৩ চলকে ৮ সারি</div></div>
+<div class="fitem"><div class="fn">XOR ও XNOR গেট</div><div class="eq">\(A\oplus B=\overline{A}B+A\overline{B}\)<br>\(\overline{A\oplus B}=AB+\overline{A}\overline{B}\)</div><div class="fw">XOR আলাদা ইনপুটে 1; XNOR সমান ইনপুটে 1</div></div>
+<div class="fitem"><div class="fn">শুধু NAND দিয়ে গেট সংখ্যা</div><div class="eq">NOT: 1, AND: 2, OR: 3, XOR: 4, XNOR: 5</div><div class="fw">ডাবল বার + ডি মরগান কৌশল</div></div>
+<div class="fitem"><div class="fn">শুধু NOR দিয়ে গেট সংখ্যা</div><div class="eq">NOT: 1, OR: 2, AND: 3, XNOR: 4, XOR: 5</div><div class="fw">ডাবল বার + ডি মরগান কৌশল</div></div>
+<div class="fitem"><div class="fn">হাফ অ্যাডার (Half Adder)</div><div class="eq">\(S = A \oplus B,\qquad C = A\cdot B\)</div><div class="fw">২ বিট যোগ; ১টি XOR ও ১টি AND</div></div>
+<div class="fitem"><div class="fn">ফুল অ্যাডার (Full Adder)</div><div class="eq">\(S = A\oplus B\oplus C_{in}\)<br>\(C_{out} = AB + (A\oplus B)C_{in}\)</div><div class="fw">৩ বিট যোগ; ২টি হাফ অ্যাডার ও ১টি OR</div></div>
+<div class="fitem"><div class="fn">এনকোডার ও ডিকোডার লাইন সংখ্যা</div><div class="eq">এনকোডার: \(2^n \to n\) · ডিকোডার: \(n \to 2^n\)</div><div class="fw">যেমন \(8 \to 3\) এনকোডার, \(3 \to 8\) ডিকোডার</div></div>
+<div class="fitem"><div class="fn">ফ্লিপ-ফ্লপের বৈশিষ্ট্য সমীকরণ</div><div class="eq">D: \(Q^+=D\) · T: \(Q^+=Q\oplus T\) · JK: \(Q^+=J\overline{Q}+\overline{K}Q\)</div><div class="fw">SR-এ \(S=R=1\) নিষিদ্ধ; JK-এ \(J=K=1\) টগল</div></div>
+<div class="fitem"><div class="fn">কাউন্টারের মডুলাস ও ফ্লিপ-ফ্লপ</div><div class="eq">\(\text{Mod} \le 2^n,\quad f_k = \dfrac{f_{\text{clk}}}{2^k}\)</div><div class="fw">\(n\)টি ফ্লিপ-ফ্লপে সর্বোচ্চ \(2^n\)টি অবস্থা; প্রতি ধাপে কম্পাঙ্ক অর্ধেক</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions (board-style)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রশ্নগুলো বোর্ডের ধাঁচে এই পাতার জন্য নতুন করে লেখা। আগে খাতায় নিজে চেষ্টা করো, তারপর উত্তর খুলে মিলিয়ে নাও।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> একটি আধুনিক খামারে স্বয়ংক্রিয় সেচ পাম্পের (\(F\)) চালু বা বন্ধ হওয়া তিনটি সেন্সরের (\(A, B, C\)) ওপর নির্ভর করে। পাম্পটি চালু হয় (\(F = 1\)) কেবল নিচের তিনটি সমন্বয়ে: \((A, B, C) = (0, 1, 1),\ (1, 1, 0)\) এবং \((1, 1, 1)\); বাকি পাঁচ সমন্বয়ে পাম্প বন্ধ থাকে (\(F = 0\))।<br>(ক) বুলিয়ান অ্যালজেবরার দ্বৈততা নীতি কী? (খ) \(1 + 1 = 1\) বুলিয়ান অ্যালজেবরায় কীভাবে সত্য, ব্যাখ্যা করো। (গ) উদ্দীপকের তথ্য থেকে \(F\)-এর সত্যক সারণি ও বুলিয়ান সমীকরণ তৈরি করে সরলীকরণ করো। (ঘ) সরলীকৃত সমীকরণটি শুধু NOR গেট ব্যবহার করে বাস্তবায়ন করো এবং মোট কয়টি NOR গেট লাগে দেখাও।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>বুলিয়ান অ্যালজেবরার কোনো বৈধ সমীকরণে \(+\) ও \(\cdot\) চিহ্ন পরস্পর বদল এবং \(0\) ও \(1\) পরস্পর বদল করলে যে নতুন সমীকরণ পাওয়া যায় তাও বৈধ হয়—এই নিয়মকে দ্বৈততা নীতি বলে।</div></div>
+<div class="row"><b>(খ)</b><div>বুলিয়ান অ্যালজেবরায় \(+\) চিহ্ন সাধারণ গাণিতিক যোগ নয়, বরং যৌক্তিক OR ক্রিয়া বোঝায়। দুটি শর্তই সত্য (<span class="mono">1</span>) হলে “অন্তত একটি সত্য” এই OR সিদ্ধান্তটিও সত্য (<span class="mono">1</span>) হয়। তাই \(1 + 1 = 1\)।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>যে ৩ সারিতে \(F = 1\) তাদের মিনটার্ম যোগ করলে: \(F = \overline{A}BC + AB\overline{C} + ABC\) (বাকি ৫ সারিতে \(F = 0\))।</li>
+  <li>শেষ দুই পদ থেকে \(AB\) কমন: \(F = \overline{A}BC + AB(\overline{C} + C) = \overline{A}BC + AB\)।</li>
+  <li>এখন উভয় পদ থেকে \(B\) কমন: \(F = B(\overline{A}C + A)\)।</li>
+  <li>সহায়ক উপপাদ্য (\(A + \overline{A}C = A + C\)): \(F = B(A + C)\)।</li>
+  <li>যাচাই: \(B=0\) হলে \(F=0\); \(B=1\) হলে \((A,C) = (0,1), (1,0), (1,1)\) তিন ক্ষেত্রেই \(A+C=1\), ফলে \(F=1\)। হুবহু মিলেছে।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>সরলীকৃত সমীকরণ \(F = B\cdot(A + C)\)-এর ওপর ডাবল বার বসাই: \(F = \overline{\overline{B\cdot(A+C)}}\)।</li>
+  <li>ভেতরের বারে ডি মরগান: \(F = \overline{\overline{B} + \overline{A + C}}\)।</li>
+  <li>বাস্তবায়ন: ১ম NOR গেটে দুই ইনপুটেই \(B\) দিয়ে পাই \(\overline{B}\); ২য় NOR গেটে \(A\) ও \(C\) দিয়ে পাই \(\overline{A+C}\); ৩য় NOR গেটে এই দুটি আউটপুট দিলে পাই \(\overline{\overline{B} + \overline{A+C}} = F\)।</li>
+  <li>সিদ্ধান্ত: মাত্র <b>৩টি NOR গেট</b> দিয়েই পুরো পাম্প নিয়ন্ত্রক বর্তনীটি তৈরি করা সম্ভব।</li>
+</ol></div>
+<span class="ans">(গ) \(F = B(A + C)\) (ঘ) \(F = \overline{\overline{B} + \overline{A+C}}\), মোট ৩টি NOR গেট</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> কলেজের ল্যাবে তানিম একটি লজিক বর্তনী পরীক্ষা করে তার সমীকরণ পেল \(Y = A\cdot\overline{B} + B\cdot C + A\cdot B\)। শিক্ষক তাকে সমীকরণটি ছোট করে শুধু সার্বজনীন NAND গেট দিয়ে নতুন বর্তনী বানাতে বললেন।<br>(ক) সার্বজনীন গেট কাকে বলে? (খ) দুই ইনপুটের XOR গেটকে অসমতা যাচাইকারী গেট বলা হয় কেন? (গ) তানিমের সমীকরণটি সরল করো এবং মূল ও সরলীকৃত সমীকরণের ৮ সারির সত্যক সারণি মিলে যায় কি না যাচাই করো। (ঘ) সরলীকৃত সমীকরণটিকে শুধু NAND গেট দিয়ে বাস্তবায়ন করলে মূল বর্তনীর তুলনায় কয়টি গেট সাশ্রয় হবে, বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>যে লজিক গেট দিয়ে অন্য যেকোনো মৌলিক ও যৌগিক গেট এবং যেকোনো বুলিয়ান বর্তনী তৈরি করা যায়, তাকে সার্বজনীন গেট বলে (যেমন NAND ও NOR)।</div></div>
+<div class="row"><b>(খ)</b><div>২-ইনপুট XOR গেটের আউটপুট 1 হয় কেবল যখন দুটি ইনপুট পরস্পর অসমান হয় (\(0,1\) বা \(1,0\)) এবং ইনপুট দুটি সমান হলে (\(0,0\) বা \(1,1\)) আউটপুট 0 হয়। দুটি বিট আলাদা কি না তা শনাক্ত করে বলেই একে অসমতা যাচাইকারী গেট বলা হয়।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>\(Y = A\cdot\overline{B} + A\cdot B + B\cdot C\) (বিনিময় সূত্র)</li>
+  <li>প্রথম দুই পদ থেকে \(A\) কমন: \(Y = A(\overline{B} + B) + B\cdot C\)</li>
+  <li>পূরক ও অভেদ সূত্র (\(\overline{B}+B=1\)): \(Y = A + B\cdot C\)।</li>
+  <li>সত্যক সারণি যাচাই: \(A=1\) থাকা ৪ সারিতেই (100, 101, 110, 111) উভয় সমীকরণের মান 1; \(A=0\) হলে কেবল \(B=1, C=1\) (011) সারিতে মান 1, বাকি ৩ সারিতে (000, 001, 010) মান 0। মোট ৫ সারিতে 1, ৩ সারিতে 0—সম্পূর্ণ অভিন্ন।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>মূল সমীকরণ \(A\overline{B}+BC+AB\)-এ মৌলিক গেট লাগে: ১টি NOT (\(\overline{B}\)) + ৩টি AND + ২টি OR = মোট <b>৬টি গেট</b>।</li>
+  <li>সরলীকৃত \(Y = A + B\cdot C\)-কে শুধু NAND আকারে: \(Y = \overline{\overline{A + B\cdot C}} = \overline{\overline{A}\cdot\overline{B\cdot C}}\)।</li>
+  <li>এতে লাগে: \(\overline{A}\) বানাতে ১টি NAND, \(\overline{B\cdot C}\) বানাতে ১টি NAND এবং দুটিকে যুক্ত করতে ১টি NAND = মোট <b>৩টি NAND গেট</b>।</li>
+  <li>সিদ্ধান্ত: মূল ৬টি গেটের তুলনায় ৩টি (অর্ধেক) গেট সাশ্রয় হয় এবং এক ধরনের গেটেই পুরো বর্তনী তৈরি করা যায়।</li>
+</ol></div>
+<span class="ans">(গ) \(Y = A + B\cdot C\) (ঘ) শুধু ৩টি NAND গেট; মূল ৬টির তুলনায় ৩টি গেট সাশ্রয়</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> একটি ডিজিটাল ক্যালকুলেটরের ভেতরের ৪-বিট প্যারালাল অ্যাডারে দুটি চিহ্নহীন বাইনারি সংখ্যা \(A = (1101)_2\) এবং \(B = (0110)_2\) যোগ করতে দেওয়া হলো। ক্যালকুলেটরটির বোতাম ও ডিসপ্লে অংশে যথাক্রমে এনকোডার ও ডিকোডারও যুক্ত আছে।<br>(ক) হাফ অ্যাডার কী? (খ) ক্যালকুলেটরের বোতাম ও ডিসপ্লেতে কেন এনকোডার ও ডিকোডার আলাদাভাবে দরকার হয়? (গ) দুটি হাফ অ্যাডার ও একটি OR গেট দিয়ে একটি ফুল অ্যাডার গঠনের সমীকরণ দেখাও এবং \(A=1, B=0, C_{in}=1\) বসিয়ে \(S\) ও \(C_{out}\) বের করো। (ঘ) উদ্দীপকের ৪-বিট প্যারালাল অ্যাডারে \(A + B\) যোগ করলে প্রতিটি ফুল অ্যাডারের আউটপুট ও ওভারফ্লো অবস্থা বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>যে সমবায় বর্তনী দুটি বাইনারি বিট যোগ করে একটি যোগফল (Sum) ও একটি ক্যারি (Carry) আউটপুট দেয়, তাকে হাফ অ্যাডার বলে।</div></div>
+<div class="row"><b>(খ)</b><div>ব্যবহারকারী যখন বোতাম (০–৯) চাপে, সেই অঙ্ককে বাইনারি কোডে বদলে প্রসেসরে পাঠাতে <b>এনকোডার</b> লাগে। আবার প্রসেসরের বাইনারি ফলাফলকে ডিসপ্লের নির্দিষ্ট অংশে জ্বালিয়ে মানুষের পড়ার উপযোগী করতে <b>ডিকোডার</b> লাগে।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>১ম হাফ অ্যাডার: \(S_1 = A\oplus B\), \(C_1 = A\cdot B\)।</li>
+  <li>২য় হাফ অ্যাডার: \(S = S_1\oplus C_{in} = A\oplus B\oplus C_{in}\), \(C_2 = S_1\cdot C_{in}\)।</li>
+  <li>OR গেট: \(C_{out} = C_1 + C_2 = AB + (A\oplus B)C_{in}\)।</li>
+  <li>\(A=1, B=0, C_{in}=1\) হলে: \(S_1 = 1\oplus 0 = 1\), \(C_1 = 0\); \(S = 1\oplus 1 = 0\), \(C_2 = 1\cdot 1 = 1\); \(C_{out} = 0 + 1 = 1\) (মোট \(1+0+1 = 10_2\))।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>এখানে \(A = 1101_2 = 13_{10}\) এবং \(B = 0110_2 = 6_{10}\); প্রকৃত যোগফল \(13 + 6 = 19_{10} = (10011)_2\)।</li>
+  <li>FA₀ (১-এর ঘর, \(C_0=0\)): \(1+0+0 \Rightarrow S_0=1,\ C_1=0\)।</li>
+  <li>FA₁ (২-এর ঘর): \(0+1+0 \Rightarrow S_1=1,\ C_2=0\)।</li>
+  <li>FA₂ (৪-এর ঘর): \(1+1+0 \Rightarrow S_2=0,\ C_3=1\)।</li>
+  <li>FA₃ (৮-এর ঘর): \(1+0+1 \Rightarrow S_3=0,\ C_4=1\)।</li>
+  <li>সিদ্ধান্ত: ৪-বিট যোগফল \((S_3S_2S_1S_0) = 0011_2 = 3\), এবং চূড়ান্ত ক্যারি \(C_4 = 1\)। যেহেতু ৪ বিটে সর্বোচ্চ 15 রাখা যায় কিন্তু যোগফল 19, তাই এখানে <b>ওভারফ্লো ঘটেছে</b> (পূর্ণ উত্তর পেতে ৫ম বিট \(C_4\) ধরতে হবে: \(10011_2\))।</li>
+</ol></div>
+<span class="ans">(গ) \(S=0,\ C_{out}=1\) (ঘ) ৪-বিট যোগফল 0011 (3), ক্যারি C₄ = 1, ওভারফ্লো ঘটেছে (মোট 10011₂ = 19)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> একটি সেতুর টোল প্লাজায় স্বয়ংক্রিয়ভাবে গাড়ি গোনার জন্য ৩-বিট অ্যাসিনক্রোনাস (রিপল) আপ-কাউন্টার ব্যবহার করা হয়েছে, যার ইনপুট ক্লক কম্পাঙ্ক 64 Hz। পাশাপাশি গাড়িগুলোর আইডি কোড অস্থায়ীভাবে রাখতে একটি ৮-বিট রেজিস্টার ও ৪-বিট শিফট রেজিস্টার ব্যবহার করা হয়।<br>(ক) ফ্লিপ-ফ্লপ কী? (খ) SR ফ্লিপ-ফ্লপের \(S=1, R=1\) অবস্থাটিকে নিষিদ্ধ বলা হয় কেন এবং JK ফ্লিপ-ফ্লপ কীভাবে এর সমাধান করে? (গ) ওই ৮-বিট রেজিস্টারে কয়টি D ফ্লিপ-ফ্লপ লাগবে এবং ৪-বিট SISO শিফট রেজিস্টারে <span class="mono">1011</span> ডেটা পুরোপুরি ঢোকাতে ন্যূনতম কয়টি ক্লক পালস লাগবে, ব্যাখ্যা করো। (ঘ) টোল প্লাজার ৩-বিট কাউন্টারটির মডুলাস কত? ৭টি গাড়ি পেরোনোর পর ৮ম গাড়ি এলে কাউন্টারের অবস্থা কী হবে এবং \(Q_0, Q_1, Q_2\)-এর আউটপুট কম্পাঙ্ক কত হবে, গাণিতিকভাবে বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>ক্লক পালস দ্বারা নিয়ন্ত্রিত যে অনুক্রমিক বর্তনী এক বিট (0 বা 1) তথ্য সংরক্ষণ করতে পারে এবং যার দুটি বিপরীত আউটপুট (\(Q\) ও \(\overline{Q}\)) থাকে, তাকে ফ্লিপ-ফ্লপ বলে।</div></div>
+<div class="row"><b>(খ)</b><div>SR ফ্লিপ-ফ্লপে \(S=1\) এবং \(R=1\) একসাথে দিলে বর্তনীটি একই সময়ে আউটপুটকে 1 ও 0 করতে চায়, ফলে \(Q\) ও \(\overline{Q}\) আর পরস্পরের পূরক থাকে না এবং পরে \(S=0, R=0\) করলে চূড়ান্ত মান অনিশ্চিত হয়ে যায়। JK ফ্লিপ-ফ্লপে আউটপুট থেকে ইনপুটে ফিডব্যাক যোগ থাকায় \(J=1, K=1\) অবস্থায় কোনো দ্বন্দ্ব না হয়ে আউটপুট সুন্দরভাবে উল্টে (Toggle) যায়।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>প্রতিটি D ফ্লিপ-ফ্লপ ১ বিট ধারণ করে। তাই ৮-বিট রেজিস্টার তৈরি করতে <b>৮টি D ফ্লিপ-ফ্লপ</b> লাগবে।</li>
+  <li>SISO শিফট রেজিস্টারে প্রতি ক্লক পালসে ১ বিট করে ডেটা ঢোকে। তাই ৪-বিট ডেটা <span class="mono">1011</span> পুরোপুরি রেজিস্টারে প্রবেশ করাতে ন্যূনতম <b>৪টি ক্লক পালস</b> লাগবে।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>৩-বিট কাউন্টারের ফ্লিপ-ফ্লপ সংখ্যা \(n = 3\), তাই মডুলাস \(= 2^3 = 8\) (Mod-8, গণনার পরিসর 0 থেকে 7)।</li>
+  <li>৭টি গাড়ি পেরোনোর পর অবস্থা হয় <span class="mono">111</span> (দশমিক 7)। ৮ম গাড়ি (৮ম ক্লক পালস) এলে তিনটি ফ্লিপ-ফ্লপই টগল করে অবস্থা <span class="mono">111 → 000</span> (দশমিক 0)-এ ফিরে আসে—অর্থাৎ <b>রোলওভার</b> ঘটে। (৮টির বেশি গুনতে ৪-বিট কাউন্টার লাগবে।)</li>
+  <li>প্রতি ধাপে কম্পাঙ্ক অর্ধেক হয় (\(f_{\text{clk}} = 64\ \text{Hz}\)):</li>
+  <li>\(Q_0\): \(64 / 2^1 = 32\ \text{Hz}\); \(Q_1\): \(64 / 2^2 = 16\ \text{Hz}\); \(Q_2\): \(64 / 2^3 = 8\ \text{Hz}\)।</li>
+</ol></div>
+<span class="ans">(গ) ৮টি D ফ্লিপ-ফ্লপ; ৪টি ক্লক পালস (ঘ) Mod-8; ৮ম গাড়িতে 111→000 রোলওভার; 32 Hz, 16 Hz, 8 Hz</span></div></details>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই সঠিক উত্তর, যুক্তি এবং সবচেয়ে কাছাকাছি ভুল অপশনটি কেন ভুল তা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/ict/number-systems/">← অংশ ১: সংখ্যা পদ্ধতি</a> · <a href="/hsc/ict/">সব অধ্যায়: তথ্য ও যোগাযোগ প্রযুক্তি</a> · <a href="/explore/computing/binary-and-logic/">সহজ পাঠ: বাইনারি ও লজিক গেট</a> · <a href="/hsc/physics/2nd-paper/semiconductors-and-electronics/">পদার্থবিজ্ঞান: সেমিকন্ডাক্টর ও ইলেকট্রনিক্স</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/logic.js"></script>
+<script src="/assets/js/lib/ict-digital.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, el, text, readout, work, loop, sortGame } = Scholar;
+  const D = window.IctDigital;
+  const press = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // Keyboard + pointer switch helper (keeps focus after redraw)
+  function onSwitch(svg, fn) {
+    const go = e => {
+      const s = e.target.closest('[data-sw]');
+      if (!s) return;
+      const key = s.dataset.sw;
+      fn(key);
+      const again = $('[data-sw="' + key + '"]', svg);
+      if (again) again.focus({ preventScroll: true });
+    };
+    svg.addEventListener('click', go);
+    svg.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); }
+    });
+  }
+
+  /* ---------- Shared circuit renderer (adapted from binary-and-logic) ---------- */
+  const GW = 58, GH = 42;
+  const inverted = t => /^(NAND|NOR|XNOR|NOT)$/.test(t);
+  const wireCol = b => (b ? '--r' : '--muted');
+
+  function drawGateSymbol(svg, type, x, y, val) {
+    const T = y - GH / 2, B = y + GH / 2, R = x + GW;
+    const style = 'fill:var(' + (val ? '--mint' : '--paper') + ');stroke:var(--ink)';
+    if (type === 'WIRE') {
+      el('line', { x1: x, y1: y, x2: R, y2: y, style: 'stroke:var(' + wireCol(val) + ')', 'stroke-width': val ? 4 : 2.4 }, svg);
+      return;
+    }
+    if (type === 'NOT') {
+      el('polygon', { points: x + ',' + (T + 5) + ' ' + x + ',' + (B - 5) + ' ' + (R - 14) + ',' + y, style, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, svg);
+      el('circle', { cx: R - 9, cy: y, r: 5, style, 'stroke-width': 2.2 }, svg);
+      el('text', { x: x + 15, y: y + 4, 'text-anchor': 'middle', style: 'font:600 10px var(--mono);fill:var(--ink)', text: 'NOT' }, svg);
+      return;
+    }
+    if (type === 'AND' || type === 'NAND') {
+      el('path', { d: 'M' + x + ',' + T + 'H' + (x + 28) + 'A21,21 0 0 1 ' + (x + 28) + ',' + B + 'H' + x + 'Z', style, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, svg);
+    } else {
+      el('path', { d: 'M' + x + ',' + T + 'Q' + (x + 36) + ',' + T + ' ' + R + ',' + y + 'Q' + (x + 36) + ',' + B + ' ' + x + ',' + B + 'Q' + (x + 14) + ',' + y + ' ' + x + ',' + T + 'Z', style, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, svg);
+      if (type === 'XOR' || type === 'XNOR') {
+        el('path', { d: 'M' + (x - 6) + ',' + T + 'Q' + (x + 8) + ',' + y + ' ' + (x - 6) + ',' + B, style: 'fill:none;stroke:var(--ink)', 'stroke-width': 2.2 }, svg);
+      }
+    }
+    if (inverted(type)) el('circle', { cx: R + 5, cy: y, r: 5, style, 'stroke-width': 2.2 }, svg);
+    el('text', { x: x + 28, y: y + 4, 'text-anchor': 'middle', style: 'font:600 12px var(--mono);fill:var(--ink)', text: type }, svg);
+  }
+
+  function drawCircuit(svg, net, val, at, turn, lamps) {
+    const v = D.evaluate(net, val);
+    svg.textContent = '';
+    const out = id => {
+      const k = net.gates.find(q => q.id === id);
+      if (!k) return [at[id][0] + 17, at[id][1]];
+      if (k.type === 'NOT') return [at[id][0] + GW - 4, at[id][1]];
+      return [at[id][0] + GW + (inverted(k.type) ? 10 : 0), at[id][1]];
+    };
+    const wires = [];
+    for (const k of net.gates) {
+      k.from.forEach((src, i) => {
+        const [x, y] = at[k.id];
+        const pin = D.arity(k.type) === 1 ? 0 : (i ? 10 : -10);
+        const curved = /OR/.test(k.type) ? 5 : 0;
+        wires.push({ src, x2: x + curved, y2: y + pin, mid: (turn[k.id] && turn[k.id][i]) || x - 16 });
+      });
+    }
+    for (const name in net.outputs) {
+      wires.push({ src: net.outputs[name], x2: lamps[name][0] - 15, y2: lamps[name][1], mid: lamps[name][0] - 24 });
+    }
+    wires.sort((a, b) => v[a.src] - v[b.src]);
+    for (const w of wires) {
+      const [x1, y1] = out(w.src);
+      el('path', {
+        d: 'M' + x1 + ',' + y1 + (y1 === w.y2 ? '' : 'H' + w.mid + 'V' + w.y2) + 'H' + w.x2,
+        style: 'fill:none;stroke:var(' + wireCol(v[w.src]) + ')',
+        'stroke-width': v[w.src] ? 3.8 : 2.2,
+        'stroke-linejoin': 'round'
+      }, svg);
+    }
+    for (const src in v) {
+      const [, y1] = out(src), mine = wires.filter(w => w.src === src);
+      const dot = (x, y) => el('circle', { cx: x, cy: y, r: 4, style: 'fill:var(' + wireCol(v[src]) + ')' }, svg);
+      for (const w of mine.filter(k => k.y2 !== y1)) {
+        const others = mine.filter(k => k !== w);
+        if (others.some(k => k.y2 === y1 || k.mid > w.mid || (k.mid === w.mid && (k.y2 - y1) * (w.y2 - y1) < 0))) dot(w.mid, y1);
+        if (others.some(k => k.mid === w.mid && (k.y2 - w.y2) * (w.y2 - y1) > 0)) dot(w.mid, w.y2);
+      }
+    }
+    for (const k of net.gates) drawGateSymbol(svg, k.type, at[k.id][0], at[k.id][1], v[k.id]);
+    for (const name of net.inputs) {
+      const [x, y] = at[name], b = v[name];
+      const s = el('g', { class: 'handle', tabindex: 0, role: 'button', 'data-sw': name, 'aria-pressed': b === 1, 'aria-label': 'ইনপুট ' + name + ' বদলাও' }, svg);
+      el('rect', { x: x - 22, y: y - 34, width: 44, height: 58, fill: 'transparent' }, s);
+      el('rect', { class: 'fr', x: x - 17, y: y - 17, width: 34, height: 34, rx: 9, style: 'fill:var(' + (b ? '--r' : '--paper') + ')' + (b ? '' : ';stroke:var(--muted)'), 'stroke-width': 2 }, s);
+      el('text', { x, y: y + 6, 'text-anchor': 'middle', style: 'font:600 18px var(--mono);fill:var(' + (b ? '--paper' : '--ink') + ')', text: b }, s);
+      el('text', { x, y: y - 22, 'text-anchor': 'middle', style: 'font:600 14px var(--mono);fill:var(--a)', text: name }, s);
+    }
+    for (const name in net.outputs) {
+      const [x, y] = lamps[name], b = v[net.outputs[name]];
+      if (b) el('circle', { cx: x, cy: y, r: 22, style: 'fill:var(--hl);opacity:.38' }, svg);
+      el('circle', { cx: x, cy: y, r: 15, style: 'fill:var(' + (b ? '--hl' : '--paper') + ');stroke:var(--ink)', 'stroke-width': 2 }, svg);
+      el('text', { x, y: y + 6, 'text-anchor': 'middle', style: 'font:600 16px var(--mono);fill:var(' + (b ? '--hl-ink' : '--ink') + ')', text: b }, svg);
+      el('text', { x, y: y - 24, 'text-anchor': 'middle', style: 'font:600 14px var(--mono);fill:var(--b)', text: name }, svg);
+    }
+    return v;
+  }
+
+  function drawSimpleTable(box, net, val) {
+    const names = Object.keys(net.outputs);
+    box.innerHTML = '<table class="t c tt"><tr>' + net.inputs.concat(names).map(s => '<th>' + s + '</th>').join('') + '</tr>' +
+      D.truthTable(net).map(r => '<tr' + (r.in.every((b, i) => b === val[net.inputs[i]]) ? ' class="now" aria-current="true"' : '') + '>' +
+        r.in.map(b => '<td>' + b + '</td>').join('') + r.out.map(b => '<td><b>' + b + '</b></td>').join('') + '</tr>').join('') + '</table>';
+  }
+
+  /* ---------- 1. Hero Hook: Two-storey Stair Light (XOR) ---------- */
+  const slSvg = $('#slSvg');
+  const slVal = { A: 0, B: 1 };
+
+  function slDraw() {
+    const st = D.stairLight(slVal.A, slVal.B);
+    slSvg.textContent = '';
+
+    // House outer shell & roof
+    el('polygon', { points: '34,64 210,14 386,64', style: 'fill:var(--sky);stroke:var(--ink)', 'stroke-width': 2 }, slSvg);
+    el('rect', { x: 46, y: 64, width: 328, height: 186, rx: 6, style: 'fill:var(--sheet);stroke:var(--ink)', 'stroke-width': 2 }, slSvg);
+    // Floor divider (with stairwell opening on right-middle)
+    el('line', { x1: 46, y1: 156, x2: 190, y2: 156, style: 'stroke:var(--ink)', 'stroke-width': 3 }, slSvg);
+    el('line', { x1: 294, y1: 156, x2: 374, y2: 156, style: 'stroke:var(--ink)', 'stroke-width': 3 }, slSvg);
+    text(slSvg, 60, 86, 'দোতলা', '--muted', { style: 'font:700 13.5px var(--body);fill:var(--muted)' });
+    text(slSvg, 60, 178, 'নিচতলা', '--muted', { style: 'font:700 13.5px var(--body);fill:var(--muted)' });
+
+    // Stairs connecting ground to first floor
+    let stairPath = 'M172,248';
+    for (let i = 0; i < 6; i++) stairPath += ' v-15 h20';
+    el('path', { d: stairPath, style: 'fill:none;stroke:var(--muted)', 'stroke-width': 2.6 }, slSvg);
+
+    // Wires from switches to stairwell lamp
+    const lampX = 242, lampY = 104;
+    const wireColor = st.lamp ? '--r' : '--muted';
+    el('path', { d: 'M118,216 H156 V104 H222', style: 'fill:none;stroke:var(' + wireColor + ')', 'stroke-width': st.lamp ? 3.2 : 2, 'stroke-dasharray': st.lamp ? '' : '5 4' }, slSvg);
+    el('path', { d: 'M326,112 H262', style: 'fill:none;stroke:var(' + wireColor + ')', 'stroke-width': st.lamp ? 3.2 : 2, 'stroke-dasharray': st.lamp ? '' : '5 4' }, slSvg);
+
+    // Stairwell lamp
+    if (st.lamp) {
+      el('circle', { cx: lampX, cy: lampY, r: 44, style: 'fill:var(--hl);opacity:.26' }, slSvg);
+      el('circle', { cx: lampX, cy: lampY, r: 28, style: 'fill:var(--hl);opacity:.45' }, slSvg);
+    }
+    el('rect', { x: lampX - 8, y: lampY - 30, width: 16, height: 10, rx: 2, style: 'fill:var(--muted)' }, slSvg);
+    el('circle', { cx: lampX, cy: lampY, r: 20, style: 'fill:var(' + (st.lamp ? '--hl' : '--paper') + ');stroke:var(--ink)', 'stroke-width': 2.2 }, slSvg);
+    el('text', { x: lampX, y: lampY + 6, 'text-anchor': 'middle', style: 'font:700 17px var(--mono);fill:var(' + (st.lamp ? '--hl-ink' : '--muted') + ')', text: st.lamp }, slSvg);
+    text(slSvg, lampX, lampY + 38, st.lamp ? 'বাতি জ্বলছে (1)' : 'বাতি নেভা (0)', st.lamp ? '--good' : '--muted', { 'text-anchor': 'middle', style: 'font:700 13px var(--body);fill:var(' + (st.lamp ? '--good' : '--muted') + ')' });
+
+    // Tappable switches A (ground) and B (first floor)
+    const drawSw = (key, cx, cy, label, bit) => {
+      const grp = el('g', { class: 'handle', tabindex: 0, role: 'button', 'data-sw': key, 'aria-pressed': bit === 1, 'aria-label': label + ' সুইচ ' + key }, slSvg);
+      el('rect', { class: 'fr', x: cx - 26, y: cy - 26, width: 52, height: 52, rx: 12, style: 'fill:var(' + (bit ? '--a' : '--paper') + ');stroke:var(--ink)', 'stroke-width': 2 }, grp);
+      el('rect', { x: cx - 10, y: bit ? cy - 16 : cy + 2, width: 20, height: 14, rx: 4, style: 'fill:var(' + (bit ? '--paper' : '--muted') + ')' }, grp);
+      el('text', { x: cx, y: bit ? cy + 16 : cy - 5, 'text-anchor': 'middle', style: 'font:700 15px var(--mono);fill:var(' + (bit ? '--paper' : '--ink') + ')', text: bit }, grp);
+      text(grp, cx, cy - 33, label + ' (' + key + ')', '--a', { 'text-anchor': 'middle', style: 'font:700 12.5px var(--body);fill:var(--a)' });
+    };
+    drawSw('A', 92, 216, 'নিচতলা', st.a);
+    drawSw('B', 340, 112, 'দোতলা', st.b);
+
+    // Controls & table
+    $('#slBtnA').textContent = 'নিচতলার সুইচ A: ' + st.a;
+    $('#slBtnB').textContent = 'দোতলার সুইচ B: ' + st.b;
+    press($('#slBtnA'), st.a === 1);
+    press($('#slBtnB'), st.b === 1);
+    $('#slBig').textContent = 'Y = A ⊕ B = ' + st.a + ' ⊕ ' + st.b + ' = ' + st.lamp;
+    $('#slTable').innerHTML = '<table class="t c tt"><tr><th>A (নিচ)</th><th>B (ওপর)</th><th>বাতি Y</th></tr>' +
+      st.table.map(r => '<tr' + (r.a === st.a && r.b === st.b ? ' class="now" aria-current="true"' : '') + '><td>' + r.a + '</td><td>' + r.b + '</td><td><b>' + r.y + '</b></td></tr>').join('') + '</table>';
+    readout($('#slOut'), [
+      ['সুইচের অবস্থা', st.same ? 'দুটোই একই (' + st.a + ', ' + st.b + ')' : 'দুটো আলাদা (' + st.a + ', ' + st.b + ')'],
+      ['বাতি (Y)', st.lamp ? 'জ্বলছে (1)' : 'নেভা (0)']
+    ]);
+    work($('#slWork'), [
+      ['নিয়ম (XOR): দুটি সুইচ আলাদা অবস্থানে থাকলেই বাতি জ্বলে, একই অবস্থানে থাকলে নেভে।', 'Y = A ⊕ B = ' + st.a + ' ⊕ ' + st.b + ' = ' + st.lamp],
+      ['কেন সিঁড়িতে কাজে লাগে?', 'তুমি নিচে বা ওপরে—যেই তলায়ই থাকো না কেন, নিজের সুইচটা উল্টে দিলেই বাতির অবস্থা সাথে সাথে বদলে যাবে!']
+    ]);
+  }
+  onSwitch(slSvg, k => { slVal[k] = 1 - slVal[k]; slDraw(); });
+  $('#slBtnA').addEventListener('click', () => { slVal.A = 1 - slVal.A; slDraw(); });
+  $('#slBtnB').addEventListener('click', () => { slVal.B = 1 - slVal.B; slDraw(); });
+  slDraw();
+
+  /* ---------- 2. Lab 2: Expression to Circuit (8 presets) ---------- */
+  const ecSvg = $('#ecSvg'), ecPicks = $('#ecPicks');
+  const ecVal = { A: 1, B: 0, C: 1 };
+  let ecId = D.EXPR_PRESETS[0].id, ecSimplified = false;
+
+  ecPicks.innerHTML = D.EXPR_PRESETS.map((p, i) => '<button class="b" type="button" data-id="' + p.id + '">' + bn(i + 1) + '. ' + p.name + '</button>').join('');
+
+  function ecDraw() {
+    const r = D.evalExprPreset(ecId, ecVal);
+    if (!r) return;
+    const p = r.preset;
+    const net = ecSimplified ? p.simpNet : p.origNet;
+    const lay = ecSimplified ? p.simpLayout : p.origLayout;
+    const v = drawCircuit(ecSvg, net, ecVal, lay.at, lay.turn, lay.lamps);
+
+    $$('button', ecPicks).forEach(b => press(b, b.dataset.id === ecId));
+    press($('#ecSimp'), ecSimplified);
+    $('#ecSimp').textContent = ecSimplified ? '✓ সরলীকৃত রূপ দেখানো হচ্ছে (মূল দেখো)' : 'সরলীকৃত রূপ দেখাও';
+    $('#ecTogA').textContent = 'A: ' + ecVal.A; press($('#ecTogA'), ecVal.A === 1);
+    $('#ecTogB').textContent = 'B: ' + ecVal.B; press($('#ecTogB'), ecVal.B === 1);
+    $('#ecTogC').textContent = 'C: ' + ecVal.C; press($('#ecTogC'), ecVal.C === 1);
+
+    $('#ecExpr').innerHTML = (ecSimplified ? 'সরলীকৃত: Y\' = ' + p.simpHtml : 'মূল: Y = ' + p.origHtml) + ' = ' + v.y;
+    $('#ecMsg').textContent = (ecSimplified ? 'সরলীকৃত বর্তনীতে ' : 'মূল বর্তনীতে ') + bn(ecSimplified ? r.simpGateCount : r.origGateCount) +
+      'টি গেট (সাশ্রয় ' + bn(r.gatesSaved) + 'টি) — ৮ সারির পুরো সত্যক সারণি হুবহু মিলেছে!';
+
+    $('#ecTable').innerHTML = '<table class="t c tt"><tr><th>A</th><th>B</th><th>C</th><th>Y (মূল)</th><th>Y\' (সরল)</th></tr>' +
+      r.origTable.map((row, i) => {
+        const cur = row.in[0] === ecVal.A && row.in[1] === ecVal.B && row.in[2] === ecVal.C;
+        const sy = r.simpTable[i].out[0];
+        return '<tr' + (cur ? ' class="now" aria-current="true"' : '') + '><td>' + row.in[0] + '</td><td>' + row.in[1] + '</td><td>' + row.in[2] + '</td><td><b>' + row.out[0] + '</b></td><td class="match-col">' + sy + '</td></tr>';
+      }).join('') + '</table>';
+
+    const gateSteps = net.gates.map(k => {
+      if (k.type === 'WIRE') return ['সরাসরি তার (কোনো গেট লাগেনি)', 'Y = ' + k.from[0] + ' = ' + v[k.id]];
+      return ['গেট ' + k.type + ' (' + k.from.join(', ') + ')', D.expression(net, k.id) + ' = ' + v[k.id]];
+    });
+    gateSteps.push(['কেন মূল ও সরলীকৃত সমান?', p.why]);
+    work($('#ecWork'), gateSteps);
+  }
+  ecPicks.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    ecId = b.dataset.id; ecDraw();
+  });
+  $('#ecSimp').addEventListener('click', () => { ecSimplified = !ecSimplified; ecDraw(); });
+  $('#ecTogA').addEventListener('click', () => { ecVal.A = 1 - ecVal.A; ecDraw(); });
+  $('#ecTogB').addEventListener('click', () => { ecVal.B = 1 - ecVal.B; ecDraw(); });
+  $('#ecTogC').addEventListener('click', () => { ecVal.C = 1 - ecVal.C; ecDraw(); });
+  onSwitch(ecSvg, n => { ecVal[n] = 1 - ecVal[n]; ecDraw(); });
+  ecDraw();
+
+  /* ---------- 3. Lab 3: Step-by-Step Simplification ---------- */
+  const spSvg = $('#spSvg'), spProbs = $('#spProbs'), spChoices = $('#spChoices'), spMsg = $('#spMsg');
+  let spId = D.SIMP_PROBLEMS[0].id, spIdx = 0, spHistory = [], spFeedback = null;
+
+  spProbs.innerHTML = D.SIMP_PROBLEMS.map((p, i) => '<button class="b" type="button" data-id="' + p.id + '">' + bn(i + 1) + '. ' + p.title + '</button>').join('');
+
+  const stripHtml = s => s.replace(/<i class="bar">/g, '¬(').replace(/<\/i>/g, ')').replace(/<\/?mark>/g, '');
+
+  function spDraw() {
+    const prob = D.SIMP_PROBLEMS.find(p => p.id === spId);
+    const done = spIdx >= prob.steps.length;
+    $$('button', spProbs).forEach(b => press(b, b.dataset.id === spId));
+
+    // Draw derivation ladder on SVG
+    spSvg.textContent = '';
+    const lines = [{ text: stripHtml(prob.startHtml), law: 'শুরু' }];
+    spHistory.forEach(h => lines.push({ text: stripHtml(h.afterHtml), law: h.lawName }));
+    const rowH = 40;
+    text(spSvg, 210, 22, 'ধাপে ধাপে সরলীকরণ (' + bn(spIdx) + '/' + bn(prob.steps.length) + ')', '--a', { 'text-anchor': 'middle', style: 'font:700 14px var(--body);fill:var(--a)' });
+    lines.forEach((ln, i) => {
+      const y = 38 + i * rowH;
+      const isLast = i === lines.length - 1;
+      el('rect', { x: 18, y, width: 384, height: 30, rx: 10, style: 'fill:var(' + (isLast && done ? '--good-bg' : isLast ? '--sky' : '--sheet') + ');stroke:var(' + (isLast && done ? '--good' : isLast ? '--a' : '--grid-strong') + ')' }, spSvg);
+      el('text', { x: 30, y: y + 20, style: 'font:600 14px var(--mono);fill:var(--ink)', text: ln.text }, spSvg);
+      el('text', { x: 392, y: y + 19, 'text-anchor': 'end', style: 'font:600 11.5px var(--body);fill:var(' + (isLast && done ? '--good' : '--muted') + ')', text: ln.law }, spSvg);
+      if (i < lines.length - 1) {
+        el('line', { x1: 210, y1: y + 30, x2: 210, y2: y + rowH - 2, style: 'stroke:var(--a)', 'stroke-width': 2, 'marker-end': 'url(#hA)' }, spSvg);
+      }
+    });
+    if (done) {
+      const by = 38 + lines.length * rowH + 6;
+      el('rect', { x: 70, y: by, width: 280, height: 30, rx: 15, style: 'fill:var(--good-bg)' }, spSvg);
+      text(spSvg, 210, by + 20, '✓ সরলীকরণ সম্পন্ন: ' + stripHtml(prob.endHtml), '--good', { 'text-anchor': 'middle', style: 'font:700 13.5px var(--body);fill:var(--good)' });
+    }
+
+    if (done) {
+      $('#spStepLbl').textContent = 'সম্পন্ন! চূড়ান্ত সরলীকৃত রূপ:';
+      $('#spCur').innerHTML = prob.endHtml;
+      spChoices.innerHTML = '';
+    } else {
+      const step = prob.steps[spIdx];
+      $('#spStepLbl').textContent = 'ধাপ ' + bn(spIdx + 1) + ' / ' + bn(prob.steps.length);
+      $('#spCur').innerHTML = step.beforeHtml;
+      spChoices.innerHTML = step.choices.map(lid =>
+        '<button class="b" type="button" data-law="' + lid + '"><b>' + D.SIMP_LAWS[lid].name + '</b> — <span class="small">' + D.SIMP_LAWS[lid].rule + '</span></button>'
+      ).join('');
+    }
+
+    if (spFeedback) {
+      spMsg.hidden = false;
+      spMsg.className = 'verdict ' + spFeedback.kind;
+      spMsg.textContent = spFeedback.text;
+    } else {
+      spMsg.hidden = true;
+    }
+
+    readout($('#spOut'), [
+      ['অগ্রগতি', bn(spIdx) + ' / ' + bn(prob.steps.length) + ' ধাপ'],
+      ['লক্ষ্য', prob.endHtml]
+    ]);
+    work($('#spWork'), spHistory.length
+      ? spHistory.map((h, i) => ['ধাপ ' + bn(i + 1) + ': ' + h.lawName, h.afterHtml + '   (' + h.why + ')'])
+      : [['ওপরের চারটি সূত্র থেকে সঠিক সূত্রটি বেছে প্রথম ধাপ শুরু করো।', '']]);
+  }
+
+  function spSelect(id) { spId = id; spIdx = 0; spHistory = []; spFeedback = null; spDraw(); }
+  spProbs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) spSelect(b.dataset.id); });
+  spChoices.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const res = D.checkSimpStep(spId, spIdx, b.dataset.law);
+    if (!res) return;
+    if (res.ok) {
+      const prob = D.SIMP_PROBLEMS.find(p => p.id === spId);
+      const step = prob.steps[spIdx];
+      spHistory.push({ afterHtml: step.afterHtml, lawName: res.expectedName, why: step.why });
+      spIdx = res.nextIndex;
+      spFeedback = { kind: 'ok', text: '✓ সঠিক! ' + res.message };
+    } else {
+      spFeedback = { kind: 'no', text: '✕ ' + res.message };
+    }
+    spDraw();
+  });
+  $('#spHint').addEventListener('click', () => {
+    const prob = D.SIMP_PROBLEMS.find(p => p.id === spId);
+    if (spIdx < prob.steps.length) {
+      spFeedback = { kind: 'warn', text: 'ইঙ্গিত: ' + prob.steps[spIdx].hint };
+      spDraw();
+    }
+  });
+  $('#spReveal').addEventListener('click', () => {
+    const prob = D.SIMP_PROBLEMS.find(p => p.id === spId);
+    if (spIdx < prob.steps.length) {
+      const step = prob.steps[spIdx];
+      spHistory.push({ afterHtml: step.afterHtml, lawName: D.SIMP_LAWS[step.law].name, why: step.why });
+      spIdx++;
+      spFeedback = { kind: 'ok', text: 'দেখানো হলো: ' + D.SIMP_LAWS[step.law].name + ' — ' + step.why };
+      spDraw();
+    }
+  });
+  $('#spReset').addEventListener('click', () => spSelect(spId));
+  spDraw();
+
+  /* ---------- 4. Lab 4: Universal Gates (NAND-only & NOR-only) ---------- */
+  const ugSvg = $('#ugSvg'), ugTgt = $('#ugTgt');
+  const UG_TARGETS = ['NOT', 'AND', 'OR', 'XOR', 'XNOR'];
+  const ugVal = { A: 1, B: 0 };
+  let ugFam = 'NAND', ugTarget = 'OR';
+
+  const UG_LAY = {
+    1: { at: { A: [48, 125], y: [188, 125] }, turn: { y: [132, 132] }, lamps: { Y: [390, 125] } },
+    2: { at: { A: [38, 76], B: [38, 174], n1: [122, 125], y: [262, 125] }, turn: { n1: [86, 86], y: [226, 226] }, lamps: { Y: [404, 125] } },
+    3: { at: { A: [38, 70], B: [38, 180], n1: [122, 70], n2: [122, 180], y: [266, 125] }, turn: { n1: [86, 86], n2: [86, 86], y: [232, 232] }, lamps: { Y: [406, 125] } },
+    4: { at: { A: [32, 54], B: [32, 196], n1: [94, 125], n2: [198, 66], n3: [198, 184], y: [302, 125] }, turn: { n1: [70, 70], n2: [176, 176], n3: [176, 176], y: [284, 284] }, lamps: { Y: [422, 125] } },
+    5: { at: { A: [28, 54], B: [28, 196], n1: [78, 125], n2: [164, 66], n3: [164, 184], n4: [252, 125], y: [340, 125] }, turn: { n1: [60, 60], n2: [148, 148], n3: [148, 148], n4: [238, 238], y: [326, 326] }, lamps: { Y: [436, 125] } }
+  };
+  const UG_WHY = {
+    NAND: {
+      NOT: [['একই A দুই ইনপুটে দাও', '<i class="bar">A·A</i> = <i class="bar">A</i>']],
+      AND: [['প্রথম NAND দেয় <i class="bar">A·B</i>', 'দ্বিতীয় NAND সেটিকে উল্টে দেয় A·B']],
+      OR: [['আগে দুটি NOT বানাও (<i class="bar">A</i>, <i class="bar">B</i>)', 'তারপর NAND করলে ডি মরগান অনুযায়ী <i class="bar"><i class="bar">A</i>·<i class="bar">B</i></i> = A + B']],
+      XOR: [['৪টি NAND গেটের বিখ্যাত জালক', 'n₁ = <i class="bar">A·B</i>; পরের তিনটি মিলে তৈরি করে A ⊕ B']],
+      XNOR: [['XOR বানাতে ৪টি NAND', 'শেষে আরও ১টি NAND ইনভার্টার বসালে XNOR (মোট ৫টি)']]
+    },
+    NOR: {
+      NOT: [['একই A দুই ইনপুটে দাও', '<i class="bar">A+A</i> = <i class="bar">A</i>']],
+      OR: [['প্রথম NOR দেয় <i class="bar">A+B</i>', 'দ্বিতীয় NOR সেটিকে উল্টে দেয় A + B']],
+      AND: [['আগে দুটি NOT বানাও (<i class="bar">A</i>, <i class="bar">B</i>)', 'তারপর NOR করলে ডি মরগান অনুযায়ী <i class="bar"><i class="bar">A</i>+<i class="bar">B</i></i> = A·B']],
+      XNOR: [['৪টি NOR গেটের প্রতিসম জালক', 'n₁ = <i class="bar">A+B</i>; পরের তিনটি মিলে তৈরি করে <i class="bar">A ⊕ B</i> (XNOR)']],
+      XOR: [['XNOR বানাতে ৪টি NOR', 'শেষে আরও ১টি NOR ইনভার্টার বসালে XOR (মোট ৫টি)']]
+    }
+  };
+
+  ugTgt.innerHTML = UG_TARGETS.map(t => '<button class="b" type="button" data-t="' + t + '">' + t + '</button>').join('');
+
+  function ugDraw() {
+    const u = D.universalCircuit(ugFam, ugTarget);
+    if (!u) return;
+    const lay = UG_LAY[u.gateCount];
+    const v = drawCircuit(ugSvg, u.net, ugVal, lay.at, lay.turn, lay.lamps);
+    $$('#ugFam button').forEach(b => press(b, b.dataset.f === ugFam));
+    $$('#ugTgt button').forEach(b => press(b, b.dataset.t === ugTarget));
+    const realY = D.gate(ugTarget, ugVal.A, ugVal.B);
+    readout($('#ugOut'), [
+      [ugFam + ' গেট লাগল', bn(u.gateCount) + 'টি'],
+      ['এই বর্তনীর Y', v.y],
+      ['আসল ' + ugTarget + ' গেট', realY + ' (হুবহু সমান)']
+    ]);
+    drawSimpleTable($('#ugTable'), u.net, ugVal);
+    work($('#ugWork'), UG_WHY[ugFam][ugTarget]);
+  }
+  $('#ugFam').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ugFam = b.dataset.f; ugDraw(); } });
+  ugTgt.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ugTarget = b.dataset.t; ugDraw(); } });
+  onSwitch(ugSvg, n => { ugVal[n] = 1 - ugVal[n]; ugDraw(); });
+  ugDraw();
+
+  /* ---------- 5. Lab 5: Half, Full & 4-bit Parallel Adder ---------- */
+  const adSvg = $('#adSvg'), adA = $('#adA'), adB = $('#adB'), adMsg = $('#adMsg');
+  const adVal = { A: 1, B: 1, Cin: 0 };
+  let adMode = 'half', adShown = 4;
+
+  function adDraw() {
+    $$('#adMode button').forEach(b => press(b, b.dataset.m === adMode));
+    $('#adSingleBox').hidden = adMode === 'par';
+    $('#adParBox').hidden = adMode !== 'par';
+
+    if (adMode === 'half' || adMode === 'full') {
+      const full = adMode === 'full';
+      const net = full ? D.FULL_ADDER : D.HALF_ADDER;
+      const v = full
+        ? drawCircuit(adSvg, net, adVal,
+            { A: [32, 46], B: [32, 110], Cin: [32, 184], x1: [116, 58], s: [238, 68], a2: [238, 150], a1: [238, 240], c: [338, 195] },
+            { x1: [86, 86], s: [210, 210], a2: [192, 210], a1: [68, 86], c: [316, 316] },
+            { S: [432, 68], Cout: [432, 195] })
+        : drawCircuit(adSvg, net, adVal,
+            { A: [44, 84], B: [44, 174], s: [198, 96], c: [198, 210] },
+            { s: [148, 148], c: [112, 148] },
+            { S: [388, 96], C: [388, 210] });
+      const ins = net.inputs.map(k => adVal[k]);
+      const decSum = ins.reduce((p, q) => p + q, 0);
+      $('#adBig').innerHTML = ins.join(' + ') + ' = ' + v.c + '' + v.s + '<sub>2</sub> (' + decSum + ')';
+      drawSimpleTable($('#adTable'), net, adVal);
+      work($('#adWork'), full
+        ? [
+            ['১ম হাফ অ্যাডার অংশ', 'A ⊕ B = ' + v.x1 + ',  A·B = ' + v.a1],
+            ['যোগফল (S)', 'S = (' + v.x1 + ') ⊕ ' + adVal.Cin + ' = ' + v.s],
+            ['ক্যারি (Cout)', 'Cout = ' + v.a1 + ' + ' + v.a2 + ' = ' + v.c + '   (মোট ' + decSum + ' = ' + v.c + v.s + '₂)']
+          ]
+        : [
+            ['যোগফল (XOR)', 'S = ' + adVal.A + ' ⊕ ' + adVal.B + ' = ' + v.s],
+            ['ক্যারি (AND)', 'C = ' + adVal.A + ' · ' + adVal.B + ' = ' + v.c + '   (মোট ' + decSum + ' = ' + v.c + v.s + '₂)']
+          ]);
+      return;
+    }
+
+    // 4-bit Parallel (Ripple-Carry) Adder
+    const a = +adA.value, b = +adB.value;
+    $('#adAo').textContent = a + ' (' + D.bitsOf(a, 4).join('') + ')';
+    $('#adBo').textContent = b + ' (' + D.bitsOf(b, 4).join('') + ')';
+    const r = D.parallelAdder(a, b, 4);
+    if (!r) return;
+    const done = adShown === 4;
+    adSvg.textContent = '';
+
+    // 4 cascaded Full Adder blocks right-to-left (i=0 is LSB at right)
+    const X = i => 378 - i * 94;
+    text(adSvg, 230, 22, '৪-বিট প্যারালাল (রিপল-ক্যারি) অ্যাডার', '--a', { 'text-anchor': 'middle', style: 'font:700 14px var(--body);fill:var(--a)' });
+    // C0 = 0 input arrow on right
+    text(adSvg, 444, 146, 'C₀=0', '--muted', { 'text-anchor': 'middle', style: 'font:600 12px var(--mono);fill:var(--muted)' });
+    el('line', { x1: 428, y1: 152, x2: X(0) + 32, y2: 152, style: 'stroke:var(--muted)', 'stroke-width': 2 }, adSvg);
+
+    r.columns.forEach((col, i) => {
+      const cx = X(i), shown = i < adShown;
+      // Inputs A_i and B_i on top
+      el('text', { x: cx - 14, y: 54, 'text-anchor': 'middle', style: 'font:700 14px var(--mono);fill:var(--a)', text: 'A' + i + '=' + col.a }, adSvg);
+      el('text', { x: cx + 16, y: 54, 'text-anchor': 'middle', style: 'font:700 14px var(--mono);fill:var(--c)', text: 'B' + i + '=' + col.b }, adSvg);
+      el('line', { x1: cx - 14, y1: 60, x2: cx - 14, y2: 112, style: 'stroke:var(' + (col.a ? '--a' : '--muted') + ')', 'stroke-width': col.a ? 3 : 1.8 }, adSvg);
+      el('line', { x1: cx + 16, y1: 60, x2: cx + 16, y2: 112, style: 'stroke:var(' + (col.b ? '--c' : '--muted') + ')', 'stroke-width': col.b ? 3 : 1.8 }, adSvg);
+
+      // FA block
+      el('rect', { x: cx - 32, y: 112, width: 64, height: 78, rx: 12, style: 'fill:var(' + (shown ? '--sky' : '--sheet') + ');stroke:var(' + (shown ? '--a' : '--muted') + ')', 'stroke-width': 2 }, adSvg);
+      el('text', { x: cx, y: 146, 'text-anchor': 'middle', style: 'font:700 15px var(--mono);fill:var(--ink)', text: 'FA' + i }, adSvg);
+      el('text', { x: cx, y: 168, 'text-anchor': 'middle', style: 'font:600 11.5px var(--mono);fill:var(--muted)', text: '2^' + i + '=' + (2 ** i) }, adSvg);
+
+      // Sum output at bottom
+      el('line', { x1: cx, y1: 190, x2: cx, y2: 222, style: 'stroke:var(' + (shown && col.sum ? '--r' : '--muted') + ')', 'stroke-width': shown && col.sum ? 3.2 : 2 }, adSvg);
+      el('rect', { x: cx - 18, y: 222, width: 36, height: 34, rx: 9, style: 'fill:var(' + (shown ? '--mint' : '--paper') + ');stroke:var(--ink)', 'stroke-width': 1.8 }, adSvg);
+      el('text', { x: cx, y: 245, 'text-anchor': 'middle', style: 'font:700 19px var(--mono);fill:var(--ink)', text: shown ? col.sum : '?' }, adSvg);
+      el('text', { x: cx, y: 274, 'text-anchor': 'middle', style: 'font:600 12px var(--mono);fill:var(--muted)', text: 'S' + i }, adSvg);
+
+      // Carry wire going left to next FA (or C4)
+      if (shown) {
+        const xLeft = i < 3 ? X(i + 1) + 32 : 44;
+        el('line', { x1: cx - 32, y1: 152, x2: xLeft, y2: 152, style: 'stroke:var(' + (col.carry ? '--b' : '--muted') + ')', 'stroke-width': col.carry ? 3.4 : 2, 'marker-end': col.carry ? 'url(#hB)' : 'url(#hK)' }, adSvg);
+        el('text', { x: (cx - 32 + xLeft) / 2, y: 142, 'text-anchor': 'middle', style: 'font:700 12px var(--mono);fill:var(' + (col.carry ? '--b' : '--muted') + ')', text: 'C' + (i + 1) + '=' + col.carry }, adSvg);
+      }
+    });
+
+    // Final C4 box on far left
+    el('rect', { x: 8, y: 222, width: 36, height: 34, rx: 9, style: 'fill:var(' + (done && r.overflow ? '--rose' : done ? '--mint' : '--paper') + ');stroke:var(--ink)', 'stroke-width': 1.8 }, adSvg);
+    el('text', { x: 26, y: 245, 'text-anchor': 'middle', style: 'font:700 19px var(--mono);fill:var(' + (done && r.overflow ? '--b' : '--ink') + ')', text: done ? r.carryOut : '?' }, adSvg);
+    el('text', { x: 26, y: 274, 'text-anchor': 'middle', style: 'font:600 12px var(--mono);fill:var(--b)', text: 'C4' }, adSvg);
+    if (done) el('line', { x1: 26, y1: 152, x2: 26, y2: 222, style: 'stroke:var(' + (r.overflow ? '--b' : '--muted') + ')', 'stroke-width': r.overflow ? 3.2 : 1.8 }, adSvg);
+
+    adMsg.hidden = !done;
+    if (done) {
+      adMsg.className = 'verdict ' + (r.overflow ? 'warn' : 'ok');
+      adMsg.textContent = r.overflow
+        ? '⚠ ওভারফ্লো (C₄ = 1): ' + a + ' + ' + b + ' = ' + r.total + ', যা ৪ বিটের সর্বোচ্চ মান 15-এর বেশি! ৪ বিটে থাকবে শুধু ' + r.binKept + ' (' + r.kept + ')।'
+        : '✓ ৪ বিটে সুন্দরভাবে এঁটে গেছে (C₄ = 0): ' + r.binA + ' + ' + r.binB + ' = ' + r.binKept + ' (' + r.total + ')।';
+    }
+    readout($('#adOut'), done
+      ? [['বাইনারি যোগফল', r.binTotal + '₂ (C₄ = ' + r.carryOut + ')'], ['৪-বিট উত্তর (S₃..S₀)', r.binKept + '₂ = ' + r.kept], ['প্রকৃত দশমিক যোগফল', a + ' + ' + b + ' = ' + r.total]]
+      : [['এখন পর্যন্ত হিসাব', bn(adShown) + '/৪ ঘর']]);
+    work($('#adWork'), adShown
+      ? r.columns.slice(0, adShown).map((c, i) => ['FA' + i + ' (' + (2 ** i) + '-এর ঘর)', c.a + ' + ' + c.b + ' + Cin(' + c.cin + ') = ' + (c.a + c.b + c.cin) + ' → S' + i + ' = ' + c.sum + ', C' + (i + 1) + ' = ' + c.carry])
+      : [['ডান পাশের FA0 থেকে ক্যারি ঢেউ শুরু করতে “পরের ঘর →” চাপো।', '']]);
+    $('#adStep').textContent = done ? 'এক ঘর করে দেখাও' : 'পরের ঘর →';
+  }
+  $('#adMode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { adMode = b.dataset.m; adShown = 4; adDraw(); } });
+  onSwitch(adSvg, n => { adVal[n] = 1 - adVal[n]; adDraw(); });
+  adA.addEventListener('input', () => { adShown = 4; adDraw(); });
+  adB.addEventListener('input', () => { adShown = 4; adDraw(); });
+  $('#adStep').addEventListener('click', () => { adShown = adShown === 4 ? 0 : adShown + 1; adDraw(); });
+  $$('#adParBox [data-pa]').forEach(b => b.addEventListener('click', () => { adA.value = b.dataset.pa; adB.value = b.dataset.pb; adShown = 4; adDraw(); }));
+  adDraw();
+
+  /* ---------- 6. Lab 6: 3-to-8 Decoder & 8-to-3 Encoder ---------- */
+  const edSvg = $('#edSvg'), edLinesBox = $('#edLines'), edMsg = $('#edMsg');
+  let edMode = 'dec';
+  const edDec = { A: 1, B: 0, C: 1 };
+  const edEnc = [0, 0, 0, 0, 0, 1, 0, 0]; // D5 active initially
+
+  edLinesBox.innerHTML = Array.from({ length: 8 }, (_, i) => '<button class="b" type="button" data-i="' + i + '">D' + i + '</button>').join('');
+
+  function edDraw() {
+    $$('#edMode button').forEach(b => press(b, b.dataset.m === edMode));
+    $('#edDecBox').hidden = edMode !== 'dec';
+    $('#edEncBox').hidden = edMode !== 'enc';
+    edSvg.textContent = '';
+
+    if (edMode === 'dec') {
+      const r = D.decoder3to8(edDec.A, edDec.B, edDec.C);
+      edMsg.hidden = true;
+      $('#edA').textContent = 'A: ' + r.a; press($('#edA'), r.a === 1);
+      $('#edB').textContent = 'B: ' + r.b; press($('#edB'), r.b === 1);
+      $('#edC').textContent = 'C: ' + r.c; press($('#edC'), r.c === 1);
+      $('#edMin').innerHTML = r.mintermHtml + ' = 1';
+
+      // Center decoder block
+      el('rect', { x: 146, y: 24, width: 142, height: 240, rx: 16, style: 'fill:var(--sky);stroke:var(--a)', 'stroke-width': 2.2 }, edSvg);
+      text(edSvg, 217, 136, '3 → 8', '--ink', { 'text-anchor': 'middle', style: 'font:800 22px var(--mono);fill:var(--ink)' });
+      text(edSvg, 217, 162, 'ডিকোডার', '--a', { 'text-anchor': 'middle', style: 'font:700 15px var(--body);fill:var(--a)' });
+
+      // 3 tappable inputs on left
+      [['A', r.a, 84], ['B', r.b, 144], ['C', r.c, 204]].forEach(([k, bit, y]) => {
+        el('line', { x1: 72, y1: y, x2: 146, y2: y, style: 'stroke:var(' + wireCol(bit) + ')', 'stroke-width': bit ? 3.8 : 2.2 }, edSvg);
+        const s = el('g', { class: 'handle', tabindex: 0, role: 'button', 'data-sw': 'dec-' + k, 'aria-pressed': bit === 1, 'aria-label': 'ডিকোডার ইনপুট ' + k }, edSvg);
+        el('rect', { class: 'fr', x: 24, y: y - 19, width: 48, height: 38, rx: 10, style: 'fill:var(' + (bit ? '--r' : '--paper') + ');stroke:var(--ink)', 'stroke-width': 2 }, s);
+        el('text', { x: 48, y: y + 6, 'text-anchor': 'middle', style: 'font:700 16px var(--mono);fill:var(' + (bit ? '--paper' : '--ink') + ')', text: k + '=' + bit }, s);
+      });
+
+      // 8 tappable outputs on right (tapping D_i selects its binary code!)
+      r.outputs.forEach((bit, i) => {
+        const y = 36 + i * 31;
+        el('line', { x1: 288, y1: y, x2: 356, y2: y, style: 'stroke:var(' + wireCol(bit) + ')', 'stroke-width': bit ? 4 : 2 }, edSvg);
+        const o = el('g', { class: 'handle', tabindex: 0, role: 'button', 'data-sw': 'out-' + i, 'aria-pressed': bit === 1, 'aria-label': 'আউটপুট D' + i }, edSvg);
+        el('rect', { class: 'fr', x: 356, y: y - 13, width: 66, height: 26, rx: 8, style: 'fill:var(' + (bit ? '--hl' : '--paper') + ');stroke:var(' + (bit ? '--ink' : '--grid-strong') + ')', 'stroke-width': bit ? 2 : 1.4 }, o);
+        el('text', { x: 389, y: y + 5, 'text-anchor': 'middle', style: 'font:700 13.5px var(--mono);fill:var(' + (bit ? '--hl-ink' : '--muted') + ')', text: 'D' + i + ' = ' + bit }, o);
+      });
+
+      readout($('#edOut'), [
+        ['বাইনারি কোড (ABC)', '' + r.a + r.b + r.c + '₂ = ' + r.index],
+        ['সক্রিয় আউটপুট লাইন', 'D' + r.index + ' = 1 (বাকি ৭টি 0)']
+      ]);
+      work($('#edWork'), [
+        ['৩ বিটের বাইনারি মান', '' + r.a + r.b + r.c + '₂ = ' + (r.a * 4) + ' + ' + (r.b * 2) + ' + ' + r.c + ' = ' + r.index],
+        ['যে AND গেটটি 1 পেল', r.mintermHtml + ' = 1·1·1 = 1 (বাকি সব AND গেটে অন্তত একটি 0 ঢুকেছে)']
+      ]);
+      return;
+    }
+
+    // 8-to-3 Encoder
+    const r = D.encoder8to3(edEnc);
+    $$('button', edLinesBox).forEach((b, i) => press(b, edEnc[i] === 1));
+
+    el('rect', { x: 146, y: 24, width: 142, height: 240, rx: 16, style: 'fill:var(--mint);stroke:var(--r)', 'stroke-width': 2.2 }, edSvg);
+    text(edSvg, 217, 136, '8 → 3', '--ink', { 'text-anchor': 'middle', style: 'font:800 22px var(--mono);fill:var(--ink)' });
+    text(edSvg, 217, 162, 'এনকোডার', '--r', { 'text-anchor': 'middle', style: 'font:700 15px var(--body);fill:var(--r)' });
+
+    // 8 tappable inputs on left
+    r.lines.forEach((bit, i) => {
+      const y = 36 + i * 31;
+      el('line', { x1: 86, y1: y, x2: 146, y2: y, style: 'stroke:var(' + wireCol(bit) + ')', 'stroke-width': bit ? 3.8 : 2 }, edSvg);
+      const inp = el('g', { class: 'handle', tabindex: 0, role: 'button', 'data-sw': 'enc-' + i, 'aria-pressed': bit === 1, 'aria-label': 'এনকোডার ইনপুট D' + i }, edSvg);
+      el('rect', { class: 'fr', x: 18, y: y - 13, width: 68, height: 26, rx: 8, style: 'fill:var(' + (bit ? '--r' : '--paper') + ');stroke:var(--ink)', 'stroke-width': bit ? 2 : 1.3 }, inp);
+      el('text', { x: 52, y: y + 5, 'text-anchor': 'middle', style: 'font:700 13.5px var(--mono);fill:var(' + (bit ? '--paper' : '--ink') + ')', text: 'D' + i + ' = ' + bit }, inp);
+    });
+
+    // 3 outputs X, Y, Z on right
+    [['X', r.x, 84], ['Y', r.y, 144], ['Z', r.z, 204]].forEach(([k, bit, y]) => {
+      el('line', { x1: 288, y1: y, x2: 354, y2: y, style: 'stroke:var(' + wireCol(bit) + ')', 'stroke-width': bit ? 4 : 2.2 }, edSvg);
+      el('rect', { x: 354, y: y - 19, width: 64, height: 38, rx: 10, style: 'fill:var(' + (bit ? '--hl' : '--paper') + ');stroke:var(--ink)', 'stroke-width': 2 }, edSvg);
+      el('text', { x: 386, y: y + 6, 'text-anchor': 'middle', style: 'font:700 16px var(--mono);fill:var(' + (bit ? '--hl-ink' : '--ink') + ')', text: k + '=' + bit }, edSvg);
+    });
+
+    edMsg.hidden = false;
+    if (r.status === 'valid') {
+      edMsg.className = 'verdict ok';
+      edMsg.textContent = '✓ ঠিক একটি ইনপুট (D' + r.activeIndices[0] + ') চালু: সঠিক বাইনারি কোড ' + r.binary + '₂ = ' + r.encoded + '।';
+    } else if (r.status === 'none') {
+      edMsg.className = 'verdict warn';
+      edMsg.textContent = '⚠ কোনো ইনপুট চালু নেই (০টি সক্রিয়): সাধারণ এনকোডার 000 দেখায়, যা D0 = 1-এর থেকে আলাদা করা যায় না!';
+    } else {
+      edMsg.className = 'verdict no';
+      edMsg.textContent = '⚠ একসাথে ' + bn(r.activeCount) + 'টি ইনপুট (' + r.activeIndices.map(i => 'D' + i).join(', ') + ') চালু! OR গেটে মিলে আউটপুট হলো ' + r.binary + '₂ (' + r.encoded + ') — প্রায়োরিটি এনকোডার হলে সর্বোচ্চ D' + r.priorityIndex + ' (' + r.priorityBits.join('') + ') নিত।';
+    }
+    readout($('#edOut'), [
+      ['সক্রিয় ইনপুট', r.activeCount ? r.activeIndices.map(i => 'D' + i).join(', ') : 'কোনোটিই নয় (০টি)'],
+      ['আউটপুট (XYZ)', r.binary + '₂ = ' + r.encoded],
+      ['অবস্থা', r.status === 'valid' ? 'সঠিক এনকোডিং' : r.status === 'none' ? 'অস্পষ্ট (000 = D0?)' : 'ইনপুট সংঘর্ষ']
+    ]);
+    work($('#edWork'), [
+      ['X = D4 + D5 + D6 + D7', r.lines[4] + ' + ' + r.lines[5] + ' + ' + r.lines[6] + ' + ' + r.lines[7] + ' = ' + r.x],
+      ['Y = D2 + D3 + D6 + D7', r.lines[2] + ' + ' + r.lines[3] + ' + ' + r.lines[6] + ' + ' + r.lines[7] + ' = ' + r.y],
+      ['Z = D1 + D3 + D5 + D7', r.lines[1] + ' + ' + r.lines[3] + ' + ' + r.lines[5] + ' + ' + r.lines[7] + ' = ' + r.z]
+    ]);
+  }
+  $('#edMode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { edMode = b.dataset.m; edDraw(); } });
+  $('#edA').addEventListener('click', () => { edDec.A = 1 - edDec.A; edDraw(); });
+  $('#edB').addEventListener('click', () => { edDec.B = 1 - edDec.B; edDraw(); });
+  $('#edC').addEventListener('click', () => { edDec.C = 1 - edDec.C; edDraw(); });
+  edLinesBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const i = +b.dataset.i; edEnc[i] = 1 - edEnc[i]; edDraw(); } });
+  const setEnc = list => { for (let i = 0; i < 8; i++) edEnc[i] = list.includes(i) ? 1 : 0; edDraw(); };
+  $('#edPreOne').addEventListener('click', () => setEnc([5]));
+  $('#edPreZero').addEventListener('click', () => setEnc([]));
+  $('#edPreTwo').addEventListener('click', () => setEnc([2, 4]));
+  onSwitch(edSvg, key => {
+    if (key.startsWith('dec-')) { const k = key.slice(4); edDec[k] = 1 - edDec[k]; }
+    else if (key.startsWith('out-')) { const b = D.bitsOf(+key.slice(4), 3); edDec.A = b[0]; edDec.B = b[1]; edDec.C = b[2]; }
+    else if (key.startsWith('enc-')) { const i = +key.slice(4); edEnc[i] = 1 - edEnc[i]; }
+    edDraw();
+  });
+  edDraw();
+
+  /* ---------- 7. Lab 7: Flip-Flops (SR, JK, D, T) ---------- */
+  const ffSvg = $('#ffSvg'), ffIns = $('#ffIns'), ffMsg = $('#ffMsg');
+  let ffType = 'SR', ffQ = 0, ffTicks = 0, ffLast = null;
+  let ffHist = [0];
+  const ffIn = { S: 1, R: 0, J: 1, K: 1, D: 1, T: 1 };
+
+  function ffCurrentInputs() {
+    if (ffType === 'SR') return { S: ffIn.S, R: ffIn.R };
+    if (ffType === 'JK') return { J: ffIn.J, K: ffIn.K };
+    if (ffType === 'D') return { D: ffIn.D };
+    return { T: ffIn.T };
+  }
+
+  function ffDraw() {
+    $$('#ffType button').forEach(b => press(b, b.dataset.t === ffType));
+    const cur = ffCurrentInputs();
+    const keys = Object.keys(cur);
+    let html = keys.map(k => '<button class="b' + (cur[k] ? ' on' : '') + '" type="button" data-k="' + k + '">' + k + ': ' + cur[k] + '</button>').join('');
+    if (ffType === 'SR') html += '<button class="b" type="button" data-edge="sr11">S=1, R=1 (নিষিদ্ধ)</button>';
+    if (ffType === 'JK') html += '<button class="b" type="button" data-edge="jk11">J=1, K=1 (টগল)</button>';
+    ffIns.innerHTML = html;
+
+    // Draw SVG: top = flip-flop chip, bottom = Q history strip
+    ffSvg.textContent = '';
+    const bad = ffQ === null;
+    const qBar = bad ? null : 1 - ffQ;
+    el('rect', { x: 136, y: 20, width: 148, height: 148, rx: 16, style: 'fill:var(' + (bad ? '--bad-bg' : '--sky') + ');stroke:var(' + (bad ? '--bad' : '--a') + ')', 'stroke-width': 2.2 }, ffSvg);
+    el('text', { x: 210, y: 84, 'text-anchor': 'middle', style: 'font:800 22px var(--mono);fill:var(--ink)', text: ffType + ' FF' }, ffSvg);
+    el('text', { x: 210, y: 108, 'text-anchor': 'middle', style: 'font:600 12.5px var(--body);fill:var(--muted)', text: 'ক্লক #' + bn(ffTicks) }, ffSvg);
+    // Clock triangle
+    el('polygon', { points: '136,136 150,144 136,152', style: 'fill:none;stroke:var(--ink)', 'stroke-width': 2 }, ffSvg);
+    el('line', { x1: 68, y1: 144, x2: 136, y2: 144, style: 'stroke:var(--a)', 'stroke-width': 2.4 }, ffSvg);
+    el('text', { x: 40, y: 149, 'text-anchor': 'middle', style: 'font:700 13px var(--mono);fill:var(--a)', text: 'CLK' }, ffSvg);
+
+    // Input wires
+    const inYs = keys.length === 2 ? [54, 108] : [78];
+    keys.forEach((k, i) => {
+      const y = inYs[i], bit = cur[k];
+      el('line', { x1: 68, y1: y, x2: 136, y2: y, style: 'stroke:var(' + wireCol(bit) + ')', 'stroke-width': bit ? 3.8 : 2.2 }, ffSvg);
+      el('rect', { x: 22, y: y - 16, width: 46, height: 32, rx: 9, style: 'fill:var(' + (bit ? '--r' : '--paper') + ');stroke:var(--ink)', 'stroke-width': 1.8 }, ffSvg);
+      el('text', { x: 45, y: y + 5, 'text-anchor': 'middle', style: 'font:700 15px var(--mono);fill:var(' + (bit ? '--paper' : '--ink') + ')', text: k + '=' + bit }, ffSvg);
+    });
+
+    // Output Q and Q̄ lamps
+    const drawOut = (lbl, val, y) => {
+      const col = val === null ? '--bad' : wireCol(val);
+      el('line', { x1: 284, y1: y, x2: 344, y2: y, style: 'stroke:var(' + col + ')', 'stroke-width': val === 1 ? 4 : 2.2 }, ffSvg);
+      if (val === 1) el('circle', { cx: 368, cy: y, r: 24, style: 'fill:var(--hl);opacity:.36' }, ffSvg);
+      el('circle', { cx: 368, cy: y, r: 18, style: 'fill:var(' + (val === null ? '--bad-bg' : val ? '--hl' : '--paper') + ');stroke:var(' + (val === null ? '--bad' : '--ink') + ')', 'stroke-width': 2 }, ffSvg);
+      el('text', { x: 368, y: y + 6, 'text-anchor': 'middle', style: 'font:700 17px var(--mono);fill:var(' + (val === null ? '--bad' : val ? '--hl-ink' : '--ink') + ')', text: val === null ? '?' : val }, ffSvg);
+      el('text', { x: 398, y: y + 5, style: 'font:700 14px var(--mono);fill:var(--b)', text: lbl }, ffSvg);
+    };
+    drawOut('Q', ffQ, 58);
+    drawOut('Q̄', qBar, 124);
+
+    // Bottom history boxes (last 8 clock ticks)
+    text(ffSvg, 18, 198, 'শেষ ক্লক পালসগুলোতে Q-এর মান:', '--muted', { style: 'font:600 12.5px var(--body);fill:var(--muted)' });
+    const recent = ffHist.slice(-8);
+    recent.forEach((v, i) => {
+      const x = 18 + i * 48, isNow = i === recent.length - 1;
+      el('rect', { x, y: 208, width: 42, height: 42, rx: 10, style: 'fill:var(' + (v === null ? '--bad-bg' : v ? '--hl' : '--sheet') + ');stroke:var(' + (isNow ? '--a' : '--grid-strong') + ')', 'stroke-width': isNow ? 2.4 : 1.2 }, ffSvg);
+      el('text', { x: x + 21, y: 235, 'text-anchor': 'middle', style: 'font:700 19px var(--mono);fill:var(' + (v === null ? '--bad' : v ? '--hl-ink' : '--ink') + ')', text: v === null ? '?' : v }, ffSvg);
+      el('text', { x: x + 21, y: 266, 'text-anchor': 'middle', style: 'font:600 10.5px var(--mono);fill:var(--muted)', text: 't' + (ffHist.length - recent.length + i) }, ffSvg);
+    });
+
+    if (bad) {
+      ffMsg.hidden = false;
+      ffMsg.className = 'verdict no';
+      ffMsg.textContent = '⚠ SR নিষিদ্ধ অবস্থা (S = 1, R = 1)! Q এবং Q̄ পরস্পর বিপরীত থাকছে না। স্বাভাবিক অবস্থায় ফিরতে S=1,R=0 বা S=0,R=1 দিয়ে ক্লক দাও, অথবা রিসেট চাপো।';
+    } else if (ffLast && ffLast.action === 'toggle') {
+      ffMsg.hidden = false;
+      ffMsg.className = 'verdict ok';
+      ffMsg.textContent = '✓ টগল হয়েছে! আগের Q = ' + ffLast.qPrev + ' উল্টে নতুন Q = ' + ffLast.qNext + '।';
+    } else {
+      ffMsg.hidden = true;
+    }
+
+    readout($('#ffOut'), [
+      ['বর্তমান Q', bad ? 'অনিশ্চিত (?)' : ffQ],
+      ['বর্তমান Q̄', bad ? 'অনিশ্চিত (?)' : qBar],
+      ['ক্লক পালস', bn(ffTicks) + 'টি']
+    ]);
+
+    const rows = D.flipFlopTable(ffType);
+    $('#ffTable').innerHTML = '<table class="t c tt"><tr>' + keys.map(k => '<th>' + k + '</th>').join('') + '<th>Q⁺</th><th>কাজ</th></tr>' +
+      rows.map(r => {
+        const active = r.in.every((b, i) => b === cur[keys[i]]);
+        return '<tr' + (active ? ' class="now" aria-current="true"' : '') + '>' + r.in.map(b => '<td>' + b + '</td>').join('') + '<td><b>' + r.qNext + '</b></td><td>' + r.label + '</td></tr>';
+      }).join('') + '</table>';
+
+    work($('#ffWork'), ffLast
+      ? [
+          ['শেষ ক্লক পালস (#' + bn(ffTicks) + '): ' + ffLast.label, keys.map(k => k + '=' + ffLast.inputs[k]).join(', ') + '  |  আগের Q = ' + (ffLast.qPrev === null ? '?' : ffLast.qPrev) + ' → নতুন Q = ' + (ffLast.qNext === null ? '?' : ffLast.qNext)],
+          ['মনে রাখো', ffType === 'SR' ? 'SR-এ S=R=1 এড়িয়ে চলতে হয়; JK এই সমস্যার সমাধান করে।' : ffType === 'JK' ? 'JK-এ J=K=1 হলে প্রতি ক্লকে Q উল্টে যায় (টগল)।' : ffType === 'D' ? 'D ফ্লিপ-ফ্লপ ক্লক এলেই ইনপুট D-কে হুবহু Q-তে কপি করে।' : 'T ফ্লিপ-ফ্লপ T=1 হলে টগল করে—এটিই কাউন্টারের মূল ভিত্তি।']
+        ]
+      : [['ইনপুট বেছে “⚡ ক্লক পালস দাও (CLK)” চাপো, তবেই Q হালনাগাদ হবে।', '']]);
+  }
+
+  $('#ffType').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    ffType = b.dataset.t;
+    if (ffQ === null && ffType !== 'SR') ffQ = 0;
+    ffLast = null;
+    ffDraw();
+  });
+  ffIns.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.k) ffIn[b.dataset.k] = 1 - ffIn[b.dataset.k];
+    else if (b.dataset.edge === 'sr11') { ffIn.S = 1; ffIn.R = 1; }
+    else if (b.dataset.edge === 'jk11') { ffIn.J = 1; ffIn.K = 1; }
+    ffDraw();
+  });
+  $('#ffClk').addEventListener('click', () => {
+    const res = D.flipFlopStep(ffType, ffCurrentInputs(), ffQ);
+    if (!res) return;
+    ffQ = res.qNext;
+    ffTicks++;
+    ffHist.push(ffQ);
+    if (ffHist.length > 32) ffHist = ffHist.slice(-16);
+    ffLast = res;
+    ffDraw();
+  });
+  $('#ffReset').addEventListener('click', () => { ffQ = 0; ffTicks = 0; ffHist = [0]; ffLast = null; ffDraw(); });
+  ffDraw();
+
+  /* ---------- 8. Lab 8: 3-bit Counter & Timing Diagram ---------- */
+  const ctSvg = $('#ctSvg'), ctMsg = $('#ctMsg');
+  let ctVal = 0, ctDir = 'up', ctLast = null, ctAccum = 0;
+  let ctHist = [{ tick: 0, val: 0, bits: [0, 0, 0], roll: false }];
+
+  function ctTick() {
+    const res = D.counterStep(ctVal, 3, ctDir);
+    ctVal = res.next;
+    ctLast = res;
+    const nextTick = ctHist[ctHist.length - 1].tick + 1;
+    ctHist.push({ tick: nextTick, val: ctVal, bits: res.nextBits, roll: res.rollover });
+    if (ctHist.length > 40) ctHist = ctHist.slice(-20);
+    ctDraw();
+  }
+
+  function ctDraw() {
+    $$('#ctDir button').forEach(b => press(b, b.dataset.d === ctDir));
+    const bits = D.bitsOf(ctVal, 3);
+    ctSvg.textContent = '';
+
+    // Top row: 3 flip-flops Q2, Q1, Q0 + decimal box
+    text(ctSvg, 16, 20, '৩-বিট কাউন্টার (Mod-8)', '--a', { style: 'font:700 13.5px var(--body);fill:var(--a)' });
+    bits.forEach((b, i) => {
+      const x = 18 + i * 94, lbl = 'Q' + (2 - i), place = 2 ** (2 - i);
+      const tog = ctLast && ctLast.toggledBits[i];
+      el('rect', { x, y: 30, width: 78, height: 64, rx: 12, style: 'fill:var(' + (b ? '--hl' : '--sheet') + ');stroke:var(' + (tog ? '--b' : '--grid-strong') + ')', 'stroke-width': tog ? 2.4 : 1.4 }, ctSvg);
+      el('text', { x: x + 39, y: 48, 'text-anchor': 'middle', style: 'font:600 11.5px var(--mono);fill:var(' + (b ? '--hl-ink' : '--muted') + ')', text: lbl + ' (' + place + ')' }, ctSvg);
+      el('text', { x: x + 39, y: 81, 'text-anchor': 'middle', style: 'font:800 28px var(--mono);fill:var(' + (b ? '--hl-ink' : '--ink') + ')', text: b }, ctSvg);
+    });
+    // Decimal readout box on right
+    el('rect', { x: 312, y: 30, width: 92, height: 64, rx: 12, style: 'fill:var(--sky);stroke:var(--a)', 'stroke-width': 2 }, ctSvg);
+    el('text', { x: 358, y: 48, 'text-anchor': 'middle', style: 'font:600 11.5px var(--body);fill:var(--muted)', text: 'দশমিক' }, ctSvg);
+    el('text', { x: 358, y: 82, 'text-anchor': 'middle', style: 'font:800 30px var(--mono);fill:var(--a)', text: ctVal }, ctSvg);
+
+    // Bottom: Timing Diagram (last 9 ticks)
+    const slice = ctHist.slice(-9);
+    const x0 = 54, w = 38;
+    text(ctSvg, 16, 116, 'টাইমিং ডায়াগ্রাম (Timing Diagram)', '--muted', { style: 'font:700 12.5px var(--body);fill:var(--muted)' });
+    const rows = [
+      { lbl: 'CLK', col: '--a', y: 146, clk: true },
+      { lbl: 'Q₀', col: '--r', y: 188, bit: 2 },
+      { lbl: 'Q₁', col: '--c', y: 230, bit: 1 },
+      { lbl: 'Q₂', col: '--b', y: 272, bit: 0 }
+    ];
+    // Vertical grid lines & tick labels
+    slice.forEach((pt, idx) => {
+      const gx = x0 + idx * w;
+      el('line', { x1: gx, y1: 124, x2: gx, y2: 282, style: 'stroke:var(' + (pt.roll ? '--b' : '--grid') + ')', 'stroke-width': pt.roll ? 2 : 1, 'stroke-dasharray': pt.roll ? '3 3' : '' }, ctSvg);
+      el('text', { x: gx + w / 2, y: 296, 'text-anchor': 'middle', style: 'font:600 11px var(--mono);fill:var(' + (pt.roll ? '--b' : '--muted') + ')', text: pt.val }, ctSvg);
+    });
+
+    rows.forEach(row => {
+      el('text', { x: 46, y: row.y - 4, 'text-anchor': 'end', style: 'font:700 13px var(--mono);fill:var(' + row.col + ')', text: row.lbl }, ctSvg);
+      let d = '';
+      if (row.clk) {
+        slice.forEach((_, idx) => {
+          const sx = x0 + idx * w;
+          d += (idx === 0 ? 'M' : 'L') + sx + ',' + (row.y) + 'V' + (row.y - 18) + 'H' + (sx + w / 2) + 'V' + row.y + 'H' + (sx + w);
+        });
+      } else {
+        slice.forEach((pt, idx) => {
+          const sx = x0 + idx * w;
+          const yy = pt.bits[row.bit] ? row.y - 20 : row.y;
+          if (idx === 0) d += 'M' + sx + ',' + yy + 'H' + (sx + w);
+          else d += 'V' + yy + 'H' + (sx + w);
+        });
+      }
+      el('path', { d, style: 'fill:none;stroke:var(' + row.col + ')', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, ctSvg);
+    });
+
+    if (ctLast && ctLast.rollover) {
+      ctMsg.hidden = false;
+      ctMsg.className = 'verdict warn';
+      ctMsg.textContent = ctDir === 'up'
+        ? '↻ রোলওভার হয়েছে! সর্বোচ্চ মান 111 (7) পেরিয়ে কাউন্টার আবার 000 (0)-এ ফিরে এসেছে।'
+        : '↻ রোলওভার হয়েছে! সর্বনিম্ন মান 000 (0) পেরিয়ে ডাউন কাউন্টার 111 (7)-এ ফিরে এসেছে।';
+    } else {
+      ctMsg.hidden = true;
+    }
+
+    readout($('#ctOut'), [
+      ['বর্তমান বাইনারি (Q₂Q₁Q₀)', bits.join('') + '₂ = ' + ctVal],
+      ['মডুলাস', 'Mod-8 (0 থেকে 7)'],
+      ['কম্পাঙ্ক অনুপাত', 'Q₀ = f/2, Q₁ = f/4, Q₂ = f/8']
+    ]);
+    const steps = [];
+    if (!ctLast) {
+      steps.push(['“⚡ ক্লক পালস (+1)” বা “▶ অটো ক্লক” চাপো আর দেখো Q₀ প্রতি পালসে, Q₁ প্রতি ২ পালসে আর Q₂ প্রতি ৪ পালসে বদলায়!', 'বর্তমান: 000₂ = 0']);
+    } else {
+      const names = ['Q₂', 'Q₁', 'Q₀'].filter((_, i) => ctLast.toggledBits[i]);
+      steps.push([ctLast.prev + ' (' + ctLast.prevBits.join('') + ') → ' + ctLast.next + ' (' + ctLast.binary + ')', 'টগল করেছে: ' + names.join(', ')]);
+      if (ctLast.rollover) steps.push(['রোলওভার: ৩ বিটে ৮টির বেশি সংখ্যা ধরে না, তাই সব বিট উল্টে শুরুর দিকে ফিরেছে।', '2³ = 8 অবস্থা (0..7)']);
+    }
+    work($('#ctWork'), steps);
+  }
+
+  const ctLoop = loop(dt => {
+    ctAccum += dt;
+    if (ctAccum >= 0.7) {
+      ctAccum -= 0.7;
+      ctTick();
+    }
+  });
+  const ctStop = () => { ctLoop.reset(); ctAccum = 0; $('#ctPlay').textContent = '▶ অটো ক্লক'; };
+
+  $('#ctDir').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ctStop(); ctDir = b.dataset.d; ctLast = null; ctDraw(); } });
+  $('#ctClk').addEventListener('click', () => { ctStop(); ctTick(); });
+  $('#ctPlay').addEventListener('click', () => {
+    if (ctLoop.running) { ctStop(); return; }
+    ctLoop.reset(); ctAccum = 0;
+    if (ctLoop.start()) $('#ctPlay').textContent = '❚❚ থামাও';
+    else ctTick();
+  });
+  $('#ctRoll').addEventListener('click', () => {
+    ctStop();
+    ctDir = 'up';
+    ctVal = 7;
+    ctLast = null;
+    ctHist = [{ tick: 0, val: 6, bits: [1, 1, 0], roll: false }, { tick: 1, val: 7, bits: [1, 1, 1], roll: false }];
+    ctDraw();
+  });
+  $('#ctReset').addEventListener('click', () => {
+    ctStop();
+    ctVal = 0;
+    ctLast = null;
+    ctHist = [{ tick: 0, val: 0, bits: [0, 0, 0], roll: false }];
+    ctDraw();
+  });
+  ctDraw();
+
+  /* ---------- Sort Game: Combinational vs Sequential ---------- */
+  sortGame($('#csBox'), $('#csScore'), [
+    ['হাফ অ্যাডার (Half Adder)', 'comb', 'আউটপুট শুধু বর্তমান A ও B-এর ওপর নির্ভর করে; মেমোরি নেই।'],
+    ['ফ্লিপ-ফ্লপ (Flip-Flop)', 'seq', 'এটি ১ বিট মেমোরি ধরে রাখে এবং ক্লক পালসে অবস্থা বদলায়।'],
+    ['৩-থেকে-৮ ডিকোডার (Decoder)', 'comb', 'বর্তমান ৩-বিট ইনপুট থেকেই সরাসরি আউটপুট লাইন ঠিক হয়।'],
+    ['শিফট রেজিস্টার (Shift Register)', 'seq', 'ফ্লিপ-ফ্লপ দিয়ে তৈরি; আগের বিট মনে রেখে পরের ঘরে সরায়।'],
+    ['৮-থেকে-৩ এনকোডার (Encoder)', 'comb', 'শুধু OR গেট দিয়ে তৈরি; কোনো ক্লক বা মেমোরি নেই।'],
+    ['৩-বিট রিপল কাউন্টার (Counter)', 'seq', 'আগের গোনা সংখ্যার সাথে ১ যোগ করে, তাই মেমোরি ও ক্লক লাগে।']
+  ], [['comb', 'সমবায় বর্তনী'], ['seq', 'অনুক্রমিক বর্তনী']]);
+
+  /* ---------- MCQ (24 questions: 6 ক, 6 খ, 6 গ, 6 ঘ) ---------- */
+  const R = String.raw;
+  const Q = [
+    [R`বুলিয়ান অ্যালজেবরায় \(A + 1\) কিসের সমান?`, ['1', 'A', '0', R`\(\overline{A}\)`], 0, R`শূন্য/এক সূত্র অনুযায়ী OR ক্রিয়ায় যেকোনো একটি ইনপুট 1 হলেই ফল 1। \(A\) হতো যদি \(A + 0\) বা \(A \cdot 1\) থাকত।`],
+    [R`বুলিয়ান অ্যালজেবরার মৌলিক স্বতঃসিদ্ধ অনুযায়ী \(1 + 1 + 1\) কত?`, ['3', '1', '11', '0'], 1, R`বুলিয়ান \(+\) মানে OR, সাধারণ যোগ নয়; তাই যতগুলো 1-ই OR করা হোক ফল 1। 11 হলো বাইনারি যোগের ফল, বুলিয়ান OR-এর নয়।`],
+    [R`\(A + A \cdot B\)-এর সরলীকৃত রূপ কোনটি?`, ['B', R`\(A \cdot B\)`, 'A', '1'], 2, R`শোষণ সূত্র অনুযায়ী \(A + A\cdot B = A(1+B) = A\cdot 1 = A\)। অনেকেই ভুল করে \(A\cdot B\) মনে করে, কিন্তু \(A=1, B=0\) বসালে \(1 + 0 = 1 = A\)।`],
+    [R`ডি মরগানের উপপাদ্য অনুযায়ী \(\overline{A + B + C}\) কিসের সমান?`, [R`\(\overline{A} + \overline{B} + \overline{C}\)`, R`\(\overline{A\cdot B\cdot C}\)`, R`\(A\cdot B\cdot C\)`, R`\(\overline{A}\cdot\overline{B}\cdot\overline{C}\)`], 3, R`লম্বা বার ভাঙলে সব \(+\) চিহ্ন \(\cdot\) হয়ে যায়, তাই \(\overline{A}\cdot\overline{B}\cdot\overline{C}\)। প্রথম অপশনটিতে চিহ্ন না বদলানোর ভুল আছে।`],
+    ['৪টি ইনপুট চলকের একটি সত্যক সারণিতে মোট কয়টি সারি থাকে?', ['16', '8', '4', '32'], 0, R`\(n\)টি চলকে সারি হয় \(2^n\)টি; তাই \(2^4 = 16\)। 8 সারি হয় ৩টি চলকের জন্য (\(2^3 = 8\))।`],
+    [R`নিচের কোন দুটি গেটকে সার্বজনীন গেট (universal gate) বলা হয়?`, ['AND ও OR', 'NAND ও NOR', 'XOR ও XNOR', 'NOT ও AND'], 1, 'শুধু NAND বা শুধু NOR গেট দিয়ে অন্য সব গেট তৈরি করা যায়। AND ও OR মৌলিক গেট হলেও এগুলো দিয়ে NOT বানানো যায় না।'],
+    ['দুটি ইনপুট সমান (0,0 বা 1,1) হলে কোন গেটের আউটপুট 1 হয়?', ['XOR', 'NAND', 'XNOR', 'NOR'], 2, 'XNOR সমান ইনপুটে 1 দেয় (00 ও 11-এ 1)। XOR ঠিক এর উল্টো—আলাদা ইনপুটে 1 দেয়।'],
+    ['দোতলা বাড়ির সিঁড়ির বাতিতে নিচ ও ওপরের দুটি সুইচ কোন গেটের নিয়মে কাজ করে?', ['AND', 'OR', 'NOR', 'XOR'], 3, 'দুটি সুইচ আলাদা অবস্থানে থাকলে বাতি জ্বলে এবং যেকোনো একটি উল্টালেই অবস্থা বদলায়—এটাই XOR। OR হলে ওপরের সুইচ বন্ধ করে নিচের জ্বালা বাতি নেভানো যেত না।'],
+    [R`\(A + \overline{A}\cdot B\)-এর সরলীকৃত মান কত?`, [R`\(A + B\)`, R`\(A \cdot B\)`, 'A', 'B'], 0, R`২য় বণ্টন সূত্রে \((A+\overline{A})(A+B) = 1\cdot(A+B) = A+B\)। এটি \(A+AB=A\) শোষণ সূত্রের মতো দেখতে হলেও \(\overline{A}\) থাকায় \(B\) বাদ যায় না।`],
+    [R`\((A + B)\cdot(A + C)\) কোন সমীকরণের সমতুল্য?`, [R`\(A\cdot B + C\)`, R`\(A + B\cdot C\)`, R`\(A\cdot(B+C)\)`, R`\(A + B + C\)`], 1, R`২য় বণ্টন সূত্র অনুযায়ী \((A+B)(A+C) = A + B\cdot C\)। তৃতীয় অপশন \(A(B+C) = AB + AC\) হলো এর দ্বৈত রূপ।`],
+    [R`\(A\cdot B + \overline{A}\cdot C + B\cdot C\)-কে সরল করলে কোন পদটি বাদ পড়ে?`, [R`\(A\cdot B\)`, R`\(\overline{A}\cdot C\)`, R`\(B\cdot C\)`, 'কোনোটিই নয়'], 2, R`ঐকমত্য (Consensus) উপপাদ্য অনুযায়ী \(B\cdot C\) বাড়তি পদ, কারণ \(B=C=1\) হলে \(A\) যাই হোক প্রথম দুই পদের একটি 1 হবেই।`],
+    ['শুধু NAND গেট দিয়ে একটি OR গেট তৈরি করতে ন্যূনতম কয়টি NAND গেট লাগে?', ['১টি', '২টি', '৪টি', '৩টি'], 3, R`\(\overline{\overline{A}\cdot\overline{B}} = A+B\): দুটি ইনভার্টার ও একটি মূল NAND মিলে ৩টি লাগে। ২টি NAND দিয়ে তৈরি হয় AND গেট, OR নয়।`],
+    ['শুধু NOR গেট দিয়ে একটি AND গেট তৈরি করতে ন্যূনতম কয়টি NOR গেট লাগে?', ['৩টি', '২টি', '১টি', '৪টি'], 0, R`\(\overline{\overline{A}+\overline{B}} = A\cdot B\): দুটি ইনভার্টার ও একটি NOR মিলে ৩টি লাগে। ২টি NOR দিয়ে তৈরি হয় OR গেট।`],
+    ['শুধু NAND গেট দিয়ে একটি ২-ইনপুট XOR গেট বানাতে ন্যূনতম কয়টি NAND গেট লাগে?', ['৩টি', '৪টি', '৫টি', '২টি'], 1, '৪টি NAND গেটের জালক দিয়ে ২-ইনপুট XOR তৈরি হয়। ৫টি NAND লাগে XNOR বানাতে (আর NOR দিয়ে XOR বানাতেও ৫টি লাগে)।'],
+    ['একটি ফুল অ্যাডার তৈরি করতে কয়টি হাফ অ্যাডার ও কয়টি OR গেট লাগে?', ['১টি হাফ অ্যাডার ও ১টি OR', '২টি হাফ অ্যাডার ও ২টি OR', '২টি হাফ অ্যাডার ও ১টি OR', '৩টি হাফ অ্যাডার ও ১টি OR'], 2, 'প্রথম হাফ অ্যাডার A ও B যোগ করে, দ্বিতীয়টি তার যোগফলের সাথে Cin যোগ করে, আর ১টি OR গেট দুটি ক্যারি যুক্ত করে।'],
+    [R`ফুল অ্যাডারে \(A = 1,\ B = 1,\ C_{in} = 0\) হলে যোগফল \(S\) ও ক্যারি \(C_{out}\) কত?`, ['S = 1, Cout = 0', 'S = 1, Cout = 1', 'S = 0, Cout = 0', 'S = 0, Cout = 1'], 3, R`\(1+1+0 = 2 = (10)_2\), তাই \(S = 0\) এবং \(C_{out} = 1\)। তিনটিই 1 হলে তবে \(S=1, C_{out}=1\) হতো।`],
+    ['৪-বিট প্যারালাল অ্যাডারে 15 + 1 যোগ করলে ৪-বিট যোগফল (S₃S₂S₁S₀) ও চূড়ান্ত ক্যারি C₄ কত?', ['0000 এবং C₄ = 1', '1111 এবং C₄ = 0', '1000 এবং C₄ = 1', '0001 এবং C₄ = 1'], 0, '15 + 1 = 16 = 10000₂; নিচের ৪ বিট হয় 0000 এবং ৫ম বিট ক্যারি C₄ = 1 (ওভারফ্লো)। অনেকেই ভুল করে 0001 ভাবে।'],
+    ['একটি ১৬-থেকে-৪ এনকোডারে ইনপুট ও আউটপুট লাইন সংখ্যা যথাক্রমে কত?', ['4 ও 16', '16 ও 4', '8 ও 4', '16 ও 8'], 1, R`এনকোডারে \(2^n\)টি ইনপুট থেকে \(n\)টি আউটপুট হয়; \(2^4 = 16\), তাই ১৬টি ইনপুট ও ৪টি আউটপুট। ৪ থেকে ১৬ হলো ডিকোডার।`],
+    ['৩-থেকে-৮ ডিকোডারে ইনপুট A = 1, B = 0, C = 1 দিলে কোন আউটপুট লাইনটি 1 হবে?', ['D3', 'D6', 'D5', 'D7'], 2, R`\(101_2 = 4 + 0 + 1 = 5\), তাই শুধু \(D_5 = 1\) হবে। \(D_6\) হয় \(110_2\)-তে, আর \(D_3\) হয় \(011_2\)-তে।`],
+    ['SR ফ্লিপ-ফ্লপে কোন ইনপুট সমন্বয়টিকে নিষিদ্ধ (forbidden) অবস্থা বলা হয়?', ['S = 0, R = 0', 'S = 0, R = 1', 'S = 1, R = 0', 'S = 1, R = 1'], 3, 'S = 1 ও R = 1 একসাথে দিলে Q ও Q̄ আর পরস্পরের বিপরীত থাকে না। S = 0, R = 0 নিষিদ্ধ নয়—এটি আগের মান ধরে রাখে (Hold)।'],
+    ['JK ফ্লিপ-ফ্লপে J = 1 ও K = 1 অবস্থায় ক্লক পালস এলে আউটপুট Q কী হয়?', ['উল্টে যায় (Toggle)', 'অপরিবর্তিত থাকে (Hold)', 'সবসময় 1 হয় (Set)', 'নিষিদ্ধ অবস্থা হয়'], 0, 'JK ফ্লিপ-ফ্লপ SR-এর নিষিদ্ধ অবস্থাকে টগল (Toggle)-এ রূপান্তর করে: Q = 0 থাকলে 1 হয়, আর 1 থাকলে 0 হয়।'],
+    ['একটি ৮-বিট রেজিস্টার তৈরি করতে ন্যূনতম কয়টি ফ্লিপ-ফ্লপ প্রয়োজন?', ['৪টি', '৮টি', '১৬টি', '৩টি'], 1, 'প্রতিটি ফ্লিপ-ফ্লপ ঠিক ১ বিট তথ্য ধারণ করে, তাই ৮ বিট সংরক্ষণে ৮টি ফ্লিপ-ফ্লপ লাগে। ৩টি ফ্লিপ-ফ্লপ লাগে Mod-8 কাউন্টারে, ৮-বিট রেজিস্টারে নয়।'],
+    ['০ থেকে ৯ পর্যন্ত গোনার জন্য একটি Mod-10 (ডিকেড) কাউন্টার বানাতে ন্যূনতম কয়টি ফ্লিপ-ফ্লপ লাগবে?', ['৩টি', '৫টি', '৪টি', '১০টি'], 2, R`\(2^3 = 8 &lt; 10 \le 16 = 2^4\), তাই কমপক্ষে ৪টি ফ্লিপ-ফ্লপ লাগবে। ৩টিতে সর্বোচ্চ ৮টি (0–7) অবস্থা গোনা যায়, ১০টি নয়।`],
+    ['একটি ৩-বিট রিপল কাউন্টারের ইনপুট ক্লক কম্পাঙ্ক 64 Hz হলে শেষ ফ্লিপ-ফ্লপ (Q₂)-এর আউটপুট কম্পাঙ্ক কত?', ['32 Hz', '16 Hz', '4 Hz', '8 Hz'], 3, R`প্রতিটি ফ্লিপ-ফ্লপ কম্পাঙ্ক অর্ধেক করে; ৩য় ধাপে \(64 / 2^3 = 64 / 8 = 8\ \text{Hz}\)। 32 Hz হলো প্রথম ধাপ (Q₀)-এর এবং 16 Hz হলো দ্বিতীয় ধাপ (Q₁)-এর কম্পাঙ্ক।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
