@@ -149,6 +149,15 @@
   }
 
   /* ---------- exact rational fractional conversion ---------- */
+  // A reduced fraction ends in base b only when every prime factor of its denominator divides b.
+  // One that ends is written out in full (16 places covers 4 hexadecimal digits in binary or
+  // decimal); maxPlaces only cuts off a fraction that really goes on forever.
+  function fractionEnds(fracNum, fracDen, toBase) {
+    let den = fracDen / gcd(fracNum, fracDen);
+    for (let g = gcd(den, toBase); g > 1; g = gcd(den, toBase)) den /= g;
+    return den === 1;
+  }
+
   function convertFraction(fracNum, fracDen, toBase, maxPlaces = 8) {
     if (!isWhole(fracNum) || !Number.isInteger(fracDen) || fracDen < 1 || fracNum >= fracDen) return null;
     if (!isBase(toBase) || !Number.isInteger(maxPlaces) || maxPlaces < 1 || maxPlaces > 16) return null;
@@ -156,7 +165,8 @@
     const steps = [];
     let num = fracNum, den = fracDen;
     let digits = '';
-    for (let i = 0; i < maxPlaces && num > 0; i++) {
+    const places = fractionEnds(num, den, toBase) ? 16 : maxPlaces;
+    for (let i = 0; i < places && num > 0; i++) {
       const prodNum = num * toBase;
       const intPart = Math.floor(prodNum / den);
       const remNumRaw = prodNum % den;

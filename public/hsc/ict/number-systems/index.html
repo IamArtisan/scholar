@@ -600,7 +600,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
   <li>ভাইয়ের বয়স \(13_{10}\)।</li>
   <li><b>8421 BCD:</b> \(1 = 0001\), \(3 = 0011\) → <span class="mono">0001 0011</span> (মোট ৮ বিট)।</li>
   <li><b>সাধারণ বাইনারি:</b> \(13 = 8+4+1 = (1101)_2\) (মোট ৪ বিট)।</li>
-  <li>সিদ্ধান্ত: BCD-তে ৪ বিট (দ্বিগুণ) বেশি লাগে, কারণ BCD প্রতিটি দশমিক অঙ্কের জন্য আলাদা ৪ বিট ধরে রাখে এবং প্রতি ৪ বিটের ৬টি বিন্যাস (<span class="mono">1010</span>–<span class="mono">1111</span>) অব্যবহৃত থেকে যায়।</li>
+  <li>সিদ্ধান্ত: BCD-তে দ্বিগুণ বিট (৪ বিট বেশি) লাগে, কারণ BCD প্রতিটি দশমিক অঙ্কের জন্য আলাদা ৪ বিট ধরে রাখে এবং প্রতি ৪ বিটের ৬টি বিন্যাস (<span class="mono">1010</span>–<span class="mono">1111</span>) অব্যবহৃত থেকে যায়।</li>
 </ol></div>
 <span class="ans">(গ) জন্মসাল 2009; বিয়োগফল (00000111)₂ = +7 (ঘ) BCD-তে ৮ বিট, বাইনারিতে ৪ বিট; BCD-তে ৪ বিট বেশি</span></div></details>
 
@@ -836,7 +836,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
         : 'বাইনারি রূপ (প্রতি অঙ্ক ' + (cvTo === 16 || cvFrom === 16 ? '৪' : '৩') + ' বিট দলে)';
       el('rect', { x: 18, y: 122, width: 384, height: 54, rx: 14, style: 'fill:var(--sheet);stroke:var(--grid-strong)' }, cvSvg);
       text(cvSvg, 32, 142, bridgeLbl, '--muted', { style: 'font:600 12px var(--body);fill:var(--muted)' });
-      tMono(210, 164, gBin.length > 28 ? gBin.slice(0, 27) + '…' : gBin, '--a', gBin.length > 20 ? 13.5 : 16);
+      tMono(210, 164, gBin, '--a', gBin.length > 20 ? 13.5 : 16);
 
       el('line', { x1: 210, y1: 178, x2: 210, y2: 202, style: 'stroke:var(--r)', 'stroke-width': 2.4, 'marker-end': 'url(#hR)' }, cvSvg);
 
@@ -896,7 +896,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
         const dTxt = r.wholeDivisions.map(d => d.n + '÷' + cvTo + '=' + d.q + ' (ভাগশেষ ' + d.r.toString(cvTo).toUpperCase() + ')').join('; ');
         steps.push(['পূর্ণ অংশ ' + r.wholeDec + '-কে ' + cvTo + ' দিয়ে বারবার ভাগ (নিচ থেকে ওপরে: ' + r.wholeOut + ')', dTxt]);
         if (r.fracSteps.length) {
-          const fTxt = r.fracSteps.map(f => fmt(f.inDec, 4) + '×' + cvTo + '=' + fmt(f.prodDec, 4) + '→' + f.digit).join('; ');
+          const fTxt = r.fracSteps.map(f => fmt(f.inDec, 10) + '×' + cvTo + '=' + fmt(f.prodDec, 10) + '→' + f.digit).join('; ');
           steps.push(['ভগ্নাংশকে ' + cvTo + ' দিয়ে বারবার গুণ (ওপর থেকে নিচে: .' + r.fracOut + (r.repeating ? '…' : '') + ')', fTxt]);
           if (r.repeating) steps.push(['গুণফল 0 হয়নি, তাই ৮ ঘর পরে থামানো হয়েছে: চলতেই থাকবে!', 'ফল ≈ ' + r.result]);
         }

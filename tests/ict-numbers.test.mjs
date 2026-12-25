@@ -66,6 +66,16 @@ test('diagnoseInput, parseBaseNumber and convert: normal, boundary, repeating an
   assert.equal(fRep.result, '0.00011001…');
   assert.equal(fRep.repeating, true);
   assert.equal(fRep.fracSteps.length, 8);
+  // A fraction that ends after more than 8 places is written in full, never called endless
+  for (const [raw, from, to, want] of [
+    ['0.ABCD', 16, 2, '0.1010101111001101'], ['0.0001', 16, 2, '0.0000000000000001'],
+    ['0.0001', 16, 10, '0.0000152587890625'], ['0.0001', 8, 2, '0.000000000001'], ['0.0001', 8, 10, '0.000244140625']
+  ]) {
+    const r = N.convert(raw, from, to, 8);
+    assert.equal(r.result, want);
+    assert.equal(r.repeating, false);
+  }
+  assert.equal(N.convert('0.1', 10, 16, 8).repeating, true);
   // Cross-base with fractions
   assert.equal(N.convert('3F.A', 16, 8).result, '77.5');
   assert.equal(N.convert('752.34', 8, 16).result, '1EA.7');
