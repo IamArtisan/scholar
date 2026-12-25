@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>সংখ্যা পদ্ধতি · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC | Scholar</title>
-<meta name="description" content="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি অধ্যায় ৩ (সংখ্যা পদ্ধতি): পজিশনাল ও নন-পজিশনাল পদ্ধতি, ভিত্তি ২, ৮, ১০ ও ১৬-এ ভগ্নাংশসহ রূপান্তর, বাইনারি যোগ-বিয়োগ, চিহ্নযুক্ত সংখ্যা, ১-এর ও ২-এর পরিপূরক, ওভারফ্লো এবং BCD, ASCII, EBCDIC ও ইউনিকোড। পাঁচটি ইন্টারঅ্যাকটিভ ল্যাব, ১২টি উদাহরণ, ৪টি সৃজনশীল ও ২২টি MCQ।">
+<meta name="description" content="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি অধ্যায় ৩ (সংখ্যা পদ্ধতি): সংখ্যা পদ্ধতির ইতিহাস, পজিশনাল ও নন-পজিশনাল পদ্ধতি, MSD-LSD, ভিত্তি ২, ৮, ১০ ও ১৬-এ ভগ্নাংশসহ রূপান্তর, বাইনারি যোগ-বিয়োগ, চিহ্নযুক্ত সংখ্যা, ১-এর ও ২-এর পরিপূরক, ওভারফ্লো এবং BCD, ASCII, EBCDIC ও ইউনিকোড (UTF-8, UTF-16, UTF-32 ও বাংলা ব্লক)। পাঁচটি ইন্টারঅ্যাকটিভ ল্যাব, ১২টি উদাহরণ, ৪টি সৃজনশীল ও ২৬টি MCQ।">
 <link rel="canonical" href="https://scholar.iamartisan.dev/hsc/ict/number-systems/">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <meta property="og:site_name" content="Scholar">
@@ -20,6 +20,9 @@
 <style>
 .stage svg{touch-action:auto}
 .work ol{grid-template-columns:minmax(0,1fr)}
+.work .calc{white-space:normal;overflow-wrap:anywhere}
+.mono{overflow-wrap:anywhere}
+.mono,.big,.txt-in,.readout dd,.work .calc,table.t.mono-t td,.ctl label output,code,pre{font-variant-ligatures:none}
 .big{font-family:var(--mono);font-size:21px;font-weight:600;line-height:1.4;overflow-wrap:anywhere;color:var(--a)}
 .big sub,.readout sub{font-size:.65em}
 .inp-row{display:grid;gap:4px}
@@ -32,7 +35,7 @@
 .verdict{font-weight:600;border-radius:14px;padding:8px 12px;margin:0;font-size:15px;line-height:1.5}
 .verdict.ok{background:var(--good-bg);color:var(--good)}
 .verdict.no{background:var(--bad-bg);color:var(--bad)}
-.verdict.warn{background:var(--butter);color:var(--hl-ink)}
+.verdict.warn{background:var(--butter);color:var(--ink)}
 .extra-tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--lilac);color:var(--c);margin-left:6px;vertical-align:2px}
 table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 </style>
@@ -99,13 +102,31 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 <section class="chap" id="systems" data-title="সংখ্যা পদ্ধতির ধারণা" data-n="৩.১">
 <div class="sec-head"><span class="num">৩.১</span><h2>সংখ্যা পদ্ধতির ধারণা ও প্রকারভেদ<span class="en">Positional and non-positional systems</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
 <p>কোনো সংখ্যা লেখা ও প্রকাশ করার সুনির্দিষ্ট নিয়মকেই বলে <b>সংখ্যা পদ্ধতি (number system)</b>। পাড়ার মুদি দোকানের বাকির খাতায় দাগ কেটে হিসাব রাখা, কিংবা তোমার মোবাইলের ব্যালেন্সে <span class="mono">254</span> টাকা লেখা—দুটিই সংখ্যা লেখার উপায়, তবে নিয়ম আলাদা।</p>
+
+<h3>সংখ্যা পদ্ধতির সংক্ষিপ্ত ইতিহাস</h3>
+<p>আদিম যুগে মানুষ গাছের ডালে বা হাড়ে দাগ কেটে, কড়ি বা নুড়ি পাথর জমিয়ে গুনত। কৃষিকাজ, ব্যবসা ও খাজনা আদায় শুরু হলে বড় সংখ্যা লিখে রাখার দরকার পড়ল—আর সেখান থেকেই নানা সভ্যতায় আলাদা আলাদা সংখ্যা পদ্ধতি তৈরি হলো। ইতিহাসের সবচেয়ে বড় ধাপ ছিল <b>অস্থানিক (নন-পজিশনাল)</b> নিয়ম থেকে <b>স্থানিক (পজিশনাল)</b> নিয়মে উত্তরণ:</p>
+<div class="tw"><table class="t">
+<tr><th>সভ্যতা / পদ্ধতি</th><th>ভিত্তি</th><th>ধরন</th><th>মূল বৈশিষ্ট্য ও প্রভাব</th></tr>
+<tr><td><b>মিশরীয় (Egyptian)</b></td><td>10</td><td>নন-পজিশনাল</td><td>হায়ারোগ্লিফিক চিহ্ন দিয়ে সংখ্যা লিখত; স্থানীয় মান না থাকায় বড় সংখ্যা লিখতে অনেক প্রতীক লাগত।</td></tr>
+<tr><td><b>রোমান (Roman)</b></td><td>—</td><td>নন-পজিশনাল</td><td><span class="mono">I, V, X, L, C, D, M</span> অক্ষর ব্যবহার করে (যেমন <span class="mono">V</span>, <span class="mono">VI</span>, <span class="mono">VII</span>—সব ক্ষেত্রেই <span class="mono">V</span> মানে 5)। ঘড়ির ডায়ালে এখনো দেখা যায়, তবে বড় গুণ-ভাগ কঠিন।</td></tr>
+<tr><td><b>সুমেরীয়-ব্যাবিলনীয় (Babylonian)</b></td><td>60</td><td>পজিশনাল</td><td>প্রায় পাঁচ হাজার বছর আগের ষাটভিত্তিক পদ্ধতি। এর রেশ এখনো আছে—১ ঘণ্টা = ৬০ মিনিট, ১ মিনিট = ৬০ সেকেন্ড, বৃত্ত = ৩৬০°!</td></tr>
+<tr><td><b>মায়ান (Mayan)</b></td><td>20</td><td>পজিশনাল</td><td>কুড়িভিত্তিক পদ্ধতি; বিন্দু, দাগ ও খালি স্থানের প্রতীক দিয়ে স্থানীয় মানের সাহায্যে বড় সংখ্যা লিখত।</td></tr>
+<tr><td><b>হিন্দু-অ্যারাবিক (Hindu–Arabic)</b></td><td>10</td><td>পজিশনাল</td><td>ভারতীয় সভ্যতায় <span class="mono">0</span> থেকে <span class="mono">9</span>—এই দশটি অঙ্ক ও প্রকৃত গাণিতিক <b>শূন্য</b> আবিষ্কৃত হয়। পরে আরব পণ্ডিতদের মাধ্যমে ইউরোপে ছড়িয়ে পড়ে আজকের আধুনিক দশমিক পদ্ধতি হয়েছে।</td></tr>
+</table></div>
+
+<h3>পজিশনাল ও নন-পজিশনাল সংখ্যা পদ্ধতি</h3>
 <p>সংখ্যা পদ্ধতি মূলত দুই ধরনের:</p>
 <ul>
-  <li><b>নন-পজিশনাল সংখ্যা পদ্ধতি (non-positional):</b> এখানে প্রতিটি প্রতীকের মান নির্দিষ্ট, সে কোথায় বসেছে তার ওপর মান বদলায় না। যেমন ট্যালি দাগ (||||), প্রাচীন মিশরীয় হায়ারোগ্লিফিক্স বা রোমান সংখ্যা। এতে বড় যোগ-বিয়োগ বা গুণ করা খুব কঠিন।</li>
-  <li><b>পজিশনাল সংখ্যা পদ্ধতি (positional):</b> এখানে একটি অঙ্কের মান নির্ভর করে তিনটি জিনিসের ওপর—অঙ্কটির <b>নিজস্ব মান</b>, সংখ্যা পদ্ধতির <b>ভিত্তি (base বা radix)</b> এবং অঙ্কটি কোন অবস্থানে বসেছে তার <b>স্থানীয় মান (place value)</b>।</li>
+  <li><b>নন-পজিশনাল (অস্থানিক) সংখ্যা পদ্ধতি (non-positional):</b> এখানে প্রতিটি প্রতীকের মান নির্দিষ্ট, সে কোন অবস্থানে বসেছে তার ওপর স্থানীয় মান নির্ভর করে না। যেমন ট্যালি দাগ (<span class="mono">||||</span>), প্রাচীন মিশরীয় হায়ারোগ্লিফিক্স ও রোমান সংখ্যা। এতে বড় যোগ-বিয়োগ বা গুণ করা খুব কঠিন।</li>
+  <li><b>পজিশনাল (স্থানিক) সংখ্যা পদ্ধতি (positional):</b> এখানে একটি অঙ্কের মান নির্ভর করে তিনটি জিনিসের ওপর—অঙ্কটির <b>নিজস্ব মান</b>, সংখ্যা পদ্ধতির <b>ভিত্তি (base বা radix)</b> এবং অঙ্কটি কোন অবস্থানে বসেছে তার <b>স্থানীয় মান (place value)</b>। যেমন দশমিকে <span class="mono">555</span> সংখ্যায় ডানের 5 মানে 5, মাঝের 5 মানে 50, আর বাঁয়ের 5 মানে 500।</li>
 </ul>
 <div class="def"><b>ভিত্তি (base):</b> কোনো পজিশনাল সংখ্যা পদ্ধতিতে মোট যতগুলো মৌলিক অঙ্ক বা প্রতীক ব্যবহৃত হয়, সেই সংখ্যাকে ওই পদ্ধতির ভিত্তি বলে। ভিত্তি \(b\) হলে অঙ্ক থাকে \(0\) থেকে \(b-1\) পর্যন্ত।</div>
-<p>দশমিক সংখ্যা <span class="mono">254.35</span>-এর মাঝের বিন্দুটিকে বলে <b>র‍্যাডিক্স পয়েন্ট (radix point)</b>। এর বাঁ দিকের অংশ হলো <b>পূর্ণ অংশ (integer part)</b> আর ডান দিকের অংশ হলো <b>ভগ্নাংশ (fractional part)</b>। সবচেয়ে বাঁয়ের অঙ্কটির গুরুত্ব সবচেয়ে বেশি, একে বলে <b>MSB (Most Significant Bit/Digit)</b>; আর সবচেয়ে ডানের অঙ্কটিকে বলে <b>LSB (Least Significant Bit/Digit)</b>।</p>
+<p>পজিশনাল সংখ্যায় পূর্ণ অংশ ও ভগ্নাংশকে আলাদা করার মাঝের বিন্দুটিকে বলে <b>র‍্যাডিক্স বিন্দু (radix point)</b>—দশমিকে একে বলে দশমিক বিন্দু, আর বাইনারিতে বাইনারি বিন্দু। এর বাঁ দিকের অংশ হলো <b>পূর্ণ অংশ (integer part)</b> আর ডান দিকের অংশ হলো <b>ভগ্নাংশ (fractional part)</b>।</p>
+<ul>
+  <li><b>MSD (Most Significant Digit):</b> যেকোনো পজিশনাল সংখ্যা পদ্ধতিতে (দশমিক, অক্টাল, হেক্সাডেসিমেল বা বাইনারি) সবচেয়ে বাঁয়ের অ-শূন্য অঙ্কটির স্থানীয় মান সবচেয়ে বেশি; একে বলে <b>MSD</b>।</li>
+  <li><b>LSD (Least Significant Digit):</b> সবচেয়ে ডানের অঙ্কটির স্থানীয় মান সবচেয়ে কম; একে বলে <b>LSD</b>। যেমন \((254.35)_{10}\)-এ <span class="mono">2</span> হলো MSD (স্থানীয় মান \(10^2\)) ও <span class="mono">5</span> হলো LSD (স্থানীয় মান \(10^{-2}\)); \((3\text{A}.8)_{16}\)-এ <span class="mono">3</span> হলো MSD ও <span class="mono">8</span> হলো LSD; \((742)_8\)-এ <span class="mono">7</span> হলো MSD ও <span class="mono">2</span> হলো LSD।</li>
+  <li><b>MSB ও LSB:</b> বাইনারি (ভিত্তি 2) পদ্ধতিতে প্রতিটি অঙ্ককে <b>বিট (bit)</b> বলা হয়। তাই বাইনারিতে MSD-কে বলা হয় <b>MSB (Most Significant Bit)</b> এবং LSD-কে বলা হয় <b>LSB (Least Significant Bit)</b>। যেমন \((1101.1)_2\)-এ বাঁয়ের <span class="mono">1</span> হলো MSB এবং ডানের <span class="mono">1</span> হলো LSB।</li>
+</ul>
 <p>তথ্য ও যোগাযোগ প্রযুক্তিতে চারটি পজিশনাল সংখ্যা পদ্ধতি সবচেয়ে বেশি ব্যবহৃত হয়:</p>
 <div class="tw"><table class="t">
 <tr><th>সংখ্যা পদ্ধতি</th><th>ভিত্তি (base)</th><th>মৌলিক অঙ্ক</th><th>উদাহরণ</th></tr>
@@ -139,7 +160,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 </table></div>
 
 <details class="ex"><summary><span class="q"><b>উদাহরণ ১:</b> \((254.35)_{10}\) এবং \((1101.1)_2\)-এ প্রতিটি অঙ্কের স্থানীয় মান লিখে সংখ্যা দুটির মান যাচাই করো।</span></summary><div class="sol">
-<div class="row idea"><b>ধারণা</b><div>র‍্যাডিক্স পয়েন্টের বাঁ দিকে ভিত্তির ঘাত \(0, 1, 2, \dots\) আর ডান দিকে \(-1, -2, \dots\)।</div></div>
+<div class="row idea"><b>ধারণা</b><div>র‍্যাডিক্স বিন্দুর বাঁ দিকে ভিত্তির ঘাত \(0, 1, 2, \dots\) আর ডান দিকে \(-1, -2, \dots\)।</div></div>
 <div class="row fm"><b>সূত্র</b><div>\(N = \sum d_i \times b^i\) (যেখানে \(d_i\) হলো \(i\)-তম অবস্থানের অঙ্ক এবং \(b\) হলো ভিত্তি)</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
   <li>\((254.35)_{10} = 2\times 10^2 + 5\times 10^1 + 4\times 10^0 + 3\times 10^{-1} + 5\times 10^{-2} = 200 + 50 + 4 + 0.3 + 0.05 = 254.35\)</li>
@@ -152,7 +173,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 <div class="sec-head"><span class="num">৩.২</span><h2>দশমিক থেকে বাইনারি, অক্টাল ও হেক্সাডেসিমেলে রূপান্তর<span class="en">Decimal to other bases (with fractions)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
 <p>বিকাশ অ্যাপে ব্যালেন্স বা পরীক্ষার নম্বর তুমি দেখো দশমিকে, কিন্তু ফোনের প্রসেসর তা রাখে বাইনারিতে। দশমিক সংখ্যাকে অন্য যেকোনো ভিত্তি \(b\)-এ রূপান্তর করতে পূর্ণ অংশ আর ভগ্নাংশ—দুটির জন্য আলাদা দুটি নিয়ম চলে:</p>
 <ol class="method">
-  <li><span><b>পূর্ণ অংশ:</b> ভাগফল 0 না হওয়া পর্যন্ত সংখ্যাটিকে বারবার কাঙ্ক্ষিত ভিত্তি \(b\) দিয়ে ভাগ করো এবং প্রতিবারের <b>ভাগশেষ (remainder)</b> লিখে রাখো। শেষে ভাগশেষগুলো <b>নিচ থেকে ওপরে</b> (MSB থেকে LSB) সাজাও।</span></li>
+  <li><span><b>পূর্ণ অংশ:</b> ভাগফল 0 না হওয়া পর্যন্ত সংখ্যাটিকে বারবার কাঙ্ক্ষিত ভিত্তি \(b\) দিয়ে ভাগ করো এবং প্রতিবারের <b>ভাগশেষ (remainder)</b> লিখে রাখো। শেষে ভাগশেষগুলো <b>নিচ থেকে ওপরে</b> (MSD থেকে LSD; বাইনারিতে MSB থেকে LSB) সাজাও।</span></li>
   <li><span><b>ভগ্নাংশ:</b> ভগ্নাংশটিকে বারবার ভিত্তি \(b\) দিয়ে গুণ করো। প্রতি গুণফলের পূর্ণ অংশটি আলাদা করে রাখো, আর বাকি ভগ্নাংশকে আবার \(b\) দিয়ে গুণ করো। ভগ্নাংশ 0 হলে থামো এবং পূর্ণ অংশগুলো <b>ওপর থেকে নিচে</b> সাজাও।</span></li>
 </ol>
 <div class="note"><b>সব ভগ্নাংশ কি শেষ হয়?</b> না! দশমিকে যেমন \(\frac{1}{3} = 0.333\dots\) কখনো শেষ হয় না, তেমনি \((0.1)_{10}\)-কে বাইনারিতে রূপান্তর করলে গুণফল কখনো 0 হয় না: \((0.1)_{10} = (0.000110011001\dots)_2\)—এটি চলতেই থাকে! তাই সাধারণত নির্দিষ্ট ঘর (যেমন ৮ ঘর) পর্যন্ত নিয়ে পাশে <span class="mono">…</span> (প্রায়) লেখা হয়।</div>
@@ -183,8 +204,8 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 <p><b>অন্য যেকোনো ভিত্তি থেকে দশমিক:</b> প্রতিটি অঙ্ককে তার স্থানীয় মান (\(b^i\)) দিয়ে গুণ করে সব যোগ করো। যেমন হেক্সাডেসিমেলে <span class="mono">A</span>-এর মান 10, <span class="mono">F</span>-এর মান 15।</p>
 <p><b>বাইনারি, অক্টাল ও হেক্সাডেসিমেলের সরাসরি রূপান্তর:</b> যেহেতু \(8 = 2^3\) এবং \(16 = 2^4\), তাই এদের মাঝে রূপান্তর করতে দশমিকে যাওয়ার দরকার নেই!</p>
 <ul>
-  <li><b>বাইনারি ↔ অক্টাল:</b> র‍্যাডিক্স পয়েন্ট থেকে পূর্ণ অংশে <b>ডান থেকে বাঁয়ে</b> এবং ভগ্নাংশে <b>বাঁ থেকে ডানে</b> <b>৩ বিট</b> করে দল বানাও। প্রান্তে বিট কম পড়লে 0 বসাও।</li>
-  <li><b>বাইনারি ↔ হেক্সাডেসিমেল:</b> একইভাবে র‍্যাডিক্স পয়েন্ট থেকে দুই পাশে <b>৪ বিট</b> করে দল বানাও।</li>
+  <li><b>বাইনারি ↔ অক্টাল:</b> র‍্যাডিক্স বিন্দু থেকে পূর্ণ অংশে <b>ডান থেকে বাঁয়ে</b> এবং ভগ্নাংশে <b>বাঁ থেকে ডানে</b> <b>৩ বিট</b> করে দল বানাও। প্রান্তে বিট কম পড়লে 0 বসাও।</li>
+  <li><b>বাইনারি ↔ হেক্সাডেসিমেল:</b> একইভাবে র‍্যাডিক্স বিন্দু থেকে দুই পাশে <b>৪ বিট</b> করে দল বানাও।</li>
   <li><b>অক্টাল ↔ হেক্সাডেসিমেল:</b> প্রথমে প্রতি অক্টাল অঙ্ককে ৩-বিট (অথবা প্রতি হেক্স অঙ্ককে ৪-বিট) বাইনারিতে ভাঙো, তারপর আবার ৪-বিট (অথবা ৩-বিট) দল বেঁধে নাও!</li>
 </ul>
 
@@ -194,7 +215,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
     <div class="stage"><svg id="cvSvg" viewBox="0 0 420 286" role="img" aria-label="যেকোনো ভিত্তি থেকে অন্য ভিত্তিতে রূপান্তরের ধাপচিত্র"></svg></div>
     <div class="controls">
       <div class="inp-row">
-        <label for="cvIn">সংখ্যা লেখো (দশমিক বিন্দু . ব্যবহার করা যাবে)</label>
+        <label for="cvIn">সংখ্যা লেখো (র‍্যাডিক্স বিন্দু . ব্যবহার করা যাবে)</label>
         <input type="text" id="cvIn" class="txt-in" value="45.625" autocomplete="off" spellcheck="false" aria-describedby="cvMsg">
       </div>
       <div class="base-row"><span>কোন ভিত্তি থেকে:</span>
@@ -242,7 +263,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 <span class="ans">\((2\text{A}.8)_{16} = (42.5)_{10}\)</span></div></details>
 
 <details class="ex"><summary><span class="q"><b>উদাহরণ ৫:</b> \((752.34)_8\)-কে সরাসরি বাইনারি ও হেক্সাডেসিমেলে রূপান্তর করো।</span></summary><div class="sol">
-<div class="row idea"><b>ধারণা</b><div>প্রতি অক্টাল অঙ্ক = ৩ বিট। তারপর র‍্যাডিক্স পয়েন্ট থেকে দুই পাশে ৪ বিট করে দল বাঁধলে হেক্সাডেসিমেল।</div></div>
+<div class="row idea"><b>ধারণা</b><div>প্রতি অক্টাল অঙ্ক = ৩ বিট। তারপর র‍্যাডিক্স বিন্দু থেকে দুই পাশে ৪ বিট করে দল বাঁধলে হেক্সাডেসিমেল।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
   <li>অক্টাল → বাইনারি (৩ বিট করে): \(7=111,\ 5=101,\ 2=010\) এবং \(3=011,\ 4=100\)।</li>
   <li>একসাথে: \((111101010.011100)_2 = (111101010.0111)_2\) (ভগ্নাংশের ডানের বাড়তি শূন্য বাদ দেওয়া যায়)।</li>
@@ -273,7 +294,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 </table></div>
 
 <details class="ex"><summary><span class="q"><b>উদাহরণ ৬:</b> \((11011.101)_2 + (10110.11)_2\) যোগ করো এবং দশমিকে মিলিয়ে দেখো।</span></summary><div class="sol">
-<div class="row idea"><b>ধারণা</b><div>র‍্যাডিক্স পয়েন্ট বরাবর সাজিয়ে ভগ্নাংশে ডানে 0 বসিয়ে ঘর সমান করো, তারপর ডান থেকে বাঁয়ে ক্যারি নিয়ে যোগ করো।</div></div>
+<div class="row idea"><b>ধারণা</b><div>র‍্যাডিক্স বিন্দু বরাবর সাজিয়ে ভগ্নাংশে ডানে 0 বসিয়ে ঘর সমান করো, তারপর ডান থেকে বাঁয়ে ক্যারি নিয়ে যোগ করো।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
   <li>সাজিয়ে লিখি: <span class="mono">11011.101 + 10110.110</span></li>
   <li>ভগ্নাংশের ঘর: \(1+0=1\), \(0+1=1\), \(1+1=0\) (ক্যারি 1 পূর্ণ অংশের প্রথম ঘরে)।</li>
@@ -296,12 +317,14 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 
 <section class="chap" id="signed" data-title="চিহ্নযুক্ত সংখ্যা ও পরিপূরক" data-n="৩.৫">
 <div class="sec-head"><span class="num">৩.৫</span><h2>চিহ্নযুক্ত সংখ্যা, ১-এর পরিপূরক ও ২-এর পরিপূরক<span class="en">Signed numbers, 1's and 2's complement</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
-<p>ব্যাংক অ্যাকাউন্টে টাকা জমা হলে ধনাত্মক (<span class="mono">+500</span>), আর ধার বা ওভারড্রাফট হলে ঋণাত্মক (<span class="mono">−500</span>)। কিন্তু কম্পিউটারের মেমোরিতে <span class="mono">+</span> বা <span class="mono">−</span> লেখার কোনো সুইচ নেই—আছে শুধু 0 আর 1। ধনাত্মক ও ঋণাত্মক চিহ্নসহ বাইনারি সংখ্যা প্রকাশ করার ব্যবস্থাকে বলে <b>চিহ্নযুক্ত সংখ্যা (signed number)</b>।</p>
-<p>ধরো একটি ৮-বিট রেজিস্টার আছে। সবচেয়ে বাঁয়ের বিটটি (MSB) হলো <b>চিহ্ন বিট (sign bit)</b>: এটি <b>0</b> হলে সংখ্যাটি ধনাত্মক, আর <b>1</b> হলে সংখ্যাটি ঋণাত্মক। ঋণাত্মক সংখ্যা লেখার তিনটি পদ্ধতি আছে:</p>
+<p>ব্যাংক অ্যাকাউন্টে টাকা জমা হলে ধনাত্মক (<span class="mono">+500</span>), আর ধার বা ওভারড্রাফট হলে ঋণাত্মক (<span class="mono">−500</span>)। কিন্তু কম্পিউটারের ইলেকট্রনিক বর্তনীতে শুধু দুটি ভোল্টেজ স্তর (0 ও 1) আছে—আলাদা <span class="mono">+</span> বা <span class="mono">−</span> চিহ্ন রাখার কোনো সুইচ নেই। তাই একটি নির্দিষ্ট দৈর্ঘ্যের রেজিস্টারে (যেমন ৪ বিট বা ৮ বিট) সবগুলো ঘর পূর্ণ করে রেখে সবচেয়ে বাঁয়ের বিটটিকে চিহ্নের জন্য বরাদ্দ করা হয়। এই ব্যবস্থাকে বলে <b>চিহ্নযুক্ত সংখ্যা (signed number)</b>।</p>
+<p><b>চিহ্ন বিট (sign bit) কেন লাগে এবং কীভাবে কাজ করে?</b> ধরো রেজিস্টারটি ৮ বিটের। এখানে সব ৮টি ঘরই পূরণ রাখতে হয়—যেমন <span class="mono">+1</span> লিখতে হয় <span class="mono">00000001</span> (শুধু <span class="mono">01</span> নয়)। সবচেয়ে বাঁয়ের বিটটি (MSB) হলো <b>চিহ্ন বিট</b>: এটি <b>0</b> হলে সংখ্যাটি ধনাত্মক, আর <b>1</b> হলে সংখ্যাটি ঋণাত্মক। বাকি ৭ বিট সংখ্যার মান বহন করে।</p>
+<p><b>চিহ্ন-মান গঠনে দুই শূন্যের সমস্যা:</b> চিহ্ন-মান (Sign-Magnitude) নিয়মে শুধু চিহ্ন বিট পাল্টে ঋণাত্মক সংখ্যা বানাতে গেলে শূন্যের বেলাতেই বড় সমস্যা দেখা দেয়! ৪ বিটে চিহ্ন বিট 0 আর মান 000 নিলে হয় <span class="mono">0000</span> (<span class="mono">+0</span>), আবার চিহ্ন বিট 1 আর মান 000 নিলে হয় <span class="mono">1000</span> (<span class="mono">−0</span>)। একইভাবে ৮ বিটে <span class="mono">00000000</span> (<span class="mono">+0</span>) এবং <span class="mono">10000000</span> (<span class="mono">−0</span>)—অর্থাৎ <b>শূন্যের দুটি আলাদা বাইনারি রূপ</b> তৈরি হয়! কিন্তু গণিতে শূন্য ধনাত্মকও নয়, ঋণাত্মকও নয়। দুটি শূন্য থাকলে তুলনা করা (<span class="mono">+0 = −0</span>) ও যোগ-বিয়োগের সার্কিট জটিল হয় এবং একটি বিট-বিন্যাস অকারণে নষ্ট হয়।</p>
+<p>ঋণাত্মক সংখ্যা প্রকাশের তিনটি পদ্ধতি নিচে তুলনা করে দেখো:</p>
 <ol class="method">
-  <li><span><b>চিহ্ন-মান গঠন (Sign-Magnitude):</b> চিহ্ন বিট 1 বসিয়ে বাকি ৭ বিটে সংখ্যাটির সাধারণ মান লেখা হয়। যেমন \(+25 = 00011001_2\), তাই \(-25 = 10011001_2\)। সমস্যা: এতে শূন্যের দুটি রূপ থাকে (<span class="mono">00000000</span> = +0 এবং <span class="mono">10000000</span> = −0)।</span></li>
-  <li><span><b>১-এর পরিপূরক (1's Complement):</b> ধনাত্মক সংখ্যাটির প্রতিটি বিট উল্টে দাও (0 হবে 1, 1 হবে 0)। যেমন \(+25 = 00011001_2\) থেকে \(-25 = 11100110_2\)। এতেও শূন্যের দুটি রূপ (<span class="mono">00000000</span> ও <span class="mono">11111111</span>)।</span></li>
-  <li><span><b>২-এর পরিপূরক (2's Complement):</b> ১-এর পরিপূরকের সাথে <b>1 যোগ</b> করো! এতে শূন্যের রূপ মাত্র একটি (<span class="mono">00000000</span>), একটি অতিরিক্ত ঋণাত্মক সংখ্যা ধরে, আর যোগের বর্তনী দিয়েই বিয়োগ করা যায়। আধুনিক সব কম্পিউটার এটাই ব্যবহার করে।</span></li>
+  <li><span><b>চিহ্ন-মান গঠন (Sign-Magnitude):</b> চিহ্ন বিট 1 বসিয়ে বাকি ৭ বিটে সংখ্যাটির সাধারণ মান লেখা হয়। যেমন \(+25 = 00011001_2\), তাই \(-25 = 10011001_2\)। সমস্যা: শূন্যের দুটি রূপ (<span class="mono">00000000</span> = +0 এবং <span class="mono">10000000</span> = −0)।</span></li>
+  <li><span><b>১-এর পরিপূরক (1's Complement):</b> ধনাত্মক সংখ্যাটির প্রতিটি বিট উল্টে দাও (0 হবে 1, 1 হবে 0)। যেমন \(+25 = 00011001_2\) থেকে \(-25 = 11100110_2\)। এতেও শূন্যের দুটি রূপ থাকে (<span class="mono">00000000</span> ও <span class="mono">11111111</span>)।</span></li>
+  <li><span><b>২-এর পরিপূরক (2's Complement):</b> ১-এর পরিপূরকের সাথে <b>1 যোগ</b> করো! এতে শূন্যের দুটি রূপ মিলিয়ে <b>মাত্র একটি শূন্য</b> (<span class="mono">00000000</span>) হয়—কারণ <span class="mono">00000000</span> উল্টে <span class="mono">11111111</span>, তার সাথে <span class="mono">+1</span> করলে হয় <span class="mono">(1)00000000</span>, আর ৯ম বিট বাদ দিলে আবার <span class="mono">00000000</span>-ই ফিরে আসে! ফলে বেঁচে যাওয়া <span class="mono">10000000</span> বিন্যাসটি <span class="mono">−128</span> হিসেবে ব্যবহৃত হয় এবং যোগের বর্তনী দিয়েই বিয়োগ করা যায়। আধুনিক সব কম্পিউটার এটাই ব্যবহার করে।</span></li>
 </ol>
 <div class="def"><b>\(n\) বিটে ২-এর পরিপূরক সংখ্যার পরিসর:</b> \(-2^{n-1}\) থেকে \(+(2^{n-1}-1)\)<br>
 • <b>৪ বিটে:</b> \(-8\) থেকে \(+7\) (মোট ১৬টি সংখ্যা)<br>
@@ -360,7 +383,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 </ol>
 
 <div class="def"><b>ক্যারি-আউট (carry-out) বনাম ওভারফ্লো (overflow):</b><br>
-• <b>ক্যারি-আউট:</b> ৯ম বিটে বের হওয়া ক্যারি। ২-এর পরিপূরক বিয়োগে (যেমন \(35 - 22 = 13\)) এটি প্রায়ই 1 হয় এবং বাদ দিলেই সঠিক উত্তর মেলে।<br>
+• <b>ক্যারি-আউট:</b> ৯ম বিটে বের হওয়া ক্যারি। ২-এর পরিপূরক বিয়োগে (যেমন \(35 - 22 = 13\)) এটি প্রায়ই 1 হয় এবং বাদ দিলেই সঠিক উত্তর মেলে। (কোনো কোনো বইয়ে এই ৯ম বিটকে অনানুষ্ঠানিকভাবে "ওভারফ্লো বিট" বলা হলেও এটি প্রকৃত চিহ্নযুক্ত ওভারফ্লো নয়।)<br>
 • <b>ওভারফ্লো:</b> প্রকৃত ফল ৮-বিট পরিসর \([-128, +127]\)-এর বাইরে চলে গেলে ওভারফ্লো হয়! চেনার সহজ উপায়: দুটি ধনাত্মক সংখ্যা যোগ করে ফল ঋণাত্মক (MSB = 1) এলে, অথবা দুটি ঋণাত্মক সংখ্যা যোগ করে ফল ধনাত্মক (MSB = 0) এলে ওভারফ্লো ঘটেছে। যেমন \(100 + 50 = 150 &gt; 127\) (৮ বিটে দেখায় \(-106\))!</div>
 
 <div class="lab" id="ts">
@@ -451,19 +474,42 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 
 <section class="chap" id="unicode" data-title="ইউনিকোড ও কোড ভিউয়ার ল্যাব" data-n="৩.৮">
 <div class="sec-head"><span class="num">৩.৮</span><h2>ইউনিকোড ও বাংলা অক্ষরের এনকোডিং<span class="en">Unicode, UTF-8 and the code viewer lab</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
-<p>ASCII বা EBCDIC-এ মাত্র ১২৮ বা ২৫৬টি অক্ষর ধরে—তাতে ইংরেজি চললেও বাংলা, আরবি, জাপানি বা ইমোজি লেখার জায়গা নেই। পৃথিবীর সব ভাষার সব অক্ষরকে একটি অভিন্ন সংখ্যা দেওয়ার আন্তর্জাতিক মানদণ্ডের নাম <b>ইউনিকোড (Unicode)</b>।</p>
+<p>ASCII বা EBCDIC-এ মাত্র ১২৮ বা ২৫৬টি অক্ষর ধরে—তাতে ইংরেজি চললেও বাংলা, আরবি, জাপানি বা ইমোজি লেখার জায়গা নেই। পৃথিবীর প্রায় সব ভাষার অক্ষর, গাণিতিক চিহ্ন ও ইমোজিকে একটি অভিন্ন সংখ্যা (কোড পয়েন্ট) দেওয়ার আন্তর্জাতিক মানদণ্ডের নাম <b>ইউনিকোড (Unicode)</b>।</p>
 <ul>
-  <li>ইউনিকোড মূলত ১৬-বিট হিসেবে শুরু হলেও বর্তমানে এটি ২১ বিট পর্যন্ত (মোট ১১ লক্ষের বেশি কোড পয়েন্ট, <span class="mono">U+0000</span> থেকে <span class="mono">U+10FFFF</span>) সমর্থন করে।</li>
-  <li>ইউনিকোডে <b>বাংলা বর্ণমালার ব্লক</b> হলো <span class="mono">U+0980</span> থেকে <span class="mono">U+09FF</span>। যেমন <span class="mono">অ = U+0985</span> (দশমিক 2437), <span class="mono">ক = U+0995</span> (দশমিক 2453), টাকার চিহ্ন <span class="mono">৳ = U+09F3</span> (দশমিক 2547)।</li>
-  <li>ইউনিকোড অক্ষর মেমোরিতে সংরক্ষণের তিনটি প্রচলিত রূপ আছে: <b>UTF-8</b> (১ থেকে ৪ বাইট—ইংরেজি ASCII-এর সাথে হুবহু মিলে ১ বাইট নেয়, আর বাংলা অক্ষর নেয় ৩ বাইট), <b>UTF-16</b> (২ বা ৪ বাইট) এবং <b>UTF-32</b> (সব সময় ৪ বাইট)।</li>
+  <li><b>ইউনিকোড কনসোর্টিয়াম</b> ১৯৯১ সালে প্রথম সংস্করণ (<span class="mono">1.0.0</span>) চালু করে। বর্তমানে ইউনিকোডে <span class="mono">U+0000</span> থেকে <span class="mono">U+10FFFF</span> পর্যন্ত মোট <b>১১,১৪,১১২</b>টি কোড পয়েন্টের পরিসর আছে (প্রাচীন ১৬-বিট ৬৫,৫৩৬টি ঘরের সীমা ছাড়িয়ে অনেক বড়), যাতে বিশ্বের প্রায় সব লিপি, অঙ্ক, চিহ্ন ও ইমোজি একসাথে ধারণ করা যায়।</li>
+  <li>আগেকার ASCII-এর সব ১২৮টি অক্ষর ইউনিকোডের প্রথম ১২৮টি ঘরে (<span class="mono">U+0000</span>–<span class="mono">U+007F</span>) হুবহু একই মান নিয়ে বসেছে।</li>
 </ul>
 
+<h3>UTF-8, UTF-16 ও UTF-32 এনকোডিং</h3>
+<p>ইউনিকোডের প্রতিটি অক্ষরের কোড পয়েন্ট মেমোরিতে বা ফাইলে বাইট আকারে সংরক্ষণের জন্য তিনটি প্রচলিত রূপ (<b>Unicode Transformation Format — UTF</b>) ব্যবহৃত হয়:</p>
+<div class="tw"><table class="t">
+<tr><th>এনকোডিং</th><th>একক (Unit)</th><th>প্রতি অক্ষরে বাইট</th><th>উদাহরণ: <span class="mono">'A'</span> / <span class="mono">'অ'</span> / <span class="mono">'😊'</span></th><th>কোথায় বেশি ব্যবহৃত</th></tr>
+<tr><td><b>UTF-8</b></td><td>৮ বিট (১ বাইট)</td><td>১ থেকে ৪ বাইট (পরিবর্তনশীল)</td><td><span class="mono">1</span> / <span class="mono">3</span> / <span class="mono">4</span> বাইট</td><td>ওয়েবসাইট, ইমেইল ও ইন্টারনেটের প্রধান মান; ASCII-এর সাথে হুবহু মেলে।</td></tr>
+<tr><td><b>UTF-16</b></td><td>১৬ বিট (২ বাইট)</td><td>২ বা ৪ বাইট (পরিবর্তনশীল)</td><td><span class="mono">2</span> / <span class="mono">2</span> / <span class="mono">4</span> বাইট</td><td>Windows, Java ও JavaScript-এর ভেতরে টেক্সট প্রক্রিয়াকরণে বহুল ব্যবহৃত।</td></tr>
+<tr><td><b>UTF-32</b></td><td>৩২ বিট (৪ বাইট)</td><td>সব সময় ৪ বাইট (নির্দিষ্ট)</td><td><span class="mono">4</span> / <span class="mono">4</span> / <span class="mono">4</span> বাইট</td><td>নির্দিষ্ট দৈর্ঘ্য বলে সরাসরি যেকোনো অক্ষরে যাওয়া সহজ, তবে মেমোরি বেশি লাগে।</td></tr>
+</table></div>
+<div class="note"><b>মনে রাখো:</b> UTF-8 হলো ওয়েবের প্রধান এনকোডিং—ইংরেজি অক্ষরে মাত্র ১ বাইট নেয় বলে জায়গা বাঁচে, আর বাংলা অক্ষরে ৩ বাইট ও ইমোজিতে ৪ বাইট নেয়। UTF-16-এ সাধারণ বর্ণগুলো (BMP, <span class="mono">U+0000–U+FFFF</span>) ২ বাইটে ধরে, কিন্তু তার বাইরের ইমোজি বা বিরল লিপির জন্য দুটি ১৬-বিট একক (মোট ৪ বাইট) লাগে।</div>
+
+<h3>ইউনিকোডে বাংলা বর্ণমালা (U+0980–U+09FF)</h3>
+<p>একসময় কম্পিউটারে বাংলা লিখতে আলাদা আলাদা ফন্ট-নির্ভর কোডিং লাগত—এক ফোনে লেখা অন্য ফোনে ভাঙা অক্ষরে দেখাত। ইউনিকোডে বাংলার জন্য নির্দিষ্ট একটি ব্লক (<span class="mono">U+0980</span> থেকে <span class="mono">U+09FF</span>, মোট ১২৮টি ঘর) বরাদ্দ থাকায় এখন যেকোনো স্মার্টফোন, কম্পিউটার ও ওয়েবসাইটে বাংলা অক্ষর, কার-চিহ্ন, বাংলা অঙ্ক (<span class="mono">০–৯</span>) এবং টাকার চিহ্ন (<span class="mono">৳</span>) সরাসরি একইভাবে দেখা যায়!</p>
+<div class="tw"><table class="t c mono-t" id="bnUnicodeTable">
+<tr><th>বাংলা প্রতীক</th><th>ইউনিকোড</th><th>দশমিক মান</th><th>UTF-8 (৩ বাইট)</th><th>UTF-16 (২ বাইট)</th><th>UTF-32 (৪ বাইট)</th></tr>
+<tr><td>অ</td><td>U+0985</td><td>2437</td><td>E0 A6 85</td><td>0985</td><td>00000985</td></tr>
+<tr><td>আ</td><td>U+0986</td><td>2438</td><td>E0 A6 86</td><td>0986</td><td>00000986</td></tr>
+<tr><td>ক</td><td>U+0995</td><td>2453</td><td>E0 A6 95</td><td>0995</td><td>00000995</td></tr>
+<tr><td>খ</td><td>U+0996</td><td>2454</td><td>E0 A6 96</td><td>0996</td><td>00000996</td></tr>
+<tr><td>০</td><td>U+09E6</td><td>2534</td><td>E0 A7 A6</td><td>09E6</td><td>000009E6</td></tr>
+<tr><td>৯</td><td>U+09EF</td><td>2543</td><td>E0 A7 AF</td><td>09EF</td><td>000009EF</td></tr>
+<tr><td>৳</td><td>U+09F3</td><td>2547</td><td>E0 A7 B3</td><td>09F3</td><td>000009F3</td></tr>
+</table></div>
+
+<h3>চারটি ডিজিটাল কোডের তুলনা</h3>
 <div class="tw"><table class="t">
 <tr><th>কোড</th><th>বিট / বাইট</th><th>সর্বোচ্চ অক্ষর</th><th>প্রধান ব্যবহার</th></tr>
 <tr><td><b>8421 BCD</b></td><td>প্রতি অঙ্কে ৪ বিট</td><td>শুধু অঙ্ক 0–9</td><td>ক্যালকুলেটর, ডিজিটাল ঘড়ি, ডিসপ্লে</td></tr>
 <tr><td><b>ASCII-7 / 8</b></td><td>৭ বা ৮ বিট</td><td>128 / 256</td><td>ইংরেজি লেখা, কীবোর্ড, প্রোগ্রামিং</td></tr>
 <tr><td><b>EBCDIC</b></td><td>৮ বিট</td><td>256</td><td>IBM মেইনফ্রেম কম্পিউটার</td></tr>
-<tr><td><b>Unicode</b></td><td>UTF-8 (১–৪ বাইট) / UTF-16 / UTF-32</td><td>11,14,112 কোড পয়েন্ট</td><td>বাংলাসহ বিশ্বের সব ভাষা, ওয়েব ও মোবাইল</td></tr>
+<tr><td><b>Unicode</b></td><td>UTF-8 (১–৪ বাইট) / UTF-16 (২ বা ৪ বাইট) / UTF-32 (৪ বাইট)</td><td>১১,১৪,১১২ কোড পয়েন্ট</td><td>বাংলাসহ বিশ্বের সব ভাষা, ওয়েব ও মোবাইল</td></tr>
 </table></div>
 
 <div class="lab" id="cd">
@@ -486,6 +532,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
           <button class="b" type="button" data-c="5">5</button>
           <button class="b" type="button" data-c="অ">অ</button>
           <button class="b" type="button" data-c="ক">ক</button>
+          <button class="b" type="button" data-c="০">০</button>
           <button class="b" type="button" data-c="৳">৳</button>
           <button class="b" type="button" data-c="😊">😊</button>
         </div>
@@ -513,14 +560,14 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
   </div>
 </div>
 
-<details class="ex"><summary><span class="q"><b>উদাহরণ ১২:</b> ইংরেজি <span class="mono">'A'</span> এবং বাংলা <span class="mono">'অ'</span>-এর কোড পয়েন্ট, বাইনারি ও UTF-8 বাইট বের করো।</span></summary><div class="sol">
-<div class="row idea"><b>ধারণা</b><div>0–127 পর্যন্ত অক্ষর UTF-8-এ ১ বাইট (ASCII-এর সমান); বাংলা ব্লক (\(U+0980\)–\(U+09FF\)) UTF-8-এ ৩ বাইট নেয়।</div></div>
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১২:</b> ইংরেজি <span class="mono">'A'</span> এবং বাংলা <span class="mono">'অ'</span>-এর কোড পয়েন্ট, বাইনারি এবং UTF-8, UTF-16 ও UTF-32 রূপ বের করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>0–127 পর্যন্ত অক্ষর UTF-8-এ ১ বাইট (ASCII-এর সমান); বাংলা ব্লক (\(U+0980\)–\(U+09FF\)) UTF-8-এ ৩ বাইট, UTF-16-এ ২ বাইট এবং UTF-32-এ ৪ বাইট নেয়।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
-  <li><span class="mono">'A'</span>: ASCII / ইউনিকোড = <span class="mono">65</span> (<span class="mono">U+0041</span>)। ASCII-7 = <span class="mono">1000001</span>; UTF-8 = ১ বাইট <span class="mono">01000001</span> (হেক্স <span class="mono">41</span>)।</li>
+  <li><span class="mono">'A'</span>: ASCII / ইউনিকোড = <span class="mono">65</span> (<span class="mono">U+0041</span>)। ASCII-7 = <span class="mono">1000001</span>; UTF-8 = ১ বাইট <span class="mono">01000001</span> (<span class="mono">41</span>); UTF-16 = ২ বাইট <span class="mono">0041</span>; UTF-32 = ৪ বাইট <span class="mono">00000041</span>।</li>
   <li><span class="mono">'অ'</span>: ইউনিকোড = <span class="mono">2437</span> (<span class="mono">U+0985</span>), বাইনারি = <span class="mono">1001 1000 0101</span>।</li>
-  <li>৩-বাইট UTF-8 ছাঁচে (<span class="mono">1110xxxx 10xxxxxx 10xxxxxx</span>) বসালে হয় <span class="mono">11100000 10100110 10000101</span> = হেক্স <span class="mono">E0 A6 85</span>।</li>
+  <li>৩-বাইট UTF-8 ছাঁচে (<span class="mono">1110xxxx 10xxxxxx 10xxxxxx</span>) বসালে হয় <span class="mono">11100000 10100110 10000101</span> = হেক্স <span class="mono">E0 A6 85</span>। UTF-16 = ২ বাইট <span class="mono">0985</span>; UTF-32 = ৪ বাইট <span class="mono">00000985</span>।</li>
 </ol></div>
-<span class="ans">'A': U+0041 (UTF-8: 41, ১ বাইট); 'অ': U+0985 (UTF-8: E0 A6 85, ৩ বাইট)</span></div></details>
+<span class="ans">'A': U+0041 (UTF-8: 41, UTF-16: 0041, UTF-32: 00000041); 'অ': U+0985 (UTF-8: E0 A6 85, UTF-16: 0985, UTF-32: 00000985)</span></div></details>
 
 <h3>নিজে যাচাই করো: কোন কোডের বৈশিষ্ট্য?</h3>
 <p>প্রতিটি তথ্যের সাথে সঠিক কোডটি মেলাও। <span class="small" id="codeScore">০/০ সঠিক</span></p>
@@ -531,12 +578,12 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 <div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্র ও নিয়মাবলি<span class="en">Formula and rule sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
 <input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো, যেমন পরিপূরক বা BCD" aria-label="সূত্র খোঁজো">
 <div class="flist" id="flist">
-<div class="fitem"><div class="fn">স্থানীয় মান (Positional value)</div><div class="eq">\(N = \sum d_i \times b^i\)</div><div class="fw">র‍্যাডিক্স পয়েন্টের বাঁয়ে \(i=0,1,2\dots\), ডানে \(i=-1,-2\dots\)।</div></div>
+<div class="fitem"><div class="fn">স্থানীয় মান, MSD ও LSD (Positional value)</div><div class="eq">\(N = \sum d_i \times b^i\)</div><div class="fw">র‍্যাডিক্স বিন্দুর বাঁয়ে \(i=0,1,2\dots\), ডানে \(i=-1,-2\dots\)। বাঁয়ের অঙ্ক MSD, ডানের অঙ্ক LSD (বাইনারিতে MSB ও LSB)।</div></div>
 <div class="fitem"><div class="fn">চিহ্নহীন সংখ্যার পরিসর (Unsigned range)</div><div class="eq">\(0\) থেকে \(2^n - 1\)</div><div class="fw">\(n\) বিটে মোট \(2^n\)টি সংখ্যা; ৮ বিটে 0 থেকে 255।</div></div>
-<div class="fitem"><div class="fn">দশমিক → অন্য ভিত্তি (পূর্ণ অংশ)</div><div class="eq">ভিত্তি \(b\) দিয়ে বারবার ভাগ</div><div class="fw">ভাগফল 0 হওয়া পর্যন্ত; ভাগশেষ <b>নিচ থেকে ওপরে</b> পড়ো।</div></div>
+<div class="fitem"><div class="fn">দশমিক → অন্য ভিত্তি (পূর্ণ অংশ)</div><div class="eq">ভিত্তি \(b\) দিয়ে বারবার ভাগ</div><div class="fw">ভাগফল 0 হওয়া পর্যন্ত; ভাগশেষ <b>নিচ থেকে ওপরে</b> (MSD→LSD) পড়ো।</div></div>
 <div class="fitem"><div class="fn">দশমিক → অন্য ভিত্তি (ভগ্নাংশ)</div><div class="eq">ভিত্তি \(b\) দিয়ে বারবার গুণ</div><div class="fw">প্রতি ধাপের পূর্ণ অংশ <b>ওপর থেকে নিচে</b> পড়ো।</div></div>
-<div class="fitem"><div class="fn">বাইনারি ↔ অক্টাল দল</div><div class="eq">\(8 = 2^3\) (৩ বিট = ১ অঙ্ক)</div><div class="fw">র‍্যাডিক্স পয়েন্ট থেকে দুই পাশে ৩ বিট করে দল বানাও।</div></div>
-<div class="fitem"><div class="fn">বাইনারি ↔ হেক্সাডেসিমেল দল</div><div class="eq">\(16 = 2^4\) (৪ বিট = ১ অঙ্ক)</div><div class="fw">র‍্যাডিক্স পয়েন্ট থেকে দুই পাশে ৪ বিট করে দল বানাও।</div></div>
+<div class="fitem"><div class="fn">বাইনারি ↔ অক্টাল দল</div><div class="eq">\(8 = 2^3\) (৩ বিট = ১ অঙ্ক)</div><div class="fw">র‍্যাডিক্স বিন্দু থেকে দুই পাশে ৩ বিট করে দল বানাও।</div></div>
+<div class="fitem"><div class="fn">বাইনারি ↔ হেক্সাডেসিমেল দল</div><div class="eq">\(16 = 2^4\) (৪ বিট = ১ অঙ্ক)</div><div class="fw">র‍্যাডিক্স বিন্দু থেকে দুই পাশে ৪ বিট করে দল বানাও।</div></div>
 <div class="fitem"><div class="fn">বাইনারি যোগ (Binary addition)</div><div class="eq">\(1+1=10_2,\quad 1+1+1=11_2\)</div><div class="fw">যোগফল 2 হলে 0 লিখে ক্যারি 1; 3 হলে 1 লিখে ক্যারি 1।</div></div>
 <div class="fitem"><div class="fn">বাইনারি বিয়োগ (Binary subtraction)</div><div class="eq">\(0 - 1 = 1\) (ধার 1)</div><div class="fw">পাশের ঘর থেকে 1 ধার নিলে তা 2 হয়ে আসে।</div></div>
 <div class="fitem"><div class="fn">১-এর পরিপূরক (1's complement)</div><div class="eq">\(0 \leftrightarrow 1\) (সব বিট উল্টানো)</div><div class="fw">\(n\) বিটে পরিসর \(-(2^{n-1}-1)\) থেকে \(+(2^{n-1}-1)\)।</div></div>
@@ -544,7 +591,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 <div class="fitem"><div class="fn">২-এর পরিপূরক পরিসর (Signed range)</div><div class="eq">\(-2^{n-1}\) থেকে \(2^{n-1} - 1\)</div><div class="fw">৪ বিটে \(-8..+7\), ৮ বিটে \(-128..+127\)।</div></div>
 <div class="fitem"><div class="fn">২-এর পরিপূরকে বিয়োগ ও ওভারফ্লো</div><div class="eq">\(A - B = A + (-B)\)</div><div class="fw">৯ম ক্যারি বাদ; একই চিহ্নের যোগে উল্টো চিহ্ন এলে ওভারফ্লো।</div></div>
 <div class="fitem"><div class="fn">8421 BCD</div><div class="eq">প্রতি দশমিক অঙ্ক = ৪ বিট (0000–1001)</div><div class="fw">1010 থেকে 1111 অবৈধ; \(k\) অঙ্কের সংখ্যায় \(4k\) বিট।</div></div>
-<div class="fitem"><div class="fn">ASCII, EBCDIC ও Unicode</div><div class="eq">ASCII: ৭/৮ বিট · EBCDIC: ৮ বিট · Unicode: UTF-8 (১–৪ বাইট)</div><div class="fw">'A'=65, 'a'=97, '0'=48; বাংলা ইউনিকোড U+0980–U+09FF।</div></div>
+<div class="fitem"><div class="fn">ASCII, EBCDIC ও Unicode</div><div class="eq">UTF-8 (১–৪ বাইট) · UTF-16 (২/৪ বাইট) · UTF-32 (৪ বাইট)</div><div class="fw">ASCII: ৭/৮ বিট ('A'=65, 'a'=97, '0'=48); EBCDIC: ৮ বিট; বাংলা ইউনিকোড U+0980–U+09FF।</div></div>
 </div>
 <p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
 </section>
@@ -587,8 +634,8 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 </ol></div>
 <span class="ans">(গ) (11101001)₂ = −23 (ঘ) 45 + 68 = +113 (ওভারফ্লো নেই); 70 + 68-এ ওভারফ্লো ঘটে (10001010 → −118)</span></div></details>
 
-<details class="ex"><summary><span class="q"><b>৩.</b> শায়লার জন্মসাল \((7\text{D}9)_{16}\) এবং তার ছোট ভাইয়ের বয়স \((15)_8\) বছর।<br>(ক) র‍্যাডিক্স পয়েন্ট কী? (খ) \((0.1)_{10}\)-কে বাইনারিতে রূপান্তর করলে গুণফল কখনো শূন্য হয় না কেন? (গ) শায়লার জন্মসাল দশমিকে নির্ণয় করো এবং ৮-বিট ২-এর পরিপূরকে \(20_{10} - (15)_8\) বের করো। (ঘ) শায়লার ছোট ভাইয়ের বয়সকে 8421 BCD ও সাধারণ বাইনারিতে রূপান্তর করে কোনটিতে বেশি বিট লাগে এবং কেন, ব্যাখ্যা করো।</span></summary><div class="sol">
-<div class="row"><b>(ক)</b><div>পজিশনাল সংখ্যায় পূর্ণ অংশ ও ভগ্নাংশকে আলাদা করার জন্য মাঝখানে যে বিন্দু (.) বসানো হয়, তাকে র‍্যাডিক্স পয়েন্ট বলে।</div></div>
+<details class="ex"><summary><span class="q"><b>৩.</b> শায়লার জন্মসাল \((7\text{D}9)_{16}\) এবং তার ছোট ভাইয়ের বয়স \((15)_8\) বছর।<br>(ক) র‍্যাডিক্স বিন্দু কী? (খ) \((0.1)_{10}\)-কে বাইনারিতে রূপান্তর করলে গুণফল কখনো শূন্য হয় না কেন? (গ) শায়লার জন্মসাল দশমিকে নির্ণয় করো এবং ৮-বিট ২-এর পরিপূরকে \(20_{10} - (15)_8\) বের করো। (ঘ) শায়লার ছোট ভাইয়ের বয়সকে 8421 BCD ও সাধারণ বাইনারিতে রূপান্তর করে কোনটিতে বেশি বিট লাগে এবং কেন, ব্যাখ্যা করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>পজিশনাল সংখ্যায় পূর্ণ অংশ ও ভগ্নাংশকে আলাদা করার জন্য মাঝখানে যে বিন্দু (.) বসানো হয়, তাকে র‍্যাডিক্স বিন্দু বলে।</div></div>
 <div class="row"><b>(খ)</b><div>\(0.1 = \frac{1}{10} = \frac{1}{2\times 5}\)। হরে 5 মৌলিক উৎপাদকটি আছে, কিন্তু বাইনারির ভিত্তি 2 দিয়ে যতবারই গুণ করা হোক, হরের 5 কখনো কাটাকাটি হয় না। ফলে ভগ্নাংশ বারবার ঘুরে ফিরে আসে (\(0.000110011001\dots_2\)) এবং কখনো 0 হয় না।</div></div>
 <div class="row"><b>(গ)</b><ol class="steps">
   <li>জন্মসাল: \((7\text{D}9)_{16} = 7\times 16^2 + 13\times 16^1 + 9\times 16^0 = 1792 + 208 + 9 = 2009\)।</li>
@@ -743,7 +790,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
     const name = BASE_NAME[base];
     if (d.reason === 'empty') return 'একটি ধনাত্মক সংখ্যা লেখো (যেমন 45.625 বা 3F.A)।';
     if (d.reason === 'sign') return 'এই রূপান্তরকারীতে ধনাত্মক সংখ্যা দাও; ঋণাত্মক সংখ্যার জন্য নিচে ২-এর পরিপূরক ল্যাব দেখো।';
-    if (d.reason === 'dots') return 'একটির বেশি দশমিক বিন্দু (.) দেওয়া যাবে না।';
+    if (d.reason === 'dots') return 'একটির বেশি র‍্যাডিক্স বিন্দু (.) দেওয়া যাবে না।';
     if (d.reason === 'bad-digit') {
       const range = base === 2 ? '0 ও 1' : base === 8 ? '0 থেকে 7' : base === 10 ? '0 থেকে 9' : '0 থেকে 9 এবং A থেকে F';
       return name + ' (ভিত্তি ' + base + ') পদ্ধতিতে "' + d.badDigit + '" অঙ্কটি বৈধ নয়; শুধু ' + range + ' লেখা যাবে।';
@@ -818,7 +865,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
         }
         if (r.repeating) {
           el('rect', { x: 244, y: 248, width: 146, height: 24, rx: 10, style: 'fill:var(--butter)' }, cvSvg);
-          text(cvSvg, 317, 264, 'চলতেই থাকবে (…)', '--hl-ink', { 'text-anchor': 'middle', style: 'font:700 12.5px var(--body);fill:var(--hl-ink)' });
+          text(cvSvg, 317, 264, 'চলতেই থাকবে (…)', '--ink', { 'text-anchor': 'middle', style: 'font:700 12.5px var(--body);fill:var(--ink)' });
         }
       }
     } else if (r.grouping && (cvFrom === 2 || cvTo === 2 || (cvFrom !== 10 && cvTo !== 10))) {
@@ -1089,7 +1136,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
 
     // Columns (r.columns[0] is LSB)
     r.columns.forEach((c, i) => {
-      if (c.cin) drawBit(X(i), 56, 1, i === 7 ? '--b' : '--muted', i === 7 ? '--butter' : null, false);
+      if (c.cin) drawBit(X(i), 56, 1, i === 7 ? '--ink' : '--muted', i === 7 ? '--butter' : null, false);
       drawBit(X(i), 96, c.a, i === 7 ? '--b' : '--a', i === 7 ? '--sky' : null, false);
       drawBit(X(i), 134, c.b, i === 7 ? '--b' : '--c', i === 7 ? '--lilac' : null, false);
       drawBit(X(i), 184, c.sum, '--ink', r.overflow ? '--bad-bg' : '--mint', false);
@@ -1216,8 +1263,9 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
       const rows = [
         ['ইউনিকোড', info.unicodeHex + ' (দশমিক ' + info.codePoint + ')'],
         ['ASCII-7 / ASCII-8', info.isAscii ? info.ascii7 + ' / ' + info.ascii8 : 'ASCII-তে নেই (> 127)'],
-        ['UTF-8 বাইট (হেক্স)', info.utf8Hex + ' (' + bn(info.utf8Bytes.length) + ' বাইট)'],
-        ['UTF-16 (হেক্স)', info.utf16Hex],
+        ['UTF-8 (হেক্স)', info.utf8Hex + ' (' + bn(info.utf8Bytes.length) + ' বাইট)'],
+        ['UTF-16 (হেক্স)', info.utf16Hex + ' (' + bn(info.utf16Bytes) + ' বাইট)'],
+        ['UTF-32 (হেক্স)', info.utf32Hex + ' (' + bn(info.utf32Bytes) + ' বাইট)'],
         ['EBCDIC', info.ebcdic ? info.ebcdic.hex + ' (' + info.ebcdic.bits + ')' : 'মানক তালিকাভুক্ত নয়']
       ];
       if (info.bcd) rows.push(['8421 BCD (অঙ্ক ' + info.bcd.digit + ')', info.bcd.bits]);
@@ -1230,6 +1278,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
       } else {
         w.push(['কোড পয়েন্ট > 127, তাই ASCII-তে রাখা যায় না; UTF-8-এ ' + bn(info.utf8Bytes.length) + ' বাইট লাগে', info.utf8Bytes.map((b, i) => 'বাইট ' + (i + 1) + ': ' + b.bits + ' (' + b.hex + ')').join(' | ')]);
       }
+      w.push(['তিন ইউনিকোড এনকোডিং তুলনা', 'UTF-8: ' + info.utf8Hex + ' (' + bn(info.utf8Bytes.length) + ' বাইট) · UTF-16: ' + info.utf16Hex + ' (' + bn(info.utf16Bytes) + ' বাইট) · UTF-32: ' + info.utf32Hex + ' (৪ বাইট)']);
       if (info.bcd) w.push(['এটি একটি দশমিক অঙ্ক, তাই এর ৪-বিট 8421 BCD', info.bcd.digit + ' → ' + info.bcd.bits]);
       work($('#cdWork'), w);
     } else {
@@ -1300,12 +1349,14 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
     ['অঙ্ক 0–9 শুরু হয় হেক্স F0 (1111 0000) থেকে', 'ebc', 'EBCDIC-এ অঙ্কগুলো F0–F9; ASCII-তে 30–39।']
   ], [['bcd', 'BCD'], ['asc', 'ASCII'], ['ebc', 'EBCDIC'], ['uni', 'ইউনিকোড']]);
 
-  /* ---------- MCQ: 22 questions, balanced across ক/খ/গ/ঘ ---------- */
+  /* ---------- MCQ: 26 questions, balanced across ক/খ/গ/ঘ ---------- */
   const R = String.raw;
   const Q = [
     ['কোনটি নন-পজিশনাল সংখ্যা পদ্ধতির উদাহরণ?', ['হায়ারোগ্লিফিক্স ও ট্যালি দাগ', 'অক্টাল সংখ্যা', 'হেক্সাডেসিমেল সংখ্যা', 'বাইনারি সংখ্যা'], 0, 'হায়ারোগ্লিফিক্স ও ট্যালি দাগে প্রতীকের স্থানীয় মান থাকে না। বাকি তিনটি পজিশনাল সংখ্যা পদ্ধতি।'],
+    ['কোন প্রাচীন সংখ্যা পদ্ধতিটি ষাটভিত্তিক (ভিত্তি 60) ও পজিশনাল ছিল, যার রেশ এখনো ঘণ্টা-মিনিট ও কোণের হিসাবে দেখা যায়?', ['মিশরীয়', 'সুমেরীয়-ব্যাবিলনীয়', 'রোমান', 'মায়ান'], 1, 'সুমেরীয়-ব্যাবিলনীয় পদ্ধতি ছিল ৬০-ভিত্তিক ও পজিশনাল, যেখান থেকে ৬০ মিনিট/সেকেন্ড ও ৩৬০° এসেছে। মায়ান ছিল ২০-ভিত্তিক পজিশনাল, আর মিশরীয় ও রোমান ছিল নন-পজিশনাল।'],
     ['নিচের কোন সংখ্যাটি অক্টাল পদ্ধতিতে অবৈধ?', ['705', '127', '650', '384'], 3, 'অক্টালের ভিত্তি 8, তাই শুধু 0 থেকে 7 অঙ্ক বৈধ। 384 সংখ্যায় 8 আছে, যা অক্টালে সম্ভব নয়। 705-এ সব অঙ্ক 7 বা কম, তাই সেটি বৈধ।'],
     [R`হেক্সাডেসিমেল সংখ্যা \((1\text{F})_{16}\)-এর ঠিক পরের সংখ্যাটি কত?`, [R`\((1\text{G})_{16}\)`, R`\((20)_{16}\)`, R`\((110)_{16}\)`, R`\((2\text{A})_{16}\)`], 1, R`হেক্সাডেসিমেলে F = 15 সর্বোচ্চ অঙ্ক। এর পর F ঘুরে 0 হয় এবং পাশের ঘর 1 থেকে 2 হয়, অর্থাৎ \((20)_{16}\) (= 32)। G হেক্সাডেসিমেলের কোনো অঙ্কই নয়।`],
+    [R`হেক্সাডেসিমেল সংখ্যা \((3\text{A}.8)_{16}\)-এ MSD ও LSD যথাক্রমে কোন দুটি অঙ্ক?`, ['A ও 8', '3 ও A', '3 ও 8', '8 ও 3'], 2, R`যেকোনো পজিশনাল সংখ্যার সবচেয়ে বাঁয়ের অ-শূন্য অঙ্ক হলো MSD (এখানে 3, স্থানীয় মান \(16^1\)) এবং সবচেয়ে ডানের অঙ্ক হলো LSD (এখানে 8, স্থানীয় মান \(16^{-1}\))। 8 ও 3 হলো ক্রম উল্টে দেওয়ার ভুল।`],
     [R`\((45.625)_{10}\)-এর বাইনারি মান কোনটি?`, ['101101.101', '101101.011', '110101.101', '101011.101'], 0, R`45 = 32+8+4+1 = 101101 এবং 0.625 = 0.5 + 0.125 = .101। 101101.011 হলো ভগ্নাংশের গুণফল ভুল করে নিচ থেকে ওপরে পড়ার ফল।`],
     [R`\((0.1)_{10}\)-কে বাইনারিতে রূপান্তর করলে কী ঘটে?`, ['ঠিক .1 হয়', 'ঠিক .01 হয়', 'তিন ঘরে শেষ হয়', 'অসীম আবৃত্ত ভগ্নাংশ হয়'], 3, R`0.1 = 1/10-এর হরে 5 আছে, যা 2 দিয়ে গুণ করলে কখনো শেষ হয় না; ফল হয় \(0.000110011001\dots_2\)। .1 হলে তার মান হতো 0.5।`],
     [R`\((2\text{A}.8)_{16}\) দশমিকে কত?`, ['42.8', '42.5', '38.5', '40.5'], 1, R`\(2\times 16 + 10\times 1 + 8\times 16^{-1} = 32 + 10 + 0.5 = 42.5\)। 42.8 ভুল, কারণ ভগ্নাংশের 8-কে 10 নয়, 16 দিয়ে ভাগ করতে হয়।`],
@@ -1315,6 +1366,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
     [R`বাইনারি যোগে \((1101)_2 + (1011)_2\) কত?`, ['11000', '10110', '10000', '11010'], 0, '13 + 11 = 24 = 16 + 8 = 11000₂। প্রতি ঘরের ক্যারি যোগ করতে ভুলে গেলে 10110 বা 10000 আসতে পারে।'],
     [R`বাইনারি বিয়োগে \((10110)_2 - (01101)_2\) কত?`, ['01011', '01001', '00111', '01101'], 1, '22 − 13 = 9 = 01001₂। 01011 (= 11) আসে ধার নেওয়ার পর পাশের ঘর থেকে 1 বাদ দিতে ভুলে গেলে।'],
     ['কোন চিহ্নযুক্ত সংখ্যা পদ্ধতিতে শূন্যের মাত্র একটি রূপ থাকে?', ['২-এর পরিপূরক', 'চিহ্ন-মান গঠন', '১-এর পরিপূরক', 'সবগুলোতেই দুটি রূপ'], 0, '২-এর পরিপূরকে 00000000-ই একমাত্র শূন্য। চিহ্ন-মান (00000000, 10000000) ও ১-এর পরিপূরকে (00000000, 11111111) শূন্যের দুটি রূপ থাকে।'],
+    ['৮-বিট চিহ্ন-মান (Sign-Magnitude) গঠনে শূন্যের দুটি বাইনারি রূপ কোনগুলো?', ['00000000 এবং 11111111', '00000000 এবং 01111111', '00000000 এবং 10000000', '10000000 এবং 11111111'], 2, 'চিহ্ন-মান গঠনে চিহ্ন বিট 0 হলে +0 = 00000000 এবং চিহ্ন বিট 1 হলে −0 = 10000000 হয়। 00000000 ও 11111111 হলো ১-এর পরিপূরকের দুটি শূন্য, চিহ্ন-মানের নয়।'],
     ['৮-বিট ২-এর পরিপূরক রেজিস্টারে সংখ্যার বৈধ পরিসর কত?', ['0 থেকে 255', '−127 থেকে +127', '−128 থেকে +128', '−128 থেকে +127'], 3, R`\(n\) বিটে পরিসর \(-2^{n-1}\) থেকে \(2^{n-1}-1\); তাই ৮ বিটে −128 থেকে +127। −127 থেকে +127 হলো ১-এর পরিপূরকের পরিসর।`],
     [R`৮-বিট রেজিস্টারে \((-25)_{10}\)-এর ২-এর পরিপূরক কোনটি?`, ['10011001', '11100110', '11100111', '00011001'], 2, '+25 = 00011001 → ১-এর পরিপূরক 11100110 → +1 করে ২-এর পরিপূরক 11100111। 11100110 হলো ১-এর পরিপূরক আর 10011001 হলো চিহ্ন-মান গঠন।'],
     ['৪-বিট ২-এর পরিপূরকে 1000-এর দশমিক মান কত?', ['+8', '−8', '−0', '−7'], 1, R`৪ বিটে পরিসর −8 থেকে +7; 1000 হলো সবচেয়ে ছোট ঋণাত্মক সংখ্যা −8 (যেহেতু \(-2^3 = -8\))। +8 চার বিটের চিহ্নযুক্ত সংখ্যায় ধরে না।`],
@@ -1324,7 +1376,8 @@ table.t.mono-t td{font-family:var(--mono);font-size:14.5px}
     [R`\((59)_{10}\)-এর 8421 BCD কোড কোনটি?`, ['111011', '0101 1010', '0011 1011', '0101 1001'], 3, 'BCD-তে 5 = 0101 এবং 9 = 1001, তাই 0101 1001 (৮ বিট)। 111011 হলো সাধারণ বাইনারি, BCD নয়।'],
     ['নিচের কোনটি ৪-বিট 8421 BCD কোডে অবৈধ?', ['1001', '0111', '1010', '0000'], 2, '8421 BCD-তে শুধু 0 (0000) থেকে 9 (1001) বৈধ। 1010 (= 10) থেকে 1111 (= 15) পর্যন্ত ৬টি বিন্যাস অবৈধ।'],
     ['ASCII-7 কোডে মোট কতটি অক্ষর ও সংকেত প্রকাশ করা যায়?', ['64', '128', '256', '65536'], 1, R`৭ বিটে \(2^7 = 128\)টি ভিন্ন কোড হয় (0 থেকে 127)। 256 হলো ASCII-8 বা EBCDIC-এর ধারণক্ষমতা।`],
-    ['UTF-8 এনকোডিংয়ে একটি বাংলা অক্ষর (যেমন "ক", U+0995) সাধারণত কত বাইট জায়গা নেয়?', ['১ বাইট', '২ বাইট', '৩ বাইট', '৪ বাইট'], 2, 'বাংলা ইউনিকোড ব্লক U+0980 থেকে U+09FF, যা U+0800–U+FFFF পরিসরে পড়ে; তাই UTF-8-এ প্রতিটি বাংলা অক্ষর ৩ বাইট নেয়। ১ বাইট নেয় শুধু ASCII অক্ষর, আর ২ বাইট (UTF-16)-এর সাথে অনেকে UTF-8 গুলিয়ে ফেলে।']
+    ['UTF-8 এনকোডিংয়ে একটি বাংলা অক্ষর (যেমন "ক", U+0995) সাধারণত কত বাইট জায়গা নেয়?', ['১ বাইট', '২ বাইট', '৩ বাইট', '৪ বাইট'], 2, 'বাংলা ইউনিকোড ব্লক U+0980 থেকে U+09FF, যা U+0800–U+FFFF পরিসরে পড়ে; তাই UTF-8-এ প্রতিটি বাংলা অক্ষর ৩ বাইট নেয়। ১ বাইট নেয় শুধু ASCII অক্ষর, আর ২ বাইট (UTF-16)-এর সাথে অনেকে UTF-8 গুলিয়ে ফেলে।'],
+    ['কোন ইউনিকোড এনকোডিংয়ে প্রতিটি অক্ষরের জন্যই নির্দিষ্টভাবে ৪ বাইট (৩২ বিট) জায়গা লাগে?', ['UTF-8', 'UTF-32', 'UTF-16', 'ASCII-8'], 1, 'UTF-32 হলো নির্দিষ্ট দৈর্ঘ্যের এনকোডিং—ইংরেজি, বাংলা বা ইমোজি সব অক্ষরেই ঠিক ৪ বাইট লাগে। UTF-8 (১–৪ বাইট) ও UTF-16 (২ বা ৪ বাইট) হলো পরিবর্তনশীল দৈর্ঘ্যের এনকোডিং।']
   ];
   Scholar.mcq(Q);
 })();
