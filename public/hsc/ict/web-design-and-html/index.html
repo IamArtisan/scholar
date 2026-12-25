@@ -1,0 +1,1411 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ওয়েব ডিজাইন পরিচিতি ও HTML · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC | Scholar</title>
+<meta name="description" content="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি অধ্যায় ৪ (ওয়েব ডিজাইন পরিচিতি ও HTML): ক্লায়েন্ট-সার্ভার, DNS, পোর্ট 80 ও 443, URL, HTML ট্যাগ ও অ্যাট্রিবিউট, লিস্ট, হাইপারলিংক, ছবি, টেবিল ও rowspan-colspan, বাংলা এনকোডিং, div-span, CSS স্টাইল ওভাররাইডিং, ওয়্যারফ্রেম, ডোমেইন ও হোস্টিং। ছয়টি ইন্টারঅ্যাকটিভ ল্যাব, ১১টি উদাহরণ, ৪টি সৃজনশীল প্রশ্ন ও ২৪টি MCQ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/ict/web-design-and-html/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="ওয়েব ডিজাইন পরিচিতি ও HTML · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/ict/web-design-and-html/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+.stage svg{touch-action:auto}
+.work ol{grid-template-columns:minmax(0,1fr)}
+.btns button.b{min-height:42px;padding:6px 14px}
+.extra-tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--lilac);color:var(--c);margin-left:6px;vertical-align:2px}
+.verdict{font-weight:600;border-radius:14px;padding:8px 12px;margin:0;font-size:15px;line-height:1.5}
+.verdict.ok{background:var(--good-bg);color:var(--good)}
+.verdict.no{background:var(--bad-bg);color:var(--bad)}
+.verdict.warn{background:var(--butter);color:var(--ink)}
+pre.code,.mono,.hook-code,.url-pill,.bug-lines,.work .calc,.fitem .eq{font-variant-ligatures:none}
+.work .calc{white-space:normal;overflow-wrap:anywhere}
+.mono{overflow-wrap:anywhere}
+pre.code{background:var(--sheet);border:1.5px solid var(--rule);border-radius:16px;padding:12px 16px;margin:10px 0;overflow-x:auto;font-family:var(--mono);font-size:13.8px;line-height:1.6;color:var(--ink);white-space:pre}
+.lab pre.code{background:var(--paper);margin:0}
+.ctl-row{display:grid;gap:4px}
+.ctl-row label,.ctl-row .lbl-s{font-weight:600;font-size:14.5px;color:var(--muted)}
+.sel,.txt-in{width:100%;min-width:0;min-height:44px;font-family:var(--body);font-size:15.5px;padding:8px 12px;border:2px solid var(--grid-strong);border-radius:14px;background:var(--paper);color:var(--ink)}
+.txt-in.mono-in{font-family:var(--mono);font-size:14.5px}
+.sel:focus,.txt-in:focus{outline:none;border-color:var(--a)}
+
+/* Hero hook split view */
+.hook-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:0 14px 14px}
+@media (max-width:720px){.hook-grid{grid-template-columns:minmax(0,1fr)}}
+.hook-pane{background:var(--paper);border-radius:18px;border:1.5px solid var(--rule);padding:12px;display:grid;gap:8px;align-content:start;min-width:0}
+.pane-cap{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.02em;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.hook-btn{width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--sheet);border:2px solid transparent;border-radius:12px;padding:9px 12px;cursor:pointer;min-height:44px;transition:border-color .15s,background .15s;overflow-x:auto}
+.hook-btn:hover{border-color:var(--grid-strong)}
+.hook-btn.on{background:var(--sky);border-color:var(--a)}
+.hook-code{font-family:var(--mono);font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.hook-prev .pv-h1{font-family:var(--display);font-size:22px;font-weight:800;line-height:1.25}
+.hook-prev .pv-h2{font-family:var(--display);font-size:19px;font-weight:700;line-height:1.3}
+.hook-prev .pv-p{font-size:15.5px;line-height:1.55}
+.hook-prev .pv-link{color:var(--a);text-decoration:underline;font-weight:600}
+.hook-prev .pv-hr{border:0;border-top:2px solid var(--muted);margin:8px 0}
+.hook-prev .pv-ul{margin:0;padding-left:1.2em;font-size:15px}
+.hook-prev .pv-div{border:2px solid var(--a);border-radius:8px;padding:6px 10px;font-size:15px}
+.hook-prev .pv-span{color:var(--bad);font-weight:700}
+.hook-foot{padding:0 14px 14px;display:grid;gap:10px}
+
+/* Sandboxed iframe preview for Tag Builder */
+.pv-frame{width:100%;height:165px;border:2px solid var(--rule);border-radius:14px;background:#ffffff;display:block}
+.stage-pad{padding:12px;display:grid;gap:10px;align-content:start;min-width:0}
+.stage-pad>*{min-width:0}
+
+/* URL bar pills */
+.url-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:12px;background:var(--paper);border-radius:16px;border:1.5px solid var(--rule)}
+.url-pill{font-family:var(--mono);font-size:14px;font-weight:600;border:2px solid var(--grid-strong);background:var(--sheet);color:var(--ink);border-radius:10px;padding:7px 10px;min-height:42px;cursor:pointer;word-break:break-all}
+.url-pill:hover{border-color:var(--ink)}
+.url-pill.on{background:var(--hl);color:var(--hl-ink);border-color:var(--ink)}
+
+/* Bug finder */
+.bug-lines{display:grid;gap:4px;background:var(--paper);border-radius:14px;border:1.5px solid var(--rule);padding:10px;font-family:var(--mono);font-size:13.5px;overflow-x:auto}
+.bug-line{display:flex;gap:10px;padding:5px 8px;border-radius:8px;white-space:pre-wrap;word-break:break-word}
+.bug-line .ln{color:var(--muted);min-width:18px;user-select:none}
+.bug-line.hit{background:var(--bad-bg);color:var(--bad);font-weight:600}
+.bug-line.fix{background:var(--good-bg);color:var(--good);font-weight:600}
+.bug-opts{display:grid;gap:8px}
+.bug-opts button{width:100%;text-align:left;font:inherit;font-size:15px;padding:10px 14px;min-height:44px;border:2px solid var(--grid-strong);border-radius:14px;background:var(--paper);color:var(--ink);cursor:pointer}
+.bug-opts button:hover{border-color:var(--ink)}
+.bug-opts button.right{background:var(--good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+.bug-opts button.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+
+.node-g{cursor:pointer}
+.node-g:focus{outline:none}
+.node-g:focus-visible circle{stroke:var(--ink);stroke-width:3}
+.fitem .eq{font-family:var(--mono);font-size:13.5px;word-break:break-word}
+</style>
+</head>
+<body data-chapter="hsc/ict/web-design-and-html" data-chapter-title="ওয়েব ডিজাইন পরিচিতি ও HTML" data-chapter-sub="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৪">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/ict/">তথ্য ও যোগাযোগ প্রযুক্তি</a><span class="sep">/</span><b aria-current="page">৪. ওয়েব ডিজাইন পরিচিতি ও HTML</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৪</div>
+  <h1>ওয়েব ডিজাইন পরিচিতি ও HTML<span class="en">Web Design and HTML</span></h1>
+  <p class="lead">তুমি যেকোনো ওয়েবসাইট খুললেই ব্রাউজার আসলে কোণাবন্ধনী (<span class="mono">&lt; &gt;</span>) দিয়ে লেখা কিছু নির্দেশ পড়ে পর্দায় সাজিয়ে তোলে। নিচে একটি ছোট্ট ওয়েবপেজ আর তার HTML কোড পাশাপাশি রাখা আছে—যেকোনো অংশে ট্যাপ করো আর দেখো, কোন ট্যাগ কোন চেহারাটা বানিয়েছে!</p>
+
+  <div class="lab" id="hook">
+    <div class="lab-head"><b>কোড আর ওয়েবপেজ পাশাপাশি</b><span class="tag">যেকোনো অংশে বা কোডের লাইনে ট্যাপ করো</span></div>
+    <div class="hook-foot" style="padding-bottom:8px">
+      <div class="btns" id="hkPre">
+        <button class="b on" type="button" data-p="notice">কলেজ নোটিশ</button>
+        <button class="b" type="button" data-p="routine">পড়ার তালিকা</button>
+        <button class="b" type="button" data-p="card">ছবিসহ কার্ড</button>
+      </div>
+    </div>
+    <div class="hook-grid">
+      <div class="hook-pane hook-prev">
+        <div class="pane-cap"><span>ব্রাউজারে যেমন দেখায়</span><span style="color:var(--a)">ট্যাপ করো</span></div>
+        <div id="hkPrev" style="display:grid;gap:8px"></div>
+      </div>
+      <div class="hook-pane">
+        <div class="pane-cap"><span>পেছনের HTML কোড</span><span style="color:var(--b)">ট্যাপ করো</span></div>
+        <div id="hkCode" style="display:grid;gap:8px"></div>
+      </div>
+    </div>
+    <div class="hook-foot">
+      <dl class="readout" id="hkOut"></dl>
+    </div>
+    <div class="work">
+      <h6>নির্বাচিত ট্যাগটি কীভাবে কাজ করল</h6>
+      <ol id="hkWork"></ol>
+    </div>
+  </div>
+</header>
+
+<!-- Section 4.1 -->
+<section class="chap" id="web-basics" data-title="ওয়েব, ব্রাউজার ও URL" data-n="৪.১">
+<div class="sec-head"><span class="num">৪.১</span><h2>ওয়েব, ক্লায়েন্ট-সার্ভার, DNS ও URL<span class="en">Web, client–server, DNS and URL</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বোর্ড পরীক্ষার ফল দেখার দিন তুমি ফোনের ব্রাউজারে একটি ঠিকানা লিখে এন্টার চাপো, আর কয়েক সেকেন্ডেই তোমার মার্কশিট পর্দায় চলে আসে। এই পুরো ঘটনাটাই চলে <b>ওয়ার্ল্ড ওয়াইড ওয়েব (World Wide Web বা WWW)</b>-এর ওপর। ১৯৮৯ সালে সুইজারল্যান্ডের সার্ন (CERN) গবেষণাগারে বিজ্ঞানী <b>টিম বার্নার্স-লি (Tim Berners-Lee)</b> ওয়েবের ধারণা প্রস্তাব করেন এবং ১৯৯০ সালে প্রথম ওয়েব ব্রাউজার তৈরি করেন।</p>
+<ul>
+  <li><b>ওয়েবপেজ (Web page):</b> HTML দিয়ে লেখা একটি একক পাতা, যাতে লেখা, ছবি, অডিও, ভিডিও ও লিংক থাকতে পারে।</li>
+  <li><b>ওয়েবসাইট (Website):</b> একই ডোমেইনের অধীনে পরস্পর যুক্ত একাধিক ওয়েবপেজের সমষ্টি। প্রবেশের প্রথম পাতাকে বলে <b>হোমপেজ (Homepage)</b>।</li>
+  <li><b>হাইপারটেক্সট, হাইপারলিংক ও হাইপারমিডিয়া:</b> যে লেখায় ক্লিক করে অন্য পাতায় যাওয়া যায় তা <b>হাইপারটেক্সট (Hypertext)</b>, ক্লিকযোগ্য সেই সংযোগটিই <b>হাইপারলিংক (Hyperlink)</b>, আর লেখা-ছবি-অডিও-ভিডিও সব মিলে লিংকযুক্ত মাধ্যম হলো <b>হাইপারমিডিয়া (Hypermedia)</b>।</li>
+  <li><b>ওয়েব ব্রাউজার (Web browser):</b> যে সফটওয়্যার ওয়েবপেজের কোড পড়ে তোমার পর্দায় দেখায় (যেমন Firefox, Chrome, Safari, Edge, Brave)।</li>
+</ul>
+
+<h3>ক্লায়েন্ট, সার্ভার, রিকোয়েস্ট-রেসপন্স ও পোর্ট নম্বর</h3>
+<div class="def"><b>ক্লায়েন্ট ও সার্ভার (Client and Server):</b> যে যন্ত্র বা ব্রাউজার কোনো পাতা বা তথ্য চায় সে হলো <b>ক্লায়েন্ট</b>। আর যে শক্তিশালী কম্পিউটার পাতাটি সংরক্ষণ করে এবং চাইলে পাঠিয়ে দেয় সে হলো <b>সার্ভার</b>। ক্লায়েন্টের চাওয়াকে বলে <b>রিকোয়েস্ট (Request)</b> আর সার্ভারের উত্তরকে বলে <b>রেসপন্স (Response)</b>।</div>
+<p>কাজের ধরন অনুযায়ী সার্ভার নানা রকমের হয়—<b>ওয়েব সার্ভার</b> (HTML/CSS/ছবি পাঠায়), <b>অ্যাপ্লিকেশন সার্ভার</b> (ডাইনামিক প্রোগ্রাম চালায়), <b>DNS সার্ভার</b> (নাম থেকে IP বের করে), <b>ফাইল সার্ভার</b> ও <b>প্রক্সি সার্ভার</b>।</p>
+<p>একই সার্ভারে একাধিক সেবা একসাথে চলতে পারে। ঠিক কোন সেবায় অনুরোধ যাবে তা চেনাতে <b>পোর্ট নম্বর (Port number)</b> ব্যবহার হয়:</p>
+<ul>
+  <li><b>HTTP (HyperText Transfer Protocol):</b> সাধারণ ওয়েব যোগাযোগ, ডিফল্ট পোর্ট <b>80</b>।</li>
+  <li><b>HTTPS (HTTP Secure):</b> এনক্রিপশনসহ নিরাপদ যোগাযোগ, ডিফল্ট পোর্ট <b>443</b>। (HTTPS তালা চিহ্ন কীভাবে কাজ করে তা জানতে <a href="/explore/tech/how-encryption-works/">এনক্রিপশন কীভাবে কাজ করে</a> পাতাটি দেখতে পারো।)</li>
+</ul>
+
+<h3>IP অ্যাড্রেস, ডোমেইন নেম ও DNS</h3>
+<p>ইন্টারনেটে যুক্ত প্রতিটি কম্পিউটার বা সার্ভারের একটি অনন্য সংখ্যাসূচক ঠিকানা থাকে, যাকে বলে <b>IP অ্যাড্রেস (Internet Protocol Address)</b>—যেমন <span class="mono">192.0.2.45</span>। বিশ্বব্যাপী এই ঠিকানা ও নাম বরাদ্দের সমন্বয় করে <b>IANA (Internet Assigned Numbers Authority)</b>, আর তোমার বাসা বা ফোনে ইন্টারনেট সংযোগ দেয় <b>ISP (Internet Service Provider)</b>।</p>
+<p>সংখ্যার IP অ্যাড্রেস মানুষের মনে রাখা কঠিন। তাই তার বদলে সহজ নাম দেওয়া হয়, যাকে বলে <b>ডোমেইন নেম (Domain Name)</b>—যেমন <span class="mono">example.com</span>। তোমার ফোনের কনট্যাক্ট লিস্টে বন্ধুর নাম চাপলে যেমন তার নম্বর ডায়াল হয়, ঠিক তেমনি <b>DNS (Domain Name System)</b> ডোমেইন নেমকে সংশ্লিষ্ট IP অ্যাড্রেসে রূপান্তর করে দেয়।</p>
+
+<h3>স্ট্যাটিক বনাম ডাইনামিক ওয়েবসাইট</h3>
+<p>ক্লায়েন্টের ব্রাউজারে চলে <b>HTML, CSS ও JavaScript</b> (ক্লায়েন্ট-সাইড), আর সার্ভারের ভেতরে ডেটাবেজ থেকে তথ্য এনে পাতা বানায় <b>Python, PHP, Java বা Ruby</b>-র মতো সার্ভার-সাইড ভাষা। এর ওপর ভিত্তি করে ওয়েবসাইট দুই রকম:</p>
+<div class="tw"><table class="t">
+<tr><th>বৈশিষ্ট্য</th><th>স্ট্যাটিক ওয়েবসাইট (Static)</th><th>ডাইনামিক ওয়েবসাইট (Dynamic)</th></tr>
+<tr><td><b>তথ্যের ধরন</b></td><td>সবার জন্য একই স্থির পাতা; কোড না বদলালে পাতা বদলায় না।</td><td>ব্যবহারকারী বা ডেটাবেজ অনুযায়ী তাৎক্ষণিকভাবে পাতা বদলায়।</td></tr>
+<tr><td><b>প্রযুক্তি</b></td><td>শুধু HTML ও CSS (কখনো সাধারণ JS)।</td><td>HTML, CSS, JS + সার্ভার-সাইড প্রোগ্রামিং ও ডেটাবেজ।</td></tr>
+<tr><td><b>লোডিং গতি ও খরচ</b></td><td>খুব দ্রুত লোড হয়, তৈরি ও হোস্টিং খরচ কম।</td><td>তুলনামূলক সময় ও সার্ভার ক্ষমতা বেশি লাগে।</td></tr>
+<tr><td><b>উদাহরণ</b></td><td>কলেজের স্থির পরিচিতি বা সাধারণ নোটিশ পাতা।</td><td>বোর্ড ফলাফল পোর্টাল, রেলওয়ে ই-টিকিট, ই-কমার্স।</td></tr>
+</table></div>
+
+<h3>URL-এর অংশ ও ইন্টারঅ্যাকটিভ বিশ্লেষক</h3>
+<p>ওয়েবের কোনো নির্দিষ্ট পাতা বা ফাইলের পূর্ণ ঠিকানাকে বলে <b>URL (Uniform Resource Locator)</b>। নিচের ল্যাবে যেকোনো নমুনা ঠিকানা বেছে নিয়ে তার প্রতিটি অংশে ট্যাপ করো!</p>
+
+<div class="lab" id="urlLab">
+  <div class="lab-head"><b>URL বিশ্লেষক</b><span class="tag">প্রোটোকল, ডোমেইন, পোর্ট, পাথ ও ফাইলে ট্যাপ করো</span></div>
+  <div class="lab-body">
+    <div class="stage stage-pad">
+      <div class="url-bar" id="urlBar" role="group" aria-label="URL-এর ক্লিকযোগ্য অংশগুলো"></div>
+      <svg id="urlSvg" viewBox="0 0 420 180" role="img" aria-label="ক্লায়েন্ট ব্রাউজার থেকে DNS ও ওয়েব সার্ভারে রিকোয়েস্ট-রেসপন্স প্রবাহচিত্র"></svg>
+    </div>
+    <div class="controls">
+      <div class="ctl-row">
+        <span class="lbl-s">নমুনা ঠিকানা বেছে নাও (example.com):</span>
+        <div class="btns" id="urlPre"></div>
+      </div>
+      <div class="ctl-row">
+        <label for="urlIn">নিজে URL লিখে পরীক্ষা করো (http:// বা https:// দিয়ে শুরু)</label>
+        <input type="text" id="urlIn" class="txt-in mono-in" value="https://result.example.com/hsc/2026/marksheet.html" autocomplete="off" spellcheck="false" maxlength="120" aria-describedby="urlMsg">
+      </div>
+      <p class="verdict" id="urlMsg" aria-live="polite" hidden></p>
+      <dl class="readout" id="urlOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>নির্বাচিত অংশের কাজ</h6>
+    <ol id="urlWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১:</b> <span class="mono">https://result.example.com/hsc/2026/marksheet.html</span> ঠিকানাটির প্রোটোকল, ডিফল্ট পোর্ট, ডোমেইন, পাথ ও ফাইলের নাম আলাদা করে দেখাও।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>URL: <span class="mono">https://result.example.com/hsc/2026/marksheet.html</span></div></div>
+<div class="row idea"><b>ধারণা</b><div>URL-এর গঠন: প্রোটোকল + <span class="mono">://</span> + ডোমেইন (+ ঐচ্ছিক পোর্ট) + ফোল্ডার পাথ + ফাইলের নাম।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b>প্রোটোকল:</b> <span class="mono">https</span> (এনক্রিপ্ট করা নিরাপদ ওয়েব প্রোটোকল)।</li>
+  <li><b>ডিফল্ট পোর্ট:</b> URL-এ আলাদা পোর্ট লেখা নেই, তাই HTTPS-এর ডিফল্ট পোর্ট <b>443</b> ব্যবহৃত হবে (HTTP হলে হতো 80)।</li>
+  <li><b>ডোমেইন নেম:</b> <span class="mono">result.example.com</span> (যেখানে <span class="mono">.com</span> হলো টপ-লেভেল ডোমেইন বা TLD)।</li>
+  <li><b>পাথ (ফোল্ডার):</b> <span class="mono">/hsc/2026/</span>।</li>
+  <li><b>ফাইলের নাম:</b> <span class="mono">marksheet.html</span> (এক্সটেনশন <span class="mono">.html</span>)।</li>
+</ol></div>
+<span class="ans">প্রোটোকল: https (পোর্ট 443), ডোমেইন: result.example.com, পাথ: /hsc/2026/, ফাইল: marksheet.html</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ২:</b> একটি নতুন কলেজের (ক) সাধারণ পরিচিতি ও ইতিহাস পাতা এবং (খ) অনলাইন ভর্তি ও রোল নম্বর অনুযায়ী ফলাফল পাতা—এই দুটির মধ্যে কোনটির জন্য স্ট্যাটিক ও কোনটির জন্য ডাইনামিক ওয়েবসাইট উপযুক্ত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>তথ্য সবার জন্য এক ও কম পরিবর্তনশীল হলে স্ট্যাটিক; ব্যবহারকারীর ইনপুট ও ডেটাবেজ অনুযায়ী ফলাফল বদলালে ডাইনামিক।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>কলেজের পরিচিতি ও ইতিহাস সব দর্শকের জন্য এক এবং বছরে খুব কম বদলায়—তাই <b>স্ট্যাটিক ওয়েবসাইট</b> দ্রুত, নিরাপদ ও সাশ্রয়ী।</li>
+  <li>ভর্তি আবেদন গ্রহণ ও রোল নম্বর দিয়ে আলাদা মার্কশিট দেখাতে সার্ভার-সাইড প্রোগ্রাম ও ডেটাবেজ কুয়েরি দরকার—তাই <b>ডাইনামিক ওয়েবসাইট</b> প্রয়োজন।</li>
+</ol></div>
+<span class="ans">(ক) স্ট্যাটিক ওয়েবসাইট, (খ) ডাইনামিক ওয়েবসাইট</span></div></details>
+</section>
+
+<!-- Section 4.2 -->
+<section class="chap" id="html-syntax" data-title="HTML গঠন ও টেক্সট ফরম্যাটিং" data-n="৪.২">
+<div class="sec-head"><span class="num">৪.২</span><h2>HTML-এর মৌলিক গঠন ও টেক্সট ফরম্যাটিং<span class="en">HTML structure, void tags and text formatting</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p><b>HTML (HyperText Markup Language)</b> হলো ওয়েবপেজের কাঠামো লেখার <b>মার্কআপ ভাষা</b>। এটি প্রোগ্রামিং ভাষা নয়—এতে কোনো গাণিতিক শর্ত বা লুপ চালানো হয় না, বরং কোন অংশ শিরোনাম, কোন অংশ অনুচ্ছেদ আর কোন অংশ ছবি তা চিহ্নিত করা হয়। Notepad, VS Code বা যেকোনো টেক্সট এডিটরে কোড লিখে <span class="mono">.html</span> এক্সটেনশনে সেভ করে ব্রাউজারে খুললেই পাতা দেখা যায়।</p>
+
+<div class="def"><b>ট্যাগ, এলিমেন্ট ও অ্যাট্রিবিউট:</b>
+  <ul>
+    <li><b>ট্যাগ (Tag):</b> কোণাবন্ধনীর ভেতর লেখা নির্দেশ, যেমন ওপেনিং ট্যাগ <span class="mono">&lt;p&gt;</span> এবং ক্লোজিং ট্যাগ <span class="mono">&lt;/p&gt;</span>।</li>
+    <li><b>এলিমেন্ট (Element):</b> ওপেনিং ট্যাগ + ভেতরের বিষয়বস্তু + ক্লোজিং ট্যাগ মিলে একটি সম্পূর্ণ এলিমেন্ট, যেমন <span class="mono">&lt;p&gt;হ্যালো&lt;/p&gt;</span>।</li>
+    <li><b>অ্যাট্রিবিউট (Attribute):</b> ওপেনিং ট্যাগের ভেতরে লেখা বাড়তি বৈশিষ্ট্য (<span class="mono">নাম=&quot;মান&quot;</span> জোড়ায়), যেমন <span class="mono">lang=&quot;bn&quot;</span>।</li>
+  </ul>
+</div>
+
+<p><b>কনটেইনার ট্যাগ বনাম ফাঁকা বা এম্পটি ট্যাগ (Container vs Empty/Void Tag):</b> যে ট্যাগের শুরু ও শেষ দুটোই থাকে এবং ভেতরে বিষয়বস্তু ধরে রাখে, তা <b>কনটেইনার ট্যাগ</b> (যেমন <span class="mono">&lt;p&gt;...&lt;/p&gt;</span>, <span class="mono">&lt;h1&gt;...&lt;/h1&gt;</span>)। আর যে ট্যাগের কোনো বিষয়বস্তু ও ক্লোজিং ট্যাগ নেই, তা <b>ফাঁকা বা এম্পটি ট্যাগ (empty/void tag)</b>—যেমন <span class="mono">&lt;br&gt;</span>, <span class="mono">&lt;hr&gt;</span>, <span class="mono">&lt;img&gt;</span>, <span class="mono">&lt;meta&gt;</span>।</p>
+
+<h3>একটি সম্পূর্ণ বাংলা HTML5 ডকুমেন্টের কাঠামো</h3>
+<p>সব কম্পিউটার ও ফোনে বাংলা লেখা যেন ভেঙে না যায়, সে জন্য <span class="mono">&lt;head&gt;</span>-এর ভেতরে <span class="mono">&lt;meta charset=&quot;utf-8&quot;&gt;</span> (ইউনিকোড অক্ষরসমষ্টি) এবং <span class="mono">&lt;html&gt;</span> ট্যাগে <span class="mono">lang=&quot;bn&quot;</span> (বাংলাদেশি বাংলার জন্য অঞ্চল কোডসহ <span class="mono">lang=&quot;bn-BD&quot;</span>) লেখা হয়। আর কোডে নিজের নোট রাখতে <b>কমেন্ট (comment)</b> লেখা হয় <span class="mono">&lt;!-- ... --&gt;</span> দিয়ে, যা ব্রাউজারে দেখা যায় না।</p>
+
+<pre class="code">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;bn&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;আমার প্রথম বাংলা পাতা&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- এটি একটি HTML কমেন্ট, ব্রাউজারে দেখাবে না --&gt;
+  &lt;h1&gt;স্বাগতম&lt;/h1&gt;
+  &lt;p&gt;এটি আমার প্রথম বাংলা ওয়েবপেজ।&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+<div class="note"><b>দুটো জরুরি নিয়ম:</b> (১) <b>নেস্টিং (Nesting):</b> একটি ট্যাগের ভেতরে আরেকটি ট্যাগ নিলে ভেতরের ট্যাগটি আগে বন্ধ করতে হয়—যেমন <span class="mono">&lt;p&gt;&lt;em&gt;সঠিক&lt;/em&gt;&lt;/p&gt;</span>; উল্টো করে <span class="mono">&lt;p&gt;&lt;em&gt;ভুল&lt;/p&gt;&lt;/em&gt;</span> লেখা যাবে না। (২) <b>ফাঁকা জায়গা (Whitespace):</b> কোডে একাধিক স্পেস বা এন্টার দিলেও ব্রাউজার সেগুলোকে একটি স্পেস হিসেবে ধরে; নতুন লাইনে নামতে <span class="mono">&lt;br&gt;</span> বা নতুন <span class="mono">&lt;p&gt;</span> দিতে হয়।</div>
+
+<h3>শিরোনাম ও টেক্সট ফরম্যাটিং ট্যাগ</h3>
+<p>পরীক্ষার খাতায় যেমন বড় শিরোনাম, মোটা লেখা, আন্ডারলাইন আর <span class="mono">H<sub>2</sub>O</span> বা <span class="mono">a<sup>2</sup></span> লেখো, HTML-এ তার প্রতিটি কাজের আলাদা ট্যাগ আছে:</p>
+<div class="tw"><table class="t">
+<tr><th>ট্যাগ</th><th>ধরন</th><th>কাজ ও উদাহরণ</th></tr>
+<tr><td><span class="mono">&lt;h1&gt;</span> থেকে <span class="mono">&lt;h6&gt;</span></td><td>কনটেইনার</td><td>৬ স্তরের শিরোনাম; <span class="mono">h1</span> সবচেয়ে বড়, <span class="mono">h6</span> সবচেয়ে ছোট।</td></tr>
+<tr><td><span class="mono">&lt;p&gt;</span></td><td>কনটেইনার</td><td>অনুচ্ছেদ (paragraph) তৈরি করে।</td></tr>
+<tr><td><span class="mono">&lt;br&gt;</span> / <span class="mono">&lt;hr&gt;</span></td><td>ফাঁকা (void)</td><td><span class="mono">&lt;br&gt;</span> নতুন লাইন ভাঙে; <span class="mono">&lt;hr&gt;</span> আনুভূমিক বিভাজক রেখা টানে।</td></tr>
+<tr><td><span class="mono">&lt;b&gt;</span> ও <span class="mono">&lt;strong&gt;</span></td><td>কনটেইনার</td><td>দুটিই মোটা (bold) দেখায়; <span class="mono">strong</span> অর্থগতভাবে গুরুত্ব (importance) বোঝায়।</td></tr>
+<tr><td><span class="mono">&lt;i&gt;</span> ও <span class="mono">&lt;em&gt;</span></td><td>কনটেইনার</td><td>দুটিই বাঁকা (italic) দেখায়; <span class="mono">em</span> উচ্চারণে জোর (emphasis) বোঝায়।</td></tr>
+<tr><td><span class="mono">&lt;u&gt;</span></td><td>কনটেইনার</td><td>লেখার নিচে দাগ (underline) টানে।</td></tr>
+<tr><td><span class="mono">&lt;sup&gt;</span> ও <span class="mono">&lt;sub&gt;</span></td><td>কনটেইনার</td><td><span class="mono">sup</span> ওপরে ঘাত (<span class="mono">x<sup>2</sup></span>), <span class="mono">sub</span> নিচে সংকেত (<span class="mono">H<sub>2</sub>O</span>) লেখে।</td></tr>
+</table></div>
+
+<div class="lab" id="tagLab">
+  <div class="lab-head"><b>ট্যাগ নির্মাতা ও নিরাপদ প্রিভিউ</b><span class="tag">মেনু থেকে ট্যাগ ও অ্যাট্রিবিউট বেছে নাও</span></div>
+  <div class="lab-body">
+    <div class="stage stage-pad">
+      <div class="pane-cap"><span>তৈরি হওয়া HTML কোড</span><span id="tgKind" style="color:var(--a)"></span></div>
+      <pre class="code" id="tgCode"></pre>
+      <div class="pane-cap"><span>লাইভ প্রিভিউ (স্যান্ডবক্স করা iframe)</span><span style="color:var(--muted)">নিরাপদ</span></div>
+      <iframe id="tgFrame" class="pv-frame" sandbox="" title="তৈরি হওয়া HTML ট্যাগের লাইভ প্রিভিউ"></iframe>
+    </div>
+    <div class="controls">
+      <div class="ctl-row">
+        <label for="tgTag">ট্যাগ বেছে নাও</label>
+        <select id="tgTag" class="sel"></select>
+      </div>
+      <div class="ctl-row" id="tgTxtRow">
+        <label for="tgTxt">লেখা / alt বিবরণ</label>
+        <select id="tgTxt" class="sel"></select>
+      </div>
+      <div class="ctl-row" id="tgStyleBox">
+        <label for="tgCol">লেখার রং (color)</label>
+        <select id="tgCol" class="sel"></select>
+        <label for="tgBg" style="margin-top:6px">পেছনের রং (background-color)</label>
+        <select id="tgBg" class="sel"></select>
+        <label for="tgAlign" style="margin-top:6px">বিন্যাস (text-align)</label>
+        <select id="tgAlign" class="sel"></select>
+      </div>
+      <div class="ctl-row" id="tgLinkBox" hidden>
+        <label for="tgHref">লিংকের ঠিকানা (href)</label>
+        <select id="tgHref" class="sel"></select>
+        <span class="lbl-s" style="margin-top:6px">কোথায় খুলবে (target):</span>
+        <div class="btns" id="tgTarget">
+          <button class="b on" type="button" data-t="_self">একই ট্যাব (_self)</button>
+          <button class="b" type="button" data-t="_blank">নতুন ট্যাব (_blank)</button>
+        </div>
+      </div>
+      <div class="ctl-row" id="tgImgBox" hidden>
+        <div class="ctl"><label for="tgW">প্রস্থ width (px) <output id="tgWo"></output></label><input type="range" id="tgW" min="60" max="320" step="20" value="180"></div>
+        <div class="ctl"><label for="tgH">উচ্চতা height (px) <output id="tgHo"></output></label><input type="range" id="tgH" min="40" max="180" step="10" value="90"></div>
+        <div class="btns" id="tgImgState">
+          <button class="b on" type="button" data-b="0">সচল ছবি</button>
+          <button class="b" type="button" data-b="1">ভাঙা ছবি (alt দেখো)</button>
+        </div>
+      </div>
+      <dl class="readout" id="tgOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>এই ট্যাগটির বিশ্লেষণ</h6>
+    <ol id="tgWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৩:</b> ব্রাউজারে <span class="mono">(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup></span> এবং <span class="mono">H<sub>2</sub>SO<sub>4</sub></span> দেখানোর জন্য HTML কোড লেখো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ওপরে ঘাত তুলতে <span class="mono">&lt;sup&gt;...&lt;/sup&gt;</span> আর নিচে সংখ্যা নামাতে <span class="mono">&lt;sub&gt;...&lt;/sub&gt;</span> ব্যবহার করতে হয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>বীজগণিতের সূত্র: <span class="mono">&lt;p&gt;(a + b)&lt;sup&gt;2&lt;/sup&gt; = a&lt;sup&gt;2&lt;/sup&gt; + 2ab + b&lt;sup&gt;2&lt;/sup&gt;&lt;/p&gt;</span></li>
+  <li>রাসায়নিক সংকেত: <span class="mono">&lt;p&gt;H&lt;sub&gt;2&lt;/sub&gt;SO&lt;sub&gt;4&lt;/sub&gt;&lt;/p&gt;</span></li>
+</ol></div>
+<span class="ans">প্রতিটি ঘাতে &lt;sup&gt; এবং নিচের সংখ্যায় &lt;sub&gt; বসালেই সঠিক ফলাফল আসবে</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৪:</b> একটি বাংলা ওয়েবপেজের সম্পূর্ণ ন্যূনতম HTML5 কোড লেখো, যাতে টাইটেল “আমাদের কলেজ”, একটি প্রধান শিরোনাম, একটি কমেন্ট ও দুই লাইনের ঠিকানা (<span class="mono">&lt;br&gt;</span> দিয়ে) থাকবে।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>বাংলা ঠিকমতো দেখাতে <span class="mono">lang=&quot;bn&quot;</span> ও <span class="mono">&lt;meta charset=&quot;utf-8&quot;&gt;</span> দিতে হবে; <span class="mono">&lt;br&gt;</span> ফাঁকা ট্যাগ তাই ক্লোজিং নেই।</div></div>
+<div class="row"><b>ধাপ</b><div><pre class="code">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;bn&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;আমাদের কলেজ&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- কলেজের মূল পরিচিতি --&gt;
+  &lt;h1&gt;সবুজবাগ মডেল কলেজ&lt;/h1&gt;
+  &lt;p&gt;কলেজ রোড, রাজশাহী&lt;br&gt;স্থাপিত: ১৯৮৫&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div></div>
+<span class="ans">DOCTYPE, lang=&quot;bn&quot;, meta charset=&quot;utf-8&quot;, কমেন্ট ও &lt;br&gt; সহ বৈধ HTML5 ডকুমেন্ট</span></div></details>
+</section>
+
+<!-- Section 4.3 -->
+<section class="chap" id="lists-links-img" data-title="লিস্ট, হাইপারলিংক ও ছবি" data-n="৪.৩">
+<div class="sec-head"><span class="num">৪.৩</span><h2>লিস্ট, হাইপারলিংক ও ছবি যুক্ত করা<span class="en">Lists, hyperlinks and images</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বাজারের ফর্দে কোন জিনিস আগে লিখলে তাতে কিছু যায়-আসে না—সেটি <b>অক্রমবদ্ধ তালিকা (Unordered List, <span class="mono">&lt;ul&gt;</span>)</b>। কিন্তু পরীক্ষার মেধাতালিকায় প্রথম, দ্বিতীয়, তৃতীয় ক্রমটা খুব জরুরি—সেটি <b>ক্রমবদ্ধ তালিকা (Ordered List, <span class="mono">&lt;ol&gt;</span>)</b>। দুটিরই প্রতিটি আইটেম থাকে <span class="mono">&lt;li&gt;...&lt;/li&gt;</span> ট্যাগের ভেতরে।</p>
+<ul>
+  <li><b><span class="mono">&lt;ul&gt;</span>-এর ধরন:</b> <span class="mono">type</span> অ্যাট্রিবিউটে <span class="mono">disc</span> (ভরাট বৃত্ত, ডিফল্ট), <span class="mono">circle</span> (ফাঁকা বৃত্ত) বা <span class="mono">square</span> (বর্গ) দেওয়া যায় (আধুনিক CSS-এ <span class="mono">list-style-type</span> ব্যবহৃত হয়)।</li>
+  <li><b><span class="mono">&lt;ol&gt;</span>-এর <span class="mono">type</span> ও <span class="mono">start</span>:</b> <span class="mono">type</span> হতে পারে <span class="mono">&quot;1&quot;</span> (সংখ্যা, ডিফল্ট), <span class="mono">&quot;A&quot;</span> (বড় অক্ষর), <span class="mono">&quot;a&quot;</span> (ছোট অক্ষর), <span class="mono">&quot;I&quot;</span> (বড় রোমান) বা <span class="mono">&quot;i&quot;</span> (ছোট রোমান)। আর <span class="mono">start</span> সব সময় সংখ্যায় দিতে হয়—যেমন <span class="mono">&lt;ol type=&quot;A&quot; start=&quot;4&quot;&gt;</span> শুরু হবে <b>D</b> থেকে!</li>
+  <li><b>নেস্টেড লিস্ট (Nested List):</b> একটি তালিকার কোনো আইটেমের ভেতরে আরেকটি তালিকা বসালে তা নেস্টেড লিস্ট। <b>বৈধ HTML5 নিয়ম:</b> ভেতরের <span class="mono">&lt;ul&gt;</span> বা <span class="mono">&lt;ol&gt;</span> সব সময় প্যারেন্ট <span class="mono">&lt;li&gt;...&lt;/li&gt;</span>-এর ভেতরেই রাখতে হয়।</li>
+</ul>
+
+<h3>হাইপারলিংক (<span class="mono">&lt;a&gt;</span>) ও ছবি (<span class="mono">&lt;img&gt;</span>)</h3>
+<p>এক পাতা থেকে আরেক পাতায় যাওয়ার সেতু হলো <b>অ্যাঙ্কর ট্যাগ (<span class="mono">&lt;a&gt;</span>)</b>। এর মূল অ্যাট্রিবিউট <span class="mono">href</span> (Hypertext Reference)-এ গন্তব্য ঠিকানা দিতে হয়—অন্য সাইটে গেলে পূর্ণ URL (<span class="mono">https://example.com</span>), আর একই সাইটের অন্য ফাইল হলে আপেক্ষিক পথ (<span class="mono">about.html</span>)। সাথে <span class="mono">target=&quot;_blank&quot;</span> দিলে লিংকটি নতুন ট্যাবে খোলে।</p>
+<p>পাতায় ছবি বসাতে ফাঁকা ট্যাগ <span class="mono">&lt;img&gt;</span> ব্যবহৃত হয়। এর চারটি গুরুত্বপূর্ণ অ্যাট্রিবিউট:</p>
+<ul>
+  <li><span class="mono">src</span>: ছবির ফাইলের পথ বা ঠিকানা (যেমন <span class="mono">images/campus.png</span>)।</li>
+  <li><span class="mono">alt</span>: ছবি কোনো কারণে লোড না হলে (বা দৃষ্টিপ্রতিবন্ধী পাঠকের স্ক্রিন রিডারে) এই বিকল্প লেখাটি দেখায়।</li>
+  <li><span class="mono">width</span> ও <span class="mono">height</span>: ছবির প্রস্থ ও উচ্চতা পিক্সেলে (বৈধ HTML5-এ এখানে শুধু পূর্ণ সংখ্যা লেখা হয়, যেমন <span class="mono">width=&quot;300&quot; height=&quot;200&quot;</span>; একক <span class="mono">px</span> লেখা হয় CSS-এ)।</li>
+</ul>
+<p><b>ছবিকে হাইপারলিংক বানানো:</b> <span class="mono">&lt;a&gt;...&lt;/a&gt;</span> ট্যাগের ভেতরে লেখার বদলে একটি <span class="mono">&lt;img&gt;</span> ট্যাগ বসিয়ে দিলেই ছবিটি ক্লিকযোগ্য লিংক হয়ে যায়!</p>
+
+<pre class="code">&lt;a href=&quot;https://example.com/campus&quot; target=&quot;_blank&quot;&gt;
+  &lt;img src=&quot;campus.png&quot; alt=&quot;কলেজ ক্যাম্পাস&quot; width=&quot;240&quot; height=&quot;120&quot;&gt;
+&lt;/a&gt;</pre>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৫:</b> একটি নেস্টেড লিস্টের HTML কোড লেখো যেখানে মূল তালিকাটি <span class="mono">C</span> থেকে শুরু হওয়া অর্ডার্ড লিস্ট (বিজ্ঞান বিভাগ, মানবিক বিভাগ) এবং বিজ্ঞান বিভাগের ভেতরে বুলেট তালিকায় জীববিজ্ঞান ও উচ্চতর গণিত থাকবে।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div><span class="mono">C</span> হলো ৩য় বর্ণ, তাই <span class="mono">&lt;ol type=&quot;A&quot; start=&quot;3&quot;&gt;</span>। ভেতরের <span class="mono">&lt;ul&gt;</span> রাখতে হবে প্রথম <span class="mono">&lt;li&gt;...&lt;/li&gt;</span>-এর ভেতরে।</div></div>
+<div class="row"><b>ধাপ</b><div><pre class="code">&lt;ol type=&quot;A&quot; start=&quot;3&quot;&gt;
+  &lt;li&gt;বিজ্ঞান বিভাগ
+    &lt;ul&gt;
+      &lt;li&gt;জীববিজ্ঞান&lt;/li&gt;
+      &lt;li&gt;উচ্চতর গণিত&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;মানবিক বিভাগ&lt;/li&gt;
+&lt;/ol&gt;</pre></div></div>
+<span class="ans">C. বিজ্ঞান বিভাগ (ভেতরে • জীববিজ্ঞান, • উচ্চতর গণিত) এবং D. মানবিক বিভাগ</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৬:</b> <span class="mono">library-logo.png</span> ছবিটিকে (প্রস্থ 160, উচ্চতা 80) এমনভাবে যুক্ত করো যাতে ক্লিক করলে নতুন ট্যাবে <span class="mono">https://example.com/library</span> খোলে এবং ছবি না এলে “ই-লাইব্রেরি” লেখা দেখায়।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>গন্তব্য: <span class="mono">https://example.com/library</span>, নতুন ট্যাব (<span class="mono">_blank</span>), ছবি: <span class="mono">library-logo.png</span>, মাপ: 160×80, alt: ই-লাইব্রেরি।</div></div>
+<div class="row"><b>ধাপ</b><div><pre class="code">&lt;a href=&quot;https://example.com/library&quot; target=&quot;_blank&quot;&gt;
+  &lt;img src=&quot;library-logo.png&quot; alt=&quot;ই-লাইব্রেরি&quot; width=&quot;160&quot; height=&quot;80&quot;&gt;
+&lt;/a&gt;</pre></div></div>
+<span class="ans">&lt;a&gt;-এর ভেতরে ফাঁকা &lt;img&gt; ট্যাগ (width/height সংখ্যায় এবং alt সহ)</span></div></details>
+</section>
+
+<!-- Section 4.4 -->
+<section class="chap" id="tables" data-title="HTML টেবিল ও স্প্যান" data-n="৪.৪">
+<div class="sec-head"><span class="num">৪.৪</span><h2>HTML টেবিল, বর্ডার ও Rowspan–Colspan<span class="en">HTML tables, borders and cell spanning</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ক্লাস রুটিন বা পরীক্ষার ফলাফল সাজাতে সারি (row) ও কলাম (column)-এর ছক হলো <b>টেবিল বা সারণি (<span class="mono">&lt;table&gt;</span>)</b>। প্রতিটি ঘরকে বলে <b>সেল (cell)</b>। একটি গোছানো টেবিলে এই অংশগুলো থাকে:</p>
+<ul>
+  <li><span class="mono">&lt;caption&gt;</span>: টেবিলের শিরোনাম বা ক্যাপশন (সাধারণত <span class="mono">&lt;table&gt;</span>-এর ঠিক পরেই বসে)।</li>
+  <li><span class="mono">&lt;thead&gt;</span>, <span class="mono">&lt;tbody&gt;</span>, <span class="mono">&lt;tfoot&gt;</span>: টেবিলের হেডার, মূল অংশ ও ফুটার আলাদা করে (হেডার ও ফুটার ঐচ্ছিক)।</li>
+  <li><span class="mono">&lt;tr&gt;</span>: একটি সারি (table row)। যতগুলো সারি, ততগুলো <span class="mono">&lt;tr&gt;</span>।</li>
+  <li><span class="mono">&lt;th&gt;</span> ও <span class="mono">&lt;td&gt;</span>: হেডিং সেলের জন্য <span class="mono">&lt;th&gt;</span> (স্বয়ংক্রিয়ভাবে মোটা ও মাঝে বসে) এবং সাধারণ তথ্যের ঘরের জন্য <span class="mono">&lt;td&gt;</span> (table data)। সেলের ভেতরে সাধারণ নিয়মে <span class="mono">&lt;a&gt;</span> লিংক বা <span class="mono">&lt;img&gt;</span> ছবিও বসানো যায়।</li>
+</ul>
+<p><b>বর্ডার ও ফাঁকা জায়গা:</b> <span class="mono">border=&quot;1&quot;</span> দিলে টেবিল ও সেলে বর্ডার দেখা যায়, তবে প্রতিটি ঘরের চারপাশে জোড়া দাগ থাকে। <span class="mono">cellspacing=&quot;0&quot;</span> দিলে দুই সেলের মাঝের ফাঁক শূন্য হয়ে ঘরগুলো লেগে যায়; আর <span class="mono">cellpadding=&quot;8&quot;</span> দিলে প্রতিটি সেলের বর্ডার থেকে ভেতরের লেখার দূরত্ব 8 পিক্সেল হয়।</p>
+
+<div class="def"><b>সেল জোড়া দেওয়ার নিয়ম (<span class="mono">colspan</span> ও <span class="mono">rowspan</span>):</b>
+  <ul>
+    <li><b><span class="mono">colspan=&quot;k&quot;</span>:</b> পাশাপাশি <i>k</i>টি কলাম মিলে একটি সেল হয়।</li>
+    <li><b><span class="mono">rowspan=&quot;m&quot;</span>:</b> ওপর-নিচ <i>m</i>টি সারি মিলে একটি সেল হয়।</li>
+    <li><b>কোন সেলগুলো কোড থেকে বাদ পড়ে?</b> একটি সেল <span class="mono">colspan = c</span> এবং <span class="mono">rowspan = r</span> জুড়ে বসলে সেটি নিজে ছাড়া আরও <b>(c × r − 1)</b>টি ঘরের জায়গা দখল করে। তাই HTML কোডে সেই <b>(c × r − 1)</b>টি <span class="mono">&lt;td&gt;</span>/<span class="mono">&lt;th&gt;</span> আর লেখা যাবে না!</li>
+  </ul>
+</div>
+
+<div class="lab" id="tblLab">
+  <div class="lab-head"><b>টেবিল ও স্প্যান ল্যাব</b><span class="tag">কোন সেলগুলো কোড থেকে বাদ পড়ে তা দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage stage-pad">
+      <svg id="tbSvg" viewBox="0 0 420 236" role="img" aria-label="HTML টেবিলের সারি, কলাম, colspan ও rowspan এবং বাদ পড়া সেলের চিত্র"></svg>
+      <div class="pane-cap"><span>তৈরি হওয়া বৈধ HTML কোড</span><span id="tbTdBadge" style="color:var(--a)"></span></div>
+      <pre class="code" id="tbCode" style="max-height:210px"></pre>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="tbR">সারি (rows): 1–5 <output id="tbRo"></output></label><input type="range" id="tbR" min="1" max="5" step="1" value="3"></div>
+      <div class="ctl"><label for="tbC">কলাম (cols): 1–5 <output id="tbCo"></output></label><input type="range" id="tbC" min="1" max="5" step="1" value="4"></div>
+      <div class="ctl"><label for="tbSR">স্প্যান শুরু সারি (row) <output id="tbSRo"></output></label><input type="range" id="tbSR" min="1" max="3" step="1" value="1"></div>
+      <div class="ctl"><label for="tbSC">স্প্যান শুরু কলাম (col) <output id="tbSCo"></output></label><input type="range" id="tbSC" min="1" max="4" step="1" value="2"></div>
+      <div class="ctl"><label for="tbCS">colspan (1–3) <output id="tbCSo"></output></label><input type="range" id="tbCS" min="1" max="3" step="1" value="2"></div>
+      <div class="ctl"><label for="tbRS">rowspan (1–3) <output id="tbRSo"></output></label><input type="range" id="tbRS" min="1" max="3" step="1" value="2"></div>
+      <div class="btns" id="tbOpt">
+        <button class="b on" type="button" id="tbBdr">border="1" চালু</button>
+        <button class="b" type="button" id="tbSp">cellspacing="0"</button>
+        <button class="b" type="button" id="tbOver">সীমা ছাড়ানো পরীক্ষা</button>
+      </div>
+      <p class="verdict" id="tbWarn" aria-live="polite" hidden></p>
+      <dl class="readout" id="tbOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>প্রতি সারিতে কয়টি &lt;td&gt; বসবে এবং কোনগুলো বাদ পড়ল</h6>
+    <ol id="tbWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৭:</b> একটি ৩-কলামের ফলাফল টেবিলের (<span class="mono">caption</span>, <span class="mono">thead</span>, <span class="mono">tbody</span>, <span class="mono">tfoot</span>, <span class="mono">border=&quot;1&quot;</span>, <span class="mono">cellspacing=&quot;0&quot;</span>, <span class="mono">cellpadding=&quot;6&quot;</span> সহ) HTML কোড লেখো, যাতে ২টি বিষয়ের নম্বর ও নিচে মোট নম্বর থাকবে।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div><span class="mono">thead</span>-এ শিরোনাম (<span class="mono">th</span>), <span class="mono">tbody</span>-এ তথ্য (<span class="mono">td</span>), আর <span class="mono">tfoot</span>-এ সারসংক্ষেপ থাকে। ফুটারের প্রথম দুই ঘর জোড়া দিতে <span class="mono">colspan=&quot;2&quot;</span> নেওয়া যায়।</div></div>
+<div class="row"><b>ধাপ</b><div><pre class="code">&lt;table border=&quot;1&quot; cellspacing=&quot;0&quot; cellpadding=&quot;6&quot;&gt;
+  &lt;caption&gt;অর্ধবার্ষিক নম্বরপত্র&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;ক্রমিক&lt;/th&gt;&lt;th&gt;বিষয়&lt;/th&gt;&lt;th&gt;নম্বর&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;01&lt;/td&gt;&lt;td&gt;আইসিটি&lt;/td&gt;&lt;td&gt;92&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;02&lt;/td&gt;&lt;td&gt;পদার্থবিজ্ঞান&lt;/td&gt;&lt;td&gt;88&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;&lt;td colspan=&quot;2&quot;&gt;মোট&lt;/td&gt;&lt;td&gt;180&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</pre></div></div>
+<span class="ans">ফুটারে colspan=&quot;2&quot; থাকায় মোট ২টি &lt;td&gt; লেগেছে (৩টি নয়)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৮:</b> একটি 4×4 টেবিলে ১ম সারির ১ম কলামে <span class="mono">rowspan=&quot;2&quot;</span> (“বিভাগ”) এবং ১ম সারির ২য় কলামে <span class="mono">colspan=&quot;3&quot;</span> (“ব্যয় (টাকা)”) বসানো হলো। ২য় সারিতে (সাব-হেডার: বই, খাতা, কলম) মোট কয়টি <span class="mono">&lt;th&gt;</span> লিখতে হবে এবং পুরো টেবিলে মোট কয়টি সেল ট্যাগ (<span class="mono">&lt;th&gt;</span>/<span class="mono">&lt;td&gt;</span>) লাগবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>মোট গ্রিড ঘর = 4 × 4 = 16। ১ম সারিতে R1C1-এর <span class="mono">rowspan=&quot;2&quot;</span> এবং R1C2-এর <span class="mono">colspan=&quot;3&quot;</span>।</div></div>
+<div class="row fm"><b>সূত্র</b><div>বাদ পড়া সেল = (colspan × rowspan − 1)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>R1C1 (<span class="mono">rowspan=&quot;2&quot;</span>) নিচের R2C1 ঘরটি দখল করে (বাদ পড়া ঘর: 1×2 − 1 = 1)। তাই ২য় সারিতে ১ম কলামের জন্য কোনো <span class="mono">&lt;th&gt;</span> বসবে না।</li>
+  <li>R1C2 (<span class="mono">colspan=&quot;3&quot;</span>) ডানের R1C3 ও R1C4 দখল করে (বাদ পড়া ঘর: 3×1 − 1 = 2)। তাই ১ম সারিতে মাত্র <b>২টি</b> <span class="mono">&lt;th&gt;</span> বসবে।</li>
+  <li>২য় সারিতে বাকি ৩টি কলামের (C2, C3, C4) জন্য <b>৩টি</b> <span class="mono">&lt;th&gt;</span> (বই, খাতা, কলম) বসবে।</li>
+  <li>৩য় ও ৪র্থ সারিতে কোনো স্প্যান নেই, তাই প্রতিটিতে ৪টি করে মোট ৮টি <span class="mono">&lt;td&gt;</span>।</li>
+  <li>পুরো টেবিলে মোট সেল ট্যাগ: 16 − (1 + 2) = 13 (2 + 3 + 4 + 4 = 13), অর্থাৎ <b>১৩টি</b>।</li>
+</ol></div>
+<span class="ans">২য় সারিতে ৩টি &lt;th&gt;; পুরো টেবিলে মোট ১৩টি সেল ট্যাগ</span></div></details>
+</section>
+
+<!-- Section 4.5 -->
+<section class="chap" id="div-css" data-title="div, span ও CSS" data-n="৪.৫">
+<div class="sec-head"><span class="num">৪.৫</span><h2>div, span এবং CSS দিয়ে সাজসজ্জা<span class="en">div, span and CSS styling</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি নোটিশ বোর্ডের পুরো কার্ডটাকে আলাদা বাক্স হিসেবে ঘিরতে চাইলে লাগে <b><span class="mono">&lt;div&gt;</span></b>, আর একটি বাক্যের ভেতরের শুধু “জরুরি” শব্দটাকে লাল করতে চাইলে লাগে <b><span class="mono">&lt;span&gt;</span></b>।</p>
+<div class="tw"><table class="t">
+<tr><th>তুলনা</th><th><span class="mono">&lt;div&gt;</span> (Division)</th><th><span class="mono">&lt;span&gt;</span></th></tr>
+<tr><td><b>ধরন</b></td><td>ব্লক-লেভেল ধারক (container)—নতুন লাইন থেকে শুরু হয়ে পুরো প্রস্থ দখল করে।</td><td>ইনলাইন এলিমেন্ট—একই লাইনের ভেতরে নির্দিষ্ট অংশটুকুই শুধু ঘিরে রাখে।</td></tr>
+<tr><td><b>ব্যবহার</b></td><td>একাধিক এলিমেন্ট একসাথে দলবদ্ধ করে লেআউট ও স্টাইল দিতে।</td><td>একটি অনুচ্ছেদ বা লাইনের নির্দিষ্ট কয়েকটি শব্দে আলাদা স্টাইল দিতে।</td></tr>
+</table></div>
+
+<h3>CSS (Cascading Style Sheets) লেখার তিনটি উপায়</h3>
+<p>HTML দিয়ে পাতার কঙ্কাল তৈরি হয়, আর সেই পাতাকে রং, ফন্ট, দূরত্ব ও বিন্যাসে সুন্দর করে তোলে <b>CSS (Cascading Style Sheets)</b>। CSS যুক্ত করার উপায় তিনটি:</p>
+<ol class="method">
+  <li><span><b>Inline CSS:</b> সরাসরি নির্দিষ্ট HTML ট্যাগের <span class="mono">style</span> অ্যাট্রিবিউটে লেখা হয়। যেমন: <span class="mono">&lt;p style=&quot;color: crimson; text-align: center;&quot;&gt;স্বাগতম&lt;/p&gt;</span>। একাধিক প্রোপার্টির মাঝে সেমিকোলন (<span class="mono">;</span>) দিতে হয়।</span></li>
+  <li><span><b>Internal CSS:</b> একই HTML ফাইলের <span class="mono">&lt;head&gt;</span> অংশে <span class="mono">&lt;style&gt;...&lt;/style&gt;</span> ট্যাগের ভেতরে লেখা হয়। এতে ওই পাতার সব একই ট্যাগে একসাথে স্টাইল বসে।</span></li>
+  <li><span><b>External CSS:</b> আলাদা <span class="mono">.css</span> ফাইলে (যেমন <span class="mono">style.css</span>) সব নিয়ম লিখে <span class="mono">&lt;head&gt;</span>-এ <span class="mono">&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</span> দিয়ে যুক্ত করা হয়। বড় ওয়েবসাইটের সব পাতায় একরকম ডিজাইন রাখতে এটিই সেরা উপায়।</span></li>
+</ol>
+
+<div class="def"><b>স্টাইল ওভাররাইডিং (Style Overriding):</b> একই এলিমেন্টের একই প্রোপার্টির (যেমন <span class="mono">color</span>) জন্য একাধিক জায়গায় স্টাইল থাকলে নির্দিষ্ট বা পরের স্টাইলটি আগের সাধারণ স্টাইলকে বাতিল করে বসে। সমান সিলেক্টর হলে <b>Inline CSS</b> সব সময় Internal ও External CSS-কে ওভাররাইড করে; আর External ও Internal-এর মধ্যে <span class="mono">&lt;head&gt;</span>-এ যেটি পরে লেখা থাকে সেটি কার্যকর হয়।</div>
+
+<h3>প্রয়োজনীয় CSS প্রোপার্টি</h3>
+<div class="tw"><table class="t">
+<tr><th>প্রোপার্টি</th><th>কাজ</th><th>উদাহরণ</th></tr>
+<tr><td><span class="mono">width</span> / <span class="mono">height</span></td><td>এলিমেন্টের প্রস্থ ও উচ্চতা নির্ধারণ করে।</td><td><span class="mono">width: 200px; height: 120px;</span></td></tr>
+<tr><td><span class="mono">font-family</span> / <span class="mono">font-size</span></td><td>ফন্টের ধরন ও আকার নির্ধারণ করে।</td><td><span class="mono">font-family: sans-serif; font-size: 18px;</span></td></tr>
+<tr><td><span class="mono">margin</span></td><td>বর্ডার থেকে <b>বাইরের</b> অন্যান্য এলিমেন্টের দূরত্ব।</td><td><span class="mono">margin: 10px;</span></td></tr>
+<tr><td><span class="mono">padding</span></td><td>বর্ডার থেকে <b>ভেতরের</b> লেখার দূরত্ব।</td><td><span class="mono">padding: 12px;</span></td></tr>
+<tr><td><span class="mono">border</span></td><td>সীমানার পুরুত্ব, ধরন ও রং (সাথে <span class="mono">border-radius</span> কোণ গোল করে)।</td><td><span class="mono">border: 2px solid gray;</span></td></tr>
+<tr><td><span class="mono">color</span> / <span class="mono">background-color</span></td><td>লেখার রং ও পেছনের পটভূমির রং।</td><td><span class="mono">color: darkred; background-color: lightyellow;</span></td></tr>
+<tr><td><span class="mono">text-align</span></td><td>ভেতরের লেখার আনুভূমিক বিন্যাস (<span class="mono">left</span>, <span class="mono">center</span>, <span class="mono">right</span>)।</td><td><span class="mono">text-align: center;</span></td></tr>
+</table></div>
+
+<div class="note"><b>RGB ও RGBA রঙের সঠিক হিসাব:</b> <span class="mono">rgba(0, 0, 0, 0.2)</span>-এ প্রথম তিনটি সংখ্যা হলো লাল, সবুজ ও নীলের মাত্রা (0 থেকে 255)। তাই <span class="mono">(0, 0, 0)</span> মানে <b>কালো</b> (সাদা নয়; সাদা হলো <span class="mono">255, 255, 255</span>)। চতুর্থ মান <span class="mono">0.2</span> হলো <b>alpha (অস্বচ্ছতা / opacity)</b>—এতে কালো রংটি ২০% গাঢ় (হালকা ছায়ার মতো) দেখায়, আর মান 1-এর দিকে বাড়লে আরও গাঢ় কালো হয়।</div>
+
+<h3>নিজে যাচাই করো: কোনটি কোন শ্রেণির?</h3>
+<div class="sort" id="webSort"></div>
+<p class="small" id="webSortScore"></p>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৯:</b> একটি HTML পাতায় External CSS-এ লেখা আছে <span class="mono">p &#123; color: blue; font-size: 16px; &#125;</span>, তারপরে Internal <span class="mono">&lt;style&gt;</span>-এ লেখা <span class="mono">p &#123; color: green; &#125;</span>, এবং একটি অনুচ্ছেদে লেখা <span class="mono">&lt;p style=&quot;color: red;&quot;&gt;নোটিশ&lt;/p&gt;</span>। অনুচ্ছেদটির চূড়ান্ত রং ও ফন্ট-সাইজ কী হবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>প্রতিটি CSS প্রোপার্টি আলাদাভাবে ক্যাসকেড হয়: Inline &gt; পরে লেখা স্টাইলশিট &gt; আগে লেখা স্টাইলশিট।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b><span class="mono">color</span>:</b> External দিয়েছে <span class="mono">blue</span>, Internal ওভাররাইড করে <span class="mono">green</span>, আর Inline সবার ওপরে ওভাররাইড করে <b><span class="mono">red</span></b>।</li>
+  <li><b><span class="mono">font-size</span>:</b> Internal বা Inline-এ <span class="mono">font-size</span> বদলানো হয়নি, তাই External-এর <b><span class="mono">16px</span></b> বহাল থাকবে।</li>
+</ol></div>
+<span class="ans">color: red (Inline-এর জয়) এবং font-size: 16px (External থেকে)</span></div></details>
+</section>
+
+<!-- Section 4.6 -->
+<section class="chap" id="debug-lab" data-title="ল্যাব: কোডের ভুল খোঁজো" data-n="৪.৬">
+<div class="sec-head"><span class="num">৪.৬</span><h2>HTML কোডের সাধারণ ভুল ও ডিবাগিং<span class="en">Finding and fixing HTML bugs</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>অনেক প্রোগ্রামিং ভাষায় এক বর্ণের ভুল হলেই প্রোগ্রাম থেমে যায়, কিন্তু ওয়েব ব্রাউজার ভাঙা HTML পেলেও নিজে অনুমান করে দেখানোর চেষ্টা করে। ফলে ভুলটা চোখে না পড়লেও পাতার সাজসজ্জা এলোমেলো হয়ে যায়! নিচের ৬টি ছোট কোডের প্রতিটিতে ঠিক <b>একটি করে ভুল</b> আছে—চিনে বের করো।</p>
+
+<div class="lab" id="bugLab">
+  <div class="lab-head"><b>ভুল খোঁজো ল্যাব (৬টি চ্যালেঞ্জ)</b><span class="tag">কোডটি পড়ে সঠিক ভুলটি বেছে নাও</span></div>
+  <div class="lab-body">
+    <div class="stage stage-pad">
+      <div class="btns" id="bgTabs"></div>
+      <div class="pane-cap"><span id="bgTitle"></span><span style="color:var(--b)">১টি ভুল আছে</span></div>
+      <div class="bug-lines" id="bgCode" aria-label="ভুলযুক্ত HTML কোড"></div>
+      <div id="bgFixWrap" hidden>
+        <div class="pane-cap" style="margin-top:4px"><span style="color:var(--good)">সঠিক সংশোধিত কোড</span></div>
+        <div class="bug-lines" id="bgFix"></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="bug-opts" id="bgOpts"></div>
+      <p class="verdict" id="bgVerdict" aria-live="polite" hidden></p>
+      <div class="btns">
+        <button class="b" type="button" id="bgNext">পরের সমস্যা →</button>
+        <button class="b" type="button" id="bgReset">সব রিসেট</button>
+      </div>
+      <dl class="readout" id="bgOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ভুলটির কারণ ও সংশোধনের নিয়ম</h6>
+    <ol id="bgWork"></ol>
+  </div>
+</div>
+</section>
+
+<!-- Section 4.7 -->
+<section class="chap" id="design-publish" data-title="ডিজাইন, হোস্টিং ও সার্চ ইঞ্জিন" data-n="৪.৭">
+<div class="sec-head"><span class="num">৪.৭</span><h2>ওয়েব ডিজাইন ধাপ, ডোমেইন, হোস্টিং ও সার্চ ইঞ্জিন<span class="en">Wireframe, front-end/back-end, domain, hosting and search engines</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বাড়ি বানানোর আগে যেমন কাগজে নকশা (ব্লুপ্রিন্ট) আঁকতে হয়, জমি কিনতে হয় আর ঠিকানা ঠিক করতে হয়—একটি ভালো ওয়েবসাইট বানিয়ে ইন্টারনেটে চালু করতেও ঠিক তেমনই কয়েকটি ধাপ আছে:</p>
+
+<h3>ওয়্যারফ্রেম, ফ্রন্ট-এন্ড ও ব্যাক-এন্ড</h3>
+<ul>
+  <li><b>ওয়্যারফ্রেম (Wireframe):</b> কোড লেখার আগে সাদা-কালো খসড়া চিত্র, যেখানে দেখানো হয় পাতার কোথায় মেনু, কোথায় শিরোনাম, কোথায় ছবি আর কোথায় ফুটার বসবে।</li>
+  <li><b>ফ্রন্ট-এন্ড (Front-end):</b> ওয়েবসাইটের যে অংশ ব্যবহারকারী সরাসরি চোখে দেখে ও ক্লিক করে—HTML, CSS ও JavaScript দিয়ে তৈরি হয়।</li>
+  <li><b>ব্যাক-এন্ড (Back-end):</b> সার্ভারের ভেতরে পর্দার আড়ালে যে অংশ ডেটা সংরক্ষণ, যাচাই ও প্রক্রিয়াকরণ করে—Python, PHP, Java বা Node.js ও ডেটাবেজ দিয়ে তৈরি হয়।</li>
+</ul>
+
+<h3>ওয়েবসাইট পাবলিশিং: ডোমেইন, হোস্টিং ও সার্চ ইঞ্জিন</h3>
+<div class="tw"><table class="t">
+<tr><th>ধাপ</th><th>কাজ</th><th>বাংলাদেশি উদাহরণ / ধরন</th></tr>
+<tr><td><b>১. ডোমেইন নেম রেজিস্ট্রেশন</b></td><td>ওয়েবসাইটের জন্য অনন্য নাম নিবন্ধন করা (বার্ষিক ফি দিয়ে)।</td><td><span class="mono">.com</span> (বাণিজ্যিক), <span class="mono">.org</span> (সংস্থা), <span class="mono">.edu</span> (শিক্ষা), <span class="mono">.gov</span> (সরকারি); দেশের কোড <span class="mono">.bd</span> (<span class="mono">.edu.bd</span>, <span class="mono">.gov.bd</span>)।</td></tr>
+<tr><td><b>২. ওয়েব হোস্টিং (Hosting)</b></td><td>২৪ ঘণ্টা ইন্টারনেটে যুক্ত সার্ভারে ওয়েবসাইটের HTML, CSS, ছবি ও ডেটাবেজ রাখার জায়গা ভাড়া নেওয়া।</td><td>শেয়ার্ড হোস্টিং (কম খরচে ছোট সাইট), VPS, ডেডিকেটেড সার্ভার, ক্লাউড হোস্টিং।</td></tr>
+<tr><td><b>৩. সার্চ ইঞ্জিন (Search Engine)</b></td><td>কোটি কোটি পাতার ভেতর থেকে ব্যবহারকারীর খোঁজা তথ্য খুঁজে এনে দেখায় (যেমন Google, Bing, DuckDuckGo)।</td><td>তিন ধাপে কাজ করে: <b>ক্রলিং</b> (পাতা খুঁজে পড়া) → <b>ইনডেক্সিং</b> (সূচিতে সাজানো) → <b>র‍্যাংকিং</b> (প্রাসঙ্গিকতা অনুযায়ী আগে দেখানো)।</td></tr>
+</table></div>
+<div class="note"><b>SEO (Search Engine Optimization):</b> পাতায় সঠিক <span class="mono">&lt;title&gt;</span>, পরিষ্কার <span class="mono">&lt;h1&gt;</span>, ছবির <span class="mono">alt</span> লেখা, দ্রুত লোডিং এবং নির্ভরযোগ্য বিষয়বস্তু রাখলে সার্চ ইঞ্জিন পাতাটিকে সহজে বুঝতে পারে ও ফলাফলের ওপরের দিকে দেখায়।</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১০:</b> রংপুরের একটি কলেজ তাদের নতুন ওয়েবসাইট (যাতে নোটিশ ও অনলাইন রেজাল্ট দুটোই থাকবে) তৈরি করে ইন্টারনেটে প্রকাশ করতে চায়। শুরু থেকে প্রকাশ পর্যন্ত ধাপগুলো সাজাও।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>নকশা → কোডিং (ফ্রন্ট-এন্ড ও ব্যাক-এন্ড) → নাম নিবন্ধন → সার্ভারে আপলোড → সার্চ ইঞ্জিনে দৃশ্যমানতা।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b>পরিকল্পনা ও ওয়্যারফ্রেম:</b> কোন কোন পাতা (হোম, নোটিশ, ফলাফল, যোগাযোগ) থাকবে তার খসড়া নকশা তৈরি।</li>
+  <li><b>ফ্রন্ট-এন্ড ও ব্যাক-এন্ড ডেভেলপমেন্ট:</b> HTML, CSS, JS দিয়ে পাতার দৃশ্যমান অংশ এবং সার্ভার-সাইড ভাষা ও ডেটাবেজ দিয়ে অনলাইন ফলাফল অংশ তৈরি।</li>
+  <li><b>ডোমেইন রেজিস্ট্রেশন:</b> শিক্ষাপ্রতিষ্ঠান হিসেবে উপযুক্ত ডোমেইন (যেমন <span class="mono">.edu.bd</span>) নিবন্ধন।</li>
+  <li><b>ওয়েব হোস্টিং ও আপলোড:</b> ডাইনামিক সাইট ও ডেটাবেজ সমর্থন করে এমন হোস্টিং নিয়ে ফাইল আপলোড ও DNS যুক্ত করা।</li>
+  <li><b>সার্চ ইঞ্জিন ও রক্ষণাবেক্ষণ:</b> সঠিক শিরোনাম ও মেটা তথ্য যুক্ত করে সার্চ ইঞ্জিনে ইনডেক্স হতে সাহায্য করা এবং নিয়মিত হালনাগাদ রাখা।</li>
+</ol></div>
+<span class="ans">ওয়্যারফ্রেম → ফ্রন্ট-এন্ড/ব্যাক-এন্ড → ডোমেইন → হোস্টিং ও আপলোড → সার্চ ইঞ্জিন অপ্টিমাইজেশন</span></div></details>
+</section>
+
+<!-- Section 4.8: Extra / বাড়তি জানা -->
+<section class="chap" id="structures-forms" data-title="কাঠামো ও ফর্ম (বাড়তি জানা)" data-n="৪.৮">
+<div class="sec-head"><span class="num">৪.৮</span><h2>ওয়েবসাইটের কাঠামো ও HTML ফর্ম <span class="extra-tag">বাড়তি জানা</span><span class="en">Website structures and HTML forms (extra)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<div class="note"><b>বাড়তি জানা:</b> ওয়েবসাইটের চার প্রকার কাঠামো (লিনিয়ার, ট্রি, নেটওয়ার্ক, হাইব্রিড) এবং HTML ফর্ম ২০২৬–২০২৭ শিক্ষাবর্ষের নতুন পাঠ্যবইয়ের অধ্যায় ৪-এ সরাসরি নেই। তবে আগের সংস্করণে এগুলো ছিল এবং বাস্তব ওয়েব ডিজাইনে খুবই দরকারি—তাই সংক্ষেপে এখানে যুক্ত করা হলো।</div>
+
+<h3>ওয়েবসাইটের চার প্রকার কাঠামো <span class="extra-tag">বাড়তি জানা</span></h3>
+<ul>
+  <li><b>লিনিয়ার (Linear):</b> বইয়ের পাতা ওল্টানোর মতো এক পাতা থেকে পরের বা আগের পাতায় ক্রমানুসারে যেতে হয় (টিউটোরিয়াল বা অনলাইন পাঠ)।</li>
+  <li><b>ট্রি বা হায়ারার্কিক্যাল (Tree / Hierarchical):</b> হোমপেজ থেকে শাখা-প্রশাখার মতো সাব-পেজে ভাগ হয় (কলেজ বা সংবাদপত্রের সাইট)।</li>
+  <li><b>নেটওয়ার্ক বা ওয়েব-লিংকড (Network):</b> প্রতিটি পাতা অন্য সব পাতার সাথে সরাসরি যুক্ত; <i>n</i>টি পাতার মধ্যে মোট <b>n(n − 1)/2</b>টি দ্বিমুখী সংযোগ থাকে।</li>
+  <li><b>হাইব্রিড বা মিশ্র (Hybrid):</b> ট্রি কাঠামোর মূল শৃঙ্খলার সাথে দরকারি শর্টকাট লিংক মিলিয়ে দ্রুত চলাচলের ব্যবস্থা করা হয়।</li>
+</ul>
+
+<div class="lab" id="siteLab">
+  <div class="lab-head"><b>ওয়েবসাইট কাঠামো মানচিত্র <span class="extra-tag">বাড়তি জানা</span></b><span class="tag">পাতা A থেকে B-তে যেতে সবচেয়ে কম কয় ক্লিক?</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="stSvg" viewBox="0 0 420 250" role="img" aria-label="লিনিয়ার, ট্রি, নেটওয়ার্ক ও হাইব্রিড ওয়েবসাইট কাঠামোর মানচিত্র ও সংক্ষিপ্ততম ক্লিক পথ"></svg></div>
+    <div class="controls">
+      <div class="ctl-row">
+        <span class="lbl-s">কাঠামো বেছে নাও:</span>
+        <div class="btns" id="stKind">
+          <button class="b" type="button" data-k="linear">লিনিয়ার</button>
+          <button class="b on" type="button" data-k="tree">ট্রি</button>
+          <button class="b" type="button" data-k="network">নেটওয়ার্ক</button>
+          <button class="b" type="button" data-k="hybrid">হাইব্রিড</button>
+        </div>
+      </div>
+      <div class="ctl-row">
+        <span class="lbl-s">কোন পাতা থেকে শুরু (From):</span>
+        <div class="btns" id="stFrom"></div>
+      </div>
+      <div class="ctl-row">
+        <span class="lbl-s">কোন পাতায় যাবে (To):</span>
+        <div class="btns" id="stTo"></div>
+      </div>
+      <dl class="readout" id="stOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>সংক্ষিপ্ততম পথের ধাপগুলো</h6>
+    <ol id="stWork"></ol>
+  </div>
+</div>
+
+<h3>HTML ফর্ম (<span class="mono">&lt;form&gt;</span>) সংক্ষিপ্ত পরিচিতি <span class="extra-tag">বাড়তি জানা</span></h3>
+<p>ভর্তি আবেদন, লগইন বা মতামত পাঠানোর মতো কাজগুলোতে ব্যবহারকারীর কাছ থেকে তথ্য নিতে <span class="mono">&lt;form&gt;</span> এলিমেন্ট ব্যবহৃত হয়। ভেতরে থাকে <span class="mono">&lt;label&gt;</span> (পরিচিতি), <span class="mono">&lt;input&gt;</span> (ফাঁকা ট্যাগ; <span class="mono">type=&quot;text&quot;</span>, <span class="mono">email</span>, <span class="mono">password</span>, <span class="mono">radio</span>, <span class="mono">checkbox</span>), <span class="mono">&lt;select&gt;</span>/<span class="mono">&lt;option&gt;</span> (ড্রপডাউন), <span class="mono">&lt;textarea&gt;</span> এবং <span class="mono">&lt;button type=&quot;submit&quot;&gt;</span>।</p>
+<pre class="code">&lt;form action=&quot;/submit&quot; method=&quot;post&quot;&gt;
+  &lt;label for=&quot;uname&quot;&gt;নাম:&lt;/label&gt;
+  &lt;input type=&quot;text&quot; id=&quot;uname&quot; name=&quot;uname&quot;&gt;
+  &lt;button type=&quot;submit&quot;&gt;জমা দাও&lt;/button&gt;
+&lt;/form&gt;</pre>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১১ (বাড়তি জানা):</b> ওপরের ৬-পাতার (A থেকে F) মানচিত্রে পাতা <b>D (ফলাফল)</b> থেকে পাতা <b>F (যোগাযোগ)</b>-এ যেতে লিনিয়ার, ট্রি, হাইব্রিড ও নেটওয়ার্ক কাঠামোতে সর্বনিম্ন কতটি করে ক্লিক লাগে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>প্রতিটি সংযোগ (লিংক) পার হওয়া মানে ১টি ক্লিক। সবচেয়ে ছোট পথটিই সর্বনিম্ন ক্লিক সংখ্যা দেয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b>লিনিয়ার:</b> D → E → F = <b>২ ক্লিক</b> (A → F যেতে লাগত ৫ ক্লিক)।</li>
+  <li><b>ট্রি:</b> D → B → A → C → F = <b>৪ ক্লিক</b> (এক শাখা থেকে হোমপেজ ঘুরে অন্য শাখায়)।</li>
+  <li><b>হাইব্রিড:</b> D → E → F = <b>২ ক্লিক</b> (শর্টকাট লিংক থাকায় ২ ক্লিক সাশ্রয়!)।</li>
+  <li><b>নেটওয়ার্ক:</b> D → F = <b>১ ক্লিক</b> (সরাসরি লিংক)।</li>
+</ol></div>
+<span class="ans">লিনিয়ার: ২, ট্রি: ৪, হাইব্রিড: ২, নেটওয়ার্ক: ১ ক্লিক</span></div></details>
+</section>
+
+<!-- Reference Sheet (#formulas) -->
+<section class="chap" id="formulas" data-title="ট্যাগ ও CSS তালিকা" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় ট্যাগ, নিয়ম ও CSS তালিকা<span class="en">Quick reference sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="ট্যাগ বা নিয়মের নাম লেখো, যেমন table, rowspan, port, css" aria-label="ট্যাগ বা নিয়ম খোঁজো">
+<div class="flist" id="flist">
+  <div class="fitem"><div class="fn">HTTP ও HTTPS পোর্ট</div><div class="eq">HTTP → 80 · HTTPS → 443</div><div class="fw">HTTPS এনক্রিপ্ট করা নিরাপদ যোগাযোগ।</div></div>
+  <div class="fitem"><div class="fn">DNS-এর কাজ</div><div class="eq">ডোমেইন নেম → IP অ্যাড্রেস</div><div class="fw">মানুষের চেনা নামকে সার্ভারের সংখ্যার ঠিকানায় রূপান্তর করে।</div></div>
+  <div class="fitem"><div class="fn">HTML5 ঘোষণা</div><div class="eq">&lt;!DOCTYPE html&gt;</div><div class="fw">ব্রাউজারকে জানায় ফাইলটি HTML5 মানদণ্ডে লেখা।</div></div>
+  <div class="fitem"><div class="fn">বাংলা এনকোডিং ও ভাষা</div><div class="eq">&lt;html lang=&quot;bn&quot;&gt; · &lt;meta charset=&quot;utf-8&quot;&gt;</div><div class="fw">সব ডিভাইসে বাংলা লেখা নিখুঁত দেখাতে।</div></div>
+  <div class="fitem"><div class="fn">HTML কমেন্ট</div><div class="eq">&lt;!-- মন্তব্য --&gt;</div><div class="fw">কোডে নোট রাখতে; ব্রাউজারে দেখা যায় না।</div></div>
+  <div class="fitem"><div class="fn">ফাঁকা / এম্পটি ট্যাগ (Void)</div><div class="eq">&lt;br&gt;, &lt;hr&gt;, &lt;img&gt;, &lt;meta&gt;</div><div class="fw">কোনো বিষয়বস্তু ও ক্লোজিং ট্যাগ নেই।</div></div>
+  <div class="fitem"><div class="fn">শিরোনাম ও অনুচ্ছেদ</div><div class="eq">&lt;h1&gt;…&lt;h6&gt;, &lt;p&gt;</div><div class="fw">h1 সবচেয়ে বড়, h6 সবচেয়ে ছোট শিরোনাম।</div></div>
+  <div class="fitem"><div class="fn">টেক্সট ফরম্যাটিং</div><div class="eq">&lt;b&gt;/&lt;strong&gt;, &lt;i&gt;/&lt;em&gt;, &lt;u&gt;</div><div class="fw">strong গুরুত্ব ও em জোর বোঝায়।</div></div>
+  <div class="fitem"><div class="fn">সুপারস্ক্রিপ্ট ও সাবস্ক্রিপ্ট</div><div class="eq">a&lt;sup&gt;2&lt;/sup&gt; · H&lt;sub&gt;2&lt;/sub&gt;O</div><div class="fw">ঘাত ওপরে তুলতে sup, সংকেত নিচে নামাতে sub।</div></div>
+  <div class="fitem"><div class="fn">অক্রমবদ্ধ ও ক্রমবদ্ধ তালিকা</div><div class="eq">&lt;ul&gt;, &lt;ol type=&quot;A&quot; start=&quot;3&quot;&gt;, &lt;li&gt;</div><div class="fw">start সব সময় সংখ্যায়; নেস্টেড লিস্ট প্যারেন্ট &lt;li&gt;-এর ভেতরে।</div></div>
+  <div class="fitem"><div class="fn">হাইপারলিংক</div><div class="eq">&lt;a href=&quot;https://example.com&quot; target=&quot;_blank&quot;&gt;</div><div class="fw">href গন্তব্য দেয়; target=&quot;_blank&quot; নতুন ট্যাবে খোলে।</div></div>
+  <div class="fitem"><div class="fn">ছবি ও বিকল্প লেখা</div><div class="eq">&lt;img src=&quot;a.png&quot; alt=&quot;বিবরণ&quot; width=&quot;200&quot; height=&quot;120&quot;&gt;</div><div class="fw">ছবি না এলে alt দেখায়; মাপ পিক্সেল সংখ্যায়।</div></div>
+  <div class="fitem"><div class="fn">ছবিকে লিংক বানানো</div><div class="eq">&lt;a href=&quot;...&quot;&gt;&lt;img src=&quot;...&quot; alt=&quot;...&quot;&gt;&lt;/a&gt;</div><div class="fw">ছবিতে ক্লিক করলেই গন্তব্য পাতায় যাবে।</div></div>
+  <div class="fitem"><div class="fn">টেবিল কাঠামো</div><div class="eq">&lt;table&gt;, &lt;caption&gt;, &lt;thead&gt;, &lt;tbody&gt;, &lt;tfoot&gt;, &lt;tr&gt;, &lt;th&gt;, &lt;td&gt;</div><div class="fw">tr সারি, th হেডার সেল, td সাধারণ ডেটা সেল।</div></div>
+  <div class="fitem"><div class="fn">টেবিলের বাদ পড়া সেল</div><div class="eq">বাদ পড়া সেল = (colspan × rowspan) − 1</div><div class="fw">যে ঘরগুলো স্প্যানে ঢাকা পড়ে, কোডে তাদের &lt;td&gt; লেখা যাবে না।</div></div>
+  <div class="fitem"><div class="fn">বর্ডার, স্পেসিং ও প্যাডিং</div><div class="eq">border=&quot;1&quot; cellspacing=&quot;0&quot; cellpadding=&quot;6&quot;</div><div class="fw">cellspacing সেলের বাইরের ফাঁক; cellpadding ভেতরের দূরত্ব।</div></div>
+  <div class="fitem"><div class="fn">ব্লক ও ইনলাইন ধারক</div><div class="eq">&lt;div&gt; (ব্লক) · &lt;span&gt; (ইনলাইন)</div><div class="fw">div পুরো প্রস্থ নেয়; span লাইনের অংশটুকুই ঘেরে।</div></div>
+  <div class="fitem"><div class="fn">CSS যুক্ত করার ৩ উপায়</div><div class="eq">Inline (style=&quot;...&quot;) · Internal (&lt;style&gt;) · External (&lt;link&gt;)</div><div class="fw">সমান সিলেক্টরে Inline &gt; পরে লেখা Internal/External।</div></div>
+  <div class="fitem"><div class="fn">CSS বক্স দূরত্ব</div><div class="eq">margin (বাইরে) · border (সীমানা) · padding (ভেতরে)</div><div class="fw">একাধিক প্রোপার্টির মাঝে সেমিকোলন (;) বসে।</div></div>
+  <div class="fitem"><div class="fn">RGBA রং</div><div class="eq">rgba(0, 0, 0, 0.2) = ২০% গাঢ় কালো</div><div class="fw">(0,0,0) কালো, (255,255,255) সাদা, চতুর্থটি অস্বচ্ছতা বা opacity (0 = পুরো স্বচ্ছ, 1 = পুরো গাঢ়)।</div></div>
+  <div class="fitem"><div class="fn">নেটওয়ার্ক সংযোগ (বাড়তি জানা)</div><div class="eq">n(n − 1) / 2</div><div class="fw">nটি পাতার পূর্ণ নেটওয়ার্ক কাঠামোতে মোট দ্বিমুখী লিংক সংখ্যা।</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো ট্যাগ বা নিয়ম মেলেনি।</p>
+</section>
+
+<!-- Creative Questions (#cq) -->
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions (board-style)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রশ্ন চারটি বোর্ড পরীক্ষার ধাঁচে নতুন পাঠ্যবই অনুযায়ী এই পাতার জন্য লেখা। আগে খাতায় নিজে উত্তর লেখার চেষ্টা করো, তারপর সমাধান খুলে মিলিয়ে নাও।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> মালিহা তার কলেজের দুটি ওয়েবসাইট ঘুরে দেখল। প্রথমটি কলেজের ইতিহাস ও পরিচিতি দেখায়—সবার ফোনে একই তথ্য আসে এবং দ্রুত লোড হয়। দ্বিতীয় সাইটটির ঠিকানা <span class="mono">https://result.example.com/hsc/2026/marksheet.html</span>, যেখানে রোল ও রেজিস্ট্রেশন নম্বর দিলে প্রত্যেকের আলাদা নম্বরপত্র তৈরি হয়ে আসে।<br>(ক) DNS কী? (খ) ব্রাউজারে ডোমেইন নেম লেখার পর পাতাটি কীভাবে আমাদের পর্দায় আসে—ক্লায়েন্ট, সার্ভার ও পোর্ট নম্বরের ভূমিকা ব্যাখ্যা করো। (গ) উদ্দীপকের দ্বিতীয় ঠিকানাটির প্রতিটি অংশ চিহ্নিত করে ব্যাখ্যা করো। (ঘ) মালিহার দেখা দুটি ওয়েবসাইটের ধরন তুলনা করে কোনটি কখন ব্যবহার করা উচিত, বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>DNS (Domain Name System) হলো এমন একটি ব্যবস্থা যা মানুষের মনে রাখার উপযোগী ডোমেইন নেমকে (যেমন <span class="mono">example.com</span>) কম্পিউটারের বোধগম্য সংখ্যাসূচক IP অ্যাড্রেসে রূপান্তর করে।</div></div>
+<div class="row"><b>(খ)</b><div>ব্যবহারকারীর ব্রাউজার হলো <b>ক্লায়েন্ট</b>। ডোমেইন নেম লেখার পর ব্রাউজার প্রথমে DNS সার্ভার থেকে সংশ্লিষ্ট ওয়েব সার্ভারের IP অ্যাড্রেস জেনে নেয়। এরপর HTTPS হলে ডিফল্ট পোর্ট <b>443</b> (আর HTTP হলে <b>80</b>) ব্যবহার করে সার্ভারের কাছে একটি <b>রিকোয়েস্ট</b> পাঠায়। <b>ওয়েব সার্ভার</b> অনুরোধটি যাচাই করে HTML, CSS ও তথ্যসহ <b>রেসপন্স</b> ফেরত পাঠায় এবং ব্রাউজার তা পর্দায় দেখায়।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li><b>প্রোটোকল:</b> <span class="mono">https</span> — নিরাপদ এনক্রিপ্টেড ওয়েব যোগাযোগ (ডিফল্ট পোর্ট <b>443</b>)।</li>
+  <li><b>ডোমেইন নেম:</b> <span class="mono">result.example.com</span> — সার্ভারের নাম (<span class="mono">.com</span> হলো টপ-লেভেল ডোমেইন)।</li>
+  <li><b>পাথ (ফোল্ডার):</b> <span class="mono">/hsc/2026/</span> — সার্ভারের ভেতরের ডিরেক্টরি পথ।</li>
+  <li><b>ফাইলের নাম:</b> <span class="mono">marksheet.html</span> — কাঙ্ক্ষিত HTML ডকুমেন্ট ফাইল।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>প্রথম সাইটটি <b>স্ট্যাটিক ওয়েবসাইট</b> (শুধু HTML/CSS দিয়ে তৈরি, সবার জন্য একই তথ্য, দ্রুত লোড হয়, খরচ কম)।</li>
+  <li>দ্বিতীয় সাইটটি <b>ডাইনামিক ওয়েবসাইট</b> (সার্ভার-সাইড ভাষা ও ডেটাবেজ ব্যবহার করে রোল অনুযায়ী তাৎক্ষণিকভাবে ভিন্ন ফলাফল দেখায়)।</li>
+  <li>সিদ্ধান্ত: প্রতিষ্ঠানের পরিচিতি, স্থির নোটিশ বা পোর্টফোলিওর জন্য স্ট্যাটিক সাইট সেরা; কিন্তু ফলাফল প্রকাশ, অনলাইন ভর্তি বা ব্যবহারকারীর ইনপুটভিত্তিক সেবার জন্য ডাইনামিক সাইট অপরিহার্য।</li>
+</ol></div>
+<span class="ans">(গ) https (পোর্ট 443), result.example.com, /hsc/2026/, marksheet.html (ঘ) ১মটি স্ট্যাটিক, ২য়টি ডাইনামিক</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> তানভীর তার বিজ্ঞান ক্লাবের ওয়েবপেজে দুটি সূত্র (<span class="mono">E = mc<sup>2</sup></span> এবং <span class="mono">CO<sub>2</sub></span>), ৩ নম্বর থেকে বড় ইংরেজি অক্ষরে শুরু হওয়া দুটি বিষয়ের তালিকা (C. পদার্থবিজ্ঞান — যার ভেতরে বুলেট তালিকায় “গতি” ও “আলো”; D. রসায়ন) এবং <span class="mono">club.png</span> ছবিটিতে (200×100 পিক্সেল) ক্লিক করলে নতুন ট্যাবে <span class="mono">https://example.com/club</span> খোলার ব্যবস্থা করতে চায়।<br>(ক) ফাঁকা বা এম্পটি ট্যাগ কী? (খ) <span class="mono">&lt;img&gt;</span> ট্যাগে <span class="mono">alt</span> অ্যাট্রিবিউট ব্যবহার করা গুরুত্বপূর্ণ কেন? (গ) তানভীরের বর্ণিত সূত্র দুটি ও নেস্টেড লিস্টের বৈধ HTML কোড লেখো। (ঘ) ছবিটিকে হাইপারলিংক হিসেবে যুক্ত করার কোড লিখে <span class="mono">&lt;a&gt;</span> ও <span class="mono">&lt;img&gt;</span> ট্যাগের প্রতিটি অ্যাট্রিবিউটের কাজ বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>যে HTML ট্যাগের কোনো বিষয়বস্তু ও ক্লোজিং ট্যাগ থাকে না, শুধু একটি ওপেনিং ট্যাগই পুরো কাজ সম্পন্ন করে (যেমন <span class="mono">&lt;br&gt;</span>, <span class="mono">&lt;hr&gt;</span>, <span class="mono">&lt;img&gt;</span>), তাকে ফাঁকা বা এম্পটি (void) ট্যাগ বলে।</div></div>
+<div class="row"><b>(খ)</b><div>কোনো কারণে ছবির ফাইলটি না পাওয়া গেলে বা ইন্টারনেট ধীর হলে ব্রাউজার ছবির জায়গায় <span class="mono">alt</span>-এর বিকল্প লেখাটি দেখায়। পাশাপাশি দৃষ্টিপ্রতিবন্ধী পাঠকদের স্ক্রিন রিডার সফটওয়্যার এই লেখা পড়ে ছবিটি ব্যাখ্যা করে এবং সার্চ ইঞ্জিনও ছবির বিষয় বুঝতে পারে।</div></div>
+<div class="row"><b>(গ)</b><div><pre class="code">&lt;p&gt;E = mc&lt;sup&gt;2&lt;/sup&gt; এবং CO&lt;sub&gt;2&lt;/sub&gt;&lt;/p&gt;
+&lt;ol type=&quot;A&quot; start=&quot;3&quot;&gt;
+  &lt;li&gt;পদার্থবিজ্ঞান
+    &lt;ul&gt;
+      &lt;li&gt;গতি&lt;/li&gt;
+      &lt;li&gt;আলো&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;রসায়ন&lt;/li&gt;
+&lt;/ol&gt;</pre></div></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>কোড: <span class="mono">&lt;a href=&quot;https://example.com/club&quot; target=&quot;_blank&quot;&gt;&lt;img src=&quot;club.png&quot; alt=&quot;বিজ্ঞান ক্লাব&quot; width=&quot;200&quot; height=&quot;100&quot;&gt;&lt;/a&gt;</span></li>
+  <li><span class="mono">href</span>: ক্লিক করলে যে ঠিকানায় যাবে; <span class="mono">target=&quot;_blank&quot;</span>: লিংকটি নতুন ট্যাবে খোলার নির্দেশ।</li>
+  <li><span class="mono">src</span>: ছবির ফাইলের নাম/পথ; <span class="mono">alt</span>: ছবি না এলে বিকল্প লেখা; <span class="mono">width=&quot;200&quot;</span> ও <span class="mono">height=&quot;100&quot;</span>: ছবির প্রস্থ ও উচ্চতা পিক্সেলে (সংখ্যা হিসেবে)।</li>
+  <li>যেহেতু <span class="mono">&lt;img&gt;</span> ফাঁকা ট্যাগ, এর কোনো <span class="mono">&lt;/img&gt;</span> নেই, তবে বাইরের <span class="mono">&lt;a&gt;</span>-কে অবশ্যই <span class="mono">&lt;/a&gt;</span> দিয়ে বন্ধ করতে হবে।</li>
+</ol></div>
+<span class="ans">(গ) sup/sub ও ol type=&quot;A&quot; start=&quot;3&quot; (li-এর ভেতরে ul) (ঘ) &lt;a&gt;-এর ভেতরে &lt;img&gt; ও ৬টি অ্যাট্রিবিউটের ব্যাখ্যা</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> নিচের টেবিলটি একটি কলেজের ল্যাব পরীক্ষার সূচি। টেবিলের ওপরে ক্যাপশন থাকবে “ল্যাব সূচি”, একক বর্ডার (<span class="mono">border=&quot;1&quot; cellspacing=&quot;0&quot; cellpadding=&quot;6&quot;</span>) থাকবে:<br>• ১ম সারি (হেডার): “দিন” (<span class="mono">rowspan=&quot;2&quot;</span>) এবং “ব্যাচ” (<span class="mono">colspan=&quot;3&quot;</span>)।<br>• ২য় সারি (সাব-হেডার): “ক”, “খ”, “গ”।<br>• ৩য় সারি: “রবিবার”, “101”, “102”, “103”।<br>• ৪র্থ সারি: “সোমবার”, “201”, “202”, “203”।<br>(ক) <span class="mono">cellpadding</span> কী? (খ) টেবিলে <span class="mono">border=&quot;1&quot;</span> দেওয়ার পর <span class="mono">cellspacing=&quot;0&quot;</span> ব্যবহার না করলে কী হয়? (গ) উদ্দীপকের সম্পূর্ণ টেবিলটির HTML কোড লেখো। (ঘ) এটি 4×4 (মোট ১৬ ঘরের) ছক হওয়া সত্ত্বেও HTML কোডে মোট ১৩টি <span class="mono">&lt;th&gt;</span>/<span class="mono">&lt;td&gt;</span> ট্যাগ লাগল কেন? প্রতিটি সারি ধরে যুক্তিসহ বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>টেবিলের প্রতিটি সেলের বর্ডার থেকে তার ভেতরের লেখার দূরত্ব (পিক্সেলে) নির্ধারণ করার অ্যাট্রিবিউটকে <span class="mono">cellpadding</span> বলে।</div></div>
+<div class="row"><b>(খ)</b><div>শুধু <span class="mono">border=&quot;1&quot;</span> দিলে প্রতিটি সেলের চারপাশে আলাদা বর্ডার আঁকা হয় এবং দুটি পাশের সেলের মাঝে সামান্য ফাঁক থাকে, ফলে জোড়া দাগ (double border) দেখায়। <span class="mono">cellspacing=&quot;0&quot;</span> দিলে সেলের বাইরের সেই ফাঁক শূন্য হয়ে ঘরগুলো একসাথে লেগে থাকে।</div></div>
+<div class="row"><b>(গ)</b><div><pre class="code">&lt;table border=&quot;1&quot; cellspacing=&quot;0&quot; cellpadding=&quot;6&quot;&gt;
+  &lt;caption&gt;ল্যাব সূচি&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th rowspan=&quot;2&quot;&gt;দিন&lt;/th&gt;
+      &lt;th colspan=&quot;3&quot;&gt;ব্যাচ&lt;/th&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th&gt;ক&lt;/th&gt;&lt;th&gt;খ&lt;/th&gt;&lt;th&gt;গ&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;রবিবার&lt;/td&gt;&lt;td&gt;101&lt;/td&gt;&lt;td&gt;102&lt;/td&gt;&lt;td&gt;103&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;সোমবার&lt;/td&gt;&lt;td&gt;201&lt;/td&gt;&lt;td&gt;202&lt;/td&gt;&lt;td&gt;203&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</pre></div></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>মোট গ্রিড ঘর = 4 × 4 = 16 (মোট ১৬টি ঘর)।</li>
+  <li>১ম সারির ১ম সেল (“দিন”) <span class="mono">rowspan=&quot;2&quot;</span> নেওয়ায় ২য় সারির ১ম ঘরের (R2C1) জায়গা দখল করে—এতে 1×2 − 1 = 1, অর্থাৎ <b>১টি</b> ঘর বাদ পড়ে।</li>
+  <li>১ম সারির ২য় সেল (“ব্যাচ”) <span class="mono">colspan=&quot;3&quot;</span> নেওয়ায় ১ম সারির ৩য় ও ৪র্থ ঘরের (R1C3, R1C4) জায়গা দখল করে—এতে 3×1 − 1 = 2, অর্থাৎ <b>২টি</b> ঘর বাদ পড়ে।</li>
+  <li>তাই সারি অনুযায়ী সেল সংখ্যা: ১ম সারিতে ২টি, ২য় সারিতে ৩টি, ৩য় সারিতে ৪টি, ৪র্থ সারিতে ৪টি → মোট 2 + 3 + 4 + 4 = 13 (16 − 3 = 13), অর্থাৎ <b>১৩টি</b>। বাদ পড়া ৩টি ঘর কোডে লিখলে টেবিলের ডানদিকে বাড়তি ঘর বেরিয়ে কাঠামো ভেঙে যাবে।</li>
+</ol></div>
+<span class="ans">(গ) caption, thead, tbody ও rowspan/colspan সহ টেবিল (ঘ) 16 − (1 + 2) = 13 (মোট ১৩টি সেল ট্যাগ)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> সাদিয়া একটি বাংলা বইয়ের দোকানের ওয়েবসাইট বানাচ্ছে। সে পাতার <span class="mono">&lt;head&gt;</span>-এ প্রথমে একটি External CSS ফাইল (<span class="mono">p &#123; color: navy; padding: 8px; &#125;</span>) যুক্ত করল, তার নিচে Internal <span class="mono">&lt;style&gt;</span>-এ লিখল <span class="mono">div &#123; border: 2px solid gray; margin: 10px; &#125; p &#123; color: darkgreen; &#125;</span>। এরপর একটি <span class="mono">&lt;div&gt;</span>-এর ভেতরে দুটি <span class="mono">&lt;p&gt;</span> দিল—দ্বিতীয় <span class="mono">&lt;p&gt;</span>-এর ভেতরে <span class="mono">style=&quot;color: crimson;&quot;</span> এবং শুধু “২০% ছাড়” অংশটি <span class="mono">&lt;span&gt;</span>-এ রাখল।<br>(ক) ওয়্যারফ্রেম কী? (খ) বাংলা ওয়েবপেজে <span class="mono">&lt;meta charset=&quot;utf-8&quot;&gt;</span> এবং <span class="mono">lang=&quot;bn&quot;</span> কেন ব্যবহার করা হয়? (গ) সাদিয়ার দুটি <span class="mono">&lt;p&gt;</span> এলিমেন্টের চূড়ান্ত রং ও <span class="mono">padding</span> কী হবে—স্টাইল ওভাররাইডিংয়ের নিয়মসহ ব্যাখ্যা করো। (ঘ) ওয়েবসাইটটি সবার জন্য চালু করতে ডোমেইন, হোস্টিং এবং সার্চ ইঞ্জিন কীভাবে ভূমিকা রাখবে, বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>কোড লেখার আগে ওয়েবপেজের প্রতিটি অংশ (শিরোনাম, মেনু, ছবি, লেখা) কোথায় বসবে তা দেখানোর জন্য তৈরি কাঠামোগত খসড়া নকশাকে ওয়্যারফ্রেম (wireframe) বলে।</div></div>
+<div class="row"><b>(খ)</b><div><span class="mono">&lt;meta charset=&quot;utf-8&quot;&gt;</span> ব্রাউজারকে UTF-8 ইউনিকোড অক্ষরসমষ্টি ব্যবহার করতে বলে, যাতে যেকোনো যন্ত্রে বাংলা অক্ষর না ভেঙে পরিষ্কার দেখায়। আর <span class="mono">lang=&quot;bn&quot;</span> ডকুমেন্টের ভাষা যে বাংলা তা ব্রাউজার, স্ক্রিন রিডার ও সার্চ ইঞ্জিনকে জানিয়ে দেয়।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li><b>প্রথম <span class="mono">&lt;p&gt;</span>:</b> External CSS-এ <span class="mono">color: navy</span> থাকলেও পরে লেখা Internal CSS-এর <span class="mono">color: darkgreen</span> সেটিকে ওভাররাইড করবে। আর <span class="mono">padding</span> কেউ বদলায়নি, তাই <b><span class="mono">8px</span></b> থাকবে।</li>
+  <li><b>দ্বিতীয় <span class="mono">&lt;p&gt;</span>:</b> সরাসরি ট্যাগে Inline <span class="mono">style=&quot;color: crimson;&quot;</span> থাকায় সেটি External ও Internal দুটোকেই ওভাররাইড করে <b><span class="mono">crimson</span></b> হবে; <span class="mono">padding: 8px</span> বহাল থাকবে।</li>
+  <li>আর “২০% ছাড়” অংশটি <span class="mono">&lt;span&gt;</span> (ইনলাইন এলিমেন্ট) হওয়ায় নতুন লাইন না ভেঙেই আলাদা স্টাইল নেওয়া যাবে, আর বাইরের <span class="mono">&lt;div&gt;</span>-এ <span class="mono">2px solid gray</span> বর্ডার ও <span class="mono">10px</span> বাইরের দূরত্ব (margin) থাকবে।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li><b>ডোমেইন নেম:</b> দোকানের জন্য সহজ ও অনন্য নাম (যেমন <span class="mono">boighor.example.com</span> বা <span class="mono">.com.bd</span>) নিবন্ধন করলে ক্রেতারা IP মুখস্থ না করেই ঢুকতে পারবে।</li>
+  <li><b>ওয়েব হোস্টিং:</b> HTML, CSS, বইয়ের ছবি ও (প্রয়োজনে) ডেটাবেজ ২৪ ঘণ্টা সচল সার্ভারে রাখলেই বিশ্বের যেকোনো প্রান্ত থেকে সাইটটি খোলা যাবে।</li>
+  <li><b>সার্চ ইঞ্জিন:</b> ক্রলিং, ইনডেক্সিং ও র‍্যাংকিংয়ের মাধ্যমে কেউ বাংলা বই খুঁজলে সাদিয়ার সাইটটি ফলাফলে দেখাবে, ফলে নতুন পাঠক-ক্রেতা বাড়বে।</li>
+</ol></div>
+<span class="ans">(গ) ১ম p: darkgreen ও 8px; ২য় p: crimson ও 8px (ঘ) নাম (ডোমেইন) + সার্ভার জায়গা (হোস্টিং) + পাঠকের কাছে পৌঁছানো (সার্চ ইঞ্জিন)</span></div></details>
+</section>
+
+<!-- MCQs (#mcq): 24 questions (6×ক, 6×খ, 6×গ, 6×ঘ) -->
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই সঠিক উত্তর, যুক্তি এবং ভুল অপশনটি কেন ভুল তা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/ict/">← সব অধ্যায়: তথ্য ও যোগাযোগ প্রযুক্তি</a> · <a href="/explore/tech/how-encryption-works/">HTTPS কীভাবে কাজ করে: এনক্রিপশন</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/ict-web.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, el, text, readout, work, sortGame } = Scholar;
+  const W = window.IctWeb;
+  const esc = s => W.escapeHtml(s) || '';
+  const press = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); };
+
+  /* ---------- 1. Hero Hook: Side-by-side page and HTML ---------- */
+  let hkPresetId = 'notice', hkActiveId = 'h1';
+
+  function renderHookPreviewItem(it) {
+    if (it.tag === 'h1') return '<div class="pv-h1">' + esc(it.text) + '</div>';
+    if (it.tag === 'h2') return '<div class="pv-h2">' + esc(it.text) + '</div>';
+    if (it.tag === 'strong') return '<div class="pv-p"><strong>' + esc(it.text) + '</strong></div>';
+    if (it.tag === 'hr') return '<hr class="pv-hr">';
+    if (it.tag === 'a') return '<div class="pv-link">' + esc(it.text) + ' ↗</div>';
+    if (it.tag === 'ul' && it.listItems) {
+      return '<ul class="pv-ul">' + it.listItems.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+    }
+    if (it.id === 'sub') return '<div class="pv-p">পানির সংকেত H<sub>2</sub>O এবং (a + b)<sup>2</sup></div>';
+    if (it.tag === 'img') {
+      return '<img src="' + W.SAMPLE_IMG_DATA_URI + '" alt="' + esc(it.text) + '" width="180" height="72" style="display:block;border-radius:8px;max-width:100%;height:auto">';
+    }
+    if (it.tag === 'div') {
+      return '<div class="pv-div">কলেজ লাইব্রেরি খোলা: <span class="pv-span">সকাল ৯টা – বিকাল ৪টা</span></div>';
+    }
+    return '<div class="pv-p">' + esc(it.text) + '</div>';
+  }
+
+  function hkDraw() {
+    const pre = W.getHookPreset(hkPresetId);
+    if (!pre) return;
+    if (!pre.items.some(x => x.id === hkActiveId)) hkActiveId = pre.items[0].id;
+    $$('#hkPre button').forEach(b => press(b, b.dataset.p === hkPresetId));
+
+    const prevBox = $('#hkPrev'), codeBox = $('#hkCode');
+    prevBox.innerHTML = '';
+    codeBox.innerHTML = '';
+
+    pre.items.forEach(it => {
+      const on = it.id === hkActiveId;
+      const bp = document.createElement('button');
+      bp.type = 'button';
+      bp.className = 'hook-btn' + (on ? ' on' : '');
+      bp.setAttribute('aria-pressed', String(on));
+      bp.innerHTML = renderHookPreviewItem(it);
+      bp.addEventListener('click', () => { hkActiveId = it.id; hkDraw(); });
+      prevBox.appendChild(bp);
+
+      const bc = document.createElement('button');
+      bc.type = 'button';
+      bc.className = 'hook-btn hook-code' + (on ? ' on' : '');
+      bc.setAttribute('aria-pressed', String(on));
+      bc.textContent = it.code;
+      bc.addEventListener('click', () => { hkActiveId = it.id; hkDraw(); });
+      codeBox.appendChild(bc);
+    });
+
+    const cur = pre.items.find(x => x.id === hkActiveId);
+    readout($('#hkOut'), [
+      ['নির্বাচিত ট্যাগ', '&lt;' + esc(cur.tag) + '&gt;'],
+      ['ট্যাগের ধরন', cur.isVoid ? 'ফাঁকা / এম্পটি (Void) — ক্লোজিং নেই' : 'কনটেইনার — ওপেনিং ও ক্লোজিং আছে'],
+      ['ভূমিকা', esc(cur.roleBn)],
+      ['অ্যাট্রিবিউট', cur.attrs.length ? cur.attrs.map(a => esc(a.name + '="' + a.value + '"')).join(', ') : 'নেই']
+    ]);
+    work($('#hkWork'), [
+      ['HTML কোড', esc(cur.code).replace(/\n/g, ' ')],
+      ['ব্রাউজার কী বুঝল', esc(cur.explainBn)]
+    ]);
+  }
+
+  $('#hkPre').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    hkPresetId = b.dataset.p;
+    hkActiveId = '';
+    hkDraw();
+  });
+  hkDraw();
+
+  /* ---------- 2. URL Splitter Lab ---------- */
+  const urlBar = $('#urlBar'), urlSvg = $('#urlSvg'), urlIn = $('#urlIn'), urlMsg = $('#urlMsg');
+  let urlActiveKey = 'protocol';
+
+  // Populate preset buttons
+  const urlPreBox = $('#urlPre');
+  W.URL_SAMPLES.forEach((s, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'b' + (idx === 0 ? ' on' : '');
+    b.dataset.u = s.url;
+    b.textContent = s.labelBn;
+    urlPreBox.appendChild(b);
+  });
+
+  function urlDraw() {
+    const raw = urlIn.value;
+    $$('#urlPre button').forEach(b => press(b, b.dataset.u === raw.trim()));
+    const parsed = W.parseUrl(raw);
+    urlBar.innerHTML = '';
+    urlSvg.textContent = '';
+
+    if (!parsed) {
+      urlMsg.hidden = false;
+      urlMsg.className = 'verdict no';
+      urlMsg.textContent = 'বৈধ URL দাও: http:// বা https:// দিয়ে শুরু, বৈধ ডোমেইন (যেমন example.com) এবং কোনো ফাঁকা জায়গা থাকবে না।';
+      text(urlSvg, 210, 95, 'অবৈধ URL — ব্রাউজার রিকোয়েস্ট পাঠাতে পারেনি', '--bad', { 'text-anchor': 'middle', style: 'font:600 14.5px var(--body);fill:var(--bad)' });
+      readout($('#urlOut'), [['অবস্থা', 'অবৈধ URL']]);
+      work($('#urlWork'), [['নমুনা ঠিকানায় চাপ দাও অথবা https://example.com/page.html ধরনের বৈধ URL লেখো।', '']]);
+      return;
+    }
+
+    urlMsg.hidden = true;
+    if (!parsed.parts.some(x => x.key === urlActiveKey)) urlActiveKey = parsed.parts[0].key;
+
+    parsed.parts.forEach(pt => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'url-pill' + (pt.key === urlActiveKey ? ' on' : '');
+      btn.setAttribute('aria-pressed', String(pt.key === urlActiveKey));
+      btn.textContent = pt.value;
+      btn.title = pt.labelBn;
+      btn.addEventListener('click', () => { urlActiveKey = pt.key; urlDraw(); });
+      urlBar.appendChild(btn);
+    });
+
+    const cur = parsed.parts.find(x => x.key === urlActiveKey);
+
+    // Draw Client -> DNS -> Web Server diagram in SVG
+    const box = (x, y, w, h, fill, stroke, t1, t2) => {
+      const fg = fill === '--hl' ? '--hl-ink' : '--ink';
+      const subFg = fill === '--hl' ? '--hl-ink' : '--muted';
+      el('rect', { x, y, width: w, height: h, rx: 12, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ')', 'stroke-width': 1.8 }, urlSvg);
+      text(urlSvg, x + w / 2, y + 25, t1, fg, { 'text-anchor': 'middle', style: 'font:700 13px var(--body);fill:var(' + fg + ')' });
+      if (t2) el('text', { x: x + w / 2, y: y + 44, 'text-anchor': 'middle', style: 'font:600 11px var(--mono);fill:var(' + subFg + ')', text: t2 }, urlSvg);
+    };
+
+    const hiDns = urlActiveKey === 'domain';
+    const hiPort = urlActiveKey === 'protocol' || urlActiveKey === 'port';
+    const hiSrv = urlActiveKey === 'path' || urlActiveKey === 'file' || urlActiveKey === 'query' || urlActiveKey === 'fragment';
+
+    box(12, 58, 102, 60, '--sky', '--a', 'ক্লায়েন্ট', 'ব্রাউজার');
+    box(156, 12, 114, 54, hiDns ? '--hl' : '--sheet', hiDns ? '--b' : '--grid-strong', 'DNS সার্ভার', 'নাম → IP');
+    box(294, 58, 114, 64, hiSrv ? '--mint' : '--sheet', hiSrv ? '--r' : '--grid-strong', 'ওয়েব সার্ভার', 'Port ' + parsed.port);
+
+    // Arrows: Client <-> DNS, Client -> Server (Request), Server -> Client (Response)
+    el('line', { x1: 114, y1: 68, x2: 154, y2: 44, style: 'stroke:var(--b)', 'stroke-width': 2.2, 'marker-end': 'url(#hB)' }, urlSvg);
+    el('line', { x1: 114, y1: 84, x2: 292, y2: 84, style: 'stroke:var(' + (hiPort ? '--a' : '--muted') + ')', 'stroke-width': 2.4, 'marker-end': 'url(#hA)' }, urlSvg);
+    el('line', { x1: 292, y1: 102, x2: 116, y2: 102, style: 'stroke:var(--r)', 'stroke-width': 2.2, 'stroke-dasharray': '5 3', 'marker-end': 'url(#hR)' }, urlSvg);
+
+    text(urlSvg, 204, 79, (parsed.isSecure ? 'HTTPS (নিরাপদ) :' : 'HTTP :') + parsed.port, hiPort ? '--a' : '--muted', { 'text-anchor': 'middle', style: 'font:700 11px var(--mono);fill:var(' + (hiPort ? '--a' : '--muted') + ')' });
+    text(urlSvg, 204, 117, 'রেসপন্স (HTML পাতা)', '--r', { 'text-anchor': 'middle', style: 'font:600 11px var(--body);fill:var(--r)' });
+
+    // Bottom highlight ribbon
+    el('rect', { x: 12, y: 136, width: 396, height: 34, rx: 10, style: 'fill:var(--sheet);stroke:var(--grid-strong)' }, urlSvg);
+    const shortVal = cur.value.length > 34 ? cur.value.slice(0, 32) + '…' : cur.value;
+    text(urlSvg, 210, 158, cur.labelBn + ': ' + shortVal, '--a', { 'text-anchor': 'middle', style: 'font:700 12.5px var(--mono);fill:var(--a)' });
+
+    readout($('#urlOut'), [
+      ['প্রোটোকল ও নিরাপত্তা', parsed.protocol.toUpperCase() + (parsed.isSecure ? ' (এনক্রিপ্ট করা)' : ' (সাধারণ)')],
+      ['ব্যবহৃত পোর্ট', parsed.port + (parsed.explicitPort ? ' (সরাসরি লেখা; ডিফল্ট ' + parsed.defaultPort + ')' : ' (ডিফল্ট)')],
+      ['ডোমেইন নেম', esc(parsed.domain) + ' (' + esc(parsed.tld) + ')'],
+      ['পাথ ও ফাইল', esc(parsed.dirPath) + (parsed.file ? esc(parsed.file) : '(হোমপেজ)')]
+    ]);
+
+    work($('#urlWork'), [
+      ['নির্বাচিত অংশ: ' + esc(cur.labelBn), esc(cur.value)],
+      ['ব্যাখ্যা', esc(cur.detailBn)],
+      ['যোগাযোগ ধাপ', '১) DNS থেকে ' + esc(parsed.domain) + '-এর IP খোঁজা → ২) পোর্ট ' + parsed.port + '-এ রিকোয়েস্ট → ৩) সার্ভার থেকে ফাইল ফেরত আসা']
+    ]);
+  }
+
+  urlPreBox.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    urlIn.value = b.dataset.u;
+    urlDraw();
+  });
+  urlIn.addEventListener('input', urlDraw);
+  urlDraw();
+
+  /* ---------- 3. Safe Tag Builder (sandboxed iframe srcdoc) ---------- */
+  const tgTag = $('#tgTag'), tgTxt = $('#tgTxt'), tgCol = $('#tgCol'), tgBg = $('#tgBg'), tgAlign = $('#tgAlign'), tgHref = $('#tgHref');
+  const tgW = $('#tgW'), tgH = $('#tgH'), tgFrame = $('#tgFrame');
+  let tgTarget = '_self', tgBroken = false;
+
+  Object.entries(W.ALLOWED_TAGS).forEach(([k, v]) => {
+    const o = document.createElement('option'); o.value = k; o.textContent = v.labelBn; tgTag.appendChild(o);
+  });
+  Object.entries(W.ALLOWED_COLORS).forEach(([k, v]) => {
+    const o = document.createElement('option'); o.value = k; o.textContent = v.labelBn; tgCol.appendChild(o);
+  });
+  Object.entries(W.ALLOWED_BGS).forEach(([k, v]) => {
+    const o = document.createElement('option'); o.value = k; o.textContent = v.labelBn; tgBg.appendChild(o);
+  });
+  Object.entries(W.ALLOWED_ALIGNS).forEach(([k, v]) => {
+    const o = document.createElement('option'); o.value = k; o.textContent = v.labelBn; tgAlign.appendChild(o);
+  });
+  Object.entries(W.ALLOWED_HREFS).forEach(([k, v]) => {
+    const o = document.createElement('option'); o.value = k; o.textContent = v; tgHref.appendChild(o);
+  });
+
+  function syncTagTexts() {
+    const tag = tgTag.value;
+    const list = W.ALLOWED_TEXTS[tag] || [''];
+    tgTxt.innerHTML = '';
+    list.forEach((t, i) => {
+      const o = document.createElement('option'); o.value = String(i); o.textContent = t || '(কোনো লেখা নেই)'; tgTxt.appendChild(o);
+    });
+  }
+
+  function tgDraw() {
+    const tag = tgTag.value;
+    const spec = W.ALLOWED_TAGS[tag];
+    $('#tgTxtRow').hidden = tag === 'br' || tag === 'hr';
+    $('#tgStyleBox').hidden = !spec.supportsStyle;
+    $('#tgLinkBox').hidden = !spec.supportsHref;
+    $('#tgImgBox').hidden = !spec.supportsImg;
+    $('#tgWo').textContent = tgW.value;
+    $('#tgHo').textContent = tgH.value;
+    $$('#tgTarget button').forEach(b => press(b, b.dataset.t === tgTarget));
+    $$('#tgImgState button').forEach(b => press(b, (b.dataset.b === '1') === tgBroken));
+
+    const res = W.buildTag({
+      tag,
+      textIdx: +tgTxt.value || 0,
+      colorKey: tgCol.value,
+      bgKey: tgBg.value,
+      alignKey: tgAlign.value,
+      hrefKey: tgHref.value,
+      target: tgTarget,
+      width: +tgW.value,
+      height: +tgH.value,
+      broken: tgBroken
+    });
+    if (!res) return;
+
+    $('#tgKind').textContent = res.isVoid ? 'ফাঁকা (Void) ট্যাগ' : 'কনটেইনার ট্যাগ';
+    $('#tgCode').textContent = res.rawCode;
+    tgFrame.setAttribute('srcdoc', res.srcdoc);
+
+    readout($('#tgOut'), [
+      ['ট্যাগের নাম', '&lt;' + esc(res.tag) + '&gt;'],
+      ['ক্লোজিং ট্যাগ', res.isVoid ? 'নেই (ফাঁকা ট্যাগ)' : '&lt;/' + esc(res.tag) + '&gt;'],
+      ['অ্যাট্রিবিউট সংখ্যা', bn(res.attrCount) + 'টি']
+    ]);
+    work($('#tgWork'), res.steps.map(s => [esc(s[0]), esc(s[1])]));
+  }
+
+  tgTag.addEventListener('change', () => { syncTagTexts(); tgDraw(); });
+  [tgTxt, tgCol, tgBg, tgAlign, tgHref, tgW, tgH].forEach(elIn => elIn.addEventListener('input', tgDraw));
+  $('#tgTarget').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tgTarget = b.dataset.t; tgDraw(); } });
+  $('#tgImgState').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { tgBroken = b.dataset.b === '1'; tgDraw(); } });
+  syncTagTexts();
+  tgDraw();
+
+  /* ---------- 4. Table & Span Lab ---------- */
+  const tbSvg = $('#tbSvg'), tbR = $('#tbR'), tbC = $('#tbC'), tbSR = $('#tbSR'), tbSC = $('#tbSC'), tbCS = $('#tbCS'), tbRS = $('#tbRS'), tbWarn = $('#tbWarn');
+  let tbBorder = true, tbSpacing = 0;
+
+  function tbDraw() {
+    const rows = +tbR.value, cols = +tbC.value;
+    tbSR.max = String(rows);
+    tbSC.max = String(cols);
+    if (+tbSR.value > rows) tbSR.value = String(rows);
+    if (+tbSC.value > cols) tbSC.value = String(cols);
+    const spanRow = +tbSR.value, spanCol = +tbSC.value, colspan = +tbCS.value, rowspan = +tbRS.value;
+
+    $('#tbRo').textContent = rows;
+    $('#tbCo').textContent = cols;
+    $('#tbSRo').textContent = spanRow;
+    $('#tbSCo').textContent = spanCol;
+    $('#tbCSo').textContent = colspan;
+    $('#tbRSo').textContent = rowspan;
+    press($('#tbBdr'), tbBorder);
+    $('#tbBdr').textContent = tbBorder ? 'border="1" চালু' : 'border বন্ধ';
+    press($('#tbSp'), tbSpacing > 0);
+    $('#tbSp').textContent = tbSpacing === 0 ? 'cellspacing="0"' : 'cellspacing="6"';
+
+    const m = W.buildTableModel({ rows, cols, spanRow, spanCol, colspan, rowspan, border: tbBorder, cellspacing: tbSpacing, cellpadding: 6 });
+    if (!m) return;
+
+    tbSvg.textContent = '';
+    const padX = 28, padY = 26, gridW = 368, gridH = 192;
+    const gap = tbSpacing > 0 ? 6 : 0;
+    const cw = (gridW - gap * (cols - 1)) / cols;
+    const ch = (gridH - gap * (rows - 1)) / rows;
+
+    // Column & row headers
+    for (let c = 1; c <= cols; c++) {
+      const cx = padX + (c - 1) * (cw + gap) + cw / 2;
+      el('text', { x: cx, y: 17, 'text-anchor': 'middle', class: 'tick', text: 'C' + c }, tbSvg);
+    }
+    for (let r = 1; r <= rows; r++) {
+      const cy = padY + (r - 1) * (ch + gap) + ch / 2 + 4;
+      el('text', { x: 14, y: cy, 'text-anchor': 'middle', class: 'tick', text: 'R' + r }, tbSvg);
+    }
+
+    // Draw background grid cells (normal and absorbed indicators first)
+    for (let r = 1; r <= rows; r++) {
+      for (let c = 1; c <= cols; c++) {
+        const cell = m.grid[r - 1][c - 1];
+        const x = padX + (c - 1) * (cw + gap);
+        const y = padY + (r - 1) * (ch + gap);
+        if (cell.state === 'normal') {
+          el('rect', {
+            x, y, width: cw, height: ch, rx: 6,
+            style: 'fill:var(--paper);stroke:var(' + (tbBorder ? '--ink' : '--grid-strong') + ')',
+            'stroke-width': tbBorder ? 1.5 : 1,
+            'stroke-dasharray': tbBorder ? '' : '4 3'
+          }, tbSvg);
+          el('text', { x: x + cw / 2, y: y + ch / 2 + 5, 'text-anchor': 'middle', style: 'font:600 12.5px var(--mono);fill:var(--ink)', text: cell.label }, tbSvg);
+        }
+      }
+    }
+
+    // Draw master spanning cell covering effColspan x effRowspan
+    const mx = padX + (spanCol - 1) * (cw + gap);
+    const my = padY + (spanRow - 1) * (ch + gap);
+    const mw = m.effColspan * cw + (m.effColspan - 1) * gap;
+    const mh = m.effRowspan * ch + (m.effRowspan - 1) * gap;
+    el('rect', {
+      x: mx, y: my, width: mw, height: mh, rx: 8,
+      style: 'fill:var(' + (m.overflows ? '--butter' : '--sky') + ');stroke:var(' + (m.overflows ? '--bad' : '--a') + ')',
+      'stroke-width': 2.4
+    }, tbSvg);
+
+    // Draw faint dashed ghosts of absorbed cells inside master so student SEES which cells vanished
+    m.absorbedCoords.forEach(ac => {
+      const ax = padX + (ac.c - 1) * (cw + gap);
+      const ay = padY + (ac.r - 1) * (ch + gap);
+      el('rect', { x: ax + 4, y: ay + 4, width: cw - 8, height: ch - 8, rx: 5, style: 'fill:none;stroke:var(--b);opacity:.65', 'stroke-width': 1.2, 'stroke-dasharray': '3 2' }, tbSvg);
+      el('text', { x: ax + cw / 2, y: ay + ch / 2 + 4, 'text-anchor': 'middle', style: 'font:600 10.5px var(--mono);fill:var(--b)', text: '✕ ' + ac.label }, tbSvg);
+    });
+
+    const hasSpan = m.effColspan > 1 || m.effRowspan > 1;
+    const mCol = m.overflows ? '--ink' : '--a';
+    if (hasSpan && cw < 84) {
+      el('text', {
+        x: mx + cw / 2, y: my + ch / 2 - 2, 'text-anchor': 'middle',
+        style: 'font:700 10.5px var(--mono);fill:var(' + mCol + ')',
+        text: 'R' + spanRow + 'C' + spanCol
+      }, tbSvg);
+      el('text', {
+        x: mx + cw / 2, y: my + ch / 2 + 10, 'text-anchor': 'middle',
+        style: 'font:700 9.5px var(--mono);fill:var(' + mCol + ')',
+        text: '(' + m.effColspan + '×' + m.effRowspan + ')'
+      }, tbSvg);
+    } else {
+      const masterLabel = 'R' + spanRow + 'C' + spanCol + (hasSpan ? ' (' + m.effColspan + '×' + m.effRowspan + ')' : '');
+      el('text', {
+        x: mx + cw / 2, y: my + ch / 2 + 4, 'text-anchor': 'middle',
+        style: 'font:700 ' + (cw < 84 ? 11 : 12) + 'px var(--mono);fill:var(' + mCol + ')',
+        text: masterLabel
+      }, tbSvg);
+    }
+
+    if (m.overflows) {
+      tbWarn.hidden = false;
+      tbWarn.className = 'verdict warn';
+      tbWarn.textContent = 'সতর্কতা: চাওয়া স্প্যান টেবিলের সীমা ছাড়িয়ে গেছে! R' + spanRow + 'C' + spanCol + ' থেকে সর্বোচ্চ colspan=' + m.maxColspan + ' ও rowspan=' + m.maxRowspan + ' হতে পারে—তাই কার্যকর মান সীমার ভেতরে রাখা হয়েছে।';
+    } else {
+      tbWarn.hidden = true;
+    }
+
+    $('#tbTdBadge').textContent = bn(m.emittedTdCount) + 'টি <td> (বাদ ' + bn(m.disappearedCount) + 'টি)';
+    $('#tbCode').textContent = m.rawHtml;
+
+    readout($('#tbOut'), [
+      ['মোট গ্রিড ঘর (R × C)', rows + ' × ' + cols + ' = ' + m.totalGridCells],
+      ['কার্যকর স্প্যান', 'colspan="' + m.effColspan + '", rowspan="' + m.effRowspan + '"'],
+      ['বাদ পড়া &lt;td&gt; সংখ্যা', m.effColspan + ' × ' + m.effRowspan + ' − 1 = ' + m.disappearedCount + 'টি'],
+      ['কোডে প্রকৃত &lt;td&gt;', m.emittedTdCount + 'টি']
+    ]);
+
+    const steps = [];
+    if (m.absorbedCoords.length) {
+      steps.push(['যে ঘরগুলো স্প্যানে ঢাকা পড়ে কোড থেকে বাদ গেছে', m.absorbedCoords.map(x => x.label).join(', ') + ' (মোট ' + bn(m.disappearedCount) + 'টি)']);
+    } else {
+      steps.push(['কোনো ঘর বাদ পড়েনি (colspan = 1, rowspan = 1)', 'সব ' + bn(m.totalGridCells) + 'টি ঘরই আলাদা &lt;td&gt;']);
+    }
+    const perRow = m.rowTdCounts.map((cnt, i) => 'সারি ' + bn(i + 1) + ': ' + bn(cnt) + 'টি').join(' · ');
+    steps.push(['প্রতি সারিতে &lt;td&gt; ট্যাগের সংখ্যা', perRow + ' (যোগফল = ' + m.emittedTdCount + ')']);
+    if (m.overflows) {
+      steps.push(['সীমা ছাড়ানোর নিয়ম', 'বাকি কলাম ' + m.maxColspan + ' ও বাকি সারি ' + m.maxRowspan + '; এর বেশি স্প্যান দিলে টেবিলের আকার নষ্ট হয়']);
+    }
+    work($('#tbWork'), steps);
+  }
+
+  [tbR, tbC, tbSR, tbSC, tbCS, tbRS].forEach(inp => inp.addEventListener('input', tbDraw));
+  $('#tbBdr').addEventListener('click', () => { tbBorder = !tbBorder; tbDraw(); });
+  $('#tbSp').addEventListener('click', () => { tbSpacing = tbSpacing === 0 ? 6 : 0; tbDraw(); });
+  $('#tbOver').addEventListener('click', () => {
+    tbR.value = '2'; tbC.value = '2'; tbSR.value = '2'; tbSC.value = '2'; tbCS.value = '3'; tbRS.value = '3';
+    tbDraw();
+  });
+  tbDraw();
+
+  /* ---------- CSS & Tag Sort Game (Section 4.5) ---------- */
+  sortGame($('#webSort'), $('#webSortScore'), [
+    ['&lt;br&gt;, &lt;hr&gt;, &lt;img&gt;, &lt;meta&gt; — ক্লোজিং ট্যাগ নেই', 'void', 'এগুলো ফাঁকা বা এম্পটি (void) ট্যাগ।'],
+    ['&lt;p style=&quot;color: red;&quot;&gt;সরাসরি ট্যাগে স্টাইল&lt;/p&gt;', 'inline', 'ট্যাগের ভেতরে style অ্যাট্রিবিউটে লেখা হয় Inline CSS।'],
+    ['&lt;head&gt;-এর ভেতরে &lt;style&gt;...&lt;/style&gt; ব্লকে লেখা নিয়ম', 'internal', 'একই ফাইলের head-এ থাকা স্টাইল হলো Internal CSS।'],
+    ['&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;', 'external', 'আলাদা .css ফাইল যুক্ত করাই External CSS।'],
+    ['&lt;div&gt; — নতুন লাইন থেকে পুরো প্রস্থ জুড়ে বসে', 'block', 'div একটি ব্লক-লেভেল ধারক এলিমেন্ট।'],
+    ['&lt;span&gt; — একই লাইনের ভেতরে নির্দিষ্ট শব্দে স্টাইল দেয়', 'inlineEl', 'span হলো ইনলাইন এলিমেন্ট, লাইন ভাঙে না।']
+  ], [['void', 'ফাঁকা ট্যাগ'], ['block', 'ব্লক (div)'], ['inlineEl', 'ইনলাইন (span)'], ['inline', 'Inline CSS'], ['internal', 'Internal CSS'], ['external', 'External CSS']]);
+
+  /* ---------- 5. Find the Bug Lab (6 snippets) ---------- */
+  let bgCurId = 1;
+  const bgSolved = {};
+
+  const bgTabs = $('#bgTabs');
+  W.BUG_CASES.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'b';
+    b.dataset.id = String(c.id);
+    b.textContent = '#' + bn(c.id);
+    bgTabs.appendChild(b);
+  });
+
+  function renderCodeLines(container, lines, hitLine, mode) {
+    container.innerHTML = '';
+    lines.forEach((ln, idx) => {
+      const row = document.createElement('div');
+      row.className = 'bug-line' + (hitLine === idx + 1 ? ' ' + mode : '');
+      const num = document.createElement('span');
+      num.className = 'ln';
+      num.textContent = String(idx + 1);
+      const code = document.createElement('span');
+      code.textContent = ln;
+      row.appendChild(num);
+      row.appendChild(code);
+      container.appendChild(row);
+    });
+  }
+
+  function bgDraw() {
+    const c = W.BUG_CASES[bgCurId - 1];
+    const picked = bgSolved[bgCurId];
+    const answered = picked !== undefined;
+    const verdictRes = answered ? W.checkBugAnswer(bgCurId, picked) : null;
+
+    $$('#bgTabs button').forEach(b => {
+      const id = +b.dataset.id;
+      const done = bgSolved[id] !== undefined && bgSolved[id] === W.BUG_CASES[id - 1].answer;
+      b.textContent = (done ? '✓ ' : '') + '#' + bn(id);
+      press(b, id === bgCurId);
+    });
+
+    $('#bgTitle').textContent = c.titleBn;
+    renderCodeLines($('#bgCode'), c.lines, answered ? c.bugLine : -1, 'hit');
+
+    const fixWrap = $('#bgFixWrap');
+    fixWrap.hidden = !answered;
+    if (answered) renderCodeLines($('#bgFix'), c.fixedLines, c.bugLine, 'fix');
+
+    const optsBox = $('#bgOpts');
+    optsBox.innerHTML = '';
+    c.options.forEach((optTxt, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = ['ক. ', 'খ. ', 'গ. ', 'ঘ. '][idx] + optTxt;
+      if (answered) {
+        if (idx === c.answer) btn.classList.add('right');
+        else if (idx === picked) btn.classList.add('wrong');
+      }
+      btn.addEventListener('click', () => {
+        if (bgSolved[bgCurId] !== undefined) return;
+        bgSolved[bgCurId] = idx;
+        bgDraw();
+      });
+      optsBox.appendChild(btn);
+    });
+
+    const vBox = $('#bgVerdict');
+    if (verdictRes) {
+      vBox.hidden = false;
+      vBox.className = 'verdict ' + (verdictRes.correct ? 'ok' : 'no');
+      vBox.textContent = verdictRes.correct
+        ? 'সঠিক! লাইন ' + bn(verdictRes.bugLine) + '-এ ' + verdictRes.bugTypeBn + ' ছিল।'
+        : 'ভুল উত্তর। লাইন ' + bn(verdictRes.bugLine) + '-এ আসল ভুলটি হলো: ' + verdictRes.bugTypeBn + '।';
+    } else {
+      vBox.hidden = true;
+    }
+
+    const okCount = W.BUG_CASES.filter(x => bgSolved[x.id] === x.answer).length;
+    const triedCount = Object.keys(bgSolved).length;
+    readout($('#bgOut'), [
+      ['বর্তমান সমস্যা', bn(bgCurId) + ' / ' + bn(W.BUG_CASES.length)],
+      ['সঠিক সমাধান', bn(okCount) + ' / ' + bn(W.BUG_CASES.length) + ' (চেষ্টা ' + bn(triedCount) + ')'],
+      ['ভুলের ধরন', answered ? esc(c.bugTypeBn) : 'উত্তর বেছে নিলে দেখাবে']
+    ]);
+
+    if (answered) {
+      work($('#bgWork'), [
+        ['কেন ভুল হলো (লাইন ' + bn(c.bugLine) + ')', esc(c.explainBn)],
+        ['সংশোধিত কোড', esc(c.fixedLines.join(' '))]
+      ]);
+    } else {
+      work($('#bgWork'), [
+        ['কোডটি মনোযোগ দিয়ে পড়ো: ট্যাগ বন্ধ আছে কি না, নেস্টিং ঠিক আছে কি না, উদ্ধৃতি চিহ্ন ও অ্যাট্রিবিউটের নাম যাচাই করো।', '']
+      ]);
+    }
+  }
+
+  bgTabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { bgCurId = +b.dataset.id; bgDraw(); } });
+  $('#bgNext').addEventListener('click', () => { bgCurId = (bgCurId % W.BUG_CASES.length) + 1; bgDraw(); });
+  $('#bgReset').addEventListener('click', () => { Object.keys(bgSolved).forEach(k => delete bgSolved[k]); bgCurId = 1; bgDraw(); });
+  bgDraw();
+
+  /* ---------- 6. Site Structure Map (Extra / বাড়তি জানা) ---------- */
+  const stSvg = $('#stSvg'), stFromBox = $('#stFrom'), stToBox = $('#stTo');
+  let stKind = 'tree', stFrom = 'D', stTo = 'F';
+
+  W.SITE_NODES.forEach(n => {
+    const bf = document.createElement('button'); bf.type = 'button'; bf.className = 'b'; bf.dataset.n = n.id; bf.textContent = n.id; stFromBox.appendChild(bf);
+    const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'b'; bt.dataset.n = n.id; bt.textContent = n.id; stToBox.appendChild(bt);
+  });
+
+  function stDraw() {
+    $$('#stKind button').forEach(b => press(b, b.dataset.k === stKind));
+    $$('#stFrom button').forEach(b => press(b, b.dataset.n === stFrom));
+    $$('#stTo button').forEach(b => press(b, b.dataset.n === stTo));
+
+    const struct = W.SITE_STRUCTURES[stKind];
+    const res = W.shortestClicks(stKind, stFrom, stTo);
+    if (!struct || !res) return;
+
+    const usedSet = new Set(res.edgesUsed.map(([u, v]) => u < v ? u + '-' + v : v + '-' + u));
+    const pathSet = new Set(res.path);
+    stSvg.textContent = '';
+
+    // Draw edges
+    struct.edges.forEach(([u, v]) => {
+      const p1 = struct.positions[u], p2 = struct.positions[v];
+      const key = u < v ? u + '-' + v : v + '-' + u;
+      const hi = usedSet.has(key);
+      el('line', {
+        x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+        style: 'stroke:var(' + (hi ? '--a' : '--grid-strong') + ');opacity:' + (hi ? '1' : '.75'),
+        'stroke-width': hi ? 3.8 : 1.8
+      }, stSvg);
+    });
+
+    // Hop number badges on active edges
+    res.edgesUsed.forEach(([u, v], idx) => {
+      const p1 = struct.positions[u], p2 = struct.positions[v];
+      const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+      el('circle', { cx: mx, cy: my, r: 10, style: 'fill:var(--a)' }, stSvg);
+      el('text', { x: mx, y: my + 4, 'text-anchor': 'middle', style: 'font:700 11px var(--mono);fill:var(--on-a)', text: String(idx + 1) }, stSvg);
+    });
+
+    // Draw nodes (tappable to change destination!)
+    W.SITE_NODES.forEach(n => {
+      const pos = struct.positions[n.id];
+      const isFrom = n.id === stFrom, isTo = n.id === stTo, onPath = pathSet.has(n.id);
+      const fill = isFrom ? '--a' : isTo ? '--b' : onPath ? '--hl' : '--paper';
+      const txtCol = (isFrom || isTo) ? '--on-a' : onPath ? '--hl-ink' : '--ink';
+      const g = el('g', { class: 'node-g', tabindex: '0', role: 'button', 'aria-label': 'পাতা ' + n.id + ' (' + n.nameBn + ')-কে গন্তব্য করো' }, stSvg);
+      el('circle', { cx: pos.x, cy: pos.y, r: 21, style: 'fill:var(' + fill + ');stroke:var(' + (onPath ? '--ink' : '--grid-strong') + ')', 'stroke-width': onPath ? 2.2 : 1.5 }, g);
+      el('text', { x: pos.x, y: pos.y + 5, 'text-anchor': 'middle', style: 'font:700 15px var(--mono);fill:var(' + txtCol + ')', text: n.id }, g);
+      text(g, pos.x, pos.y + 34, n.nameBn, '--muted', { 'text-anchor': 'middle', style: 'font:600 11px var(--body);fill:var(--muted)' });
+      const pickNode = () => { stTo = n.id; stDraw(); };
+      g.addEventListener('click', pickNode);
+      g.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pickNode(); } });
+    });
+
+    readout($('#stOut'), [
+      ['কাঠামো', esc(struct.nameBn)],
+      ['মোট সংযোগ (লিংক)', bn(res.totalEdges) + 'টি'],
+      ['সর্বনিম্ন ক্লিক (' + stFrom + ' → ' + stTo + ')', res.clicks === 0 ? '০ ক্লিক (একই পাতা)' : bn(res.clicks) + ' ক্লিক'],
+      ['সংক্ষিপ্ততম পথ', res.path.join(' → ')]
+    ]);
+
+    const steps = [[esc(struct.descBn), '']];
+    if (res.clicks === 0) {
+      steps.push(['শুরু ও গন্তব্য একই পাতা (' + stFrom + '), তাই কোনো ক্লিক লাগবে না।', 'ক্লিক = 0']);
+    } else {
+      const nodeMap = Object.fromEntries(W.SITE_NODES.map(x => [x.id, x.nameBn]));
+      const named = res.path.map(id => id + ' (' + nodeMap[id] + ')').join(' → ');
+      steps.push(['সবচেয়ে কম ক্লিকের পথ (মোট ' + bn(res.clicks) + ' ধাপ)', esc(named)]);
+      if (res.pathCount > 1) {
+        steps.push(['সমান দৈর্ঘ্যের মোট ' + bn(res.pathCount) + 'টি পথ আছে; বর্ণানুক্রমিকভাবে (A→F) প্রথমটি দেখানো হয়েছে।', '']);
+      }
+    }
+    work($('#stWork'), steps);
+  }
+
+  $('#stKind').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stKind = b.dataset.k; stDraw(); } });
+  stFromBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stFrom = b.dataset.n; stDraw(); } });
+  stToBox.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { stTo = b.dataset.n; stDraw(); } });
+  stDraw();
+
+  /* ---------- MCQ: 24 questions (6×ক, 6×খ, 6×গ, 6×ঘ), all in-book syllabus ---------- */
+  const R = String.raw;
+  const Q = [
+    ['ওয়ার্ল্ড ওয়াইড ওয়েব (WWW)-এর উদ্ভাবক কে?', ['চার্লস ব্যাবেজ', 'অ্যালান টিউরিং', 'টিম বার্নার্স-লি', 'ভিন্টন সার্ফ'], 2, '১৯৮৯ সালে CERN-এ টিম বার্নার্স-লি WWW প্রস্তাব করেন ও প্রথম ব্রাউজার বানান। ভিন্টন সার্ফ TCP/IP প্রোটোকলের অন্যতম সহ-উদ্ভাবক, WWW-এর নন।'],
+    ['ডোমেইন নেমকে (যেমন example.com) সংশ্লিষ্ট IP অ্যাড্রেসে রূপান্তর করে কোনটি?', ['DNS', 'HTTP', 'HTML', 'FTP'], 0, 'DNS (Domain Name System) ইন্টারনেটের ফোনবুকের মতো ডোমেইন নেমকে সংখ্যাসূচক IP অ্যাড্রেসে বদলে দেয়। HTTP হলো ওয়েবপেজ আদান-প্রদানের প্রোটোকল।'],
+    ['HTTPS এবং HTTP-এর ডিফল্ট পোর্ট নম্বর যথাক্রমে কত?', ['80 ও 443', '21 ও 80', '443 ও 25', '443 ও 80'], 3, 'নিরাপদ HTTPS চলে পোর্ট 443-এ এবং সাধারণ HTTP চলে পোর্ট 80-এ। প্রশ্নটিতে HTTPS আগে চাওয়া হয়েছে, তাই 443 ও 80 সঠিক; 80 ও 443 ক্রম উল্টো।'],
+    ['যে ওয়েবসাইটের তথ্য সবার জন্য একই থাকে এবং কোড পরিবর্তন না করলে বদলায় না, তাকে কী বলে?', ['ডাইনামিক ওয়েবসাইট', 'স্ট্যাটিক ওয়েবসাইট', 'ক্লায়েন্ট অ্যাপ', 'পোর্টাল'], 1, 'স্ট্যাটিক ওয়েবসাইট শুধু HTML/CSS-এ তৈরি স্থির পাতা দেখায়। ডাইনামিক ওয়েবসাইট ডেটাবেজ ও ব্যবহারকারীর ইনপুট অনুযায়ী তাৎক্ষণিকভাবে বদলায়।'],
+    ['নিচের কোনটি সার্ভার-সাইড (Server-side) প্রোগ্রামিং ভাষার উদাহরণ?', ['Python ও PHP', 'HTML ও CSS', 'শুধু HTML', 'XML ও CSS'], 0, 'Python, PHP, Java ও Ruby সার্ভারের ভেতরে চলে ডাইনামিক পাতা তৈরি করে। HTML ও CSS হলো ক্লায়েন্ট-সাইড (ব্রাউজারে চলে) মার্কআপ ও স্টাইল ভাষা।'],
+    ['<span class="mono">https://notice.example.com/2026/exam.html</span> ঠিকানায় <span class="mono">notice.example.com</span> অংশটি কী?', ['প্রোটোকল', 'ফাইলের নাম', 'পাথ', 'ডোমেইন নেম'], 3, '<span class="mono">://</span>-এর পর এবং প্রথম <span class="mono">/</span>-এর আগের অংশটুকু ডোমেইন নেম। <span class="mono">https</span> হলো প্রোটোকল আর <span class="mono">exam.html</span> হলো ফাইলের নাম।'],
+    ['HTML কী ধরনের ভাষা?', ['উচ্চস্তরের প্রোগ্রামিং ভাষা', 'অ্যাসেম্বলি ভাষা', 'মার্কআপ ভাষা', 'কুয়েরি ভাষা'], 2, 'HTML (HyperText Markup Language) হলো মার্কআপ ভাষা—এটি ট্যাগ দিয়ে ডকুমেন্টের কাঠামো চিহ্নিত করে। এতে লুপ বা গাণিতিক গণনা হয় না, তাই এটি প্রোগ্রামিং ভাষা নয়।'],
+    ['একটি HTML ডকুমেন্ট যে HTML5 মানদণ্ডে লেখা তা ব্রাউজারকে জানাতে সবার ওপরে কী লেখা হয়?', ['<span class="mono">&lt;html5&gt;</span>', '<span class="mono">&lt;!DOCTYPE html&gt;</span>', '<span class="mono">&lt;head version=&quot;5&quot;&gt;</span>', '<span class="mono">&lt;meta html=&quot;5&quot;&gt;</span>'], 1, '<span class="mono">&lt;!DOCTYPE html&gt;</span> ঘোষণাটি ব্রাউজারকে মানসম্মত HTML5 মোডে পাতাটি রেন্ডার করতে নির্দেশ দেয়। <span class="mono">&lt;html5&gt;</span> নামে কোনো ট্যাগ নেই।'],
+    ['নিচের কোনটি ফাঁকা বা এম্পটি (void/empty) ট্যাগের দল?', ['<span class="mono">&lt;p&gt;, &lt;br&gt;, &lt;div&gt;</span>', '<span class="mono">&lt;a&gt;, &lt;img&gt;, &lt;span&gt;</span>', '<span class="mono">&lt;h1&gt;, &lt;hr&gt;, &lt;li&gt;</span>', '<span class="mono">&lt;br&gt;, &lt;hr&gt;, &lt;img&gt;</span>'], 3, '<span class="mono">&lt;br&gt;</span>, <span class="mono">&lt;hr&gt;</span> ও <span class="mono">&lt;img&gt;</span>—এই তিনটির কোনো ক্লোজিং ট্যাগ নেই। অন্য অপশনগুলোতে <span class="mono">&lt;p&gt;</span>, <span class="mono">&lt;a&gt;</span> বা <span class="mono">&lt;h1&gt;</span> কনটেইনার ট্যাগ আছে।'],
+    ['HTML-এ সবচেয়ে বড় এবং সবচেয়ে ছোট শিরোনাম (heading) ট্যাগ কোন দুটি?', ['<span class="mono">&lt;h1&gt;</span> সবচেয়ে বড়, <span class="mono">&lt;h6&gt;</span> সবচেয়ে ছোট', '<span class="mono">&lt;h6&gt;</span> সবচেয়ে বড়, <span class="mono">&lt;h1&gt;</span> সবচেয়ে ছোট', '<span class="mono">&lt;head&gt;</span> সবচেয়ে বড়, <span class="mono">&lt;h6&gt;</span> সবচেয়ে ছোট', '<span class="mono">&lt;h1&gt;</span> সবচেয়ে বড়, <span class="mono">&lt;h5&gt;</span> সবচেয়ে ছোট'], 0, 'শিরোনাম ট্যাগ <span class="mono">h1</span> থেকে <span class="mono">h6</span> পর্যন্ত ৬টি; <span class="mono">h1</span> সবচেয়ে বড় এবং <span class="mono">h6</span> সবচেয়ে ছোট। <span class="mono">&lt;head&gt;</span> শিরোনাম নয়, ডকুমেন্টের মেটাডেটা ধারক।'],
+    ['ওয়েবপেজে <span class="mono">H<sub>2</sub>O</span> এবং <span class="mono">x<sup>3</sup></span> লিখতে যথাক্রমে কোন ট্যাগ দুটি ব্যবহার করতে হয়?', ['<span class="mono">&lt;sup&gt;</span> ও <span class="mono">&lt;sub&gt;</span>', '<span class="mono">&lt;sub&gt;</span> ও <span class="mono">&lt;sup&gt;</span>', '<span class="mono">&lt;down&gt;</span> ও <span class="mono">&lt;up&gt;</span>', '<span class="mono">&lt;small&gt;</span> ও <span class="mono">&lt;big&gt;</span>'], 1, 'নিচে নামাতে <span class="mono">&lt;sub&gt;</span> (subscript) আর ওপরে তুলতে <span class="mono">&lt;sup&gt;</span> (superscript) লাগে। <span class="mono">&lt;sup&gt;</span> ও <span class="mono">&lt;sub&gt;</span> অপশনটিতে ক্রম উল্টে দেওয়া আছে।'],
+    ['HTML ট্যাগের সঠিক নেস্টিং কোনটি?', ['<span class="mono">&lt;p&gt;&lt;em&gt;বাংলা&lt;/p&gt;&lt;/em&gt;</span>', '<span class="mono">&lt;p&gt;&lt;b&gt;বাংলা&lt;/p&gt;&lt;/b&gt;</span>', '<span class="mono">&lt;p&gt;&lt;em&gt;বাংলা&lt;/em&gt;&lt;/p&gt;</span>', '<span class="mono">&lt;strong&gt;&lt;p&gt;বাংলা&lt;/strong&gt;&lt;/p&gt;</span>'], 2, 'ভেতরে যে ট্যাগ পরে খোলা হয়েছে (<span class="mono">&lt;em&gt;</span>), সেটি আগে বন্ধ (<span class="mono">&lt;/em&gt;</span>) করতে হয়। অন্য তিনটিতে ট্যাগ ওভারল্যাপ হয়েছে।'],
+    ['<span class="mono">&lt;ol type=&quot;A&quot; start=&quot;4&quot;&gt;</span> দিয়ে শুরু হওয়া তালিকার প্রথম আইটেমের সামনে কী বসবে?', ['4', 'D', 'E', 'C'], 1, 'ইংরেজি বর্ণমালায় ৪র্থ অক্ষর হলো D (A=1, B=2, C=3, D=4)। <span class="mono">type=&quot;A&quot;</span> থাকায় সংখ্যা 4 নয়, অক্ষর D দেখাবে।'],
+    ['হাইপারলিংকটি নতুন ব্রাউজার ট্যাবে খুলতে <span class="mono">&lt;a&gt;</span> ট্যাগে কোন অ্যাট্রিবিউট ও মান দিতে হয়?', ['<span class="mono">open=&quot;new&quot;</span>', '<span class="mono">href=&quot;_blank&quot;</span>', '<span class="mono">tab=&quot;new&quot;</span>', '<span class="mono">target=&quot;_blank&quot;</span>'], 3, '<span class="mono">target=&quot;_blank&quot;</span> লিংকটিকে নতুন ট্যাবে খোলে। <span class="mono">href</span>-এ গন্তব্য URL বসে, <span class="mono">_blank</span> নয়।'],
+    ['কোনো কারণে <span class="mono">&lt;img&gt;</span> ট্যাগের ছবিটি লোড না হলে ব্রাউজার কোন অ্যাট্রিবিউটের লেখাটি দেখায়?', ['<span class="mono">alt</span>', '<span class="mono">src</span>', '<span class="mono">title</span>', '<span class="mono">caption</span>'], 0, '<span class="mono">alt</span> (alternative text) ছবি না এলে বিকল্প বিবরণ দেখায় এবং স্ক্রিন রিডারে সাহায্য করে। <span class="mono">title</span> শুধু মাউস রাখলে টুলটিপ দেখায়।'],
+    ['একটি 3×4 (৩ সারি, ৪ কলাম) টেবিলের ১ম সারির ১ম ঘরে <span class="mono">colspan=&quot;2&quot; rowspan=&quot;2&quot;</span> বসালে মোট কয়টি <span class="mono">&lt;td&gt;</span> কোড থেকে বাদ পড়বে?', ['১টি', '২টি', '৩টি', '৪টি'], 2, 'সূত্র: বাদ পড়া সেল = (colspan × rowspan) − 1 = (2 × 2) − 1 = 3 (অর্থাৎ ৩টি)। মোট দখলকৃত ঘর ৪টি, তার মধ্যে মূল সেলটি নিজে ১টি, তাই বাদ পড়ে ৩টি।'],
+    ['টেবিলের একটি সেলের বর্ডার থেকে তার ভেতরের লেখার দূরত্ব বাড়াতে কোন অ্যাট্রিবিউট ব্যবহার হয়?', ['<span class="mono">cellspacing</span>', '<span class="mono">border</span>', '<span class="mono">colspan</span>', '<span class="mono">cellpadding</span>'], 3, '<span class="mono">cellpadding</span> সেলের ভেতরের ফাঁকা জায়গা বাড়ায়। <span class="mono">cellspacing</span> বাড়ায় দুটি আলাদা সেলের মাঝের বাইরের ফাঁক।'],
+    ['HTML কোডে এমন মন্তব্য (comment) লিখতে কোন চিহ্ন ব্যবহার হয় যা ব্রাউজারে দেখা যাবে না?', ['<span class="mono">// মন্তব্য</span>', '<span class="mono">&lt;!-- মন্তব্য --&gt;</span>', '<span class="mono">/* মন্তব্য */</span>', '<span class="mono">&lt;comment&gt;মন্তব্য&lt;/comment&gt;</span>'], 1, 'HTML কমেন্ট লেখা হয় <span class="mono">&lt;!-- ... --&gt;</span> দিয়ে। <span class="mono">/* ... */</span> হলো CSS কমেন্ট আর <span class="mono">//</span> হলো JS/C কমেন্ট।'],
+    ['সব কম্পিউটারে ওয়েবপেজের বাংলা লেখা সঠিকভাবে দেখাতে <span class="mono">&lt;head&gt;</span>-এর ভেতরে কোন ট্যাগটি জরুরি?', ['<span class="mono">&lt;meta charset=&quot;utf-8&quot;&gt;</span>', '<span class="mono">&lt;font lang=&quot;bn&quot;&gt;</span>', '<span class="mono">&lt;bangla charset=&quot;on&quot;&gt;</span>', '<span class="mono">&lt;title charset=&quot;utf-8&quot;&gt;</span>'], 0, '<span class="mono">&lt;meta charset=&quot;utf-8&quot;&gt;</span> ইউনিকোড UTF-8 এনকোডিং চালু করে, যা বাংলাসহ সব ভাষা সমর্থন করে। <span class="mono">&lt;title&gt;</span>-এ <span class="mono">charset</span> অ্যাট্রিবিউট হয় না।'],
+    ['একটি অনুচ্ছেদের মাঝের শুধু দুটি শব্দকে লাল রং করতে কোন ট্যাগটি সবচেয়ে উপযুক্ত?', ['<span class="mono">&lt;div&gt;</span>', '<span class="mono">&lt;hr&gt;</span>', '<span class="mono">&lt;span&gt;</span>', '<span class="mono">&lt;table&gt;</span>'], 2, '<span class="mono">&lt;span&gt;</span> ইনলাইন এলিমেন্ট হওয়ায় লাইন না ভেঙেই নির্দিষ্ট শব্দে স্টাইল দেয়। <span class="mono">&lt;div&gt;</span> ব্লক এলিমেন্ট হওয়ায় নতুন লাইনে ভেঙে যেত।'],
+    ['একটি <span class="mono">&lt;p&gt;</span> ট্যাগে External CSS-এ <span class="mono">color: blue;</span>, Internal CSS-এ <span class="mono">color: green;</span> এবং Inline <span class="mono">style=&quot;color: red;&quot;</span> থাকলে লেখাটি কোন রঙের দেখাবে?', ['green (সবুজ)', 'red (লাল)', 'blue (নীল)', 'কালো'], 1, 'স্টাইল ওভাররাইডিংয়ের নিয়মে সরাসরি ট্যাগে লেখা Inline CSS-এর অগ্রাধিকার Internal ও External দুটোর চেয়েই বেশি। তাই লাল (red) দেখাবে।'],
+    ['CSS-এ <span class="mono">rgba(0, 0, 0, 0.2)</span> রংটি কী নির্দেশ করে?', ['২০% গাঢ় (হালকা স্বচ্ছ) কালো', '২০% স্বচ্ছ সাদা', 'পুরো গাঢ় নীল', '৮০% গাঢ় লাল'], 0, 'RGB-তে <span class="mono">(0, 0, 0)</span> হলো কালো (সাদা হলো <span class="mono">255, 255, 255</span>) এবং চতুর্থ মান <span class="mono">0.2</span> হলো ২০% অস্বচ্ছতা (opacity), অর্থাৎ রংটি ৮০% স্বচ্ছ।'],
+    ['ওয়েবসাইট তৈরির আগে পাতার কোন অংশে কী বসবে তার কাঠামোগত খসড়া নকশাকে কী বলে?', ['হোস্টিং', 'ডোমেইন', 'সার্চ ইঞ্জিন', 'ওয়্যারফ্রেম'], 3, 'কোড লেখার আগে তৈরি পাতার কাঠামোগত খসড়া নকশাকে ওয়্যারফ্রেম (wireframe) বলে। হোস্টিং হলো সার্ভারে ফাইল রাখার জায়গা।'],
+    ['সার্চ ইঞ্জিন ওয়েবপেজ খুঁজে ব্যবহারকারীর সামনে দেখাতে প্রধানত কোন তিনটি ধাপ অনুসরণ করে?', ['কোডিং, হোস্টিং ও ডোমেইন', 'বাইনারি, অক্টাল ও হেক্সাডেসিমেল', 'ক্রলিং, ইনডেক্সিং ও র‍্যাংকিং', 'ইনলাইন, ইন্টারনাল ও এক্সটারনাল'], 2, 'সার্চ ইঞ্জিন প্রথমে ওয়েবপেজ ঘুরে পড়ে (ক্রলিং), সূচিতে সাজায় (ইনডেক্সিং), এবং খোঁজার সময় প্রাসঙ্গিকতা অনুযায়ী আগে দেখায় (র‍্যাংকিং)। কোডিং, হোস্টিং ও ডোমেইন হলো ওয়েবসাইট তৈরি ও প্রকাশের ধাপ, সার্চ ইঞ্জিনের কাজের ধাপ নয়।']
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
