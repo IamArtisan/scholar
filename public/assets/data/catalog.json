@@ -831,7 +831,30 @@
                 { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
               ]
             },
-            { "n": 5, "slug": "programming-basics", "kind": "chapter", "title": "প্রোগ্রামিংয়ের ধারণা ও পাইথনের শুরু", "en": "Programming Concepts and Python Basics", "status": "soon" },
+            {
+              "n": 5,
+              "slug": "programming-basics",
+              "kind": "chapter",
+              "title": "প্রোগ্রামিংয়ের ধারণা ও পাইথনের শুরু",
+              "en": "Programming Concepts and Python Basics",
+              "status": "auto-published",
+              "publishedAt": "2026-12-25",
+              "sections": 11,
+              "summary": "প্রোগ্রাম ও ভাষার পাঁচ প্রজন্ম (1GL–5GL), অ্যাসেম্বলার-কম্পাইলার-ইন্টারপ্রেটার, প্রোগ্রাম ডিজাইন মডেল (কাঠামোগত, মডুলার, OOP-এর চার নীতি, টপ-ডাউন ও বটম-আপ), কম্পিউটেশনাল থিংকিং ও IPO, অ্যালগরিদম, ফ্লোচার্ট, ড্রাই রান ও ট্রেস টেবিল, পাইথন ৩ পরিবেশ, চলক ও নামকরণের নিয়ম, int-float-str-bool, print-input-টাইপ কাস্টিং এবং গাণিতিক-তুলনামূলক-লজিক্যাল অপারেটর। চা বানানোর রোবট, ফ্লোচার্ট রানার, টাইপ বাক্স ও এক্সপ্রেশন ইভ্যালুয়েটর ল্যাব, ১০টি উদাহরণ, ৪টি সৃজনশীল ও ২২টি MCQ।",
+              "topics": [
+                { "t": "প্রোগ্রাম ও ভাষার ৫ প্রজন্ম", "a": "languages", "k": "প্রোগ্রাম প্রোগ্রামিং ভাষা পাঁচ প্রজন্ম 1GL 2GL 3GL 4GL 5GL মেশিন অ্যাসেম্বলি উচ্চস্তর নেমোনিক SQL Prolog programming language generations mnemonic" },
+                { "t": "অনুবাদক প্রোগ্রাম", "a": "translators", "k": "অনুবাদক সোর্স কোড মেশিন কোড অবজেক্ট ফাইল অ্যাসেম্বলার কম্পাইলার ইন্টারপ্রেটার ডিবাগিং translator assembler compiler interpreter debugging" },
+                { "t": "ডিজাইন মডেল ও কম্পিউটেশনাল থিংকিং", "a": "design-models", "k": "কাঠামোগত মডুলার অবজেক্ট ওরিয়েন্টেড OOP এনক্যাপসুলেশন অ্যাবস্ট্রাকশন ইনহ্যারিটেন্স পলিমরফিজম টপ-ডাউন বটম-আপ কম্পিউটেশনাল থিংকিং IPO structured modular computational thinking" },
+                { "t": "অ্যালগরিদম, ফ্লোচার্ট ও ড্রাই রান", "a": "flowchart", "k": "অ্যালগরিদম সিউডোকোড ফ্লোচার্ট প্রবাহচিত্র প্রতীক টার্মিনেটর রম্বস সামান্তরিক ড্রাই রান ট্রেস টেবিল algorithm pseudocode flowchart dry run trace table" },
+                { "t": "পাইথন পরিবেশ ও প্রথম প্রোগ্রাম", "a": "python-setup", "k": "পাইথন ৩ ইনস্টলেশন PATH IDLE Thonny VS Code Pydroid 3 Google Colab print comment Python 3 setup" },
+                { "t": "চলক, নামকরণ ও ডেটা টাইপ", "a": "variables-types", "k": "চলক ভ্যারিয়েবল ধ্রুবক নামকরণ কীওয়ার্ড int float str bool type variable constant identifier keyword data types" },
+                { "t": "ইনপুট, আউটপুট ও টাইপ কাস্টিং", "a": "io-casting", "k": "ইনপুট আউটপুট input print টাইপ কাস্টিং ValueError bool False type casting" },
+                { "t": "অপারেটর ও প্রাধান্যক্রম", "a": "operators", "k": "অপারেটর গাণিতিক তুলনামূলক লজিক্যাল ফ্লোর ডিভিশন মডুলাস সূচক প্রাধান্যক্রম ZeroDivisionError chained comparison operators precedence and or not" },
+                { "t": "নিয়ম ও অপারেটর সারসংক্ষেপ", "a": "formulas", "k": "সূত্র নিয়ম প্রতীক অপারেটর সারসংক্ষেপ reference sheet" },
+                { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative questions" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
+              ]
+            },
             { "n": 5, "slug": "python-conditions-and-loops", "kind": "chapter", "title": "পাইথনে শর্ত ও লুপ", "en": "Conditions and Loops in Python", "status": "soon" },
             { "n": 5, "slug": "python-data-and-functions", "kind": "chapter", "title": "পাইথনে ডেটা স্ট্রাকচার, ফাংশন ও ফাইল", "en": "Data Structures, Functions and Files in Python", "status": "soon" },
             { "n": 5, "slug": "c-programming-basics", "kind": "chapter", "title": "সি ভাষার শুরু (এইচএসসি ২০২৭)", "en": "C Programming Basics (HSC 2027)", "status": "soon" },
