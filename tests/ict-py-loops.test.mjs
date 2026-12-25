@@ -420,9 +420,13 @@ test('all MCQ Python snippets match real Python 3', () => {
   assert.equal(pyRun('try:\n compile("if x = 10: pass", "<t>", "exec")\nexcept SyntaxError:\n print("SyntaxError")').trim(), 'SyntaxError');
 });
 
-test('page hygiene: zero C code, exact const Q MCQ format, balanced 6/6/6/6 answers', () => {
+test('page hygiene: zero C code, escaped pre.code, exact const Q MCQ format, balanced 6/6/6/6 answers', () => {
   assert.doesNotMatch(PAGE, /#include|printf\s*\(|scanf\s*\(|int\s+main\s*\(/, 'must contain zero C code');
   assert.doesNotMatch(PAGE, /\{\{/, 'must contain no double opening braces');
+  for (const m of PAGE.matchAll(/<pre class="code">([\s\S]*?)<\/pre>/g)) {
+    assert.doesNotMatch(m[1], /[<>"]/, 'pre.code blocks must escape <, >, "');
+    assert.doesNotMatch(m[1], /&(?!lt;|gt;|amp;|quot;)/, 'pre.code blocks must escape &');
+  }
   const m = PAGE.match(/const Q = \[([\s\S]*?)\n  \];\n  Scholar\.mcq\(Q\);/);
   assert.ok(m, 'MCQs must use exact const Q = [ ... \\n  ];\\n  Scholar.mcq(Q); format');
 

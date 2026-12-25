@@ -140,11 +140,11 @@ table.t.mono-t td{font-family:var(--mono);font-size:13.8px}
 </ol>
 
 <pre class="code">temp = 37
-if temp >= 35:
-    print("খুব গরম")
-    print("পানি বেশি খাও")
+if temp &gt;= 35:
+    print(&quot;খুব গরম&quot;)
+    print(&quot;পানি বেশি খাও&quot;)
 else:
-    print("আবহাওয়া সহনীয়")</pre>
+    print(&quot;আবহাওয়া সহনীয়&quot;)</pre>
 <p>এখানে ২য় লাইনের শেষে কোলন (<span class="mono">:</span>) আছে, আর পরের দুটি <span class="mono">print</span> লাইনের শুরুতে ৪টি করে স্পেস আছে—তাই দুটিই <span class="mono">if</span> ব্লকের অংশ।</p>
 
 <h3>একাধিক শর্ত (<span class="mono">elif</span>), নেস্টেড <span class="mono">if</span> এবং শর্তের ক্রম</h3>
@@ -190,13 +190,13 @@ else:
 <div class="row"><b>প্রদত্ত</b><div>বয়স অনুযায়ী তিনটি ধাপ: <span class="mono">age &lt; 5</span> → 0 টাকা; <span class="mono">5 &lt;= age &lt;= 18</span> → 25 টাকা; <span class="mono">age &gt; 18</span> → 50 টাকা।</div></div>
 <div class="row idea"><b>ধারণা</b><div>প্রথম শর্ত <span class="mono">age &lt; 5</span> মিথ্যা হলেই <span class="mono">elif</span>-এ আসবে, তাই সেখানে শুধু <span class="mono">age &lt;= 18</span> লিখলেই ৫ থেকে ১৮ বোঝায়।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
-  <li>পাইথন কোড:<pre class="code">age = int(input("বয়স লিখো: "))
+  <li>পাইথন কোড:<pre class="code">age = int(input(&quot;বয়স লিখো: &quot;))
 if age &lt; 5:
-    print("ফ্রি (0 টাকা)")
+    print(&quot;ফ্রি (0 টাকা)&quot;)
 elif age &lt;= 18:
-    print("হাফ ভাড়া (25 টাকা)")
+    print(&quot;হাফ ভাড়া (25 টাকা)&quot;)
 else:
-    print("পূর্ণ ভাড়া (50 টাকা)")</pre></li>
+    print(&quot;পূর্ণ ভাড়া (50 টাকা)&quot;)</pre></li>
   <li><span class="mono">age = 4</span>: <span class="mono">4 &lt; 5</span> সত্য → আউটপুট <span class="mono">ফ্রি (0 টাকা)</span>।</li>
   <li><span class="mono">age = 16</span>: <span class="mono">16 &lt; 5</span> মিথ্যা, <span class="mono">16 &lt;= 18</span> সত্য → আউটপুট <span class="mono">হাফ ভাড়া (25 টাকা)</span>।</li>
   <li><span class="mono">age = 24</span>: প্রথম দুটি শর্ত মিথ্যা, তাই <span class="mono">else</span> চলে → আউটপুট <span class="mono">পূর্ণ ভাড়া (50 টাকা)</span>।</li>
@@ -208,17 +208,17 @@ else:
 <div class="row idea"><b>ধারণা</b><div>প্রথমে <span class="mono">a</span> ও <span class="mono">b</span> তুলনা করে বড়টি বাছাই করি, তারপর ভেতরের <span class="mono">if</span>-এ সেটিকে <span class="mono">c</span>-এর সাথে তুলনা করি।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
   <li>পাইথন কোড:<pre class="code">a, b, c = 42, 67, 55
-if a >= b:
-    if a >= c:
+if a &gt;= b:
+    if a &gt;= c:
         big = a
     else:
         big = c
 else:
-    if b >= c:
+    if b &gt;= c:
         big = b
     else:
         big = c
-print("বৃহত্তম:", big)</pre></li>
+print(&quot;বৃহত্তম:&quot;, big)</pre></li>
   <li>বাইরের শর্ত: <span class="mono">42 &gt;= 67</span> → <span class="mono">False</span>, তাই <span class="mono">else</span> ব্লকে যায়।</li>
   <li>ভেতরের শর্ত: <span class="mono">67 &gt;= 55</span> → <span class="mono">True</span>, তাই <span class="mono">big = 67</span>।</li>
 </ol></div>
@@ -266,7 +266,7 @@ print("বৃহত্তম:", big)</pre></li>
 <p>মোবাইলের চার্জ ১০০% না হওয়া পর্যন্ত চার্জার লাগানো থাকে—ঠিক কত মিনিট লাগবে তা আগে থেকে না জানলেও শর্তটি জানা (<span class="mono">battery &lt; 100</span>)। এমন ক্ষেত্রে যখন পুনরাবৃত্তির সংখ্যা আগে থেকে ঠিক জানা নেই কিন্তু একটি শর্ত জানা আছে, তখন <b><span class="mono">while</span> লুপ</b> ব্যবহার করা হয়।</p>
 <pre class="code">step = 1
 while step &lt;= 4:
-    print(step, end=" ")
+    print(step, end=&quot; &quot;)
     step += 1          # চলক আপডেট না করলে অসীম লুপ হবে!</pre>
 <p><b>অসীম লুপ (Infinite Loop):</b> <span class="mono">while</span> লুপের ভেতরে চলকের মান আপডেট করতে ভুলে গেলে (যেমন <span class="mono">step += 1</span> না লিখলে) অথবা উল্টো দিকে আপডেট করলে (<span class="mono">step &lt; 5</span> শর্তে <span class="mono">step -= 1</span> করলে) শর্তটি চিরকাল <span class="mono">True</span> থাকে। ফলে প্রোগ্রামটি আর কখনো থামে না—একে বলে অসীম লুপ।</p>
 
@@ -438,7 +438,7 @@ max_val = temps[0]
 for t in temps[1:]:
     if t &gt; max_val:
         max_val = t
-print("সর্বোচ্চ:", max_val)</pre></li>
+print(&quot;সর্বোচ্চ:&quot;, max_val)</pre></li>
   <li>ধাপগুলো: শুরুতে <span class="mono">max_val = -8</span> → <span class="mono">-3 &gt; -8</span> সত্য (<span class="mono">-3</span>) → <span class="mono">-15 &gt; -3</span> মিথ্যা (<span class="mono">-3</span>) → <span class="mono">-2 &gt; -3</span> সত্য (<span class="mono">-2</span>) → <span class="mono">-11 &gt; -2</span> মিথ্যা (<span class="mono">-2</span>)।</li>
   <li>ভুল পদ্ধতি (<span class="mono">max_val = 0</span>): কোনো ঋণাত্মক সংখ্যাই <span class="mono">0</span>-এর বড় নয়, তাই লুপ শেষে উত্তর আসত <span class="mono">0</span>—যা তালিকাতেই নেই!</li>
 </ol></div>
@@ -529,7 +529,7 @@ for i in range(1, 9):
     if i % 2 == 0:
         total += i
         count += 1
-print("জোড় সংখ্যা:", count, "টি, যোগফল:", total)</pre>
+print(&quot;জোড় সংখ্যা:&quot;, count, &quot;টি, যোগফল:&quot;, total)</pre>
 
 <h3>৪) ট্রেস টেবিল (Trace Table)</h3>
 <div class="tw"><table class="t c mono-t">
@@ -587,7 +587,7 @@ print(fact)</pre></li>
   <li>পাইথন কোড:<pre class="code">a, b = 48, 18
 while b != 0:
     a, b = b, a % b
-print("গ.সা.গু.:", a)</pre></li>
+print(&quot;গ.সা.গু.:&quot;, a)</pre></li>
   <li>ট্রেস: ধাপ ১: <span class="mono">48 % 18 = 12</span> → <span class="mono">a=18, b=12</span>; ধাপ ২: <span class="mono">18 % 12 = 6</span> → <span class="mono">a=12, b=6</span>; ধাপ ৩: <span class="mono">12 % 6 = 0</span> → <span class="mono">a=6, b=0</span>।</li>
   <li>এখন <span class="mono">b != 0</span> মিথ্যা, তাই লুপ থামে এবং <span class="mono">6</span> প্রিন্ট হয়।</li>
 </ol></div>
@@ -605,7 +605,7 @@ print("গ.সা.গু.:", a)</pre></li>
 <div class="row"><b>প্রদত্ত</b><div>যাচাইয়ের মান: <span class="mono">29</span>, <span class="mono">27</span> এবং <span class="mono">1</span>।</div></div>
 <div class="row idea"><b>ধারণা</b><div>শুরুতে <span class="mono">n &lt;= 1</span> বাদ দিতে হবে। এরপর <span class="mono">2</span> থেকে \(\lfloor\sqrt{n}\rfloor\) পর্যন্ত ভাগশেষ 0 পেলেই <span class="mono">break</span>।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
-  <li>পাইথন কোড:<pre class="code">n = int(input("সংখ্যা দাও: "))
+  <li>পাইথন কোড:<pre class="code">n = int(input(&quot;সংখ্যা দাও: &quot;))
 if n &lt;= 1:
     is_prime = False
 else:
@@ -616,7 +616,7 @@ else:
             is_prime = False
             break
         d += 1
-print("মৌলিক" if is_prime else "মৌলিক নয়")</pre></li>
+print(&quot;মৌলিক&quot; if is_prime else &quot;মৌলিক নয়&quot;)</pre></li>
   <li><span class="mono">n = 29</span>: <span class="mono">d = 2, 3, 4, 5</span> (যেহেতু \(5^2 = 25 \le 29 &lt; 36\))—কোনোটিতেই ভাগশেষ 0 নয় → <b>মৌলিক</b>।</li>
   <li><span class="mono">n = 27</span>: <span class="mono">d = 2</span>-এ ভাগশেষ 1, <span class="mono">d = 3</span>-এ <span class="mono">27 % 3 == 0</span> → <span class="mono">is_prime = False</span> ও <span class="mono">break</span> → <b>মৌলিক নয়</b>।</li>
   <li><span class="mono">n = 1</span>: প্রথম <span class="mono">if n &lt;= 1:</span> সত্য → <b>মৌলিক নয়</b>।</li>
@@ -673,11 +673,11 @@ print("মৌলিক" if is_prime else "মৌলিক নয়")</pre></li>
 <div class="row"><b>ধাপ</b><ol class="steps">
   <li>সমকোণী ত্রিভুজ (<span class="mono">1, 2, 3, 4</span>টি তারা):<pre class="code">for i in range(1, 5):
     for j in range(1, i + 1):
-        print("*", end=" ")
+        print(&quot;*&quot;, end=&quot; &quot;)
     print()</pre></li>
   <li>উল্টো ত্রিভুজ (<span class="mono">4, 3, 2, 1</span>টি তারা):<pre class="code">for i in range(4, 0, -1):
     for j in range(1, i + 1):
-        print("*", end=" ")
+        print(&quot;*&quot;, end=&quot; &quot;)
     print()</pre></li>
   <li>মোট তারা সংখ্যা (উভয় ক্ষেত্রেই): \(1 + 2 + 3 + 4 = \frac{4 \times 5}{2} = 10\)টি।</li>
 </ol></div>
@@ -738,23 +738,23 @@ print("মৌলিক" if is_prime else "মৌলিক নয়")</pre></li>
 <details class="ex"><summary><span class="q"><b>১.</b> রাফি তার কলেজের শিক্ষার্থীদের নম্বর (<span class="mono">0</span> থেকে <span class="mono">100</span>) অনুযায়ী গ্রেড বের করার একটি পাইথন প্রোগ্রাম লিখল। কিন্তু তাড়াহুড়োয় সে <span class="mono">if marks &gt;= 33:</span> সবার ওপরে রেখে নিচে <span class="mono">elif marks &gt;= 40:</span> থেকে <span class="mono">elif marks &gt;= 80:</span> পর্যন্ত সাজিয়েছে। পরীক্ষায় ৮৪ নম্বর পাওয়া নাবিলাকে প্রোগ্রামটি ভুল গ্রেড দেখাল।<br>(ক) পাইথনে ইন্ডেন্টেশন (Indentation) কী? (খ) কোনো শর্তের ভেতর কোলনের পরের লাইনে স্পেস না দিলে কী ত্রুটি হয় এবং <span class="mono">if-elif-else</span> সিঁড়িতে প্রথম শর্ত সত্য হলে পরেরগুলোর কী হয়—ব্যাখ্যা করো। (গ) ৮০ থেকে ৩৩ পর্যন্ত সঠিক গ্রেড (<span class="mono">A+, A, A-, B, C, D, F</span>) নির্ণয়ের সম্পূর্ণ পাইথন কোড লেখো। (ঘ) নাবিলার ৮৪ নম্বরে রাফির প্রোগ্রামটি কী ভুল আউটপুট দেখাল এবং শর্তের ক্রম কেন এখানে নির্ধারক ভূমিকা রাখে—যুক্তিসহ বিশ্লেষণ করো।</span></summary><div class="sol">
 <div class="row"><b>(ক)</b><div>পাইথনে কোনো শর্ত বা লুপের অধীনে কোন লাইনগুলো একটি কোড ব্লকের অংশ তা বোঝাতে লাইনের শুরুতে সমান পরিমাণ ফাঁকা জায়গা (সাধারণত ৪ স্পেস বা ১ ট্যাব) রাখাকে ইন্ডেন্টেশন বলে।</div></div>
 <div class="row"><b>(খ)</b><div>কোলন (<span class="mono">:</span>)-এর পরের লাইনে ইন্ডেন্টেশন না দিলে পাইথন কোডটি না চালিয়েই <b><span class="mono">IndentationError</span></b> দেখায়। আর <span class="mono">if-elif-else</span> সিঁড়িতে পাইথন ওপর থেকে নিচে শর্ত পরীক্ষা করে—যে শর্তটি প্রথম <span class="mono">True</span> হয় শুধু সেই ব্লকটিই চলে এবং নিচের সব <span class="mono">elif</span> ও <span class="mono">else</span> সম্পূর্ণ বাদ পড়ে যায়।</div></div>
-<div class="row"><b>(গ)</b><div><pre class="code">marks = int(input("নম্বর লিখো (0-100): "))
+<div class="row"><b>(গ)</b><div><pre class="code">marks = int(input(&quot;নম্বর লিখো (0-100): &quot;))
 if marks &lt; 0 or marks &gt; 100:
-    print("অবৈধ নম্বর")
+    print(&quot;অবৈধ নম্বর&quot;)
 elif marks &gt;= 80:
-    print("A+")
+    print(&quot;A+&quot;)
 elif marks &gt;= 70:
-    print("A")
+    print(&quot;A&quot;)
 elif marks &gt;= 60:
-    print("A-")
+    print(&quot;A-&quot;)
 elif marks &gt;= 50:
-    print("B")
+    print(&quot;B&quot;)
 elif marks &gt;= 40:
-    print("C")
+    print(&quot;C&quot;)
 elif marks &gt;= 33:
-    print("D")
+    print(&quot;D&quot;)
 else:
-    print("F")</pre></div></div>
+    print(&quot;F&quot;)</pre></div></div>
 <div class="row"><b>(ঘ)</b><ol class="steps">
   <li>রাফির প্রোগ্রামে সবার ওপরে ছিল <span class="mono">if marks &gt;= 33: print("D")</span>।</li>
   <li>নাবিলার নম্বর <span class="mono">84</span> বসানো মাত্রই প্রথম শর্ত <span class="mono">84 &gt;= 33</span> হয়ে যায় <span class="mono">True</span>!</li>
@@ -772,7 +772,7 @@ else:
 total = 0
 for i in range(1, n + 1, 2):
     total += i
-print("যোগফল:", total)</pre></li>
+print(&quot;যোগফল:&quot;, total)</pre></li>
   <li>পদগুলো: <span class="mono">1, 3, 5, 7, 9, 11, 13, 15</span> (মোট ৮টি বিজোড় সংখ্যা)। যোগফল: \(1+3+5+7+9+11+13+15 = 8^2 = 64\)।</li>
 </ol></div>
 <div class="row"><b>(ঘ)</b><ol class="steps">
@@ -782,7 +782,7 @@ i = 1
 while i &lt;= n:
     total += i
     i += 2
-print("যোগফল:", total)</pre></li>
+print(&quot;যোগফল:&quot;, total)</pre></li>
   <li>যদি <span class="mono">i += 2</span> লাইনটি ভুলে বাদ পড়ে, তবে <span class="mono">i</span>-এর মান চিরকাল <span class="mono">1</span> থেকে যাবে এবং <span class="mono">1 &lt;= 15</span> শর্তটি কখনোই মিথ্যা হবে না। ফলে এটি একটি <b>অসীম লুপে (infinite loop)</b> পরিণত হবে এবং প্রোগ্রামটি আর থামবে না।</li>
 </ol></div>
 <span class="ans">(গ) যোগফল = 64 (ঘ) while কোড ও i += 2 বাদ পড়লে অসীম লুপের ব্যাখ্যা</span></div></details>
@@ -799,7 +799,7 @@ for t in temps:
         max_val = t
     if t &lt;= -5:
         cold_nights += 1
-print("সর্বোচ্চ:", max_val, "কনকনে রাত:", cold_nights)</pre></li>
+print(&quot;সর্বোচ্চ:&quot;, max_val, &quot;কনকনে রাত:&quot;, cold_nights)</pre></li>
   <li>ট্রেস: শুরু <span class="mono">max_val = -4, cold_nights = 0</span>।
     <span class="mono">-4</span> → <span class="mono">max=-4, cold=0</span>;
     <span class="mono">-1</span> → <span class="mono">max=-1, cold=0</span>;
@@ -816,7 +816,7 @@ for t in temps:
     if t == target:
         found = True
         break
-print("পাওয়া গেছে" if found else "পাওয়া যায়নি")</pre></li>
+print(&quot;পাওয়া গেছে&quot; if found else &quot;পাওয়া যায়নি&quot;)</pre></li>
   <li><span class="mono">break</span> রাখায় ৪র্থ উপাদানে (<span class="mono">-2</span>) মিল পাওয়া মাত্রই লুপ থেমে যায়—শেষের দুটি উপাদান (<span class="mono">-9, -3</span>) আর অযথা পরীক্ষা করতে হয় না। <span class="mono">break</span> না থাকলে ফলাফল একই থাকত, কিন্তু বড় তালিকায় (যেমন ১০ লাখ ডেটায়) অযথা বাকি সব ঘর ঘুরে সময় নষ্ট হতো।</li>
 </ol></div>
 <span class="ans">(গ) সর্বোচ্চ: -1, কনকনে রাত: 2টি (ঘ) break-এর ফলে ৪র্থ ধাপেই লুপ থামে</span></div></details>
@@ -827,7 +827,7 @@ print("পাওয়া গেছে" if found else "পাওয়া যা
 <div class="row"><b>(গ)</b><ol class="steps">
   <li>পাইথন কোড:<pre class="code">for i in range(1, 5):
     for j in range(1, i + 1):
-        print(j, end=" ")
+        print(j, end=&quot; &quot;)
     print()</pre></li>
   <li>প্রথম ৩ সারির ট্রেস:
     <span class="mono">i = 1</span> → <span class="mono">j = 1</span> (আউটপুট <span class="mono">1</span>);
@@ -1086,10 +1086,16 @@ print("পাওয়া গেছে" if found else "পাওয়া যা
       ['বাদ পড়া শর্ত', bn(res.skippedCount) + 'টি']
     ]);
 
-    const steps = res.checks.filter(c => c.status !== 'skipped').map(c => [
-      c.kw === 'else' ? 'আগের কোনো শর্ত সত্য হয়নি, তাই else চলল' : c.kw + ' ' + c.cond + ' যাচাই (' + m + ' >= ' + c.min + ')',
-      c.status === 'matched' ? 'True → print("' + c.grade + '") এবং সিঁড়ি শেষ!' : 'False → পরের elif-এ যাও'
-    ]);
+    const steps = res.checks.filter(c => c.status !== 'skipped').map(c => {
+      const next = res.checks[c.idx + 1];
+      const why = c.kw === 'else'
+        ? 'আগের কোনো শর্ত সত্য হয়নি, তাই else চলল'
+        : esc(c.kw + ' ' + c.cond) + ' যাচাই (' + m + ' &gt;= ' + c.min + ')';
+      const calc = c.status === 'matched'
+        ? (c.kw === 'else' ? 'else → ' : 'True → ') + esc('print("' + c.grade + '")') + ' এবং সিঁড়ি শেষ!'
+        : (next && next.kw === 'else' ? 'False → else শাখায় যাও' : 'False → পরের elif-এ যাও');
+      return [why, calc];
+    });
     if (res.skippedCount > 0) {
       steps.push(['নিচের বাকি ' + bn(res.skippedCount) + 'টি শাখা পাইথন আর যাচাইই করেনি।', '']);
     }
@@ -1232,12 +1238,12 @@ print("পাওয়া গেছে" if found else "পাওয়া যা
 
     const wSteps = [];
     if (!tr.ok) {
-      wSteps.push(['range()-এর তৃতীয় আর্গুমেন্ট (step) শূন্য হলে পাইথন তাৎক্ষণিকভাবে ValueError দেয়।', tr.error]);
+      wSteps.push(['range()-এর তৃতীয় আর্গুমেন্ট (step) শূন্য হলে পাইথন তাৎক্ষণিকভাবে ValueError দেয়।', esc(tr.error)]);
     } else if (tr.empty) {
       wSteps.push(['শুরুর মান start = ' + tr.start + ', গন্তব্য stop = ' + tr.stop + ', ধাপ step = ' + tr.step, 'শুরুতেই শর্ত মিথ্যা → ০ বার চলে']);
     } else if (curRow) {
-      wSteps.push(['ধাপ ' + bn(curRow.passNo) + ': i = ' + curRow.i + ', শর্ত যাচাই', curRow.condText + ' → True']);
-      wSteps.push(['কাজ সম্পন্ন হলো', curRow.actionBn]);
+      wSteps.push(['ধাপ ' + bn(curRow.passNo) + ': i = ' + curRow.i + ', শর্ত যাচাই', esc(curRow.condText) + ' → True']);
+      wSteps.push(['কাজ সম্পন্ন হলো', esc(curRow.actionBn)]);
       if (trStepIdx === tr.rows.length) {
         wSteps.push([tr.infinite ? '৫০ ধাপ পেরিয়েও শর্ত মিথ্যা হওয়ার কোনো সম্ভাবনা নেই—এটি গাণিতিকভাবেই অসীম লুপ!' : tr.stoppedReason === 'break' ? 'break-এর ফলে লুপ এখানেই শেষ হয়েছে।' : 'পরের মান শর্তের বাইরে চলে যাওয়ায় লুপ স্বাভাবিকভাবে শেষ হয়েছে।', '']);
       }
@@ -1437,6 +1443,9 @@ print("পাওয়া গেছে" if found else "পাওয়া যা
     if (res.isBug) {
       ptMsg.className = 'verdict no';
       ptMsg.textContent = 'বাগ ধরা পড়েছে! সব সংখ্যা ঋণাত্মক হওয়ায় max_val = 0 ধরলে ভুল উত্তর 0 আসে (সঠিক সর্বোচ্চ মান ' + res.trueResult + ')।';
+    } else if (ptMode === 'max' && ptBug.checked && !res.isBug) {
+      ptMsg.className = 'verdict warn';
+      ptMsg.textContent = 'সতর্কতা: ধনাত্মক সংখ্যা থাকায় max_val = 0 কাকতালীয়ভাবে সঠিক উত্তর (' + res.result + ') দিয়েছে—কিন্তু “সব ঋণাত্মক তাপমাত্রা” তালিকা বেছে নিলেই এই ভুল ধরা পড়বে!';
     } else if (ptMode === 'search' && !res.result) {
       ptMsg.className = 'verdict warn';
       ptMsg.textContent = 'তালিকার সব ' + bn(res.nums.length) + 'টি উপাদান ঘুরেও ' + res.target + ' পাওয়া যায়নি (found = False)।';
@@ -1453,7 +1462,9 @@ print("পাওয়া গেছে" if found else "পাওয়া যা
       ['চূড়ান্ত উত্তর', String(res.result)],
       ['পরীক্ষিত ধাপ', bn(ptStepIdx) + ' / ' + bn(res.steps.length)]
     ]);
-    work($('#ptWork'), res.steps.slice(0, Math.max(1, ptStepIdx)).map((s, idx) => ['ধাপ ' + bn(idx + 1) + ' (x = ' + s.value + ')', s.noteBn]));
+    work($('#ptWork'), ptStepIdx === 0
+      ? [['শুরু করতে “পরের ধাপ ▶” বা “শেষ দেখাও” চাপো।', 'মোট উপাদান: ' + res.nums.length]]
+      : res.steps.slice(0, ptStepIdx).map((s, idx) => ['ধাপ ' + bn(idx + 1) + ' (x = ' + s.value + ')', esc(s.noteBn)]));
   }
 
   $('#ptMode').addEventListener('click', e => {
