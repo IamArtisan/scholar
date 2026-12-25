@@ -1,0 +1,1756 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ডেটাবেজ ম্যানেজমেন্ট সিস্টেম · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC | Scholar</title>
+<meta name="description" content="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি অধ্যায় ৬ (ডেটাবেজ ম্যানেজমেন্ট সিস্টেম): ডেটা ও ইনফরমেশন, ফিল্ড-রেকর্ড-টেবিল, DBMS ও RDBMS, ডেটা টাইপ, প্রাইমারি-কম্পোজিট-ফরেন কি, 1:1, 1:N ও N:N রিলেশন, SQL (DDL, DML, SELECT), সর্টিং ও ইনডেক্সিং, নিরাপত্তা ও এনক্রিপশন। ছয়টি ইন্টারঅ্যাকটিভ ল্যাব, ১১টি উদাহরণ, ৪টি সৃজনশীল ও ২২টি MCQ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/ict/database-management-system/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="ডেটাবেজ ম্যানেজমেন্ট সিস্টেম · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/ict/database-management-system/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+.stage svg{touch-action:auto}
+.work ol{grid-template-columns:minmax(0,1fr)}
+.inp-row{display:grid;gap:4px}
+.inp-row label{font-weight:600;font-size:14.5px}
+.txt-in,.sel-in{width:100%;min-width:0;font-family:var(--mono);font-size:15.5px;padding:8px 12px;border:2px solid var(--grid-strong);border-radius:12px;background:var(--paper);color:var(--ink);min-height:42px}
+.txt-in:focus,.sel-in:focus{outline:none;border-color:var(--a)}
+.ctl-row{display:grid;gap:4px}
+.ctl-row>span{font-size:14px;font-weight:600;color:var(--muted)}
+.ctl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:480px){.ctl-grid{grid-template-columns:minmax(0,1fr)}}
+.btns button.b{min-height:40px;padding:6px 13px}
+.verdict{font-weight:600;border-radius:14px;padding:8px 12px;margin:0;font-size:14.5px;line-height:1.5}
+.verdict.ok{background:var(--good-bg);color:var(--good)}
+.verdict.no{background:var(--bad-bg);color:var(--bad)}
+.verdict.warn{background:var(--butter);color:var(--hl-ink)}
+.sql-box{margin:0;padding:11px 14px;border-radius:14px;background:var(--paper);border:2px solid var(--grid-strong);font-family:var(--mono);font-size:13.5px;line-height:1.55;overflow-x:auto;white-space:pre;color:var(--ink)}
+pre.code{margin:10px 0;padding:12px 16px;border-radius:16px;background:var(--sheet);border:1px solid var(--rule);font-family:var(--mono);font-size:14px;line-height:1.6;overflow-x:auto;color:var(--ink)}
+.extra-tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--lilac);color:var(--c);margin-left:6px;vertical-align:2px}
+table.t.mono-t td{font-family:var(--mono);font-size:14px}
+.svg-hit{cursor:pointer}
+.svg-hit:focus{outline:none}
+.svg-hit:focus-visible rect{stroke:var(--ink)!important;stroke-width:2.5!important}
+</style>
+</head>
+<body data-chapter="hsc/ict/database-management-system" data-chapter-title="ডেটাবেজ ম্যানেজমেন্ট সিস্টেম" data-chapter-sub="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৬">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/ict/">তথ্য ও যোগাযোগ প্রযুক্তি</a><span class="sep">/</span><b aria-current="page">৬. ডেটাবেজ ম্যানেজমেন্ট সিস্টেম</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৬</div>
+  <h1>ডেটাবেজ ম্যানেজমেন্ট সিস্টেম<span class="en">Database Management System</span></h1>
+  <p class="lead">কলেজের টেবিলে এলোমেলো হয়ে পড়ে থাকা আইডি কার্ডের স্তূপ থেকে কারও রক্তের গ্রুপ খুঁজতে গেলে মাথা ঘুরবে। কিন্তু কার্ডগুলোকে সারি আর কলামে সাজিয়ে নিলেই তৈরি হয় ডেটাবেজ টেবিল! নিচের <b>টেবিলে সাজাও</b> বোতামে চাপ দাও, তারপর যেকোনো কার্ডে ট্যাপ করে দেখো <b>রেকর্ড</b> আর শিরোনামে ট্যাপ করে দেখো <b>ফিল্ড</b>।</p>
+
+  <div class="lab" id="hc">
+    <div class="lab-head"><b>আইডি কার্ড থেকে ডেটাবেজ টেবিল</b><span class="tag"><span style="color:var(--a)">●</span> সারি = রেকর্ড · <span style="color:var(--b)">●</span> কলাম = ফিল্ড</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="hcSvg" viewBox="0 0 420 292" role="img" aria-label="কলেজের এলোমেলো পাঁচটি আইডি কার্ড, যা বোতাম চাপলে সারি ও কলামের ডেটাবেজ টেবিলে সাজানো হয়ে যায়"></svg></div>
+      <div class="controls">
+        <div class="btns">
+          <button class="b on" type="button" id="hcMess">ছড়িয়ে দাও</button>
+          <button class="b" type="button" id="hcSnap">টেবিলে সাজাও</button>
+          <button class="b" type="button" id="hcReset">মুছো</button>
+        </div>
+        <div class="ctl-row"><span>কার্ডে ট্যাপ করে রেকর্ড দেখো:</span>
+          <div class="btns" id="hcCards"></div>
+        </div>
+        <div class="ctl-row"><span>কলাম শিরোনামে ট্যাপ করে ফিল্ড দেখো:</span>
+          <div class="btns" id="hcFields"></div>
+        </div>
+        <dl class="readout" id="hcOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>স্তূপ থেকে টেবিলে কী বদলাল</h6>
+      <ol id="hcWork"></ol>
+    </div>
+  </div>
+</header>
+
+<section class="chap" id="basics" data-title="ডেটা, ইনফরমেশন ও টেবিলের গঠন" data-n="৬.১">
+<div class="sec-head"><span class="num">৬.১</span><h2>ডেটা, ইনফরমেশন ও ডেটাবেজের গঠন<span class="en">Data, information, field, record, table, entity and attribute</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কলেজের ভর্তি অফিসের খাতায় শুধু <span class="mono">101</span>, <span class="mono">Rafiq</span>, <span class="mono">5.00</span>—এগুলো বিচ্ছিন্নভাবে লেখা থাকলে পুরো কথাটা পরিষ্কার হয় না। এই অসংগঠিত কাঁচা উপাত্তগুলোকেই বলে <b>ডেটা (data)</b>। কিন্তু এগুলোকে সাজিয়ে যখন বলা হয়—“রোল ১০১, নাম রফিক, বিজ্ঞান বিভাগ, জিপিএ ৫.০০”—তখন তা অর্থবহ <b>ইনফরমেশন বা তথ্য (information)</b> হয়ে ওঠে।</p>
+<div class="def"><b>ডেটাবেজ (Database):</b> পরস্পর সম্পর্কযুক্ত এক বা একাধিক টেবিলের সুসংগঠিত সংগ্রহ, যেখান থেকে প্রয়োজনে দ্রুত তথ্য খোঁজা, সংযোজন, পরিবর্তন ও সংরক্ষণ করা যায়।</div>
+<p>একটি ডেটাবেজ ভেতরে কীভাবে স্তরে স্তরে সাজানো থাকে, তা নিচের ক্রম থেকে সহজেই মনে রাখা যায়:</p>
+<p class="eq"><b>বিট (Bit) → বাইট/অক্ষর (Byte) → ফিল্ড (Field) → রেকর্ড (Record) → টেবিল (Table) → ডেটাবেজ (Database)</b></p>
+<ul>
+  <li><b>এনটিটি (Entity):</b> বাস্তব জগতের যে বস্তু, ব্যক্তি বা বিষয় নিয়ে তথ্য রাখা হয়। যেমন কলেজের <b>শিক্ষার্থী (Student)</b>, <b>বই (Book)</b> বা <b>শিক্ষক (Teacher)</b>। ডেটাবেজে সাধারণত প্রতিটি এনটিটির জন্য একটি <b>টেবিল (table)</b> তৈরি হয়।</li>
+  <li><b>অ্যাট্রিবিউট বা ফিল্ড (Attribute / Field):</b> এনটিটির প্রতিটি বৈশিষ্ট্য। টেবিলের প্রতিটি <b>কলাম (column)</b> হলো একটি <b>ফিল্ড</b>—যেমন <span class="mono">Roll</span>, <span class="mono">Name</span>, <span class="mono">Group</span>, <span class="mono">GPA</span>।</li>
+  <li><b>রেকর্ড বা টাপল (Record / Tuple):</b> পরস্পর সম্পর্কযুক্ত কয়েকটি ফিল্ড মিলে একজন ব্যক্তি বা বস্তুর সম্পূর্ণ তথ্য তৈরি হয়। টেবিলের প্রতিটি <b>সারি (row)</b> হলো একটি <b>রেকর্ড</b>—ওপরের একটি পুরো আইডি কার্ডই একটি রেকর্ড!</li>
+  <li><b>ভ্যালু (Value):</b> নির্দিষ্ট একটি সারি ও কলামের ছেদবিন্দুতে থাকা নির্দিষ্ট ডেটা, যেমন রফিকের <span class="mono">GPA</span> ঘরে থাকা <span class="mono">5.00</span>।</li>
+</ul>
+<div class="note"><b>পরীক্ষার শর্টকাট:</b> মনে রাখো—<b>কলাম = ফিল্ড = অ্যাট্রিবিউট</b>, আর <b>সারি = রেকর্ড = টাপল</b>। এনটিটি সেট হলো পুরো টেবিলটি (যেমন <span class="mono">Students</span>)।</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১:</b> একটি কলেজের <span class="mono">Student</span> টেবিলে চারটি ফিল্ড আছে: <span class="mono">Roll</span> (৪ বাইট), <span class="mono">Name</span> (৩০ বাইট), <span class="mono">Group</span> (১০ বাইট) এবং <span class="mono">GPA</span> (৪ বাইট)। টেবিলে মোট ৫০০ জন শিক্ষার্থীর রেকর্ড থাকলে প্রতিটি রেকর্ডের আকার কত বাইট এবং পুরো টেবিলের ডেটার আনুমানিক আকার কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>চারটি ফিল্ডের আকার: 4, 30, 10 ও 4 বাইট; মোট রেকর্ড সংখ্যা = 500।</div></div>
+<div class="row idea"><b>ধারণা</b><div>একটি রেকর্ডের আকার = তার সব ফিল্ডের আকারের যোগফল।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>প্রতি রেকর্ডের আকার = \(4 + 30 + 10 + 4 = 48\ \text{bytes}\)।</li>
+  <li>৫০০টি রেকর্ডের মোট ডেটা = \(48 \times 500 = 24000\ \text{bytes}\)।</li>
+  <li>দশমিক কিলোবাইটে (\(1\ \text{KB} = 1000\ \text{bytes}\)): \(24000 \div 1000 = 24\ \text{KB}\)।</li>
+  <li>বাইনারি কিলোবাইটে (\(1\ \text{KiB} = 1024\ \text{bytes}\)): \(24000 \div 1024 \approx 23.44\ \text{KiB}\)।</li>
+</ol></div>
+<span class="ans">প্রতি রেকর্ড 48 বাইট; মোট 24000 বাইট (24 KB বা ≈ 23.44 KiB)</span></div></details>
+</section>
+
+<section class="chap" id="dbms" data-title="DBMS, RDBMS ও ডেটা টাইপ" data-n="৬.২">
+<div class="sec-head"><span class="num">৬.২</span><h2>DBMS, RDBMS ও ডেটা টাইপ<span class="en">DBMS, RDBMS, data types and NULL vs 0</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>আগে অফিস-আদালতে আলাদা আলাদা ফাইল বা খাতায় তথ্য রাখা হতো। তাতে একই শিক্ষার্থীর ঠিকানা ভর্তি খাতায় এক রকম আর লাইব্রেরি খাতায় আরেক রকম হয়ে যেত—একে বলে <b>ডেটা রিডানড্যান্সি (পুনরাবৃত্তি)</b> ও <b>অসংগতি (inconsistency)</b>। এই ঝামেলা দূর করতেই তৈরি হয়েছে <b>DBMS</b>।</p>
+<ul>
+  <li><b>DBMS (Database Management System):</b> এমন সফটওয়্যার ব্যবস্থা, যা ডেটাবেজ তৈরি, সংরক্ষণ, পরিবর্তন, অনুসন্ধান এবং নিরাপত্তা নিশ্চিত করে। এটি ব্যবহারকারী ও ডেটাবেজের মাঝে সেতু হিসেবে কাজ করে।</li>
+  <li><b>RDBMS (Relational Database Management System):</b> যে DBMS-এ ডেটা একাধিক টেবিলে সাজানো থাকে এবং প্রাইমারি কি ও ফরেন কি-এর মাধ্যমে টেবিলগুলোর মধ্যে সম্পর্ক (রিলেশন) স্থাপন করা যায়। উদাহরণ: <b>MySQL</b>, <b>PostgreSQL</b>, <b>Oracle</b>, <b>Microsoft SQL Server</b>, <b>MS Access</b>, <b>SQLite</b>।</li>
+</ul>
+
+<h3>ডেটা টাইপ (Data Types)</h3>
+<p>কোন ফিল্ডে কী ধরনের ডেটা রাখা যাবে, তা ঠিক করে দেয় <b>ডেটা টাইপ</b>। ভুল টাইপ বাছলে মেমোরি নষ্ট হয় কিংবা দরকারি হিসাব করা যায় না।</p>
+<div class="tw"><table class="t" id="dtypeTable">
+<tr><th>ডেটা টাইপ (SQL / Access)</th><th>কী ধরনের ডেটা রাখে</th><th>উদাহরণ</th></tr>
+<tr><td><span class="mono">INT / Number</span></td><td>পূর্ণসংখ্যা (গণনা ও গাণিতিক হিসাবের জন্য)</td><td><span class="mono">101</span>, <span class="mono">92</span>, <span class="mono">1500</span></td></tr>
+<tr><td><span class="mono">DECIMAL / FLOAT</span></td><td>দশমিক ভগ্নাংশ সংখ্যা</td><td><span class="mono">4.85</span>, <span class="mono">350.50</span></td></tr>
+<tr><td><span class="mono">VARCHAR / TEXT</span></td><td>অক্ষর, শব্দ, নম্বর-কোড (যাতে যোগ-বিয়োগ হয় না)</td><td><span class="mono">'Rafiq'</span>, <span class="mono">'01711-000101'</span></td></tr>
+<tr><td><span class="mono">TEXT / Memo</span></td><td>অনেক বড় অনুচ্ছেদ বা বিবরণ</td><td>ঠিকানা বা রোগীর ইতিহাস</td></tr>
+<tr><td><span class="mono">DATE / TIME</span></td><td>তারিখ ও সময় (বয়স বা দিনের পার্থক্য বের করা যায়)</td><td><span class="mono">'2026-08-15'</span></td></tr>
+<tr><td><span class="mono">BOOLEAN / Yes-No</span></td><td>শুধু দুটি যুক্তিমান: সত্য বা মিথ্যা</td><td><span class="mono">TRUE</span> / <span class="mono">FALSE</span></td></tr>
+<tr><td><span class="mono">CURRENCY</span></td><td>মুদ্রার হিসাব (টাকা-পয়সার নিখুঁত মান)</td><td><span class="mono">৳1500.00</span></td></tr>
+<tr><td><span class="mono">BLOB / OLE Object</span></td><td>ছবি, পিডিএফ, অডিও বা বাইনারি ফাইল</td><td>শিক্ষার্থীর পাসপোর্ট ছবি</td></tr>
+</table></div>
+
+<div class="note"><b>খুব গুরুত্বপূর্ণ প্রান্ত-ঘটনা — NULL কখনো 0 নয়!</b> ডেটাবেজে কোনো ঘরে মান জানা না থাকলে বা এখনো প্রবেশ করানো না হলে সেখানে থাকে <b><span class="mono">NULL</span></b>। <span class="mono">0</span> মানে শূন্য টাকা বা শূন্য নম্বর (এটি একটি নির্দিষ্ট সংখ্যা); ফাঁকা স্ট্রিং <span class="mono">''</span> মানে খালি লেখা। কিন্তু <span class="mono">NULL</span> মানে “মান অনুপস্থিত বা অজানা”—তাই SQL-এ <span class="mono">Scholarship = 0</span> লিখলে <span class="mono">NULL</span> সারি কখনোই আসে না!</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ২:</b> একটি ব্যাংকের গ্রাহক টেবিলে পাঁচটি ফিল্ড আছে: <span class="mono">AccountNo</span>, <span class="mono">FullName</span>, <span class="mono">Balance</span>, <span class="mono">OpenDate</span> এবং <span class="mono">IsActive</span>। প্রতিটির উপযুক্ত ডেটা টাইপ বাছাই করো এবং <span class="mono">Balance = 0</span> ও <span class="mono">Balance = NULL</span>-এর পার্থক্য লেখো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>যে নম্বরে শুরুতে 0 থাকতে পারে এবং যোগ-বিয়োগ দরকার নেই, তার জন্য <span class="mono">VARCHAR</span> (Text); টাকার জন্য <span class="mono">DECIMAL</span> বা <span class="mono">CURRENCY</span>।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">AccountNo</span> → <span class="mono">VARCHAR(16)</span> (শুরুর 0 অক্ষুণ্ণ রাখতে এবং হাইফেন ধরতে)।</li>
+  <li><span class="mono">FullName</span> → <span class="mono">VARCHAR(50)</span> (গ্রাহকের নাম)।</li>
+  <li><span class="mono">Balance</span> → <span class="mono">DECIMAL(12, 2)</span> বা <span class="mono">CURRENCY</span> (টাকা-পয়সার নিখুঁত হিসাব)।</li>
+  <li><span class="mono">OpenDate</span> → <span class="mono">DATE</span> (হিসাব খোলার তারিখ)।</li>
+  <li><span class="mono">IsActive</span> → <span class="mono">BOOLEAN</span> (হিসাবটি সচল কি না: সত্য/মিথ্যা)।</li>
+  <li>পার্থক্য: <span class="mono">Balance = 0</span> মানে অ্যাকাউন্টে শূন্য টাকা আছে; <span class="mono">Balance = NULL</span> মানে ব্যালেন্সের তথ্য অজানা বা এখনো যুক্ত হয়নি।</li>
+</ol></div>
+<span class="ans">VARCHAR, VARCHAR, DECIMAL/CURRENCY, DATE, BOOLEAN; 0 একটি মান, NULL মানে অনুপস্থিত</span></div></details>
+</section>
+
+<section class="chap" id="keys" data-title="প্রাইমারি, কম্পোজিট ও ফরেন কি" data-n="৬.৩">
+<div class="sec-head"><span class="num">৬.৩</span><h2>ডেটাবেজ কি: প্রাইমারি, কম্পোজিট ও ফরেন কি<span class="en">Primary key, composite key and foreign key</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একই ক্লাসে তিনজন শিক্ষার্থীর নাম “তানভীর” হতে পারে। শুধু নাম ধরে ডাকলে কাকে বোঝানো হচ্ছে, কম্পিউটার তা আলাদা করতে পারবে না। প্রতিটি রেকর্ডকে নিশ্চিতভাবে আলাদা করে চেনার জন্য যে ফিল্ড বা ফিল্ড-সমষ্টি ব্যবহার করা হয়, তাকে বলে <b>কি (Key)</b>।</p>
+<ul>
+  <li><b>প্রাইমারি কি (Primary Key):</b> যে একক ফিল্ড (বা ফিল্ড-সমষ্টি) টেবিলের প্রতিটি রেকর্ডকে অদ্বিতীয়ভাবে শনাক্ত করে। এর দুটি কঠোর শর্ত: (১) মান কখনো <b>পুনরাবৃত্ত (duplicate)</b> হবে না, এবং (২) কোনো ঘরে মান <b><span class="mono">NULL</span> (ফাঁকা)</b> হতে পারবে না। একটি টেবিলে প্রাইমারি কি থাকে সর্বোচ্চ একটি।</li>
+  <li><b>কম্পোজিট প্রাইমারি কি (Composite Primary Key):</b> যখন কোনো একটি ফিল্ড একাই প্রতিটি সারি আলাদা করতে পারে না, তখন <b>দুই বা ততোধিক ফিল্ড একত্রে</b> মিলে প্রাইমারি কি গঠন করে। যেমন কলেজের একাধিক শাখায় রোল ১ থাকে, তাই <span class="mono">(Section, ClassRoll)</span> একসাথে মিলে অনন্য হয়!</li>
+  <li><b>ফরেন কি (Foreign Key):</b> একটি টেবিলের প্রাইমারি কি যখন অন্য একটি টেবিলে সম্পর্ক স্থাপনের জন্য সাধারণ ফিল্ড হিসেবে ব্যবহৃত হয়, তখন দ্বিতীয় টেবিলে ওই ফিল্ডকে <b>ফরেন কি</b> বলে। ফরেন কি-তে একই মান একাধিকবার আসতে পারে।</li>
+  <li><b>সুপার কি ও ক্যান্ডিডেট কি <span class="extra-tag">বাড়তি জানা</span>:</b> যেকোনো ফিল্ড-সমষ্টি যা সব সারি আলাদা করতে পারে তা <b>সুপার কি</b>। সুপার কি থেকে বাড়তি ফিল্ড বাদ দিয়ে সবচেয়ে ছোট যে সেটটি পাওয়া যায়, তাকে বলে <b>ক্যান্ডিডেট কি</b>—যার যেকোনো একটিকে প্রাইমারি কি হিসেবে বেছে নেওয়া হয়।</li>
+</ul>
+
+<div class="lab" id="kf">
+  <div class="lab-head"><b>কি খোঁজার ল্যাব (Key Finder)</b><span class="tag"><span style="color:var(--bad)">●</span> ডুপ্লিকেট · <span style="color:var(--hl-ink)">●</span> NULL</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="kfSvg" viewBox="0 0 420 276" role="img" aria-label="আটটি শিক্ষার্থী রেকর্ডের টেবিল, যেখানে কলামে ট্যাপ করে প্রাইমারি বা কম্পোজিট কি যাচাই করা যায়"></svg></div>
+    <div class="controls">
+      <div class="ctl-row"><span>কলাম বেছে নাও (একাধিক বাছা যাবে):</span>
+        <div class="btns" id="kfCols"></div>
+      </div>
+      <div class="ctl-row"><span>পরীক্ষা করে দেখো:</span>
+        <div class="btns" id="kfPre">
+          <button class="b" type="button" data-cols="RegNo">RegNo (প্রাইমারি)</button>
+          <button class="b" type="button" data-cols="Name">Name (ডুপ্লিকেট)</button>
+          <button class="b" type="button" data-cols="Section,ClassRoll">Section + ClassRoll</button>
+          <button class="b" type="button" data-cols="Email">Email (NULL আছে)</button>
+          <button class="b" type="button" data-cols="RegNo,Name">RegNo + Name (সুপার)</button>
+          <button class="b" type="button" data-cols="">সব মুছো</button>
+        </div>
+      </div>
+      <p class="verdict" id="kfMsg" aria-live="polite"></p>
+      <dl class="readout" id="kfOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>যাচাইয়ের বিশ্লেষণ</h6>
+    <ol id="kfWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৩:</b> ওপরের কি খোঁজার ল্যাবের ৮ রেকর্ডের টেবিল থেকে (ক) কোন একক ফিল্ডটি প্রাইমারি কি হবে, (খ) কোন দুটি ফিল্ড মিলে কম্পোজিট প্রাইমারি কি হবে, এবং (গ) <span class="mono">Email</span> ফিল্ডে কোনো ডুপ্লিকেট না থাকলেও এটি কেন প্রাইমারি কি হতে পারবে না?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>প্রাইমারি কি হতে হলে দুটি শর্তই মানতে হবে: সব মান অনন্য (Unique) এবং কোনো মান <span class="mono">NULL</span> নয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">RegNo</span> (<span class="mono">R2401</span> থেকে <span class="mono">R2408</span>): ৮টি মানই ভিন্ন এবং কোনো ঘর <span class="mono">NULL</span> নয় → একক <b>প্রাইমারি কি</b>।</li>
+  <li><span class="mono">Section</span> (<span class="mono">A, B</span>) আর <span class="mono">ClassRoll</span> (<span class="mono">1..4</span>) আলাদাভাবে পুনরাবৃত্ত হয়, কিন্তু একত্রে <span class="mono">(Section, ClassRoll)</span>-এর ৮টি জোড়া <span class="mono">(A,1)..(B,4)</span> সম্পূর্ণ অনন্য ও <span class="mono">NULL</span>-মুক্ত → <b>কম্পোজিট প্রাইমারি কি</b>।</li>
+  <li><span class="mono">Email</span> ফিল্ডের ৪র্থ সারিতে (<span class="mono">R2404</span>, Hasan) মান <span class="mono">NULL</span>। তাই <span class="mono">NOT NULL</span> শর্ত ভাঙার কারণে এটি প্রাইমারি কি হতে পারবে না।</li>
+</ol></div>
+<span class="ans">প্রাইমারি কি: RegNo; কম্পোজিট কি: (Section, ClassRoll); Email-এ NULL থাকায় অযোগ্য</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৪:</b> একটি কলেজে <span class="mono">Department(DeptID, DeptName)</span> এবং <span class="mono">Teacher(TeacherID, TeacherName, DeptID)</span> দুটি টেবিল আছে। প্রতিটি টেবিলের প্রাইমারি কি ও ফরেন কি চিহ্নিত করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>মূল টেবিলের প্রাইমারি কি অন্য টেবিলে সম্পর্ক তৈরির জন্য বসলে সেটাই ফরেন কি।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">Department</span> টেবিল: প্রতিটি বিভাগের আলাদা কোড <span class="mono">DeptID</span> হলো <b>প্রাইমারি কি</b>; এখানে কোনো ফরেন কি নেই।</li>
+  <li><span class="mono">Teacher</span> টেবিল: প্রতিটি শিক্ষকের আলাদা কোড <span class="mono">TeacherID</span> হলো <b>প্রাইমারি কি</b>।</li>
+  <li><span class="mono">Teacher</span> টেবিলের <span class="mono">DeptID</span> ফিল্ডটি <span class="mono">Department.DeptID</span>-কে নির্দেশ করে, তাই এটি <b>ফরেন কি</b>। একজন বিভাগে একাধিক শিক্ষক থাকতে পারেন বলে এখানে একই <span class="mono">DeptID</span> বারবার বসতে পারে।</li>
+</ol></div>
+<span class="ans">Department: PK = DeptID; Teacher: PK = TeacherID, FK = DeptID</span></div></details>
+</section>
+
+<section class="chap" id="relations" data-title="রিলেশন (1:1, 1:N, N:N)" data-n="৬.৪">
+<div class="sec-head"><span class="num">৬.৪</span><h2>ডেটাবেজ রিলেশন: 1:1, 1:N ও N:N<span class="en">Database relations, junction table and delete protection</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি বড় প্রতিষ্ঠানের সব তথ্য এক টেবিলে গাদাগাদি করে রাখলে একই তথ্য বারবার লিখতে হয়। তাই তথ্য আলাদা টেবিলে রেখে প্রাইমারি কি ও ফরেন কি দিয়ে যুক্ত করা হয়—এই সংযোগকেই বলে <b>রিলেশন (relation)</b>। রিলেশন মূলত তিন প্রকার:</p>
+<div class="tw"><table class="t" id="relTable">
+<tr><th>রিলেশন</th><th>অর্থ</th><th>বাস্তব উদাহরণ</th><th>বাস্তবায়নের নিয়ম</th></tr>
+<tr><td><b>এক-থেকে-এক (1:1)</b></td><td>প্রথম টেবিলের ১টি রেকর্ডের সাথে দ্বিতীয় টেবিলের সর্বোচ্চ ১টি রেকর্ডের সম্পর্ক</td><td>একজন শিক্ষার্থী ↔ তার একটি কলেজ আইডি কার্ড</td><td>এক টেবিলের PK অন্য টেবিলে FK + UNIQUE হিসেবে বসে</td></tr>
+<tr><td><b>এক-থেকে-বহু (1:N)</b></td><td>প্রথম টেবিলের ১টি রেকর্ডের সাথে দ্বিতীয় টেবিলের একাধিক রেকর্ডের সম্পর্ক</td><td>একটি শ্রেণি (Class) → অনেক শিক্ষার্থী (Student)</td><td>“এক” দিকের PK বসে “বহু” দিকের টেবিলে FK হিসেবে</td></tr>
+<tr><td><b>বহু-থেকে-বহু (N:N)</b></td><td>প্রথম টেবিলের একাধিক রেকর্ডের সাথে দ্বিতীয় টেবিলের একাধিক রেকর্ডের সম্পর্ক</td><td>অনেক শিক্ষার্থী ↔ অনেক বিষয় (Subject)</td><td>মাঝখানে তৃতীয় <b>জাংশন টেবিল</b> বানিয়ে দুটি 1:N রিলেশনে ভাগ করা হয়</td></tr>
+</table></div>
+
+<div class="def"><b>রেফারেনশিয়াল ইন্টিগ্রিটি (Referential Integrity):</b> ফরেন কি-র মান অবশ্যই মূল (parent) টেবিলের কোনো বৈধ প্রাইমারি কি-র সাথে মিলতে হবে। ফলে অন্য টেবিলের কোনো সারি যে রেকর্ডকে নির্দেশ করছে, সেই মূল রেকর্ডটি সরাসরি <b>মুছে ফেলা (DELETE)</b> ডেটাবেজ আটকে দেয়—নইলে চাইল্ড টেবিলে অনাথ (orphan) রেফারেন্স তৈরি হতো!</div>
+
+<div class="lab" id="rl">
+  <div class="lab-head"><b>রিলেশন ড্রয়ার ও ডিলিট সুরক্ষা ল্যাব</b><span class="tag">সারিতে ট্যাপ করে সংযোগ দেখো, তারপর DELETE পরীক্ষা করো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="rlSvg" viewBox="0 0 420 282" role="img" aria-label="1:1, 1:N এবং N:N জাংশন টেবিলসহ রিলেশন চিত্র এবং ফরেন কি ডিলিট সুরক্ষা"></svg></div>
+    <div class="controls">
+      <div class="ctl-row"><span>রিলেশনের ধরন বাছো:</span>
+        <div class="btns" id="rlMode">
+          <button class="b" type="button" data-m="1:1">1:1 (Student ↔ IDCard)</button>
+          <button class="b on" type="button" data-m="1:N">1:N (Class → Student)</button>
+          <button class="b" type="button" data-m="N:N">N:N (Student ↔ Subject)</button>
+        </div>
+      </div>
+      <div class="ctl-row"><span>কোন সারিটি পরীক্ষা করবে:</span>
+        <div class="btns" id="rlRows"></div>
+      </div>
+      <div class="btns">
+        <button class="b" type="button" id="rlDel">✕ এই সারিটি DELETE করার চেষ্টা করো</button>
+      </div>
+      <p class="verdict" id="rlMsg" aria-live="polite" hidden></p>
+      <dl class="readout" id="rlOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>রিলেশন ও ফরেন কি কীভাবে কাজ করছে</h6>
+    <ol id="rlWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৫:</b> একজন শিক্ষার্থী একাধিক বিষয় পড়ে এবং একটি বিষয় অনেক শিক্ষার্থী নেয়। RDBMS-এ <span class="mono">Student</span> ও <span class="mono">Subject</span>-এর মাঝে এই সম্পর্ক কীভাবে তৈরি করবে? আর <span class="mono">Enrollment</span> টেবিলে ৩টি সারি <span class="mono">ICT</span>-কে নির্দেশ করলে <span class="mono">Subject</span> টেবিল থেকে <span class="mono">ICT</span> মুছতে চাইলে কী ঘটবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>সরাসরি N:N রিলেশন RDBMS টেবিলে রাখা যায় না; মাঝখানে জাংশন টেবিল বসাতে হয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">Student</span> (PK: <span class="mono">Roll</span>) ও <span class="mono">Subject</span> (PK: <span class="mono">SubCode</span>)-এর মাঝে তৃতীয় টেবিল <span class="mono">Enrollment(Roll, SubCode)</span> তৈরি করো।</li>
+  <li>এখানে <span class="mono">Enrollment.Roll</span> হলো <span class="mono">Student</span>-এর ফরেন কি, আর <span class="mono">Enrollment.SubCode</span> হলো <span class="mono">Subject</span>-এর ফরেন কি। একত্রে <span class="mono">(Roll, SubCode)</span> কম্পোজিট প্রাইমারি কি।</li>
+  <li>ফলে একটি N:N রিলেশন দুটি 1:N রিলেশনে ভাগ হয়ে গেল (<span class="mono">Student 1:N Enrollment</span> এবং <span class="mono">Subject 1:N Enrollment</span>)।</li>
+  <li><span class="mono">Subject</span> থেকে <span class="mono">ICT</span> মুছতে গেলে রেফারেনশিয়াল ইন্টিগ্রিটির কারণে DBMS বাধা দেবে (RESTRICT), কারণ <span class="mono">Enrollment</span>-এর ৩টি সারি <span class="mono">ICT</span>-এর ওপর নির্ভরশীল। আগে <span class="mono">Enrollment</span>-এর ওই সারিগুলো মুছতে হবে।</li>
+</ol></div>
+<span class="ans">জাংশন টেবিল Enrollment(Roll, SubCode) দিয়ে দুটি 1:N; ফরেন কি থাকায় ICT সরাসরি মুছা যাবে না</span></div></details>
+</section>
+
+<section class="chap" id="sql-ddl-dml" data-title="SQL পরিচিতি: DDL ও DML" data-n="৬.৫">
+<div class="sec-head"><span class="num">৬.৫</span><h2>SQL পরিচিতি: DDL ও DML কমান্ড<span class="en">SQL: Data Definition and Data Manipulation Language</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ডেটাবেজের সাথে কথা বলার আন্তর্জাতিক মানদণ্ডের ভাষা হলো <b>SQL (Structured Query Language)</b>। তুমি যখন কলেজের রেজাল্ট পোর্টালে রোল দিয়ে নম্বর দেখো বা ভর্তি ফরম জমা দাও, পেছনে SQL কমান্ডই ডেটাবেজ থেকে তথ্য আনে বা সংরক্ষণ করে।</p>
+<p>কাজের ধরন অনুযায়ী HSC স্তরে SQL-এর তিনটি প্রধান ভাগ জানা জরুরি:</p>
+<div class="tw"><table class="t" id="sqlTable">
+<tr><th>ভাগ</th><th>পূর্ণরূপ ও কাজ</th><th>প্রধান কমান্ড</th></tr>
+<tr><td><b>DDL</b></td><td>Data Definition Language — টেবিলের <b>কাঠামো</b> তৈরি, বদলানো বা মুছে ফেলা</td><td><span class="mono">CREATE</span>, <span class="mono">ALTER</span>, <span class="mono">DROP</span>, <span class="mono">TRUNCATE</span></td></tr>
+<tr><td><b>DML</b></td><td>Data Manipulation Language — টেবিলের ভেতরের <b>ডেটা (রেকর্ড)</b> যোগ, বদলানো বা মোছা</td><td><span class="mono">INSERT</span>, <span class="mono">UPDATE</span>, <span class="mono">DELETE</span></td></tr>
+<tr><td><b>DQL</b></td><td>Data Query Language — শর্ত দিয়ে প্রয়োজনীয় ডেটা <b>খুঁজে বের করা (কুয়েরি)</b> (অনেক বইয়ে DML-এর অংশ হিসেবেও ধরা হয়)</td><td><span class="mono">SELECT</span></td></tr>
+</table></div>
+
+<h3>DDL ও DML-এর মূল সিনট্যাক্স</h3>
+<pre class="code">-- ১. নতুন টেবিল তৈরি (DDL)
+CREATE TABLE Book (
+  BookID INT PRIMARY KEY,
+  Title VARCHAR(60) NOT NULL,
+  Price DECIMAL(8, 2)
+);
+
+-- ২. টেবিলে নতুন কলাম যোগ (DDL)
+ALTER TABLE Book ADD Author VARCHAR(40);
+
+-- ৩. নতুন রেকর্ড যোগ (DML)
+INSERT INTO Book (BookID, Title, Price)
+VALUES (201, 'ICT Guide', 320.00);
+
+-- ৪. নির্দিষ্ট রেকর্ড পরিবর্তন (DML)
+UPDATE Book SET Price = 350.00 WHERE BookID = 201;
+
+-- ৫. নির্দিষ্ট রেকর্ড মোছা (DML)
+DELETE FROM Book WHERE BookID = 205;
+
+-- ৬. পুরো টেবিল কাঠামোসহ মুছে ফেলা (DDL)
+DROP TABLE Book;</pre>
+
+<div class="note"><b>DELETE বনাম DROP (এবং WHERE ভোলার বিপদ):</b> <span class="mono">DELETE</span> শুধু টেবিলের ভেতরের রেকর্ড মোছে, খালি টেবিলটি থেকে যায়; কিন্তু <span class="mono">DROP TABLE</span> পুরো টেবিলটাই কাঠামোসহ চিরতরে মুছে দেয়। আর <span class="mono">UPDATE</span> বা <span class="mono">DELETE</span> কমান্ডে <span class="mono">WHERE</span> দিতে ভুলে গেলে টেবিলের <b>সবগুলো সারি</b> একসাথে বদলে বা মুছে যাবে!</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৬:</b> <span class="mono">Book</span> নামে একটি টেবিল তৈরির SQL লেখো যেখানে <span class="mono">BookID</span> (প্রাইমারি কি, পূর্ণসংখ্যা), <span class="mono">Title</span> (সর্বোচ্চ ৬০ অক্ষর, ফাঁকা নয়) এবং <span class="mono">Price</span> (দশমিক সংখ্যা) থাকবে। এরপর বই <span class="mono">(201, 'ICT Guide', 320.00)</span> যোগ করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>কাঠামো তৈরিতে DDL (<span class="mono">CREATE TABLE</span>) আর সারি যোগে DML (<span class="mono">INSERT INTO</span>)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>টেবিল তৈরি: <span class="mono">CREATE TABLE Book (BookID INT PRIMARY KEY, Title VARCHAR(60) NOT NULL, Price DECIMAL(8, 2));</span></li>
+  <li>রেকর্ড যোগ: <span class="mono">INSERT INTO Book (BookID, Title, Price) VALUES (201, 'ICT Guide', 320.00);</span></li>
+</ol></div>
+<span class="ans">CREATE TABLE Book (...); এবং INSERT INTO Book (...) VALUES (201, 'ICT Guide', 320.00);</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৭:</b> <span class="mono">Book</span> টেবিলে <span class="mono">BookID = 201</span> বইটির দাম <span class="mono">350.00</span> টাকা করো এবং <span class="mono">BookID = 205</span> বইটি মুছে ফেলো। কমান্ড দুটিতে <span class="mono">WHERE</span> বাদ দিলে কী ঘটত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ডেটা বদলাতে <span class="mono">UPDATE ... SET ... WHERE</span> আর মুছতে <span class="mono">DELETE FROM ... WHERE</span>।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>দাম পরিবর্তন: <span class="mono">UPDATE Book SET Price = 350.00 WHERE BookID = 201;</span></li>
+  <li>রেকর্ড মোছা: <span class="mono">DELETE FROM Book WHERE BookID = 205;</span></li>
+  <li><span class="mono">WHERE</span> না দিলে প্রথম কমান্ডে টেবিলের প্রতিটি বইয়ের দাম <span class="mono">350.00</span> হয়ে যেত, আর দ্বিতীয় কমান্ডে টেবিলের সব বইয়ের রেকর্ড মুছে যেত।</li>
+</ol></div>
+<span class="ans">UPDATE ... WHERE BookID = 201; এবং DELETE FROM Book WHERE BookID = 205;</span></div></details>
+
+<h3>নিজে যাচাই করো: কোনটি DDL, DML নাকি DQL?</h3>
+<p>প্রতিটি SQL কমান্ডের সঠিক শ্রেণি বেছে নাও। <span class="small" id="sqlSortScore">০/০ সঠিক</span></p>
+<div class="sort" id="sqlSort"></div>
+</section>
+
+<section class="chap" id="sql-query" data-title="কুয়েরি ও SQL SELECT ল্যাব" data-n="৬.৬">
+<div class="sec-head"><span class="num">৬.৬</span><h2>কুয়েরি ও SQL SELECT ল্যাব<span class="en">SQL SELECT with WHERE, ORDER BY and edge cases</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বিশাল ডেটাবেজ থেকে নির্দিষ্ট শর্ত মেনে প্রয়োজনীয় তথ্য খুঁজে বের করার প্রক্রিয়াকেই বলে <b>কুয়েরি (query)</b>। SQL-এ কুয়েরির মূল কাঠামোটি খুবই গোছানো:</p>
+<pre class="code">SELECT কলাম১, কলাম২   -- কী দেখতে চাও (* দিলে সব কলাম)
+FROM টেবিলের_নাম      -- কোন টেবিল থেকে আনবে
+WHERE শর্ত            -- কোন সারিগুলো বাছবে (=, &gt;, &lt;, &gt;=, &lt;=, &lt;&gt;, IS NULL)
+ORDER BY কলাম ASC|DESC; -- কীভাবে সাজাবে (ছোট→বড় ASC, বড়→ছোট DESC)</pre>
+<p>এখানে তুলনা অপারেটর <span class="mono">&lt;&gt;</span> (বা <span class="mono">!=</span>) মানে <b>সমান নয় (not equal)</b>। একাধিক শর্ত জোড়া দিতে <span class="mono">AND</span> (দুটোই সত্য) বা <span class="mono">OR</span> (যেকোনো একটি সত্য) ব্যবহার করা হয়।</p>
+<p>নিচের ল্যাবে ১২ জন কাল্পনিক শিক্ষার্থীর <span class="mono">Students</span> টেবিল আছে। মেনু থেকে কলাম, শর্ত ও ক্রম বেছে নাও—SQL নিজেই তৈরি হবে আর মিলে যাওয়া সারিগুলো জ্বলে উঠবে! বিশেষ করে তিনটি প্রান্ত-ঘটনা পরীক্ষা করতে ভুলো না: <b>ফলাফল শূন্য</b>, <b>সমান GPA সর্টিং</b> এবং <b>NULL বনাম 0</b>।</p>
+
+<div class="lab" id="qb">
+  <div class="lab-head"><b>SQL কুয়েরি বিল্ডার ল্যাব</b><span class="tag"><span style="color:var(--good)">●</span> মিলে যাওয়া সারি · <span style="color:var(--hl-ink)">●</span> NULL ঘর</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="qbSvg" viewBox="0 0 420 326" role="img" aria-label="১২ জন শিক্ষার্থীর ডেটাবেজ টেবিল, যেখানে SQL কুয়েরির সাথে মিলে যাওয়া সারিগুলো রঙিন হয়ে জ্বলে ওঠে"></svg></div>
+    <div class="controls">
+      <div class="ctl-row"><span>SELECT কলাম বাছো:</span>
+        <div class="btns" id="qbCols"></div>
+      </div>
+      <div class="ctl-grid">
+        <div class="inp-row">
+          <label for="qbWhereCol">WHERE কলাম</label>
+          <select id="qbWhereCol" class="sel-in">
+            <option value="ALL">শর্ত নেই (সব সারি)</option>
+            <option value="Group">Group (বিভাগ)</option>
+            <option value="GPA" selected>GPA</option>
+            <option value="ICT">ICT নম্বর</option>
+            <option value="Scholarship">Scholarship (বৃত্তি)</option>
+            <option value="Roll">Roll (রোল)</option>
+          </select>
+        </div>
+        <div class="inp-row">
+          <label for="qbWhereOp">তুলনা অপারেটর</label>
+          <select id="qbWhereOp" class="sel-in"></select>
+        </div>
+      </div>
+      <div class="inp-row" id="qbValWrap">
+        <label for="qbWhereVal">মান (Value)</label>
+        <select id="qbWhereVal" class="sel-in"></select>
+      </div>
+      <div class="ctl-grid">
+        <div class="inp-row">
+          <label for="qbOrderCol">ORDER BY কলাম</label>
+          <select id="qbOrderCol" class="sel-in">
+            <option value="Roll">Roll</option>
+            <option value="Name">Name</option>
+            <option value="Group">Group</option>
+            <option value="GPA" selected>GPA</option>
+            <option value="ICT">ICT</option>
+            <option value="Scholarship">Scholarship</option>
+          </select>
+        </div>
+        <div class="ctl-row"><span>সাজানোর ক্রম:</span>
+          <div class="btns" id="qbOrderDir">
+            <button class="b" type="button" data-d="ASC">ASC (↑)</button>
+            <button class="b on" type="button" data-d="DESC">DESC (↓)</button>
+          </div>
+        </div>
+      </div>
+      <div class="ctl-row"><span>গুরুত্বপূর্ণ প্রান্ত-ঘটনা দেখো:</span>
+        <div class="btns" id="qbPre">
+          <button class="b" type="button" data-p="top">GPA &gt;= 4.75</button>
+          <button class="b" type="button" data-p="sci">বিজ্ঞান বিভাগ</button>
+          <button class="b" type="button" data-p="empty">ফলাফল শূন্য</button>
+          <button class="b" type="button" data-p="zero">বৃত্তি = 0</button>
+          <button class="b" type="button" data-p="null">বৃত্তি IS NULL</button>
+          <button class="b" type="button" data-p="neq">বৃত্তি &lt;&gt; 0</button>
+        </div>
+      </div>
+      <pre class="sql-box" id="qbSql" aria-live="polite"></pre>
+      <p class="verdict" id="qbMsg" aria-live="polite" hidden></p>
+      <dl class="readout" id="qbOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>কুয়েরি যেভাবে চলল</h6>
+    <ol id="qbWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৮:</b> ওপরের ১২ জন শিক্ষার্থীর <span class="mono">Students</span> টেবিল থেকে যাদের <span class="mono">GPA &gt;= 4.75</span>, তাদের <span class="mono">Roll</span>, <span class="mono">Name</span> ও <span class="mono">GPA</span> বড় থেকে ছোট ক্রমে দেখানোর SQL কুয়েরি লেখো এবং ফলাফল বের করো। সমান GPA-এর ক্ষেত্রে ক্রম কীভাবে ঠিক হয়?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">Students</span> টেবিলের ১২টি রেকর্ড; শর্ত <span class="mono">GPA &gt;= 4.75</span>; ক্রম <span class="mono">GPA DESC</span>।</div></div>
+<div class="row idea"><b>ধারণা</b><div>শর্ত মিলিয়ে সারি ছাঁকতে <span class="mono">WHERE</span>, আর বড় থেকে ছোট সাজাতে <span class="mono">ORDER BY ... DESC</span>। সমান মানের সারিগুলো নির্দিষ্ট ক্রমে রাখতে দ্বিতীয় কলাম (<span class="mono">Roll ASC</span>) দেওয়া ভালো।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>SQL: <span class="mono">SELECT Roll, Name, GPA FROM Students WHERE GPA &gt;= 4.75 ORDER BY GPA DESC, Roll ASC;</span></li>
+  <li><span class="mono">GPA &gt;= 4.75</span> শর্তে ৫টি সারি মেলে: <span class="mono">101 Rafiq (5.00)</span>, <span class="mono">106 Farhana (5.00)</span>, <span class="mono">102 Nadia (4.85)</span>, <span class="mono">104 Mitu (4.75)</span> এবং <span class="mono">108 Tasnim (4.75)</span>।</li>
+  <li>এখানে <span class="mono">5.00</span> পেয়েছে দুজন (<span class="mono">101, 106</span>) এবং <span class="mono">4.75</span> পেয়েছে দুজন (<span class="mono">104, 108</span>)। দ্বিতীয় নিয়ম <span class="mono">Roll ASC</span> থাকায় সমান মানের মধ্যে ছোট রোল আগে বসেছে।</li>
+</ol></div>
+<span class="ans">৫টি সারি: (101, Rafiq, 5.00), (106, Farhana, 5.00), (102, Nadia, 4.85), (104, Mitu, 4.75), (108, Tasnim, 4.75)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৯:</b> ১২ সারির <span class="mono">Students</span> টেবিলে নিচের তিনটি কুয়েরি চালালে প্রতিটিতে কতটি সারি পাওয়া যাবে এবং কেন?<br>(ক) <span class="mono">WHERE Scholarship = 0</span> · (খ) <span class="mono">WHERE Scholarship IS NULL</span> · (গ) <span class="mono">WHERE GPA &gt; 5.00</span></span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>SQL-এ <span class="mono">NULL</span> কোনো সংখ্যার সমান (=) বা অসমান (&lt;&gt;) নয়; <span class="mono">NULL</span> পরীক্ষা করতে <span class="mono">IS NULL</span> লাগে। আর শর্ত কারও সাথে না মিললে ফলাফল হয় ০টি সারি।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b>(ক) <span class="mono">Scholarship = 0</span>:</b> মাত্র ৩টি সারি—রোল <span class="mono">103</span> (Tariq), <span class="mono">107</span> (Imran), <span class="mono">111</span> (Arif)। যে ৩টি সারিতে মান <span class="mono">NULL</span> (<span class="mono">105, 109, 112</span>), সেগুলো আসেনি।</li>
+  <li><b>(খ) <span class="mono">Scholarship IS NULL</span>:</b> ঠিক ৩টি সারি—রোল <span class="mono">105</span> (Sajid), <span class="mono">109</span> (Nabil), <span class="mono">112</span> (Lamia)।</li>
+  <li><b>(গ) <span class="mono">GPA &gt; 5.00</span>:</b> ০টি সারি (খালি ফলাফল)। এটি কোনো সিনট্যাক্স ভুল নয়, কেবল কোনো রেকর্ড শর্ত পূরণ করেনি।</li>
+</ol></div>
+<span class="ans">(ক) ৩টি সারি (103, 107, 111); (খ) ৩টি সারি (105, 109, 112); (গ) ০টি সারি (খালি ফলাফল)</span></div></details>
+</section>
+
+<section class="chap" id="sort-index" data-title="সর্টিং ও ইনডেক্সিং" data-n="৬.৭">
+<div class="sec-head"><span class="num">৬.৭</span><h2>সর্টিং ও ইনডেক্সিং<span class="en">Sorting, indexing and linear vs binary search</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি কলেজে ৫,০০০ শিক্ষার্থীর তথ্য এলোমেলো থাকলে নির্দিষ্ট একটি রোল খুঁজতে গিয়ে প্রথম সারি থেকে শেষ পর্যন্ত এক-এক করে দেখতে হয়—একে বলে <b>রৈখিক অনুসন্ধান (linear search)</b>। কাজটি দ্রুত করতে ডেটাবেজে দুটি শক্তিশালী কৌশল চলে:</p>
+<ul>
+  <li><b>সর্টিং (Sorting):</b> কোনো নির্দিষ্ট ফিল্ডের মান অনুযায়ী টেবিলের মূল রেকর্ডগুলোকে <b>ঊর্ধ্বক্রম (Ascending, ছোট→বড় বা A→Z)</b> অথবা <b>অধঃক্রম (Descending, বড়→ছোট বা Z→A)</b> অনুসারে সাজিয়ে নেওয়া। সমান মানের একাধিক সারি থাকলে দ্বিতীয় একটি ফিল্ড (যেমন রোল নম্বর) দিয়ে ক্রম নির্দিষ্ট করে দেওয়া হয়।</li>
+  <li><b>ইনডেক্সিং (Indexing):</b> মূল টেবিলের রেকর্ডগুলোর অবস্থান না বদলে, আলাদা একটি সাজানো সূচিপত্র বা <b>ইনডেক্স ফাইল</b> তৈরি করা—ঠিক মোটা বইয়ের পেছনের নির্দেশিকার (index) মতো! ইনডেক্সে প্রতিটি কি-মানের পাশে মূল সারির ঠিকানা (pointer) থাকে।</li>
+</ul>
+
+<div class="tw"><table class="t" id="searchTable">
+<tr><th>তুলনার বিষয়</th><th>সর্টিং (Sorting)</th><th>ইনডেক্সিং (Indexing)</th></tr>
+<tr><td>মূল টেবিলের বিন্যাস</td><td>মূল ডেটা নতুন ক্রমে সাজিয়ে নতুন ফাইল/অবস্থান তৈরি করে</td><td>মূল টেবিল অপরিবর্তিত থাকে; আলাদা ছোট ইনডেক্স ফাইল তৈরি হয়</td></tr>
+<tr><td>নতুন ডেটা যোগ হলে</td><td>আবার পুরো টেবিল সর্ট করতে হয়</td><td>স্বয়ংক্রিয়ভাবে শুধু ইনডেক্স হালনাগাদ হয়</td></tr>
+<tr><td>অনুসন্ধানের গতি</td><td>সাজানো থাকায় দ্রুত (বাইনারি অনুসন্ধান সম্ভব)</td><td>খুব দ্রুত (বাইনারি/বি-ট্রি অনুসন্ধান)</td></tr>
+<tr><td>অসুবিধা</td><td>বারবার সর্টে সময় ও ডিস্ক স্পেস লাগে</td><td>ইনডেক্সের জন্য বাড়তি মেমোরি লাগে এবং <span class="mono">INSERT/UPDATE/DELETE</span> সামান্য ধীর হয়</td></tr>
+</table></div>
+
+<p>সাজানো ইনডেক্সে <b>বাইনারি অনুসন্ধান (binary search)</b> প্রতি ধাপে মাঝখানের রেকর্ডটি দেখে এবং বাকি <b>অর্ধেক টেবিল এক ঝটকায় বাদ</b> দিয়ে দেয়! ফলে \(n\)টি সারিতে সবচেয়ে খারাপ ক্ষেত্রে রৈখিক অনুসন্ধানে তুলনা লাগে \(n\) বার, কিন্তু বাইনারি অনুসন্ধানে লাগে মাত্র \(\lfloor \log_2 n \rfloor + 1\) বার!</p>
+
+<div class="lab" id="ir">
+  <div class="lab-head"><b>ইনডেক্স দৌড়: রৈখিক বনাম বাইনারি অনুসন্ধান</b><span class="tag">8 থেকে 1024 সারি · তুলনার সংখ্যা গোনো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="irSvg" viewBox="0 0 420 278" role="img" aria-label="রৈখিক অনুসন্ধান বনাম সাজানো ইনডেক্সে বাইনারি অনুসন্ধানের তুলনা ও প্রতিটি ধাপের ব্যবধান"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="irN">সারির সংখ্যা n (8 থেকে 1024) <output id="irNo"></output></label><input type="range" id="irN" min="8" max="1024" step="1" value="64"></div>
+      <div class="ctl-row"><span>দ্রুত n বাছো:</span>
+        <div class="btns" id="irNPre">
+          <button class="b" type="button" data-n="8">8</button>
+          <button class="b" type="button" data-n="16">16</button>
+          <button class="b on" type="button" data-n="64">64</button>
+          <button class="b" type="button" data-n="256">256</button>
+          <button class="b" type="button" data-n="1024">1024</button>
+        </div>
+      </div>
+      <div class="ctl-row"><span>কোন সারিটি খুঁজবে:</span>
+        <div class="btns" id="irTargetMode">
+          <button class="b" type="button" data-pos="first">প্রথম (1)</button>
+          <button class="b" type="button" data-pos="mid">মাঝখানে</button>
+          <button class="b on" type="button" data-pos="last">শেষ (n)</button>
+          <button class="b" type="button" data-pos="miss">টেবিলে নেই</button>
+        </div>
+      </div>
+      <div class="ctl"><label for="irT">নির্দিষ্ট সারি অবস্থান <output id="irTo"></output></label><input type="range" id="irT" min="1" max="64" step="1" value="64"></div>
+      <div class="btns">
+        <button class="b on" type="button" id="irPlay">▶ দৌড় দেখাও</button>
+      </div>
+      <dl class="readout" id="irOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>বাইনারি অনুসন্ধানের প্রতিটি ধাপ</h6>
+    <ol id="irWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১০:</b> একটি ভর্তি পরীক্ষার ডেটাবেজে <span class="mono">1024</span> জন শিক্ষার্থীর রোল নম্বর আছে। নির্দিষ্ট একটি রোল খুঁজতে (সবচেয়ে খারাপ ক্ষেত্রে) রৈখিক অনুসন্ধান বনাম সাজানো ইনডেক্সে বাইনারি অনুসন্ধানে সর্বোচ্চ কতবার তুলনা লাগবে? বাইনারি অনুসন্ধান কত গুণ কম তুলনা করে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>মোট সারি \(n = 1024\)।</div></div>
+<div class="row fm"><b>সূত্র</b><div>রৈখিক সর্বোচ্চ তুলনা \(= n\); বাইনারি সর্বোচ্চ তুলনা \(= \lfloor \log_2 n \rfloor + 1\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>রৈখিক অনুসন্ধান (ইনডেক্স ছাড়া): সর্বোচ্চ \(1024\) বার তুলনা।</li>
+  <li>যেহেতু \(2^{10} = 1024\), তাই \(\log_2(1024) = 10\)।</li>
+  <li>বাইনারি অনুসন্ধান (সাজানো ইনডেক্সে): সর্বোচ্চ \(10 + 1 = 11\) বার তুলনা (প্রতি ধাপে ব্যবধান অর্ধেক হয়: \(1024 \to 512 \to 256 \to \dots \to 1\))।</li>
+  <li>অনুপাত: \(1024 \div 11 \approx 93.09\) গুণ কম তুলনা!</li>
+</ol></div>
+<span class="ans">রৈখিক 1024 বার বনাম বাইনারি 11 বার (প্রায় 93.09 গুণ কম তুলনা)</span></div></details>
+</section>
+
+<section class="chap" id="security" data-title="ডেটাবেজ নিরাপত্তা ও এনক্রিপশন" data-n="৬.৮">
+<div class="sec-head"><span class="num">৬.৮</span><h2>ডেটাবেজ নিরাপত্তা ও এনক্রিপশন<span class="en">Database security, access control and Caesar shift</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ব্যাংকের গ্রাহক-তালিকা, হাসপাতালের রিপোর্ট বা বোর্ড পরীক্ষার নম্বর—এগুলো যদি ভুল মানুষের হাতে পড়ে বা বদলে যায়, তবে বড় ক্ষতি হয়ে যাবে। ডেটাবেজকে অননুমোদিত প্রবেশ, পরিবর্তন বা ধ্বংসের হাত থেকে রক্ষা করার ব্যবস্থাকেই বলে <b>ডেটাবেজ নিরাপত্তা (database security)</b>।</p>
+<ul>
+  <li><b>প্রমাণীকরণ ও অনুমতি নিয়ন্ত্রণ (Authentication &amp; Access Control):</b> পাসওয়ার্ড বা দুই-ধাপ যাচাই (2FA) দিয়ে পরিচয় নিশ্চিত করা এবং পদবি অনুযায়ী সীমিত অনুমতি দেওয়া—যেমন কলেজের শিক্ষার্থী শুধু নিজের নম্বর দেখতে পারবে (<span class="mono">SELECT</span>), কিন্তু বদলাতে (<span class="mono">UPDATE</span>) পারবে না।</li>
+  <li><b>ব্যাকআপ ও রিকভারি (Backup &amp; Recovery):</b> সার্ভার নষ্ট হলে বা ভুলবশত ডেটা মুছে গেলে সংরক্ষিত কপি থেকে তা ফিরিয়ে আনা।</li>
+  <li><b>এনক্রিপশন (Encryption):</b> মূল পাঠ্য বা <b>প্লেইনটেক্সট (plaintext)</b>-কে একটি গোপন <b>চাবি (key)</b> ও অ্যালগরিদম ব্যবহার করে দুর্বোধ্য সংকেত বা <b>সাইফারটেক্সট (ciphertext)</b>-এ রূপান্তর করা। চাবি ছাড়া কেউ ডেটাবেজ চুরি করলেও তা পড়তে পারবে না। পুনরায় মূল পাঠ্যে ফেরানোকে বলে <b>ডিক্রিপশন (decryption)</b>।</li>
+</ul>
+<p>এনক্রিপশনের একদম প্রাথমিক ধারণা বুঝতে নিচে <b>সিজার সাইফার (Caesar shift)</b> দেখো—যেখানে ইংরেজি বর্ণমালার প্রতিটি অক্ষরকে চাবি \(k\) (\(0\) থেকে \(25\)) ঘর সামনে সরিয়ে দেওয়া হয়: \(C = (P + k) \bmod 26\)। বাস্তব আধুনিক ডেটাবেজে (যেমন AES, RSA বা পাসওয়ার্ড হ্যাশিং) কীভাবে কাজ হয়, তা বিস্তারিত জানতে <a href="/explore/tech/how-encryption-works/">এনক্রিপশন কীভাবে কাজ করে</a> পাতাটি অবশ্যই দেখে নিয়ো।</p>
+
+<div class="lab" id="cs">
+  <div class="lab-head"><b>সিজার সাইফার এনক্রিপশন (চাবি 0 থেকে 25)</b><span class="tag">প্রাথমিক ধারণা · বাস্তব নিরাপত্তায় নয়</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="csSvg" viewBox="0 0 420 248" role="img" aria-label="সিজার সাইফারে বর্ণমালা সরিয়ে প্লেইনটেক্সটকে সাইফারটেক্সটে রূপান্তর"></svg></div>
+    <div class="controls">
+      <div class="btns" id="csMode">
+        <button class="b on" type="button" data-m="encrypt">এনক্রিপ্ট (+k)</button>
+        <button class="b" type="button" data-m="decrypt">ডিক্রিপ্ট (−k)</button>
+      </div>
+      <div class="inp-row">
+        <label for="csText">ডেটাবেজের লেখা দাও (সর্বোচ্চ ২০ অক্ষর)</label>
+        <input type="text" id="csText" class="txt-in" value="DATA" maxlength="20" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="btns" id="csPre">
+        <button class="b" type="button" data-v="DATA">DATA</button>
+        <button class="b" type="button" data-v="ICTDB">ICTDB</button>
+        <button class="b" type="button" data-v="XYZ">XYZ</button>
+        <button class="b" type="button" data-v="ROLL104">ROLL104</button>
+        <button class="b" type="button" data-v="DHAKA 2026">DHAKA 2026</button>
+      </div>
+      <div class="ctl"><label for="csK">সরণ চাবি k (0 থেকে 25) <output id="csKo"></output></label><input type="range" id="csK" min="0" max="25" step="1" value="3"></div>
+      <div class="btns" id="csKPre">
+        <button class="b" type="button" data-k="0">k = 0</button>
+        <button class="b on" type="button" data-k="3">k = 3</button>
+        <button class="b" type="button" data-k="5">k = 5</button>
+        <button class="b" type="button" data-k="13">k = 13</button>
+        <button class="b" type="button" data-k="25">k = 25</button>
+      </div>
+      <p class="verdict" id="csMsg" aria-live="polite" hidden></p>
+      <dl class="readout" id="csOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>অক্ষর ধরে ধরে এনক্রিপশন হিসাব</h6>
+    <ol id="csWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১১:</b> <span class="mono">A = 0, B = 1, …, Z = 25</span> ধরে <span class="mono">"DATA"</span> এবং <span class="mono">"XYZ"</span> শব্দ দুটিকে সিজার সাইফারে \(k = 3\) ঘর সরিয়ে এনক্রিপ্ট করো এবং <span class="mono">"GDWD"</span>-কে ডিক্রিপ্ট করে যাচাই করো।</span></summary><div class="sol">
+<div class="row fm"><b>সূত্র</b><div>এনক্রিপশন: \(C = (P + k) \bmod 26\); ডিক্রিপশন: \(P = (C - k) \bmod 26\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">"DATA"</span> (\(k = 3\)): <span class="mono">D(3)+3 = 6(G)</span>, <span class="mono">A(0)+3 = 3(D)</span>, <span class="mono">T(19)+3 = 22(W)</span>, <span class="mono">A(0)+3 = 3(D)</span> → <span class="mono">"GDWD"</span>।</li>
+  <li><span class="mono">"XYZ"</span> (\(k = 3\)): <span class="mono">X(23)+3 = 26 ≡ 0(A)</span>, <span class="mono">Y(24)+3 = 27 ≡ 1(B)</span>, <span class="mono">Z(25)+3 = 28 ≡ 2(C)</span> → <span class="mono">"ABC"</span> (বর্ণমালা চক্রাকারে ঘুরে আসে)।</li>
+  <li>ডিক্রিপ্ট <span class="mono">"GDWD"</span> (\(k = 3\)): <span class="mono">G(6)−3 = 3(D)</span>, <span class="mono">D(3)−3 = 0(A)</span>, <span class="mono">W(22)−3 = 19(T)</span>, <span class="mono">D(3)−3 = 0(A)</span> → <span class="mono">"DATA"</span>।</li>
+</ol></div>
+<span class="ans">"DATA" → "GDWD"; "XYZ" → "ABC"; ডিক্রিপ্ট: "GDWD" → "DATA"</span></div></details>
+</section>
+
+<section class="chap" id="uses" data-title="ডেটাবেজের বাস্তব ব্যবহার" data-n="৬.৯">
+<div class="sec-head"><span class="num">৬.৯</span><h2>দৈনন্দিন জীবনে ডেটাবেজের ব্যবহার<span class="en">Real-world uses of databases</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>ডেটাবেজ শুধু পাঠ্যবইয়ের বিষয় নয়—তুমি প্রতিদিন সকালে ওঠা থেকে ঘুমানো পর্যন্ত অসংখ্য ডেটাবেজের সাথে কাজ করছ:</p>
+<div class="cards">
+  <div class="card"><h5>শিক্ষা ও বোর্ড রেজাল্ট</h5><p>এসএসসি ও এইচএসসি পরীক্ষার ফলাফল, কলেজ ভর্তি, উপস্থিতি ও লাইব্রেরির বইয়ের হিসাব লাখ লাখ রেকর্ড থেকে কয়েক সেকেন্ডে খুঁজে বের করা হয়।</p></div>
+  <div class="card"><h5>ব্যাংক ও মোবাইল ব্যাংকিং</h5><p>ব্যাংক অ্যাকাউন্ট, এটিএম উত্তোলন কিংবা বিকাশ-নগদ লেনদেনে প্রেরকের হিসাব থেকে টাকা কমা এবং প্রাপকের হিসাবে যোগ হওয়া—সবই নিরাপদ ডেটাবেজ লেনদেনে ঘটে।</p></div>
+  <div class="card"><h5>রেলওয়ে ও বাস ই-টিকিট</h5><p>একই সিট যাতে দুজন যাত্রীর কাছে বিক্রি না হয়ে যায়, তা নিশ্চিত করে কেন্দ্রীয় ডেটাবেজের লকিং ও তাৎক্ষণিক আপডেট ব্যবস্থা।</p></div>
+  <div class="card"><h5>হাসপাতাল ও স্বাস্থ্যসেবা</h5><p>রোগীর আগের প্রেসক্রিপশন, পরীক্ষার রিপোর্ট, রক্তের গ্রুপ ও ওষুধের মজুত সাজানো থাকায় জরুরি চিকিৎসায় সময় বাঁচে।</p></div>
+  <div class="card"><h5>জাতীয় পরিচয়পত্র (NID)</h5><p>দেশের কোটি কোটি নাগরিকের ছবি, আঙুলের ছাপ, জন্মতারিখ ও স্থায়ী ঠিকানা একটি অনন্য NID নম্বরকে প্রাইমারি কি ধরে সংরক্ষিত থাকে।</p></div>
+  <div class="card"><h5>ই-কমার্স ও ইনভেন্টরি</h5><p>অনলাইন দোকানে পণ্যের মজুত, দাম, অর্ডারের অবস্থা ও ডেলিভারি ট্র্যাকিং—প্রতিটি ধাপই রিলেশনাল ডেটাবেজের মাধ্যমে চলে।</p></div>
+</div>
+</section>
+
+<section class="chap" id="formulas" data-title="সূত্র ও SQL নিয়মাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্র ও SQL নিয়মাবলি<span class="en">Formula and SQL rule sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="নিয়ম বা কমান্ড খোঁজো, যেমন SELECT, ফরেন কি, ইনডেক্স" aria-label="সূত্র ও নিয়ম খোঁজো">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">ডেটাবেজের স্তরক্রম (Hierarchy)</div><div class="eq">Bit → Byte → Field → Record → Table → Database</div><div class="fw">কলাম = ফিল্ড (অ্যাট্রিবিউট); সারি = রেকর্ড (টাপল)।</div></div>
+<div class="fitem"><div class="fn">টেবিলের ডেটা আকার (Storage)</div><div class="eq">মোট বাইট = প্রতি রেকর্ডের বাইট × সারি সংখ্যা</div><div class="fw">1 KB = 1000 bytes; 1 KiB = 1024 bytes।</div></div>
+<div class="fitem"><div class="fn">প্রাইমারি কি (Primary Key)</div><div class="eq">Unique (অনন্য) + NOT NULL (ফাঁকা নয়)</div><div class="fw">টেবিলে সর্বোচ্চ একটি প্রাইমারি কি থাকে।</div></div>
+<div class="fitem"><div class="fn">কম্পোজিট প্রাইমারি কি</div><div class="eq">একাধিক ফিল্ড একত্রে = অনন্য + NOT NULL</div><div class="fw">যেমন (Section, ClassRoll) বা জাংশন টেবিলে (Roll, SubCode)।</div></div>
+<div class="fitem"><div class="fn">ফরেন কি ও রেফারেনশিয়াল ইন্টিগ্রিটি</div><div class="eq">Child.FK → Parent.PK</div><div class="fw">অন্য টেবিলের FK নির্দেশিত মূল সারি সরাসরি DELETE করা যায় না।</div></div>
+<div class="fitem"><div class="fn">রিলেশন (1:1, 1:N, N:N)</div><div class="eq">N:N = দুটি 1:N + মাঝখানে জাংশন টেবিল</div><div class="fw">1:N-এ “এক” দিকের PK বসে “বহু” দিকের টেবিলে FK হয়ে।</div></div>
+<div class="fitem"><div class="fn">NULL বনাম 0</div><div class="eq"><span class="mono">NULL ≠ 0</span> এবং <span class="mono">NULL ≠ ''</span></div><div class="fw">খুঁজতে <span class="mono">IS NULL</span> বা <span class="mono">IS NOT NULL</span> ব্যবহার করো।</div></div>
+<div class="fitem"><div class="fn">SQL DDL কমান্ড</div><div class="eq"><span class="mono">CREATE</span>, <span class="mono">ALTER</span>, <span class="mono">DROP</span></div><div class="fw">টেবিলের কাঠামো তৈরি, বদলানো বা মুছে ফেলা।</div></div>
+<div class="fitem"><div class="fn">SQL DML কমান্ড</div><div class="eq"><span class="mono">INSERT</span>, <span class="mono">UPDATE</span>, <span class="mono">DELETE</span></div><div class="fw">টেবিলের রেকর্ড যোগ, সংশোধন বা মোছা (<span class="mono">WHERE</span> ভুলো না!)।</div></div>
+<div class="fitem"><div class="fn">SQL SELECT কুয়েরি</div><div class="eq"><span class="mono">SELECT … FROM … WHERE … ORDER BY …</span></div><div class="fw">অপারেটর: <span class="mono">=, &gt;, &lt;, &gt;=, &lt;=, &lt;&gt;</span>; ক্রম <span class="mono">ASC</span> বা <span class="mono">DESC</span>।</div></div>
+<div class="fitem"><div class="fn">রৈখিক বনাম বাইনারি অনুসন্ধান</div><div class="eq">রৈখিক: \(n\) · বাইনারি: \(\lfloor \log_2 n \rfloor + 1\)</div><div class="fw">সবচেয়ে খারাপ ক্ষেত্রে তুলনার সংখ্যা (1024 সারিতে 1024 বনাম 11)।</div></div>
+<div class="fitem"><div class="fn">সর্টিং বনাম ইনডেক্সিং</div><div class="eq">সর্টিং: মূল টেবিল বদলায় · ইনডেক্স: আলাদা সূচিপত্র</div><div class="fw">ইনডেক্স খোঁজা দ্রুত করে, তবে সামান্য বাড়তি মেমোরি ও লেখার সময় নেয়।</div></div>
+<div class="fitem"><div class="fn">সিজার সাইফার (Caesar shift)</div><div class="eq">\(C = (P + k)\bmod 26,\quad P = (C - k)\bmod 26\)</div><div class="fw">\(k \in [0, 25]\); \(k = 0\) হলে কোনো পরিবর্তন হয় না। শিক্ষামূলক উদাহরণ।</div></div>
+<div class="fitem"><div class="fn">ডেটাবেজ নিরাপত্তার তিন স্তম্ভ</div><div class="eq">অ্যাক্সেস কন্ট্রোল · এনক্রিপশন · ব্যাকআপ</div><div class="fw">অননুমোদিত প্রবেশ, তথ্য ফাঁস ও ডেটা হারানো ঠেকায়।</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো নিয়ম বা সূত্র মেলেনি।</p>
+</section>
+
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions (board-style)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রশ্নগুলো বোর্ডের ধাঁচে এই পাতার জন্য নতুন করে লেখা। আগে খাতায় নিজে সমাধান করো, তারপর উত্তর খুলে মিলিয়ে নাও।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> সবুজবাগ কলেজের গ্রন্থাগারে দুটি ডেটাবেজ টেবিল আছে:<br>• <span class="mono">Member</span>: <span class="mono">(M101, 'Arif', 'XI', '01711-000101')</span>, <span class="mono">(M102, 'Sumaiya', 'XI', '01812-000102')</span>, <span class="mono">(M103, 'Arif', 'XII', NULL)</span> — ফিল্ডগুলো হলো <span class="mono">MemberID, Name, Class, Mobile</span>।<br>• <span class="mono">Issue</span>: <span class="mono">(I01, 'M101', 'Physics', '2026-08-10')</span>, <span class="mono">(I02, 'M101', 'ICT', '2026-08-14')</span>, <span class="mono">(I03, 'M102', 'Chemistry', '2026-08-15')</span> — ফিল্ডগুলো হলো <span class="mono">IssueID, MemberID, BookName, IssueDate</span>।<br>(ক) রেকর্ড কী? (খ) মোবাইল নম্বর সংরক্ষণে <span class="mono">INT</span>-এর বদলে <span class="mono">VARCHAR</span> ডেটা টাইপ ব্যবহার করা ভালো কেন? (গ) টেবিল দুটির প্রাইমারি কি, ফরেন কি ও মধ্যকার রিলেশনের ধরন চিহ্নিত করে <span class="mono">Member</span> টেবিলের প্রতিটি ফিল্ডের উপযুক্ত ডেটা টাইপ লেখো। (ঘ) <span class="mono">Member</span> টেবিল থেকে <span class="mono">M101</span> এবং <span class="mono">M103</span> সদস্য দুজনকে আলাদাভাবে মুছে ফেলতে চাইলে কোনটি মুছা যাবে আর কোনটিতে ডেটাবেজ বাধা দেবে? রেফারেনশিয়াল ইন্টিগ্রিটির আলোকে বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>ডেটাবেজ টেবিলের পরস্পর সম্পর্কযুক্ত কয়েকটি ফিল্ড মিলে গঠিত প্রতিটি সম্পূর্ণ সারিকে রেকর্ড (record বা tuple) বলে।</div></div>
+<div class="row"><b>(খ)</b><div>বাংলাদেশের মোবাইল নম্বর শূন্য (<span class="mono">017…</span>) দিয়ে শুরু হয় এবং অনেক সময় হাইফেন বা <span class="mono">+880</span> থাকে। <span class="mono">INT</span> টাইপে রাখলে সামনের শূন্যটি মুছে যাবে এবং হাইফেন রাখা যাবে না; তাছাড়া মোবাইল নম্বর নিয়ে যোগ-বিয়োগ করা হয় না। তাই <span class="mono">VARCHAR</span> ব্যবহার করাই সঠিক।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li><span class="mono">Member</span> টেবিলের ফিল্ড ও ডেটা টাইপ: <span class="mono">MemberID</span> → <span class="mono">VARCHAR(10)</span>, <span class="mono">Name</span> → <span class="mono">VARCHAR(40)</span>, <span class="mono">Class</span> → <span class="mono">VARCHAR(10)</span>, <span class="mono">Mobile</span> → <span class="mono">VARCHAR(15)</span>।</li>
+  <li>প্রাইমারি কি: <span class="mono">Member</span> টেবিলে <span class="mono">MemberID</span> (কারণ <span class="mono">Name</span> পুনরাবৃত্ত এবং <span class="mono">Mobile</span>-এ <span class="mono">NULL</span> আছে); <span class="mono">Issue</span> টেবিলে <span class="mono">IssueID</span>।</li>
+  <li>ফরেন কি: <span class="mono">Issue</span> টেবিলের <span class="mono">MemberID</span>, যা <span class="mono">Member.MemberID</span>-কে নির্দেশ করে।</li>
+  <li>রিলেশন: একজন সদস্য একাধিক বই নিতে পারে (যেমন <span class="mono">M101</span> নিয়েছে দুটি বই), তাই <span class="mono">Member</span> থেকে <span class="mono">Issue</span>-এর মাঝে <b>এক-থেকে-বহু (1:N)</b> রিলেশন।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li><b><span class="mono">M101</span> মুছতে গেলে:</b> <span class="mono">Issue</span> টেবিলের দুটি সারি (<span class="mono">I01</span> ও <span class="mono">I02</span>) ফরেন কি হিসেবে <span class="mono">M101</span>-কে নির্দেশ করছে। তাই রেফারেনশিয়াল ইন্টিগ্রিটি রক্ষার জন্য ডেটাবেজ <span class="mono">M101</span> সরাসরি মুছে ফেলা আটকে দেবে—নইলে <span class="mono">I01</span> ও <span class="mono">I02</span> অস্তিত্বহীন সদস্যকে নির্দেশ করত।</li>
+  <li><b><span class="mono">M103</span> মুছতে গেলে:</b> <span class="mono">Issue</span> টেবিলে <span class="mono">M103</span>-এর নামে কোনো বই ইস্যু করা নেই (০টি ফরেন কি রেফারেন্স)। তাই কোনো রেফারেনশিয়াল ইন্টিগ্রিটি ভাঙবে না এবং <span class="mono">M103</span> নিরাপদে মুছে ফেলা যাবে।</li>
+  <li>সিদ্ধান্ত: <span class="mono">M103</span> মুছা যাবে; <span class="mono">M101</span> মুছতে হলে আগে <span class="mono">Issue</span> থেকে তার রেকর্ডগুলো নিষ্পত্তি করতে হবে।</li>
+</ol></div>
+<span class="ans">(গ) PK: MemberID ও IssueID, FK: Issue.MemberID, রিলেশন: 1:N (ঘ) M103 মুছা যাবে; M101-এ রেফারেনশিয়াল ইন্টিগ্রিটি বাধা দেবে</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> একটি কলেজের <span class="mono">Students</span> টেবিলের ৬টি সারি নিচে দেওয়া হলো (<span class="mono">Roll, Name, Group, GPA, ICT, Scholarship</span>):<br>• <span class="mono">(101, 'Rafiq', 'Science', 5.00, 92, 1500)</span> · <span class="mono">(103, 'Tariq', 'Commerce', 4.50, 78, 0)</span> · <span class="mono">(104, 'Mitu', 'Humanities', 4.75, 84, 1000)</span> · <span class="mono">(105, 'Sajid', 'Science', 4.50, 74, NULL)</span> · <span class="mono">(106, 'Farhana', 'Science', 5.00, 95, 1500)</span> · <span class="mono">(109, 'Nabil', 'Commerce', 3.90, 62, NULL)</span>।<br>(ক) SQL-এর পূর্ণরূপ কী? (খ) SQL-এ <span class="mono">DELETE</span> এবং <span class="mono">DROP</span> কমান্ডের মধ্যে পার্থক্য কী? (গ) যেসব শিক্ষার্থীর <span class="mono">GPA &gt;= 4.50</span>, তাদের <span class="mono">Roll, Name, GPA</span> বড় থেকে ছোট GPA ক্রমে (সমান GPA হলে ছোট রোল আগে) দেখানোর SQL কুয়েরি ও ফলাফল লেখো। (ঘ) একজন অপারেটর বৃত্তি-তথ্য নেই এমন শিক্ষার্থীদের খুঁজতে <span class="mono">SELECT Name FROM Students WHERE Scholarship = 0;</span> চালাল। সে কি <span class="mono">Sajid</span> ও <span class="mono">Nabil</span>-কে পাবে? সঠিক SQL কুয়েরিসহ বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>SQL-এর পূর্ণরূপ হলো <b>Structured Query Language</b>।</div></div>
+<div class="row"><b>(খ)</b><div><span class="mono">DELETE</span> একটি DML কমান্ড—এটি শুধু টেবিলের শর্তসাপেক্ষ (বা সব) রেকর্ড মুছে দেয়, কিন্তু টেবিলের কাঠামো অক্ষুণ্ণ থাকে। অন্যদিকে <span class="mono">DROP</span> একটি DDL কমান্ড—এটি ডেটাসহ পুরো টেবিলের কাঠামোই ডেটাবেজ থেকে স্থায়ীভাবে মুছে ফেলে।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>SQL কুয়েরি: <span class="mono">SELECT Roll, Name, GPA FROM Students WHERE GPA &gt;= 4.50 ORDER BY GPA DESC, Roll ASC;</span></li>
+  <li>৬টির মধ্যে ৫টি সারি শর্ত পূরণ করে (<span class="mono">109 Nabil</span>-এর GPA 3.90 হওয়ায় বাদ পড়ে)।</li>
+  <li>সাজানো ফলাফল (সমান মানের মধ্যে ছোট রোল আগে):<br>১) <span class="mono">101, Rafiq, 5.00</span> · ২) <span class="mono">106, Farhana, 5.00</span> · ৩) <span class="mono">104, Mitu, 4.75</span> · ৪) <span class="mono">103, Tariq, 4.50</span> · ৫) <span class="mono">105, Sajid, 4.50</span>।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>অপারেটরের কুয়েরি <span class="mono">WHERE Scholarship = 0</span> চালালে শুধু <span class="mono">Tariq</span> (রোল <span class="mono">103</span>) আসবে—<span class="mono">Sajid</span> ও <span class="mono">Nabil</span> আসবে না।</li>
+  <li>কারণ SQL-এ <span class="mono">0</span> একটি নির্দিষ্ট সংখ্যা, আর <span class="mono">NULL</span> মানে অনুপস্থিত বা অজানা মান। <span class="mono">NULL = 0</span> কখনো সত্য (TRUE) হয় না।</li>
+  <li>যাদের বৃত্তির তথ্য অনুপস্থিত (<span class="mono">NULL</span>), তাদের খুঁজতে লিখতে হবে: <span class="mono">SELECT Name FROM Students WHERE Scholarship IS NULL;</span> — এতে <span class="mono">Sajid</span> ও <span class="mono">Nabil</span> উভয়েই আসবে।</li>
+  <li>আর যদি <span class="mono">0</span> এবং <span class="mono">NULL</span>—উভয়কেই একসাথে দেখতে চায়, তবে লিখতে হবে: <span class="mono">SELECT Name FROM Students WHERE Scholarship = 0 OR Scholarship IS NULL;</span></li>
+</ol></div>
+<span class="ans">(গ) ৫টি সারি: 101, 106, 104, 103, 105 (ঘ) না, শুধু Tariq আসবে; NULL খুঁজতে WHERE Scholarship IS NULL লাগবে</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> একটি বিশ্ববিদ্যালয়ের ভর্তি পরীক্ষায় <span class="mono">1024</span> জন পরীক্ষার্থীর তথ্য <span class="mono">Applicant</span> টেবিলে অসাজানোভাবে রাখা আছে। পরীক্ষার ফল প্রকাশের দিন প্রতি মিনিটে হাজার হাজার রোল নম্বর অনুসন্ধান (search) কুয়েরি চলে, তবে নতুন রেকর্ড যোগ বা পরিবর্তন হয় না বললেই চলে।<br>(ক) ইনডেক্সিং কী? (খ) যে টেবিলে প্রতি সেকেন্ডে অনেক নতুন রেকর্ড যোগ ও পরিবর্তন হয়, সেখানে অপ্রয়োজনীয় বেশি ইনডেক্স বানালে সমস্যা হয় কেন? (গ) <span class="mono">Applicant</span> টেবিলে কোনো রোল নম্বর খুঁজতে (সবচেয়ে খারাপ ক্ষেত্রে) অসাজানো টেবিলে রৈখিক অনুসন্ধান বনাম সাজানো ইনডেক্সে বাইনারি অনুসন্ধানে সর্বোচ্চ কতবার তুলনা করতে হবে? গাণিতিকভাবে তুলনা করো। (ঘ) উদ্দীপকের টেবিলের জন্য মূল টেবিল সর্ট করার চেয়ে ইনডেক্সিং করা কেন বেশি কার্যকর? বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>মূল ডেটাবেজ টেবিলের রেকর্ডের অবস্থান না বদলে কোনো নির্দিষ্ট ফিল্ডের মান অনুযায়ী সাজানো আলাদা একটি সূচিপত্র (পয়েন্টারসহ) তৈরি করার প্রক্রিয়াকে ইনডেক্সিং (indexing) বলে।</div></div>
+<div class="row"><b>(খ)</b><div>প্রতিবার নতুন রেকর্ড যোগ (<span class="mono">INSERT</span>), পরিবর্তন (<span class="mono">UPDATE</span>) বা মুছে ফেলা (<span class="mono">DELETE</span>) হলে টেবিলের পাশাপাশি তার প্রতিটি ইনডেক্স ফাইলও হালনাগাদ করতে হয়। তাই অতিরিক্ত ইনডেক্স থাকলে ডেটা লেখার গতি কমে যায় এবং বাড়তি স্টোরেজ খরচ হয়।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>মোট সারি \(n = 1024\)।</li>
+  <li><b>রৈখিক অনুসন্ধান (ইনডেক্স ছাড়া):</b> সবচেয়ে খারাপ ক্ষেত্রে (শেষ সারি বা অনুপস্থিত রোল) সর্বোচ্চ \(1024\) বার তুলনা করতে হয়।</li>
+  <li><b>বাইনারি অনুসন্ধান (সাজানো ইনডেক্সে):</b> সর্বোচ্চ তুলনা \(= \lfloor \log_2(1024) \rfloor + 1 = 10 + 1 = 11\) বার।</li>
+  <li>তুলনা: \(1024 - 11 = 1013\)টি তুলনা বাঁচে; বাইনারি অনুসন্ধান প্রায় \(1024 \div 11 \approx 93.09\) গুণ কম ধাপে কাজ শেষ করে।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>উদ্দীপকের টেবিলে অনুসন্ধান অনেক বেশি কিন্তু পরিবর্তন খুব কম—এটি ইনডেক্সিংয়ের আদর্শ ক্ষেত্র।</li>
+  <li>সর্টিং করলে মূল টেবিলের সব কলামসহ পুরো ডেটা নতুন করে সাজাতে হয় (বেশি ডিস্ক স্পেস ও সময় লাগে) এবং কেবল একটি ক্রমেই সাজানো যায়।</li>
+  <li>অন্যদিকে ইনডেক্সিংয়ে মূল টেবিল অপরিবর্তিত থাকে, আলাদা ছোট ইনডেক্স ফাইলের মাধ্যমেই \(\lfloor \log_2 n \rfloor + 1\) ধাপে খোঁজা যায়, এবং প্রয়োজনে রোল ও নাম—একাধিক ফিল্ডে আলাদা ইনডেক্স রাখা সম্ভব।</li>
+  <li>সিদ্ধান্ত: ভর্তি ফলাফলের এই ডেটাবেজে ইনডেক্সিং ব্যবহার করাই অনেক বেশি কার্যকর।</li>
+</ol></div>
+<span class="ans">(গ) রৈখিক 1024 বার বনাম বাইনারি 11 বার (প্রায় 93.09 গুণ দ্রুত) (ঘ) মূল টেবিল না বদলে দ্রুত বহু-ফিল্ড অনুসন্ধান সম্ভব হওয়ায় ইনডেক্সিং শ্রেয়</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> একটি অনলাইন শিক্ষা প্ল্যাটফর্মে একজন শিক্ষার্থী একাধিক কোর্সে ভর্তি হতে পারে এবং প্রতিটি কোর্সে অনেক শিক্ষার্থী থাকে। প্ল্যাটফর্মের গোপন কোড <span class="mono">"ICTDB"</span> সংরক্ষণের উদাহরণ হিসেবে একজন শিক্ষানবিশ সিজার সাইফার (\(k = 5\)) ব্যবহার করার প্রস্তাব দিল।<br>(ক) এনক্রিপশন কী? (খ) ডেটাবেজ নিরাপদ রাখতে ব্যাকআপ ও রোল-ভিত্তিক অ্যাক্সেস কন্ট্রোল কেন প্রয়োজন? (গ) <span class="mono">A = 0, …, Z = 25</span> ধরে <span class="mono">"ICTDB"</span> শব্দটিকে \(k = 5\) চাবিতে সিজার সাইফারে এনক্রিপ্ট করো এবং ফলাফলটিকে পুনরায় ডিক্রিপ্ট করে যাচাই করো। (ঘ) শিক্ষার্থী ও কোর্সের রিলেশনটি RDBMS-এ কীভাবে ডিজাইন করতে হবে তা ব্যাখ্যা করো এবং বাস্তব প্ল্যাটফর্মে সিজার সাইফার ব্যবহার না করে আধুনিক এনক্রিপশন কেন জরুরি, মূল্যায়ন করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>গোপন চাবি ও নির্দিষ্ট অ্যালগরিদম ব্যবহার করে মূল তথ্য (প্লেইনটেক্সট)-কে দুর্বোধ্য সংকেত (সাইফারটেক্সট)-এ রূপান্তর করার প্রক্রিয়াকে এনক্রিপশন (encryption) বলে।</div></div>
+<div class="row"><b>(খ)</b><div>হার্ডওয়্যার বিকল হলে, ভাইরাস আক্রমণ করলে বা ভুল কমান্ডে ডেটা মুছে গেলে ব্যাকআপ থেকে তথ্য ফিরিয়ে আনা যায়। আর রোল-ভিত্তিক অ্যাক্সেস কন্ট্রোল নিশ্চিত করে যে প্রতিটি ব্যবহারকারী কেবল নিজের কাজের জন্য অনুমোদিত ডেটাই দেখতে বা বদলাতে পারবে।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>এনক্রিপশন সূত্র: \(C = (P + 5) \bmod 26\)।</li>
+  <li><span class="mono">I(8) + 5 = 13 → N</span>; <span class="mono">C(2) + 5 = 7 → H</span>; <span class="mono">T(19) + 5 = 24 → Y</span>; <span class="mono">D(3) + 5 = 8 → I</span>; <span class="mono">B(1) + 5 = 6 → G</span>।</li>
+  <li>প্রাপ্ত সাইফারটেক্সট = <span class="mono">"NHYIG"</span>।</li>
+  <li>ডিক্রিপশন যাচাই (\(P = (C - 5) \bmod 26\)): <span class="mono">N(13)−5=8(I)</span>, <span class="mono">H(7)−5=2(C)</span>, <span class="mono">Y(24)−5=19(T)</span>, <span class="mono">I(8)−5=3(D)</span>, <span class="mono">G(6)−5=1(B)</span> → <span class="mono">"ICTDB"</span>।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li><b>রিলেশন ডিজাইন:</b> শিক্ষার্থী ও কোর্সের মাঝে বহু-থেকে-বহু (N:N) রিলেশন। RDBMS-এ এটি বাস্তবায়ন করতে <span class="mono">Student(StudentID)</span> এবং <span class="mono">Course(CourseID)</span>-এর মাঝে <span class="mono">Enrollment(StudentID, CourseID)</span> নামে একটি জাংশন টেবিল তৈরি করে দুটি 1:N রিলেশনে ভাগ করতে হবে।</li>
+  <li><b>সিজার সাইফারের দুর্বলতা:</b> এতে কার্যকর চাবি মাত্র ২৫টি (\(k = 1\) থেকে \(25\))। যেকোনো কম্পিউটার সেকেন্ডের ভগ্নাংশে সব কটি চাবি চেষ্টা করে (ব্রুট ফোর্স) বা অক্ষরের পুনরাবৃত্তি গুনে এটি ভেঙে ফেলতে পারে।</li>
+  <li>সিদ্ধান্ত: সিজার সাইফার শুধু শেখার জন্য; বাস্তব ডেটাবেজে শক্তিশালী আধুনিক এনক্রিপশন (যেমন AES) এবং পাসওয়ার্ড সংরক্ষণে একমুখী হ্যাশিং ও সল্ট ব্যবহার করতে হবে।</li>
+</ol></div>
+<span class="ans">(গ) "ICTDB" → "NHYIG" → "ICTDB" (ঘ) জাংশন টেবিল Enrollment দিয়ে দুটি 1:N; সিজার সাইফারে মাত্র ২৫ চাবি থাকায় আধুনিক এনক্রিপশন আবশ্যক</span></div></details>
+</section>
+
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই সঠিক উত্তর, যুক্তি এবং সবচেয়ে বিভ্রান্তিকর ভুল অপশনটি কেন ভুল তা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/ict/">← সব অধ্যায়: তথ্য ও যোগাযোগ প্রযুক্তি</a> · <a href="/explore/tech/how-encryption-works/">আরও জানো: এনক্রিপশন কীভাবে কাজ করে</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/ict-database.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, el, text, readout, work, loop, sortGame } = Scholar;
+  const D = window.IctDatabase;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const press = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); };
+  const mkHit = (svg, attrs, label, onAct) => {
+    const g = el('g', Object.assign({ class: 'svg-hit', tabindex: '0', role: 'button', 'aria-label': label }, attrs || {}), svg);
+    g.addEventListener('click', onAct);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onAct(); } });
+    return g;
+  };
+
+  /* ---------- 1. Hero hook: Messy college ID cards snapping into a table ---------- */
+  const hcSvg = $('#hcSvg');
+  let hcTarget = 0, hcT = 0, hcSelRow = -1, hcSelCol = -1;
+
+  // Build quick buttons for cards and fields
+  D.HERO_CARDS.forEach((c, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'b'; b.dataset.r = idx;
+    b.textContent = c.roll + ' · ' + c.name;
+    b.addEventListener('click', () => { hcSelRow = hcSelRow === idx ? -1 : idx; hcSelCol = -1; hcDraw(); });
+    $('#hcCards').appendChild(b);
+  });
+  D.HERO_FIELDS.forEach((f, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'b'; b.dataset.c = idx;
+    b.textContent = f.label;
+    b.addEventListener('click', () => {
+      hcSelCol = hcSelCol === idx ? -1 : idx;
+      hcSelRow = -1;
+      if (hcSelCol >= 0 && hcTarget < 1) hcGoTo(1);
+      else hcDraw();
+    });
+    $('#hcFields').appendChild(b);
+  });
+
+  function hcDraw() {
+    press($('#hcMess'), hcTarget === 0);
+    press($('#hcSnap'), hcTarget === 1);
+    $$('#hcCards button').forEach(b => press(b, +b.dataset.r === hcSelRow));
+    $$('#hcFields button').forEach(b => press(b, +b.dataset.c === hcSelCol));
+    hcSvg.textContent = '';
+
+    const t = hcT;
+    const ease = t * t * (3 - 2 * t);
+    const tblX = 24, tblY = 58, rowH = 38;
+    const colXs = [];
+    let cx = tblX;
+    D.HERO_FIELDS.forEach(f => { colXs.push(cx); cx += f.width; });
+    const tblW = cx - tblX;
+
+    // Title label inside stage
+    text(hcSvg, 210, 20, ease > 0.5 ? 'ডেটাবেজ টেবিল: Students (৫টি রেকর্ড × ৫টি ফিল্ড)' : 'এলোমেলো আইডি কার্ডের স্তূপ (কার্ডে ট্যাপ করো)', ease > 0.5 ? '--a' : '--muted', {
+      'text-anchor': 'middle',
+      style: 'font:700 13.5px var(--body);fill:var(' + (ease > 0.5 ? '--a' : '--muted') + ')'
+    });
+
+    // Header row appears smoothly as cards snap into table
+    if (ease > 0.2) {
+      const hg = el('g', { opacity: Math.min(1, (ease - 0.2) / 0.6).toFixed(2) }, hcSvg);
+      D.HERO_FIELDS.forEach((f, ci) => {
+        const isCol = ci === hcSelCol;
+        const hit = mkHit(hg, {}, 'ফিল্ড ' + f.label + ' (' + f.bn + ')', () => {
+          hcSelCol = hcSelCol === ci ? -1 : ci; hcSelRow = -1; hcDraw();
+        });
+        el('rect', {
+          x: colXs[ci], y: tblY - 28, width: f.width - 2, height: 26, rx: 6,
+          style: 'fill:var(' + (isCol ? '--hl' : '--sheet') + ');stroke:var(' + (isCol ? '--b' : '--grid-strong') + ')',
+          'stroke-width': isCol ? 2 : 1.2
+        }, hit);
+        el('text', {
+          x: colXs[ci] + (f.width - 2) / 2, y: tblY - 11, 'text-anchor': 'middle',
+          style: 'font:700 12px var(--mono);fill:var(' + (isCol ? '--hl-ink' : '--ink') + ')',
+          text: f.label
+        }, hit);
+      });
+    }
+
+    // Draw 5 ID cards morphing into 5 table rows
+    D.HERO_CARDS.forEach((c, ri) => {
+      const isRow = ri === hcSelRow;
+      const x = c.x + (tblX - c.x) * ease;
+      const y = c.y + (tblY + ri * rowH - c.y) * ease;
+      const w = 176 + (tblW - 176) * ease;
+      const h = 76 + (rowH - 4 - 76) * ease;
+      const rot = c.rot * (1 - ease);
+      const midX = x + w / 2, midY = y + h / 2;
+      const g = mkHit(hcSvg, { transform: 'rotate(' + rot.toFixed(2) + ' ' + midX.toFixed(1) + ' ' + midY.toFixed(1) + ')' }, 'রেকর্ড ' + c.roll + ' ' + c.name, () => {
+        hcSelRow = hcSelRow === ri ? -1 : ri; hcSelCol = -1; hcDraw();
+      });
+
+      el('rect', {
+        x: x.toFixed(1), y: y.toFixed(1), width: w.toFixed(1), height: h.toFixed(1), rx: ease > 0.6 ? 8 : 12,
+        style: 'fill:var(' + (isRow ? '--sky' : '--paper') + ');stroke:var(' + (isRow ? '--a' : '--grid-strong') + ')',
+        'stroke-width': isRow ? 2.4 : 1.3
+      }, g);
+
+      if (ease < 0.5) {
+        // Card layout
+        el('rect', { x: (x + 8).toFixed(1), y: (y + 8).toFixed(1), width: 32, height: 32, rx: 7, style: 'fill:var(--lilac)' }, g);
+        el('text', { x: (x + 24).toFixed(1), y: (y + 29).toFixed(1), 'text-anchor': 'middle', style: 'font:700 13px var(--mono);fill:var(--c)', text: String(c.roll) }, g);
+        el('text', { x: (x + 48).toFixed(1), y: (y + 23).toFixed(1), style: 'font:700 13px var(--mono);fill:var(--ink)', text: c.name }, g);
+        el('text', { x: (x + 48).toFixed(1), y: (y + 39).toFixed(1), style: 'font:500 11px var(--mono);fill:var(--muted)', text: c.group }, g);
+        el('text', { x: (x + 12).toFixed(1), y: (y + 62).toFixed(1), style: 'font:600 11.5px var(--mono);fill:var(--a)', text: 'GPA ' + c.gpa + ' · ' + c.blood }, g);
+      } else {
+        // Table row cells
+        const vals = [String(c.roll), c.name, c.group, c.gpa, c.blood];
+        D.HERO_FIELDS.forEach((f, ci) => {
+          const cellX = x + (colXs[ci] - tblX);
+          const isHlCell = ci === hcSelCol;
+          if (ci > 0) el('line', { x1: cellX, y1: y + 4, x2: cellX, y2: y + h - 4, style: 'stroke:var(--rule)', 'stroke-width': 1 }, g);
+          el('text', {
+            x: cellX + (f.width - 2) / 2, y: y + h / 2 + 4, 'text-anchor': 'middle',
+            style: 'font:' + (ci === 0 || isHlCell ? '700' : '500') + ' 12.5px var(--mono);fill:var(' + (isHlCell ? '--b' : isRow ? '--a' : '--ink') + ')',
+            text: vals[ci]
+          }, g);
+        });
+      }
+    });
+
+    // Highlight column band over rows (non-blocking) when snapped & field selected
+    if (ease > 0.8 && hcSelCol >= 0) {
+      const f = D.HERO_FIELDS[hcSelCol];
+      el('rect', {
+        x: colXs[hcSelCol], y: tblY - 2, width: f.width - 2, height: D.HERO_CARDS.length * rowH - 2, rx: 8,
+        style: 'fill:var(--hl);fill-opacity:0.24;stroke:var(--b);stroke-width:2;pointer-events:none'
+      }, hcSvg);
+    }
+
+    // Bottom hint
+    if (ease > 0.7 && hcSelRow >= 0) {
+      el('rect', { x: 24, y: 252, width: 372, height: 22, rx: 8, style: 'fill:var(--sky)' }, hcSvg);
+      text(hcSvg, 210, 267, '← পুরো সারিটি ১টি রেকর্ড (Record / Tuple) →', '--a', { 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(--a)' });
+    } else if (ease > 0.7 && hcSelCol >= 0) {
+      el('rect', { x: 24, y: 252, width: 372, height: 22, rx: 8, style: 'fill:var(--butter)' }, hcSvg);
+      text(hcSvg, 210, 267, '↑ পুরো কলামটি ১টি ফিল্ড (Field / Attribute) ↓', '--hl-ink', { 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(--hl-ink)' });
+    }
+
+    // Readout & Work
+    if (hcSelRow >= 0) {
+      const c = D.HERO_CARDS[hcSelRow];
+      readout($('#hcOut'), [
+        ['নির্বাচিত অংশ', '১টি রেকর্ড (সারি ' + bn(hcSelRow + 1) + ')'],
+        ['প্রাইমারি কি (Roll)', String(c.roll)],
+        ['মানসমূহ', c.name + ' · ' + c.group + ' · GPA ' + c.gpa + ' · ' + c.blood],
+        ['অবস্থা', hcTarget === 1 ? 'টেবিলে সাজানো' : 'এলোমেলো স্তূপ']
+      ]);
+      work($('#hcWork'), [
+        ['একটি আইডি কার্ড মানেই ডেটাবেজ টেবিলের একটি সম্পূর্ণ সারি বা রেকর্ড (Record)।', 'Record #' + (hcSelRow + 1) + ': (' + c.roll + ', ' + c.name + ', ' + c.group + ', ' + c.gpa + ', ' + c.blood + ')'],
+        ['এই রেকর্ডে মোট ৫টি ফিল্ডের নির্দিষ্ট মান (Value) পাশাপাশি বসেছে।', 'মোট রেকর্ড = 5 · মোট ফিল্ড = 5']
+      ]);
+    } else if (hcSelCol >= 0) {
+      const f = D.HERO_FIELDS[hcSelCol];
+      const colVals = D.HERO_CARDS.map(c => c[f.key]).join(', ');
+      readout($('#hcOut'), [
+        ['নির্বাচিত অংশ', '১টি ফিল্ড (' + f.label + ' / ' + f.bn + ')'],
+        ['ডেটা টাইপ', f.type],
+        ['এই ফিল্ডের ৫টি মান', colVals]
+      ]);
+      work($('#hcWork'), [
+        ['টেবিলের একটি খাড়া কলামকে বলে ফিল্ড (Field) বা অ্যাট্রিবিউট—এতে সবার একই ধরনের বৈশিষ্ট্য থাকে।', f.label + ' (' + f.type + ')'],
+        ['সব শিক্ষার্থীর ' + f.bn + ' এক কলামে থাকায় মুহূর্তেই তুলনা বা খোঁজা যায়।', '[' + colVals + ']']
+      ]);
+    } else {
+      readout($('#hcOut'), [
+        ['বর্তমান রূপ', hcTarget === 1 ? 'সুসংগঠিত টেবিল (Students)' : 'এলোমেলো আইডি কার্ডের স্তূপ'],
+        ['মোট রেকর্ড (সারি)', bn(D.HERO_CARDS.length) + 'টি'],
+        ['মোট ফিল্ড (কলাম)', bn(D.HERO_FIELDS.length) + 'টি']
+      ]);
+      work($('#hcWork'), [
+        [hcTarget === 1 ? 'পাঁচটি আইডি কার্ড ৫টি সারি (রেকর্ড) এবং ৫টি কলামে (ফিল্ড) বসে টেবিল তৈরি করেছে।' : 'এলোমেলো কার্ড থেকে কারও GPA বা রক্তের গ্রুপ খুঁজতে প্রতিটি কার্ড উল্টে দেখতে হয়।', hcTarget === 1 ? 'Table Students (5 rows × 5 columns)' : '"টেবিলে সাজাও" চাপো এবং যেকোনো কার্ড বা শিরোনামে ট্যাপ করো!'],
+        ['মনে রাখো: সারি = রেকর্ড (Record), কলাম = ফিল্ড (Field)।', '']
+      ]);
+    }
+  }
+
+  const hcLoop = loop(dt => {
+    const step = dt * 2.8;
+    if (hcT < hcTarget) hcT = Math.min(hcTarget, hcT + step);
+    else if (hcT > hcTarget) hcT = Math.max(hcTarget, hcT - step);
+    hcDraw();
+    if (Math.abs(hcT - hcTarget) < 1e-4) { hcT = hcTarget; hcDraw(); hcLoop.reset(); }
+  });
+  function hcGoTo(target) {
+    hcTarget = target;
+    hcLoop.reset();
+    if (!hcLoop.start()) { hcT = target; hcDraw(); }
+  }
+  $('#hcMess').addEventListener('click', () => { hcSelCol = -1; hcGoTo(0); });
+  $('#hcSnap').addEventListener('click', () => hcGoTo(1));
+  $('#hcReset').addEventListener('click', () => { hcSelRow = -1; hcSelCol = -1; hcGoTo(0); });
+  hcDraw();
+
+  /* ---------- 2. Key Finder lab ---------- */
+  const kfSvg = $('#kfSvg'), kfMsg = $('#kfMsg');
+  let kfSelected = ['Section', 'ClassRoll'];
+
+  D.KEY_COLUMNS.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'b'; b.dataset.col = c.key;
+    b.textContent = c.key;
+    b.addEventListener('click', () => {
+      if (kfSelected.includes(c.key)) kfSelected = kfSelected.filter(x => x !== c.key);
+      else kfSelected = kfSelected.concat([c.key]);
+      kfDraw();
+    });
+    $('#kfCols').appendChild(b);
+  });
+
+  function kfDraw() {
+    $$('#kfCols button').forEach(b => press(b, kfSelected.includes(b.dataset.col)));
+    const res = D.checkKey(kfSelected);
+    if (!res) return;
+    kfSvg.textContent = '';
+
+    const widths = [64, 58, 66, 72, 136];
+    const x0 = 12, y0 = 40, rowH = 27;
+    const xs = [];
+    let cur = x0;
+    widths.forEach(w => { xs.push(cur); cur += w; });
+
+    // Column headers (clickable!)
+    D.KEY_COLUMNS.forEach((c, ci) => {
+      const on = kfSelected.includes(c.key);
+      const hit = mkHit(kfSvg, {}, c.key + ' কলাম নির্বাচন', () => {
+        if (kfSelected.includes(c.key)) kfSelected = kfSelected.filter(x => x !== c.key);
+        else kfSelected = kfSelected.concat([c.key]);
+        kfDraw();
+      });
+      el('rect', {
+        x: xs[ci], y: 10, width: widths[ci] - 2, height: 26, rx: 6,
+        style: 'fill:var(' + (on ? '--a' : '--sheet') + ');stroke:var(' + (on ? '--a' : '--grid-strong') + ')',
+        'stroke-width': 1.4
+      }, hit);
+      el('text', {
+        x: xs[ci] + (widths[ci] - 2) / 2, y: 27, 'text-anchor': 'middle',
+        style: 'font:700 11.5px var(--mono);fill:var(' + (on ? '--on-a' : '--ink') + ')',
+        text: c.key
+      }, hit);
+    });
+
+    const dupSet = new Set(res.duplicateRows);
+    const nullSet = new Set(res.nullRows);
+
+    D.KEY_ROWS.forEach((row, ri) => {
+      const y = y0 + ri * rowH;
+      const isDup = dupSet.has(ri);
+      const isNull = nullSet.has(ri);
+      const rowFill = isDup ? '--bad-bg' : isNull ? '--butter' : res.valid ? '--good-bg' : '--paper';
+      const rowStroke = isDup ? '--bad' : isNull ? '--b' : res.valid ? '--good' : '--rule';
+      el('rect', {
+        x: x0, y, width: cur - x0 - 2, height: rowH - 3, rx: 6,
+        style: 'fill:var(' + rowFill + ');stroke:var(' + rowStroke + ')',
+        'stroke-width': isDup || isNull ? 1.8 : 1
+      }, kfSvg);
+
+      D.KEY_COLUMNS.forEach((c, ci) => {
+        const on = kfSelected.includes(c.key);
+        const v = row[c.key];
+        const isCellNull = v === null;
+        if (on && !isDup && !isNull && !res.valid) {
+          el('rect', { x: xs[ci] + 1, y: y + 1, width: widths[ci] - 4, height: rowH - 5, rx: 4, style: 'fill:var(--sky);opacity:0.55' }, kfSvg);
+        }
+        el('text', {
+          x: xs[ci] + (widths[ci] - 2) / 2, y: y + 16, 'text-anchor': 'middle',
+          style: 'font:' + (on || isCellNull ? '700' : '500') + ' ' + (ci === 4 ? 10.5 : 11.5) + 'px var(--mono);fill:var(' + (isCellNull ? '--bad' : isDup && on ? '--bad' : '--ink') + ')',
+          text: isCellNull ? 'NULL' : String(v)
+        }, kfSvg);
+      });
+    });
+
+    // Status pill at bottom
+    const statusTxt = res.keyType === 'primary' ? '✓ বৈধ একক প্রাইমারি কি!'
+      : res.keyType === 'composite' ? '✓ বৈধ কম্পোজিট প্রাইমারি কি!'
+      : res.keyType === 'super' ? '△ সুপার কি (বাড়তি কলাম আছে, ন্যূনতম নয়)'
+      : res.keyType === 'none' ? 'অন্তত একটি কলাম বেছে নাও'
+      : res.keyType === 'null' ? '✕ অযোগ্য: NULL মান আছে'
+      : '✕ অযোগ্য: ডুপ্লিকেট সারি আছে!';
+    const stBg = res.isMinimal ? '--good-bg' : res.valid ? '--butter' : res.keyType === 'none' ? '--sheet' : '--bad-bg';
+    const stCol = res.isMinimal ? '--good' : res.valid ? '--hl-ink' : res.keyType === 'none' ? '--muted' : '--bad';
+    el('rect', { x: 12, y: 256, width: 396, height: 18, rx: 7, style: 'fill:var(' + stBg + ')' }, kfSvg);
+    text(kfSvg, 210, 269, statusTxt, stCol, { 'text-anchor': 'middle', style: 'font:700 11.5px var(--body);fill:var(' + stCol + ')' });
+
+    if (res.keyType === 'primary') {
+      kfMsg.className = 'verdict ok';
+      kfMsg.textContent = res.selectedCols[0] + ' একটি বৈধ প্রাইমারি কি: সব ৮টি সারি অনন্য এবং কোনো NULL নেই।';
+    } else if (res.keyType === 'composite') {
+      kfMsg.className = 'verdict ok';
+      kfMsg.textContent = '(' + res.selectedCols.join(', ') + ') একটি বৈধ কম্পোজিট প্রাইমারি কি: একত্রে সব সারি অনন্য, NULL নেই এবং কোনো কলাম বাড়তি নয়।';
+    } else if (res.keyType === 'super') {
+      kfMsg.className = 'verdict warn';
+      kfMsg.textContent = 'সব সারি আলাদা হচ্ছে বটে, তবে এটি সুপার কি—' + res.redundantCols.join(', ') + ' বাদ দিলেও অনন্য থাকে!';
+    } else if (res.keyType === 'none') {
+      kfMsg.className = 'verdict warn';
+      kfMsg.textContent = 'প্রাইমারি কি যাচাই করতে ওপরের অন্তত একটি কলাম ট্যাপ করো।';
+    } else {
+      kfMsg.className = 'verdict no';
+      const parts = [];
+      if (res.duplicateRows.length) parts.push(bn(res.duplicateRows.length) + 'টি সারিতে মান পুনরাবৃত্ত (ডুপ্লিকেট)');
+      if (res.nullRows.length) parts.push(bn(res.nullRows.length) + 'টি সারিতে মান NULL');
+      kfMsg.textContent = 'প্রাইমারি কি হতে পারবে না: ' + parts.join(' এবং ') + '।';
+    }
+
+    readout($('#kfOut'), [
+      ['নির্বাচিত কলাম', res.selectedCols.length ? res.selectedCols.join(' + ') : 'কোনোটি নয়'],
+      ['ডুপ্লিকেট সারি', bn(res.duplicateRows.length) + 'টি'],
+      ['NULL সারি', bn(res.nullRows.length) + 'টি'],
+      ['সিদ্ধান্ত', res.keyType === 'primary' ? 'প্রাইমারি কি' : res.keyType === 'composite' ? 'কম্পোজিট প্রাইমারি কি' : res.keyType === 'super' ? 'সুপার কি (ন্যূনতম নয়)' : 'অযোগ্য']
+    ]);
+
+    const w = [];
+    if (!res.selectedCols.length) {
+      w.push(['কোনো কলাম বাছা হয়নি। RegNo অথবা Section + ClassRoll চাপিয়ে পরীক্ষা করো।', '']);
+    } else {
+      if (res.duplicateGroups.length) {
+        res.duplicateGroups.forEach(g => {
+          w.push(['একই মান একাধিক সারিতে মিলে গেছে (Unique শর্ত ভঙ্গ):', g.value + ' → সারি ' + g.rows.map(r => r + 1).join(', ')]);
+        });
+      } else {
+        w.push(['কোনো ডুপ্লিকেট মান পাওয়া যায়নি (Unique শর্ত পূরণ)।', '8টি সারির মান আলাদা']);
+      }
+      if (res.nullRows.length) {
+        w.push(['ফাঁকা মান (NULL) পাওয়া গেছে (NOT NULL শর্ত ভঙ্গ):', 'সারি ' + res.nullRows.map(r => r + 1).join(', ') + ' (RegNo: ' + res.nullRows.map(r => D.KEY_ROWS[r].RegNo).join(', ') + ')']);
+      } else {
+        w.push(['কোনো NULL ঘর নেই (NOT NULL শর্ত পূরণ)।', '0 NULL']);
+      }
+      if (res.keyType === 'super') {
+        w.push(['ন্যূনতমতা যাচাই: বাড়তি কলাম বাদ দিলেও অনন্য থাকে।', 'বাড়তি কলাম: ' + res.redundantCols.join(', ')]);
+      }
+    }
+    work($('#kfWork'), w);
+  }
+
+  $('#kfPre').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    kfSelected = b.dataset.cols ? b.dataset.cols.split(',') : [];
+    kfDraw();
+  });
+  kfDraw();
+
+  /* ---------- 3. Relation Drawer & Foreign-Key Delete Protection ---------- */
+  const rlSvg = $('#rlSvg'), rlMsg = $('#rlMsg');
+  let rlMode = '1:N', rlSide = 'left', rlId = 'C11A', rlDelTried = false;
+
+  function rlBuildRowButtons() {
+    const rel = D.RELATIONS[rlMode];
+    const box = $('#rlRows');
+    box.textContent = '';
+    const items = [];
+    rel.left.forEach(r => items.push({ side: 'left', id: r.id, txt: rel.leftTitle.split(' ')[0] + ': ' + r.id }));
+    if (rel.mode === 'N:N') {
+      rel.right.forEach(r => items.push({ side: 'right', id: r.id, txt: 'Subject: ' + r.id }));
+    } else {
+      items.push({ side: 'right', id: rel.right[0].id, txt: rel.rightTitle.split(' ')[0] + ': ' + rel.right[0].id });
+    }
+    items.forEach(it => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'b';
+      b.dataset.side = it.side; b.dataset.id = it.id;
+      b.textContent = it.txt;
+      b.addEventListener('click', () => { rlSide = it.side; rlId = it.id; rlDelTried = false; rlDraw(); });
+      box.appendChild(b);
+    });
+  }
+
+  function rlDraw() {
+    $$('#rlMode button').forEach(b => press(b, b.dataset.m === rlMode));
+    $$('#rlRows button').forEach(b => press(b, b.dataset.side === rlSide && b.dataset.id === rlId));
+    const rel = D.RELATIONS[rlMode];
+    const info = D.relationInspect(rlMode, rlSide, rlId);
+    if (!info) return;
+    rlSvg.textContent = '';
+
+    const blocked = rlDelTried && !info.deleteAllowed;
+    const okDel = rlDelTried && info.deleteAllowed;
+    const linkCol = blocked ? '--bad' : '--a';
+
+    // Header badge
+    text(rlSvg, 210, 18, rel.title + ' · ' + rel.fkNote, '--muted', { 'text-anchor': 'middle', style: 'font:600 11.5px var(--mono);fill:var(--muted)' });
+
+    if (rlMode !== 'N:N') {
+      const lx = 14, lw = 158, rx = 248, rw = 158;
+      // Table headers
+      el('rect', { x: lx, y: 28, width: lw, height: 24, rx: 7, style: 'fill:var(--sky)' }, rlSvg);
+      text(rlSvg, lx + lw / 2, 44, rel.leftTitle, '--a', { 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(--a)' });
+      el('rect', { x: rx, y: 28, width: rw, height: 24, rx: 7, style: 'fill:var(--mint)' }, rlSvg);
+      text(rlSvg, rx + rw / 2, 44, rel.rightTitle, '--r', { 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(--r)' });
+
+      const lPos = {}, rPos = {};
+      const lStep = Math.floor(185 / Math.max(rel.left.length, 1));
+      const rStep = Math.floor(195 / Math.max(rel.right.length, 1));
+
+      rel.left.forEach((row, i) => {
+        const y = 62 + i * lStep;
+        lPos[row.id] = { x: lx + lw, y: y + 16 };
+        const isPick = rlSide === 'left' && rlId === row.id;
+        const isLink = info.linkedLeft.includes(row.id);
+        const fill = isPick && blocked ? '--bad-bg' : isPick && okDel ? '--good-bg' : isLink ? '--sky' : '--paper';
+        const stroke = isPick && blocked ? '--bad' : isPick && okDel ? '--good' : isLink ? '--a' : '--grid-strong';
+        const g = mkHit(rlSvg, {}, row.label, () => { rlSide = 'left'; rlId = row.id; rlDelTried = false; rlDraw(); });
+        el('rect', { x: lx, y, width: lw, height: 32, rx: 8, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ')', 'stroke-width': isPick ? 2.4 : 1.3 }, g);
+        el('text', { x: lx + 9, y: y + 20, style: 'font:600 11.5px var(--mono);fill:var(--ink)', text: row.label }, g);
+      });
+
+      rel.right.forEach((row, i) => {
+        const y = 60 + i * rStep;
+        rPos[row.id] = { x: rx, y: y + 15 };
+        const isPick = rlSide === 'right' && rlId === row.id;
+        const isLink = info.linkedRight.includes(row.id);
+        const fill = isLink && blocked ? '--bad-bg' : isPick && okDel ? '--good-bg' : isLink ? '--mint' : '--paper';
+        const stroke = isLink && blocked ? '--bad' : isPick && okDel ? '--good' : isLink ? '--r' : '--grid-strong';
+        const g = mkHit(rlSvg, {}, row.label, () => { rlSide = 'right'; rlId = row.id; rlDelTried = false; rlDraw(); });
+        el('rect', { x: rx, y, width: rw, height: 30, rx: 8, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ')', 'stroke-width': isPick || (isLink && blocked) ? 2.2 : 1.3 }, g);
+        el('text', { x: rx + 8, y: y + 19, style: 'font:600 11px var(--mono);fill:var(--ink)', text: row.label }, g);
+      });
+
+      // Draw all links (active ones bold)
+      rel.right.forEach(row => {
+        const p1 = lPos[row.fk], p2 = rPos[row.id];
+        if (!p1 || !p2) return;
+        const active = info.linkedLeft.includes(row.fk) && info.linkedRight.includes(row.id);
+        const d = 'M' + p1.x + ',' + p1.y + ' C' + (p1.x + 36) + ',' + p1.y + ' ' + (p2.x - 36) + ',' + p2.y + ' ' + p2.x + ',' + p2.y;
+        el('path', {
+          d, fill: 'none',
+          style: 'stroke:var(' + (active ? linkCol : '--grid-strong') + ')',
+          'stroke-width': active ? 2.8 : 1.2,
+          'stroke-dasharray': active && blocked ? '5 3' : ''
+        }, rlSvg);
+      });
+
+      // Cardinality badges
+      text(rlSvg, lx + lw + 12, 54, '1', '--a', { style: 'font:800 13px var(--mono);fill:var(--a)' });
+      text(rlSvg, rx - 18, 54, rlMode === '1:1' ? '1' : 'N', '--r', { style: 'font:800 13px var(--mono);fill:var(--r)' });
+    } else {
+      // N:N three-table layout: Student (left), Enrollment (middle junction), Subject (right)
+      const lx = 8, lw = 114, jx = 152, jw = 116, rx = 298, rw = 114;
+      el('rect', { x: lx, y: 28, width: lw, height: 22, rx: 6, style: 'fill:var(--sky)' }, rlSvg);
+      text(rlSvg, lx + lw / 2, 43, 'Student (1)', '--a', { 'text-anchor': 'middle', style: 'font:700 11px var(--mono);fill:var(--a)' });
+      el('rect', { x: jx, y: 28, width: jw, height: 22, rx: 6, style: 'fill:var(--lilac)' }, rlSvg);
+      text(rlSvg, jx + jw / 2, 43, 'Enrollment (N)', '--c', { 'text-anchor': 'middle', style: 'font:700 11px var(--mono);fill:var(--c)' });
+      el('rect', { x: rx, y: 28, width: rw, height: 22, rx: 6, style: 'fill:var(--mint)' }, rlSvg);
+      text(rlSvg, rx + rw / 2, 43, 'Subject (1)', '--r', { 'text-anchor': 'middle', style: 'font:700 11px var(--mono);fill:var(--r)' });
+
+      const lPos = {}, jPosL = {}, jPosR = {}, rPos = {};
+      rel.left.forEach((row, i) => {
+        const y = 64 + i * 60;
+        lPos[row.id] = { x: lx + lw, y: y + 16 };
+        const isPick = rlSide === 'left' && rlId === row.id;
+        const isLink = info.linkedLeft.includes(row.id);
+        const fill = isPick && blocked ? '--bad-bg' : isPick && okDel ? '--good-bg' : isLink ? '--sky' : '--paper';
+        const stroke = isPick && blocked ? '--bad' : isPick && okDel ? '--good' : isLink ? '--a' : '--grid-strong';
+        const g = mkHit(rlSvg, {}, row.label, () => { rlSide = 'left'; rlId = row.id; rlDelTried = false; rlDraw(); });
+        el('rect', { x: lx, y, width: lw, height: 32, rx: 8, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ')', 'stroke-width': isPick ? 2.4 : 1.2 }, g);
+        el('text', { x: lx + 7, y: y + 20, style: 'font:600 11px var(--mono);fill:var(--ink)', text: row.label }, g);
+      });
+
+      rel.junction.forEach((row, i) => {
+        const y = 58 + i * 32;
+        jPosL[row.id] = { x: jx, y: y + 13 };
+        jPosR[row.id] = { x: jx + jw, y: y + 13 };
+        const isPick = rlSide === 'junction' && rlId === row.id;
+        const isLink = info.linkedJunction.includes(row.id);
+        const fill = isLink && blocked ? '--bad-bg' : isPick && okDel ? '--good-bg' : isLink ? '--lilac' : '--paper';
+        const stroke = isLink && blocked ? '--bad' : isPick && okDel ? '--good' : isLink ? '--c' : '--grid-strong';
+        const g = mkHit(rlSvg, {}, row.label, () => { rlSide = 'junction'; rlId = row.id; rlDelTried = false; rlDraw(); });
+        el('rect', { x: jx, y, width: jw, height: 26, rx: 7, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ')', 'stroke-width': isLink ? 2 : 1.1 }, g);
+        el('text', { x: jx + jw / 2, y: y + 17, 'text-anchor': 'middle', style: 'font:600 11px var(--mono);fill:var(--ink)', text: row.label }, g);
+      });
+
+      rel.right.forEach((row, i) => {
+        const y = 60 + i * 48;
+        rPos[row.id] = { x: rx, y: y + 15 };
+        const isPick = rlSide === 'right' && rlId === row.id;
+        const isLink = info.linkedRight.includes(row.id);
+        const fill = isPick && blocked ? '--bad-bg' : isPick && okDel ? '--good-bg' : isLink ? '--mint' : '--paper';
+        const stroke = isPick && blocked ? '--bad' : isPick && okDel ? '--good' : isLink ? '--r' : '--grid-strong';
+        const g = mkHit(rlSvg, {}, row.label, () => { rlSide = 'right'; rlId = row.id; rlDelTried = false; rlDraw(); });
+        el('rect', { x: rx, y, width: rw, height: 30, rx: 8, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ')', 'stroke-width': isPick ? 2.4 : 1.2 }, g);
+        el('text', { x: rx + 7, y: y + 19, style: 'font:600 10.5px var(--mono);fill:var(--ink)', text: row.label }, g);
+      });
+
+      rel.junction.forEach(j => {
+        const active = info.linkedJunction.includes(j.id);
+        const c1 = active ? (blocked && rlSide === 'left' ? '--bad' : '--a') : '--grid-strong';
+        const c2 = active ? (blocked && rlSide === 'right' ? '--bad' : '--r') : '--grid-strong';
+        const pL = lPos[j.leftFk], pJL = jPosL[j.id], pJR = jPosR[j.id], pR = rPos[j.rightFk];
+        el('path', { d: 'M' + pL.x + ',' + pL.y + ' L' + pJL.x + ',' + pJL.y, fill: 'none', style: 'stroke:var(' + c1 + ')', 'stroke-width': active ? 2.4 : 1 }, rlSvg);
+        el('path', { d: 'M' + pJR.x + ',' + pJR.y + ' L' + pR.x + ',' + pR.y, fill: 'none', style: 'stroke:var(' + c2 + ')', 'stroke-width': active ? 2.4 : 1 }, rlSvg);
+      });
+    }
+
+    // Bottom status bar on SVG
+    const barTxt = blocked
+      ? '✕ ডিলিট বাধাপ্রাপ্ত! ' + bn(info.blockingIds.length) + 'টি ফরেন কি এই সারিকে নির্দেশ করছে'
+      : okDel
+        ? '✓ নিরাপদ: কোনো টেবিল এই সারির ওপর নির্ভরশীল নয়, তাই DELETE করা যাবে'
+        : 'সংযোগ: ' + bn(info.linkedLeft.length) + ' বাম ↔ ' + bn(info.linkedRight.length) + ' ডান' + (rlMode === 'N:N' ? ' (' + bn(info.linkedJunction.length) + ' জাংশন)' : '');
+    el('rect', { x: 10, y: 258, width: 400, height: 20, rx: 8, style: 'fill:var(' + (blocked ? '--bad-bg' : okDel ? '--good-bg' : '--sheet') + ')' }, rlSvg);
+    text(rlSvg, 210, 272, barTxt, blocked ? '--bad' : okDel ? '--good' : '--muted', { 'text-anchor': 'middle', style: 'font:700 11px var(--body);fill:var(' + (blocked ? '--bad' : okDel ? '--good' : '--muted') + ')' });
+
+    rlMsg.hidden = !rlDelTried;
+    if (rlDelTried) {
+      if (blocked) {
+        rlMsg.className = 'verdict no';
+        rlMsg.textContent = 'রেফারেনশিয়াল ইন্টিগ্রিটি বাধা! ' + info.blockingTable + ' টেবিলের ' + bn(info.blockingIds.length) + 'টি সারি (' + info.blockingIds.join(', ') + ') এই রেকর্ডকে নির্দেশ করছে, তাই সরাসরি DELETE করা যাবে না।';
+      } else {
+        rlMsg.className = 'verdict ok';
+        rlMsg.textContent = 'নিরাপদে DELETE করা যাবে! অন্য কোনো টেবিলের ফরেন কি এই সারিটিকে নির্দেশ করছে না।';
+      }
+    }
+
+    readout($('#rlOut'), [
+      ['রিলেশন', rel.title],
+      ['নির্বাচিত সারি', info.picked.label],
+      ['যুক্ত সারি সংখ্যা', rlMode === 'N:N' ? bn(info.linkedJunction.length) + 'টি জাংশন সারি' : bn(rlSide === 'left' ? info.linkedRight.length : info.linkedLeft.length) + 'টি'],
+      ['DELETE অবস্থা', info.deleteAllowed ? 'নিরাপদে মুছা যাবে' : 'বাধাপ্রাপ্ত (' + bn(info.blockingIds.length) + 'টি FK নির্ভরশীল)']
+    ]);
+
+    const w = [];
+    w.push(['রিলেশনের গঠন (' + rel.title + ')', rel.fkNote]);
+    if (rlMode === 'N:N') {
+      w.push(['জাংশন টেবিল Enrollment প্রতিটি (Student, Subject) জোড়া রাখে, ফলে একটি N:N সম্পর্ক দুটি 1:N সম্পর্কে ভেঙে যায়।', 'যুক্ত জাংশন সারি: ' + (info.linkedJunction.length ? info.linkedJunction.map(id => rel.junction.find(x => x.id === id).label).join(', ') : 'কোনোটি নয়')]);
+    } else {
+      w.push(['নির্বাচিত রেকর্ডের সাথে যুক্ত সারি:', 'বাম: ' + info.linkedLeft.join(', ') + ' ↔ ডান: ' + (info.linkedRight.length ? info.linkedRight.join(', ') : 'কোনোটি নয় (০টি)')]);
+    }
+    if (rlDelTried) {
+      w.push([
+        blocked
+          ? 'রেফারেনশিয়াল ইন্টিগ্রিটি বাধা: আগে চাইল্ড টেবিলের সংশ্লিষ্ট সারিগুলো মুছতে হবে অথবা ON DELETE CASCADE নীতি থাকতে হবে।'
+          : 'নিরাপদে DELETE সফল: কোনো চাইল্ড সারি একে নির্দেশ করছে না, তাই অনাথ রেফারেন্স তৈরি হবে না।',
+        blocked ? 'বাধাদানকারী FK: ' + info.blockingIds.join(', ') : '0 নির্ভরশীল FK'
+      ]);
+    }
+    work($('#rlWork'), w);
+  }
+
+  $('#rlMode').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    rlMode = b.dataset.m;
+    rlSide = 'left';
+    rlId = D.RELATIONS[rlMode].left[0].id;
+    rlDelTried = false;
+    rlBuildRowButtons();
+    rlDraw();
+  });
+  $('#rlDel').addEventListener('click', () => { rlDelTried = true; rlDraw(); });
+  rlBuildRowButtons();
+  rlDraw();
+
+  /* ---------- SQL DDL/DML/DQL sort game ---------- */
+  sortGame($('#sqlSort'), $('#sqlSortScore'), [
+    ['CREATE TABLE Student (...)', 'ddl', 'নতুন টেবিলের কাঠামো তৈরি করে, তাই DDL।'],
+    ['INSERT INTO Student VALUES (...)', 'dml', 'টেবিলে নতুন রেকর্ড যোগ করে, তাই DML।'],
+    ['SELECT Name, GPA FROM Students', 'dql', 'ডেটা খুঁজে দেখানোর কুয়েরি, তাই DQL।'],
+    ['ALTER TABLE Book ADD Author VARCHAR(40)', 'ddl', 'টেবিলের কাঠামো বদলায় (কলাম যোগ), তাই DDL।'],
+    ['UPDATE Book SET Price = 350 WHERE BookID = 201', 'dml', 'বিদ্যমান রেকর্ডের মান বদলায়, তাই DML।'],
+    ['DROP TABLE OldData', 'ddl', 'পুরো টেবিল কাঠামোসহ মুছে দেয়, তাই DDL।'],
+    ['DELETE FROM Book WHERE BookID = 205', 'dml', 'নির্দিষ্ট রেকর্ড মুছে দেয়, কাঠামো রাখে, তাই DML।'],
+    ['SELECT * FROM Students ORDER BY GPA DESC', 'dql', 'তথ্য অনুসন্ধান ও সাজিয়ে দেখায়, তাই DQL।']
+  ], [['ddl', 'DDL (কাঠামো)'], ['dml', 'DML (ডেটা পরিবর্তন)'], ['dql', 'DQL (কুয়েরি)']]);
+
+  /* ---------- 4. SQL Query Builder lab (12 fixed students, no eval) ---------- */
+  const qbSvg = $('#qbSvg'), qbWhereCol = $('#qbWhereCol'), qbWhereOp = $('#qbWhereOp'), qbWhereVal = $('#qbWhereVal'), qbValWrap = $('#qbValWrap'), qbOrderCol = $('#qbOrderCol'), qbSql = $('#qbSql'), qbMsg = $('#qbMsg');
+  let qbCols = ['Roll', 'Name', 'Group', 'GPA', 'ICT', 'Scholarship'];
+  let qbPreferStar = false;
+  let qbOrderDir = 'DESC';
+
+  const QB_VAL_OPTIONS = {
+    Group: [['Science', "'Science'"], ['Commerce', "'Commerce'"], ['Humanities', "'Humanities'"]],
+    GPA: [['5.00', '5.00'], ['4.75', '4.75'], ['4.50', '4.50'], ['4.00', '4.00'], ['5.50', '5.50 (সীমার বাইরে)']],
+    ICT: [['90', '90'], ['80', '80'], ['74', '74'], ['65', '65'], ['99', '99 (কেউ নেই)']],
+    Scholarship: [['0', '0 (৳০ বৃত্তি)'], ['1000', '1000'], ['1500', '1500'], ['2000', '2000 (কেউ নেই)']],
+    Roll: [['101', '101'], ['105', '105'], ['110', '110'], ['120', '120 (নেই)']]
+  };
+
+  // Build column toggles
+  const starBtn = document.createElement('button');
+  starBtn.type = 'button'; starBtn.className = 'b'; starBtn.dataset.col = '*'; starBtn.textContent = '* (সব)';
+  starBtn.addEventListener('click', () => {
+    qbCols = D.STUDENT_SCHEMA.map(c => c.key);
+    qbPreferStar = true;
+    qbDraw();
+  });
+  $('#qbCols').appendChild(starBtn);
+  D.STUDENT_SCHEMA.forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'b'; b.dataset.col = c.key; b.textContent = c.key;
+    b.addEventListener('click', () => {
+      qbPreferStar = false;
+      if (qbCols.includes(c.key)) {
+        if (qbCols.length > 1) qbCols = qbCols.filter(x => x !== c.key);
+      } else {
+        qbCols = D.STUDENT_SCHEMA.map(x => x.key).filter(k => qbCols.includes(k) || k === c.key);
+      }
+      qbDraw();
+    });
+    $('#qbCols').appendChild(b);
+  });
+
+  function qbSyncWhereControls(keepOp, keepVal) {
+    const col = qbWhereCol.value;
+    qbWhereOp.textContent = '';
+    if (col === 'ALL') {
+      const o = document.createElement('option'); o.value = 'ALL'; o.textContent = 'প্রযোজ্য নয়';
+      qbWhereOp.appendChild(o);
+      qbWhereOp.disabled = true;
+      qbValWrap.hidden = true;
+      return;
+    }
+    qbWhereOp.disabled = false;
+    const isText = col === 'Group';
+    const ops = isText
+      ? [['=', '= (সমান)'], ['<>', '<> (সমান নয়)']]
+      : [['=', '= (সমান)'], ['>', '> (বড়)'], ['<', '< (ছোট)'], ['>=', '>= (বড়/সমান)'], ['<=', '<= (ছোট/সমান)'], ['<>', '<> (সমান নয়)'], ['IS NULL', 'IS NULL'], ['IS NOT NULL', 'IS NOT NULL']];
+    ops.forEach(([v, lbl]) => {
+      const o = document.createElement('option'); o.value = v; o.textContent = lbl;
+      qbWhereOp.appendChild(o);
+    });
+    if (keepOp && ops.some(x => x[0] === keepOp)) qbWhereOp.value = keepOp;
+    else qbWhereOp.value = col === 'GPA' ? '>=' : '=';
+
+    const opNow = qbWhereOp.value;
+    const needsVal = opNow !== 'IS NULL' && opNow !== 'IS NOT NULL';
+    qbValWrap.hidden = !needsVal;
+    if (needsVal) {
+      qbWhereVal.textContent = '';
+      (QB_VAL_OPTIONS[col] || []).forEach(([v, lbl]) => {
+        const o = document.createElement('option'); o.value = v; o.textContent = lbl;
+        qbWhereVal.appendChild(o);
+      });
+      if (keepVal && (QB_VAL_OPTIONS[col] || []).some(x => x[0] === String(keepVal))) qbWhereVal.value = String(keepVal);
+    }
+  }
+
+  function qbDraw() {
+    $$('#qbCols button').forEach(b => {
+      const c = b.dataset.col;
+      press(b, c === '*' ? qbPreferStar : (!qbPreferStar && qbCols.includes(c)));
+    });
+    $$('#qbOrderDir button').forEach(b => press(b, b.dataset.d === qbOrderDir));
+
+    const col = qbWhereCol.value;
+    const op = col === 'ALL' ? 'ALL' : qbWhereOp.value;
+    const val = (op === 'ALL' || op === 'IS NULL' || op === 'IS NOT NULL') ? null : qbWhereVal.value;
+
+    const r = D.runQuery({
+      columns: qbPreferStar ? '*' : qbCols,
+      preferStar: qbPreferStar,
+      whereCol: col === 'ALL' ? null : col,
+      whereOp: op,
+      whereVal: val,
+      orderBy: qbOrderCol.value,
+      orderDir: qbOrderDir
+    });
+    if (!r) return;
+
+    qbSql.textContent = r.sql;
+    qbSvg.textContent = '';
+
+    // Draw all 12 rows of Students, ordered with matched rows glowing and numbered (#1, #2...)
+    const widths = [34, 42, 68, 78, 52, 42, 84]; // Rank + 6 cols = 400
+    const x0 = 10, y0 = 36, rowH = 22;
+    const xs = [];
+    let cx = x0;
+    widths.forEach(w => { xs.push(cx); cx += w; });
+    const headers = ['#', 'Roll', 'Name', 'Group', 'GPA', 'ICT', 'Scholarship'];
+    const selSet = new Set(r.columns);
+
+    headers.forEach((h, ci) => {
+      const isColOn = ci === 0 || selSet.has(h);
+      const isSort = h === r.orderBy;
+      el('rect', {
+        x: xs[ci], y: 8, width: widths[ci] - 2, height: 24, rx: 5,
+        style: 'fill:var(' + (isSort ? '--hl' : isColOn ? '--sky' : '--sheet') + ');stroke:var(--grid-strong)',
+        'stroke-width': 1
+      }, qbSvg);
+      el('text', {
+        x: xs[ci] + (widths[ci] - 2) / 2, y: 24, 'text-anchor': 'middle',
+        style: 'font:700 10.5px var(--mono);fill:var(' + (isSort ? '--hl-ink' : isColOn ? '--a' : '--muted') + ')',
+        text: isSort ? h + (r.orderDir === 'ASC' ? '↑' : '↓') : h
+      }, qbSvg);
+    });
+
+    const rankByRoll = new Map();
+    r.matchedRolls.forEach((roll, i) => rankByRoll.set(roll, i + 1));
+
+    // Order display: matched rows in result order first, then unmatched rows dimmed below
+    const matchedObjs = r.matchedRolls.map(roll => D.STUDENTS.find(s => s.Roll === roll));
+    const unmatchedObjs = D.STUDENTS.filter(s => !rankByRoll.has(s.Roll));
+    const displayList = matchedObjs.concat(unmatchedObjs);
+
+    displayList.forEach((row, idx) => {
+      const y = y0 + idx * rowH;
+      const rank = rankByRoll.get(row.Roll) || null;
+      const isMatch = rank !== null;
+      el('rect', {
+        x: x0, y, width: cx - x0 - 2, height: rowH - 2, rx: 5,
+        style: 'fill:var(' + (isMatch ? '--good-bg' : '--paper') + ');stroke:var(' + (isMatch ? '--good' : '--rule') + ');opacity:' + (isMatch ? '1' : '0.45'),
+        'stroke-width': isMatch ? 1.3 : 0.8
+      }, qbSvg);
+
+      const vals = [
+        isMatch ? '#' + rank : '—',
+        String(row.Roll),
+        row.Name,
+        row.Group,
+        row.GPA.toFixed(2),
+        String(row.ICT),
+        row.Scholarship === null ? 'NULL' : String(row.Scholarship)
+      ];
+      vals.forEach((v, ci) => {
+        const key = headers[ci];
+        const isColOn = ci === 0 || selSet.has(key);
+        const isNull = key === 'Scholarship' && row.Scholarship === null;
+        if (isNull) {
+          el('rect', { x: xs[ci] + 14, y: y + 2, width: widths[ci] - 30, height: rowH - 6, rx: 4, style: 'fill:var(--butter)' }, qbSvg);
+        }
+        el('text', {
+          x: xs[ci] + (widths[ci] - 2) / 2, y: y + 14, 'text-anchor': 'middle',
+          style: 'font:' + (ci === 0 || isNull ? '700' : '500') + ' 10.5px var(--mono);fill:var(' + (isNull ? '--hl-ink' : isMatch && isColOn ? '--ink' : '--muted') + ');opacity:' + (isColOn ? '1' : '0.45'),
+          text: v
+        }, qbSvg);
+      });
+    });
+
+    // Bottom banner
+    const footTxt = r.matchedCount === 0
+      ? 'ফলাফল শূন্য (0 rows) — কোনো সারি শর্ত পূরণ করেনি!'
+      : 'মোট ' + bn(r.totalRows) + ' সারির মধ্যে ' + bn(r.matchedCount) + 'টি সারি মিলেছে · ক্রম: ' + r.orderBy + ' ' + r.orderDir;
+    el('rect', { x: 10, y: 304, width: 400, height: 18, rx: 6, style: 'fill:var(' + (r.matchedCount === 0 ? '--butter' : '--sheet') + ')' }, qbSvg);
+    text(qbSvg, 210, 316, footTxt, r.matchedCount === 0 ? '--hl-ink' : '--muted', { 'text-anchor': 'middle', style: 'font:700 11px var(--body);fill:var(' + (r.matchedCount === 0 ? '--hl-ink' : '--muted') + ')' });
+
+    if (r.matchedCount === 0) {
+      qbMsg.hidden = false; qbMsg.className = 'verdict warn';
+      qbMsg.textContent = 'ফলাফল শূন্য (০টি সারি)! এটি কোনো ভুল নয়—শুধু কোনো শিক্ষার্থীর তথ্য তোমার দেওয়া শর্ত পূরণ করেনি।';
+    } else if (r.nullSkippedCount > 0) {
+      qbMsg.hidden = false; qbMsg.className = 'verdict warn';
+      qbMsg.textContent = 'লক্ষ্য করো: ' + bn(r.nullSkippedCount) + 'টি সারিতে মান NULL থাকায় তুলনায় বাদ পড়েছে (SQL-এ NULL কখনো 0 বা অন্য কোনো সংখ্যার সমান/অসমান নয়)।';
+    } else if (r.tieGroups.length > 0) {
+      qbMsg.hidden = false; qbMsg.className = 'verdict ok';
+      qbMsg.textContent = 'সমান মান সর্টিং: ' + r.orderBy + ' কলামে সমান মান থাকায় তাদের ক্রম প্রাইমারি কি (Roll ASC) অনুযায়ী সাজানো হয়েছে।';
+    } else {
+      qbMsg.hidden = true;
+    }
+
+    readout($('#qbOut'), [
+      ['মোট সারি (Students)', bn(r.totalRows) + 'টি'],
+      ['ফলাফল সারি', bn(r.matchedCount) + 'টি'],
+      ['প্রদর্শিত কলাম', r.selectAll ? '* (সব ৬টি)' : r.columns.join(', ')],
+      ['NULL বাদ পড়েছে', bn(r.nullSkippedCount) + 'টি']
+    ]);
+
+    const w = [];
+    w.push(['ধাপ ১ (FROM): Students টেবিলের সব ১২টি রেকর্ড পড়া হলো।', 'Total rows = 12']);
+    if (r.whereOp === 'ALL') {
+      w.push(['ধাপ ২ (WHERE): কোনো শর্ত নেই, তাই সব ১২টি সারিই টিকেছে।', 'Matched = 12']);
+    } else {
+      const condStr = r.whereOp === 'IS NULL' || r.whereOp === 'IS NOT NULL'
+        ? r.whereCol + ' ' + r.whereOp
+        : r.whereCol + ' ' + r.whereOp + ' ' + r.whereVal;
+      w.push(['ধাপ ২ (WHERE ' + esc(condStr) + '): প্রতিটি সারি যাচাই করে ' + bn(r.matchedCount) + 'টি সারি রাখা হলো।', r.matchedCount ? 'Roll: ' + r.matchedRolls.join(', ') : 'Empty set (0 rows)']);
+      if (r.nullSkippedCount > 0) {
+        w.push(['NULL নিয়ম: যেসব সারিতে ' + r.whereCol + ' = NULL, সেগুলো তুলনায় UNKNOWN হয়, তাই বাদ পড়ে।', 'NULL বাদ = ' + r.nullSkippedCount + 'টি সারি']);
+      }
+    }
+    if (r.matchedCount > 0) {
+      w.push(['ধাপ ৩ (ORDER BY ' + r.orderBy + ' ' + r.orderDir + '): মিলে যাওয়া সারিগুলো সাজানো হলো।', r.tieGroups.length ? 'সমান মানের দল: ' + r.tieGroups.map(t => t.value + ' (Roll ' + t.rolls.join(', ') + ')').join(' | ') : 'কোনো সমান মান (tie) নেই']);
+      if (r.nullInSorted.length) {
+        w.push(['সর্টিংয়ে NULL: অজানা মান হওয়ায় NULL সারিগুলো শেষে (NULLS LAST) রাখা হয়েছে।', 'NULL Roll: ' + r.nullInSorted.join(', ')]);
+      }
+    }
+    w.push(['ধাপ ৪ (SELECT): শুধু বাছাইকৃত কলামগুলো দেখানো হচ্ছে।', r.columns.join(', ')]);
+    work($('#qbWork'), w);
+  }
+
+  qbWhereCol.addEventListener('change', () => { qbSyncWhereControls(); qbDraw(); });
+  qbWhereOp.addEventListener('change', () => { qbSyncWhereControls(qbWhereOp.value, qbWhereVal.value); qbDraw(); });
+  qbWhereVal.addEventListener('change', qbDraw);
+  qbOrderCol.addEventListener('change', qbDraw);
+  $('#qbOrderDir').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { qbOrderDir = b.dataset.d; qbDraw(); } });
+  $('#qbPre').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const p = b.dataset.p;
+    qbPreferStar = false;
+    if (p === 'top') { qbCols = ['Roll', 'Name', 'GPA']; qbWhereCol.value = 'GPA'; qbSyncWhereControls('>=', '4.75'); qbOrderCol.value = 'GPA'; qbOrderDir = 'DESC'; }
+    else if (p === 'sci') { qbCols = ['Roll', 'Name', 'Group', 'GPA']; qbWhereCol.value = 'Group'; qbSyncWhereControls('=', 'Science'); qbOrderCol.value = 'GPA'; qbOrderDir = 'DESC'; }
+    else if (p === 'empty') { qbCols = ['Roll', 'Name', 'GPA']; qbWhereCol.value = 'GPA'; qbSyncWhereControls('>', '5.00'); qbOrderCol.value = 'Roll'; qbOrderDir = 'ASC'; }
+    else if (p === 'zero') { qbCols = ['Roll', 'Name', 'Scholarship']; qbWhereCol.value = 'Scholarship'; qbSyncWhereControls('=', '0'); qbOrderCol.value = 'Roll'; qbOrderDir = 'ASC'; }
+    else if (p === 'null') { qbCols = ['Roll', 'Name', 'Scholarship']; qbWhereCol.value = 'Scholarship'; qbSyncWhereControls('IS NULL'); qbOrderCol.value = 'Roll'; qbOrderDir = 'ASC'; }
+    else if (p === 'neq') { qbCols = ['Roll', 'Name', 'Scholarship']; qbWhereCol.value = 'Scholarship'; qbSyncWhereControls('<>', '0'); qbOrderCol.value = 'Scholarship'; qbOrderDir = 'DESC'; }
+    qbDraw();
+  });
+  qbSyncWhereControls('>=', '4.75');
+  qbDraw();
+
+  /* ---------- 5. Index Race: Linear vs Binary search (8 to 1024 rows) ---------- */
+  const irSvg = $('#irSvg'), irN = $('#irN'), irT = $('#irT');
+  let irCount = 64, irMode = 'last', irTarget = 64, irProg = 1, irAccum = 0;
+
+  function irGetTargetPos() {
+    if (irMode === 'miss') return 0;
+    return Math.min(Math.max(irTarget, 1), irCount);
+  }
+
+  function irDraw() {
+    irN.value = irCount;
+    $('#irNo').textContent = irCount;
+    irT.max = irCount;
+    irT.disabled = irMode === 'miss';
+    const tPos = irGetTargetPos();
+    if (irMode !== 'miss') irT.value = tPos;
+    $('#irTo').textContent = irMode === 'miss' ? 'টেবিলে নেই' : 'সারি #' + tPos;
+
+    $$('#irNPre button').forEach(b => press(b, +b.dataset.n === irCount));
+    $$('#irTargetMode button').forEach(b => press(b, b.dataset.pos === irMode));
+
+    const r = D.compareSearches(irCount, tPos);
+    if (!r) return;
+    irSvg.textContent = '';
+
+    const linShown = Math.max(1, Math.round(r.linear.comparisons * irProg));
+    const binShown = Math.max(1, Math.min(r.binary.comparisons, Math.ceil(r.binary.comparisons * irProg)));
+
+    const bx = 16, bw = 388;
+    const xOf = pos => bx + ((pos - 0.5) / irCount) * bw;
+
+    // Track 1: Linear search
+    text(irSvg, 16, 22, 'রৈখিক অনুসন্ধান (ইনডেক্স ছাড়া): ' + bn(linShown) + ' / ' + bn(r.linear.comparisons) + ' তুলনা', '--b', { style: 'font:700 12.5px var(--body);fill:var(--b)' });
+    el('rect', { x: bx, y: 30, width: bw, height: 30, rx: 8, style: 'fill:var(--sheet);stroke:var(--grid-strong)' }, irSvg);
+    const linW = Math.max(4, (linShown / irCount) * bw);
+    el('rect', { x: bx, y: 30, width: linW.toFixed(1), height: 30, rx: 8, style: 'fill:var(--rose);stroke:var(--b)', 'stroke-width': 1.4 }, irSvg);
+    if (tPos > 0) {
+      const tx = xOf(tPos);
+      el('line', { x1: tx, y1: 26, x2: tx, y2: 64, style: 'stroke:var(--good)', 'stroke-width': 2.5 }, irSvg);
+      el('circle', { cx: tx, cy: 45, r: 4.5, style: 'fill:var(--good)' }, irSvg);
+    } else {
+      text(irSvg, bx + bw - 8, 49, 'নেই ✕', '--bad', { 'text-anchor': 'end', style: 'font:700 11.5px var(--body);fill:var(--bad)' });
+    }
+
+    // Track 2: Binary search on sorted index
+    const lastStep = r.binary.steps[binShown - 1];
+    text(irSvg, 16, 90, 'বাইনারি অনুসন্ধান (সাজানো ইনডেক্স): ' + bn(binShown) + ' / ' + bn(r.binary.comparisons) + ' তুলনা', '--a', { style: 'font:700 12.5px var(--body);fill:var(--a)' });
+    el('rect', { x: bx, y: 98, width: bw, height: 34, rx: 8, style: 'fill:var(--sheet);stroke:var(--grid-strong)' }, irSvg);
+    if (lastStep) {
+      const xLo = bx + ((lastStep.lo - 1) / irCount) * bw;
+      const xHi = bx + (lastStep.hi / irCount) * bw;
+      el('rect', { x: xLo.toFixed(1), y: 98, width: Math.max(4, xHi - xLo).toFixed(1), height: 34, rx: 6, style: 'fill:var(--sky);stroke:var(--a)', 'stroke-width': 1.4 }, irSvg);
+    }
+    // Draw each probed midpoint
+    for (let i = 0; i < binShown; i++) {
+      const st = r.binary.steps[i];
+      const mx = xOf(st.mid);
+      const isFinal = i === binShown - 1;
+      el('line', { x1: mx, y1: 98, x2: mx, y2: 132, style: 'stroke:var(' + (st.cmp === '=' ? '--good' : isFinal ? '--a' : '--c') + ')', 'stroke-width': isFinal ? 2.4 : 1.4 }, irSvg);
+      el('circle', { cx: mx, cy: 115, r: isFinal ? 5 : 3.2, style: 'fill:var(' + (st.cmp === '=' ? '--good' : isFinal ? '--a' : '--c') + ')' }, irSvg);
+    }
+
+    // Comparison bars & scaling curve
+    text(irSvg, 16, 162, 'মোট তুলনার পার্থক্য (n = ' + irCount + ')', '--ink', { style: 'font:700 12.5px var(--body);fill:var(--ink)' });
+    const maxBar = Math.max(r.linear.comparisons, r.binary.comparisons, 1);
+    const lBarW = Math.max(6, (r.linear.comparisons / maxBar) * 280);
+    const bBarW = Math.max(6, (r.binary.comparisons / maxBar) * 280);
+
+    text(irSvg, 16, 187, 'রৈখিক', '--b', { style: 'font:700 12px var(--body);fill:var(--b)' });
+    el('rect', { x: 76, y: 174, width: lBarW.toFixed(1), height: 18, rx: 6, style: 'fill:var(--b)' }, irSvg);
+    text(irSvg, 82 + lBarW, 187, String(r.linear.comparisons), '--ink', { style: 'font:700 12px var(--mono);fill:var(--ink)' });
+
+    text(irSvg, 16, 215, 'বাইনারি', '--a', { style: 'font:700 12px var(--body);fill:var(--a)' });
+    el('rect', { x: 76, y: 202, width: bBarW.toFixed(1), height: 18, rx: 6, style: 'fill:var(--a)' }, irSvg);
+    text(irSvg, 82 + bBarW, 215, String(r.binary.comparisons), '--ink', { style: 'font:700 12px var(--mono);fill:var(--ink)' });
+
+    // Summary card
+    el('rect', { x: 16, y: 236, width: 388, height: 32, rx: 10, style: 'fill:var(--good-bg)' }, irSvg);
+    const summaryStr = r.savedComparisons >= 0
+      ? 'বাইনারি ' + bn(r.savedComparisons) + 'টি তুলনা বাঁচিয়েছে (' + bn(fmt(r.speedup, 1)) + '× দ্রুত · সর্বোচ্চ: ' + r.linear.worstCase + ' বনাম ' + r.binary.worstCase + ')'
+      : 'একদম শুরুর সারি হওয়ায় রৈখিক আগে পেয়েছে; কিন্তু সবচেয়ে খারাপ ক্ষেত্রে ' + r.linear.worstCase + ' বনাম ' + r.binary.worstCase + '!';
+    text(irSvg, 210, 256, summaryStr, '--good', { 'text-anchor': 'middle', style: 'font:700 11.5px var(--body);fill:var(--good)' });
+
+    readout($('#irOut'), [
+      ['মোট সারি (n)', String(irCount)],
+      ['রৈখিক তুলনা', bn(r.linear.comparisons) + ' বার (সর্বোচ্চ ' + r.linear.worstCase + ')'],
+      ['বাইনারি তুলনা', bn(r.binary.comparisons) + ' বার (সর্বোচ্চ ' + r.binary.worstCase + ')'],
+      ['অবস্থা', r.found ? 'পাওয়া গেছে (সারি #' + tPos + ')' : 'টেবিলে নেই (সবচেয়ে খারাপ ক্ষেত্র)'],
+      ['সর্বোচ্চ গতির অনুপাত', bn(fmt(r.worstSpeedup, 2)) + ' গুণ (⌊log₂ n⌋ + 1 = ' + r.binary.worstCase + ')']
+    ]);
+
+    const steps = r.binary.steps.map(st => {
+      const msg = st.cmp === '='
+        ? 'ধাপ ' + bn(st.step) + ': মাঝখানের সারি #' + st.mid + '-এ লক্ষ্য মিলে গেছে!'
+        : st.cmp === '<'
+          ? 'ধাপ ' + bn(st.step) + ': #' + st.mid + ' ছোট, তাই বাম অর্ধেক বাদ → ডান অর্ধেকে খোঁজো'
+          : 'ধাপ ' + bn(st.step) + ': #' + st.mid + ' বড়, তাই ডান অর্ধেক বাদ → বাম অর্ধেকে খোঁজো';
+      return [msg, 'ব্যবধান [' + st.lo + '..' + st.hi + '], mid = ' + st.mid];
+    });
+    if (!r.found) steps.push(['ব্যবধান খালি হয়ে গেছে—সারিটি টেবিলে নেই।', 'মোট তুলনা: বাইনারি ' + r.binary.comparisons + ' বনাম রৈখিক ' + r.linear.comparisons]);
+    work($('#irWork'), steps);
+  }
+
+  const irLoop = loop(dt => {
+    irAccum += dt;
+    irProg = Math.min(1, irAccum / 1.4);
+    irDraw();
+    if (irProg >= 1) { irLoop.reset(); $('#irPlay').textContent = '▶ দৌড় দেখাও'; }
+  });
+  const irStop = () => { irLoop.reset(); irProg = 1; $('#irPlay').textContent = '▶ দৌড় দেখাও'; };
+
+  irN.addEventListener('input', () => {
+    irStop();
+    irCount = +irN.value;
+    if (irMode === 'last') irTarget = irCount;
+    else if (irMode === 'mid') irTarget = Math.floor((1 + irCount) / 2);
+    else if (irMode === 'first') irTarget = 1;
+    else irTarget = Math.min(irTarget, irCount);
+    irDraw();
+  });
+  $('#irNPre').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    irStop();
+    irCount = +b.dataset.n;
+    if (irMode === 'last') irTarget = irCount;
+    else if (irMode === 'mid') irTarget = Math.floor((1 + irCount) / 2);
+    else if (irMode === 'first') irTarget = 1;
+    irDraw();
+  });
+  $('#irTargetMode').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    irStop();
+    irMode = b.dataset.pos;
+    if (irMode === 'first') irTarget = 1;
+    else if (irMode === 'mid') irTarget = Math.floor((1 + irCount) / 2);
+    else if (irMode === 'last') irTarget = irCount;
+    irDraw();
+  });
+  irT.addEventListener('input', () => {
+    irStop();
+    irTarget = +irT.value;
+    irMode = irTarget === 1 ? 'first' : irTarget === irCount ? 'last' : irTarget === Math.floor((1 + irCount) / 2) ? 'mid' : 'custom';
+    irDraw();
+  });
+  $('#irPlay').addEventListener('click', () => {
+    if (irLoop.running) { irStop(); irDraw(); return; }
+    irLoop.reset(); irAccum = 0; irProg = 0.05;
+    if (irLoop.start()) $('#irPlay').textContent = '❚❚ থামাও';
+    else { irProg = 1; irDraw(); }
+  });
+  irDraw();
+
+  /* ---------- 6. Caesar Shift lab (0 to 25) ---------- */
+  const csSvg = $('#csSvg'), csText = $('#csText'), csK = $('#csK'), csMsg = $('#csMsg');
+  let csMode = 'encrypt', csShift = 3;
+
+  function csDraw() {
+    $$('#csMode button').forEach(b => press(b, b.dataset.m === csMode));
+    $$('#csKPre button').forEach(b => press(b, +b.dataset.k === csShift));
+    csK.value = csShift;
+    $('#csKo').textContent = csShift;
+
+    const raw = csText.value;
+    const r = D.caesarShift(raw, csShift, csMode);
+    csSvg.textContent = '';
+
+    if (!r) {
+      csMsg.hidden = false; csMsg.className = 'verdict no';
+      csMsg.textContent = 'সর্বোচ্চ ৬০ অক্ষরের লেখা দাও এবং চাবি 0 থেকে 25-এর মধ্যে রাখো।';
+      text(csSvg, 210, 124, 'অবৈধ ইনপুট', '--bad', { 'text-anchor': 'middle', style: 'font:700 15px var(--body);fill:var(--bad)' });
+      readout($('#csOut'), [['অবস্থা', 'অবৈধ ইনপুট']]);
+      work($('#csWork'), [['বৈধ লেখা ও 0–25 চাবি দাও।', '']]);
+      return;
+    }
+
+    if (raw.length === 0) {
+      csMsg.hidden = false; csMsg.className = 'verdict warn';
+      csMsg.textContent = 'এনক্রিপ্ট বা ডিক্রিপ্ট দেখতে ওপরে কিছু ইংরেজি অক্ষর লেখো (যেমন DATA)।';
+    } else if (r.isIdentity) {
+      csMsg.hidden = false; csMsg.className = 'verdict warn';
+      csMsg.textContent = 'চাবি k = 0 হলে প্রতিটি অক্ষর ০ ঘর সরে—অর্থাৎ মূল লেখা একদমই বদলায় না!';
+    } else {
+      csMsg.hidden = true;
+    }
+
+    // Alphabet shift strip (A..Z -> shifted)
+    const alpha = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const usedSet = new Set(r.steps.filter(s => s.isLetter).map(s => s.pVal));
+    text(csSvg, 14, 19, 'বর্ণমালা মানচিত্র (' + (csMode === 'encrypt' ? '+k = +' + csShift : '−k = −' + csShift) + ')', '--muted', { style: 'font:600 11.5px var(--body);fill:var(--muted)' });
+    const cw = 15.2, ax0 = 12;
+    for (let i = 0; i < 26; i++) {
+      const x = ax0 + i * cw;
+      const hit = usedSet.has(i);
+      const shiftedIdx = csMode === 'encrypt' ? (i + csShift) % 26 : (i - csShift + 26) % 26;
+      el('rect', { x: x.toFixed(1), y: 26, width: 14, height: 22, rx: 3, style: 'fill:var(' + (hit ? '--sky' : '--sheet') + ')' }, csSvg);
+      el('text', { x: (x + 7).toFixed(1), y: 41, 'text-anchor': 'middle', style: 'font:' + (hit ? '700' : '500') + ' 10px var(--mono);fill:var(' + (hit ? '--a' : '--ink') + ')', text: alpha[i] }, csSvg);
+      el('rect', { x: x.toFixed(1), y: 52, width: 14, height: 22, rx: 3, style: 'fill:var(' + (hit ? '--hl' : '--paper') + ');stroke:var(--rule)', 'stroke-width': 0.8 }, csSvg);
+      el('text', { x: (x + 7).toFixed(1), y: 67, 'text-anchor': 'middle', style: 'font:' + (hit ? '700' : '500') + ' 10px var(--mono);fill:var(' + (hit ? '--hl-ink' : '--muted') + ')', text: alpha[shiftedIdx] }, csSvg);
+    }
+
+    // Letter-by-letter transformation boxes
+    text(csSvg, 14, 102, csMode === 'encrypt' ? 'প্লেইনটেক্সট → সাইফারটেক্সট' : 'সাইফারটেক্সট → প্লেইনটেক্সট', '--ink', { style: 'font:700 12.5px var(--body);fill:var(--ink)' });
+    if (r.steps.length === 0) {
+      text(csSvg, 210, 168, 'কোনো লেখা দেওয়া হয়নি', '--muted', { 'text-anchor': 'middle', style: 'font:600 14px var(--body);fill:var(--muted)' });
+    } else {
+      const shown = r.steps.slice(0, 20);
+      const perRow = shown.length <= 10 ? shown.length : 10;
+      const bw = Math.min(36, Math.floor(392 / Math.max(perRow, 1)) - 4);
+      const rowsNeeded = Math.ceil(shown.length / 10);
+      shown.forEach((st, idx) => {
+        const row = Math.floor(idx / 10);
+        const col = idx % 10;
+        const rowCount = row === rowsNeeded - 1 ? shown.length - row * 10 : 10;
+        const startX = 210 - (rowCount * (bw + 4) - 4) / 2;
+        const x = startX + col * (bw + 4);
+        const y = rowsNeeded === 1 ? 116 : 110 + row * 66;
+        const h = rowsNeeded === 1 ? 42 : 24;
+        el('rect', { x: x.toFixed(1), y, width: bw, height: h, rx: 6, style: 'fill:var(' + (st.isLetter ? '--sky' : '--sheet') + ')' }, csSvg);
+        el('text', { x: (x + bw / 2).toFixed(1), y: y + h * 0.68, 'text-anchor': 'middle', style: 'font:700 ' + (rowsNeeded === 1 ? 16 : 13) + 'px var(--mono);fill:var(--ink)', text: st.ch === ' ' ? '␣' : st.ch }, csSvg);
+        if (rowsNeeded === 1) {
+          el('text', { x: (x + bw / 2).toFixed(1), y: y + h + 15, 'text-anchor': 'middle', style: 'font:700 12px var(--mono);fill:var(--muted)', text: '↓' }, csSvg);
+        }
+        const y2 = rowsNeeded === 1 ? y + h + 20 : y + h + 6;
+        el('rect', { x: x.toFixed(1), y: y2, width: bw, height: h, rx: 6, style: 'fill:var(' + (st.isLetter ? '--mint' : '--sheet') + ');stroke:var(' + (st.isLetter ? '--good' : '--rule') + ')' }, csSvg);
+        el('text', { x: (x + bw / 2).toFixed(1), y: y2 + h * 0.68, 'text-anchor': 'middle', style: 'font:700 ' + (rowsNeeded === 1 ? 16 : 13) + 'px var(--mono);fill:var(' + (st.isLetter ? '--good' : '--muted') + ')', text: st.out === ' ' ? '␣' : st.out }, csSvg);
+      });
+    }
+
+    readout($('#csOut'), [
+      [csMode === 'encrypt' ? 'প্লেইনটেক্সট' : 'সাইফারটেক্সট', r.input ? esc(r.input) : '—'],
+      ['সরণ চাবি (k)', String(r.shift)],
+      [csMode === 'encrypt' ? 'সাইফারটেক্সট' : 'প্লেইনটেক্সট', r.output ? esc(r.output) : '—'],
+      ['রূপান্তরিত ইংরেজি অক্ষর', bn(r.lettersCount) + 'টি (অপরিবর্তিত ' + bn(r.unchangedCount) + 'টি)']
+    ]);
+
+    const w = [];
+    if (r.steps.length === 0) {
+      w.push(['কোনো লেখা নেই; ওপরের বাক্সে একটি শব্দ লেখো।', '']);
+    } else {
+      const fml = csMode === 'encrypt' ? 'C = (P + ' + r.shift + ') mod 26' : 'P = (C − ' + r.shift + ') mod 26';
+      w.push(['সূত্র (A=0, B=1, …, Z=25):', fml]);
+      r.steps.slice(0, 8).forEach(st => {
+        w.push([st.isLetter ? 'অক্ষর "' + esc(st.ch) + '" → "' + esc(st.out) + '"' : 'অক্ষর নয়, তাই অপরিবর্তিত:', esc(st.expr)]);
+      });
+      if (r.steps.length > 8) w.push(['… আরও ' + bn(r.steps.length - 8) + 'টি অক্ষর একই নিয়মে রূপান্তরিত হয়েছে।', esc(r.input) + ' → ' + esc(r.output)]);
+    }
+    work($('#csWork'), w);
+  }
+
+  $('#csMode').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { csMode = b.dataset.m; csDraw(); } });
+  csText.addEventListener('input', csDraw);
+  $('#csPre').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { csText.value = b.dataset.v; csDraw(); } });
+  csK.addEventListener('input', () => { csShift = +csK.value; csDraw(); });
+  $('#csKPre').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { csShift = +b.dataset.k; csDraw(); } });
+  csDraw();
+
+  /* ---------- MCQ: 22 questions, balanced across ক/খ/গ/ঘ ---------- */
+  const R = String.raw;
+  const Q = [
+    ['অসংগঠিত কাঁচা উপাত্ত প্রক্রিয়াকরণ করে অর্থবহ রূপে প্রকাশ করলে তাকে কী বলে?', ['ডেটা', 'ইনফরমেশন', 'ফিল্ড', 'এনটিটি'], 1, 'ডেটা প্রক্রিয়াকরণের পর যে অর্থবহ ফলাফল পাওয়া যায়, তা-ই ইনফরমেশন (তথ্য)। ডেটা হলো প্রক্রিয়াকরণের আগের কাঁচা উপাত্ত।'],
+    ['ডেটাবেজ টেবিলের প্রতিটি সারি (row)-কে কী বলে?', ['রেকর্ড বা টাপল', 'ফিল্ড বা অ্যাট্রিবিউট', 'স্কিমা', 'ইনডেক্স'], 0, 'পরস্পর সম্পর্কযুক্ত কয়েকটি ফিল্ড মিলে টেবিলের একটি সারি গঠন করে, একে রেকর্ড বা টাপল বলে। কলামকে বলে ফিল্ড বা অ্যাট্রিবিউট।'],
+    ['ডেটাবেজ টেবিলের প্রতিটি কলাম (column)-কে কী বলে?', ['টাপল', 'এনটিটি সেট', 'ফিল্ড বা অ্যাট্রিবিউট', 'রিলেশন'], 2, 'টেবিলের প্রতিটি কলাম একটি নির্দিষ্ট বৈশিষ্ট্য ধারণ করে, তাই একে ফিল্ড বা অ্যাট্রিবিউট বলে। সারি বা টাপলের সাথে এটি গুলিয়ে ফেলো না।'],
+    ['ক্ষুদ্র থেকে বৃহৎ—ডেটাবেজের গঠনের সঠিক ক্রম কোনটি?', ['বিট → ফিল্ড → বাইট → রেকর্ড → টেবিল', 'বাইট → বিট → রেকর্ড → ফিল্ড → টেবিল', 'ফিল্ড → বিট → বাইট → টেবিল → রেকর্ড', 'বিট → বাইট → ফিল্ড → রেকর্ড → টেবিল'], 3, 'একাধিক বিটে বাইট, বাইটে ফিল্ড, ফিল্ডে রেকর্ড, রেকর্ডে টেবিল এবং টেবিল মিলে ডেটাবেজ গঠিত হয়। প্রথম অপশনে ফিল্ডকে বাইটের আগে রাখা হয়েছে, যা ভুল।'],
+    ['প্রাইমারি কি (Primary Key)-এর দুটি আবশ্যিক শর্ত কী কী?', ['মান অনন্য (Unique) এবং ফাঁকা নয় (NOT NULL)', 'মান সংখ্যা হতে হবে এবং সর্ট করা থাকতে হবে', 'মান পুনরাবৃত্ত হতে পারে তবে NULL হতে পারবে না', 'টেবিলে অন্তত দুটি প্রাইমারি কি থাকতে হবে'], 0, 'প্রাইমারি কি-র প্রতিটি মান আলাদা হতে হয় এবং কোনো ঘর NULL হতে পারে না। এটি টেক্সটও (যেমন R2401) হতে পারে, তাই সংখ্যা হওয়া বাধ্যতামূলক নয়।'],
+    ['একটি টেবিলে একক কোনো ফিল্ড অনন্য না হলে একাধিক ফিল্ড মিলে যে প্রাইমারি কি তৈরি করা হয়, তাকে কী বলে?', ['ফরেন কি', 'ক্যান্ডিডেট কি', 'কম্পোজিট প্রাইমারি কি', 'সেকেন্ডারি কি'], 2, 'দুই বা ততোধিক ফিল্ড একত্রে প্রাইমারি কি গঠন করলে তাকে কম্পোজিট প্রাইমারি কি বলে (যেমন Section + ClassRoll)। ফরেন কি দুটি টেবিলের মধ্যে সম্পর্ক স্থাপন করে।'],
+    ['একটি টেবিলের প্রাইমারি কি অন্য টেবিলে সম্পর্ক তৈরির জন্য ব্যবহৃত হলে দ্বিতীয় টেবিলে তাকে কী বলে?', ['কম্পোজিট কি', 'ফরেন কি', 'সুপার কি', 'প্রাইমারি কি'], 1, 'দ্বিতীয় টেবিলে ওই ফিল্ডটি ফরেন কি (Foreign Key) নামে পরিচিত হয় এবং এতে একই মান একাধিকবার বসতে পারে। কম্পোজিট কি হলো একাধিক কলামের প্রাইমারি কি।'],
+    ['একজন শিক্ষার্থীর ঠিক একটিমাত্র কলেজ আইডি কার্ড থাকে এবং প্রতিটি কার্ড একজন শিক্ষার্থীরই—এটি কোন ধরনের রিলেশন?', ['এক-থেকে-এক (1:1)', 'এক-থেকে-বহু (1:N)', 'বহু-থেকে-এক (N:1)', 'বহু-থেকে-বহু (N:N)'], 0, 'উভয় দিকেই সর্বোচ্চ একটি করে রেকর্ডের সম্পর্ক থাকায় এটি 1:1 রিলেশন। একজন শিক্ষার্থীর একাধিক কার্ড থাকলে তবেই 1:N হতো।'],
+    ['একটি শ্রেণিতে অনেক শিক্ষার্থী থাকে, কিন্তু একজন শিক্ষার্থী কেবল একটি শ্রেণিতেই পড়ে—Class থেকে Student টেবিলের রিলেশন কোনটি?', ['1:1', 'N:N', '0:1', '1:N'], 3, 'Class টেবিলের ১টি সারির বিপরীতে Student টেবিলের বহু (N) সারি যুক্ত থাকায় এটি এক-থেকে-বহু (1:N) রিলেশন। N:N হতো যদি একজন শিক্ষার্থী একাধিক শ্রেণিতে পড়ত।'],
+    ['RDBMS-এ দুটি টেবিলের মধ্যে বহু-থেকে-বহু (N:N) রিলেশন কীভাবে বাস্তবায়ন করা হয়?', ['দুটি টেবিল একসাথে জুড়ে দিয়ে', 'মাঝখানে একটি জাংশন টেবিল তৈরি করে দুটি 1:N রিলেশনে ভাগ করে', 'প্রাইমারি কি বাদ দিয়ে', 'শুধু সর্টিং করে'], 1, 'সরাসরি N:N রাখা যায় না; মাঝখানে তৃতীয় একটি জাংশন টেবিল (যেমন Enrollment) বানিয়ে দুটি 1:N রিলেশনে ভাঙতে হয়। শুধু দুটি টেবিল জুড়ে দিলে ব্যাপক ডেটা পুনরাবৃত্তি হয়।'],
+    ['রেফারেনশিয়াল ইন্টিগ্রিটি (Referential Integrity) নিচের কোন কাজটি আটকে দেয়?', ['টেবিলের কলাম সর্ট করা', 'নতুন প্রাইমারি কি যোগ করা', 'অন্য টেবিলের ফরেন কি যে মূল সারিকে নির্দেশ করছে, সেটি সরাসরি মুছে ফেলা', 'SELECT কুয়েরি চালানো'], 2, 'চাইল্ড টেবিলে ফরেন কি যুক্ত থাকা অবস্থায় মূল (parent) সারি মুছলে অনাথ রেফারেন্স তৈরি হয়—রেফারেনশিয়াল ইন্টিগ্রিটি তা আটকে দেয়। SELECT কুয়েরিতে ডেটা বদলায় না বলে এতে কোনো বাধা নেই।'],
+    ['বাংলাদেশের মোবাইল নম্বর (যেমন 01711000101) সংরক্ষণের জন্য সবচেয়ে উপযুক্ত ডেটা টাইপ কোনটি?', ['INT', 'BOOLEAN', 'DATE', 'VARCHAR (Text)'], 3, 'INT-এ রাখলে সামনের 0 বাদ পড়ে যায় এবং হাইফেন বা +880 রাখা যায় না; তাছাড়া মোবাইল নম্বরে যোগ-বিয়োগ লাগে না। তাই VARCHAR বা Text সবচেয়ে উপযুক্ত।'],
+    ['SQL-এ কোনো ফিল্ডের মান NULL এবং 0-এর মধ্যে সম্পর্ক কী?', ['NULL মানে অজানা বা অনুপস্থিত; এটি কখনো 0-এর সমান নয়', 'NULL ও 0 একদম সমান', 'NULL হলো ঋণাত্মক শূন্য', 'WHERE col = 0 লিখলে NULL সারিও আসে'], 0, 'NULL কোনো সংখ্যা নয়—এর অর্থ মান অনুপস্থিত। তাই WHERE col = 0 লিখলে NULL সারি আসে না; NULL খুঁজতে IS NULL লিখতে হয়।'],
+    ['নিচের কোনটি SQL-এর DDL (Data Definition Language) কমান্ড?', ['INSERT', 'CREATE TABLE', 'UPDATE', 'DELETE'], 1, 'CREATE TABLE টেবিলের কাঠামো তৈরি করে, তাই এটি DDL। INSERT, UPDATE ও DELETE টেবিলের ভেতরের ডেটা বদলায় বলে সেগুলো DML।'],
+    ['নিচের কোনটি SQL-এর DML (Data Manipulation Language) কমান্ড?', ['DROP TABLE', 'ALTER TABLE', 'UPDATE', 'CREATE DATABASE'], 2, 'UPDATE টেবিলের বিদ্যমান রেকর্ডের মান পরিবর্তন করে, তাই এটি DML। CREATE, ALTER ও DROP কাঠামো বদলায় বলে DDL।'],
+    ['WHERE ক্লজ ছাড়াই DELETE FROM Students; চালালে কী ঘটবে?', ['কোনো সারিই মুছবে না', 'শুধু প্রথম সারিটি মুছবে', 'পুরো টেবিল কাঠামোসহ মুছে যাবে', 'টেবিলের সব রেকর্ড মুছে যাবে, তবে খালি টেবিলের কাঠামো থেকে যাবে'], 3, 'WHERE না থাকায় সব রেকর্ডই শর্ত পূরণ করে মুছে যায়, কিন্তু DELETE শুধু ডেটা মোছে—কাঠামো নয়। পুরো টেবিল কাঠামোসহ মুছতে হলে DROP TABLE লাগে।'],
+    ['Students টেবিলে কোনো শিক্ষার্থীর GPA 5.00-এর বেশি না থাকলে SELECT * FROM Students WHERE GPA &gt; 5.00; চালালে কী হবে?', ['সিনট্যাক্স ত্রুটি (syntax error) দেখাবে', '০টি সারি (খালি ফলাফল) দেখাবে', 'সব শিক্ষার্থীর তথ্য দেখাবে', 'টেবিলটি মুছে যাবে'], 1, 'কুয়েরিটির গঠন একদম ঠিক, কেবল কোনো রেকর্ড শর্ত পূরণ করেনি—তাই ফলাফল হবে ০টি সারি (empty set)। এটি কোনো সিনট্যাক্স ত্রুটি নয়।'],
+    ['ORDER BY GPA DESC, Roll ASC লিখলে ডেটা কীভাবে সাজবে?', ['GPA বড় থেকে ছোট, আর সমান GPA হলে Roll ছোট থেকে বড় ক্রমে', 'GPA ছোট থেকে বড়, আর Roll বড় থেকে ছোট', 'শুধু Roll অনুযায়ী সাজবে', 'সমান GPA-এর সারিগুলো বাদ পড়বে'], 0, 'প্রথম কলাম GPA বড় থেকে ছোট (DESC) সাজায়; যাদের GPA সমান, তাদের মধ্যে দ্বিতীয় কলাম Roll ছোট থেকে বড় (ASC) ক্রমে সাজিয়ে দেয়। সমান সারি কখনো বাদ পড়ে না।'],
+    [R`1024টি সারির সাজানো ইনডেক্সে বাইনারি অনুসন্ধানে সবচেয়ে খারাপ ক্ষেত্রে সর্বোচ্চ কতবার তুলনা লাগবে?`, ['10 বার', '512 বার', '11 বার', '1024 বার'], 2, R`সূত্র হলো \(\lfloor \log_2 n \rfloor + 1 = \lfloor \log_2 1024 \rfloor + 1 = 10 + 1 = 11\) বার। অনেকেই +1 ভুলে 10 বার লিখে ভুল করে; 1024 বার লাগে রৈখিক অনুসন্ধানে।`],
+    ['256টি সারির অসাজানো টেবিলে রৈখিক অনুসন্ধানে সবচেয়ে খারাপ ক্ষেত্রে কতবার তুলনা লাগে?', ['8 বার', '9 বার', '128 বার', '256 বার'], 3, 'অসাজানো টেবিলে কাঙ্ক্ষিত রেকর্ড শেষ সারিতে থাকলে বা টেবিলে না থাকলে প্রথম থেকে শেষ পর্যন্ত সব 256টি সারিই দেখতে হয়। 9 বার লাগে বাইনারি অনুসন্ধানে।'],
+    ['ডেটাবেজে অতিরিক্ত ইনডেক্স তৈরি করার প্রধান অসুবিধা কী?', ['SELECT কুয়েরি ধীর হয়ে যায়', 'বাড়তি মেমোরি লাগে এবং INSERT/UPDATE/DELETE ধীর হয়', 'প্রাইমারি কি কাজ করে না', 'টেবিলের ডেটা মুছে যায়'], 1, 'প্রতিটি ইনডেক্স আলাদা জায়গা নেয় এবং ডেটা যোগ, পরিবর্তন বা মুছলে ইনডেক্সও আপডেট করতে হয় বলে লেখার কাজ কিছুটা ধীর হয়। তবে SELECT কুয়েরি বরং দ্রুত হয়।'],
+    ['A=0, B=1, …, Z=25 ধরে "DATA" শব্দটিকে সিজার সাইফারে k = 3 ঘর সরিয়ে এনক্রিপ্ট করলে কোনটি পাওয়া যাবে?', ['AXQX', 'ECUB', 'GDWD', 'HEXD'], 2, 'D(3)+3=G(6), A(0)+3=D(3), T(19)+3=W(22), A(0)+3=D(3) → "GDWD"। AXQX আসে ভুল করে +3 এর বদলে −3 বিয়োগ করলে (ডিক্রিপশন)।']
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>

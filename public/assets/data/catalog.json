@@ -785,7 +785,31 @@
             { "n": 4, "slug": "web-design-and-html", "kind": "chapter", "title": "ওয়েব ডিজাইন পরিচিতি ও HTML", "en": "Web Design and HTML", "status": "soon" },
             { "n": 5, "slug": "programming-basics", "kind": "chapter", "title": "প্রোগ্রামিংয়ের ধারণা ও সি ভাষার শুরু", "en": "Programming Concepts and C Basics", "status": "soon" },
             { "n": 5, "slug": "c-loops-arrays-functions", "kind": "chapter", "title": "সি ভাষায় লুপ, অ্যারে ও ফাংশন", "en": "Loops, Arrays and Functions in C", "status": "soon" },
-            { "n": 6, "slug": "database-management-system", "kind": "chapter", "title": "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম", "en": "Database Management System", "status": "soon" }
+            {
+              "n": 6,
+              "slug": "database-management-system",
+              "kind": "chapter",
+              "title": "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম",
+              "en": "Database Management System",
+              "status": "auto-published",
+              "publishedAt": "2026-12-25",
+              "sections": 12,
+              "summary": "ডেটা ও ইনফরমেশন, ফিল্ড-রেকর্ড-টেবিল, এনটিটি-অ্যাট্রিবিউট, DBMS ও RDBMS, ডেটা টাইপ ও NULL, প্রাইমারি-কম্পোজিট-ফরেন কি, 1:1, 1:N ও N:N রিলেশন, SQL (DDL, DML, SELECT, WHERE, ORDER BY), সর্টিং ও ইনডেক্সিং, নিরাপত্তা ও এনক্রিপশন। আইডি কার্ড টেবিল, কি ফাইন্ডার, রিলেশন ড্রয়ার, SQL কুয়েরি বিল্ডার, ইনডেক্স দৌড় ও সিজার সাইফার ল্যাব, ১১টি উদাহরণ, ৪টি সৃজনশীল ও ২২টি MCQ।",
+              "topics": [
+                { "t": "ডেটা, ইনফরমেশন ও টেবিলের গঠন", "a": "basics", "k": "ডেটা ইনফরমেশন ফিল্ড রেকর্ড টেবিল এনটিটি অ্যাট্রিবিউট টাপল data information field record table entity attribute tuple" },
+                { "t": "DBMS, RDBMS ও ডেটা টাইপ", "a": "dbms", "k": "DBMS RDBMS ডেটা টাইপ INT VARCHAR DECIMAL DATE BOOLEAN NULL data types" },
+                { "t": "প্রাইমারি, কম্পোজিট ও ফরেন কি", "a": "keys", "k": "প্রাইমারি কি কম্পোজিট কি ফরেন কি সুপার কি ক্যান্ডিডেট কি primary composite foreign key finder" },
+                { "t": "রিলেশন (1:1, 1:N, N:N)", "a": "relations", "k": "রিলেশন 1:1 1:N N:N জাংশন টেবিল রেফারেনশিয়াল ইন্টিগ্রিটি relation junction table referential integrity delete" },
+                { "t": "SQL পরিচিতি: DDL ও DML", "a": "sql-ddl-dml", "k": "SQL DDL DML DQL CREATE ALTER DROP INSERT UPDATE DELETE" },
+                { "t": "কুয়েরি ও SQL SELECT ল্যাব", "a": "sql-query", "k": "কুয়েরি SELECT FROM WHERE ORDER BY ASC DESC IS NULL query builder" },
+                { "t": "সর্টিং ও ইনডেক্সিং", "a": "sort-index", "k": "সর্টিং ইনডেক্সিং রৈখিক বাইনারি অনুসন্ধান sorting indexing linear binary search" },
+                { "t": "ডেটাবেজ নিরাপত্তা ও এনক্রিপশন", "a": "security", "k": "নিরাপত্তা এনক্রিপশন ডিক্রিপশন সিজার সাইফার ব্যাকআপ অ্যাক্সেস কন্ট্রোল security encryption Caesar cipher" },
+                { "t": "ডেটাবেজের বাস্তব ব্যবহার", "a": "uses", "k": "ডেটাবেজের ব্যবহার ব্যাংক হাসপাতাল শিক্ষা বোর্ড রেলওয়ে NID uses" },
+                { "t": "সূত্র ও SQL নিয়মাবলি", "a": "formulas", "k": "সূত্র নিয়মাবলি SQL syntax formula sheet" },
+                { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative questions" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
+              ]
+            }
           ]
         }
       ]
