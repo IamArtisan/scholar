@@ -808,8 +808,11 @@
               ]
             },
             { "n": 4, "slug": "web-design-and-html", "kind": "chapter", "title": "ওয়েব ডিজাইন পরিচিতি ও HTML", "en": "Web Design and HTML", "status": "soon" },
-            { "n": 5, "slug": "programming-basics", "kind": "chapter", "title": "প্রোগ্রামিংয়ের ধারণা ও সি ভাষার শুরু", "en": "Programming Concepts and C Basics", "status": "soon" },
-            { "n": 5, "slug": "c-loops-arrays-functions", "kind": "chapter", "title": "সি ভাষায় লুপ, অ্যারে ও ফাংশন", "en": "Loops, Arrays and Functions in C", "status": "soon" },
+            { "n": 5, "slug": "programming-basics", "kind": "chapter", "title": "প্রোগ্রামিংয়ের ধারণা ও পাইথনের শুরু", "en": "Programming Concepts and Python Basics", "status": "soon" },
+            { "n": 5, "slug": "python-conditions-and-loops", "kind": "chapter", "title": "পাইথনে শর্ত ও লুপ", "en": "Conditions and Loops in Python", "status": "soon" },
+            { "n": 5, "slug": "python-data-and-functions", "kind": "chapter", "title": "পাইথনে ডেটা স্ট্রাকচার, ফাংশন ও ফাইল", "en": "Data Structures, Functions and Files in Python", "status": "soon" },
+            { "n": 5, "slug": "c-programming-basics", "kind": "chapter", "title": "সি ভাষার শুরু (এইচএসসি ২০২৭)", "en": "C Programming Basics (HSC 2027)", "status": "soon" },
+            { "n": 5, "slug": "c-loops-arrays-functions", "kind": "chapter", "title": "সি ভাষায় লুপ, অ্যারে ও ফাংশন (এইচএসসি ২০২৭)", "en": "Loops, Arrays and Functions in C (HSC 2027)", "status": "soon" },
             { "n": 6, "slug": "database-management-system", "kind": "chapter", "title": "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম", "en": "Database Management System", "status": "soon" }
           ]
         }
