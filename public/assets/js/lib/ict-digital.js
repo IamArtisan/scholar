@@ -1,8 +1,8 @@
-// Pure functions for HSC ICT Chapter 3 (Digital Devices): Boolean algebra, De Morgan's theorems,
-// logic gates, expression-to-circuit equivalence (8 presets), step-by-step simplification,
-// NAND-only and NOR-only universal gate implementations, half/full/4-bit parallel adders,
-// 3-to-8 decoder, 8-to-3 encoder (including 0-input and multi-input edge cases),
-// flip-flops (SR, JK, D, T with forbidden state), registers and ripple/synchronous counters.
+// Pure functions for HSC ICT Chapter 3 (Digital Devices): Boolean algebra, NCTB Table 3.6 theorems,
+// De Morgan's theorems, logic gates, expression-to-circuit equivalence (8 presets), step-by-step
+// simplification, NAND-only and NOR-only universal gate implementations, half/full/4-bit parallel
+// adders, 4-to-2 and 8-to-3 encoders, 2-to-4 and 3-to-8 decoders, SR NOR-latch & JK/D/T flip-flops,
+// registers and binary counters with modulus 2^n.
 // Reuses window.Logic (public/assets/js/lib/logic.js) when loaded alongside it in the browser.
 // Invalid inputs always return null. Works in the browser (window.IctDigital) and in Node.
 (function (root, factory) {
@@ -203,11 +203,11 @@
   const EXPR_PRESETS = [
     {
       id: 'dist1',
-      name: 'বণ্টন (১ম)',
-      law: 'বণ্টন সূত্র: A·B + A·C = A·(B + C)',
+      name: 'বিভাজন (১ম)',
+      lawHtml: 'বিভাজন উপপাদ্য: A·B + A·C = A·(B + C)',
       origHtml: 'A·B + A·C',
       simpHtml: 'A·(B + C)',
-      why: 'উভয় পদে A সাধারণ (কমন) আছে; A কমন নিলে ৩টি গেট কমে ২টি হয়।',
+      why: 'উভয় পদে A সাধারণ (কমন) আছে; বিভাজন উপপাদ্যে A কমন নিলে ৩টি গেট কমে ২টি হয়।',
       origNet: {
         inputs: ['A', 'B', 'C'],
         gates: [g('g1', 'AND', 'A', 'B'), g('g2', 'AND', 'A', 'C'), g('y', 'OR', 'g1', 'g2')],
@@ -232,7 +232,7 @@
     {
       id: 'adj',
       name: 'পূরক অপসারণ',
-      law: 'বণ্টন ও পূরক সূত্র: A·B·C + A·B·C̄ = A·B',
+      lawHtml: 'বিভাজন ও পূরক নিয়ম: A·B·C + A·B·<i class="bar">C</i> = A·B',
       origHtml: 'A·B·C + A·B·<i class="bar">C</i>',
       simpHtml: 'A·B',
       why: 'A·B কমন নিলে পাই A·B·(C + C̄) = A·B·1 = A·B; ফলে C-এর ওপর আউটপুট আর নির্ভর করে না!',
@@ -259,11 +259,11 @@
     },
     {
       id: 'dist2',
-      name: 'বণ্টন (২য়)',
-      law: '২য় বণ্টন সূত্র: (A + B)·(A + C) = A + B·C',
+      name: 'বিভাজন (২য়)',
+      lawHtml: '২য় বিভাজন উপপাদ্য: (A + B)·(A + C) = A + B·C',
       origHtml: '(A + B)·(A + C)',
       simpHtml: 'A + B·C',
-      why: 'গুণ করে পাই A·A + A·C + A·B + B·C = A(1 + C + B) + B·C = A + B·C।',
+      why: 'গুণ করে অপরিবর্তনীয় ও কর্তৃত্ব উপপাদ্য লাগালে পাই A·(1 + C + B) + B·C = A + B·C।',
       origNet: {
         inputs: ['A', 'B', 'C'],
         gates: [g('g1', 'OR', 'A', 'B'), g('g2', 'OR', 'A', 'C'), g('y', 'AND', 'g1', 'g2')],
@@ -287,11 +287,11 @@
     },
     {
       id: 'absorb',
-      name: 'শোষণ সূত্র',
-      law: 'শোষণ সূত্র: A + A·B + A·C = A',
+      name: 'সহায়ক উপপাদ্য',
+      lawHtml: 'সহায়ক উপপাদ্য: A + A·B + A·C = A',
       origHtml: 'A + A·B + A·C',
       simpHtml: 'A',
-      why: 'A(1 + B + C) = A·1 = A; তাই B আর C যাই হোক, আউটপুট সরাসরি A-এর সমান!',
+      why: 'A·(1 + B + C) = A·1 = A; তাই B আর C যাই হোক, আউটপুট সরাসরি A-এর সমান!',
       origNet: {
         inputs: ['A', 'B', 'C'],
         gates: [g('g1', 'AND', 'A', 'B'), g('g2', 'AND', 'A', 'C'), g('g3', 'OR', 'A', 'g1'), g('y', 'OR', 'g3', 'g2')],
@@ -316,7 +316,7 @@
     {
       id: 'factor',
       name: 'কমন ও পূরক',
-      law: 'বণ্টন ও পূরক: Ā·B·C + A·B·C = B·C',
+      lawHtml: 'বিভাজন ও পূরক: <i class="bar">A</i>·B·C + A·B·C = B·C',
       origHtml: '<i class="bar">A</i>·B·C + A·B·C',
       simpHtml: 'B·C',
       why: '(Ā + A)·B·C = 1·B·C = B·C; পাঁচটি গেটের কাজ একটিমাত্র AND গেটেই হয়ে যায়।',
@@ -344,7 +344,7 @@
     {
       id: 'elim',
       name: 'চলক বাদ দেওয়া',
-      law: 'পূরক সূত্র: A·B + B·C + B̄·C = A·B + C',
+      lawHtml: 'পূরক নিয়ম: A·B + B·C + <i class="bar">B</i>·C = A·B + C',
       origHtml: 'A·B + B·C + <i class="bar">B</i>·C',
       simpHtml: 'A·B + C',
       why: 'শেষ দুটি পদ থেকে C কমন নিলে পাই (B + B̄)·C = 1·C = C; তাই পুরোটা হয় A·B + C।',
@@ -372,7 +372,7 @@
     {
       id: 'demorgan3',
       name: '৩-চলক ডি মরগান',
-      law: 'ডি মরগান: Ā·B̄·C̄ = overline(A + B + C)',
+      lawHtml: 'ডি মরগান উপপাদ্য: <i class="bar">A</i>·<i class="bar">B</i>·<i class="bar">C</i> = <i class="bar">A + B + C</i>',
       origHtml: '<i class="bar">A</i>·<i class="bar">B</i>·<i class="bar">C</i>',
       simpHtml: '<i class="bar">A + B + C</i>',
       why: 'তিনটি চলকের পূরকের গুণফল হলো তাদের যোগফলের পূরক (NOR); ৫টি গেটের বদলে লাগে মাত্র ২টি।',
@@ -399,8 +399,8 @@
     },
     {
       id: 'consensus',
-      name: 'ঐকমত্য (Consensus)',
-      law: 'ঐকমত্য উপপাদ্য: A·B + Ā·C + B·C = A·B + Ā·C',
+      name: 'ঐকমত্য (বাড়তি)',
+      lawHtml: 'ঐকমত্য উপপাদ্য: A·B + <i class="bar">A</i>·C + B·C = A·B + <i class="bar">A</i>·C',
       origHtml: 'A·B + <i class="bar">A</i>·C + B·C',
       simpHtml: 'A·B + <i class="bar">A</i>·C',
       why: 'B = 1 এবং C = 1 হলে A হয় 1 (তখন A·B = 1), নয় 0 (তখন Ā·C = 1); তাই B·C পদটি বাড়তি!',
@@ -453,22 +453,46 @@
     };
   }
 
-  /* ---------- 5. Lab 3: Step-by-step Boolean Simplification ---------- */
+  /* ---------- 5. Lab 3: Step-by-step Boolean Simplification (NCTB Table 3.6 names) ---------- */
   const SIMP_LAWS = {
-    demorgan: { name: 'ডি মরগানের উপপাদ্য', rule: 'overline(A+B)=Ā·B̄ এবং overline(A·B)=Ā+B̄' },
-    distributive: { name: 'বণ্টন সূত্র', rule: 'A·B + A·C = A·(B+C) অথবা (A+B)·(A+C) = A+B·C' },
-    complement: { name: 'পূরক সূত্র', rule: 'A + Ā = 1 এবং A·Ā = 0' },
-    identity: { name: 'অভেদ সূত্র', rule: 'A·1 = A এবং A + 0 = A' },
-    null: { name: 'শূন্য/এক সূত্র', rule: 'A + 1 = 1 এবং A·0 = 0' },
-    idempotent: { name: 'আইডেম্পোটেন্ট সূত্র', rule: 'A + A = A এবং A·A = A' },
-    absorption: { name: 'শোষণ সূত্র', rule: 'A + A·B = A' },
-    'double-neg': { name: 'দ্বি-পূরক সূত্র', rule: 'A̿ = A (দুবার উল্টালে আসল চলক ফেরে)' }
+    demorgan: {
+      name: 'ডি মরগান উপপাদ্য',
+      ruleHtml: '<i class="bar">A + B</i> = <i class="bar">A</i>·<i class="bar">B</i> এবং <i class="bar">A·B</i> = <i class="bar">A</i> + <i class="bar">B</i>'
+    },
+    distributive: {
+      name: 'বিভাজন উপপাদ্য',
+      ruleHtml: 'A·B + A·C = A·(B + C) বা (A + B)·(A + C) = A + B·C'
+    },
+    complement: {
+      name: 'পূরক নিয়ম',
+      ruleHtml: 'A + <i class="bar">A</i> = 1 এবং A·<i class="bar">A</i> = 0'
+    },
+    identity: {
+      name: 'পরিচিতি উপপাদ্য',
+      ruleHtml: 'A·1 = A এবং A + 0 = A'
+    },
+    domination: {
+      name: 'কর্তৃত্ব উপপাদ্য',
+      ruleHtml: 'A + 1 = 1 এবং A·0 = 0'
+    },
+    idempotent: {
+      name: 'অপরিবর্তনীয় উপপাদ্য',
+      ruleHtml: 'A + A = A এবং A·A = A'
+    },
+    absorption: {
+      name: 'সহায়ক উপপাদ্য',
+      ruleHtml: 'A + A·B = A এবং A·(A + B) = A'
+    },
+    'double-neg': {
+      name: 'দ্বৈত পরিপূরক',
+      ruleHtml: '<i class="bar"><i class="bar">A</i></i> = A (দুবার উল্টালে মূল চলক ফেরে)'
+    }
   };
 
   const SIMP_PROBLEMS = [
     {
       id: 'p1',
-      title: 'A·B + A·B̄',
+      titleHtml: 'A·B + A·<i class="bar">B</i>',
       startHtml: 'A·B + A·<i class="bar">B</i>',
       endHtml: 'A',
       evalStart: (a, b) => (a & b) | (a & (1 - b)),
@@ -479,30 +503,30 @@
           afterHtml: 'A·(B + <i class="bar">B</i>)',
           law: 'distributive',
           choices: ['distributive', 'absorption', 'demorgan', 'idempotent'],
-          hint: 'দুটি পদেই A গুণ আকারে আছে—কোন সূত্র দিয়ে A কমন নেওয়া যায়?',
-          why: 'বণ্টন সূত্র (উল্টো দিকে) ব্যবহার করে উভয় পদ থেকে A কমন নিলাম।'
+          hint: 'দুটি পদেই A গুণ আকারে আছে—কোন উপপাদ্য দিয়ে A কমন নেওয়া যায়?',
+          whyHtml: 'বিভাজন উপপাদ্য (উল্টো দিকে) ব্যবহার করে উভয় পদ থেকে A কমন নিলাম।'
         },
         {
           beforeHtml: 'A·(<mark>B + <i class="bar">B</i></mark>)',
           afterHtml: 'A·1',
           law: 'complement',
-          choices: ['complement', 'identity', 'null', 'idempotent'],
+          choices: ['complement', 'identity', 'domination', 'idempotent'],
           hint: 'একটি চলক আর তার পূরক OR করলে কী হয়?',
-          why: 'পূরক সূত্র অনুযায়ী B + B̄ = 1।'
+          whyHtml: 'পূরক নিয়ম অনুযায়ী B + <i class="bar">B</i> = 1।'
         },
         {
           beforeHtml: '<mark>A·1</mark>',
           afterHtml: 'A',
           law: 'identity',
-          choices: ['identity', 'null', 'absorption', 'complement'],
-          hint: 'কোনো চলকের সাথে 1 AND করলে মান বদলায় না—এটি কোন সূত্র?',
-          why: 'অভেদ সূত্র অনুযায়ী A·1 = A। সরলীকরণ শেষ!'
+          choices: ['identity', 'domination', 'absorption', 'complement'],
+          hint: 'কোনো চলকের সাথে 1 AND করলে মান বদলায় না—এটি কোন উপপাদ্য?',
+          whyHtml: 'পরিচিতি উপপাদ্য অনুযায়ী A·1 = A। সরলীকরণ শেষ!'
         }
       ]
     },
     {
       id: 'p2',
-      title: 'A + A·B (শোষণের প্রমাণ)',
+      titleHtml: 'A + A·B',
       startHtml: 'A + A·B',
       endHtml: 'A',
       evalStart: (a, b) => a | (a & b),
@@ -512,9 +536,9 @@
           beforeHtml: '<mark>A</mark> + A·B',
           afterHtml: 'A·1 + A·B',
           law: 'identity',
-          choices: ['identity', 'null', 'idempotent', 'distributive'],
-          hint: 'A-কে A·1 হিসেবে লিখতে কোন সূত্র ব্যবহার করব?',
-          why: 'অভেদ সূত্র (A = A·1) ব্যবহার করে কমন নেওয়ার পথ তৈরি করলাম।'
+          choices: ['identity', 'domination', 'idempotent', 'distributive'],
+          hint: 'A-কে A·1 হিসেবে লিখতে কোন উপপাদ্য ব্যবহার করব?',
+          whyHtml: 'পরিচিতি উপপাদ্য (A = A·1) ব্যবহার করে কমন নেওয়ার পথ তৈরি করলাম।'
         },
         {
           beforeHtml: '<mark>A</mark>·1 + <mark>A</mark>·B',
@@ -522,29 +546,29 @@
           law: 'distributive',
           choices: ['distributive', 'complement', 'demorgan', 'absorption'],
           hint: 'উভয় পদ থেকে A কমন নাও।',
-          why: 'বণ্টন সূত্র দিয়ে A কমন নিলে বন্ধনীর ভেতরে থাকে (1 + B)।'
+          whyHtml: 'বিভাজন উপপাদ্য দিয়ে A কমন নিলে বন্ধনীর ভেতরে থাকে (1 + B)।'
         },
         {
           beforeHtml: 'A·(<mark>1 + B</mark>)',
           afterHtml: 'A·1',
-          law: 'null',
-          choices: ['null', 'complement', 'identity', 'idempotent'],
+          law: 'domination',
+          choices: ['domination', 'complement', 'identity', 'idempotent'],
           hint: '1-এর সাথে যেকোনো চলক OR করলে ফল সবসময় 1 হয়।',
-          why: 'শূন্য/এক সূত্র (Annulment/Null law) অনুযায়ী 1 + B = 1।'
+          whyHtml: 'কর্তৃত্ব উপপাদ্য (Domination) অনুযায়ী 1 + B = 1।'
         },
         {
           beforeHtml: '<mark>A·1</mark>',
           afterHtml: 'A',
           law: 'identity',
-          choices: ['identity', 'null', 'complement', 'idempotent'],
+          choices: ['identity', 'domination', 'complement', 'idempotent'],
           hint: 'A-এর সাথে 1 গুণ করলে কী থাকে?',
-          why: 'অভেদ সূত্র অনুযায়ী A·1 = A। এভাবেই শোষণ সূত্র প্রমাণিত হলো!'
+          whyHtml: 'পরিচিতি উপপাদ্য অনুযায়ী A·1 = A। এভাবেই সহায়ক উপপাদ্য প্রমাণিত হলো!'
         }
       ]
     },
     {
       id: 'p3',
-      title: 'A·(A + B)',
+      titleHtml: 'A·(A + B)',
       startHtml: 'A·(A + B)',
       endHtml: 'A',
       evalStart: (a, b) => a & (a | b),
@@ -556,29 +580,29 @@
           law: 'distributive',
           choices: ['distributive', 'demorgan', 'complement', 'identity'],
           hint: 'বন্ধনীর বাইরের A দিয়ে ভেতরের দুটি পদকে গুণ করো।',
-          why: 'বণ্টন সূত্র অনুযায়ী A·(A + B) = A·A + A·B।'
+          whyHtml: 'বিভাজন উপপাদ্য অনুযায়ী A·(A + B) = A·A + A·B।'
         },
         {
           beforeHtml: '<mark>A·A</mark> + A·B',
           afterHtml: 'A + A·B',
           law: 'idempotent',
-          choices: ['idempotent', 'complement', 'identity', 'null'],
-          hint: 'একই চলক নিজের সাথে AND হলে কী হয়?',
-          why: 'আইডেম্পোটেন্ট সূত্র অনুযায়ী A·A = A।'
+          choices: ['idempotent', 'complement', 'identity', 'domination'],
+          hint: 'একই চলক নিজের সাথে AND হলে মান অপরিবর্তিত থাকে।',
+          whyHtml: 'অপরিবর্তনীয় উপপাদ্য (Idempotent) অনুযায়ী A·A = A।'
         },
         {
           beforeHtml: '<mark>A + A·B</mark>',
           afterHtml: 'A',
           law: 'absorption',
-          choices: ['absorption', 'distributive', 'null', 'complement'],
-          hint: 'A-এর সাথে A·B যোগ করলে বড় পদটি শোষিত হয়ে যায়!',
-          why: 'শোষণ সূত্র অনুযায়ী A + A·B = A। সরলীকরণ শেষ!'
+          choices: ['absorption', 'distributive', 'domination', 'complement'],
+          hint: 'A-এর সাথে A·B যোগ করলে বড় পদটি বাদ পড়ে যায়—কোন উপপাদ্য?',
+          whyHtml: 'সহায়ক উপপাদ্য (Absorption) অনুযায়ী A + A·B = A। সরলীকরণ শেষ!'
         }
       ]
     },
     {
       id: 'p4',
-      title: 'overline(Ā + B̄) + A·B',
+      titleHtml: '<i class="bar"><i class="bar">A</i> + <i class="bar">B</i></i> + A·B',
       startHtml: '<i class="bar"><i class="bar">A</i> + <i class="bar">B</i></i> + A·B',
       endHtml: 'A·B',
       evalStart: (a, b) => (1 - ((1 - a) | (1 - b))) | (a & b),
@@ -590,7 +614,7 @@
           law: 'demorgan',
           choices: ['demorgan', 'double-neg', 'distributive', 'complement'],
           hint: 'ওপরের লম্বা বার ভেঙে + চিহ্নকে · বানাবে কোন উপপাদ্য?',
-          why: 'ডি মরগানের উপপাদ্যে লম্বা বার ভাঙলে + বদলে · হয়।'
+          whyHtml: 'ডি মরগান উপপাদ্যে লম্বা বার ভাঙলে + বদলে · হয়।'
         },
         {
           beforeHtml: '<mark><i class="bar"><i class="bar">A</i></i>·<i class="bar"><i class="bar">B</i></i></mark> + A·B',
@@ -598,7 +622,7 @@
           law: 'double-neg',
           choices: ['double-neg', 'demorgan', 'idempotent', 'identity'],
           hint: 'একটি চলকের মাথায় পরপর দুটি বার থাকলে তারা পরস্পরকে বাতিল করে।',
-          why: 'দ্বি-পূরক সূত্র অনুযায়ী A̿ = A এবং B̿ = B।'
+          whyHtml: 'দ্বৈত পরিপূরক অনুযায়ী <i class="bar"><i class="bar">A</i></i> = A এবং <i class="bar"><i class="bar">B</i></i> = B।'
         },
         {
           beforeHtml: '<mark>A·B + A·B</mark>',
@@ -606,13 +630,13 @@
           law: 'idempotent',
           choices: ['idempotent', 'absorption', 'complement', 'identity'],
           hint: 'একই রাশি নিজের সাথে OR করলে রাশিটি নিজেই থাকে।',
-          why: 'আইডেম্পোটেন্ট সূত্র (X + X = X) অনুযায়ী A·B + A·B = A·B।'
+          whyHtml: 'অপরিবর্তনীয় উপপাদ্য (X + X = X) অনুযায়ী A·B + A·B = A·B।'
         }
       ]
     },
     {
       id: 'p5',
-      title: 'overline(overline(A+B) + overline(A+C))',
+      titleHtml: '<i class="bar"><i class="bar">A+B</i> + <i class="bar">A+C</i></i>',
       startHtml: '<i class="bar"><i class="bar">A + B</i> + <i class="bar">A + C</i></i>',
       endHtml: 'A + B·C',
       evalStart: (a, b, c) => 1 - ((1 - (a | b)) | (1 - (a | c))),
@@ -624,7 +648,7 @@
           law: 'demorgan',
           choices: ['demorgan', 'double-neg', 'distributive', 'absorption'],
           hint: 'সবার ওপরের লম্বা পূরক চিহ্নটি আগে ভাঙো।',
-          why: 'ডি মরগানের উপপাদ্য অনুযায়ী ওপরের বার ভাঙলে মাঝের + বদলে · হয়।'
+          whyHtml: 'ডি মরগান উপপাদ্য অনুযায়ী ওপরের বার ভাঙলে মাঝের + বদলে · হয়।'
         },
         {
           beforeHtml: '<mark><i class="bar"><i class="bar">A + B</i></i> · <i class="bar"><i class="bar">A + C</i></i></mark>',
@@ -632,21 +656,21 @@
           law: 'double-neg',
           choices: ['double-neg', 'idempotent', 'identity', 'complement'],
           hint: 'প্রতিটি অংশের ওপর জোড়া বার আছে—কীভাবে কাটবে?',
-          why: 'দ্বি-পূরক সূত্র অনুযায়ী জোড়া বার উঠে গিয়ে (A + B)·(A + C) থাকে।'
+          whyHtml: 'দ্বৈত পরিপূরক অনুযায়ী জোড়া বার উঠে গিয়ে (A + B)·(A + C) থাকে।'
         },
         {
           beforeHtml: '<mark>(A + B)·(A + C)</mark>',
           afterHtml: 'A + B·C',
           law: 'distributive',
-          choices: ['distributive', 'absorption', 'demorgan', 'null'],
-          hint: '২য় বণ্টন সূত্র মনে করে দেখো: (A + B)·(A + C) কিসের সমান?',
-          why: '২য় বণ্টন সূত্র অনুযায়ী (A + B)·(A + C) = A + B·C!'
+          choices: ['distributive', 'absorption', 'demorgan', 'domination'],
+          hint: '২য় বিভাজন উপপাদ্য মনে করে দেখো: (A + B)·(A + C) কিসের সমান?',
+          whyHtml: '২য় বিভাজন উপপাদ্য অনুযায়ী (A + B)·(A + C) = A + B·C!'
         }
       ]
     },
     {
       id: 'p6',
-      title: 'overline(A + B) · A',
+      titleHtml: '<i class="bar">A + B</i> · A',
       startHtml: '<i class="bar">A + B</i> · A',
       endHtml: '0',
       evalStart: (a, b) => (1 - (a | b)) & a,
@@ -656,9 +680,9 @@
           beforeHtml: '<mark><i class="bar">A + B</i></mark> · A',
           afterHtml: '(<i class="bar">A</i>·<i class="bar">B</i>)·A',
           law: 'demorgan',
-          choices: ['demorgan', 'distributive', 'complement', 'null'],
+          choices: ['demorgan', 'distributive', 'complement', 'domination'],
           hint: 'প্রথমে (A + B)-এর ওপরের বার ভাঙো।',
-          why: 'ডি মরগানের উপপাদ্য অনুযায়ী overline(A + B) = Ā·B̄।'
+          whyHtml: 'ডি মরগান উপপাদ্য অনুযায়ী <i class="bar">A + B</i> = <i class="bar">A</i>·<i class="bar">B</i>।'
         },
         {
           beforeHtml: '(<mark>A·<i class="bar">A</i></mark>)·<i class="bar">B</i>',
@@ -666,15 +690,15 @@
           law: 'complement',
           choices: ['complement', 'idempotent', 'identity', 'absorption'],
           hint: 'A এবং Ā একসাথে AND করলে কী পাওয়া যায়?',
-          why: 'বিনিময় ও সংযোজন গুণে সাজিয়ে পূরক সূত্র লাগালে A·Ā = 0।'
+          whyHtml: 'বিনিময় ও অনুষঙ্গ উপপাদ্যে সাজিয়ে পূরক নিয়ম লাগালে A·<i class="bar">A</i> = 0।'
         },
         {
           beforeHtml: '<mark>0·<i class="bar">B</i></mark>',
           afterHtml: '0',
-          law: 'null',
-          choices: ['null', 'identity', 'complement', 'idempotent'],
-          hint: '0-এর সাথে যেকোনো কিছু AND করলে ফল কী হয়?',
-          why: 'শূন্য/এক সূত্র অনুযায়ী 0·B̄ = 0। পুরো রাশিটি সবসময় 0!'
+          law: 'domination',
+          choices: ['domination', 'identity', 'complement', 'idempotent'],
+          hint: '0-এর সাথে যেকোনো কিছু AND করলে ফল সবসময় 0 হয়।',
+          whyHtml: 'কর্তৃত্ব উপপাদ্য (Domination) অনুযায়ী 0·<i class="bar">B</i> = 0। পুরো রাশিটি সবসময় 0!'
         }
       ]
     }
@@ -691,13 +715,13 @@
       expected: step.law,
       expectedName: SIMP_LAWS[step.law].name,
       pickedName: SIMP_LAWS[lawId].name,
-      message: ok ? step.why : 'এখানে ' + SIMP_LAWS[lawId].name + ' খাটছে না। ইঙ্গিত: ' + step.hint,
+      messageHtml: ok ? step.whyHtml : 'এখানে ' + SIMP_LAWS[lawId].name + ' খাটছে না। ইঙ্গিত: ' + step.hint,
       done: ok && stepIndex === prob.steps.length - 1,
       nextIndex: ok ? stepIndex + 1 : stepIndex
     };
   }
 
-  /* ---------- 6. Lab 4: Half, Full & 4-bit Parallel Adder ---------- */
+  /* ---------- 6. Lab 5: Half, Full & 4-bit Parallel Adder ---------- */
   const HALF_ADDER = (Logic && Logic.HALF_ADDER) || {
     inputs: ['A', 'B'],
     gates: [g('s', 'XOR', 'A', 'B'), g('c', 'AND', 'A', 'B')],
@@ -757,7 +781,46 @@
     };
   }
 
-  /* ---------- 7. Lab 5: 3-to-8 Decoder & 8-to-3 Encoder ---------- */
+  /* ---------- 7. Lab 6: 4-to-2 & 8-to-3 Encoders; 2-to-4 & 3-to-8 Decoders ---------- */
+  function decoder2to4(a, b) {
+    if (!isBit(a) || !isBit(b)) return null;
+    const index = (a << 1) | b;
+    const outputs = Array.from({ length: 4 }, (_, i) => (i === index ? 1 : 0));
+    const lit = (ch, v) => (v ? ch : '<i class="bar">' + ch + '</i>');
+    const mintermHtml = 'D<sub>' + index + '</sub> = ' + lit('A', a) + '·' + lit('B', b);
+    return { a, b, index, outputs, mintermHtml };
+  }
+
+  function decoder2to4Table() {
+    return [0, 1, 2, 3].map(n => decoder2to4(n >> 1, n & 1));
+  }
+
+  function encoder4to2(lines) {
+    if (!Array.isArray(lines) || lines.length !== 4 || !lines.every(isBit)) return null;
+    const x = lines[2] | lines[3];
+    const y = lines[1] | lines[3];
+    const activeIndices = [];
+    for (let i = 0; i < 4; i++) if (lines[i] === 1) activeIndices.push(i);
+    const activeCount = activeIndices.length;
+    const encoded = (x << 1) | y;
+    const status = activeCount === 0 ? 'none' : activeCount === 1 ? 'valid' : 'collision';
+    return {
+      lines: lines.slice(),
+      x, y,
+      bits: [x, y],
+      binary: '' + x + y,
+      encoded,
+      activeIndices,
+      activeCount,
+      status,
+      valid: status === 'valid'
+    };
+  }
+
+  function encoder4to2Table() {
+    return [0, 1, 2, 3].map(i => encoder4to2([0, 1, 2, 3].map(j => (j === i ? 1 : 0))));
+  }
+
   function decoder3to8(a, b, c) {
     if (!isBit(a) || !isBit(b) || !isBit(c)) return null;
     const index = (a << 2) | (b << 1) | c;
@@ -810,7 +873,7 @@
     });
   }
 
-  /* ---------- 8. Lab 6: Flip-Flops (SR, JK, D, T) ---------- */
+  /* ---------- 8. Lab 7: Flip-Flops (SR NOR-latch + extra JK, D, T) ---------- */
   function flipFlopStep(type, inputs, q) {
     if (!inputs || typeof inputs !== 'object') return null;
     const qValid = isBit(q);
@@ -819,18 +882,19 @@
       if (!isBit(S) || !isBit(R)) return null;
       if (!qValid && q !== null) return null;
       if (S === 1 && R === 1) {
-        return { type, inputs: { S, R }, qPrev: q, qNext: null, qBarNext: null, valid: false, forbidden: true, action: 'forbidden', label: 'নিষিদ্ধ অবস্থা (অনিশ্চিত)' };
+        // In a 2-NOR SR latch, R=1 forces Q=0 AND S=1 forces Q̄=0, breaking complementarity
+        return { type, inputs: { S, R }, qPrev: q, qNext: null, qBarNext: null, norOutputs: [0, 0], valid: false, forbidden: true, action: 'forbidden', label: 'নিষিদ্ধ অবস্থা (উভয় NOR আউটপুট 0)' };
       }
       if (S === 1 && R === 0) {
-        return { type, inputs: { S, R }, qPrev: q, qNext: 1, qBarNext: 0, valid: true, forbidden: false, action: 'set', label: 'সেট (Set: Q = 1)' };
+        return { type, inputs: { S, R }, qPrev: q, qNext: 1, qBarNext: 0, norOutputs: [1, 0], valid: true, forbidden: false, action: 'set', label: 'সেট (Set: Q = 1, Q̄ = 0)' };
       }
       if (S === 0 && R === 1) {
-        return { type, inputs: { S, R }, qPrev: q, qNext: 0, qBarNext: 1, valid: true, forbidden: false, action: 'reset', label: 'রিসেট (Reset: Q = 0)' };
+        return { type, inputs: { S, R }, qPrev: q, qNext: 0, qBarNext: 1, norOutputs: [0, 1], valid: true, forbidden: false, action: 'reset', label: 'রিসেট (Reset: Q = 0, Q̄ = 1)' };
       }
       if (!qValid) {
-        return { type, inputs: { S, R }, qPrev: null, qNext: null, qBarNext: null, valid: false, forbidden: false, action: 'indeterminate', label: 'অনিশ্চিত (আগে সেট বা রিসেট করো)' };
+        return { type, inputs: { S, R }, qPrev: null, qNext: null, qBarNext: null, norOutputs: [null, null], valid: false, forbidden: false, action: 'indeterminate', label: 'অনিশ্চিত (আগে সেট বা রিসেট করো)' };
       }
-      return { type, inputs: { S, R }, qPrev: q, qNext: q, qBarNext: 1 - q, valid: true, forbidden: false, action: 'hold', label: 'অপরিবর্তিত (Hold)' };
+      return { type, inputs: { S, R }, qPrev: q, qNext: q, qBarNext: 1 - q, norOutputs: [q, 1 - q], valid: true, forbidden: false, action: 'hold', label: 'অপরিবর্তিত (Hold)' };
     }
     if (!qValid) return null;
     if (type === 'JK') {
@@ -888,7 +952,7 @@
     return null;
   }
 
-  /* ---------- 9. Lab 7: Registers & Counters ---------- */
+  /* ---------- 9. Lab 8: Registers & Counters ---------- */
   function counterModulus(bits) {
     return isInt(bits) && bits >= 1 && bits <= 16 ? 2 ** bits : null;
   }
@@ -950,6 +1014,7 @@
     EXPR_PRESETS, evalExprPreset,
     SIMP_LAWS, SIMP_PROBLEMS, checkSimpStep,
     HALF_ADDER, FULL_ADDER, halfAdder, fullAdder, parallelAdder,
+    decoder2to4, decoder2to4Table, encoder4to2, encoder4to2Table,
     decoder3to8, decoderTable, encoder8to3, encoderTable,
     flipFlopStep, flipFlopTable,
     counterModulus, minFlipFlopsForMod, counterFreq, counterStep, counterSequence
