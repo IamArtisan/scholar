@@ -242,6 +242,7 @@ Once a module is approved, change its catalog status from `auto-published` to `v
     - Book p. 118 4-to-2 encoder prose swaps `Q0` and `Q1` relative to its own truth table (table has `Q0 = A2 + A3`, `Q1 = A1 + A3`, prose says the reverse); our page teaches the exact consistent equations `X = D2 + D3`, `Y = D1 + D3`.
     - Book p. 121 Fig. 3.18 omits the carry wires connecting each stage's `Cout` to the next stage's `Cin`; our 4-bit adder lab draws the full carry-propagation chain.
   - **Extra topics clearly labelled `বাড়তি জানা`:** JK, D and T flip-flops; SISO/SIPO/PISO/PIPO shift registers; priority encoder + Valid bit; Redundancy (\(A+\overline{A}B=A+B\)) and Consensus shortcuts; synchronous vs asynchronous and Mod-10 decade counter details.
+  - **Changed in review (2026-12-25):** complements in the simplification lab are drawn as real overlines instead of `¬( )`; the SR latch picture shows the inputs of the last clock pulse, with a CLK box on each input, so every NOR gate in it is consistent; the digital-device table uses its own examples; long explanations wrap on phones.
   - **Edge cases verified:** SR `S=R=1` forbidden state (both NOR outputs `0`) and distinct indeterminate warning on subsequent `S=R=0`; JK `J=K=1` toggle; encoder with 0 inputs (`000` ambiguity) and 2+ inputs (OR collision); 4-bit adder `0+0` and `15+1`/`15+15` overflow (`C4 = 1`); 3-bit counter rollover (`111→000` up, `000→111` down).
 
 ### সংখ্যা পদ্ধতি (Number Systems), HSC ICT, Chapter 3
