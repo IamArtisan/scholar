@@ -34,7 +34,7 @@
 .verdict{font-weight:600;border-radius:14px;padding:8px 12px;margin:0;font-size:14.5px;line-height:1.5}
 .verdict.ok{background:var(--good-bg);color:var(--good)}
 .verdict.no{background:var(--bad-bg);color:var(--bad)}
-.verdict.warn{background:var(--butter);color:var(--hl-ink)}
+.verdict.warn{background:var(--butter);color:var(--ink)}
 .sql-box{margin:0;padding:11px 14px;border-radius:14px;background:var(--paper);border:2px solid var(--grid-strong);font-family:var(--mono);font-size:13.5px;line-height:1.55;overflow-x:auto;white-space:pre;color:var(--ink)}
 pre.code{margin:10px 0;padding:12px 16px;border-radius:16px;background:var(--sheet);border:1px solid var(--rule);font-family:var(--mono);font-size:14px;line-height:1.6;overflow-x:auto;color:var(--ink)}
 .extra-tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--lilac);color:var(--c);margin-left:6px;vertical-align:2px}
@@ -196,7 +196,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14px}
 <div class="def"><b>ফরেন কি কীভাবে ডেটা ইন্টিগ্রিটি (Data Integrity) রক্ষা করে?</b> ধরো প্যারেন্ট টেবিল <span class="mono">Department</span>-এ শুধু তিনটি বিভাগ (<span class="mono">101, 102, 103</span>) আছে। এখন চাইল্ড টেবিল <span class="mono">Teacher</span>-এ কেউ যদি ভুল করে <span class="mono">DeptID = 105</span> প্রবেশ করাতে চায়, ফরেন কি-র নিয়মে ডেটাবেজ সেই ভুল এন্ট্রি সরাসরি <b>প্রত্যাখ্যান (reject)</b> করবে! একইভাবে, চাইল্ড টেবিলের কোনো সারি প্যারেন্টের একটি সারিকে নির্দেশ করে থাকলে প্যারেন্ট সারিটি সরাসরি মুছতেও দেবে না।</div>
 
 <div class="lab" id="kf">
-  <div class="lab-head"><b>কি খোঁজার ল্যাব (Key Finder)</b><span class="tag"><span style="color:var(--bad)">●</span> ডুপ্লিকেট · <span style="color:var(--hl-ink)">●</span> NULL</span></div>
+  <div class="lab-head"><b>কি খোঁজার ল্যাব (Key Finder)</b><span class="tag"><span style="color:var(--bad)">●</span> ডুপ্লিকেট · <span style="color:var(--hl)">●</span> NULL</span></div>
   <div class="lab-body">
     <div class="stage"><svg id="kfSvg" viewBox="0 0 420 276" role="img" aria-label="আটটি শিক্ষার্থী রেকর্ডের টেবিল, যেখানে কলামে ট্যাপ করে প্রাইমারি বা কম্পোজিট কি যাচাই করা যায়"></svg></div>
     <div class="controls">
@@ -387,7 +387,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
 <p>নিচের ল্যাবে ১২ জন কাল্পনিক শিক্ষার্থীর <span class="mono">Students</span> টেবিল আছে। মেনু থেকে কলাম, <span class="mono">DISTINCT</span>, শর্ত ও ক্রম বেছে নাও—SQL নিজেই তৈরি হবে আর মিলে যাওয়া সারিগুলো জ্বলে উঠবে! বিশেষ করে তিনটি বিশেষ ক্ষেত্র পরীক্ষা করতে ভুলো না: <b>ফলাফল শূন্য</b>, <b>সমান GPA সর্টিং</b> এবং <b>NULL বনাম 0</b>।</p>
 
 <div class="lab" id="qb">
-  <div class="lab-head"><b>SQL কুয়েরি বিল্ডার ল্যাব</b><span class="tag"><span style="color:var(--good)">●</span> মিলে যাওয়া সারি · <span style="color:var(--hl-ink)">●</span> NULL ঘর</span></div>
+  <div class="lab-head"><b>SQL কুয়েরি বিল্ডার ল্যাব</b><span class="tag"><span style="color:var(--good)">●</span> মিলে যাওয়া সারি · <span style="color:var(--hl)">●</span> NULL ঘর</span></div>
   <div class="lab-body">
     <div class="stage"><svg id="qbSvg" viewBox="0 0 420 326" role="img" aria-label="১২ জন শিক্ষার্থীর ডেটাবেজ টেবিল, যেখানে SQL কুয়েরির সাথে মিলে যাওয়া সারিগুলো রঙিন হয়ে জ্বলে ওঠে"></svg></div>
     <div class="controls">
@@ -942,7 +942,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
       text(hcSvg, 210, 267, '← পুরো সারিটি ১টি রেকর্ড (Record / Tuple) →', '--a', { 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(--a)' });
     } else if (ease > 0.7 && hcSelCol >= 0) {
       el('rect', { x: 24, y: 252, width: 372, height: 22, rx: 8, style: 'fill:var(--butter)' }, hcSvg);
-      text(hcSvg, 210, 267, '↑ পুরো কলামটি ১টি ফিল্ড (Field / Attribute) ↓', '--hl-ink', { 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(--hl-ink)' });
+      text(hcSvg, 210, 267, '↑ পুরো কলামটি ১টি ফিল্ড (Field / Attribute) ↓', '--ink', { 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(--ink)' });
     }
 
     // Readout & Work
@@ -1086,7 +1086,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
       : res.keyType === 'null' ? '✕ অযোগ্য: NULL মান আছে'
       : '✕ অযোগ্য: ডুপ্লিকেট সারি আছে!';
     const stBg = res.isMinimal ? '--good-bg' : res.valid ? '--butter' : res.keyType === 'none' ? '--sheet' : '--bad-bg';
-    const stCol = res.isMinimal ? '--good' : res.valid ? '--hl-ink' : res.keyType === 'none' ? '--muted' : '--bad';
+    const stCol = res.isMinimal ? '--good' : res.valid ? '--ink' : res.keyType === 'none' ? '--muted' : '--bad';
     el('rect', { x: 12, y: 256, width: 396, height: 18, rx: 7, style: 'fill:var(' + stBg + ')' }, kfSvg);
     text(kfSvg, 210, 269, statusTxt, stCol, { 'text-anchor': 'middle', style: 'font:700 11.5px var(--body);fill:var(' + stCol + ')' });
 
@@ -1545,7 +1545,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
         }
         el('text', {
           x: xs[ci] + (widths[ci] - 2) / 2, y: y + 14, 'text-anchor': 'middle',
-          style: 'font:' + (ci === 0 || isNull ? '700' : '500') + ' 10.5px var(--mono);fill:var(' + (isNull ? '--hl-ink' : isMatch && isColOn ? '--ink' : '--muted') + ');opacity:' + (isColOn ? '1' : '0.45'),
+          style: 'font:' + (ci === 0 || isNull ? '700' : '500') + ' 10.5px var(--mono);fill:var(' + (isNull ? '--ink' : isMatch && isColOn ? '--ink' : '--muted') + ');opacity:' + (isColOn ? '1' : '0.45'),
           text: v
         }, qbSvg);
       });
@@ -1556,7 +1556,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
       ? 'ফলাফল শূন্য (0 rows) — কোনো সারি শর্ত পূরণ করেনি!'
       : 'মোট ' + bn(r.totalRows) + ' সারির মধ্যে ' + bn(r.matchedCount) + 'টি সারি মিলেছে · ক্রম: ' + r.orderBy + ' ' + r.orderDir;
     el('rect', { x: 10, y: 304, width: 400, height: 18, rx: 6, style: 'fill:var(' + (r.matchedCount === 0 ? '--butter' : '--sheet') + ')' }, qbSvg);
-    text(qbSvg, 210, 316, footTxt, r.matchedCount === 0 ? '--hl-ink' : '--muted', { 'text-anchor': 'middle', style: 'font:700 11px var(--body);fill:var(' + (r.matchedCount === 0 ? '--hl-ink' : '--muted') + ')' });
+    text(qbSvg, 210, 316, footTxt, r.matchedCount === 0 ? '--ink' : '--muted', { 'text-anchor': 'middle', style: 'font:700 11px var(--body);fill:var(' + (r.matchedCount === 0 ? '--ink' : '--muted') + ')' });
 
     if (r.matchedCount === 0) {
       qbMsg.hidden = false; qbMsg.className = 'verdict warn';
@@ -1819,7 +1819,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
         : r.status === 'rolled-back'
           ? 'মাঝপথে ক্র্যাশ + রোলব্যাক ON: টাকা নিরাপদে ফেরত'
           : 'মাঝপথে ক্র্যাশ + রোলব্যাক OFF: টাকা নিখোঁজ!';
-    const headCol = r.status === 'corrupted' ? '--bad' : r.status === 'rejected-consistency' ? '--hl-ink' : '--a';
+    const headCol = r.status === 'corrupted' ? '--bad' : r.status === 'rejected-consistency' ? '--ink' : '--a';
     text(acSvg, 210, 20, headTxt, headCol, { 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(' + headCol + ')' });
 
     // Account A box (left)
@@ -1844,7 +1844,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
     if (r.status === 'rejected-consistency') {
       el('line', { x1: 154, y1: 88, x2: 266, y2: 88, style: 'stroke:var(--muted)', 'stroke-width': 2, 'stroke-dasharray': '5 4' }, acSvg);
       el('rect', { x: 168, y: 72, width: 84, height: 32, rx: 9, style: 'fill:var(--butter);stroke:var(--b)', 'stroke-width': 1.5 }, acSvg);
-      text(acSvg, 210, 92, '✕ বাতিল', '--hl-ink', { 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(--hl-ink)' });
+      text(acSvg, 210, 92, '✕ বাতিল', '--ink', { 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(--ink)' });
     } else if (r.status === 'committed') {
       el('line', { x1: 154, y1: 88, x2: 264, y2: 88, style: 'stroke:var(--good)', 'stroke-width': 3, 'marker-end': 'url(#hR)' }, acSvg);
       el('rect', { x: 168, y: 56, width: 84, height: 22, rx: 7, style: 'fill:var(--good-bg)' }, acSvg);
