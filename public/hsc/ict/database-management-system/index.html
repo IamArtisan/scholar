@@ -20,6 +20,8 @@
 <style>
 .stage svg{touch-action:auto}
 .work ol{grid-template-columns:minmax(0,1fr)}
+.work .calc{white-space:normal;overflow-wrap:anywhere}
+.mono,.sql-box,.txt-in,.sel-in,pre.code,.stage svg text,.work .calc{font-variant-ligatures:none}
 .inp-row{display:grid;gap:4px}
 .inp-row label{font-weight:600;font-size:14.5px}
 .txt-in,.sel-in{width:100%;min-width:0;font-family:var(--mono);font-size:15.5px;padding:8px 12px;border:2px solid var(--grid-strong);border-radius:12px;background:var(--paper);color:var(--ink);min-height:42px}
@@ -115,13 +117,13 @@ table.t.mono-t td{font-family:var(--mono);font-size:14px}
 <p class="eq"><b>বিট (Bit) → বাইট/অক্ষর (Byte) → ফিল্ড (Field) → রেকর্ড (Record) → টেবিল (Table) → ডেটাবেজ (Database)</b></p>
 <ul>
   <li><b>এনটিটি (Entity):</b> বাস্তব জগতের যে বস্তু, ব্যক্তি বা বিষয় নিয়ে তথ্য রাখা হয়। যেমন কলেজের <b>শিক্ষার্থী (Student)</b>, <b>বই (Book)</b> বা <b>শিক্ষক (Teacher)</b>। ডেটাবেজে সাধারণত প্রতিটি এনটিটির জন্য একটি <b>টেবিল (table)</b> তৈরি হয়।</li>
-  <li><b>অ্যাট্রিবিউট বা ফিল্ড (Attribute / Field):</b> এনটিটির প্রতিটি বৈশিষ্ট্য। টেবিলের প্রতিটি <b>কলাম (column)</b> হলো একটি <b>ফিল্ড</b>—যেমন <span class="mono">Roll</span>, <span class="mono">Name</span>, <span class="mono">Group</span>, <span class="mono">GPA</span>।</li>
+  <li><b>অ্যাট্রিবিউট বা ফিল্ড (Attribute / Field):</b> এনটিটির প্রতিটি বৈশিষ্ট্য। টেবিলের প্রতিটি <b>কলাম (column)</b> হলো একটি <b>ফিল্ড</b>—যেমন <span class="mono">Roll</span>, <span class="mono">Name</span>, <span class="mono">GroupName</span>, <span class="mono">GPA</span>।</li>
   <li><b>রেকর্ড বা টাপল (Record / Tuple):</b> পরস্পর সম্পর্কযুক্ত কয়েকটি ফিল্ড মিলে একজন ব্যক্তি বা বস্তুর সম্পূর্ণ তথ্য তৈরি হয়। টেবিলের প্রতিটি <b>সারি (row)</b> হলো একটি <b>রেকর্ড</b>—ওপরের একটি পুরো আইডি কার্ডই একটি রেকর্ড!</li>
   <li><b>ভ্যালু (Value):</b> নির্দিষ্ট একটি সারি ও কলামের ছেদবিন্দুতে থাকা নির্দিষ্ট ডেটা, যেমন রফিকের <span class="mono">GPA</span> ঘরে থাকা <span class="mono">5.00</span>।</li>
 </ul>
 <div class="note"><b>পরীক্ষার শর্টকাট:</b> মনে রাখো—<b>কলাম = ফিল্ড = অ্যাট্রিবিউট</b>, আর <b>সারি = রেকর্ড = টাপল</b>। এনটিটি সেট হলো পুরো টেবিলটি (যেমন <span class="mono">Students</span>)।</div>
 
-<details class="ex"><summary><span class="q"><b>উদাহরণ ১:</b> একটি কলেজের <span class="mono">Student</span> টেবিলে চারটি ফিল্ড আছে: <span class="mono">Roll</span> (৪ বাইট), <span class="mono">Name</span> (৩০ বাইট), <span class="mono">Group</span> (১০ বাইট) এবং <span class="mono">GPA</span> (৪ বাইট)। টেবিলে মোট ৫০০ জন শিক্ষার্থীর রেকর্ড থাকলে প্রতিটি রেকর্ডের আকার কত বাইট এবং পুরো টেবিলের ডেটার আনুমানিক আকার কত?</span></summary><div class="sol">
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১:</b> একটি কলেজের <span class="mono">Student</span> টেবিলে চারটি ফিল্ড আছে: <span class="mono">Roll</span> (৪ বাইট), <span class="mono">Name</span> (৩০ বাইট), <span class="mono">GroupName</span> (১০ বাইট) এবং <span class="mono">GPA</span> (৪ বাইট)। টেবিলে মোট ৫০০ জন শিক্ষার্থীর রেকর্ড থাকলে প্রতিটি রেকর্ডের আকার কত বাইট এবং পুরো টেবিলের ডেটার আনুমানিক আকার কত?</span></summary><div class="sol">
 <div class="row"><b>প্রদত্ত</b><div>চারটি ফিল্ডের আকার: 4, 30, 10 ও 4 বাইট; মোট রেকর্ড সংখ্যা = 500।</div></div>
 <div class="row idea"><b>ধারণা</b><div>একটি রেকর্ডের আকার = তার সব ফিল্ডের আকারের যোগফল।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
@@ -158,7 +160,7 @@ table.t.mono-t td{font-family:var(--mono);font-size:14px}
 <tr><th>ডেটা টাইপ (SQL / Access)</th><th>কী ধরনের ডেটা রাখে</th><th>উদাহরণ</th></tr>
 <tr><td><span class="mono">INT / Number</span></td><td>পূর্ণসংখ্যা (গণনা ও গাণিতিক হিসাবের জন্য)</td><td><span class="mono">101</span>, <span class="mono">92</span>, <span class="mono">1500</span></td></tr>
 <tr><td><span class="mono">DECIMAL / FLOAT</span></td><td>দশমিক ভগ্নাংশ সংখ্যা</td><td><span class="mono">4.85</span>, <span class="mono">350.50</span></td></tr>
-<tr><td><span class="mono">VARCHAR / TEXT</span></td><td>অক্ষর, শব্দ, নম্বর-কোড (যাতে যোগ-বিয়োগ হয় না)</td><td><span class="mono">'Rafiq'</span>, <span class="mono">'01711-000101'</span></td></tr>
+<tr><td><span class="mono">VARCHAR / TEXT</span></td><td>অক্ষর, শব্দ, নম্বর-কোড (যাতে যোগ-বিয়োগ হয় না)</td><td><span class="mono">'Rafiq'</span>, <span class="mono">'01000-000101'</span></td></tr>
 <tr><td><span class="mono">TEXT / Memo</span></td><td>অনেক বড় অনুচ্ছেদ বা বিবরণ</td><td>ঠিকানা বা রোগীর ইতিহাস</td></tr>
 <tr><td><span class="mono">DATE / TIME</span></td><td>তারিখ ও সময় (বয়স বা দিনের পার্থক্য বের করা যায়)</td><td><span class="mono">'2026-08-15'</span></td></tr>
 <tr><td><span class="mono">BOOLEAN / Yes-No</span></td><td>শুধু দুটি যুক্তিমান: সত্য বা মিথ্যা</td><td><span class="mono">TRUE</span> / <span class="mono">FALSE</span></td></tr>
@@ -359,15 +361,15 @@ DROP TABLE Book;</pre>
 FROM টেবিলের_নাম               -- কোন টেবিল থেকে আনবে
 WHERE শর্ত                     -- কোন সারিগুলো বাছবে
 ORDER BY কলাম ASC|DESC;       -- কীভাবে সাজাবে (ছোট→বড় ASC, বড়→ছোট DESC)</pre>
-<p>শর্ত লেখার সময় টেক্সট মান অবশ্যই সিঙ্গেল কোট (<span class="mono">'Science'</span>)-এর ভেতরে লিখতে হয়, আর সংখ্যা সরাসরি (<span class="mono">4.50</span>) লেখা হয়। <span class="mono">WHERE</span>-এ ব্যবহৃত সব গুরুত্বপূর্ণ অপারেটর ও ক্লজ নিচে এক নজরে দেখে নাও:</p>
+<p>শর্ত লেখার সময় টেক্সট মান অবশ্যই সিঙ্গেল কোট (<span class="mono">'Science'</span>)-এর ভেতরে লিখতে হয়, আর সংখ্যা সরাসরি (<span class="mono">4.50</span>) লেখা হয়। আর <span class="mono">GROUP</span> নিজেই SQL-এর একটি সংরক্ষিত শব্দ (reserved word), তাই কলামের নাম এখানে <span class="mono">Group</span> না রেখে <span class="mono">GroupName</span> রাখা হয়েছে। <span class="mono">WHERE</span>-এ ব্যবহৃত সব গুরুত্বপূর্ণ অপারেটর ও ক্লজ নিচে এক নজরে দেখে নাও:</p>
 <div class="tw"><table class="t" id="opsTable">
 <tr><th>অপারেটর / ক্লজ</th><th>কাজ</th><th>উদাহরণ</th></tr>
-<tr><td><span class="mono">=, &lt;&gt;, &gt;, &lt;, &gt;=, &lt;=</span></td><td>সমান, সমান নয়, বড়, ছোট, বড় বা সমান, ছোট বা সমান</td><td><span class="mono">WHERE Group &lt;&gt; 'Commerce'</span></td></tr>
-<tr><td><span class="mono">AND</span>, <span class="mono">OR</span></td><td>একাধিক শর্ত জোড়া দেওয়া (<span class="mono">AND</span>: দুটোই সত্য; <span class="mono">OR</span>: যেকোনো একটি সত্য)</td><td><span class="mono">WHERE Group = 'Science' AND GPA &gt;= 4.75</span></td></tr>
+<tr><td><span class="mono">=, &lt;&gt;, &gt;, &lt;, &gt;=, &lt;=</span></td><td>সমান, সমান নয়, বড়, ছোট, বড় বা সমান, ছোট বা সমান</td><td><span class="mono">WHERE GroupName &lt;&gt; 'Commerce'</span></td></tr>
+<tr><td><span class="mono">AND</span>, <span class="mono">OR</span></td><td>একাধিক শর্ত জোড়া দেওয়া (<span class="mono">AND</span>: দুটোই সত্য; <span class="mono">OR</span>: যেকোনো একটি সত্য)</td><td><span class="mono">WHERE GroupName = 'Science' AND GPA &gt;= 4.75</span></td></tr>
 <tr><td><span class="mono">BETWEEN a AND b</span></td><td>দুটি সীমার মধ্যে থাকা মান (<span class="mono">a</span> এবং <span class="mono">b</span> উভয়ই অন্তর্ভুক্ত)</td><td><span class="mono">WHERE GPA BETWEEN 4.50 AND 5.00</span></td></tr>
-<tr><td><span class="mono">IN (v1, v2, …)</span></td><td>তালিকার যেকোনো একটি মানের সমান হলেই সত্য (একাধিক <span class="mono">OR</span>-এর সংক্ষিপ্ত রূপ)</td><td><span class="mono">WHERE Group IN ('Science', 'Humanities')</span></td></tr>
+<tr><td><span class="mono">IN (v1, v2, …)</span></td><td>তালিকার যেকোনো একটি মানের সমান হলেই সত্য (একাধিক <span class="mono">OR</span>-এর সংক্ষিপ্ত রূপ)</td><td><span class="mono">WHERE GroupName IN ('Science', 'Humanities')</span></td></tr>
 <tr><td><span class="mono">IS NULL</span> / <span class="mono">IS NOT NULL</span></td><td>নাল ভ্যালু আছে কি না তা যাচাই করা</td><td><span class="mono">WHERE Scholarship IS NULL</span></td></tr>
-<tr><td><span class="mono">SELECT DISTINCT</span></td><td>একই মানের পুনরাবৃত্তি বাদ দিয়ে শুধু অনন্য (unique) মানগুলো দেখানো</td><td><span class="mono">SELECT DISTINCT Group FROM Students;</span></td></tr>
+<tr><td><span class="mono">SELECT DISTINCT</span></td><td>একই মানের পুনরাবৃত্তি বাদ দিয়ে শুধু অনন্য (unique) মানগুলো দেখানো</td><td><span class="mono">SELECT DISTINCT GroupName FROM Students;</span></td></tr>
 </table></div>
 
 <h3>দুটি টেবিল জয়েন করা (JOIN)</h3>
@@ -397,7 +399,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
           <label for="qbWhereCol">WHERE কলাম</label>
           <select id="qbWhereCol" class="sel-in">
             <option value="ALL">শর্ত নেই (সব সারি)</option>
-            <option value="Group">Group (বিভাগ)</option>
+            <option value="GroupName">GroupName (বিভাগ)</option>
             <option value="GPA" selected>GPA</option>
             <option value="ICT">ICT নম্বর</option>
             <option value="Scholarship">Scholarship (বৃত্তি)</option>
@@ -419,7 +421,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
           <select id="qbOrderCol" class="sel-in">
             <option value="Roll">Roll</option>
             <option value="Name">Name</option>
-            <option value="Group">Group</option>
+            <option value="GroupName">GroupName</option>
             <option value="GPA" selected>GPA</option>
             <option value="ICT">ICT</option>
             <option value="Scholarship">Scholarship</option>
@@ -471,12 +473,12 @@ WHERE Student.ClassID = Class.ClassID;</pre>
   <li><b>(গ) <span class="mono">GPA &gt; 5.00</span>:</b> ০টি সারি (খালি ফলাফল)। এটি কোনো সিনট্যাক্স ভুল নয়, কেবল কোনো রেকর্ড শর্ত পূরণ করেনি।</li>
 </ol></div>
 <span class="ans">(ক) ৩টি সারি (103, 107, 111); (খ) ৩টি সারি (105, 109, 112); (গ) ০টি সারি (খালি ফলাফল)</span></div></details>
-<details class="ex"><summary><span class="q"><b>উদাহরণ ১০:</b> ১২ সারির <span class="mono">Students</span> টেবিলে (ক) <span class="mono">SELECT DISTINCT Group FROM Students;</span>, (খ) <span class="mono">WHERE GPA BETWEEN 4.75 AND 5.00</span>, (গ) <span class="mono">WHERE Group IN ('Commerce', 'Humanities')</span>-এ কয়টি সারি পাওয়া যাবে? আর ৬.৪ অংশের <span class="mono">Class</span> ও <span class="mono">Student</span> টেবিল দুটি <span class="mono">INNER JOIN</span> করলে কয়টি সারি আসবে?</span></summary><div class="sol">
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১০:</b> ১২ সারির <span class="mono">Students</span> টেবিলে (ক) <span class="mono">SELECT DISTINCT GroupName FROM Students;</span>, (খ) <span class="mono">WHERE GPA BETWEEN 4.75 AND 5.00</span>, (গ) <span class="mono">WHERE GroupName IN ('Commerce', 'Humanities')</span>-এ কয়টি সারি পাওয়া যাবে? আর ৬.৪ অংশের <span class="mono">Class</span> ও <span class="mono">Student</span> টেবিল দুটি <span class="mono">INNER JOIN</span> করলে কয়টি সারি আসবে?</span></summary><div class="sol">
 <div class="row idea"><b>ধারণা</b><div><span class="mono">DISTINCT</span> ডুপ্লিকেট বাদ দেয়; <span class="mono">BETWEEN</span> দুই প্রান্তই ধরে; <span class="mono">IN</span> তালিকার যেকোনো মানের সাথে মেলে; <span class="mono">INNER JOIN</span> শুধু মিলে যাওয়া <span class="mono">ClassID</span> সারিগুলো জোড়া দেয়।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
-  <li><b>(ক) <span class="mono">DISTINCT Group</span>:</b> ১২টি সারিতে মাত্র ৩টি অনন্য বিভাগ আছে—<span class="mono">Science</span>, <span class="mono">Commerce</span> ও <span class="mono">Humanities</span> (৩টি সারি)।</li>
+  <li><b>(ক) <span class="mono">DISTINCT GroupName</span>:</b> ১২টি সারিতে মাত্র ৩টি অনন্য বিভাগ আছে—<span class="mono">Science</span>, <span class="mono">Commerce</span> ও <span class="mono">Humanities</span> (৩টি সারি)।</li>
   <li><b>(খ) <span class="mono">GPA BETWEEN 4.75 AND 5.00</span>:</b> ৪.৭৫ থেকে ৫.০০ (উভয় প্রান্তসহ) মোট ৫টি সারি—রোল <span class="mono">101, 102, 104, 106, 108</span>।</li>
-  <li><b>(গ) <span class="mono">Group IN ('Commerce', 'Humanities')</span>:</b> ৪ জন Commerce + ৩ জন Humanities = মোট ৭টি সারি (<span class="mono">103, 104, 107, 108, 109, 111, 112</span>)।</li>
+  <li><b>(গ) <span class="mono">GroupName IN ('Commerce', 'Humanities')</span>:</b> ৪ জন Commerce + ৩ জন Humanities = মোট ৭টি সারি (<span class="mono">103, 104, 107, 108, 109, 111, 112</span>)।</li>
   <li><b>(ঘ) <span class="mono">Student INNER JOIN Class ON Student.ClassID = Class.ClassID</span>:</b> ৬.৪ অংশে <span class="mono">Student</span> টেবিলের ৫টি সারির সবার বৈধ <span class="mono">ClassID</span> (<span class="mono">C11A</span> বা <span class="mono">C11B</span>) আছে, আর <span class="mono">C12A</span>-তে কোনো শিক্ষার্থী না থাকায় সেটি জয়েনে বাদ পড়বে → ফলাফল <b>৫টি সারি</b>!</li>
 </ol></div>
 <span class="ans">(ক) ৩টি সারি (খ) ৫টি সারি (গ) ৭টি সারি (ঘ) INNER JOIN-এ ৫টি সারি (C12A বাদ পড়ে)</span></div></details>
@@ -722,7 +724,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
 <div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions (board-style)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
 <p>প্রশ্নগুলো বোর্ডের ধাঁচে এই পাতার জন্য নতুন করে লেখা। আগে খাতায় নিজে সমাধান করো, তারপর উত্তর খুলে মিলিয়ে নাও।</p>
 
-<details class="ex"><summary><span class="q"><b>১.</b> সবুজবাগ কলেজের গ্রন্থাগারে দুটি ডেটাবেজ টেবিল আছে:<br>• <span class="mono">Member</span>: <span class="mono">(M101, 'Arif', 'XI', '01711-000101')</span>, <span class="mono">(M102, 'Sumaiya', 'XI', '01812-000102')</span>, <span class="mono">(M103, 'Arif', 'XII', NULL)</span> — ফিল্ডগুলো হলো <span class="mono">MemberID, Name, Class, Mobile</span>।<br>• <span class="mono">Issue</span>: <span class="mono">(I01, 'M101', 'Physics', '2026-08-10')</span>, <span class="mono">(I02, 'M101', 'ICT', '2026-08-14')</span>, <span class="mono">(I03, 'M102', 'Chemistry', '2026-08-15')</span> — ফিল্ডগুলো হলো <span class="mono">IssueID, MemberID, BookName, IssueDate</span>।<br>(ক) রেকর্ড কী? (খ) মোবাইল নম্বর সংরক্ষণে <span class="mono">INT</span>-এর বদলে <span class="mono">VARCHAR</span> ডেটা টাইপ ব্যবহার করা ভালো কেন? (গ) টেবিল দুটির প্রাইমারি কি, ফরেন কি ও মধ্যকার রিলেশনের ধরন চিহ্নিত করে <span class="mono">Member</span> টেবিলের প্রতিটি ফিল্ডের উপযুক্ত ডেটা টাইপ লেখো। (ঘ) <span class="mono">Member</span> টেবিল থেকে <span class="mono">M101</span> এবং <span class="mono">M103</span> সদস্য দুজনকে আলাদাভাবে মুছে ফেলতে চাইলে কোনটি মোছা যাবে আর কোনটিতে ডেটাবেজ বাধা দেবে? রেফারেনশিয়াল ইন্টিগ্রিটির আলোকে বিশ্লেষণ করো।</span></summary><div class="sol">
+<details class="ex"><summary><span class="q"><b>১.</b> সবুজবাগ কলেজের গ্রন্থাগারে দুটি ডেটাবেজ টেবিল আছে:<br>• <span class="mono">Member</span>: <span class="mono">(M101, 'Arif', 'XI', '01000-000101')</span>, <span class="mono">(M102, 'Sumaiya', 'XI', '01000-000102')</span>, <span class="mono">(M103, 'Arif', 'XII', NULL)</span> — ফিল্ডগুলো হলো <span class="mono">MemberID, Name, Class, Mobile</span>।<br>• <span class="mono">Issue</span>: <span class="mono">(I01, 'M101', 'Physics', '2026-08-10')</span>, <span class="mono">(I02, 'M101', 'ICT', '2026-08-14')</span>, <span class="mono">(I03, 'M102', 'Chemistry', '2026-08-15')</span> — ফিল্ডগুলো হলো <span class="mono">IssueID, MemberID, BookName, IssueDate</span>।<br>(ক) রেকর্ড কী? (খ) মোবাইল নম্বর সংরক্ষণে <span class="mono">INT</span>-এর বদলে <span class="mono">VARCHAR</span> ডেটা টাইপ ব্যবহার করা ভালো কেন? (গ) টেবিল দুটির প্রাইমারি কি, ফরেন কি ও মধ্যকার রিলেশনের ধরন চিহ্নিত করে <span class="mono">Member</span> টেবিলের প্রতিটি ফিল্ডের উপযুক্ত ডেটা টাইপ লেখো। (ঘ) <span class="mono">Member</span> টেবিল থেকে <span class="mono">M101</span> এবং <span class="mono">M103</span> সদস্য দুজনকে আলাদাভাবে মুছে ফেলতে চাইলে কোনটি মোছা যাবে আর কোনটিতে ডেটাবেজ বাধা দেবে? রেফারেনশিয়াল ইন্টিগ্রিটির আলোকে বিশ্লেষণ করো।</span></summary><div class="sol">
 <div class="row"><b>(ক)</b><div>ডেটাবেজ টেবিলের পরস্পর সম্পর্কযুক্ত কয়েকটি ফিল্ড মিলে গঠিত প্রতিটি সম্পূর্ণ সারিকে রেকর্ড (record বা tuple) বলে।</div></div>
 <div class="row"><b>(খ)</b><div>বাংলাদেশের মোবাইল নম্বর শূন্য (<span class="mono">017…</span>) দিয়ে শুরু হয় এবং অনেক সময় হাইফেন বা <span class="mono">+880</span> থাকে। <span class="mono">INT</span> টাইপে রাখলে সামনের শূন্যটি মুছে যাবে এবং হাইফেন রাখা যাবে না; তাছাড়া মোবাইল নম্বর নিয়ে যোগ-বিয়োগ করা হয় না। তাই <span class="mono">VARCHAR</span> ব্যবহার করাই সঠিক।</div></div>
 <div class="row"><b>(গ)</b><ol class="steps">
@@ -738,7 +740,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
 </ol></div>
 <span class="ans">(গ) PK: MemberID ও IssueID, FK: Issue.MemberID, রিলেশন: 1:N (ঘ) M103 মোছা যাবে; M101-এ রেফারেনশিয়াল ইন্টিগ্রিটি বাধা দেবে</span></div></details>
 
-<details class="ex"><summary><span class="q"><b>২.</b> একটি কলেজের <span class="mono">Students</span> টেবিলের ৬টি সারি নিচে দেওয়া হলো (<span class="mono">Roll, Name, Group, GPA, ICT, Scholarship</span>):<br>• <span class="mono">(101, 'Rafiq', 'Science', 5.00, 92, 1500)</span> · <span class="mono">(103, 'Tariq', 'Commerce', 4.50, 78, 0)</span> · <span class="mono">(104, 'Mitu', 'Humanities', 4.75, 84, 1000)</span> · <span class="mono">(105, 'Sajid', 'Science', 4.50, 74, NULL)</span> · <span class="mono">(106, 'Farhana', 'Science', 5.00, 95, 1500)</span> · <span class="mono">(109, 'Nabil', 'Commerce', 3.90, 62, NULL)</span>।<br>(ক) SQL-এর পূর্ণরূপ কী? (খ) SQL-এ <span class="mono">DELETE</span> এবং <span class="mono">DROP</span> কমান্ডের মধ্যে পার্থক্য কী? (গ) যেসব শিক্ষার্থীর <span class="mono">GPA &gt;= 4.50</span>, তাদের <span class="mono">Roll, Name, GPA</span> বড় থেকে ছোট GPA ক্রমে (সমান GPA হলে ছোট রোল আগে) দেখানোর SQL কুয়েরি ও ফলাফল লেখো। (ঘ) একজন অপারেটর বৃত্তি-তথ্য নেই এমন শিক্ষার্থীদের খুঁজতে <span class="mono">SELECT Name FROM Students WHERE Scholarship = 0;</span> চালাল। সে কি <span class="mono">Sajid</span> ও <span class="mono">Nabil</span>-কে পাবে? সঠিক SQL কুয়েরিসহ বিশ্লেষণ করো।</span></summary><div class="sol">
+<details class="ex"><summary><span class="q"><b>২.</b> একটি কলেজের <span class="mono">Students</span> টেবিলের ৬টি সারি নিচে দেওয়া হলো (<span class="mono">Roll, Name, GroupName, GPA, ICT, Scholarship</span>):<br>• <span class="mono">(101, 'Rafiq', 'Science', 5.00, 92, 1500)</span> · <span class="mono">(103, 'Tariq', 'Commerce', 4.50, 78, 0)</span> · <span class="mono">(104, 'Mitu', 'Humanities', 4.75, 84, 1000)</span> · <span class="mono">(105, 'Sajid', 'Science', 4.50, 74, NULL)</span> · <span class="mono">(106, 'Farhana', 'Science', 5.00, 95, 1500)</span> · <span class="mono">(109, 'Nabil', 'Commerce', 3.90, 62, NULL)</span>।<br>(ক) SQL-এর পূর্ণরূপ কী? (খ) SQL-এ <span class="mono">DELETE</span> এবং <span class="mono">DROP</span> কমান্ডের মধ্যে পার্থক্য কী? (গ) যেসব শিক্ষার্থীর <span class="mono">GPA &gt;= 4.50</span>, তাদের <span class="mono">Roll, Name, GPA</span> বড় থেকে ছোট GPA ক্রমে (সমান GPA হলে ছোট রোল আগে) দেখানোর SQL কুয়েরি ও ফলাফল লেখো। (ঘ) একজন অপারেটর বৃত্তি-তথ্য নেই এমন শিক্ষার্থীদের খুঁজতে <span class="mono">SELECT Name FROM Students WHERE Scholarship = 0;</span> চালাল। সে কি <span class="mono">Sajid</span> ও <span class="mono">Nabil</span>-কে পাবে? সঠিক SQL কুয়েরিসহ বিশ্লেষণ করো।</span></summary><div class="sol">
 <div class="row"><b>(ক)</b><div>SQL-এর পূর্ণরূপ হলো <b>Structured Query Language</b>।</div></div>
 <div class="row"><b>(খ)</b><div><span class="mono">DELETE</span> একটি DML কমান্ড—এটি শুধু টেবিলের শর্তসাপেক্ষ (বা সব) রেকর্ড মুছে দেয়, কিন্তু টেবিলের কাঠামো অক্ষুণ্ণ থাকে। অন্যদিকে <span class="mono">DROP</span> একটি DDL কমান্ড—এটি ডেটাসহ পুরো টেবিলের কাঠামোই ডেটাবেজ থেকে স্থায়ীভাবে মুছে ফেলে।</div></div>
 <div class="row"><b>(গ)</b><ol class="steps">
@@ -1363,18 +1365,18 @@ WHERE Student.ClassID = Class.ClassID;</pre>
     ['UPDATE Book SET Price = 350 WHERE BookID = 201', 'dml', 'বিদ্যমান রেকর্ডের মান বদলায়, তাই DML।'],
     ['DROP TABLE OldData', 'ddl', 'পুরো টেবিল কাঠামোসহ মুছে দেয়, তাই DDL।'],
     ['DELETE FROM Book WHERE BookID = 205', 'dml', 'নির্দিষ্ট রেকর্ড মুছে দেয়, কাঠামো রাখে, তাই DML।'],
-    ['SELECT DISTINCT Group FROM Students ORDER BY Group ASC', 'dml', 'অনন্য ডেটা কুয়েরি করে দেখায়—পাঠ্যবই অনুযায়ী DML (বা DQL)।']
+    ['SELECT DISTINCT GroupName FROM Students ORDER BY GroupName ASC', 'dml', 'অনন্য ডেটা কুয়েরি করে দেখায়—পাঠ্যবই অনুযায়ী DML (বা DQL)।']
   ], [['ddl', 'DDL (কাঠামো)'], ['dml', 'DML (ডেটা ও কুয়েরি)']]);
 
   /* ---------- 4. SQL Query Builder lab (12 fixed students, no eval) ---------- */
   const qbSvg = $('#qbSvg'), qbWhereCol = $('#qbWhereCol'), qbWhereOp = $('#qbWhereOp'), qbWhereVal = $('#qbWhereVal'), qbValWrap = $('#qbValWrap'), qbOrderCol = $('#qbOrderCol'), qbSql = $('#qbSql'), qbMsg = $('#qbMsg');
-  let qbCols = ['Roll', 'Name', 'Group', 'GPA', 'ICT', 'Scholarship'];
+  let qbCols = ['Roll', 'Name', 'GroupName', 'GPA', 'ICT', 'Scholarship'];
   let qbPreferStar = false;
   let qbDistinct = false;
   let qbOrderDir = 'DESC';
 
   const QB_VAL_OPTIONS = {
-    Group: [['Science', "'Science'"], ['Commerce', "'Commerce'"], ['Humanities', "'Humanities'"]],
+    GroupName: [['Science', "'Science'"], ['Commerce', "'Commerce'"], ['Humanities', "'Humanities'"]],
     GPA: [['5.00', '5.00'], ['4.75', '4.75'], ['4.50', '4.50'], ['4.00', '4.00'], ['5.50', '5.50 (সীমার বাইরে)']],
     ICT: [['90', '90'], ['80', '80'], ['74', '74'], ['65', '65'], ['99', '99 (কেউ নেই)']],
     Scholarship: [['0', '0 (৳০ বৃত্তি)'], ['1000', '1000'], ['1500', '1500'], ['2000', '2000 (কেউ নেই)']],
@@ -1388,8 +1390,8 @@ WHERE Student.ClassID = Class.ClassID;</pre>
     qbDistinct = !qbDistinct;
     if (qbDistinct && (qbPreferStar || qbCols.includes('Roll'))) {
       qbPreferStar = false;
-      qbCols = ['Group'];
-      qbOrderCol.value = 'Group';
+      qbCols = ['GroupName'];
+      qbOrderCol.value = 'GroupName';
       qbOrderDir = 'ASC';
     }
     qbDraw();
@@ -1430,7 +1432,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
       return;
     }
     qbWhereOp.disabled = false;
-    const isText = col === 'Group';
+    const isText = col === 'GroupName';
     const ops = isText
       ? [['=', '= (সমান)'], ['<>', '<> (সমান নয়)']]
       : [['=', '= (সমান)'], ['>', '> (বড়)'], ['<', '< (ছোট)'], ['>=', '>= (বড়/সমান)'], ['<=', '<= (ছোট/সমান)'], ['<>', '<> (সমান নয়)'], ['IS NULL', 'IS NULL'], ['IS NOT NULL', 'IS NOT NULL']];
@@ -1455,6 +1457,9 @@ WHERE Student.ClassID = Class.ClassID;</pre>
   }
 
   function qbDraw() {
+    // With SELECT DISTINCT, ORDER BY can only use a selected column.
+    [...qbOrderCol.options].forEach(o => { o.disabled = qbDistinct && !qbCols.includes(o.value); });
+    if (qbDistinct && !qbCols.includes(qbOrderCol.value)) qbOrderCol.value = qbCols[0];
     $$('#qbCols button').forEach(b => {
       const c = b.dataset.col;
       press(b, c === 'DISTINCT' ? qbDistinct : c === '*' ? qbPreferStar : (!qbPreferStar && qbCols.includes(c)));
@@ -1486,7 +1491,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
     const xs = [];
     let cx = x0;
     widths.forEach(w => { xs.push(cx); cx += w; });
-    const headers = ['#', 'Roll', 'Name', 'Group', 'GPA', 'ICT', 'Scholarship'];
+    const headers = ['#', 'Roll', 'Name', 'GroupName', 'GPA', 'ICT', 'Scholarship'];
     const selSet = new Set(r.columns);
 
     headers.forEach((h, ci) => {
@@ -1526,7 +1531,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
         isMatch ? '#' + rank : '—',
         String(row.Roll),
         row.Name,
-        row.Group,
+        row.GroupName,
         row.GPA.toFixed(2),
         String(row.ICT),
         row.Scholarship === null ? 'NULL' : String(row.Scholarship)
@@ -1561,7 +1566,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
       qbMsg.textContent = 'লক্ষ্য করো: ' + bn(r.nullSkippedCount) + 'টি সারিতে মান NULL থাকায় তুলনায় বাদ পড়েছে (SQL-এ NULL কখনো 0 বা অন্য কোনো সংখ্যার সমান/অসমান নয়)।';
     } else if (r.tieGroups.length > 0) {
       qbMsg.hidden = false; qbMsg.className = 'verdict ok';
-      qbMsg.textContent = 'সমান মান সর্টিং: ' + r.orderBy + ' কলামে সমান মান থাকায় তাদের ক্রম প্রাইমারি কি (Roll ASC) অনুযায়ী সাজানো হয়েছে।';
+      qbMsg.textContent = 'সমান মান সর্টিং: ' + r.orderBy + ' কলামে সমান মান থাকায় দ্বিতীয় নিয়ম Roll ASC তাদের ক্রম ঠিক করেছে।';
     } else {
       qbMsg.hidden = true;
     }
@@ -1589,7 +1594,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
     if (r.whereMatchedCount > 0) {
       w.push(['ধাপ ৩ (ORDER BY ' + r.orderBy + ' ' + r.orderDir + '): মিলে যাওয়া সারিগুলো সাজানো হলো।', r.tieGroups.length ? 'সমান মানের দল: ' + r.tieGroups.map(t => t.value + ' (Roll ' + t.rolls.join(', ') + ')').join(' | ') : 'কোনো সমান মান (tie) নেই']);
       if (r.nullInSorted.length) {
-        w.push(['সর্টিংয়ে NULL: অজানা মান হওয়ায় NULL সারিগুলো শেষে (NULLS LAST) রাখা হয়েছে।', 'NULL Roll: ' + r.nullInSorted.join(', ')]);
+        w.push(['সর্টিংয়ে NULL: অজানা মান হওয়ায় NULL সারিগুলো এখানে শেষে রাখা হয়েছে (কোনো কোনো DBMS, যেমন MySQL, ASC ক্রমে NULL আগে দেখায়)।', 'NULL Roll: ' + r.nullInSorted.join(', ')]);
       }
     }
     if (r.distinct) {
@@ -1614,7 +1619,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
     qbPreferStar = false;
     qbDistinct = false;
     if (p === 'top') { qbCols = ['Roll', 'Name', 'GPA']; qbWhereCol.value = 'GPA'; qbSyncWhereControls('>=', '4.75'); qbOrderCol.value = 'GPA'; qbOrderDir = 'DESC'; }
-    else if (p === 'sci') { qbCols = ['Roll', 'Name', 'Group', 'GPA']; qbWhereCol.value = 'Group'; qbSyncWhereControls('=', 'Science'); qbOrderCol.value = 'GPA'; qbOrderDir = 'DESC'; }
+    else if (p === 'sci') { qbCols = ['Roll', 'Name', 'GroupName', 'GPA']; qbWhereCol.value = 'GroupName'; qbSyncWhereControls('=', 'Science'); qbOrderCol.value = 'GPA'; qbOrderDir = 'DESC'; }
     else if (p === 'empty') { qbCols = ['Roll', 'Name', 'GPA']; qbWhereCol.value = 'GPA'; qbSyncWhereControls('>', '5.00'); qbOrderCol.value = 'Roll'; qbOrderDir = 'ASC'; }
     else if (p === 'zero') { qbCols = ['Roll', 'Name', 'Scholarship']; qbWhereCol.value = 'Scholarship'; qbSyncWhereControls('=', '0'); qbOrderCol.value = 'Roll'; qbOrderDir = 'ASC'; }
     else if (p === 'null') { qbCols = ['Roll', 'Name', 'Scholarship']; qbWhereCol.value = 'Scholarship'; qbSyncWhereControls('IS NULL'); qbOrderCol.value = 'Roll'; qbOrderDir = 'ASC'; }
@@ -2053,7 +2058,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
     ['একটি শ্রেণিতে অনেক শিক্ষার্থী থাকে, কিন্তু একজন শিক্ষার্থী কেবল একটি শ্রেণিতেই পড়ে—Class থেকে Student টেবিলের রিলেশন কোনটি?', ['1:1', 'N:N', '0:1', '1:N'], 3, 'Class টেবিলের ১টি সারির বিপরীতে Student টেবিলের বহু (N) সারি যুক্ত থাকায় এটি এক-থেকে-বহু (1:N) রিলেশন। N:N হতো যদি একজন শিক্ষার্থী একাধিক শ্রেণিতে পড়ত।'],
     ['RDBMS-এ দুটি টেবিলের মধ্যে বহু-থেকে-বহু (N:N) রিলেশন কীভাবে বাস্তবায়ন করা হয়?', ['দুটি টেবিল একসাথে জুড়ে দিয়ে', 'মাঝখানে একটি জাংশন টেবিল তৈরি করে দুটি 1:N রিলেশনে ভাগ করে', 'প্রাইমারি কি বাদ দিয়ে', 'শুধু সর্টিং করে'], 1, 'সরাসরি N:N রাখা যায় না; মাঝখানে তৃতীয় একটি জাংশন টেবিল (যেমন Enrollment) বানিয়ে দুটি 1:N রিলেশনে ভাঙতে হয়। শুধু দুটি টেবিল জুড়ে দিলে ব্যাপক ডেটা পুনরাবৃত্তি হয়।'],
     ['রেফারেনশিয়াল ইন্টিগ্রিটি (Referential Integrity) নিচের কোন কাজটি আটকে দেয়?', ['টেবিলের কলাম সর্ট করা', 'নতুন প্রাইমারি কি যোগ করা', 'অন্য টেবিলের ফরেন কি যে মূল সারিকে নির্দেশ করছে, সেটি সরাসরি মুছে ফেলা', 'SELECT কুয়েরি চালানো'], 2, 'চাইল্ড টেবিলে ফরেন কি যুক্ত থাকা অবস্থায় মূল (parent) সারি মুছলে অনাথ রেফারেন্স তৈরি হয়—রেফারেনশিয়াল ইন্টিগ্রিটি তা আটকে দেয়। SELECT কুয়েরিতে ডেটা বদলায় না বলে এতে কোনো বাধা নেই।'],
-    ['বাংলাদেশের মোবাইল নম্বর (যেমন 01711000101) সংরক্ষণের জন্য সবচেয়ে উপযুক্ত ডেটা টাইপ কোনটি?', ['INT', 'BOOLEAN', 'DATE', 'VARCHAR (Text)'], 3, 'INT-এ রাখলে সামনের 0 বাদ পড়ে যায় এবং হাইফেন বা +880 রাখা যায় না; তাছাড়া মোবাইল নম্বরে যোগ-বিয়োগ লাগে না। তাই VARCHAR বা Text সবচেয়ে উপযুক্ত।'],
+    ['বাংলাদেশের মোবাইল নম্বর (যেমন 01000000101) সংরক্ষণের জন্য সবচেয়ে উপযুক্ত ডেটা টাইপ কোনটি?', ['INT', 'BOOLEAN', 'DATE', 'VARCHAR (Text)'], 3, 'INT-এ রাখলে সামনের 0 বাদ পড়ে যায় এবং হাইফেন বা +880 রাখা যায় না; তাছাড়া মোবাইল নম্বরে যোগ-বিয়োগ লাগে না। তাই VARCHAR বা Text সবচেয়ে উপযুক্ত।'],
     ['SQL-এ কোনো ফিল্ডের মান NULL এবং 0-এর মধ্যে সম্পর্ক কী?', ['NULL মানে অজানা বা অনুপস্থিত; এটি কখনো 0-এর সমান নয়', 'NULL ও 0 একদম সমান', 'NULL হলো ঋণাত্মক শূন্য', 'WHERE col = 0 লিখলে NULL সারিও আসে'], 0, 'NULL কোনো সংখ্যা নয়—এর অর্থ মান অনুপস্থিত। তাই WHERE col = 0 লিখলে NULL সারি আসে না; NULL খুঁজতে IS NULL লিখতে হয়।'],
     ['নিচের কোনটি SQL-এর DDL (Data Definition Language) কমান্ড?', ['INSERT', 'CREATE TABLE', 'UPDATE', 'DELETE'], 1, 'CREATE TABLE টেবিলের কাঠামো তৈরি করে, তাই এটি DDL। INSERT, UPDATE ও DELETE টেবিলের ভেতরের ডেটা বদলায় বলে সেগুলো DML।'],
     ['নিচের কোনটি SQL-এর DML (Data Manipulation Language) কমান্ড?', ['DROP TABLE', 'ALTER TABLE', 'UPDATE', 'CREATE DATABASE'], 2, 'UPDATE টেবিলের বিদ্যমান রেকর্ডের মান পরিবর্তন করে, তাই এটি DML। CREATE, ALTER ও DROP কাঠামো বদলায় বলে DDL।'],
@@ -2065,7 +2070,7 @@ WHERE Student.ClassID = Class.ClassID;</pre>
     ['ডেটাবেজে অতিরিক্ত ইনডেক্স তৈরি করার প্রধান অসুবিধা কী?', ['SELECT কুয়েরি ধীর হয়ে যায়', 'বাড়তি মেমোরি লাগে এবং INSERT/UPDATE/DELETE ধীর হয়', 'প্রাইমারি কি কাজ করে না', 'টেবিলের ডেটা মুছে যায়'], 1, 'প্রতিটি ইনডেক্স আলাদা জায়গা নেয় এবং ডেটা যোগ, পরিবর্তন বা মুছলে ইনডেক্সও আপডেট করতে হয় বলে লেখার কাজ কিছুটা ধীর হয়। তবে SELECT কুয়েরি বরং দ্রুত হয়।'],
     ['A=0, B=1, …, Z=25 ধরে "DATA" শব্দটিকে সিজার সাইফারে k = 3 ঘর সরিয়ে এনক্রিপ্ট করলে কোনটি পাওয়া যাবে?', ['AXQX', 'ECUB', 'GDWD', 'HEXD'], 2, 'D(3)+3=G(6), A(0)+3=D(3), T(19)+3=W(22), A(0)+3=D(3) → "GDWD"। AXQX আসে ভুল করে +3 এর বদলে −3 বিয়োগ করলে (ডিক্রিপশন)।'],
     ['SQL-কে ডিক্লারেটিভ (declarative) ভাষা বলা হয় কেন?', ['এতে শুধু কী তথ্য চাই তা বলে দিতে হয়, কীভাবে খুঁজবে তা DBMS ঠিক করে', 'এতে প্রতিটি ধাপ ও লুপ প্রোগ্রামারকে হাতে লিখে দিতে হয়', 'এটি কেবল বাইনারি 0 ও 1 দিয়ে লেখা হয়', 'এতে কোনো শর্ত (WHERE) লেখা যায় না'], 0, 'ডিক্লারেটিভ ভাষায় কাঙ্ক্ষিত ফল কী তা বলে দেওয়া হয়; ধাপে ধাপে কীভাবে কাজ করবে তা বলা হয় প্রসিডিউরাল ভাষায় (যেমন সি বা পাইথনে)।'],
-    ['SELECT DISTINCT Group FROM Students; কুয়েরিটির কাজ কী?', ['সব শিক্ষার্থীর নাম বর্ণানুক্রমে সাজানো', 'Group কলামের পুনরাবৃত্তি বাদ দিয়ে শুধু অনন্য বিভাগগুলো দেখানো', 'Group কলামটি টেবিল থেকে মুছে ফেলা', 'যেসব সারিতে Group ফাঁকা (NULL) শুধু সেগুলো দেখানো'], 1, 'DISTINCT কীওয়ার্ড ডুপ্লিকেট মান বাদ দিয়ে প্রতিটি অনন্য মান একবার দেখায় (আমাদের ১২ সারির টেবিলে Science, Commerce ও Humanities—এই ৩টি সারি)। বর্ণানুক্রমে সাজাতে ORDER BY এবং ফাঁকা মান (NULL) খুঁজতে IS NULL ব্যবহার হয়, DISTINCT নয়।'],
+    ['SELECT DISTINCT GroupName FROM Students; কুয়েরিটির কাজ কী?', ['সব শিক্ষার্থীর নাম বর্ণানুক্রমে সাজানো', 'GroupName কলামের পুনরাবৃত্তি বাদ দিয়ে শুধু অনন্য বিভাগগুলো দেখানো', 'GroupName কলামটি টেবিল থেকে মুছে ফেলা', 'যেসব সারিতে GroupName ফাঁকা (NULL) শুধু সেগুলো দেখানো'], 1, 'DISTINCT কীওয়ার্ড ডুপ্লিকেট মান বাদ দিয়ে প্রতিটি অনন্য মান একবার দেখায় (আমাদের ১২ সারির টেবিলে Science, Commerce ও Humanities—এই ৩টি সারি)। বর্ণানুক্রমে সাজাতে ORDER BY এবং ফাঁকা মান (NULL) খুঁজতে IS NULL ব্যবহার হয়, DISTINCT নয়।'],
     ['Student ও Class দুটি টেবিলের সাধারণ ফিল্ড ClassID মিলিয়ে একসাথে তথ্য দেখার সঠিক SQL কোনটি?', ['SELECT * FROM Student ADD Class;', 'SELECT * FROM Student SORT Class;', 'SELECT Student.Name, Class.ClassName FROM Student INNER JOIN Class ON Student.ClassID = Class.ClassID;', 'SELECT * FROM Student DROP Class;'], 2, 'দুটি টেবিলের সাধারণ ফিল্ড মিলিয়ে একত্রে ডেটা আনতে INNER JOIN … ON (অথবা FROM Student, Class WHERE Student.ClassID = Class.ClassID) ব্যবহার করা হয়। ADD বা SORT বৈধ জয়েন নয়।'],
     ['টাকা পাঠানোর সময় এক অ্যাকাউন্ট থেকে টাকা কাটার পর সার্ভার ক্র্যাশ করলে রোলব্যাক (ROLLBACK) করে আগের অবস্থায় ফেরানো ACID-এর কোন বৈশিষ্ট্য?', ['Atomicity (অ্যাটমিকতা)', 'Isolation (বিচ্ছিন্নতা)', 'Durability (স্থায়িত্ব)', 'Scalability (স্কেলেবিলিটি)'], 0, 'Atomicity মানে “সব নয়তো কিছুই নয়”—মাঝপথে ব্যর্থ হলে ROLLBACK করে পুরো লেনদেন বাতিল করে। Durability হলো COMMIT-এর পর স্থায়ী থাকা, আর Scalability ACID-এর অংশ নয়।'],
     ['অ্যাসিমেট্রিক কি ক্রিপ্টোগ্রাফিতে প্রাপকের পাবলিক কি দিয়ে এনক্রিপ্ট করা তথ্য কোন চাবি দিয়ে ডিক্রিপ্ট করতে হয়?', ['যেকোনো পাবলিক কি দিয়ে', 'প্রেরকের পাবলিক কি দিয়ে', 'একই পাবলিক কি দিয়ে', 'প্রাপকের গোপন প্রাইভেট কি দিয়ে'], 3, 'অ্যাসিমেট্রিক এনক্রিপশনে পাবলিক কি দিয়ে এনক্রিপ্ট করা সাইফারটেক্সট কেবল সংশ্লিষ্ট প্রাপকের প্রাইভেট কি দিয়েই ডিক্রিপ্ট করা যায়। একই চাবিতে কাজ করে সিমেট্রিক এনক্রিপশন।'],

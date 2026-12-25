@@ -45,7 +45,7 @@ test('runQuery: exhaustive lab combinations, NULL semantics, tie-sorting, empty 
     }
   }
 
-  // 2. Sweep all numeric operators on numeric columns & text operators on Group
+  // 2. Sweep all numeric operators on numeric columns & text operators on GroupName
   const numSamples = {
     Roll: [101, 105, 112, 120],
     GPA: [3.75, 4.50, 4.75, 5.00, 5.50],
@@ -71,8 +71,8 @@ test('runQuery: exhaustive lab combinations, NULL semantics, tie-sorting, empty 
   }
   for (const op of ['=', '<>']) {
     for (const grp of ['Science', 'Commerce', 'Humanities']) {
-      const r = D.runQuery({ columns: ['Roll', 'Name', 'Group'], whereCol: 'Group', whereOp: op, whereVal: grp, orderBy: 'GPA', orderDir: 'DESC' });
-      assertClean(r, `Group ${op} ${grp}`);
+      const r = D.runQuery({ columns: ['Roll', 'Name', 'GroupName'], whereCol: 'GroupName', whereOp: op, whereVal: grp, orderBy: 'GPA', orderDir: 'DESC' });
+      assertClean(r, `GroupName ${op} ${grp}`);
     }
   }
 
@@ -109,15 +109,20 @@ test('runQuery: exhaustive lab combinations, NULL semantics, tie-sorting, empty 
   assert.deepEqual(sortSch.matchedRolls.slice(-3), [105, 109, 112]);
 
   // 4. DISTINCT, BETWEEN, IN queries (and pre-DISTINCT whereMatchedCount / whereMatchedRolls)
-  const distGrp = D.runQuery({ columns: ['Group'], distinct: true, whereOp: 'ALL', orderBy: 'Group', orderDir: 'ASC' });
-  assertClean(distGrp, 'DISTINCT Group');
+  const distGrp = D.runQuery({ columns: ['GroupName'], distinct: true, whereOp: 'ALL', orderBy: 'GroupName', orderDir: 'ASC' });
+  assertClean(distGrp, 'DISTINCT GroupName');
   assert.equal(distGrp.whereMatchedCount, 12);
   assert.equal(distGrp.whereMatchedRolls.length, 12);
   assert.equal(distGrp.matchedCount, 3);
-  assert.ok(distGrp.sql.startsWith('SELECT DISTINCT Group\n'));
+  assert.ok(distGrp.sql.startsWith('SELECT DISTINCT GroupName\n'));
+  assert.ok(distGrp.sql.endsWith('ORDER BY GroupName ASC;'));
+  // SELECT DISTINCT may only sort by a selected column
+  assert.equal(D.runQuery({ columns: ['GroupName'], distinct: true, whereOp: 'ALL', orderBy: 'GPA', orderDir: 'DESC' }), null);
+  // Ties are broken by Roll, and the SQL shown says so
+  assert.ok(D.runQuery({ columns: ['Name', 'GPA'], whereOp: 'ALL', orderBy: 'GPA', orderDir: 'DESC' }).sql.endsWith('ORDER BY GPA DESC, Roll ASC;'));
 
-  const distWhere = D.runQuery({ columns: ['Group'], distinct: true, whereCol: 'GPA', whereOp: '>=', whereVal: 4.75, orderBy: 'Group', orderDir: 'ASC' });
-  assertClean(distWhere, 'DISTINCT Group WHERE GPA >= 4.75');
+  const distWhere = D.runQuery({ columns: ['GroupName'], distinct: true, whereCol: 'GPA', whereOp: '>=', whereVal: 4.75, orderBy: 'GroupName', orderDir: 'ASC' });
+  assertClean(distWhere, 'DISTINCT GroupName WHERE GPA >= 4.75');
   assert.equal(distWhere.whereMatchedCount, 5);
   assert.deepEqual(distWhere.whereMatchedRolls, [101, 102, 104, 106, 108]);
   assert.equal(distWhere.matchedCount, 2); // Humanities & Science
@@ -127,11 +132,11 @@ test('runQuery: exhaustive lab combinations, NULL semantics, tie-sorting, empty 
   assert.deepEqual(betGpa.matchedRolls, [101, 102, 104, 106, 108]);
   assert.ok(betGpa.sql.includes('WHERE GPA BETWEEN 4.75 AND 5.00'));
 
-  const inGrp = D.runQuery({ columns: ['Roll', 'Group'], whereCol: 'Group', whereOp: 'IN', whereVal: ['Commerce', 'Humanities'], orderBy: 'Roll', orderDir: 'ASC' });
+  const inGrp = D.runQuery({ columns: ['Roll', 'GroupName'], whereCol: 'GroupName', whereOp: 'IN', whereVal: ['Commerce', 'Humanities'], orderBy: 'Roll', orderDir: 'ASC' });
   assertClean(inGrp, 'IN Commerce, Humanities');
   assert.deepEqual(inGrp.matchedRolls, [103, 104, 107, 108, 109, 111, 112]);
   assert.equal(inGrp.matchedCount, 7);
-  assert.ok(inGrp.sql.includes("WHERE Group IN ('Commerce', 'Humanities')"));
+  assert.ok(inGrp.sql.includes("WHERE GroupName IN ('Commerce', 'Humanities')"));
 
   // 5. Invalid inputs return null (never execute or throw)
   for (const bad of [
@@ -139,14 +144,14 @@ test('runQuery: exhaustive lab combinations, NULL semantics, tie-sorting, empty 
     {},
     { columns: [] },
     { columns: ['Unknown'] },
-    { columns: ['Roll'], whereCol: 'Group', whereOp: '>', whereVal: 'Science' },
-    { columns: ['Roll'], whereCol: 'Group', whereOp: 'BETWEEN', whereVal: ['A', 'Z'] },
+    { columns: ['Roll'], whereCol: 'GroupName', whereOp: '>', whereVal: 'Science' },
+    { columns: ['Roll'], whereCol: 'GroupName', whereOp: 'BETWEEN', whereVal: ['A', 'Z'] },
     { columns: ['Roll'], whereCol: 'GPA', whereOp: 'BETWEEN', whereVal: [5.00, 4.00] },
-    { columns: ['Roll'], whereCol: 'Group', whereOp: 'IN', whereVal: [] },
+    { columns: ['Roll'], whereCol: 'GroupName', whereOp: 'IN', whereVal: [] },
     { columns: ['Roll'], whereCol: 'GPA', whereOp: '=', whereVal: '' },
     { columns: ['Roll'], whereCol: 'GPA', whereOp: '=', whereVal: NaN },
     { columns: ['Roll'], whereCol: 'GPA', whereOp: 'LIKE', whereVal: '5' },
-    { columns: ['Roll'], whereCol: 'Group', whereOp: '=', whereVal: "' OR 1=1 --" },
+    { columns: ['Roll'], whereCol: 'GroupName', whereOp: '=', whereVal: "' OR 1=1 --" },
     { columns: ['Roll'], whereOp: 'ALL', orderBy: 'BadCol', orderDir: 'ASC' },
     { columns: ['Roll'], whereOp: 'ALL', orderBy: 'Roll', orderDir: 'RANDOM' }
   ]) {
@@ -450,10 +455,10 @@ test('every worked example, creative question and numeric MCQ printed on the pag
   assert.equal(D.runQuery({ columns: ['Roll'], whereCol: 'GPA', whereOp: '>', whereVal: 5.00, orderBy: 'Roll', orderDir: 'ASC' }).matchedCount, 0);
   printed('103, 107, 111', '105, 109, 112');
 
-  // Ex 10: DISTINCT Group (3), BETWEEN 4.75..5.00 (5), IN Commerce/Humanities (7), INNER JOIN (5)
-  assert.equal(D.runQuery({ columns: ['Group'], distinct: true, whereOp: 'ALL', orderBy: 'Group', orderDir: 'ASC' }).matchedCount, 3);
+  // Ex 10: DISTINCT GroupName (3), BETWEEN 4.75..5.00 (5), IN Commerce/Humanities (7), INNER JOIN (5)
+  assert.equal(D.runQuery({ columns: ['GroupName'], distinct: true, whereOp: 'ALL', orderBy: 'GroupName', orderDir: 'ASC' }).matchedCount, 3);
   assert.equal(D.runQuery({ columns: ['Roll'], whereCol: 'GPA', whereOp: 'BETWEEN', whereVal: [4.75, 5.00], orderBy: 'Roll', orderDir: 'ASC' }).matchedCount, 5);
-  assert.equal(D.runQuery({ columns: ['Roll'], whereCol: 'Group', whereOp: 'IN', whereVal: ['Commerce', 'Humanities'], orderBy: 'Roll', orderDir: 'ASC' }).matchedCount, 7);
+  assert.equal(D.runQuery({ columns: ['Roll'], whereCol: 'GroupName', whereOp: 'IN', whereVal: ['Commerce', 'Humanities'], orderBy: 'Roll', orderDir: 'ASC' }).matchedCount, 7);
   assert.equal(D.joinStudentClass().length, 5);
   printed('GPA BETWEEN 4.75 AND 5.00', 'INNER JOIN', 'C12A');
 

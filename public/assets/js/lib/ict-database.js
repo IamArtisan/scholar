@@ -15,7 +15,7 @@
   const HERO_FIELDS = [
     { key: 'roll', label: 'Roll', bn: 'রোল', type: 'INT', width: 58 },
     { key: 'name', label: 'Name', bn: 'নাম', type: 'VARCHAR(30)', width: 88 },
-    { key: 'group', label: 'Group', bn: 'বিভাগ', type: 'VARCHAR(15)', width: 96 },
+    { key: 'group', label: 'GroupName', bn: 'বিভাগ', type: 'VARCHAR(15)', width: 96 },
     { key: 'gpa', label: 'GPA', bn: 'GPA', type: 'DECIMAL(3,2)', width: 64 },
     { key: 'blood', label: 'Blood', bn: 'রক্তের গ্রুপ', type: 'VARCHAR(3)', width: 66 }
   ];
@@ -32,25 +32,25 @@
   const STUDENT_SCHEMA = [
     { key: 'Roll', bn: 'রোল', type: 'number', sqlType: 'INT' },
     { key: 'Name', bn: 'নাম', type: 'text', sqlType: 'VARCHAR(30)' },
-    { key: 'Group', bn: 'বিভাগ', type: 'text', sqlType: 'VARCHAR(15)' },
+    { key: 'GroupName', bn: 'বিভাগ', type: 'text', sqlType: 'VARCHAR(15)' },
     { key: 'GPA', bn: 'GPA', type: 'number', sqlType: 'DECIMAL(3,2)' },
     { key: 'ICT', bn: 'ICT নম্বর', type: 'number', sqlType: 'INT' },
     { key: 'Scholarship', bn: 'বৃত্তি (৳)', type: 'number', sqlType: 'INT' }
   ];
 
   const STUDENTS = [
-    { Roll: 101, Name: 'Rafiq', Group: 'Science', GPA: 5.00, ICT: 92, Scholarship: 1500 },
-    { Roll: 102, Name: 'Nadia', Group: 'Science', GPA: 4.85, ICT: 86, Scholarship: 1000 },
-    { Roll: 103, Name: 'Tariq', Group: 'Commerce', GPA: 4.50, ICT: 78, Scholarship: 0 },
-    { Roll: 104, Name: 'Mitu', Group: 'Humanities', GPA: 4.75, ICT: 84, Scholarship: 1000 },
-    { Roll: 105, Name: 'Sajid', Group: 'Science', GPA: 4.50, ICT: 74, Scholarship: null },
-    { Roll: 106, Name: 'Farhana', Group: 'Science', GPA: 5.00, ICT: 95, Scholarship: 1500 },
-    { Roll: 107, Name: 'Imran', Group: 'Commerce', GPA: 4.20, ICT: 68, Scholarship: 0 },
-    { Roll: 108, Name: 'Tasnim', Group: 'Humanities', GPA: 4.75, ICT: 88, Scholarship: 1000 },
-    { Roll: 109, Name: 'Nabil', Group: 'Commerce', GPA: 3.90, ICT: 62, Scholarship: null },
-    { Roll: 110, Name: 'Sumaiya', Group: 'Science', GPA: 4.60, ICT: 81, Scholarship: 1000 },
-    { Roll: 111, Name: 'Arif', Group: 'Commerce', GPA: 4.50, ICT: 74, Scholarship: 0 },
-    { Roll: 112, Name: 'Lamia', Group: 'Humanities', GPA: 3.75, ICT: 70, Scholarship: null }
+    { Roll: 101, Name: 'Rafiq', GroupName: 'Science', GPA: 5.00, ICT: 92, Scholarship: 1500 },
+    { Roll: 102, Name: 'Nadia', GroupName: 'Science', GPA: 4.85, ICT: 86, Scholarship: 1000 },
+    { Roll: 103, Name: 'Tariq', GroupName: 'Commerce', GPA: 4.50, ICT: 78, Scholarship: 0 },
+    { Roll: 104, Name: 'Mitu', GroupName: 'Humanities', GPA: 4.75, ICT: 84, Scholarship: 1000 },
+    { Roll: 105, Name: 'Sajid', GroupName: 'Science', GPA: 4.50, ICT: 74, Scholarship: null },
+    { Roll: 106, Name: 'Farhana', GroupName: 'Science', GPA: 5.00, ICT: 95, Scholarship: 1500 },
+    { Roll: 107, Name: 'Imran', GroupName: 'Commerce', GPA: 4.20, ICT: 68, Scholarship: 0 },
+    { Roll: 108, Name: 'Tasnim', GroupName: 'Humanities', GPA: 4.75, ICT: 88, Scholarship: 1000 },
+    { Roll: 109, Name: 'Nabil', GroupName: 'Commerce', GPA: 3.90, ICT: 62, Scholarship: null },
+    { Roll: 110, Name: 'Sumaiya', GroupName: 'Science', GPA: 4.60, ICT: 81, Scholarship: 1000 },
+    { Roll: 111, Name: 'Arif', GroupName: 'Commerce', GPA: 4.50, ICT: 74, Scholarship: 0 },
+    { Roll: 112, Name: 'Lamia', GroupName: 'Humanities', GPA: 3.75, ICT: 70, Scholarship: null }
   ];
 
   const STUDENT_COL_MAP = Object.fromEntries(STUDENT_SCHEMA.map(c => [c.key, c]));
@@ -172,6 +172,8 @@
 
     const orderBy = opts.orderBy || 'Roll';
     if (!STUDENT_COL_MAP[orderBy]) return null;
+    // Standard SQL: with SELECT DISTINCT, ORDER BY may only use a selected column.
+    if (opts.distinct && !columns.includes(orderBy)) return null;
     const orderDir = opts.orderDir || 'ASC';
     if (orderDir !== 'ASC' && orderDir !== 'DESC') return null;
 
@@ -236,7 +238,10 @@
         whereClause = 'WHERE ' + whereCol + ' ' + whereOp + ' ' + formatSqlValue(whereCol, whereVal);
       }
     }
-    const orderClause = 'ORDER BY ' + orderBy + ' ' + orderDir;
+    // The Roll tie-breaker is written out: without it a real DBMS may return equal rows in any order.
+    // SELECT DISTINCT can only sort by selected columns, so Roll is added there only when it is selected.
+    const tieBreak = orderBy !== 'Roll' && (!distinct || columns.includes('Roll')) ? ', Roll ASC' : '';
+    const orderClause = 'ORDER BY ' + orderBy + ' ' + orderDir + tieBreak;
     const sqlParts = [selectClause, fromClause];
     if (whereClause) sqlParts.push(whereClause);
     sqlParts.push(orderClause);
