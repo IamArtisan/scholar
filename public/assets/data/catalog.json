@@ -807,7 +807,30 @@
                 { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
               ]
             },
-            { "n": 4, "slug": "web-design-and-html", "kind": "chapter", "title": "ওয়েব ডিজাইন পরিচিতি ও HTML", "en": "Web Design and HTML", "status": "soon" },
+            {
+              "n": 4,
+              "slug": "web-design-and-html",
+              "kind": "chapter",
+              "title": "ওয়েব ডিজাইন পরিচিতি ও HTML",
+              "en": "Web Design and HTML",
+              "status": "auto-published",
+              "publishedAt": "2026-12-25",
+              "sections": 11,
+              "summary": "ওয়েব, ক্লায়েন্ট-সার্ভার, রিকোয়েস্ট-রেসপন্স, পোর্ট 80 ও 443, DNS ও URL, স্ট্যাটিক বনাম ডাইনামিক সাইট, HTML5 কাঠামো, ফাঁকা ট্যাগ, টেক্সট ফরম্যাটিং, লিস্ট, হাইপারলিংক, ছবি, টেবিল ও rowspan-colspan, বাংলা এনকোডিং, div-span, Inline/Internal/External CSS ও স্টাইল ওভাররাইডিং, ওয়্যারফ্রেম, ডোমেইন, হোস্টিং ও সার্চ ইঞ্জিন। ছয়টি ল্যাব, ১১টি উদাহরণ, ৪টি সৃজনশীল ও ২৪টি MCQ।",
+              "topics": [
+                { "t": "ওয়েব, ব্রাউজার ও URL", "a": "web-basics", "k": "ওয়েব WWW ক্লায়েন্ট সার্ভার রিকোয়েস্ট রেসপন্স পোর্ট 80 443 IP DNS ডোমেইন URL স্ট্যাটিক ডাইনামিক client server port static dynamic" },
+                { "t": "HTML গঠন ও টেক্সট ফরম্যাটিং", "a": "html-syntax", "k": "HTML ট্যাগ এলিমেন্ট অ্যাট্রিবিউট ফাঁকা ট্যাগ DOCTYPE meta charset utf-8 lang bn কমেন্ট h1 h6 p br hr b strong i em u sup sub void tag formatting" },
+                { "t": "লিস্ট, হাইপারলিংক ও ছবি", "a": "lists-links-img", "k": "লিস্ট ul ol li type start নেস্টেড লিস্ট হাইপারলিংক a href target _blank ছবি img src alt width height nested list hyperlink image" },
+                { "t": "HTML টেবিল ও স্প্যান", "a": "tables", "k": "টেবিল সারণি table caption thead tbody tfoot tr th td border cellspacing cellpadding rowspan colspan table span" },
+                { "t": "div, span ও CSS", "a": "div-css", "k": "div span ব্লক ইনলাইন CSS inline internal external style overriding cascade margin padding border color background-color text-align rgba" },
+                { "t": "ল্যাব: কোডের ভুল খোঁজো", "a": "debug-lab", "k": "HTML ভুল ডিবাগিং নেস্টিং উদ্ধৃতি ক্লোজিং ট্যাগ find the bug debugging nesting" },
+                { "t": "ডিজাইন, হোস্টিং ও সার্চ ইঞ্জিন", "a": "design-publish", "k": "ওয়্যারফ্রেম ফ্রন্ট-এন্ড ব্যাক-এন্ড ডোমেইন হোস্টিং সার্চ ইঞ্জিন ক্রলিং ইনডেক্সিং র‍্যাংকিং SEO wireframe frontend backend domain hosting search engine" },
+                { "t": "কাঠামো ও ফর্ম (বাড়তি জানা)", "a": "structures-forms", "k": "ওয়েবসাইট কাঠামো লিনিয়ার ট্রি নেটওয়ার্ক হাইব্রিড ফর্ম form input label linear tree network hybrid extra" },
+                { "t": "ট্যাগ ও CSS তালিকা", "a": "formulas", "k": "ট্যাগ অ্যাট্রিবিউট CSS সূত্র তালিকা reference sheet" },
+                { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative questions" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
+              ]
+            },
             {
               "n": 5,
               "slug": "programming-basics",
