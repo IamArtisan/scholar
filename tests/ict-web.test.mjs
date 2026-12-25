@@ -210,7 +210,7 @@ test('buildTableModel full sweep (all 2,025 grid × position × span states) and
   assert.equal(rSpan.disappearedCount, 1);
   assert.equal(cSpan.disappearedCount, 2);
   assert.equal(16 - rSpan.disappearedCount - cSpan.disappearedCount, 13);
-  printed('16 − (1 + 2) = <b>13টি</b>', '16 − 3 = 13');
+  printed('16 − (1 + 2) = 13', '16 − 3 = 13');
 
   // MCQ 16: 3×4 grid with colspan=2, rowspan=2 -> 3 disappeared cells
   const mcq16 = W.buildTableModel({ rows: 3, cols: 4, spanRow: 1, spanCol: 1, colspan: 2, rowspan: 2 });
@@ -261,7 +261,7 @@ test('shortestClicks full sweep across all 4 site structures and all 36 page pai
   assert.equal(W.shortestClicks('tree', 'D', 'F').clicks, 4);
   assert.equal(W.shortestClicks('hybrid', 'D', 'F').clicks, 2);
   assert.equal(W.shortestClicks('network', 'D', 'F').clicks, 1);
-  printed('লিনিয়ার: 2, ট্রি: 4, হাইব্রিড: 2, নেটওয়ার্ক: 1 ক্লিক');
+  printed('লিনিয়ার: ২, ট্রি: ৪, হাইব্রিড: ২, নেটওয়ার্ক: ১ ক্লিক');
 
   // Invalid inputs -> null
   assert.equal(W.shortestClicks('star', 'A', 'B'), null);
@@ -275,6 +275,7 @@ test('BUG_CASES and checkBugAnswer cover all 6 HTML bug challenges cleanly', () 
   for (const c of W.BUG_CASES) {
     assert.ok(c.lines.length >= 1 && c.fixedLines.length >= 1);
     assert.ok(c.bugLine >= 1 && c.bugLine <= c.lines.length);
+    assert.notEqual(c.lines[c.bugLine - 1], c.fixedLines[c.bugLine - 1], `case ${c.id}: bugLine must point at the changed line`);
     assert.equal(c.options.length, 4);
     for (let opt = 0; opt < 4; opt++) {
       const res = W.checkBugAnswer(c.id, opt);

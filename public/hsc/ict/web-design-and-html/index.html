@@ -462,16 +462,16 @@ pre.code{background:var(--sheet);border:1.5px solid var(--rule);border-radius:16
 <span class="ans">ফুটারে colspan=&quot;2&quot; থাকায় মোট ২টি &lt;td&gt; লেগেছে (৩টি নয়)</span></div></details>
 
 <details class="ex"><summary><span class="q"><b>উদাহরণ ৮:</b> একটি 4×4 টেবিলে ১ম সারির ১ম কলামে <span class="mono">rowspan=&quot;2&quot;</span> (“বিভাগ”) এবং ১ম সারির ২য় কলামে <span class="mono">colspan=&quot;3&quot;</span> (“ব্যয় (টাকা)”) বসানো হলো। ২য় সারিতে (সাব-হেডার: বই, খাতা, কলম) মোট কয়টি <span class="mono">&lt;th&gt;</span> লিখতে হবে এবং পুরো টেবিলে মোট কয়টি সেল ট্যাগ (<span class="mono">&lt;th&gt;</span>/<span class="mono">&lt;td&gt;</span>) লাগবে?</span></summary><div class="sol">
-<div class="row"><b>প্রদত্ত</b><div>মোট গ্রিড ঘর = 4 × 4 = 16টি। ১ম সারিতে R1C1-এর <span class="mono">rowspan=&quot;2&quot;</span> এবং R1C2-এর <span class="mono">colspan=&quot;3&quot;</span>।</div></div>
+<div class="row"><b>প্রদত্ত</b><div>মোট গ্রিড ঘর = 4 × 4 = 16। ১ম সারিতে R1C1-এর <span class="mono">rowspan=&quot;2&quot;</span> এবং R1C2-এর <span class="mono">colspan=&quot;3&quot;</span>।</div></div>
 <div class="row fm"><b>সূত্র</b><div>বাদ পড়া সেল = (colspan × rowspan − 1)</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
-  <li>R1C1 (<span class="mono">rowspan=&quot;2&quot;</span>) নিচের R2C1 ঘরটি দখল করে (বাদ = 1×2 − 1 = 1টি)। তাই ২য় সারিতে ১ম কলামের জন্য কোনো <span class="mono">&lt;th&gt;</span> বসবে না।</li>
-  <li>R1C2 (<span class="mono">colspan=&quot;3&quot;</span>) ডানের R1C3 ও R1C4 দখল করে (বাদ = 3×1 − 1 = 2টি)। তাই ১ম সারিতে মাত্র <b>2টি</b> <span class="mono">&lt;th&gt;</span> বসবে।</li>
-  <li>২য় সারিতে বাকি ৩টি কলামের (C2, C3, C4) জন্য <b>3টি</b> <span class="mono">&lt;th&gt;</span> (বই, খাতা, কলম) বসবে।</li>
-  <li>৩য় ও ৪র্থ সারিতে কোনো স্প্যান নেই, তাই প্রতিটিতে 4টি করে মোট 8টি <span class="mono">&lt;td&gt;</span>।</li>
-  <li>পুরো টেবিলে মোট সেল ট্যাগ = 16 − (1 + 2) = <b>13টি</b> (2 + 3 + 4 + 4 = 13)।</li>
+  <li>R1C1 (<span class="mono">rowspan=&quot;2&quot;</span>) নিচের R2C1 ঘরটি দখল করে (বাদ পড়া ঘর: 1×2 − 1 = 1)। তাই ২য় সারিতে ১ম কলামের জন্য কোনো <span class="mono">&lt;th&gt;</span> বসবে না।</li>
+  <li>R1C2 (<span class="mono">colspan=&quot;3&quot;</span>) ডানের R1C3 ও R1C4 দখল করে (বাদ পড়া ঘর: 3×1 − 1 = 2)। তাই ১ম সারিতে মাত্র <b>২টি</b> <span class="mono">&lt;th&gt;</span> বসবে।</li>
+  <li>২য় সারিতে বাকি ৩টি কলামের (C2, C3, C4) জন্য <b>৩টি</b> <span class="mono">&lt;th&gt;</span> (বই, খাতা, কলম) বসবে।</li>
+  <li>৩য় ও ৪র্থ সারিতে কোনো স্প্যান নেই, তাই প্রতিটিতে ৪টি করে মোট ৮টি <span class="mono">&lt;td&gt;</span>।</li>
+  <li>পুরো টেবিলে মোট সেল ট্যাগ: 16 − (1 + 2) = 13 (2 + 3 + 4 + 4 = 13), অর্থাৎ <b>১৩টি</b>।</li>
 </ol></div>
-<span class="ans">২য় সারিতে 3টি &lt;th&gt;; পুরো টেবিলে মোট 13টি সেল ট্যাগ</span></div></details>
+<span class="ans">২য় সারিতে ৩টি &lt;th&gt;; পুরো টেবিলে মোট ১৩টি সেল ট্যাগ</span></div></details>
 </section>
 
 <!-- Section 4.5 -->
@@ -643,12 +643,12 @@ pre.code{background:var(--sheet);border:1.5px solid var(--rule);border-radius:16
 <details class="ex"><summary><span class="q"><b>উদাহরণ ১১ (বাড়তি জানা):</b> ওপরের ৬-পাতার (A থেকে F) মানচিত্রে পাতা <b>D (ফলাফল)</b> থেকে পাতা <b>F (যোগাযোগ)</b>-এ যেতে লিনিয়ার, ট্রি, হাইব্রিড ও নেটওয়ার্ক কাঠামোতে সর্বনিম্ন কতটি করে ক্লিক লাগে?</span></summary><div class="sol">
 <div class="row idea"><b>ধারণা</b><div>প্রতিটি সংযোগ (লিংক) পার হওয়া মানে ১টি ক্লিক। সবচেয়ে ছোট পথটিই সর্বনিম্ন ক্লিক সংখ্যা দেয়।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
-  <li><b>লিনিয়ার:</b> D → E → F = <b>2 ক্লিক</b> (A → F যেতে লাগত 5 ক্লিক)।</li>
-  <li><b>ট্রি:</b> D → B → A → C → F = <b>4 ক্লিক</b> (এক শাখা থেকে হোমপেজ ঘুরে অন্য শাখায়)।</li>
-  <li><b>হাইব্রিড:</b> D → E → F = <b>2 ক্লিক</b> (শর্টকাট লিংক থাকায় ২ ক্লিক সাশ্রয়!)।</li>
-  <li><b>নেটওয়ার্ক:</b> D → F = <b>1 ক্লিক</b> (সরাসরি লিংক)।</li>
+  <li><b>লিনিয়ার:</b> D → E → F = <b>২ ক্লিক</b> (A → F যেতে লাগত ৫ ক্লিক)।</li>
+  <li><b>ট্রি:</b> D → B → A → C → F = <b>৪ ক্লিক</b> (এক শাখা থেকে হোমপেজ ঘুরে অন্য শাখায়)।</li>
+  <li><b>হাইব্রিড:</b> D → E → F = <b>২ ক্লিক</b> (শর্টকাট লিংক থাকায় ২ ক্লিক সাশ্রয়!)।</li>
+  <li><b>নেটওয়ার্ক:</b> D → F = <b>১ ক্লিক</b> (সরাসরি লিংক)।</li>
 </ol></div>
-<span class="ans">লিনিয়ার: 2, ট্রি: 4, হাইব্রিড: 2, নেটওয়ার্ক: 1 ক্লিক</span></div></details>
+<span class="ans">লিনিয়ার: ২, ট্রি: ৪, হাইব্রিড: ২, নেটওয়ার্ক: ১ ক্লিক</span></div></details>
 </section>
 
 <!-- Reference Sheet (#formulas) -->
@@ -723,7 +723,7 @@ pre.code{background:var(--sheet);border:1.5px solid var(--rule);border-radius:16
 </ol></div>
 <span class="ans">(গ) sup/sub ও ol type=&quot;A&quot; start=&quot;3&quot; (li-এর ভেতরে ul) (ঘ) &lt;a&gt;-এর ভেতরে &lt;img&gt; ও ৬টি অ্যাট্রিবিউটের ব্যাখ্যা</span></div></details>
 
-<details class="ex"><summary><span class="q"><b>৩.</b> নিচের টেবিলটি একটি কলেজের ল্যাব পরীক্ষার সূচি। টেবিলের ওপরে ক্যাপশন থাকবে “ল্যাব সূচি”, একক বর্ডার (<span class="mono">border=&quot;1&quot; cellspacing=&quot;0&quot; cellpadding=&quot;6&quot;</span>) থাকবে:<br>• ১ম সারি (হেডার): “দিন” (<span class="mono">rowspan=&quot;2&quot;</span>) এবং “ব্যাচ” (<span class="mono">colspan=&quot;3&quot;</span>)।<br>• ২য় সারি (সাব-হেডার): “ক”, “খ”, “গ”।<br>• ৩য় সারি: “রবিবার”, “101”, “102”, “103”।<br>• ৪র্থ সারি: “সোমবার”, “201”, “202”, “203”।<br>(ক) <span class="mono">cellpadding</span> কী? (খ) টেবিলে <span class="mono">border=&quot;1&quot;</span> দেওয়ার পর <span class="mono">cellspacing=&quot;0&quot;</span> ব্যবহার না করলে কী হয়? (গ) উদ্দীপকের সম্পূর্ণ টেবিলটির HTML কোড লেখো। (ঘ) এটি 4×4 (মোট 16 ঘরের) ছক হওয়া সত্ত্বেও HTML কোডে মোট 13টি <span class="mono">&lt;th&gt;</span>/<span class="mono">&lt;td&gt;</span> ট্যাগ লাগল কেন? প্রতিটি সারি ধরে যুক্তিসহ বিশ্লেষণ করো।</span></summary><div class="sol">
+<details class="ex"><summary><span class="q"><b>৩.</b> নিচের টেবিলটি একটি কলেজের ল্যাব পরীক্ষার সূচি। টেবিলের ওপরে ক্যাপশন থাকবে “ল্যাব সূচি”, একক বর্ডার (<span class="mono">border=&quot;1&quot; cellspacing=&quot;0&quot; cellpadding=&quot;6&quot;</span>) থাকবে:<br>• ১ম সারি (হেডার): “দিন” (<span class="mono">rowspan=&quot;2&quot;</span>) এবং “ব্যাচ” (<span class="mono">colspan=&quot;3&quot;</span>)।<br>• ২য় সারি (সাব-হেডার): “ক”, “খ”, “গ”।<br>• ৩য় সারি: “রবিবার”, “101”, “102”, “103”।<br>• ৪র্থ সারি: “সোমবার”, “201”, “202”, “203”।<br>(ক) <span class="mono">cellpadding</span> কী? (খ) টেবিলে <span class="mono">border=&quot;1&quot;</span> দেওয়ার পর <span class="mono">cellspacing=&quot;0&quot;</span> ব্যবহার না করলে কী হয়? (গ) উদ্দীপকের সম্পূর্ণ টেবিলটির HTML কোড লেখো। (ঘ) এটি 4×4 (মোট ১৬ ঘরের) ছক হওয়া সত্ত্বেও HTML কোডে মোট ১৩টি <span class="mono">&lt;th&gt;</span>/<span class="mono">&lt;td&gt;</span> ট্যাগ লাগল কেন? প্রতিটি সারি ধরে যুক্তিসহ বিশ্লেষণ করো।</span></summary><div class="sol">
 <div class="row"><b>(ক)</b><div>টেবিলের প্রতিটি সেলের বর্ডার থেকে তার ভেতরের লেখার দূরত্ব (পিক্সেলে) নির্ধারণ করার অ্যাট্রিবিউটকে <span class="mono">cellpadding</span> বলে।</div></div>
 <div class="row"><b>(খ)</b><div>শুধু <span class="mono">border=&quot;1&quot;</span> দিলে প্রতিটি সেলের চারপাশে আলাদা বর্ডার আঁকা হয় এবং দুটি পাশের সেলের মাঝে সামান্য ফাঁক থাকে, ফলে জোড়া দাগ (double border) দেখায়। <span class="mono">cellspacing=&quot;0&quot;</span> দিলে সেলের বাইরের সেই ফাঁক শূন্য হয়ে ঘরগুলো একসাথে লেগে থাকে।</div></div>
 <div class="row"><b>(গ)</b><div><pre class="code">&lt;table border=&quot;1&quot; cellspacing=&quot;0&quot; cellpadding=&quot;6&quot;&gt;
@@ -743,12 +743,12 @@ pre.code{background:var(--sheet);border:1.5px solid var(--rule);border-radius:16
   &lt;/tbody&gt;
 &lt;/table&gt;</pre></div></div>
 <div class="row"><b>(ঘ)</b><ol class="steps">
-  <li>মোট গ্রিড ঘর = 4 × 4 = 16টি।</li>
-  <li>১ম সারির ১ম সেল (“দিন”) <span class="mono">rowspan=&quot;2&quot;</span> নেওয়ায় ২য় সারির ১ম ঘরের (R2C1) জায়গা দখল করে—এতে 1×2 − 1 = <b>1টি</b> ঘর বাদ পড়ে।</li>
-  <li>১ম সারির ২য় সেল (“ব্যাচ”) <span class="mono">colspan=&quot;3&quot;</span> নেওয়ায় ১ম সারির ৩য় ও ৪র্থ ঘরের (R1C3, R1C4) জায়গা দখল করে—এতে 3×1 − 1 = <b>2টি</b> ঘর বাদ পড়ে।</li>
-  <li>তাই সারি অনুযায়ী সেল সংখ্যা: ১ম সারিতে 2টি, ২য় সারিতে 3টি, ৩য় সারিতে 4টি, ৪র্থ সারিতে 4টি → মোট 2 + 3 + 4 + 4 = <b>13টি</b> (16 − 3 = 13)। বাদ পড়া ৩টি ঘর কোডে লিখলে টেবিলের ডানদিকে বাড়তি ঘর বেরিয়ে কাঠামো ভেঙে যাবে।</li>
+  <li>মোট গ্রিড ঘর = 4 × 4 = 16 (মোট ১৬টি ঘর)।</li>
+  <li>১ম সারির ১ম সেল (“দিন”) <span class="mono">rowspan=&quot;2&quot;</span> নেওয়ায় ২য় সারির ১ম ঘরের (R2C1) জায়গা দখল করে—এতে 1×2 − 1 = 1, অর্থাৎ <b>১টি</b> ঘর বাদ পড়ে।</li>
+  <li>১ম সারির ২য় সেল (“ব্যাচ”) <span class="mono">colspan=&quot;3&quot;</span> নেওয়ায় ১ম সারির ৩য় ও ৪র্থ ঘরের (R1C3, R1C4) জায়গা দখল করে—এতে 3×1 − 1 = 2, অর্থাৎ <b>২টি</b> ঘর বাদ পড়ে।</li>
+  <li>তাই সারি অনুযায়ী সেল সংখ্যা: ১ম সারিতে ২টি, ২য় সারিতে ৩টি, ৩য় সারিতে ৪টি, ৪র্থ সারিতে ৪টি → মোট 2 + 3 + 4 + 4 = 13 (16 − 3 = 13), অর্থাৎ <b>১৩টি</b>। বাদ পড়া ৩টি ঘর কোডে লিখলে টেবিলের ডানদিকে বাড়তি ঘর বেরিয়ে কাঠামো ভেঙে যাবে।</li>
 </ol></div>
-<span class="ans">(গ) caption, thead, tbody ও rowspan/colspan সহ টেবিল (ঘ) 16 − (1 + 2) = 13টি সেল ট্যাগ</span></div></details>
+<span class="ans">(গ) caption, thead, tbody ও rowspan/colspan সহ টেবিল (ঘ) 16 − (1 + 2) = 13 (মোট ১৩টি সেল ট্যাগ)</span></div></details>
 
 <details class="ex"><summary><span class="q"><b>৪.</b> সাদিয়া একটি বাংলা বইয়ের দোকানের ওয়েবসাইট বানাচ্ছে। সে পাতার <span class="mono">&lt;head&gt;</span>-এ প্রথমে একটি External CSS ফাইল (<span class="mono">p &#123; color: navy; padding: 8px; &#125;</span>) যুক্ত করল, তার নিচে Internal <span class="mono">&lt;style&gt;</span>-এ লিখল <span class="mono">div &#123; border: 2px solid gray; margin: 10px; &#125; p &#123; color: darkgreen; &#125;</span>। এরপর একটি <span class="mono">&lt;div&gt;</span>-এর ভেতরে দুটি <span class="mono">&lt;p&gt;</span> দিল—দ্বিতীয় <span class="mono">&lt;p&gt;</span>-এর ভেতরে <span class="mono">style=&quot;color: crimson;&quot;</span> এবং শুধু “২০% ছাড়” অংশটি <span class="mono">&lt;span&gt;</span>-এ রাখল।<br>(ক) ওয়্যারফ্রেম কী? (খ) বাংলা ওয়েবপেজে <span class="mono">&lt;meta charset=&quot;utf-8&quot;&gt;</span> এবং <span class="mono">lang=&quot;bn&quot;</span> কেন ব্যবহার করা হয়? (গ) সাদিয়ার দুটি <span class="mono">&lt;p&gt;</span> এলিমেন্টের চূড়ান্ত রং ও <span class="mono">padding</span> কী হবে—স্টাইল ওভাররাইডিংয়ের নিয়মসহ ব্যাখ্যা করো। (ঘ) ওয়েবসাইটটি সবার জন্য চালু করতে ডোমেইন, হোস্টিং এবং সার্চ ইঞ্জিন কীভাবে ভূমিকা রাখবে, বিশ্লেষণ করো।</span></summary><div class="sol">
 <div class="row"><b>(ক)</b><div>কোড লেখার আগে ওয়েবপেজের প্রতিটি অংশ (শিরোনাম, মেনু, ছবি, লেখা) কোথায় বসবে তা দেখানোর জন্য তৈরি কাঠামোগত খসড়া নকশাকে ওয়্যারফ্রেম (wireframe) বলে।</div></div>
@@ -1115,12 +1115,27 @@ pre.code{background:var(--sheet);border:1.5px solid var(--rule);border-radius:16
       el('text', { x: ax + cw / 2, y: ay + ch / 2 + 4, 'text-anchor': 'middle', style: 'font:600 10.5px var(--mono);fill:var(--b)', text: '✕ ' + ac.label }, tbSvg);
     });
 
-    const masterLabel = 'R' + spanRow + 'C' + spanCol + (m.effColspan > 1 || m.effRowspan > 1 ? ' (' + m.effColspan + '×' + m.effRowspan + ')' : '');
-    el('text', {
-      x: mx + cw / 2, y: my + ch / 2 + 5, 'text-anchor': 'middle',
-      style: 'font:700 12px var(--mono);fill:var(' + (m.overflows ? '--ink' : '--a') + ')',
-      text: masterLabel
-    }, tbSvg);
+    const hasSpan = m.effColspan > 1 || m.effRowspan > 1;
+    const mCol = m.overflows ? '--ink' : '--a';
+    if (hasSpan && cw < 84) {
+      el('text', {
+        x: mx + cw / 2, y: my + ch / 2 - 2, 'text-anchor': 'middle',
+        style: 'font:700 10.5px var(--mono);fill:var(' + mCol + ')',
+        text: 'R' + spanRow + 'C' + spanCol
+      }, tbSvg);
+      el('text', {
+        x: mx + cw / 2, y: my + ch / 2 + 10, 'text-anchor': 'middle',
+        style: 'font:700 9.5px var(--mono);fill:var(' + mCol + ')',
+        text: '(' + m.effColspan + '×' + m.effRowspan + ')'
+      }, tbSvg);
+    } else {
+      const masterLabel = 'R' + spanRow + 'C' + spanCol + (hasSpan ? ' (' + m.effColspan + '×' + m.effRowspan + ')' : '');
+      el('text', {
+        x: mx + cw / 2, y: my + ch / 2 + 4, 'text-anchor': 'middle',
+        style: 'font:700 ' + (cw < 84 ? 11 : 12) + 'px var(--mono);fill:var(' + mCol + ')',
+        text: masterLabel
+      }, tbSvg);
+    }
 
     if (m.overflows) {
       tbWarn.hidden = false;
@@ -1142,12 +1157,12 @@ pre.code{background:var(--sheet);border:1.5px solid var(--rule);border-radius:16
 
     const steps = [];
     if (m.absorbedCoords.length) {
-      steps.push(['যে ঘরগুলো স্প্যানে ঢাকা পড়ে কোড থেকে বাদ গেছে', m.absorbedCoords.map(x => x.label).join(', ') + ' (মোট ' + m.disappearedCount + 'টি)']);
+      steps.push(['যে ঘরগুলো স্প্যানে ঢাকা পড়ে কোড থেকে বাদ গেছে', m.absorbedCoords.map(x => x.label).join(', ') + ' (মোট ' + bn(m.disappearedCount) + 'টি)']);
     } else {
-      steps.push(['কোনো ঘর বাদ পড়েনি (colspan = 1, rowspan = 1)', 'সব ' + m.totalGridCells + 'টি ঘরই আলাদা <td>']);
+      steps.push(['কোনো ঘর বাদ পড়েনি (colspan = 1, rowspan = 1)', 'সব ' + bn(m.totalGridCells) + 'টি ঘরই আলাদা &lt;td&gt;']);
     }
-    const perRow = m.rowTdCounts.map((cnt, i) => 'সারি ' + (i + 1) + ': ' + cnt + 'টি').join(' · ');
-    steps.push(['প্রতি সারিতে <td> ট্যাগের সংখ্যা', perRow + ' (যোগফল = ' + m.emittedTdCount + ')']);
+    const perRow = m.rowTdCounts.map((cnt, i) => 'সারি ' + bn(i + 1) + ': ' + bn(cnt) + 'টি').join(' · ');
+    steps.push(['প্রতি সারিতে &lt;td&gt; ট্যাগের সংখ্যা', perRow + ' (যোগফল = ' + m.emittedTdCount + ')']);
     if (m.overflows) {
       steps.push(['সীমা ছাড়ানোর নিয়ম', 'বাকি কলাম ' + m.maxColspan + ' ও বাকি সারি ' + m.maxRowspan + '; এর বেশি স্প্যান দিলে টেবিলের আকার নষ্ট হয়']);
     }
@@ -1363,30 +1378,30 @@ pre.code{background:var(--sheet);border:1.5px solid var(--rule);border-radius:16
   /* ---------- MCQ: 24 questions (6×ক, 6×খ, 6×গ, 6×ঘ), all in-book syllabus ---------- */
   const R = String.raw;
   const Q = [
-    ['ওয়ার্ল্ড ওয়াইড ওয়েব (WWW)-এর উদ্ভাবক কে?', ['টিম বার্নার্স-লি', 'চার্লস ব্যাবেজ', 'অ্যালান টিউরিং', 'ভিন্টন সার্ফ'], 0, '১৯৮৯ সালে CERN-এ টিম বার্নার্স-লি WWW প্রস্তাব করেন ও প্রথম ব্রাউজার বানান। ভিন্টন সার্ফ TCP/IP প্রোটোকলের অন্যতম সহ-উদ্ভাবক, WWW-এর নন।'],
-    ['ডোমেইন নেমকে (যেমন example.com) সংশ্লিষ্ট IP অ্যাড্রেসে রূপান্তর করে কোনটি?', ['HTTP', 'DNS', 'HTML', 'FTP'], 1, 'DNS (Domain Name System) ইন্টারনেটের ফোনবুকের মতো ডোমেইন নেমকে সংখ্যাসূচক IP অ্যাড্রেসে বদলে দেয়। HTTP হলো ওয়েবপেজ আদান-প্রদানের প্রোটোকল।'],
-    ['HTTPS এবং HTTP-এর ডিফল্ট পোর্ট নম্বর যথাক্রমে কত?', ['80 ও 443', '21 ও 80', '443 ও 80', '443 ও 25'], 2, 'নিরাপদ HTTPS চলে পোর্ট 443-এ এবং সাধারণ HTTP চলে পোর্ট 80-এ। প্রশ্নটিতে HTTPS আগে চাওয়া হয়েছে, তাই 443 ও 80 সঠিক; 80 ও 443 ক্রম উল্টো।'],
-    ['যে ওয়েবসাইটের তথ্য সবার জন্য একই থাকে এবং কোড পরিবর্তন না করলে বদলায় না, তাকে কী বলে?', ['ডাইনামিক ওয়েবসাইট', 'পোর্টাল', 'ক্লায়েন্ট অ্যাপ', 'স্ট্যাটিক ওয়েবসাইট'], 3, 'স্ট্যাটিক ওয়েবসাইট শুধু HTML/CSS-এ তৈরি স্থির পাতা দেখায়। ডাইনামিক ওয়েবসাইট ডেটাবেজ ও ব্যবহারকারীর ইনপুট অনুযায়ী তাৎক্ষণিকভাবে বদলায়।'],
+    ['ওয়ার্ল্ড ওয়াইড ওয়েব (WWW)-এর উদ্ভাবক কে?', ['চার্লস ব্যাবেজ', 'অ্যালান টিউরিং', 'টিম বার্নার্স-লি', 'ভিন্টন সার্ফ'], 2, '১৯৮৯ সালে CERN-এ টিম বার্নার্স-লি WWW প্রস্তাব করেন ও প্রথম ব্রাউজার বানান। ভিন্টন সার্ফ TCP/IP প্রোটোকলের অন্যতম সহ-উদ্ভাবক, WWW-এর নন।'],
+    ['ডোমেইন নেমকে (যেমন example.com) সংশ্লিষ্ট IP অ্যাড্রেসে রূপান্তর করে কোনটি?', ['DNS', 'HTTP', 'HTML', 'FTP'], 0, 'DNS (Domain Name System) ইন্টারনেটের ফোনবুকের মতো ডোমেইন নেমকে সংখ্যাসূচক IP অ্যাড্রেসে বদলে দেয়। HTTP হলো ওয়েবপেজ আদান-প্রদানের প্রোটোকল।'],
+    ['HTTPS এবং HTTP-এর ডিফল্ট পোর্ট নম্বর যথাক্রমে কত?', ['80 ও 443', '21 ও 80', '443 ও 25', '443 ও 80'], 3, 'নিরাপদ HTTPS চলে পোর্ট 443-এ এবং সাধারণ HTTP চলে পোর্ট 80-এ। প্রশ্নটিতে HTTPS আগে চাওয়া হয়েছে, তাই 443 ও 80 সঠিক; 80 ও 443 ক্রম উল্টো।'],
+    ['যে ওয়েবসাইটের তথ্য সবার জন্য একই থাকে এবং কোড পরিবর্তন না করলে বদলায় না, তাকে কী বলে?', ['ডাইনামিক ওয়েবসাইট', 'স্ট্যাটিক ওয়েবসাইট', 'ক্লায়েন্ট অ্যাপ', 'পোর্টাল'], 1, 'স্ট্যাটিক ওয়েবসাইট শুধু HTML/CSS-এ তৈরি স্থির পাতা দেখায়। ডাইনামিক ওয়েবসাইট ডেটাবেজ ও ব্যবহারকারীর ইনপুট অনুযায়ী তাৎক্ষণিকভাবে বদলায়।'],
     ['নিচের কোনটি সার্ভার-সাইড (Server-side) প্রোগ্রামিং ভাষার উদাহরণ?', ['Python ও PHP', 'HTML ও CSS', 'শুধু HTML', 'XML ও CSS'], 0, 'Python, PHP, Java ও Ruby সার্ভারের ভেতরে চলে ডাইনামিক পাতা তৈরি করে। HTML ও CSS হলো ক্লায়েন্ট-সাইড (ব্রাউজারে চলে) মার্কআপ ও স্টাইল ভাষা।'],
-    ['<span class="mono">https://notice.example.com/2026/exam.html</span> ঠিকানায় <span class="mono">notice.example.com</span> অংশটি কী?', ['প্রোটোকল', 'ডোমেইন নেম', 'ফাইলের নাম', 'পাথ'], 1, '<span class="mono">://</span>-এর পর এবং প্রথম <span class="mono">/</span>-এর আগের অংশটুকু ডোমেইন নেম। <span class="mono">https</span> হলো প্রোটোকল আর <span class="mono">exam.html</span> হলো ফাইলের নাম।'],
+    ['<span class="mono">https://notice.example.com/2026/exam.html</span> ঠিকানায় <span class="mono">notice.example.com</span> অংশটি কী?', ['প্রোটোকল', 'ফাইলের নাম', 'পাথ', 'ডোমেইন নেম'], 3, '<span class="mono">://</span>-এর পর এবং প্রথম <span class="mono">/</span>-এর আগের অংশটুকু ডোমেইন নেম। <span class="mono">https</span> হলো প্রোটোকল আর <span class="mono">exam.html</span> হলো ফাইলের নাম।'],
     ['HTML কী ধরনের ভাষা?', ['উচ্চস্তরের প্রোগ্রামিং ভাষা', 'অ্যাসেম্বলি ভাষা', 'মার্কআপ ভাষা', 'কুয়েরি ভাষা'], 2, 'HTML (HyperText Markup Language) হলো মার্কআপ ভাষা—এটি ট্যাগ দিয়ে ডকুমেন্টের কাঠামো চিহ্নিত করে। এতে লুপ বা গাণিতিক গণনা হয় না, তাই এটি প্রোগ্রামিং ভাষা নয়।'],
-    ['একটি HTML ডকুমেন্ট যে HTML5 মানদণ্ডে লেখা তা ব্রাউজারকে জানাতে সবার ওপরে কী লেখা হয়?', ['<span class="mono">&lt;html5&gt;</span>', '<span class="mono">&lt;meta html=&quot;5&quot;&gt;</span>', '<span class="mono">&lt;head version=&quot;5&quot;&gt;</span>', '<span class="mono">&lt;!DOCTYPE html&gt;</span>'], 3, '<span class="mono">&lt;!DOCTYPE html&gt;</span> ঘোষণাটি ব্রাউজারকে মানসম্মত HTML5 মোডে পাতাটি রেন্ডার করতে নির্দেশ দেয়। <span class="mono">&lt;html5&gt;</span> নামে কোনো ট্যাগ নেই।'],
-    ['নিচের কোনটি ফাঁকা বা এম্পটি (void/empty) ট্যাগের দল?', ['<span class="mono">&lt;br&gt;, &lt;hr&gt;, &lt;img&gt;</span>', '<span class="mono">&lt;p&gt;, &lt;br&gt;, &lt;div&gt;</span>', '<span class="mono">&lt;a&gt;, &lt;img&gt;, &lt;span&gt;</span>', '<span class="mono">&lt;h1&gt;, &lt;hr&gt;, &lt;li&gt;</span>'], 0, '<span class="mono">&lt;br&gt;</span>, <span class="mono">&lt;hr&gt;</span> ও <span class="mono">&lt;img&gt;</span>—এই তিনটির কোনো ক্লোজিং ট্যাগ নেই। অন্য অপশনগুলোতে <span class="mono">&lt;p&gt;</span>, <span class="mono">&lt;a&gt;</span> বা <span class="mono">&lt;h1&gt;</span> কনটেইনার ট্যাগ আছে।'],
-    ['HTML-এ সবচেয়ে বড় এবং সবচেয়ে ছোট শিরোনাম (heading) ট্যাগ কোন দুটি?', ['<span class="mono">&lt;h6&gt;</span> সবচেয়ে বড়, <span class="mono">&lt;h1&gt;</span> সবচেয়ে ছোট', '<span class="mono">&lt;h1&gt;</span> সবচেয়ে বড়, <span class="mono">&lt;h6&gt;</span> সবচেয়ে ছোট', '<span class="mono">&lt;head&gt;</span> সবচেয়ে বড়, <span class="mono">&lt;h6&gt;</span> সবচেয়ে ছোট', '<span class="mono">&lt;h1&gt;</span> সবচেয়ে বড়, <span class="mono">&lt;h5&gt;</span> সবচেয়ে ছোট'], 1, 'শিরোনাম ট্যাগ <span class="mono">h1</span> থেকে <span class="mono">h6</span> পর্যন্ত ৬টি; <span class="mono">h1</span> সবচেয়ে বড় এবং <span class="mono">h6</span> সবচেয়ে ছোট। <span class="mono">&lt;head&gt;</span> শিরোনাম নয়, ডকুমেন্টের মেটাডেটা ধারক।'],
-    ['ওয়েবপেজে <span class="mono">H<sub>2</sub>O</span> এবং <span class="mono">x<sup>3</sup></span> লিখতে যথাক্রমে কোন ট্যাগ দুটি ব্যবহার করতে হয়?', ['<span class="mono">&lt;sup&gt;</span> ও <span class="mono">&lt;sub&gt;</span>', '<span class="mono">&lt;down&gt;</span> ও <span class="mono">&lt;up&gt;</span>', '<span class="mono">&lt;sub&gt;</span> ও <span class="mono">&lt;sup&gt;</span>', '<span class="mono">&lt;small&gt;</span> ও <span class="mono">&lt;big&gt;</span>'], 2, 'নিচে নামাতে <span class="mono">&lt;sub&gt;</span> (subscript) আর ওপরে তুলতে <span class="mono">&lt;sup&gt;</span> (superscript) লাগে। প্রথম অপশনে ক্রম উল্টে দেওয়া আছে।'],
-    ['HTML ট্যাগের সঠিক নেস্টিং কোনটি?', ['<span class="mono">&lt;p&gt;&lt;em&gt;বাংলা&lt;/p&gt;&lt;/em&gt;</span>', '<span class="mono">&lt;p&gt;&lt;b&gt;বাংলা&lt;/p&gt;&lt;/b&gt;</span>', '<span class="mono">&lt;strong&gt;&lt;p&gt;বাংলা&lt;/strong&gt;&lt;/p&gt;</span>', '<span class="mono">&lt;p&gt;&lt;em&gt;বাংলা&lt;/em&gt;&lt;/p&gt;</span>'], 3, 'ভেতরে যে ট্যাগ পরে খোলা হয়েছে (<span class="mono">&lt;em&gt;</span>), সেটি আগে বন্ধ (<span class="mono">&lt;/em&gt;</span>) করতে হয়। অন্য তিনটিতে ট্যাগ ওভারল্যাপ হয়েছে।'],
-    ['<span class="mono">&lt;ol type=&quot;A&quot; start=&quot;4&quot;&gt;</span> দিয়ে শুরু হওয়া তালিকার প্রথম আইটেমের সামনে কী বসবে?', ['D', '4', 'E', 'C'], 0, 'ইংরেজি বর্ণমালায় ৪র্থ অক্ষর হলো D (A=1, B=2, C=3, D=4)। <span class="mono">type=&quot;A&quot;</span> থাকায় সংখ্যা 4 নয়, অক্ষর D দেখাবে।'],
-    ['হাইপারলিংকটি নতুন ব্রাউজার ট্যাবে খুলতে <span class="mono">&lt;a&gt;</span> ট্যাগে কোন অ্যাট্রিবিউট ও মান দিতে হয়?', ['<span class="mono">open=&quot;new&quot;</span>', '<span class="mono">target=&quot;_blank&quot;</span>', '<span class="mono">href=&quot;_blank&quot;</span>', '<span class="mono">tab=&quot;new&quot;</span>'], 1, '<span class="mono">target=&quot;_blank&quot;</span> লিংকটিকে নতুন ট্যাবে খোলে। <span class="mono">href</span>-এ গন্তব্য URL বসে, <span class="mono">_blank</span> নয়।'],
-    ['কোনো কারণে <span class="mono">&lt;img&gt;</span> ট্যাগের ছবিটি লোড না হলে ব্রাউজার কোন অ্যাট্রিবিউটের লেখাটি দেখায়?', ['<span class="mono">src</span>', '<span class="mono">title</span>', '<span class="mono">alt</span>', '<span class="mono">caption</span>'], 2, '<span class="mono">alt</span> (alternative text) ছবি না এলে বিকল্প বিবরণ দেখায় এবং স্ক্রিন রিডারে সাহায্য করে। <span class="mono">title</span> শুধু মাউস রাখলে টুলটিপ দেখায়।'],
-    ['একটি 3×4 (৩ সারি, ৪ কলাম) টেবিলের ১ম সারির ১ম ঘরে <span class="mono">colspan=&quot;2&quot; rowspan=&quot;2&quot;</span> বসালে মোট কয়টি <span class="mono">&lt;td&gt;</span> কোড থেকে বাদ পড়বে?', ['1টি', '2টি', '4টি', '3টি'], 3, 'সূত্র: বাদ পড়া সেল = (colspan × rowspan) − 1 = (2 × 2) − 1 = 3টি। মোট দখলকৃত ঘর 4টি, তার মধ্যে মূল সেলটি নিজে ১টি, তাই বাদ পড়ে 3টি।'],
-    ['টেবিলের একটি সেলের বর্ডার থেকে তার ভেতরের লেখার দূরত্ব বাড়াতে কোন অ্যাট্রিবিউট ব্যবহার হয়?', ['<span class="mono">cellpadding</span>', '<span class="mono">cellspacing</span>', '<span class="mono">border</span>', '<span class="mono">colspan</span>'], 0, '<span class="mono">cellpadding</span> সেলের ভেতরের ফাঁকা জায়গা বাড়ায়। <span class="mono">cellspacing</span> বাড়ায় দুটি আলাদা সেলের মাঝের বাইরের ফাঁক।'],
+    ['একটি HTML ডকুমেন্ট যে HTML5 মানদণ্ডে লেখা তা ব্রাউজারকে জানাতে সবার ওপরে কী লেখা হয়?', ['<span class="mono">&lt;html5&gt;</span>', '<span class="mono">&lt;!DOCTYPE html&gt;</span>', '<span class="mono">&lt;head version=&quot;5&quot;&gt;</span>', '<span class="mono">&lt;meta html=&quot;5&quot;&gt;</span>'], 1, '<span class="mono">&lt;!DOCTYPE html&gt;</span> ঘোষণাটি ব্রাউজারকে মানসম্মত HTML5 মোডে পাতাটি রেন্ডার করতে নির্দেশ দেয়। <span class="mono">&lt;html5&gt;</span> নামে কোনো ট্যাগ নেই।'],
+    ['নিচের কোনটি ফাঁকা বা এম্পটি (void/empty) ট্যাগের দল?', ['<span class="mono">&lt;p&gt;, &lt;br&gt;, &lt;div&gt;</span>', '<span class="mono">&lt;a&gt;, &lt;img&gt;, &lt;span&gt;</span>', '<span class="mono">&lt;h1&gt;, &lt;hr&gt;, &lt;li&gt;</span>', '<span class="mono">&lt;br&gt;, &lt;hr&gt;, &lt;img&gt;</span>'], 3, '<span class="mono">&lt;br&gt;</span>, <span class="mono">&lt;hr&gt;</span> ও <span class="mono">&lt;img&gt;</span>—এই তিনটির কোনো ক্লোজিং ট্যাগ নেই। অন্য অপশনগুলোতে <span class="mono">&lt;p&gt;</span>, <span class="mono">&lt;a&gt;</span> বা <span class="mono">&lt;h1&gt;</span> কনটেইনার ট্যাগ আছে।'],
+    ['HTML-এ সবচেয়ে বড় এবং সবচেয়ে ছোট শিরোনাম (heading) ট্যাগ কোন দুটি?', ['<span class="mono">&lt;h1&gt;</span> সবচেয়ে বড়, <span class="mono">&lt;h6&gt;</span> সবচেয়ে ছোট', '<span class="mono">&lt;h6&gt;</span> সবচেয়ে বড়, <span class="mono">&lt;h1&gt;</span> সবচেয়ে ছোট', '<span class="mono">&lt;head&gt;</span> সবচেয়ে বড়, <span class="mono">&lt;h6&gt;</span> সবচেয়ে ছোট', '<span class="mono">&lt;h1&gt;</span> সবচেয়ে বড়, <span class="mono">&lt;h5&gt;</span> সবচেয়ে ছোট'], 0, 'শিরোনাম ট্যাগ <span class="mono">h1</span> থেকে <span class="mono">h6</span> পর্যন্ত ৬টি; <span class="mono">h1</span> সবচেয়ে বড় এবং <span class="mono">h6</span> সবচেয়ে ছোট। <span class="mono">&lt;head&gt;</span> শিরোনাম নয়, ডকুমেন্টের মেটাডেটা ধারক।'],
+    ['ওয়েবপেজে <span class="mono">H<sub>2</sub>O</span> এবং <span class="mono">x<sup>3</sup></span> লিখতে যথাক্রমে কোন ট্যাগ দুটি ব্যবহার করতে হয়?', ['<span class="mono">&lt;sup&gt;</span> ও <span class="mono">&lt;sub&gt;</span>', '<span class="mono">&lt;sub&gt;</span> ও <span class="mono">&lt;sup&gt;</span>', '<span class="mono">&lt;down&gt;</span> ও <span class="mono">&lt;up&gt;</span>', '<span class="mono">&lt;small&gt;</span> ও <span class="mono">&lt;big&gt;</span>'], 1, 'নিচে নামাতে <span class="mono">&lt;sub&gt;</span> (subscript) আর ওপরে তুলতে <span class="mono">&lt;sup&gt;</span> (superscript) লাগে। <span class="mono">&lt;sup&gt;</span> ও <span class="mono">&lt;sub&gt;</span> অপশনটিতে ক্রম উল্টে দেওয়া আছে।'],
+    ['HTML ট্যাগের সঠিক নেস্টিং কোনটি?', ['<span class="mono">&lt;p&gt;&lt;em&gt;বাংলা&lt;/p&gt;&lt;/em&gt;</span>', '<span class="mono">&lt;p&gt;&lt;b&gt;বাংলা&lt;/p&gt;&lt;/b&gt;</span>', '<span class="mono">&lt;p&gt;&lt;em&gt;বাংলা&lt;/em&gt;&lt;/p&gt;</span>', '<span class="mono">&lt;strong&gt;&lt;p&gt;বাংলা&lt;/strong&gt;&lt;/p&gt;</span>'], 2, 'ভেতরে যে ট্যাগ পরে খোলা হয়েছে (<span class="mono">&lt;em&gt;</span>), সেটি আগে বন্ধ (<span class="mono">&lt;/em&gt;</span>) করতে হয়। অন্য তিনটিতে ট্যাগ ওভারল্যাপ হয়েছে।'],
+    ['<span class="mono">&lt;ol type=&quot;A&quot; start=&quot;4&quot;&gt;</span> দিয়ে শুরু হওয়া তালিকার প্রথম আইটেমের সামনে কী বসবে?', ['4', 'D', 'E', 'C'], 1, 'ইংরেজি বর্ণমালায় ৪র্থ অক্ষর হলো D (A=1, B=2, C=3, D=4)। <span class="mono">type=&quot;A&quot;</span> থাকায় সংখ্যা 4 নয়, অক্ষর D দেখাবে।'],
+    ['হাইপারলিংকটি নতুন ব্রাউজার ট্যাবে খুলতে <span class="mono">&lt;a&gt;</span> ট্যাগে কোন অ্যাট্রিবিউট ও মান দিতে হয়?', ['<span class="mono">open=&quot;new&quot;</span>', '<span class="mono">href=&quot;_blank&quot;</span>', '<span class="mono">tab=&quot;new&quot;</span>', '<span class="mono">target=&quot;_blank&quot;</span>'], 3, '<span class="mono">target=&quot;_blank&quot;</span> লিংকটিকে নতুন ট্যাবে খোলে। <span class="mono">href</span>-এ গন্তব্য URL বসে, <span class="mono">_blank</span> নয়।'],
+    ['কোনো কারণে <span class="mono">&lt;img&gt;</span> ট্যাগের ছবিটি লোড না হলে ব্রাউজার কোন অ্যাট্রিবিউটের লেখাটি দেখায়?', ['<span class="mono">alt</span>', '<span class="mono">src</span>', '<span class="mono">title</span>', '<span class="mono">caption</span>'], 0, '<span class="mono">alt</span> (alternative text) ছবি না এলে বিকল্প বিবরণ দেখায় এবং স্ক্রিন রিডারে সাহায্য করে। <span class="mono">title</span> শুধু মাউস রাখলে টুলটিপ দেখায়।'],
+    ['একটি 3×4 (৩ সারি, ৪ কলাম) টেবিলের ১ম সারির ১ম ঘরে <span class="mono">colspan=&quot;2&quot; rowspan=&quot;2&quot;</span> বসালে মোট কয়টি <span class="mono">&lt;td&gt;</span> কোড থেকে বাদ পড়বে?', ['১টি', '২টি', '৩টি', '৪টি'], 2, 'সূত্র: বাদ পড়া সেল = (colspan × rowspan) − 1 = (2 × 2) − 1 = 3 (অর্থাৎ ৩টি)। মোট দখলকৃত ঘর ৪টি, তার মধ্যে মূল সেলটি নিজে ১টি, তাই বাদ পড়ে ৩টি।'],
+    ['টেবিলের একটি সেলের বর্ডার থেকে তার ভেতরের লেখার দূরত্ব বাড়াতে কোন অ্যাট্রিবিউট ব্যবহার হয়?', ['<span class="mono">cellspacing</span>', '<span class="mono">border</span>', '<span class="mono">colspan</span>', '<span class="mono">cellpadding</span>'], 3, '<span class="mono">cellpadding</span> সেলের ভেতরের ফাঁকা জায়গা বাড়ায়। <span class="mono">cellspacing</span> বাড়ায় দুটি আলাদা সেলের মাঝের বাইরের ফাঁক।'],
     ['HTML কোডে এমন মন্তব্য (comment) লিখতে কোন চিহ্ন ব্যবহার হয় যা ব্রাউজারে দেখা যাবে না?', ['<span class="mono">// মন্তব্য</span>', '<span class="mono">&lt;!-- মন্তব্য --&gt;</span>', '<span class="mono">/* মন্তব্য */</span>', '<span class="mono">&lt;comment&gt;মন্তব্য&lt;/comment&gt;</span>'], 1, 'HTML কমেন্ট লেখা হয় <span class="mono">&lt;!-- ... --&gt;</span> দিয়ে। <span class="mono">/* ... */</span> হলো CSS কমেন্ট আর <span class="mono">//</span> হলো JS/C কমেন্ট।'],
-    ['সব কম্পিউটারে ওয়েবপেজের বাংলা লেখা সঠিকভাবে দেখাতে <span class="mono">&lt;head&gt;</span>-এর ভেতরে কোন ট্যাগটি জরুরি?', ['<span class="mono">&lt;font lang=&quot;bn&quot;&gt;</span>', '<span class="mono">&lt;bangla charset=&quot;on&quot;&gt;</span>', '<span class="mono">&lt;meta charset=&quot;utf-8&quot;&gt;</span>', '<span class="mono">&lt;title charset=&quot;utf-8&quot;&gt;</span>'], 2, '<span class="mono">&lt;meta charset=&quot;utf-8&quot;&gt;</span> ইউনিকোড UTF-8 এনকোডিং চালু করে, যা বাংলাসহ সব ভাষা সমর্থন করে। <span class="mono">&lt;title&gt;</span>-এ <span class="mono">charset</span> অ্যাট্রিবিউট হয় না।'],
-    ['একটি অনুচ্ছেদের মাঝের শুধু দুটি শব্দকে লাল রং করতে কোন ট্যাগটি সবচেয়ে উপযুক্ত?', ['<span class="mono">&lt;div&gt;</span>', '<span class="mono">&lt;hr&gt;</span>', '<span class="mono">&lt;table&gt;</span>', '<span class="mono">&lt;span&gt;</span>'], 3, '<span class="mono">&lt;span&gt;</span> ইনলাইন এলিমেন্ট হওয়ায় লাইন না ভেঙেই নির্দিষ্ট শব্দে স্টাইল দেয়। <span class="mono">&lt;div&gt;</span> ব্লক এলিমেন্ট হওয়ায় নতুন লাইনে ভেঙে যেত।'],
-    ['একটি <span class="mono">&lt;p&gt;</span> ট্যাগে External CSS-এ <span class="mono">color: blue;</span>, Internal CSS-এ <span class="mono">color: green;</span> এবং Inline <span class="mono">style=&quot;color: red;&quot;</span> থাকলে লেখাটি কোন রঙের দেখাবে?', ['red (লাল)', 'green (সবুজ)', 'blue (নীল)', 'কালো'], 0, 'স্টাইল ওভাররাইডিংয়ের নিয়মে সরাসরি ট্যাগে লেখা Inline CSS-এর অগ্রাধিকার Internal ও External দুটোর চেয়েই বেশি। তাই লাল (red) দেখাবে।'],
-    ['CSS-এ <span class="mono">rgba(0, 0, 0, 0.2)</span> রংটি কী নির্দেশ করে?', ['২০% স্বচ্ছ সাদা', '২০% গাঢ় (হালকা স্বচ্ছ) কালো', 'পুরো গাঢ় নীল', '৮০% গাঢ় লাল'], 1, 'RGB-তে <span class="mono">(0, 0, 0)</span> হলো কালো (সাদা হলো <span class="mono">255, 255, 255</span>) এবং চতুর্থ মান <span class="mono">0.2</span> হলো ২০% স্বচ্ছতা (opacity)।'],
-    ['ওয়েবসাইট তৈরির আগে পাতার কোন অংশে কী বসবে তার কাঠামোগত খসড়া নকশাকে কী বলে?', ['হোস্টিং', 'ডোমেইন', 'ওয়্যারফ্রেম', 'সার্চ ইঞ্জিন'], 2, 'কোড লেখার আগে তৈরি পাতার কাঠামোগত খসড়া নকশাকে ওয়্যারফ্রেম (wireframe) বলে। হোস্টিং হলো সার্ভারে ফাইল রাখার জায়গা।'],
-    ['সার্চ ইঞ্জিন ওয়েবপেজ খুঁজে ব্যবহারকারীর সামনে দেখাতে প্রধানত কোন তিনটি ধাপ অনুসরণ করে?', ['কোডিং, হোস্টিং ও ডোমেইন', 'বাইনারি, অক্টাল ও হেক্সাডেসিমেল', 'ইনলাইন, ইন্টারনাল ও এক্সটারনাল', 'ক্রলিং, ইনডেক্সিং ও র‍্যাংকিং'], 3, 'সার্চ ইঞ্জিন প্রথমে ওয়েবপেজ ঘুরে পড়ে (ক্রলিং), সূচিতে সাজায় (ইনডেক্সিং), এবং খোঁজার সময় প্রাসঙ্গিকতা অনুযায়ী আগে দেখায় (র‍্যাংকিং)।']
+    ['সব কম্পিউটারে ওয়েবপেজের বাংলা লেখা সঠিকভাবে দেখাতে <span class="mono">&lt;head&gt;</span>-এর ভেতরে কোন ট্যাগটি জরুরি?', ['<span class="mono">&lt;meta charset=&quot;utf-8&quot;&gt;</span>', '<span class="mono">&lt;font lang=&quot;bn&quot;&gt;</span>', '<span class="mono">&lt;bangla charset=&quot;on&quot;&gt;</span>', '<span class="mono">&lt;title charset=&quot;utf-8&quot;&gt;</span>'], 0, '<span class="mono">&lt;meta charset=&quot;utf-8&quot;&gt;</span> ইউনিকোড UTF-8 এনকোডিং চালু করে, যা বাংলাসহ সব ভাষা সমর্থন করে। <span class="mono">&lt;title&gt;</span>-এ <span class="mono">charset</span> অ্যাট্রিবিউট হয় না।'],
+    ['একটি অনুচ্ছেদের মাঝের শুধু দুটি শব্দকে লাল রং করতে কোন ট্যাগটি সবচেয়ে উপযুক্ত?', ['<span class="mono">&lt;div&gt;</span>', '<span class="mono">&lt;hr&gt;</span>', '<span class="mono">&lt;span&gt;</span>', '<span class="mono">&lt;table&gt;</span>'], 2, '<span class="mono">&lt;span&gt;</span> ইনলাইন এলিমেন্ট হওয়ায় লাইন না ভেঙেই নির্দিষ্ট শব্দে স্টাইল দেয়। <span class="mono">&lt;div&gt;</span> ব্লক এলিমেন্ট হওয়ায় নতুন লাইনে ভেঙে যেত।'],
+    ['একটি <span class="mono">&lt;p&gt;</span> ট্যাগে External CSS-এ <span class="mono">color: blue;</span>, Internal CSS-এ <span class="mono">color: green;</span> এবং Inline <span class="mono">style=&quot;color: red;&quot;</span> থাকলে লেখাটি কোন রঙের দেখাবে?', ['green (সবুজ)', 'red (লাল)', 'blue (নীল)', 'কালো'], 1, 'স্টাইল ওভাররাইডিংয়ের নিয়মে সরাসরি ট্যাগে লেখা Inline CSS-এর অগ্রাধিকার Internal ও External দুটোর চেয়েই বেশি। তাই লাল (red) দেখাবে।'],
+    ['CSS-এ <span class="mono">rgba(0, 0, 0, 0.2)</span> রংটি কী নির্দেশ করে?', ['২০% গাঢ় (হালকা স্বচ্ছ) কালো', '২০% স্বচ্ছ সাদা', 'পুরো গাঢ় নীল', '৮০% গাঢ় লাল'], 0, 'RGB-তে <span class="mono">(0, 0, 0)</span> হলো কালো (সাদা হলো <span class="mono">255, 255, 255</span>) এবং চতুর্থ মান <span class="mono">0.2</span> হলো ২০% স্বচ্ছতা (opacity)।'],
+    ['ওয়েবসাইট তৈরির আগে পাতার কোন অংশে কী বসবে তার কাঠামোগত খসড়া নকশাকে কী বলে?', ['হোস্টিং', 'ডোমেইন', 'সার্চ ইঞ্জিন', 'ওয়্যারফ্রেম'], 3, 'কোড লেখার আগে তৈরি পাতার কাঠামোগত খসড়া নকশাকে ওয়্যারফ্রেম (wireframe) বলে। হোস্টিং হলো সার্ভারে ফাইল রাখার জায়গা।'],
+    ['সার্চ ইঞ্জিন ওয়েবপেজ খুঁজে ব্যবহারকারীর সামনে দেখাতে প্রধানত কোন তিনটি ধাপ অনুসরণ করে?', ['কোডিং, হোস্টিং ও ডোমেইন', 'বাইনারি, অক্টাল ও হেক্সাডেসিমেল', 'ক্রলিং, ইনডেক্সিং ও র‍্যাংকিং', 'ইনলাইন, ইন্টারনাল ও এক্সটারনাল'], 2, 'সার্চ ইঞ্জিন প্রথমে ওয়েবপেজ ঘুরে পড়ে (ক্রলিং), সূচিতে সাজায় (ইনডেক্সিং), এবং খোঁজার সময় প্রাসঙ্গিকতা অনুযায়ী আগে দেখায় (র‍্যাংকিং)। কোডিং, হোস্টিং ও ডোমেইন হলো ওয়েবসাইট তৈরি ও প্রকাশের ধাপ, সার্চ ইঞ্জিনের কাজের ধাপ নয়।']
   ];
   Scholar.mcq(Q);
 })();
