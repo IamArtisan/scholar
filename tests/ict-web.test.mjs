@@ -148,6 +148,16 @@ test('buildTag full sweep across all tags, attributes, void tags and broken imag
   }
   assert.ok(count > 800, `expected thorough tag sweep, got ${count}`);
 
+  // sup/sub: the text around the raised or lowered part must stay true for every menu choice
+  const line = (tag, textIdx) => W.buildTag({ tag, textIdx }).rawCode;
+  assert.equal(line('sup', 0), '<p>(a + b)<sup>2</sup> = a² + 2ab + b²</p>');
+  assert.equal(line('sup', 1), '<p>10<sup>3</sup> = 1000</p>');
+  assert.equal(line('sup', 2), '<p>x<sup>n</sup> হলো x-এর n-তম ঘাত</p>');
+  assert.equal(line('sub', 0), '<p>H<sub>2</sub>O হলো পানির সংকেত</p>');
+  assert.equal(line('sub', 1), '<p>(45)<sub>10</sub> একটি দশমিক সংখ্যা</p>');
+  assert.equal(line('sub', 2), '<p>(2D)<sub>16</sub> একটি হেক্সাডেসিমেল সংখ্যা</p>');
+  for (const tag of ['sup', 'sub']) assert.equal(W.ALLOWED_TAGS[tag].around.length, W.ALLOWED_TEXTS[tag].length);
+
   // Invalid inputs -> null
   for (const bad of [
     null, {}, { tag: 'script' }, { tag: 'iframe' },

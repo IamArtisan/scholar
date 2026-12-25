@@ -354,8 +354,8 @@
     strong: { labelBn: '<strong> গুরুত্বপূর্ণ (মোটা)', isVoid: false, defaultText: 'অবশ্যই সময়মতো উপস্থিত থাকবে।', supportsStyle: true },
     em: { labelBn: '<em> জোর দেওয়া (বাঁকা)', isVoid: false, defaultText: 'প্রতিটি ট্যাগ সঠিকভাবে বন্ধ করো।', supportsStyle: true },
     u: { labelBn: '<u> নিচে দাগ', isVoid: false, defaultText: 'জরুরি বিজ্ঞপ্তি', supportsStyle: true },
-    sup: { labelBn: '<sup> ঘাত (উপরে)', isVoid: false, defaultText: '2', prefixText: '(a + b)', suffixText: ' = a² + 2ab + b²', supportsStyle: false },
-    sub: { labelBn: '<sub> সাবস্ক্রিপ্ট (নিচে)', isVoid: false, defaultText: '2', prefixText: 'H', suffixText: 'O হলো পানির সংকেত', supportsStyle: false },
+    sup: { labelBn: '<sup> ঘাত (উপরে)', isVoid: false, defaultText: '2', around: [['(a + b)', ' = a² + 2ab + b²'], ['10', ' = 1000'], ['x', ' হলো x-এর n-তম ঘাত']], supportsStyle: false },
+    sub: { labelBn: '<sub> সাবস্ক্রিপ্ট (নিচে)', isVoid: false, defaultText: '2', around: [['H', 'O হলো পানির সংকেত'], ['(45)', ' একটি দশমিক সংখ্যা'], ['(2D)', ' একটি হেক্সাডেসিমেল সংখ্যা']], supportsStyle: false },
     a: { labelBn: '<a> হাইপারলিংক', isVoid: false, defaultText: 'কলেজ পোর্টাল দেখো', supportsHref: true, supportsStyle: false },
     img: { labelBn: '<img> ছবি (ফাঁকা ট্যাগ)', isVoid: true, defaultText: 'সবুজ কলেজ ভবন', supportsImg: true, supportsStyle: false },
     br: { labelBn: '<br> লাইন ভাঙা (ফাঁকা ট্যাগ)', isVoid: true, defaultText: '', supportsStyle: false },
@@ -471,8 +471,8 @@
       rawCode = '<p>উপরের অনুচ্ছেদ</p>\n<hr>\n<p>নিচের অনুচ্ছেদ</p>';
       previewHtml = '<p style="margin:0 0 8px">উপরের অনুচ্ছেদ</p><hr style="border:0;border-top:2px solid #94a3b8;margin:10px 0"><p style="margin:8px 0 0">নিচের অনুচ্ছেদ</p>';
     } else if (tag === 'sup' || tag === 'sub') {
-      const pre = spec.prefixText || '';
-      const suf = spec.suffixText || '';
+      // Each choice brings its own surrounding text, so every combination stays a true statement
+      const [pre, suf] = spec.around[textIdx];
       rawCode = `<p>${pre}<${tag}>${textVal}</${tag}>${suf}</p>`;
       previewHtml = `<p style="margin:0;font-size:20px">${escapeHtml(pre)}<${tag}>${escapeHtml(textVal)}</${tag}>${escapeHtml(suf)}</p>`;
     } else {

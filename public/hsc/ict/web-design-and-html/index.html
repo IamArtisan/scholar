@@ -28,6 +28,7 @@
 .verdict.warn{background:var(--butter);color:var(--ink)}
 pre.code,.mono,.hook-code,.url-pill,.bug-lines,.work .calc,.fitem .eq{font-variant-ligatures:none}
 .work .calc{white-space:normal;overflow-wrap:anywhere}
+.mono{overflow-wrap:anywhere}
 pre.code{background:var(--sheet);border:1.5px solid var(--rule);border-radius:16px;padding:12px 16px;margin:10px 0;overflow-x:auto;font-family:var(--mono);font-size:13.8px;line-height:1.6;color:var(--ink);white-space:pre}
 .lab pre.code{background:var(--paper);margin:0}
 .ctl-row{display:grid;gap:4px}
@@ -506,7 +507,7 @@ pre.code{background:var(--sheet);border:1.5px solid var(--rule);border-radius:16
 <tr><td><span class="mono">text-align</span></td><td>ভেতরের লেখার আনুভূমিক বিন্যাস (<span class="mono">left</span>, <span class="mono">center</span>, <span class="mono">right</span>)।</td><td><span class="mono">text-align: center;</span></td></tr>
 </table></div>
 
-<div class="note"><b>RGB ও RGBA রঙের সঠিক হিসাব:</b> <span class="mono">rgba(0, 0, 0, 0.2)</span>-এ প্রথম তিনটি সংখ্যা হলো লাল, সবুজ ও নীলের মাত্রা (0 থেকে 255)। তাই <span class="mono">(0, 0, 0)</span> মানে <b>কালো</b> (সাদা নয়; সাদা হলো <span class="mono">255, 255, 255</span>)। চতুর্থ মান <span class="mono">0.2</span> হলো <b>alpha (স্বচ্ছতা / opacity)</b>—এতে কালো রংটি ২০% গাঢ় (হালকা ছায়ার মতো) দেখায়, আর মান 1-এর দিকে বাড়লে আরও গাঢ় কালো হয়।</div>
+<div class="note"><b>RGB ও RGBA রঙের সঠিক হিসাব:</b> <span class="mono">rgba(0, 0, 0, 0.2)</span>-এ প্রথম তিনটি সংখ্যা হলো লাল, সবুজ ও নীলের মাত্রা (0 থেকে 255)। তাই <span class="mono">(0, 0, 0)</span> মানে <b>কালো</b> (সাদা নয়; সাদা হলো <span class="mono">255, 255, 255</span>)। চতুর্থ মান <span class="mono">0.2</span> হলো <b>alpha (অস্বচ্ছতা / opacity)</b>—এতে কালো রংটি ২০% গাঢ় (হালকা ছায়ার মতো) দেখায়, আর মান 1-এর দিকে বাড়লে আরও গাঢ় কালো হয়।</div>
 
 <h3>নিজে যাচাই করো: কোনটি কোন শ্রেণির?</h3>
 <div class="sort" id="webSort"></div>
@@ -675,7 +676,7 @@ pre.code{background:var(--sheet);border:1.5px solid var(--rule);border-radius:16
   <div class="fitem"><div class="fn">ব্লক ও ইনলাইন ধারক</div><div class="eq">&lt;div&gt; (ব্লক) · &lt;span&gt; (ইনলাইন)</div><div class="fw">div পুরো প্রস্থ নেয়; span লাইনের অংশটুকুই ঘেরে।</div></div>
   <div class="fitem"><div class="fn">CSS যুক্ত করার ৩ উপায়</div><div class="eq">Inline (style=&quot;...&quot;) · Internal (&lt;style&gt;) · External (&lt;link&gt;)</div><div class="fw">সমান সিলেক্টরে Inline &gt; পরে লেখা Internal/External।</div></div>
   <div class="fitem"><div class="fn">CSS বক্স দূরত্ব</div><div class="eq">margin (বাইরে) · border (সীমানা) · padding (ভেতরে)</div><div class="fw">একাধিক প্রোপার্টির মাঝে সেমিকোলন (;) বসে।</div></div>
-  <div class="fitem"><div class="fn">RGBA রং</div><div class="eq">rgba(0, 0, 0, 0.2) = ২০% গাঢ় কালো</div><div class="fw">(0,0,0) কালো, (255,255,255) সাদা, চতুর্থটি স্বচ্ছতা (0–1)।</div></div>
+  <div class="fitem"><div class="fn">RGBA রং</div><div class="eq">rgba(0, 0, 0, 0.2) = ২০% গাঢ় কালো</div><div class="fw">(0,0,0) কালো, (255,255,255) সাদা, চতুর্থটি অস্বচ্ছতা বা opacity (0 = পুরো স্বচ্ছ, 1 = পুরো গাঢ়)।</div></div>
   <div class="fitem"><div class="fn">নেটওয়ার্ক সংযোগ (বাড়তি জানা)</div><div class="eq">n(n − 1) / 2</div><div class="fw">nটি পাতার পূর্ণ নেটওয়ার্ক কাঠামোতে মোট দ্বিমুখী লিংক সংখ্যা।</div></div>
 </div>
 <p class="small" id="fnone" hidden>কোনো ট্যাগ বা নিয়ম মেলেনি।</p>
@@ -1399,7 +1400,7 @@ pre.code{background:var(--sheet);border:1.5px solid var(--rule);border-radius:16
     ['সব কম্পিউটারে ওয়েবপেজের বাংলা লেখা সঠিকভাবে দেখাতে <span class="mono">&lt;head&gt;</span>-এর ভেতরে কোন ট্যাগটি জরুরি?', ['<span class="mono">&lt;meta charset=&quot;utf-8&quot;&gt;</span>', '<span class="mono">&lt;font lang=&quot;bn&quot;&gt;</span>', '<span class="mono">&lt;bangla charset=&quot;on&quot;&gt;</span>', '<span class="mono">&lt;title charset=&quot;utf-8&quot;&gt;</span>'], 0, '<span class="mono">&lt;meta charset=&quot;utf-8&quot;&gt;</span> ইউনিকোড UTF-8 এনকোডিং চালু করে, যা বাংলাসহ সব ভাষা সমর্থন করে। <span class="mono">&lt;title&gt;</span>-এ <span class="mono">charset</span> অ্যাট্রিবিউট হয় না।'],
     ['একটি অনুচ্ছেদের মাঝের শুধু দুটি শব্দকে লাল রং করতে কোন ট্যাগটি সবচেয়ে উপযুক্ত?', ['<span class="mono">&lt;div&gt;</span>', '<span class="mono">&lt;hr&gt;</span>', '<span class="mono">&lt;span&gt;</span>', '<span class="mono">&lt;table&gt;</span>'], 2, '<span class="mono">&lt;span&gt;</span> ইনলাইন এলিমেন্ট হওয়ায় লাইন না ভেঙেই নির্দিষ্ট শব্দে স্টাইল দেয়। <span class="mono">&lt;div&gt;</span> ব্লক এলিমেন্ট হওয়ায় নতুন লাইনে ভেঙে যেত।'],
     ['একটি <span class="mono">&lt;p&gt;</span> ট্যাগে External CSS-এ <span class="mono">color: blue;</span>, Internal CSS-এ <span class="mono">color: green;</span> এবং Inline <span class="mono">style=&quot;color: red;&quot;</span> থাকলে লেখাটি কোন রঙের দেখাবে?', ['green (সবুজ)', 'red (লাল)', 'blue (নীল)', 'কালো'], 1, 'স্টাইল ওভাররাইডিংয়ের নিয়মে সরাসরি ট্যাগে লেখা Inline CSS-এর অগ্রাধিকার Internal ও External দুটোর চেয়েই বেশি। তাই লাল (red) দেখাবে।'],
-    ['CSS-এ <span class="mono">rgba(0, 0, 0, 0.2)</span> রংটি কী নির্দেশ করে?', ['২০% গাঢ় (হালকা স্বচ্ছ) কালো', '২০% স্বচ্ছ সাদা', 'পুরো গাঢ় নীল', '৮০% গাঢ় লাল'], 0, 'RGB-তে <span class="mono">(0, 0, 0)</span> হলো কালো (সাদা হলো <span class="mono">255, 255, 255</span>) এবং চতুর্থ মান <span class="mono">0.2</span> হলো ২০% স্বচ্ছতা (opacity)।'],
+    ['CSS-এ <span class="mono">rgba(0, 0, 0, 0.2)</span> রংটি কী নির্দেশ করে?', ['২০% গাঢ় (হালকা স্বচ্ছ) কালো', '২০% স্বচ্ছ সাদা', 'পুরো গাঢ় নীল', '৮০% গাঢ় লাল'], 0, 'RGB-তে <span class="mono">(0, 0, 0)</span> হলো কালো (সাদা হলো <span class="mono">255, 255, 255</span>) এবং চতুর্থ মান <span class="mono">0.2</span> হলো ২০% অস্বচ্ছতা (opacity), অর্থাৎ রংটি ৮০% স্বচ্ছ।'],
     ['ওয়েবসাইট তৈরির আগে পাতার কোন অংশে কী বসবে তার কাঠামোগত খসড়া নকশাকে কী বলে?', ['হোস্টিং', 'ডোমেইন', 'সার্চ ইঞ্জিন', 'ওয়্যারফ্রেম'], 3, 'কোড লেখার আগে তৈরি পাতার কাঠামোগত খসড়া নকশাকে ওয়্যারফ্রেম (wireframe) বলে। হোস্টিং হলো সার্ভারে ফাইল রাখার জায়গা।'],
     ['সার্চ ইঞ্জিন ওয়েবপেজ খুঁজে ব্যবহারকারীর সামনে দেখাতে প্রধানত কোন তিনটি ধাপ অনুসরণ করে?', ['কোডিং, হোস্টিং ও ডোমেইন', 'বাইনারি, অক্টাল ও হেক্সাডেসিমেল', 'ক্রলিং, ইনডেক্সিং ও র‍্যাংকিং', 'ইনলাইন, ইন্টারনাল ও এক্সটারনাল'], 2, 'সার্চ ইঞ্জিন প্রথমে ওয়েবপেজ ঘুরে পড়ে (ক্রলিং), সূচিতে সাজায় (ইনডেক্সিং), এবং খোঁজার সময় প্রাসঙ্গিকতা অনুযায়ী আগে দেখায় (র‍্যাংকিং)। কোডিং, হোস্টিং ও ডোমেইন হলো ওয়েবসাইট তৈরি ও প্রকাশের ধাপ, সার্চ ইঞ্জিনের কাজের ধাপ নয়।']
   ];
