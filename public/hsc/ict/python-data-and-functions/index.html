@@ -28,6 +28,11 @@
 pre.code,.mono,.work .calc,.fitem .eq,.py-out,.code-pill,svg text.lbl,svg text.py-svg{font-variant-ligatures:none!important}
 .work .calc{white-space:normal;overflow-wrap:anywhere}
 .mono{overflow-wrap:anywhere}
+.sp{white-space:pre-wrap}
+table.t:not(.mono-t) td .mono{overflow-wrap:normal}
+table.t td.wide{min-width:200px}
+table.t.mono-t td:nth-child(2){white-space:nowrap}
+.lab-body>.stage{align-self:start}
 pre.code{background:var(--sheet);border:1.5px solid var(--rule);border-radius:16px;padding:12px 16px;margin:10px 0;overflow-x:auto;font-family:var(--mono);font-size:13.8px;line-height:1.6;color:var(--ink);white-space:pre}
 .lab pre.code{background:var(--paper);margin:0;font-size:12.8px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
 .py-out{background:var(--paper);border:1.5px solid var(--rule);border-radius:14px;padding:8px 12px;font-family:var(--mono);font-size:13.8px;line-height:1.55;overflow-wrap:anywhere;color:var(--ink)}
@@ -333,7 +338,7 @@ else:
 <tr><td><span class="mono">len(s)</span></td><td>মোট অক্ষরের সংখ্যা (স্পেসসহ) দেয়।</td><td><span class="mono">len(&quot;ICT 5&quot;)</span> → <span class="mono">5</span></td></tr>
 <tr><td><span class="mono">s.upper()</span> / <span class="mono">s.lower()</span></td><td>সব অক্ষর বড় হাতের / ছোট হাতের করে।</td><td><span class="mono">&quot;Dhaka&quot;.upper()</span> → <span class="mono">'DHAKA'</span></td></tr>
 <tr><td><span class="mono">s.title()</span></td><td>প্রতিটি শব্দের প্রথম অক্ষর বড় হাতের করে।</td><td><span class="mono">&quot;dhaka board&quot;.title()</span> → <span class="mono">'Dhaka Board'</span></td></tr>
-<tr><td><span class="mono">s.strip()</span></td><td>শুরু ও শেষের বাড়তি স্পেস ও নিউলাইন (<span class="mono">\n</span>) সরায়।</td><td><span class="mono">&quot;  hi \n&quot;.strip()</span> → <span class="mono">'hi'</span></td></tr>
+<tr><td><span class="mono">s.strip()</span></td><td>শুরু ও শেষের বাড়তি স্পেস ও নিউলাইন (<span class="mono">\n</span>) সরায়।</td><td><span class="mono sp">&quot;  hi \n&quot;.strip()</span> → <span class="mono">'hi'</span></td></tr>
 <tr><td><span class="mono">s.replace(a, b)</span></td><td><span class="mono">a</span>-কে <span class="mono">b</span> দিয়ে প্রতিস্থাপন করে নতুন স্ট্রিং দেয়।</td><td><span class="mono">&quot;2026&quot;.replace(&quot;6&quot;, &quot;7&quot;)</span> → <span class="mono">'2027'</span></td></tr>
 <tr><td><span class="mono">s.find(sub)</span></td><td><span class="mono">sub</span> প্রথম যে ইনডেক্সে আছে তা দেয়; না পেলে <span class="mono">-1</span>।</td><td><span class="mono">&quot;bangla&quot;.find(&quot;la&quot;)</span> → <span class="mono">4</span>, না পেলে <span class="mono">-1</span></td></tr>
 <tr><td><span class="mono">s.count(sub)</span></td><td><span class="mono">sub</span> মোট কতবার আছে তা গুনে দেয়।</td><td><span class="mono">&quot;banana&quot;.count(&quot;a&quot;)</span> → <span class="mono">3</span></td></tr>
@@ -350,8 +355,8 @@ if clean == clean[::-1]:
 else:
     print(&quot;প্যালিনড্রোম নয়&quot;)</pre>
 
-<details class="ex"><summary><span class="q"><b>উদাহরণ ৪:</b> <span class="mono">raw = &quot;   dhaka board 2026   &quot;</span>-এর ওপর <span class="mono">.strip()</span>, <span class="mono">.title()</span>, <span class="mono">.replace(&quot;2026&quot;, &quot;2027&quot;)</span>, <span class="mono">.find(&quot;board&quot;)</span>, <span class="mono">.find(&quot;sylhet&quot;)</span> এবং <span class="mono">.count(&quot;a&quot;)</span> চালালে কী কী ফলাফল পাওয়া যাবে?</span></summary><div class="sol">
-<div class="row"><b>প্রদত্ত</b><div><span class="mono">raw = &quot;   dhaka board 2026   &quot;</span> (শুরুতে ৩টি ও শেষে ৩টি স্পেস; মোট দৈর্ঘ্য <span class="mono">22</span>)।</div></div>
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৪:</b> <span class="mono sp">raw = &quot;   dhaka board 2026   &quot;</span>-এর ওপর <span class="mono">.strip()</span>, <span class="mono">.title()</span>, <span class="mono">.replace(&quot;2026&quot;, &quot;2027&quot;)</span>, <span class="mono">.find(&quot;board&quot;)</span>, <span class="mono">.find(&quot;sylhet&quot;)</span> এবং <span class="mono">.count(&quot;a&quot;)</span> চালালে কী কী ফলাফল পাওয়া যাবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono sp">raw = &quot;   dhaka board 2026   &quot;</span> (শুরুতে ৩টি ও শেষে ৩টি স্পেস; মোট দৈর্ঘ্য <span class="mono">22</span>)।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
   <li><span class="mono">clean = raw.strip()</span> → <span class="mono">'dhaka board 2026'</span> (দৈর্ঘ্য <span class="mono">16</span>)।</li>
   <li><span class="mono">clean.title()</span> → <span class="mono">'Dhaka Board 2026'</span>।</li>
@@ -463,11 +468,11 @@ print(sorted(sci - deb))   # শুধু বিজ্ঞান ক্লাব�
 <p>ভালো প্রোগ্রামার শুধু সিনট্যাক্স জানেন না, সমস্যার ধরন দেখে সঠিক ডেটা স্ট্রাকচারটিও বেছে নেন। নিচের সারণিটি মনে রেখো:</p>
 <div class="tw"><table class="t">
 <tr><th>ডেটা স্ট্রাকচার</th><th>প্রতীক / খালি রূপ</th><th>ক্রমবদ্ধ?</th><th>পরিবর্তনযোগ্য?</th><th>ডুপ্লিকেট?</th><th>কখন ব্যবহার করবে</th></tr>
-<tr><td><b><span class="mono">list</span></b></td><td><span class="mono">[...]</span> / <span class="mono">[]</span></td><td>হ্যাঁ</td><td>হ্যাঁ (Mutable)</td><td>হ্যাঁ</td><td>মানের তালিকা যা পরে বাড়বে-কমবে বা বদলাবে (যেমন পরীক্ষার নম্বর)</td></tr>
-<tr><td><b><span class="mono">tuple</span></b></td><td><span class="mono">(...)</span> / <span class="mono">()</span></td><td>হ্যাঁ</td><td>না (Immutable)</td><td>হ্যাঁ</td><td>স্থায়ী ক্রমবদ্ধ তথ্য যা বদলানো যাবে না (যেমন স্থানাঙ্ক, জন্মতারিখ)</td></tr>
-<tr><td><b><span class="mono">str</span></b></td><td><span class="mono">&quot;...&quot;</span> / <span class="mono">&quot;&quot;</span></td><td>হ্যাঁ</td><td>না (Immutable)</td><td>হ্যাঁ</td><td>যেকোনো লেখা, নাম, ঠিকানা বা লাইন প্রক্রিয়াকরণ</td></tr>
-<tr><td><b><span class="mono">dict</span></b></td><td><span class="mono">{k: v}</span> / <span class="mono">{}</span></td><td>হ্যাঁ (কী অনুযায়ী)</td><td>হ্যাঁ (Mutable)</td><td>কী অনন্য</td><td>নাম/রোল দিয়ে দ্রুত মান খোঁজা বা ফ্রিকোয়েন্সি গোনা</td></tr>
-<tr><td><b><span class="mono">set</span></b></td><td><span class="mono">{a, b}</span> / <span class="mono">set()</span></td><td>না</td><td>হ্যাঁ (Mutable)</td><td>না</td><td>ডুপ্লিকেট বাদ দেওয়া বা দুটি দলের কমন/পার্থক্য বের করা</td></tr>
+<tr><td><b><span class="mono">list</span></b></td><td><span class="mono">[...]</span> / <span class="mono">[]</span></td><td>হ্যাঁ</td><td>হ্যাঁ (Mutable)</td><td>হ্যাঁ</td><td class="wide">মানের তালিকা যা পরে বাড়বে-কমবে বা বদলাবে (যেমন পরীক্ষার নম্বর)</td></tr>
+<tr><td><b><span class="mono">tuple</span></b></td><td><span class="mono">(...)</span> / <span class="mono">()</span></td><td>হ্যাঁ</td><td>না (Immutable)</td><td>হ্যাঁ</td><td class="wide">স্থায়ী ক্রমবদ্ধ তথ্য যা বদলানো যাবে না (যেমন স্থানাঙ্ক, জন্মতারিখ)</td></tr>
+<tr><td><b><span class="mono">str</span></b></td><td><span class="mono">&quot;...&quot;</span> / <span class="mono">&quot;&quot;</span></td><td>হ্যাঁ</td><td>না (Immutable)</td><td>হ্যাঁ</td><td class="wide">যেকোনো লেখা, নাম, ঠিকানা বা লাইন প্রক্রিয়াকরণ</td></tr>
+<tr><td><b><span class="mono">dict</span></b></td><td><span class="mono">{k: v}</span> / <span class="mono">{}</span></td><td>হ্যাঁ (যোগ করার ক্রমে)</td><td>হ্যাঁ (Mutable)</td><td>কী অনন্য</td><td class="wide">নাম/রোল দিয়ে দ্রুত মান খোঁজা বা ফ্রিকোয়েন্সি গোনা</td></tr>
+<tr><td><b><span class="mono">set</span></b></td><td><span class="mono">{a, b}</span> / <span class="mono">set()</span></td><td>না</td><td>হ্যাঁ (Mutable)</td><td>না</td><td class="wide">ডুপ্লিকেট বাদ দেওয়া বা দুটি দলের কমন/পার্থক্য বের করা</td></tr>
 </table></div>
 
 <h3>যাচাই করো: সঠিক ডেটা স্ট্রাকচার বাছো</h3>
@@ -597,8 +602,8 @@ b = show_vat(200)   # পর্দায় 230.0 ছাপে, কিন্ত�
       <div class="ctl-row">
         <span class="lbl-s">মোড বেছে নাও:</span>
         <div class="btns" id="flModes">
-          <button class="b on" type="button" data-m="w">&quot;w&quot; (নতুন/মুছে লেখো)</button>
-          <button class="b" type="button" data-m="a">&quot;a&quot; (শেষে যোগ)</button>
+          <button class="b" type="button" data-m="w">&quot;w&quot; (নতুন/মুছে লেখো)</button>
+          <button class="b on" type="button" data-m="a">&quot;a&quot; (শেষে যোগ)</button>
           <button class="b" type="button" data-m="r">&quot;r&quot; (লাইন ধরে পড়ো)</button>
         </div>
       </div>
@@ -680,7 +685,7 @@ else:
 <!-- Section 5.8 -->
 <section class="chap" id="pitfalls" data-title="সাধারণ ভুল ও এরর" data-n="৫.৮">
 <div class="sec-head"><span class="num">৫.৮</span><h2>প্রচলিত ভুল ও পাইথন এরর চেনার কৌশল<span class="en">Common edge cases and Python errors</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
-<p>বোর্ড পরীক্ষার খাতায় বা ল্যাবে কোড চালানোর সময় সবচেয়ে বেশি নম্বর কাটা যায় নিচের সাতটি সূক্ষ্ম ভুলে। প্রতিটি এররের নাম আর নিরাপদ সমাধান একনজরে দেখে নাও:</p>
+<p>পরীক্ষার খাতায় বা ল্যাবে কোড লেখার সময় নিচের সাতটি ভুল সহজেই হয়ে যায়। প্রতিটি এররের নাম আর নিরাপদ সমাধান একনজরে দেখে নাও:</p>
 <div class="tw"><table class="t">
 <tr><th>ভুল কোড / পরিস্থিতি</th><th>পাইথনের প্রতিক্রিয়া</th><th>সঠিক ও নিরাপদ উপায়</th></tr>
 <tr><td><span class="mono">a = [10, 20]; a[5]</span></td><td><span class="badge-err">IndexError</span> (কিন্তু <span class="mono">a[1:5]</span> এরর নয়!)</td><td>ইনডেক্স যেন <span class="mono">-len(a)</span> থেকে <span class="mono">len(a)-1</span>-এর ভেতর থাকে।</td></tr>
@@ -757,7 +762,7 @@ else:
     print(&quot;মোট:&quot;, total)
     print(&quot;গড়:&quot;, avg)
     print(&quot;৮০ বা তার বেশি:&quot;, high_count)</pre>
-      মোট \(= 68 + 84 + 52 + 91 + 75 + 80 = 450\), গড় \(= \dfrac{450}{6} = 75.0\), এবং ৮০ বা তার বেশি নম্বর (<span class="mono">84, 91, 80</span>) পেয়েছে মোট <span class="mono">3</span> জন।
+      মোট \(= 68 + 84 + 52\) \(+ 91 + 75 + 80\) \(= 450\), গড় \(= \dfrac{450}{6} = 75.0\), এবং ৮০ বা তার বেশি নম্বর (<span class="mono">84, 91, 80</span>) পেয়েছে মোট <span class="mono">3</span> জন।
     </div></div>
   </div></details>
 </div>
@@ -827,7 +832,7 @@ def total_revenue(freq_map, price_map):
 
 income = total_revenue(freq, prices)
 print(&quot;মোট আয়:&quot;, income, &quot;টাকা&quot;)</pre>
-      হিসাব: \(3 \times 12 + 2 \times 10 + 1 \times 15 = 36 + 20 + 15 = 71\) টাকা। তালিকায় ভুলবশত মূল্যতালিকার বাইরের কোনো আইটেম চলে এলেও <span class="mono">price_map.get(item, 0)</span> ব্যবহার করায় <span class="mono">KeyError</span> না হয়ে প্রোগ্রাম নিরাপদে চলে।
+      হিসাব: \(3 \times 12 + 2 \times 10 + 1 \times 15\) \(= 36 + 20 + 15 = 71\) টাকা। তালিকায় ভুলবশত মূল্যতালিকার বাইরের কোনো আইটেম চলে এলেও <span class="mono">price_map.get(item, 0)</span> ব্যবহার করায় <span class="mono">KeyError</span> না হয়ে প্রোগ্রাম নিরাপদে চলে।
     </div></div>
   </div></details>
 </div>
@@ -1517,6 +1522,7 @@ else:
     const spec = L.FN_PRESETS[fnId];
     const arg = currentFnArg();
     const res = L.runFunctionPreset(fnId, arg);
+    res.show = (k, v) => res.floatNames.includes(k) ? L.pyFloat(v) : L.pyRepr(v);
 
     // Code block
     $('#fnCode').textContent = spec.lines.map(ln => ln.replace('ARG', res.argRepr)).join('\n');
@@ -1539,7 +1545,7 @@ else:
       gEntries.forEach(([k, v], idx) => {
         const ry = 56 + idx * 36;
         el('rect', { x: 18, y: ry - 16, width: 112, height: 28, rx: 8, style: 'fill:var(--paper);stroke:var(--rule);stroke-width:1.2' }, svg);
-        el('text', { x: 74, y: ry + 2, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 700, style: 'fill:var(--ink)', text: k + ' = ' + L.pyRepr(v) }, svg);
+        el('text', { x: 74, y: ry + 2, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 11.5, 'font-weight': 700, style: 'fill:var(--ink)', text: k + ' = ' + res.show(k, v) }, svg);
       });
     }
 
@@ -1560,7 +1566,7 @@ else:
       lEntries.forEach(([k, v], idx) => {
         const ry = 56 + idx * 36;
         el('rect', { x: 172, y: ry - 16, width: 124, height: 28, rx: 8, style: 'fill:var(--paper);stroke:var(--a);stroke-width:1.2' }, svg);
-        el('text', { x: 234, y: ry + 2, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 11.2, 'font-weight': 700, style: 'fill:var(--ink)', text: k + ' = ' + L.pyRepr(v) }, svg);
+        el('text', { x: 234, y: ry + 2, class: 'py-svg', 'text-anchor': 'middle', 'font-family': 'var(--mono)', 'font-size': 11.2, 'font-weight': 700, style: 'fill:var(--ink)', text: k + ' = ' + res.show(k, v) }, svg);
       });
       el('text', { x: 234, y: 198, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 600, style: 'fill:var(--a)', text: 'লোকাল চলক সক্রিয়' }, svg);
     } else if (localGone) {
@@ -1613,8 +1619,8 @@ else:
     ]);
     work($('#fnWork'), [
       ['আর্গুমেন্ট পাঠানো হলো প্যারামিটারে:', res.paramName + ' = ' + res.argRepr],
-      ['লোকাল ফ্রেমে হিসাব:', Object.entries(res.localsDuring).map(([k, v]) => k + '=' + L.pyRepr(v)).join(', ')],
-      ['ফাংশন শেষে রিটার্ন ও লোকাল চলক মুছে যাওয়া:', 'return -> ' + res.returnRepr + ' | গ্লোবাল: ' + Object.entries(res.globalsAfter).map(([k, v]) => k + '=' + L.pyRepr(v)).join(', ')]
+      ['লোকাল ফ্রেমে হিসাব:', Object.entries(res.localsDuring).map(([k, v]) => k + '=' + res.show(k, v)).join(', ')],
+      ['ফাংশন শেষে রিটার্ন ও লোকাল চলক মুছে যাওয়া:', 'return -> ' + res.returnRepr + ' | গ্লোবাল: ' + Object.entries(res.globalsAfter).map(([k, v]) => k + '=' + res.show(k, v)).join(', ')]
     ]);
   }
 
@@ -1806,7 +1812,7 @@ else:
     [R`x = [4, 7, 9] হলে v = x.pop() চালানোর পর v এবং x-এর মান কত?`, ['v = 4, x = [7, 9]', 'v = None, x = [4, 7]', 'v = 9, x = [4, 7, 9]', 'v = 9, x = [4, 7]'], 3, R`আর্গুমেন্ট ছাড়া pop() শেষ উপাদান (9) মুছে তা ফেরত দেয়; তাই v = 9 এবং x = [4, 7]। remove()-এর মতো pop() কখনো None ফেরত দেয় না।`],
     [R`নিচের কোনটি একটি এক-উপাদানের টাপল (tuple)?`, ['(7)', '[7]', '(7,)', '{7}'], 2, R`এক উপাদানের টাপল বানাতে শেষে কমা দিতেই হয়: (7,)। শুধু (7) লিখলে পাইথন ওটাকে সাধারণ int হিসেবে ধরে।`],
     [R`t = (2, 4, 6) লিখে পরের লাইনে t[1] = 8 লিখলে কী ঘটবে?`, ['TypeError হবে', 't হবে (2, 8, 6)', 'KeyError হবে', 'ValueError হবে'], 0, R`টাপল অপরিবর্তনযোগ্য (immutable), তাই উপাদান বদলাতে চাইলে TypeError: 'tuple' object does not support item assignment হয়। লিস্টের মতো (2, 8, 6) হয়ে যাবে ভাবা ভুল।`],
-    [R`len("  hi  ".strip())-এর মান কত?`, ['6', '2', '4', '0'], 1, R`.strip() শুরু ও শেষের সব বাড়তি স্পেস সরিয়ে "hi" বানায়, যার দৈর্ঘ্য 2। স্পেসসহ 6 গোনা ভুল, কারণ আগে .strip() চলেছে।`],
+    [R`<span class="mono sp">len("  hi  ".strip())</span>-এর মান কত?`, ['6', '2', '4', '0'], 1, R`.strip() শুরু ও শেষের সব বাড়তি স্পেস সরিয়ে "hi" বানায়, যার দৈর্ঘ্য 2। স্পেসসহ 6 গোনা ভুল, কারণ আগে .strip() চলেছে।`],
     [R`"bangla".find("xyz")-এর ফলাফল কী?`, ['0', 'ValueError', '-1', 'None'], 2, R`সাবস্ট্রিং না পেলে .find() কোনো এরর না দিয়ে -1 ফেরত দেয়। 0 মানে প্রথম ইনডেক্সে পাওয়া গেছে—তাই 0 ভাবা ভুল।`],
     [R`"A,B,C".split(",") কী ফেরত দেয়?`, ['("A", "B", "C")', '{"A", "B", "C"}', '"A B C"', "['A', 'B', 'C']"], 3, R`.split(",") কমা ধরে স্ট্রিং ভেঙে সব সময় একটি লিস্ট ফেরত দেয়: ['A', 'B', 'C']। এটি টাপল বা সেট ফেরত দেয় না।`],
     [R`নিচের কোন শব্দটি প্যালিনড্রোম (palindrome)?`, ['"table"', '"dhaka"', '"radar"', '"python"'], 2, R`"radar"-কে উল্টে লিখলেও "radar" হয় (s == s[::-1])। "table"-এর উল্টো "elbat", যা মূল শব্দের সমান নয়।`],

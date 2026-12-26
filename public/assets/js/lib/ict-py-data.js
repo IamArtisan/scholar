@@ -11,7 +11,16 @@
   const isNum = n => typeof n === 'number' && Number.isFinite(n);
 
   function pyStr(s) {
-    return "'" + String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n') + "'";
+    const body = String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n');
+    // Python switches to double quotes when the text holds ' but no "
+    if (body.includes("'") && !body.includes('"')) return '"' + body + '"';
+    return "'" + body.replace(/'/g, "\\'") + "'";
+  }
+
+  // How Python prints a float: 115 is shown as 115.0
+  function pyFloat(v) {
+    if (!isNum(v)) return 'None';
+    return Number.isInteger(v) ? v + '.0' : String(v);
   }
 
   function pyRepr(v) {
@@ -614,9 +623,10 @@
         globalsAfter: { bill: total },
         consoleOut: [],
         returnValue: total,
-        returnRepr: pyRepr(total),
+        returnRepr: pyFloat(total),
         usesReturn: true,
         localNames: ['price', 'vat', 'total'],
+        floatNames: ['vat', 'total', 'bill'],
         callExpr: 'bill = calc_vat(' + pyRepr(arg) + ')'
       };
     }
@@ -634,11 +644,12 @@
         globalsBefore: {},
         localsDuring: { price: arg, vat, total },
         globalsAfter: { bill: null },
-        consoleOut: [String(total)],
+        consoleOut: [pyFloat(total)],
         returnValue: null,
         returnRepr: 'None',
         usesReturn: false,
         localNames: ['price', 'vat', 'total'],
+        floatNames: ['vat', 'total', 'bill'],
         callExpr: 'bill = show_vat(' + pyRepr(arg) + ')'
       };
     }
@@ -661,6 +672,7 @@
         returnRepr: pyRepr(res),
         usesReturn: true,
         localNames: ['x', 'bonus', 'res'],
+        floatNames: [],
         callExpr: 'ans = scope_demo(' + pyRepr(arg) + ')'
       };
     }
@@ -684,6 +696,7 @@
           usesReturn: true,
           guardedEmpty: true,
           localNames: ['nums'],
+          floatNames: [],
           callExpr: 'ans = safe_avg([])'
         };
       }
@@ -695,14 +708,15 @@
         arg: arg.slice(),
         argRepr: pyRepr(arg),
         globalsBefore: {},
-        localsDuring: { nums: arg.slice(), total: check.total, count: check.count },
+        localsDuring: { nums: arg.slice() },
         globalsAfter: { ans: avg },
         consoleOut: [],
         returnValue: avg,
-        returnRepr: pyRepr(avg),
+        returnRepr: pyFloat(avg),
         usesReturn: true,
         guardedEmpty: false,
         localNames: ['nums'],
+        floatNames: ['ans'],
         callExpr: 'ans = safe_avg(' + pyRepr(arg) + ')'
       };
     }
@@ -822,6 +836,7 @@
 
   return {
     pyStr,
+    pyFloat,
     pyRepr,
     pyTupleRepr,
     lockerIndex,

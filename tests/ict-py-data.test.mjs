@@ -253,6 +253,9 @@ test('Function machine lab: full slider sweep across all 4 presets, no NaN/Infin
     assert.equal(r2.returnRepr, 'None');
     assert.equal(r2.globalsAfter.bill, null);
     assert.equal(r2.consoleOut.length, 1);
+    // price * 0.15 is a float, so Python prints 115.0 and not 115
+    assert.match(r1.returnRepr, /^\d+\.\d+$/);
+    assert.equal(r2.consoleOut[0], r1.returnRepr);
   }
   for (let x = 0; x <= 100; x += 5) {
     const r3 = L.runFunctionPreset('scope_demo', x);
@@ -271,6 +274,8 @@ test('Function machine lab: full slider sweep across all 4 presets, no NaN/Infin
     } else {
       assert.equal(r4.guardedEmpty, false);
       assert.ok(Number.isFinite(r4.returnValue));
+      assert.match(r4.returnRepr, /^\d+\.\d+$/);
+      assert.deepEqual(Object.keys(r4.localsDuring), ['nums']);
     }
   }
   assert.equal(L.runFunctionPreset('unknown', 10), null);
