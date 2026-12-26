@@ -20,6 +20,8 @@
 <style>
 .stage svg{touch-action:auto}
 .mono{overflow-wrap:anywhere}
+.t .mono{overflow-wrap:normal}
+.t td:first-child .mono{white-space:nowrap}
 .mono,code,pre,.c-panel,.c-block pre,.work .calc,.readout dd,.trace-t td,.pat-out{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
 .work ol{grid-template-columns:minmax(0,1fr)}
 .work .calc{white-space:normal;overflow-wrap:anywhere}
@@ -30,8 +32,9 @@
 .c-block{background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:12px 16px;margin:12px 0;overflow-x:auto}
 .c-block pre{margin:0;font-family:var(--mono);font-size:14px;line-height:1.65;color:var(--ink)}
 .c-panel{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:8px 10px;font-family:var(--mono);font-size:13.5px;line-height:1.6;overflow-x:auto}
-.c-line{display:flex;gap:8px;padding:2px 6px;border-radius:8px;white-space:pre}
-.c-line .ln{color:var(--muted);min-width:18px;text-align:right;user-select:none}
+.lab-body>.stage{align-self:start}
+.c-line{display:flex;gap:8px;padding:2px 6px;border-radius:8px;white-space:pre-wrap}
+.c-line .ln{flex:none;color:var(--muted);min-width:18px;text-align:right;user-select:none}
 .c-line.active{background:var(--sky);color:var(--ink);font-weight:600}
 .verdict{font-weight:600;border-radius:14px;padding:10px 14px;margin:0;font-size:15px;line-height:1.55}
 .verdict.ok{background:var(--good-bg);color:var(--good)}
@@ -75,7 +78,7 @@
 <header class="hero">
   <div class="eyebrow">এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৫ (সি ভাষা · এইচএসসি ২০২৭)</div>
   <h1>সি ভাষায় লুপ, অ্যারে ও ফাংশন<span class="en">Loops, Arrays and Functions in C</span></h1>
-  <p class="ed-banner"><b>পাঠ্যবই নোট:</b> এই অধ্যায়টি <b>এইচএসসি ২০২৭</b> ব্যাচের শিক্ষার্থীদের জন্য, যাদের সংস্করণে সি (C) ভাষা পড়ানো হয়। তুমি যদি ২০২৬–২০২৭ শিক্ষাবর্ষের নতুন পাইথন বই পড়ো, তবে <a href="/hsc/ict/programming-basics/">প্রোগ্রামিংয়ের ধারণা ও পাইথনের শুরু</a> এবং <a href="/hsc/ict/">আইসিটি সূচিপত্রে</a> থাকা পাইথন অধ্যায়গুলো দেখো।</p>
+  <p class="ed-banner"><b>পাঠ্যবই নোট:</b> এই অধ্যায়টি <b>এইচএসসি ২০২৭</b> ব্যাচের শিক্ষার্থীদের জন্য, যাদের সংস্করণে সি (C) ভাষা পড়ানো হয়। তুমি যদি ২০২৬–২০২৭ শিক্ষাবর্ষের নতুন পাইথন বই পড়ো, তবে <a href="/hsc/ict/programming-basics/">প্রোগ্রামিংয়ের ধারণা ও পাইথনের শুরু</a>, <a href="/hsc/ict/python-conditions-and-loops/">পাইথনে শর্ত ও লুপ</a> এবং <a href="/hsc/ict/python-data-and-functions/">পাইথনে ডেটা স্ট্রাকচার, ফাংশন ও ফাইল</a> দেখো।</p>
   <p class="lead">একই কাজ বারবার করতে হলে প্রোগ্রামে এক লাইন শতবার লিখতে হয় না—একটি লুপ লিখলেই কম্পিউটার গুনে গুনে প্রতিবার কাজটি করে। নিচের বৃত্তাকার ট্র্যাকের দৌড়বিদকে দেখো: প্রতি পাক মানে লুপের এক বার চলা, আর তার বুকের বিবে লেখা আছে চলক <span class="mono">i</span>-এর বর্তমান মান!</p>
 
   <div class="lab" id="trackLab">
@@ -162,7 +165,7 @@
   <div class="work"><h6>বর্তমান ধাপের ব্যাখ্যা</h6><ol id="ltWork"></ol></div>
 </div>
 
-<details class="ex"><summary><span class="q">উদাহরণ ১: <span class="mono">int s = 0; for (int i = 2; i &lt;= 10; i += 2) s += i;</span> কোডটি চলার পর <span class="mono">s</span> ও <span class="mono">i</span>-এর মান কত হবে?</span></summary><div class="sol">
+<details class="ex"><summary><span class="q">উদাহরণ ১: <span class="mono">int i, s = 0; for (i = 2; i &lt;= 10; i += 2) s += i;</span> কোডটি চলার পর <span class="mono">s</span> ও <span class="mono">i</span>-এর মান কত হবে?</span></summary><div class="sol">
 <div class="row"><b>প্রদত্ত</b><div>শুরুতে <span class="mono">s = 0</span>, <span class="mono">i = 2</span>; শর্ত <span class="mono">i &lt;= 10</span>; প্রতি ধাপে <span class="mono">i</span> বাড়ে <span class="mono">2</span> করে।</div></div>
 <div class="row idea"><b>ধারণা</b><div><span class="mono">for</span> লুপে প্রতিবার শর্ত সত্য হলে <span class="mono">s</span>-এর সাথে <span class="mono">i</span> যোগ হয়, তারপর <span class="mono">i += 2</span> হয়।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
@@ -171,7 +174,7 @@
   <li><span class="mono">i = 6</span>: <span class="mono">s = 6 + 6 = 12</span>, এরপর <span class="mono">i = 8</span>।</li>
   <li><span class="mono">i = 8</span>: <span class="mono">s = 12 + 8 = 20</span>, এরপর <span class="mono">i = 10</span>।</li>
   <li><span class="mono">i = 10</span>: <span class="mono">s = 20 + 10 = 30</span>, এরপর <span class="mono">i = 12</span>।</li>
-  <li><span class="mono">i = 12</span>: <span class="mono">12 &lt;= 10</span> মিথ্যা → লুপ শেষ।</li>
+  <li><span class="mono">i = 12</span>: <span class="mono">12 &lt;= 10</span> মিথ্যা → লুপ শেষ। <span class="mono">i</span> লুপের আগে ঘোষিত, তাই লুপের পরেও এর মান পড়া যায়; <span class="mono">for (int i = 2; ...)</span> লিখলে লুপের বাইরে <span class="mono">i</span> থাকত না।</li>
 </ol></div>
 <span class="ans">উত্তর: s = 30 (এবং লুপ থামার মুহূর্তে i = 12)</span></div></details>
 
@@ -291,7 +294,7 @@
 <section class="chap" id="nested-loops" data-title="নেস্টেড লুপ ও তারকা প্যাটার্ন" data-n="৫.৪">
 <div class="sec-head"><span class="num">৫.৪</span><h2>নেস্টেড লুপ ও তারকা প্যাটার্ন<span class="en">Nested Loops and Star Patterns</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
 
-<p>একটি লুপের ভেতরে আরেকটি লুপ বসানোকে <b>নেস্টেড লুপ (nested loop)</b> বলে। দেয়ালঘড়ির ঘণ্টার কাঁটা ১ ঘর এগোলে মিনিটের কাঁটা পুরো ৬০ বার ঘোরে—নেস্টেড লুপ ঠিক এভাবেই কাজ করে: বাইরের লুপের প্রতিটি ধাপে ভেতরের লুপটি শুরু থেকে শেষ পর্যন্ত পুরোটা ঘুরে আসে।</p>
+<p>একটি লুপের ভেতরে আরেকটি লুপ বসানোকে <b>নেস্টেড লুপ (nested loop)</b> বলে। বই পড়ার কথা ভাবো: প্রতিটি পৃষ্ঠায় গিয়ে প্রথম থেকে শেষ পর্যন্ত সব লাইন পড়ো, তারপর পরের পৃষ্ঠায় যাও। পৃষ্ঠা হলো বাইরের লুপ, আর লাইন ভেতরের লুপ—নেস্টেড লুপ ঠিক এভাবেই কাজ করে: বাইরের লুপের প্রতিটি ধাপে ভেতরের লুপটি শুরু থেকে শেষ পর্যন্ত পুরোটা ঘুরে আসে।</p>
 
 <p>তারকা প্যাটার্ন বা নামতার ছক আঁকতে বাইরের লুপ সারি (<span class="mono">r</span>) নিয়ন্ত্রণ করে, আর ভেতরের লুপ সেই সারির কলাম বা তারকা (<span class="mono">c</span>) ছাপে। প্রতিটি সারি শেষ হলে <span class="mono">printf(&quot;\n&quot;);</span> দিয়ে পরের লাইনে নামতে হয়।</p>
 
@@ -657,7 +660,7 @@ int main(void) {
 </section>
 
 <footer>
-<p><a href="/hsc/ict/">← সব অধ্যায়: তথ্য ও যোগাযোগ প্রযুক্তি</a> · <a href="/hsc/ict/programming-basics/">প্রোগ্রামিংয়ের ধারণা (পাইথন)</a> · <a href="/">Scholar হোম</a></p>
+<p><a href="/hsc/ict/">← সব অধ্যায়: তথ্য ও যোগাযোগ প্রযুক্তি</a> · <a href="/hsc/ict/programming-basics/">প্রোগ্রামিংয়ের ধারণা (পাইথন)</a> · <a href="/hsc/ict/python-conditions-and-loops/">পাইথনে শর্ত ও লুপ</a> · <a href="/">Scholar হোম</a></p>
 </footer>
 </main>
 </div>
@@ -1294,7 +1297,7 @@ int main(void) {
     [R`char city[] = "DHAKA"; — এখানে strlen(city) এবং sizeof(city)-এর মান যথাক্রমে কত?`, ['5 এবং 5', '6 এবং 6', '5 এবং 6', '6 এবং 5'], 2, R`strlen নাল ক্যারেক্টার ('\0') বাদে 5 গোনে, কিন্তু sizeof নাল ক্যারেক্টারসহ 6 বাইট গোনে।`],
     [R`সি ভাষায় স্ট্রিংয়ের শেষ বোঝাতে কোন ক্যারেক্টার ব্যবহৃত হয়?`, ["'\\n'", "'\\0'", "' '", "'0'"], 1, R`নাল ক্যারেক্টার '\0' (ASCII 0) স্ট্রিং শেষ নির্দেশ করে। '0' হলো অঙ্ক শূন্য (ASCII 48), আর '\n' হলো নতুন লাইন।`],
     [R`দুটি স্ট্রিং সমান হলে strcmp(a, b) কত রিটার্ন করে?`, ['0', '1', '-1', 'strlen(a)'], 0, R`সব অক্ষর মিলে গেলে পার্থক্য 0 হয় বলে strcmp রিটার্ন করে 0। 1 নয়—তাই if (strcmp(a, b) == 0) লিখতে হয়।`],
-    [R`নিচের কোনটি <math.h> হেডার ফাইলের লাইব্রেরি ফাংশন?`, ['printf()', 'strlen()', 'scanf()', 'sqrt()'], 3, R`sqrt() বর্গমূল নির্ণয়ের গণিত ফাংশন (<math.h>)। printf/scanf থাকে <stdio.h>-এ এবং strlen থাকে <string.h>-এ।`],
+    [R`নিচের কোনটি &lt;math.h&gt; হেডার ফাইলের লাইব্রেরি ফাংশন?`, ['printf()', 'strlen()', 'scanf()', 'sqrt()'], 3, R`sqrt() বর্গমূল নির্ণয়ের গণিত ফাংশন (&lt;math.h&gt;)। printf/scanf থাকে &lt;stdio.h&gt;-এ এবং strlen থাকে &lt;string.h&gt;-এ।`],
     [R`কোনো ফাংশন কোনো মান রিটার্ন না করলে তার রিটার্ন টাইপ কী হয়?`, ['null', 'empty', 'void', 'int'], 2, R`সি ভাষায় রিটার্ন মান না থাকলে void লিখতে হয়। null বা empty সি-এর রিটার্ন টাইপ নয়।`],
     [R`কল বাই ভ্যালুতে ফাংশনের ভেতর প্যারামিটারের মান বদলালে main()-এর মূল চলকের কী হয়?`, ['অপরিবর্তিত থাকে', 'বদলে যায়', '0 হয়ে যায়', 'কম্পাইল এরর হয়'], 0, R`কল বাই ভ্যালুতে মূল চলকের কপি যায়, তাই ফাংশনের ভেতরের পরিবর্তন main()-এর মূল চলকে প্রভাব ফেলে না।`],
     [R`রিকার্সিভ ফাংশনে বেস কেস (base case) না থাকলে কী ঘটে?`, ['ফাংশন ০ রিটার্ন করে', 'লুপ একবার চলে থামে', 'কম্পাইলার নিজেই বেস কেস বসিয়ে দেয়', 'অসীম কল হয়ে স্ট্যাক ওভারফ্লো হয়'], 3, R`থামার শর্ত না থাকায় ফাংশন নিজেকে অসীমবার কল করে কল-স্ট্যাক ভরিয়ে ফেলে, ফলে স্ট্যাক ওভারফ্লো (ক্র্যাশ) ঘটে।`]
