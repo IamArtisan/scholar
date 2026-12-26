@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>সি ভাষায় লুপ, অ্যারে ও ফাংশন (এইচএসসি ২০২৭) · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC | Scholar</title>
+<meta name="description" content="এইচএসসি ২০২৭ তথ্য ও যোগাযোগ প্রযুক্তি অধ্যায় ৫: সি ভাষায় for, while, do-while ও নেস্টেড লুপ, break-continue-goto, ধারা ও গাণিতিক সমস্যা, এক ও দ্বি-মাত্রিক অ্যারে, স্ট্রিং, ফাংশন, কল বাই ভ্যালু, স্কোপ ও রিকার্শন। ৬টি ইন্টারঅ্যাকটিভ ল্যাব, ১২টি উদাহরণ, ৪টি সৃজনশীল প্রশ্ন ও ২২টি MCQ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/ict/c-loops-arrays-functions/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="সি ভাষায় লুপ, অ্যারে ও ফাংশন (এইচএসসি ২০২৭) · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/ict/c-loops-arrays-functions/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+.stage svg{touch-action:auto}
+.mono{overflow-wrap:anywhere}
+.t .mono{overflow-wrap:normal}
+.t td:first-child .mono{white-space:nowrap}
+.mono,code,pre,.c-panel,.c-block pre,.work .calc,.readout dd,.trace-t td,.pat-out{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+.work ol{grid-template-columns:minmax(0,1fr)}
+.work .calc{white-space:normal;overflow-wrap:anywhere}
+.btns button.b{min-height:44px;padding:6px 14px}
+.ed-banner{background:var(--butter);color:var(--ink);border-radius:16px;padding:12px 16px;font-size:15.5px;margin:2px 0 4px}
+.ed-banner a{color:var(--a);font-weight:600}
+.extra-tag{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--lilac);color:var(--c);margin-left:6px;vertical-align:2px}
+.c-block{background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:12px 16px;margin:12px 0;overflow-x:auto}
+.c-block pre{margin:0;font-family:var(--mono);font-size:14px;line-height:1.65;color:var(--ink)}
+.c-panel{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:8px 10px;font-family:var(--mono);font-size:13.5px;line-height:1.6;overflow-x:auto}
+.lab-body>.stage{align-self:start}
+.c-line{display:flex;gap:8px;padding:2px 6px;border-radius:8px;white-space:pre-wrap}
+.c-line .ln{flex:none;color:var(--muted);min-width:18px;text-align:right;user-select:none}
+.c-line.active{background:var(--sky);color:var(--ink);font-weight:600}
+.verdict{font-weight:600;border-radius:14px;padding:10px 14px;margin:0;font-size:15px;line-height:1.55}
+.verdict.ok{background:var(--good-bg);color:var(--good)}
+.verdict.no{background:var(--bad-bg);color:var(--bad)}
+.verdict.warn{background:var(--butter);color:var(--ink)}
+.trace-wrap{margin:10px 14px 14px;background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:10px 12px;overflow-x:auto}
+.trace-wrap h6{margin:0 0 6px;font-family:var(--display);font-size:16px;font-weight:700}
+.trace-t{width:100%;border-collapse:collapse;font-size:13.5px}
+.trace-t th,.trace-t td{border-bottom:1px solid var(--rule);padding:5px 8px;text-align:left;font-family:var(--mono)}
+.trace-t th{color:var(--muted);font-family:var(--body);font-weight:600}
+.trace-t tr.cur td{background:var(--sky);color:var(--ink);font-weight:600}
+.pat-out{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:10px 14px;font-family:var(--mono);font-size:14.5px;line-height:1.45;margin:0;white-space:pre;overflow-x:auto;color:var(--ink)}
+.idx-box{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:10px 12px;display:grid;gap:6px}
+.idx-box .small{margin:0}
+</style>
+</head>
+<body data-chapter="hsc/ict/c-loops-arrays-functions" data-chapter-title="সি ভাষায় লুপ, অ্যারে ও ফাংশন (এইচএসসি ২০২৭)" data-chapter-sub="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৫">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/ict/">তথ্য ও যোগাযোগ প্রযুক্তি</a><span class="sep">/</span><b aria-current="page">৫. সি ভাষায় লুপ, অ্যারে ও ফাংশন (এইচএসসি ২০২৭)</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৫ (সি ভাষা · এইচএসসি ২০২৭)</div>
+  <h1>সি ভাষায় লুপ, অ্যারে ও ফাংশন<span class="en">Loops, Arrays and Functions in C</span></h1>
+  <p class="ed-banner"><b>পাঠ্যবই নোট:</b> এই অধ্যায়টি <b>এইচএসসি ২০২৭</b> ব্যাচের শিক্ষার্থীদের জন্য, যাদের সংস্করণে সি (C) ভাষা পড়ানো হয়। তুমি যদি ২০২৬–২০২৭ শিক্ষাবর্ষের নতুন পাইথন বই পড়ো, তবে <a href="/hsc/ict/programming-basics/">প্রোগ্রামিংয়ের ধারণা ও পাইথনের শুরু</a>, <a href="/hsc/ict/python-conditions-and-loops/">পাইথনে শর্ত ও লুপ</a> এবং <a href="/hsc/ict/python-data-and-functions/">পাইথনে ডেটা স্ট্রাকচার, ফাংশন ও ফাইল</a> দেখো।</p>
+  <p class="lead">একই কাজ বারবার করতে হলে প্রোগ্রামে এক লাইন শতবার লিখতে হয় না—একটি লুপ লিখলেই কম্পিউটার গুনে গুনে প্রতিবার কাজটি করে। নিচের বৃত্তাকার ট্র্যাকের দৌড়বিদকে দেখো: প্রতি পাক মানে লুপের এক বার চলা, আর তার বুকের বিবে লেখা আছে চলক <span class="mono">i</span>-এর বর্তমান মান!</p>
+
+  <div class="lab" id="trackLab">
+    <div class="lab-head"><b>বৃত্তাকার ট্র্যাকে লুপের দৌড়</b><span class="tag">পাক সংখ্যা ও ধাপ বদলে দেখো i কীভাবে বাড়ে</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="trackSvg" viewBox="0 0 420 270" role="img" aria-label="বৃত্তাকার দৌড়ের ট্র্যাকে দৌড়বিদ, বুকের বিবে চলক i এবং প্রতিটি পাকের নির্দেশক"></svg></div>
+      <div class="controls">
+        <div class="ctl"><label for="trStart">শুরুর মান (start)<output id="trStarto">1</output></label><input type="range" id="trStart" min="1" max="5" step="1" value="1"></div>
+        <div class="ctl"><label for="trEnd">শেষ সীমা (n)<output id="trEndo">5</output></label><input type="range" id="trEnd" min="1" max="10" step="1" value="5"></div>
+        <div class="ctl"><label for="trStep">প্রতি পাকে বৃদ্ধি (step)<output id="trStepo">1</output></label><input type="range" id="trStep" min="1" max="3" step="1" value="1"></div>
+        <div class="btns">
+          <button class="b on" type="button" id="trPlay">▶ দৌড়াও</button>
+          <button class="b" type="button" id="trNext">এক ধাপ এগোও</button>
+          <button class="b" type="button" id="trReset">আবার শুরু</button>
+        </div>
+        <div class="c-panel" id="trCode" aria-label="ট্র্যাকের সি কোড"></div>
+        <dl class="readout" id="trOut"></dl>
+      </div>
+    </div>
+    <div class="work"><h6>ধাপে ধাপে হিসাব</h6><ol id="trWork"></ol></div>
+  </div>
+</header>
+
+<!-- 5.1 -->
+<section class="chap" id="loop-basics" data-title="for, while ও do-while লুপ" data-n="৫.১">
+<div class="sec-head"><span class="num">৫.১</span><h2>লুপ কী? for, while ও do-while লুপ<span class="en">Loops: for, while, and do-while</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>ধরো, কলেজের বার্ষিক ক্রীড়া প্রতিযোগিতায় ৬০ জন শিক্ষার্থীর রোল নম্বর স্ক্রিনে ছাপতে হবে। ৬০ বার <span class="mono">printf()</span> লেখা যেমন ক্লান্তিকর, তেমনি ভুল হওয়ার সম্ভাবনাও বেশি। এই পুনরাবৃত্তি স্বয়ংক্রিয়ভাবে করার উপায়ই হলো <b>লুপ (loop)</b>।</p>
+
+<div class="def"><b>লুপ (Loop):</b> কোনো নির্দিষ্ট শর্ত সত্য থাকা পর্যন্ত এক বা একাধিক স্টেটমেন্ট বারবার চালানোর কন্ট্রোল স্ট্রাকচারকে লুপ বলে।</div>
+
+<p>সি ভাষায় তিনটি মূল লুপ আছে: <span class="mono">for</span>, <span class="mono">while</span> এবং <span class="mono">do-while</span>। প্রতিটি লুপের তিনটি প্রধান অংশ থাকে—<b>ইনিশিয়ালাইজেশন</b> (চলক শুরু করা), <b>শর্ত পরীক্ষা (condition)</b> এবং <b>মান হালনাগাদ (update)</b>।</p>
+
+<div class="tw"><table class="t">
+  <thead><tr><th>লুপের ধরন</th><th>শর্ত কখন পরীক্ষা হয়?</th><th>শর্ত শুরুতেই মিথ্যা হলে কয়বার চলে?</th><th>কখন ব্যবহার সুবিধাজনক?</th></tr></thead>
+  <tbody>
+    <tr><td><span class="mono">for</span></td><td>আগে (এন্ট্রি-কন্ট্রোলড)</td><td>০ বার</td><td>কয়বার ঘুরবে আগে থেকেই জানা থাকলে</td></tr>
+    <tr><td><span class="mono">while</span></td><td>আগে (এন্ট্রি-কন্ট্রোলড)</td><td>০ বার</td><td>শর্তের ওপর নির্ভর করে ঘুরলে (যেমন ইউজার ০ না দেওয়া পর্যন্ত)</td></tr>
+    <tr><td><span class="mono">do-while</span></td><td>শেষে (এক্সিট-কন্ট্রোলড)</td><td><b>কমপক্ষে ১ বার</b></td><td>মেনু বা পাসওয়ার্ড অন্তত একবার দেখাতে চাইলে</td></tr>
+  </tbody>
+</table></div>
+
+<div class="note"><b>সাবধান!</b> <span class="mono">do-while</span> লুপের শেষে <span class="mono">while (শর্ত);</span>-এর পরে অবশ্যই সেমিকোলন (<span class="mono">;</span>) দিতে হয়। আবার <span class="mono">for (...);</span> বা <span class="mono">while (...);</span>-এর পরে ভুলে সেমিকোলন দিলে লুপের বডি খালি হয়ে যায়!</div>
+
+<div class="lab" id="loopLab">
+  <div class="lab-head"><b>লুপ ট্রেসার (Loop Tracer)</b><span class="tag">for, while ও do-while লাইন বাই লাইন চালিয়ে দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage">
+      <div style="padding:12px">
+        <div class="c-panel" id="ltCode" aria-label="লুপের সি কোড"></div>
+        <p class="verdict warn" id="ltBanner" style="margin-top:10px" hidden></p>
+      </div>
+      <div class="trace-wrap">
+        <h6>ভ্যারিয়েবল ট্রেস টেবিল</h6>
+        <table class="trace-t">
+          <thead><tr><th>ধাপ</th><th>i</th><th>শর্ত</th><th>আউটপুট</th></tr></thead>
+          <tbody id="ltBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="btns" id="ltType">
+        <button class="b on" type="button" data-t="for">for</button>
+        <button class="b" type="button" data-t="while">while</button>
+        <button class="b" type="button" data-t="do-while">do-while</button>
+      </div>
+      <div class="ctl"><label for="ltStart">শুরুর মান (start)<output id="ltStarto">1</output></label><input type="range" id="ltStart" min="-10" max="20" step="1" value="1"></div>
+      <div class="ctl"><label for="ltEnd">শেষ মান (end)<output id="ltEndo">5</output></label><input type="range" id="ltEnd" min="-10" max="20" step="1" value="5"></div>
+      <div class="ctl"><label for="ltStep">ধাপ (step)<output id="ltStepo">1</output></label><input type="range" id="ltStep" min="-5" max="5" step="1" value="1"></div>
+      <div class="btns" id="ltPresets">
+        <button class="b" type="button" data-p="basic">১ থেকে ৫</button>
+        <button class="b" type="button" data-p="down">উল্টো (১০→২)</button>
+        <button class="b" type="button" data-p="false">শর্ত মিথ্যা</button>
+        <button class="b" type="button" data-p="inf">step = 0</button>
+      </div>
+      <div class="btns">
+        <button class="b on" type="button" id="ltPlay">▶ চালাও</button>
+        <button class="b" type="button" id="ltNext">এক ধাপ</button>
+        <button class="b" type="button" id="ltReset">শুরুতে</button>
+      </div>
+      <dl class="readout" id="ltOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>বর্তমান ধাপের ব্যাখ্যা</h6><ol id="ltWork"></ol></div>
+</div>
+
+<details class="ex"><summary><span class="q">উদাহরণ ১: <span class="mono">int i, s = 0; for (i = 2; i &lt;= 10; i += 2) s += i;</span> কোডটি চলার পর <span class="mono">s</span> ও <span class="mono">i</span>-এর মান কত হবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>শুরুতে <span class="mono">s = 0</span>, <span class="mono">i = 2</span>; শর্ত <span class="mono">i &lt;= 10</span>; প্রতি ধাপে <span class="mono">i</span> বাড়ে <span class="mono">2</span> করে।</div></div>
+<div class="row idea"><b>ধারণা</b><div><span class="mono">for</span> লুপে প্রতিবার শর্ত সত্য হলে <span class="mono">s</span>-এর সাথে <span class="mono">i</span> যোগ হয়, তারপর <span class="mono">i += 2</span> হয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">i = 2</span>: <span class="mono">2 &lt;= 10</span> সত্য → <span class="mono">s = 0 + 2 = 2</span>, এরপর <span class="mono">i = 4</span>।</li>
+  <li><span class="mono">i = 4</span>: <span class="mono">s = 2 + 4 = 6</span>, এরপর <span class="mono">i = 6</span>।</li>
+  <li><span class="mono">i = 6</span>: <span class="mono">s = 6 + 6 = 12</span>, এরপর <span class="mono">i = 8</span>।</li>
+  <li><span class="mono">i = 8</span>: <span class="mono">s = 12 + 8 = 20</span>, এরপর <span class="mono">i = 10</span>।</li>
+  <li><span class="mono">i = 10</span>: <span class="mono">s = 20 + 10 = 30</span>, এরপর <span class="mono">i = 12</span>।</li>
+  <li><span class="mono">i = 12</span>: <span class="mono">12 &lt;= 10</span> মিথ্যা → লুপ শেষ। <span class="mono">i</span> লুপের আগে ঘোষিত, তাই লুপের পরেও এর মান পড়া যায়; <span class="mono">for (int i = 2; ...)</span> লিখলে লুপের বাইরে <span class="mono">i</span> থাকত না।</li>
+</ol></div>
+<span class="ans">উত্তর: s = 30 (এবং লুপ থামার মুহূর্তে i = 12)</span></div></details>
+
+<details class="ex"><summary><span class="q">উদাহরণ ২: শুরুতেই শর্ত মিথ্যা হলে <span class="mono">while</span> বনাম <span class="mono">do-while</span> লুপের আউটপুট কী হবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>কোড ক: <span class="mono">int i = 10; while (i &lt; 5) { printf(&quot;%d &quot;, i); i++; }</span><br>কোড খ: <span class="mono">int i = 10; do { printf(&quot;%d &quot;, i); i++; } while (i &lt; 5);</span></div></div>
+<div class="row idea"><b>ধারণা</b><div><span class="mono">while</span> ঢোকার আগেই শর্ত দেখে; <span class="mono">do-while</span> একবার বডি চালিয়ে তারপর শর্ত দেখে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>কোড ক-তে <span class="mono">10 &lt; 5</span> শুরুতেই মিথ্যা, তাই বডি ০ বার চলে, কিছুই ছাপে না, আর <span class="mono">i = 10</span> থেকে যায়।</li>
+  <li>কোড খ-তে আগে বডি চলে <span class="mono">10</span> ছাপে, তারপর <span class="mono">i++</span> হয়ে <span class="mono">i = 11</span> হয়। শেষে <span class="mono">11 &lt; 5</span> মিথ্যা হওয়ায় লুপ থামে।</li>
+</ol></div>
+<span class="ans">উত্তর: while ছাপে না (0 বার, i = 10); do-while ছাপে 10 (1 বার, শেষে i = 11)</span></div></details>
+</section>
+
+<!-- 5.2 -->
+<section class="chap" id="loop-control" data-title="break, continue ও goto" data-n="৫.২">
+<div class="sec-head"><span class="num">৫.২</span><h2>লুপ নিয়ন্ত্রণ: break, continue ও goto<span class="en">Loop Control: break, continue, and goto</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>কখনো কখনো লুপের সাধারণ শর্ত শেষ হওয়ার আগেই মাঝপথে বেরিয়ে আসতে হয় অথবা কোনো একটি নির্দিষ্ট ধাপ এড়িয়ে পরের ধাপে যেতে হয়। সি ভাষায় এই কাজের জন্য তিনটি জাম্প স্টেটমেন্ট আছে:</p>
+
+<ul>
+  <li><b><span class="mono">break</span>:</b> যে লুপ (বা <span class="mono">switch</span>) চলছে, তা থেকে সঙ্গে সঙ্গে পুরোপুরি বেরিয়ে আসে। যেমন: বইয়ের তালিকায় কাঙ্ক্ষিত বইটি খুঁজে পেলে বাকি বই আর খোঁজার দরকার নেই।</li>
+  <li><b><span class="mono">continue</span>:</b> বর্তমান ধাপের বাকি লাইনগুলো বাদ দিয়ে সরাসরি লুপের পরের ধাপে চলে যায় (<span class="mono">for</span> লুপে আপডেট অংশে, <span class="mono">while</span>/<span class="mono">do-while</span>-এ শর্ত পরীক্ষায়)। যেমন: অনুপস্থিত শিক্ষার্থীকে বাদ দিয়ে বাকিদের হাজিরা গোনা।</li>
+  <li><b><span class="mono">goto</span>:</b> প্রোগ্রামের ভেতরে নির্ধারিত কোনো <b>লেবেল (label)</b>-এ সরাসরি লাফিয়ে যায়। লেবেলের নামের শেষে কোলন (<span class="mono">:</span>) থাকে, যেমন <span class="mono">start:</span>।</li>
+</ul>
+
+<div class="note"><b>কেন <span class="mono">goto</span> এড়িয়ে চলা ভালো?</b> অতিরিক্ত <span class="mono">goto</span> ব্যবহার করলে কোডের প্রবাহ জট পাকিয়ে যায় (একে <i>স্প্যাগেটি কোড</i> বলে) এবং ভুল খুঁজে পাওয়া কঠিন হয়। বোর্ড পরীক্ষার জন্য <span class="mono">goto</span>-এর গঠন জেনে রাখো, তবে বাস্তব প্রোগ্রামে <span class="mono">for</span>/<span class="mono">while</span> ব্যবহার করাই উত্তম।</div>
+
+<details class="ex"><summary><span class="q">উদাহরণ ৩: <span class="mono">for (int i = 1; i &lt;= 6; i++)</span>-এর ভেতরে <span class="mono">if (i == 4) break;</span> বনাম <span class="mono">if (i == 4) continue;</span> দিলে কী ছাপবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">i</span> চলবে <span class="mono">1</span> থেকে <span class="mono">6</span> পর্যন্ত; শর্তের পরে <span class="mono">printf(&quot;%d &quot;, i);</span> আছে।</div></div>
+<div class="row idea"><b>ধারণা</b><div><span class="mono">break</span> পুরো লুপ থামিয়ে দেয়; <span class="mono">continue</span> শুধু <span class="mono">i == 4</span> ধাপটি বাদ দেয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">break</span> থাকলে: <span class="mono">i = 1, 2, 3</span> ছাপে; <span class="mono">i = 4</span> হলেই লুপ ভেঙে বেরিয়ে যায়।</li>
+  <li><span class="mono">continue</span> থাকলে: <span class="mono">i = 1, 2, 3</span> ছাপে; <span class="mono">i = 4</span>-এ <span class="mono">printf</span> বাদ দিয়ে <span class="mono">i++</span> হয়; তারপর <span class="mono">5, 6</span> ছাপে।</li>
+</ol></div>
+<span class="ans">উত্তর: break দিলে 1 2 3; continue দিলে 1 2 3 5 6</span></div></details>
+
+<details class="ex"><summary><span class="q">উদাহরণ ৪: <span class="mono">goto</span> ব্যবহার করে <span class="mono">1 + 2 + 3 + 4 + 5</span>-এর যোগফল নির্ণয়ের সি কোড ও ফলাফল লেখো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">int i = 1, s = 0;</span> এবং লেবেল <span class="mono">start:</span></div></div>
+<div class="row idea"><b>ধারণা</b><div><span class="mono">i &lt;= 5</span> সত্য থাকলে যোগ করে <span class="mono">i++</span> করতে হবে এবং <span class="mono">goto start;</span> দিয়ে আবার ওপরে ফিরতে হবে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>কোড: <span class="mono">start: if (i &lt;= 5) { s += i; i++; goto start; }</span></li>
+  <li>ধাপে ধাপে <span class="mono">s</span>: <span class="mono">0 → 1 → 3 → 6 → 10 → 15</span>।</li>
+  <li><span class="mono">i = 6</span> হলে <span class="mono">if</span> মিথ্যা হয়, আর <span class="mono">goto</span> চলে না।</li>
+</ol></div>
+<span class="ans">উত্তর: s = 15</span></div></details>
+</section>
+
+<!-- 5.3 -->
+<section class="chap" id="series-math" data-title="ধারা যোগফল ও গাণিতিক সমস্যা" data-n="৫.৩">
+<div class="sec-head"><span class="num">৫.৩</span><h2>ধারা যোগফল ও গাণিতিক সমস্যা<span class="en">Series Sums, Factorial, GCD/LCM, Prime &amp; Fibonacci</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>এইচএসসি পরীক্ষায় লুপের সবচেয়ে জনপ্রিয় প্রশ্ন আসে ধারা যোগফল আর সংখ্যাতত্ত্বের প্রোগ্রাম থেকে। যোগফল বের করার সময় সঞ্চয়ী চলক (accumulator) <span class="mono">sum = 0</span> দিয়ে শুরু করতে হয়, আর গুণফল বা ফ্যাক্টোরিয়ালের জন্য <span class="mono">fact = 1</span> দিয়ে—কারণ কোনো কিছুর সাথে ০ গুণ করলে পুরো ফল ০ হয়ে যায়!</p>
+
+<div class="lab" id="seriesLab">
+  <div class="lab-head"><b>ধারা ও ফ্যাক্টোরিয়াল মেশিন</b><span class="tag">প্রতিটি পদ কীভাবে যোগ বা গুণ হচ্ছে দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="serSvg" viewBox="0 0 420 250" role="img" aria-label="ধারার প্রতিটি পদের মান ও ক্রমবর্ধমান যোগফল বা ফ্যাক্টোরিয়ালের স্তম্ভচিত্র"></svg></div>
+    <div class="controls">
+      <div class="btns" id="serKind">
+        <button class="b on" type="button" data-k="sum">1+2+…+n</button>
+        <button class="b" type="button" data-k="squares">1²+2²+…+n²</button>
+        <button class="b" type="button" data-k="odd">বিজোড় ধারা</button>
+        <button class="b" type="button" data-k="factorial">ফ্যাক্টোরিয়াল (n!)</button>
+      </div>
+      <div class="ctl"><label for="serN">পদসংখ্যা (n)<output id="serNo">5</output></label><input type="range" id="serN" min="0" max="20" step="1" value="5"></div>
+      <p class="small" id="serHint" style="margin:0"></p>
+      <div class="c-panel" id="serCode" aria-label="ধারা নির্ণয়ের সি কোড"></div>
+      <dl class="readout" id="serOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>ধাপে ধাপে সঞ্চয়</h6><ol id="serWork"></ol></div>
+</div>
+
+<h3>গসাগু, লসাগু, মৌলিক সংখ্যা ও ফিবোনাচ্চি <span class="en">GCD, LCM, Prime &amp; Fibonacci</span></h3>
+<p>বোর্ড পরীক্ষার চারটি চিরসবুজ প্রোগ্রাম নিচে একসাথে দেখে নাও:</p>
+<ol class="method">
+  <li><span><b>গসাগু ও লসাগু (ইউক্লিডের অ্যালগরিদম):</b> যতক্ষণ <span class="mono">b != 0</span>, ততক্ষণ <span class="mono">r = a % b; a = b; b = r;</span> চালাও। শেষে <span class="mono">a</span>-ই গসাগু (GCD)। আর লসাগু <span class="mono">LCM = (x / GCD) * y</span> (আগে ভাগ করলে ওভারফ্লো-র ঝুঁকি কমে)।</span></li>
+  <li><span><b>মৌলিক সংখ্যা (Prime):</b> যে পূর্ণসংখ্যা ১-এর চেয়ে বড় এবং শুধু ১ ও নিজের দ্বারা বিভাজ্য, তাকে মৌলিক বলে। মনে রেখো, <b>১ মৌলিক নয়</b>। কোনো সংখ্যা <span class="mono">n</span> মৌলিক কি না বুঝতে <span class="mono">i = 2</span> থেকে <span class="mono">i * i &lt;= n</span> পর্যন্ত ভাগ করে দেখলেই চলে।</span></li>
+  <li><span><b>ফিবোনাচ্চি ধারা (Fibonacci):</b> শুরু হয় <span class="mono">0, 1</span> দিয়ে, আর পরের প্রতিটি পদ আগের দুটি পদের যোগফল (<span class="mono">0, 1, 1, 2, 3, 5, 8, ...</span>)।</span></li>
+  <li><span><b>৪-বাইট <span class="mono">int</span> সীমা:</b> সাধারণ ৩২-বিট <span class="mono">int</span>-এ সর্বোচ্চ মান <span class="mono">2,147,483,647</span>। তাই <span class="mono">12! = 479,001,600</span> ধরে যায়, কিন্তু <span class="mono">13! = 6,227,020,800</span> ধরতে পারে না (ওভারফ্লো হয়)—তার জন্য <span class="mono">long long</span> লাগে।</span></li>
+</ol>
+
+<details class="ex"><summary><span class="q">উদাহরণ ৫: <span class="mono">n = 5</span> হলে বর্গের ধারা <span class="mono">1² + 2² + … + 5²</span> এবং <span class="mono">6!</span> ও <span class="mono">0!</span>-এর মান নির্ণয় করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>বর্গের ধারায় <span class="mono">n = 5</span>; ফ্যাক্টোরিয়ালে <span class="mono">n = 6</span> ও <span class="mono">n = 0</span>।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\sum_{i=1}^{n} i^2 = \frac{n(n+1)(2n+1)}{6}\) এবং \(n! = 1 \times 2 \times \dots \times n\), যেখানে \(0! = 1\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>বর্গের ধারা: <span class="mono">1 + 4 + 9 + 16 + 25 = 55</span> (সূত্রে: <span class="mono">5 × 6 × 11 / 6 = 55</span>)।</li>
+  <li><span class="mono">6!</span>: <span class="mono">1 × 2 × 3 × 4 × 5 × 6 = 720</span>।</li>
+  <li><span class="mono">0!</span>: লুপ <span class="mono">i = 1; i &lt;= 0</span> একবারও চলে না, তাই <span class="mono">fact</span>-এর প্রারম্ভিক মান <span class="mono">1</span>-ই থেকে যায়।</li>
+</ol></div>
+<span class="ans">উত্তর: বর্গের যোগফল = 55, 6! = 720, 0! = 1</span></div></details>
+
+<details class="ex"><summary><span class="q">উদাহরণ ৬: ইউক্লিডের অ্যালগরিদমে <span class="mono">48</span> ও <span class="mono">18</span>-এর গসাগু (GCD) ও লসাগু (LCM) বের করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">a = 48</span>, <span class="mono">b = 18</span>।</div></div>
+<div class="row fm"><b>সূত্র</b><div><span class="mono">r = a % b</span>; শেষে <span class="mono">LCM = (48 / GCD) × 18</span>।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>ধাপ ১: <span class="mono">48 % 18 = 12</span> → নতুন <span class="mono">a = 18, b = 12</span>।</li>
+  <li>ধাপ ২: <span class="mono">18 % 12 = 6</span> → নতুন <span class="mono">a = 12, b = 6</span>।</li>
+  <li>ধাপ ৩: <span class="mono">12 % 6 = 0</span> → নতুন <span class="mono">a = 6, b = 0</span>; লুপ থামে। সুতরাং <span class="mono">GCD = 6</span>।</li>
+  <li><span class="mono">LCM = (48 / 6) × 18 = 8 × 18 = 144</span>।</li>
+</ol></div>
+<span class="ans">উত্তর: GCD = 6, LCM = 144</span></div></details>
+
+<details class="ex"><summary><span class="q">উদাহরণ ৭: <span class="mono">1</span>, <span class="mono">29</span> ও <span class="mono">35</span> সংখ্যাগুলো মৌলিক কি না পরীক্ষা করো এবং প্রথম ৭টি ফিবোনাচ্চি সংখ্যা লেখো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>পরীক্ষার সংখ্যা: <span class="mono">1, 29, 35</span>; ফিবোনাচ্চি পদসংখ্যা: <span class="mono">7</span>।</div></div>
+<div class="row idea"><b>ধারণা</b><div><span class="mono">n &lt;= 1</span> হলে মৌলিক নয়; নাহলে <span class="mono">2</span> থেকে \(\lfloor\sqrt{n}\rfloor\) পর্যন্ত ভাজক খুঁজব।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">1</span>: <span class="mono">1 &lt;= 1</span>, তাই মৌলিক নয়।</li>
+  <li><span class="mono">29</span>: \(\lfloor\sqrt{29}\rfloor = 5\)। <span class="mono">2, 3, 4, 5</span> কোনোটিই <span class="mono">29</span>-কে নিঃশেষে ভাগ করে না → মৌলিক।</li>
+  <li><span class="mono">35</span>: <span class="mono">35 % 5 == 0</span> → যৌগিক (মৌলিক নয়)।</li>
+  <li>ফিবোনাচ্চি (৭ পদ): <span class="mono">0, 1, 0+1=1, 1+1=2, 1+2=3, 2+3=5, 3+5=8</span>।</li>
+</ol></div>
+<span class="ans">উত্তর: 29 মৌলিক (1 ও 35 নয়); ফিবোনাচ্চি: 0 1 1 2 3 5 8</span></div></details>
+</section>
+
+<!-- 5.4 -->
+<section class="chap" id="nested-loops" data-title="নেস্টেড লুপ ও তারকা প্যাটার্ন" data-n="৫.৪">
+<div class="sec-head"><span class="num">৫.৪</span><h2>নেস্টেড লুপ ও তারকা প্যাটার্ন<span class="en">Nested Loops and Star Patterns</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>একটি লুপের ভেতরে আরেকটি লুপ বসানোকে <b>নেস্টেড লুপ (nested loop)</b> বলে। বই পড়ার কথা ভাবো: প্রতিটি পৃষ্ঠায় গিয়ে প্রথম থেকে শেষ পর্যন্ত সব লাইন পড়ো, তারপর পরের পৃষ্ঠায় যাও। পৃষ্ঠা হলো বাইরের লুপ, আর লাইন ভেতরের লুপ—নেস্টেড লুপ ঠিক এভাবেই কাজ করে: বাইরের লুপের প্রতিটি ধাপে ভেতরের লুপটি শুরু থেকে শেষ পর্যন্ত পুরোটা ঘুরে আসে।</p>
+
+<p>তারকা প্যাটার্ন বা নামতার ছক আঁকতে বাইরের লুপ সারি (<span class="mono">r</span>) নিয়ন্ত্রণ করে, আর ভেতরের লুপ সেই সারির কলাম বা তারকা (<span class="mono">c</span>) ছাপে। প্রতিটি সারি শেষ হলে <span class="mono">printf(&quot;\n&quot;);</span> দিয়ে পরের লাইনে নামতে হয়।</p>
+
+<div class="lab" id="patternLab">
+  <div class="lab-head"><b>নেস্টেড লুপ তারকা প্যাটার্ন ল্যাব</b><span class="tag">আকৃতি ও সারি বদলে ভেতরের লুপের হিসাব দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="patSvg" viewBox="0 0 420 260" role="img" aria-label="নেস্টেড লুপ দিয়ে তৈরি তারকা প্যাটার্নের সারি ও কলামভিত্তিক গ্রিড"></svg></div>
+    <div class="controls">
+      <div class="btns" id="patShape">
+        <button class="b on" type="button" data-s="left">সমকোণী ত্রিভুজ</button>
+        <button class="b" type="button" data-s="inverted">উল্টো ত্রিভুজ</button>
+        <button class="b" type="button" data-s="pyramid">পিরামিড</button>
+      </div>
+      <div class="ctl"><label for="patRows">সারি সংখ্যা (rows)<output id="patRowso">4</output></label><input type="range" id="patRows" min="1" max="8" step="1" value="4"></div>
+      <div class="c-panel" id="patCode" aria-label="প্যাটার্নের সি কোড"></div>
+      <pre class="pat-out" id="patText" aria-label="কনসোল আউটপুট"></pre>
+      <dl class="readout" id="patOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>প্রতি সারিতে স্পেস ও তারকার হিসাব</h6><ol id="patWork"></ol></div>
+</div>
+
+<details class="ex"><summary><span class="q">উদাহরণ ৮: ৫ সারির সমকোণী ত্রিভুজ ও ৪ সারির পিরামিড আঁকতে ভেতরের <span class="mono">printf(&quot;*&quot;);</span> মোট কতবার চলবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>সমকোণী ত্রিভুজে <span class="mono">rows = 5</span> (<span class="mono">r</span>-তম সারিতে <span class="mono">r</span>টি তারকা); পিরামিডে <span class="mono">rows = 4</span> (<span class="mono">r</span>-তম সারিতে <span class="mono">2r − 1</span>টি তারকা)।</div></div>
+<div class="row fm"><b>সূত্র</b><div>সমকোণী: \(\frac{n(n+1)}{2}\), পিরামিড: \(n^2\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>সমকোণী ত্রিভুজ (<span class="mono">5</span> সারি): <span class="mono">1 + 2 + 3 + 4 + 5 = 15</span>টি তারকা।</li>
+  <li>পিরামিড (<span class="mono">4</span> সারি): <span class="mono">1 + 3 + 5 + 7 = 16</span>টি তারকা।</li>
+</ol></div>
+<span class="ans">উত্তর: সমকোণী ত্রিভুজে 15 বার, পিরামিডে 16 বার</span></div></details>
+</section>
+
+<!-- 5.5 -->
+<section class="chap" id="arrays" data-title="এক ও দ্বি-মাত্রিক অ্যারে" data-n="৫.৫">
+<div class="sec-head"><span class="num">৫.৫</span><h2>এক-মাত্রিক ও দ্বি-মাত্রিক অ্যারে<span class="en">1D and 2D Arrays</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>ধরো, তোমার শ্রেণির ৫০ জন শিক্ষার্থীর আইসিটি নম্বর সংরক্ষণ করতে হবে। ৫০টি আলাদা চলক (<span class="mono">m1, m2, ..., m50</span>) বানানো অবাস্তব। এর বদলে একই ডেটা টাইপের অনেকগুলো মানকে পাশাপাশি মেমোরি ঘরে একটিমাত্র নামে রাখার ব্যবস্থাকে <b>অ্যারে (array)</b> বলে।</p>
+
+<div class="def"><b>অ্যারে (Array):</b> একই ডেটা টাইপের একাধিক উপাদানকে মেমোরির ধারাবাহিক (contiguous) অবস্থানে একটি সাধারণ নামে সংরক্ষণের ডেটা স্ট্রাকচার। সি ভাষায় অ্যারের <b>ইনডেক্স শুরু হয় 0 থেকে</b> এবং শেষ হয় <span class="mono">n - 1</span>-এ।</div>
+
+<p>যেমন <span class="mono">int a[5] = {72, 85, 64, 91, 78};</span> লিখলে পাঁচটি ঘর তৈরি হয়: <span class="mono">a[0]</span> থেকে <span class="mono">a[4]</span>। <span class="mono">a[5]</span> বা <span class="mono">a[-1]</span>-এ হাত দিলে সি কম্পাইলার রানটাইমে থামায় না—মেমোরির বাইরের অজানা ডেটা পড়ে বা নষ্ট করে (একে <b>ইনডেক্স আউট অব বাউন্ডস</b> বলে)।</p>
+
+<div class="lab" id="arrayLab">
+  <div class="lab-head"><b>অ্যারে শেলফ ল্যাব</b><span class="tag">সর্বোচ্চ, যোগফল, বাবল সর্ট ও ইনডেক্স সীমা পরীক্ষা করো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="arrSvg" viewBox="0 0 420 250" role="img" aria-label="অ্যারের প্রতিটি ঘরের মান, ইনডেক্স এবং তুলনা বা অদলবদলের চিত্র"></svg></div>
+    <div class="controls">
+      <div class="btns" id="arrData">
+        <button class="b on" type="button" data-d="quiz">কুইজ (৬টি)</button>
+        <button class="b" type="button" data-d="temp">তাপমাত্রা (৫টি)</button>
+        <button class="b" type="button" data-d="neg">ঋণাত্মক (৫টি)</button>
+        <button class="b" type="button" data-d="eight">স্কোর (৮টি)</button>
+      </div>
+      <div class="btns" id="arrOp">
+        <button class="b on" type="button" data-o="max">সর্বোচ্চ (Max)</button>
+        <button class="b" type="button" data-o="sum">যোগফল (Sum)</button>
+        <button class="b" type="button" data-o="bubble">বাবল সর্ট</button>
+      </div>
+      <div class="btns">
+        <button class="b on" type="button" id="arrPlay">▶ চালাও</button>
+        <button class="b" type="button" id="arrNext">এক ধাপ</button>
+        <button class="b" type="button" id="arrReset">শুরুতে</button>
+      </div>
+      <div class="idx-box">
+        <div class="ctl"><label for="arrIdx">ইনডেক্স পরীক্ষা: <span class="mono">a[i]</span><output id="arrIdxo">0</output></label><input type="range" id="arrIdx" min="-1" max="6" step="1" value="0"></div>
+        <p class="verdict ok" id="arrIdxMsg"></p>
+      </div>
+      <dl class="readout" id="arrOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>বর্তমান ধাপ</h6><ol id="arrWork"></ol></div>
+</div>
+
+<h3>দ্বি-মাত্রিক অ্যারে (2D Array)</h3>
+<p>সারি ও কলামের টেবিল বা ম্যাট্রিক্স রাখতে দ্বি-মাত্রিক অ্যারে ব্যবহার হয়। যেমন ২ সারি ও ৩ কলামের টেবিল:</p>
+<div class="c-block"><pre>int grid[2][3] = { {12, 18, 15}, {20, 14, 16} };
+// grid[0][2] হলো প্রথম সারির তৃতীয় উপাদান = 15
+// grid[1][0] হলো দ্বিতীয় সারির প্রথম উপাদান = 20</pre></div>
+
+<details class="ex"><summary><span class="q">উদাহরণ ৯: <span class="mono">int marks[5] = {72, 85, 64, 91, 78};</span>-এর যোগফল, গড় ও সর্বোচ্চ মান এবং <span class="mono">grid[2][3] = { {12, 18, 15}, {20, 14, 16} };</span>-এর সারি ও মোট যোগফল বের করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>১ডি অ্যারে <span class="mono">marks[5]</span> এবং ২ডি অ্যারে <span class="mono">grid[2][3]</span>।</div></div>
+<div class="row idea"><b>ধারণা</b><div>১ডি-তে একটি লুপে <span class="mono">sum</span> ও <span class="mono">max</span> বের করা যায় (গড়ে <span class="mono">5.0</span> দিয়ে ভাগ করতে হবে যাতে পূর্ণসংখ্যার ভাগ না হয়)। ২ডি-তে নেস্টেড লুপ লাগে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">marks</span> যোগফল: <span class="mono">72 + 85 + 64 + 91 + 78 = 390</span>; গড় = <span class="mono">390 / 5.0 = 78.0</span>।</li>
+  <li>সর্বোচ্চ: শুরুতে <span class="mono">max = marks[0] = 72</span>; তুলনা শেষে <span class="mono">max = 91</span> (ইনডেক্স <span class="mono">3</span>)।</li>
+  <li><span class="mono">grid</span> সারি ০: <span class="mono">12 + 18 + 15 = 45</span>; সারি ১: <span class="mono">20 + 14 + 16 = 50</span>।</li>
+  <li>কলাম যোগফল: <span class="mono">32, 32, 31</span>; সর্বমোট = <span class="mono">45 + 50 = 95</span>।</li>
+</ol></div>
+<span class="ans">উত্তর: marks যোগফল 390, গড় 78.0, সর্বোচ্চ 91 (ইনডেক্স 3); grid সারি 45 ও 50, মোট 95</span></div></details>
+</section>
+
+<!-- 5.6 -->
+<section class="chap" id="strings" data-title="স্ট্রিং (ক্যারেক্টার অ্যারে)" data-n="৫.৬">
+<div class="sec-head"><span class="num">৫.৬</span><h2>স্ট্রিং (ক্যারেক্টার অ্যারে)<span class="en">Strings in C</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>সি ভাষায় আলাদা <span class="mono">string</span> ডেটা টাইপ নেই। এর বদলে <span class="mono">char</span> টাইপের এক-মাত্রিক অ্যারেই স্ট্রিং হিসেবে কাজ করে, যার একদম শেষে থাকে <b>নাল ক্যারেক্টার (<span class="mono">'\0'</span>)</b>। এই <span class="mono">'\0'</span> দেখেই <span class="mono">printf(&quot;%s&quot;, s)</span> বুঝতে পারে স্ট্রিং কোথায় শেষ হয়েছে।</p>
+
+<p>তাই <span class="mono">&quot;DHAKA&quot;</span> শব্দটিতে অক্ষর ৫টি হলেও মেমোরিতে জায়গা লাগে <b>৬ বাইট</b>: <span class="mono">'D', 'H', 'A', 'K', 'A', '\0'</span>।</p>
+
+<div class="tw"><table class="t">
+  <thead><tr><th><span class="mono">&lt;string.h&gt;</span> ফাংশন</th><th>কাজ</th><th>উদাহরণ ও ফল</th></tr></thead>
+  <tbody>
+    <tr><td><span class="mono">strlen(s)</span></td><td><span class="mono">'\0'</span> বাদে অক্ষর সংখ্যা গোনে</td><td><span class="mono">strlen(&quot;DHAKA&quot;)</span> → <span class="mono">5</span></td></tr>
+    <tr><td><span class="mono">strcpy(dst, src)</span></td><td><span class="mono">src</span> স্ট্রিংটি <span class="mono">dst</span>-এ কপি করে</td><td><span class="mono">dst</span>-এ যথেষ্ট জায়গা থাকতে হবে</td></tr>
+    <tr><td><span class="mono">strcat(dst, src)</span></td><td><span class="mono">dst</span>-এর শেষে <span class="mono">src</span> জুড়ে দেয়</td><td><span class="mono">&quot;HSC &quot;</span> + <span class="mono">&quot;ICT&quot;</span> → <span class="mono">&quot;HSC ICT&quot;</span></td></tr>
+    <tr><td><span class="mono">strcmp(a, b)</span></td><td>ASCII মানে তুলনা করে</td><td>সমান হলে <span class="mono">0</span>, <span class="mono">a &gt; b</span> হলে ধনাত্মক (<span class="mono">&gt; 0</span>), <span class="mono">a &lt; b</span> হলে ঋণাত্মক (<span class="mono">&lt; 0</span>)</td></tr>
+  </tbody>
+</table></div>
+
+<div class="note"><b>ইনপুট নেওয়ার সতর্কতা:</b> স্পেসসহ পুরো লাইন পড়তে <span class="mono">scanf(&quot;%s&quot;, s)</span> কাজ করে না (প্রথম স্পেসেই থেমে যায়)। পুরোনো <span class="mono">gets()</span> ফাংশনটি অনিরাপদ বলে আধুনিক সি (C11) থেকে বাদ দেওয়া হয়েছে—নিরাপদ বিকল্প হলো <span class="mono">fgets(s, sizeof(s), stdin);</span>।</div>
+
+<details class="ex"><summary><span class="q">উদাহরণ ১০: <span class="mono">char s[10] = &quot;DHAKA&quot;;</span>-এর <span class="mono">strlen(s)</span> ও <span class="mono">'\0'</span>-এর অবস্থান, <span class="mono">&quot;ICT27&quot;</span> উল্টানো এবং <span class="mono">strcmp(&quot;CAT&quot;, &quot;CAR&quot;)</span>-এর চিহ্ন নির্ণয় করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">s = &quot;DHAKA&quot;</span>, উল্টানোর শব্দ <span class="mono">&quot;ICT27&quot;</span>, তুলনার শব্দ <span class="mono">&quot;CAT&quot;</span> ও <span class="mono">&quot;CAR&quot;</span>।</div></div>
+<div class="row idea"><b>ধারণা</b><div><span class="mono">strlen</span> নাল ক্যারেক্টার গোনে না; উল্টাতে <span class="mono">i</span> ও <span class="mono">len - 1 - i</span> অদলবদল করতে হয়; <span class="mono">strcmp</span> প্রথম অমিল অক্ষরের ASCII মান তুলনা করে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">&quot;DHAKA&quot;</span>-এর ইনডেক্স ০ থেকে ৪ পর্যন্ত ৫টি অক্ষর, তাই <span class="mono">strlen(s) = 5</span> এবং <span class="mono">s[5] == '\0'</span> (মোট ৬ বাইট ব্যবহৃত)।</li>
+  <li><span class="mono">&quot;ICT27&quot;</span> (দৈর্ঘ্য ৫): <span class="mono">i = 0</span>-এ <span class="mono">'I' ↔ '7'</span> (<span class="mono">&quot;7CT2I&quot;</span>), <span class="mono">i = 1</span>-এ <span class="mono">'C' ↔ '2'</span> (<span class="mono">&quot;72TCI&quot;</span>); মাঝের <span class="mono">'T'</span> নিজের জায়গাতেই থাকে।</li>
+  <li><span class="mono">strcmp(&quot;CAT&quot;, &quot;CAR&quot;)</span>: <span class="mono">'C'=='C'</span>, <span class="mono">'A'=='A'</span>, এরপর <span class="mono">'T'</span> (ASCII 84) &gt; <span class="mono">'R'</span> (ASCII 82) হওয়ায় ফল <b>ধনাত্মক (&gt; 0)</b>।</li>
+</ol></div>
+<span class="ans">উত্তর: strlen = 5 (s[5] = '\0'), উল্টানো = &quot;72TCI&quot;, strcmp &gt; 0</span></div></details>
+</section>
+
+<!-- 5.7 -->
+<section class="chap" id="functions" data-title="ফাংশন ও কল বাই ভ্যালু" data-n="৫.৭">
+<div class="sec-head"><span class="num">৫.৭</span><h2>ফাংশন: লাইব্রেরি, ইউজার-ডিফাইন্ড ও কল বাই ভ্যালু<span class="en">Functions and Call by Value</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>একটি বড় রেস্তোরাঁয় সব কাজ একজন রাঁধুনি একা করেন না—কেউ ভাত রান্না করেন, কেউ তরকারি, কেউ বিল হিসাব করেন। প্রোগ্রামিংয়েও বড় কাজকে ছোট ছোট পুনরায় ব্যবহারযোগ্য অংশে ভাগ করে নেওয়ার নামই <b>ফাংশন (function)</b>।</p>
+
+<ul>
+  <li><b>লাইব্রেরি ফাংশন (Library function):</b> হেডার ফাইলে আগে থেকেই তৈরি করা থাকে—যেমন <span class="mono">&lt;stdio.h&gt;</span>-এ <span class="mono">printf(), scanf()</span>, <span class="mono">&lt;math.h&gt;</span>-এ <span class="mono">sqrt(), pow(), fabs()</span>, <span class="mono">&lt;string.h&gt;</span>-এ <span class="mono">strlen()</span>।</li>
+  <li><b>ইউজার-ডিফাইন্ড ফাংশন (User-defined function):</b> প্রোগ্রামার নিজের প্রয়োজনে তৈরি করে। এর তিনটি অংশ: <b>প্রোটোটাইপ (ঘোষণা)</b>, <b>সংজ্ঞা (definition)</b> ও <b>কল (call)</b>।</li>
+</ul>
+
+<div class="def"><b>কল বাই ভ্যালু (Call by Value):</b> সি ভাষায় সাধারণ চলক ফাংশনে পাঠালে মূল চলকটি যায় না—তার মানের একটি <b>কপি</b> ফাংশনের প্যারামিটারে যায়। তাই ফাংশনের ভেতরে প্যারামিটার বদলালেও <span class="mono">main()</span>-এর মূল চলক অপরিবর্তিত থাকে।</div>
+
+<div class="lab" id="funcLab">
+  <div class="lab-head"><b>ফাংশন মেশিন: কল বাই ভ্যালু</b><span class="tag">দেখো কপি বদলালেও মূল চলক কেন বদলায় না</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="fnSvg" viewBox="0 0 420 260" role="img" aria-label="main ফাংশনের মেমোরি বাক্স থেকে কল করা ফাংশনের বাক্সে মানের কপি যাওয়া ও ফেরত আসার চিত্র"></svg></div>
+    <div class="controls">
+      <div class="btns" id="fnMode">
+        <button class="b on" type="button" data-m="modify">মান বদলানো: calc(x, k)</button>
+        <button class="b" type="button" data-m="swap">বদল চেষ্টা: trySwap(x, y)</button>
+      </div>
+      <div class="ctl"><label for="fnX">মূল চলক x<output id="fnXo">6</output></label><input type="range" id="fnX" min="-20" max="20" step="1" value="6"></div>
+      <div class="ctl"><label for="fnY" id="fnYLbl">দ্বিতীয় মান k<output id="fnYo">3</output></label><input type="range" id="fnY" min="-20" max="20" step="1" value="3"></div>
+      <div class="btns">
+        <button class="b on" type="button" id="fnPlay">▶ চালাও</button>
+        <button class="b" type="button" id="fnNext">এক ধাপ</button>
+        <button class="b" type="button" id="fnReset">শুরুতে</button>
+      </div>
+      <div class="c-panel" id="fnCode" aria-label="ফাংশন কলের সি কোড"></div>
+      <dl class="readout" id="fnOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>মেমোরি ফ্রেমের ধাপ</h6><ol id="fnWork"></ol></div>
+</div>
+
+<details class="ex"><summary><span class="q">উদাহরণ ১১: <span class="mono">int max3(int a, int b, int c)</span> ফাংশনে <span class="mono">(14, 29, 21)</span> পাঠালে কী ফিরবে? আর <span class="mono">void addTen(int x) { x += 10; }</span> কল করলে <span class="mono">m = 15</span>-এর মান কত থাকবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">max3(14, 29, 21)</span> এবং <span class="mono">int m = 15; addTen(m);</span>।</div></div>
+<div class="row idea"><b>ধারণা</b><div><span class="mono">max3</span> তিনটি সংখ্যার বড়টি <span class="mono">return</span> করে; <span class="mono">addTen</span> কল বাই ভ্যালু হওয়ায় শুধু নিজের কপি <span class="mono">x</span> বাড়ায়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">max3</span>: শুরুতে <span class="mono">mx = 14</span>; <span class="mono">29 &gt; 14</span> সত্য → <span class="mono">mx = 29</span>; <span class="mono">21 &gt; 29</span> মিথ্যা → রিটার্ন <span class="mono">29</span>।</li>
+  <li><span class="mono">addTen(m)</span>: <span class="mono">x</span> পায় <span class="mono">15</span>-এর কপি, ভেতরে <span class="mono">x = 25</span> হয়ে ফাংশন শেষে মুছে যায়। <span class="mono">main()</span>-এর <span class="mono">m</span> থাকে <span class="mono">15</span>।</li>
+</ol></div>
+<span class="ans">উত্তর: max3 রিটার্ন করে 29; addTen কলের পর m = 15</span></div></details>
+</section>
+
+<!-- 5.8 -->
+<section class="chap" id="scope-recursion" data-title="লোকাল-গ্লোবাল ও রিকার্শন" data-n="৫.৮">
+<div class="sec-head"><span class="num">৫.৮</span><h2>লোকাল ও গ্লোবাল চলক এবং রিকার্শন<span class="en">Local vs Global Scope &amp; Recursion</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>একটি চলক প্রোগ্রামের কোন অংশ থেকে দেখা ও ব্যবহার করা যাবে, তাকে তার <b>স্কোপ (scope)</b> বলে।</p>
+<ul>
+  <li><b>লোকাল চলক (Local variable):</b> কোনো ফাংশন বা ব্লকের (<span class="mono">{ ... }</span>) ভেতরে ঘোষিত হয়। শুধু ওই ব্লকের ভেতরেই কাজ করে এবং ফাংশন শেষ হলে মেমোরি থেকে মুছে যায়।</li>
+  <li><b>গ্লোবাল চলক (Global variable):</b> সব ফাংশনের বাইরে (সাধারণত ওপরে) ঘোষিত হয়। পুরো প্রোগ্রামের যেকোনো ফাংশন থেকে এটি পড়া বা বদলানো যায়—তবে কোনো ফাংশনের ভেতরে একই নামে লোকাল চলক থাকলে ওই ফাংশনে লোকাল চলকটিই অগ্রাধিকার পায় (শ্যাডোয়িং)।</li>
+</ul>
+
+<h3>রিকার্শন (Recursion) <span class="extra-tag">বাড়তি জানা</span></h3>
+<p>কোনো ফাংশন যদি নিজেকেই নিজে কল করে, তবে তাকে <b>রিকার্সিভ ফাংশন (recursive function)</b> বলে। রিকার্শনে দুটি জিনিস অপরিহার্য: একটি <b>বেস কেস (base case)</b> যেখানে কল থামবে, আর একটি ছোট ইনপুটের দিকে এগোনো রিকার্সিভ কল। বেস কেস না থাকলে কল চলতেই থাকে এবং মেমোরি ভরে গিয়ে <i>স্ট্যাক ওভারফ্লো</i> ঘটে।</p>
+
+<div class="c-block"><pre>int fact(int n) {
+    if (n &lt;= 1) return 1;      // বেস কেস
+    return n * fact(n - 1);    // রিকার্সিভ কল
+}</pre></div>
+
+<details class="ex"><summary><span class="q">উদাহরণ ১২: গ্লোবাল <span class="mono">int g = 100;</span> ও ফাংশনের ভেতর লোকাল <span class="mono">int g = 25;</span> থাকলে আউটপুট কী হবে? এবং <span class="mono">fact(4)</span> কীভাবে <span class="mono">24</span> দেয়?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>গ্লোবাল <span class="mono">g = 100</span>; <span class="mono">show()</span>-এ লোকাল <span class="mono">g = 25</span>; রিকার্সিভ <span class="mono">fact(4)</span>।</div></div>
+<div class="row idea"><b>ধারণা</b><div>লোকাল চলক একই নামের গ্লোবালকে শুধু নিজের ফাংশনে আড়াল করে; রিকার্শন বেস কেস থেকে উল্টো পথে গুণ করে ফেরে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">show()</span> ছাপে লোকাল মান <span class="mono">25</span>; এরপর <span class="mono">main()</span>-এ লোকাল <span class="mono">g</span> না থাকায় গ্লোবাল <span class="mono">100</span> ছাপে।</li>
+  <li><span class="mono">fact(4) = 4 × fact(3) = 4 × 3 × fact(2) = 4 × 3 × 2 × fact(1)</span>।</li>
+  <li>বেস কেস <span class="mono">fact(1) = 1</span> ফিরলে: <span class="mono">2 × 1 = 2 → 3 × 2 = 6 → 4 × 6 = 24</span>।</li>
+</ol></div>
+<span class="ans">উত্তর: show() ছাপে 25, main() ছাপে 100; fact(4) = 24</span></div></details>
+</section>
+
+<!-- Formula / syntax sheet -->
+<section class="chap" id="formulas" data-title="সূত্র ও সিনট্যাক্স" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্র ও সি সিনট্যাক্স<span class="en">Formula &amp; Syntax Sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="লুপ, অ্যারে, স্ট্রিং বা ফাংশনের নাম লেখো">
+<div class="flist" id="flist">
+  <div class="fitem"><div class="fn">for লুপ</div><div class="eq"><span class="mono">for (init; cond; update) { ... }</span></div><div class="fw">এন্ট্রি-কন্ট্রোলড; ধাপ সংখ্যা জানা থাকলে সেরা।</div></div>
+  <div class="fitem"><div class="fn">while লুপ</div><div class="eq"><span class="mono">while (cond) { ... }</span></div><div class="fw">শর্ত আগে যাচাই করে; শুরুতেই মিথ্যা হলে ০ বার চলে।</div></div>
+  <div class="fitem"><div class="fn">do-while লুপ</div><div class="eq"><span class="mono">do { ... } while (cond);</span></div><div class="fw">এক্সিট-কন্ট্রোলড; কমপক্ষে ১ বার চলে; শেষে সেমিকোলন বাধ্যতামূলক।</div></div>
+  <div class="fitem"><div class="fn">break ও continue</div><div class="eq"><span class="mono">break; / continue;</span></div><div class="fw"><span class="mono">break</span> লুপ ভাঙে; <span class="mono">continue</span> শুধু বর্তমান ধাপ বাদ দেয়।</div></div>
+  <div class="fitem"><div class="fn">goto স্টেটমেন্ট</div><div class="eq"><span class="mono">label: ... goto label;</span></div><div class="fw">লেবেলে সরাসরি লাফ দেয়; সাধারণ কোডে এড়িয়ে চলা উচিত।</div></div>
+  <div class="fitem"><div class="fn">স্বাভাবিক সংখ্যার যোগফল</div><div class="eq">\(1 + 2 + \dots + n = \frac{n(n+1)}{2}\)</div><div class="fw"><span class="mono">sum = 0</span> থেকে শুরু করে লুপে যোগ।</div></div>
+  <div class="fitem"><div class="fn">বর্গের ধারা</div><div class="eq">\(1^2 + 2^2 + \dots + n^2 = \frac{n(n+1)(2n+1)}{6}\)</div><div class="fw">প্রতি ধাপে <span class="mono">sum += i * i;</span>।</div></div>
+  <div class="fitem"><div class="fn">প্রথম nটি বিজোড় সংখ্যার যোগফল</div><div class="eq">\(1 + 3 + \dots + (2n-1) = n^2\)</div><div class="fw"><span class="mono">i</span>-তম বিজোড় পদ হলো <span class="mono">2 * i - 1</span>।</div></div>
+  <div class="fitem"><div class="fn">ফ্যাক্টোরিয়াল (Factorial)</div><div class="eq">\(n! = 1 \times 2 \times \dots \times n,\; 0! = 1\)</div><div class="fw"><span class="mono">fact = 1</span>; ৪-বাইট <span class="mono">int</span>-এ সর্বোচ্চ <span class="mono">12!</span> ধরে।</div></div>
+  <div class="fitem"><div class="fn">গসাগু ও লসাগু (GCD &amp; LCM)</div><div class="eq">\(\text{LCM} = \frac{a}{\text{GCD}(a,b)} \times b\)</div><div class="fw">ইউক্লিডের ভাগশেষ পদ্ধতিতে <span class="mono">b == 0</span> হলে <span class="mono">a</span>-ই গসাগু।</div></div>
+  <div class="fitem"><div class="fn">মৌলিক সংখ্যা পরীক্ষা</div><div class="eq">\(n &gt; 1,\; 2 \le i \le \sqrt{n}\)</div><div class="fw">১ মৌলিক নয়; <span class="mono">i * i &lt;= n</span> পর্যন্ত ভাজক না পেলে মৌলিক।</div></div>
+  <div class="fitem"><div class="fn">এক-মাত্রিক অ্যারে</div><div class="eq"><span class="mono">int a[n];</span></div><div class="fw">বৈধ ইনডেক্স <span class="mono">0</span> থেকে <span class="mono">n - 1</span>; বাইরের ইনডেক্স অ্যাক্সেস করা বিপজ্জনক।</div></div>
+  <div class="fitem"><div class="fn">দ্বি-মাত্রিক অ্যারে</div><div class="eq"><span class="mono">int m[R][C];</span></div><div class="fw">মোট উপাদান \(R \times C\); নেস্টেড লুপে সারি ও কলাম অ্যাক্সেস।</div></div>
+  <div class="fitem"><div class="fn">সি স্ট্রিং ও নাল ক্যারেক্টার</div><div class="eq"><span class="mono">char s[6] = &quot;DHAKA&quot;;</span></div><div class="fw">শেষে <span class="mono">'\0'</span> থাকায় <span class="mono">n</span> অক্ষরের জন্য কমপক্ষে <span class="mono">n + 1</span> বাইট লাগে।</div></div>
+  <div class="fitem"><div class="fn">ইউজার-ডিফাইন্ড ফাংশন</div><div class="eq"><span class="mono">retType name(params) { ... }</span></div><div class="fw">কল বাই ভ্যালুতে আর্গুমেন্টের কপি যায়, মূল চলক বদলায় না।</div></div>
+  <div class="fitem"><div class="fn">রিকার্শন (বাড়তি জানা)</div><div class="eq"><span class="mono">if (base) return v; return f(n-1);</span></div><div class="fw">বেস কেস না থাকলে অসীম কল হয়ে স্ট্যাক ওভারফ্লো হয়।</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<!-- Creative questions -->
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্ন<span class="en">Creative Questions (ক · খ · গ · ঘ)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<details class="ex"><summary><span class="q"><b>সৃজনশীল ১:</b> রাফসান কলেজের প্রোগ্রামিং ক্লাবে <span class="mono">2 + 4 + 6 + … + 2n</span> ধারাটির যোগফল নির্ণয়ের সি প্রোগ্রাম লিখল।</span></summary><div class="sol">
+  <p><b>ক)</b> এন্ট্রি-কন্ট্রোলড ও এক্সিট-কন্ট্রোলড লুপ কী? (১)<br>
+  <b>খ)</b> <span class="mono">break</span> এবং <span class="mono">continue</span>-এর মধ্যে পার্থক্য উদাহরণসহ ব্যাখ্যা করো। (২)<br>
+  <b>গ)</b> <span class="mono">for</span> লুপ ব্যবহার করে উদ্দীপকের ধারাটির যোগফল নির্ণয়ের সম্পূর্ণ সি প্রোগ্রাম লেখো এবং <span class="mono">n = 5</span>-এর জন্য ফল দেখাও। (৩)<br>
+  <b>ঘ)</b> প্রোগ্রামটি <span class="mono">while</span> ও <span class="mono">do-while</span> লুপে রূপান্তর করে দেখাও <span class="mono">n = 0</span> দিলে দুটি লুপের আচরণে কী পার্থক্য হয়। (৪)</p>
+  <div class="row"><b>ক-উত্তর</b><div>যে লুপে বডি চলার আগে শর্ত যাচাই হয় তাকে এন্ট্রি-কন্ট্রোলড লুপ (<span class="mono">for, while</span>) এবং যে লুপে বডি একবার চলার পর শেষে শর্ত যাচাই হয় তাকে এক্সিট-কন্ট্রোলড লুপ (<span class="mono">do-while</span>) বলে।</div></div>
+  <div class="row"><b>খ-উত্তর</b><div><span class="mono">break</span> চলমান লুপ থেকে সাথে সাথে পুরোপুরি বেরিয়ে আসে; আর <span class="mono">continue</span> শুধু বর্তমান ধাপের বাকি অংশ বাদ দিয়ে পরের ধাপে যায়। যেমন <span class="mono">1..6</span> লুপে <span class="mono">i == 4</span>-এ <span class="mono">break</span> দিলে <span class="mono">1 2 3</span> ছাপে, কিন্তু <span class="mono">continue</span> দিলে <span class="mono">1 2 3 5 6</span> ছাপে।</div></div>
+  <div class="row"><b>গ-উত্তর</b><div>
+    <div class="c-block"><pre>#include &lt;stdio.h&gt;
+int main(void) {
+    int n, sum = 0;
+    scanf(&quot;%d&quot;, &amp;n);
+    for (int i = 1; i &lt;= n; i++) {
+        sum += 2 * i;
+    }
+    printf(&quot;Sum = %d\n&quot;, sum);
+    return 0;
+}</pre></div>
+    <span class="mono">n = 5</span> দিলে পদগুলো <span class="mono">2 + 4 + 6 + 8 + 10</span> এবং যোগফল <span class="mono">Sum = 30</span>।
+  </div></div>
+  <div class="row"><b>ঘ-উত্তর</b><div>
+    <span class="mono">while</span> সংস্করণ: <span class="mono">int i = 1, sum = 0; while (i &lt;= n) { sum += 2 * i; i++; }</span> — এখানে <span class="mono">n = 0</span> হলে <span class="mono">1 &lt;= 0</span> শুরুতেই মিথ্যা, তাই লুপ ০ বার চলে এবং সঠিক ফল <span class="mono">sum = 0</span> দেয়।<br>
+    <span class="mono">do-while</span> সংস্করণ: <span class="mono">int i = 1, sum = 0; do { sum += 2 * i; i++; } while (i &lt;= n);</span> — এখানে <span class="mono">n = 0</span> হলেও বডি আগে একবার চলে <span class="mono">sum = 2</span> করে ফেলে, যা <span class="mono">n = 0</span>-এর জন্য ভুল! তাই <span class="mono">n = 0</span>-এর মতো সীমানা মান সামলাতে <span class="mono">while</span>/<span class="mono">for</span> বেশি নিরাপদ (অথবা <span class="mono">do-while</span>-এর আগে <span class="mono">if (n &gt; 0)</span> শর্ত দিতে হয়)।
+  </div></div>
+</div></details>
+
+<details class="ex"><summary><span class="q"><b>সৃজনশীল ২:</b> আইসিটি শিক্ষক ৬ জন শিক্ষার্থীর কুইজ নম্বর একটি এক-মাত্রিক অ্যারেতে রাখলেন: <span class="mono">int a[6] = {68, 84, 55, 92, 76, 81};</span></span></summary><div class="sol">
+  <p><b>ক)</b> অ্যারে কী এবং সি ভাষায় এর ইনডেক্স কত থেকে শুরু হয়? (১)<br>
+  <b>খ)</b> <span class="mono">int a[6]</span> ঘোষণায় <span class="mono">a[6]</span> অ্যাক্সেস করা কেন বিপজ্জনক? (২)<br>
+  <b>গ)</b> উদ্দীপকের অ্যারে থেকে সর্বোচ্চ নম্বর ও গড় নম্বর নির্ণয়ের সি প্রোগ্রাম লেখো। (৩)<br>
+  <b>ঘ)</b> বাবল সর্ট (Bubble Sort) ব্যবহার করে অ্যারেটি ছোট থেকে বড় ক্রমে সাজানোর প্রোগ্রাম লেখো এবং প্রথম পাস শেষে অ্যারের অবস্থা বিশ্লেষণ করো। (৪)</p>
+  <div class="row"><b>ক-উত্তর</b><div>একই ডেটা টাইপের একাধিক মান ধারাবাহিক মেমোরিতে একটি নামে রাখার ডেটা স্ট্রাকচারকে অ্যারে বলে; সি ভাষায় ইনডেক্স <span class="mono">0</span> থেকে শুরু হয়।</div></div>
+  <div class="row"><b>খ-উত্তর</b><div><span class="mono">int a[6]</span>-এর বৈধ ইনডেক্স <span class="mono">0</span> থেকে <span class="mono">5</span>। সি ভাষায় রানটাইম বাউন্ডস চেকিং নেই, তাই <span class="mono">a[6]</span> পড়লে অজানা গার্বেজ মান আসে এবং লিখলে পাশের মেমোরি নষ্ট হয়ে প্রোগ্রাম ক্র্যাশ করতে পারে।</div></div>
+  <div class="row"><b>গ-উত্তর</b><div>
+    <div class="c-block"><pre>#include &lt;stdio.h&gt;
+int main(void) {
+    int a[6] = {68, 84, 55, 92, 76, 81};
+    int sum = 0, mx = a[0], idx = 0;
+    for (int i = 0; i &lt; 6; i++) {
+        sum += a[i];
+        if (a[i] &gt; mx) { mx = a[i]; idx = i; }
+    }
+    printf(&quot;Max = %d (index %d), Avg = %.2f\n&quot;, mx, idx, sum / 6.0);
+    return 0;
+}</pre></div>
+    যোগফল <span class="mono">456</span>, গড় <span class="mono">76.00</span>, সর্বোচ্চ <span class="mono">92</span> (ইনডেক্স <span class="mono">3</span>)।
+  </div></div>
+  <div class="row"><b>ঘ-উত্তর</b><div>
+    <div class="c-block"><pre>for (int pass = 0; pass &lt; 5; pass++) {
+    for (int j = 0; j &lt; 5 - pass; j++) {
+        if (a[j] &gt; a[j + 1]) {
+            int t = a[j]; a[j] = a[j + 1]; a[j + 1] = t;
+        }
+    }
+}</pre></div>
+    প্রথম পাসে (<span class="mono">pass = 0</span>) ৫টি তুলনা হয়: <span class="mono">(68,84)</span> ঠিক, <span class="mono">(84,55)</span> অদলবদল #১, <span class="mono">(84,92)</span> ঠিক, <span class="mono">(92,76)</span> অদলবদল #২, <span class="mono">(92,81)</span> অদলবদল #৩। প্রথম পাস শেষে মোট <b>৩টি অদলবদল</b> হয়ে অ্যারে দাঁড়ায় <span class="mono">{68, 55, 84, 76, 81, 92}</span>—সবচেয়ে বড় সংখ্যা <span class="mono">92</span> ঠিক শেষ ঘরে পৌঁছে গেছে। সব পাস শেষে সাজানো অ্যারে: <span class="mono">{55, 68, 76, 81, 84, 92}</span>।
+  </div></div>
+</div></details>
+
+<details class="ex"><summary><span class="q"><b>সৃজনশীল ৩:</b> সিলেটের একটি চা-বাগানে ২টি সেকশনে ৩ দিনের সংগৃহীত পাতার হিসাব (কেজিতে): <span class="mono">int leaf[2][3] = { {45, 52, 48}, {60, 55, 50} };</span> এবং বাগানের কোড <span class="mono">char code[] = &quot;SYLHET&quot;;</span>।</span></summary><div class="sol">
+  <p><b>ক)</b> সি স্ট্রিংয়ের শেষে নাল ক্যারেক্টার (<span class="mono">'\0'</span>) কেন থাকে? (১)<br>
+  <b>খ)</b> <span class="mono">strlen(code)</span> ও <span class="mono">sizeof(code)</span>-এর মান কেন এক নয়? উদ্দীপকের <span class="mono">code</span> দিয়ে দেখাও। (২)<br>
+  <b>গ)</b> নেস্টেড <span class="mono">for</span> লুপ দিয়ে প্রতিটি সেকশনের মোট সংগ্রহ ও সর্বমোট সংগ্রহ বের করার সি প্রোগ্রাম লেখো। (৩)<br>
+  <b>ঘ)</b> লাইব্রেরি ফাংশন ছাড়া লুপ দিয়ে <span class="mono">&quot;SYLHET&quot;</span> উল্টে <span class="mono">&quot;TEHLYS&quot;</span> করার সি প্রোগ্রাম লেখো এবং অদলবদলের ধাপ দেখাও। (৪)</p>
+  <div class="row"><b>ক-উত্তর</b><div>নাল ক্যারেক্টার (<span class="mono">'\0'</span>) স্ট্রিংয়ের সমাপ্তি চিহ্নিত করে; এর সাহায্যেই <span class="mono">printf</span> বা <span class="mono">strlen</span> বোঝে কোথায় থামতে হবে।</div></div>
+  <div class="row"><b>খ-উত্তর</b><div><span class="mono">strlen(code)</span> শুধু <span class="mono">'\0'</span>-এর আগের দৃশ্যমান অক্ষর গোনে, তাই মান <span class="mono">6</span>। অন্যদিকে <span class="mono">sizeof(code)</span> নাল ক্যারেক্টারসহ পুরো অ্যারের বাইট সংখ্যা দেয়, তাই মান <span class="mono">7</span>।</div></div>
+  <div class="row"><b>গ-উত্তর</b><div>
+    <div class="c-block"><pre>#include &lt;stdio.h&gt;
+int main(void) {
+    int leaf[2][3] = { {45, 52, 48}, {60, 55, 50} };
+    int total = 0;
+    for (int r = 0; r &lt; 2; r++) {
+        int rsum = 0;
+        for (int c = 0; c &lt; 3; c++) rsum += leaf[r][c];
+        printf(&quot;Section %d = %d\n&quot;, r, rsum);
+        total += rsum;
+    }
+    printf(&quot;Total = %d\n&quot;, total);
+    return 0;
+}</pre></div>
+    সেকশন ০: <span class="mono">45 + 52 + 48 = 145</span> কেজি, সেকশন ১: <span class="mono">60 + 55 + 50 = 165</span> কেজি, সর্বমোট: <span class="mono">310</span> কেজি।
+  </div></div>
+  <div class="row"><b>ঘ-উত্তর</b><div>
+    <div class="c-block"><pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+int main(void) {
+    char code[] = &quot;SYLHET&quot;;
+    int n = (int)strlen(code);
+    for (int i = 0; i &lt; n / 2; i++) {
+        char t = code[i];
+        code[i] = code[n - 1 - i];
+        code[n - 1 - i] = t;
+    }
+    printf(&quot;%s\n&quot;, code);
+    return 0;
+}</pre></div>
+    ধাপ (<span class="mono">n = 6, n / 2 = 3</span>): <span class="mono">i = 0</span>-এ <span class="mono">'S' ↔ 'T'</span> (<span class="mono">&quot;TYLHES&quot;</span>), <span class="mono">i = 1</span>-এ <span class="mono">'Y' ↔ 'E'</span> (<span class="mono">&quot;TELHYS&quot;</span>), <span class="mono">i = 2</span>-এ <span class="mono">'L' ↔ 'H'</span> (<span class="mono">&quot;TEHLYS&quot;</span>)। আউটপুট: <span class="mono">TEHLYS</span>।
+  </div></div>
+</div></details>
+
+<details class="ex"><summary><span class="q"><b>সৃজনশীল ৪:</b> কলেজের লাইব্রেরি সফটওয়্যারে বই দেরিতে ফেরত দিলে জরিমানা হিসাব করতে গ্লোবাল চলক <span class="mono">int rate = 5;</span> এবং ফাংশন <span class="mono">int fine(int days)</span> লেখা হলো, যা <span class="mono">days &lt;= 0</span> হলে <span class="mono">0</span> এবং নাহলে <span class="mono">days * rate</span> রিটার্ন করে।</span></summary><div class="sol">
+  <p><b>ক)</b> লাইব্রেরি ফাংশন ও ইউজার-ডিফাইন্ড ফাংশনের একটি করে উদাহরণ দাও। (১)<br>
+  <b>খ)</b> সি ভাষায় কল বাই ভ্যালু (Call by Value) বলতে কী বোঝায়? (২)<br>
+  <b>গ)</b> <span class="mono">fine(int days)</span> ফাংশন ব্যবহার করে ৩ জন শিক্ষার্থীর দেরির দিন <span class="mono">(0, 4, 7)</span>-এর জরিমানা নির্ণয়ের সম্পূর্ণ সি প্রোগ্রাম লেখো। (৩)<br>
+  <b>ঘ)</b> ফাংশনটির ভেতরে যদি লোকাল <span class="mono">int rate = 10;</span> ঘোষণা করা হয় এবং <span class="mono">days += 2;</span> করা হয়, তবে <span class="mono">days = 4</span> পাঠালে রিটার্ন মান, গ্লোবাল <span class="mono">rate</span> ও <span class="mono">main()</span>-এর আর্গুমেন্টে কী প্রভাব পড়বে? বিশ্লেষণ করো। (৪)</p>
+  <div class="row"><b>ক-উত্তর</b><div>লাইব্রেরি ফাংশন: <span class="mono">printf()</span> (বা <span class="mono">sqrt()</span>); ইউজার-ডিফাইন্ড ফাংশন: উদ্দীপকের <span class="mono">fine()</span>।</div></div>
+  <div class="row"><b>খ-উত্তর</b><div>কল বাই ভ্যালুতে ফাংশন কলের সময় মূল চলকের মানের একটি কপি প্যারামিটারে পাঠানো হয়। ফলে ফাংশনের ভেতরে প্যারামিটার পরিবর্তন করলেও কলকারী ফাংশনের মূল চলক অপরিবর্তিত থাকে।</div></div>
+  <div class="row"><b>গ-উত্তর</b><div>
+    <div class="c-block"><pre>#include &lt;stdio.h&gt;
+int rate = 5;
+int fine(int days) {
+    if (days &lt;= 0) return 0;
+    return days * rate;
+}
+int main(void) {
+    int d[3] = {0, 4, 7};
+    for (int i = 0; i &lt; 3; i++) {
+        printf(&quot;Days %d -&gt; Fine %d\n&quot;, d[i], fine(d[i]));
+    }
+    return 0;
+}</pre></div>
+    আউটপুট: <span class="mono">0</span> দিনে <span class="mono">0</span> টাকা, <span class="mono">4</span> দিনে <span class="mono">20</span> টাকা, <span class="mono">7</span> দিনে <span class="mono">35</span> টাকা।
+  </div></div>
+  <div class="row"><b>ঘ-উত্তর</b><div>
+    ফাংশনের ভেতরে লোকাল <span class="mono">int rate = 10;</span> ঘোষণা করলে তা ওই ফাংশনের ভেতরে গ্লোবাল <span class="mono">rate = 5</span>-কে আড়াল (shadow) করে। <span class="mono">days = 4</span>-এর কপি ভেতরে <span class="mono">days += 2</span> হয়ে <span class="mono">6</span> হয়, তাই রিটার্ন মান হয় <span class="mono">6 × 10 = 60</span>।<br>
+    কিন্তু ফাংশন থেকে বেরিয়ে আসার পর: (১) গ্লোবাল <span class="mono">rate</span> অপরিবর্তিত <span class="mono">5</span>-ই থাকে (লোকালটি মুছে যায়), এবং (২) কল বাই ভ্যালু হওয়ায় <span class="mono">main()</span>-এ পাঠানো মূল চলকের মানও <span class="mono">4</span>-ই থাকে!
+  </div></div>
+</div></details>
+</section>
+
+<!-- MCQ -->
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice Quiz with Explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>যেকোনো অপশনে চাপলেই ঠিক-ভুল এবং ব্যাখ্যা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/ict/">← সব অধ্যায়: তথ্য ও যোগাযোগ প্রযুক্তি</a> · <a href="/hsc/ict/programming-basics/">প্রোগ্রামিংয়ের ধারণা (পাইথন)</a> · <a href="/hsc/ict/python-conditions-and-loops/">পাইথনে শর্ত ও লুপ</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/ict-loops.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, el, arrow, text, readout, work, bindRange } = Scholar;
+  const L = IctLoops;
+
+  function renderCode(box, lines, activeIdx) {
+    box.textContent = '';
+    lines.forEach((ln, idx) => {
+      const row = document.createElement('div');
+      row.className = 'c-line' + (idx === activeIdx ? ' active' : '');
+      const num = document.createElement('span');
+      num.className = 'ln';
+      num.textContent = String(idx + 1);
+      const code = document.createElement('span');
+      code.textContent = ln;
+      row.appendChild(num);
+      row.appendChild(code);
+      box.appendChild(row);
+    });
+  }
+
+  /* ---------- 1. Hero circular track hook ---------- */
+  (function initTrack() {
+    const svg = $('#trackSvg'), codeEl = $('#trCode'), outEl = $('#trOut'), workEl = $('#trWork');
+    const playBtn = $('#trPlay'), nextBtn = $('#trNext'), resetBtn = $('#trReset');
+    let data = null, stepIdx = 0, playing = false, accum = 0;
+
+    function compute() {
+      const s = +$('#trStart').value, e = +$('#trEnd').value, st = +$('#trStep').value;
+      data = L.runnerLaps(s, e, st);
+      stepIdx = 0;
+      playing = false;
+      playBtn.textContent = '▶ দৌড়াও';
+      draw();
+    }
+
+    function draw() {
+      if (!data) return;
+      const cur = data.steps[Math.min(stepIdx, data.steps.length - 1)];
+      const doneLaps = data.steps.slice(0, stepIdx + 1).filter(x => x.phase === 'body').map(x => x.i);
+      const codeLines = [
+        `for (int i = ${data.start}; i <= ${data.end}; i += ${data.step}) {`,
+        `    run_lap(i);`,
+        `}`
+      ];
+      const activeLine = cur.phase === 'body' ? 1 : cur.phase === 'cond-false' ? 2 : 0;
+      renderCode(codeEl, codeLines, activeLine);
+
+      svg.textContent = '';
+      const cx = 210, cy = 135, rx = 148, ry = 88;
+      // Track grass and lanes
+      el('ellipse', { cx, cy, rx: rx + 22, ry: ry + 20, style: 'fill:var(--sheet);stroke:var(--rule);stroke-width:2' }, svg);
+      el('ellipse', { cx, cy, rx, ry, fill: 'none', style: 'stroke:var(--a);stroke-width:18;opacity:.22' }, svg);
+      el('ellipse', { cx, cy, rx, ry, fill: 'none', style: 'stroke:var(--a);stroke-width:2;stroke-dasharray:6 5' }, svg);
+      // Start/finish gate at top
+      el('line', { x1: cx, y1: cy - ry - 14, x2: cx, y2: cy - ry + 14, style: 'stroke:var(--ink);stroke-width:3' }, svg);
+      text(svg, cx + 8, cy - ry - 16, 'START / FINISH', '--muted', { 'font-size': 11 });
+
+      // Lap flags around track
+      const total = Math.max(1, data.laps.length);
+      data.laps.forEach((lapVal, idx) => {
+        const ang = -Math.PI / 2 + (idx + 1) / (total + 1) * Math.PI * 2;
+        const fx = cx + Math.cos(ang) * (rx - 26);
+        const fy = cy + Math.sin(ang) * (ry - 22);
+        const lit = idx < doneLaps.length;
+        el('circle', { cx: fx, cy: fy, r: 12, style: lit ? 'fill:var(--good-bg);stroke:var(--good);stroke-width:2' : 'fill:var(--paper);stroke:var(--rule);stroke-width:1.5' }, svg);
+        text(svg, fx, fy + 4, String(lapVal), lit ? '--good' : '--muted', { 'text-anchor': 'middle', 'font-size': 11 });
+      });
+
+      // Runner position
+      const progress = data.laps.length === 0 ? 0 : (doneLaps.length / data.laps.length);
+      const rAng = -Math.PI / 2 + progress * Math.PI * 2;
+      const rxp = cx + Math.cos(rAng) * rx;
+      const ryp = cy + Math.sin(rAng) * ry;
+      el('circle', { cx: rxp, cy: ryp, r: 19, style: cur.phase === 'cond-false' ? 'fill:var(--good-bg);stroke:var(--good);stroke-width:2.5' : 'fill:var(--hl);stroke:var(--ink);stroke-width:2' }, svg);
+      text(svg, rxp, ryp + 5, 'i=' + cur.i, cur.phase === 'cond-false' ? '--good' : '--hl-ink', { 'text-anchor': 'middle', 'font-size': 12 });
+
+      // Centre summary
+      text(svg, cx, cy - 8, cur.phase === 'cond-false' ? 'লুপ সমাপ্ত!' : `পাক: ${bn(doneLaps.length)} / ${bn(data.count)}`, '--ink', { 'text-anchor': 'middle', 'font-size': 15 });
+      text(svg, cx, cy + 14, `বিবে i = ${cur.i} (সীমা ${data.end})`, '--muted', { 'text-anchor': 'middle', 'font-size': 12 });
+
+      readout(outEl, [
+        ['বর্তমান i', String(cur.i)],
+        ['সম্পন্ন পাক', `${bn(doneLaps.length)} / ${bn(data.count)}`],
+        ['ছাপা মানসমূহ', doneLaps.length ? doneLaps.join(', ') : '—'],
+        ['অবস্থা', cur.phase === 'cond-false' ? 'শর্ত মিথ্যা (শেষ)' : 'চলমান']
+      ]);
+      work(workEl, [
+        ['বর্তমান ধাপ', cur.note],
+        ['মোট পাকের তালিকা', data.laps.length ? `i = ${data.laps.join(', ')} (মোট ${bn(data.count)} বার)` : 'শুরুতেই শর্ত মিথ্যা, ০ বার চলবে']
+      ]);
+    }
+
+    bindRange('trStart', '', compute);
+    bindRange('trEnd', '', compute);
+    bindRange('trStep', '', compute);
+    nextBtn.addEventListener('click', () => {
+      playing = false;
+      playBtn.textContent = '▶ দৌড়াও';
+      if (stepIdx < data.steps.length - 1) stepIdx++;
+      else stepIdx = 0;
+      draw();
+    });
+    resetBtn.addEventListener('click', () => {
+      playing = false;
+      playBtn.textContent = '▶ দৌড়াও';
+      stepIdx = 0;
+      draw();
+    });
+    playBtn.addEventListener('click', () => {
+      if (stepIdx >= data.steps.length - 1) stepIdx = 0;
+      playing = !playing;
+      playBtn.textContent = playing ? '⏸ থামাও' : '▶ দৌড়াও';
+      accum = 0;
+    });
+    Scholar.loop(dt => {
+      if (!playing || !data) return;
+      accum += dt;
+      if (accum >= 0.55) {
+        accum = 0;
+        if (stepIdx < data.steps.length - 1) {
+          stepIdx++;
+          draw();
+        } else {
+          playing = false;
+          playBtn.textContent = '▶ দৌড়াও';
+        }
+      }
+    });
+    compute();
+  })();
+
+  /* ---------- 2. Loop Tracer Lab ---------- */
+  (function initLoopTracer() {
+    const codeEl = $('#ltCode'), bodyEl = $('#ltBody'), outEl = $('#ltOut'), workEl = $('#ltWork'), banner = $('#ltBanner');
+    const playBtn = $('#ltPlay'), nextBtn = $('#ltNext'), resetBtn = $('#ltReset');
+    let type = 'for', trace = null, stepIdx = 0, playing = false, accum = 0;
+
+    function compute() {
+      const s = +$('#ltStart').value, e = +$('#ltEnd').value, st = +$('#ltStep').value;
+      trace = L.traceLoop(type, s, e, st, 50);
+      stepIdx = 0;
+      playing = false;
+      playBtn.textContent = '▶ চালাও';
+      draw();
+    }
+
+    function draw() {
+      if (!trace) return;
+      const cur = trace.steps[Math.min(stepIdx, trace.steps.length - 1)];
+      renderCode(codeEl, trace.codeLines, cur.line);
+
+      if (trace.truncated) {
+        banner.hidden = false;
+        banner.textContent = trace.reason;
+      } else {
+        banner.hidden = true;
+      }
+
+      const shown = trace.steps.slice(0, stepIdx + 1);
+      const startSlice = Math.max(0, shown.length - 12);
+      const visible = shown.slice(startSlice);
+      bodyEl.textContent = '';
+      visible.forEach((st, idx) => {
+        const tr = document.createElement('tr');
+        if (idx === visible.length - 1) tr.className = 'cur';
+        [String(st.stepNo), String(st.i), st.cond, st.output].forEach(val => {
+          const td = document.createElement('td');
+          td.textContent = val;
+          tr.appendChild(td);
+        });
+        bodyEl.appendChild(tr);
+      });
+
+      const printedSoFar = shown.filter(s => s.output !== '—').map(s => s.output);
+      readout(outEl, [
+        ['লুপের ধরন', trace.type],
+        ['শর্ত ও আপডেট', `${trace.condStr} ; ${trace.updateStr}`],
+        ['মোট ঘূর্ণন', `${bn(trace.passes)} বার${trace.truncated ? ' (সীমা ৫০)' : ''}`],
+        ['এখন পর্যন্ত আউটপুট', printedSoFar.length ? printedSoFar.slice(-12).join(' ') : 'কিছুই ছাপেনি']
+      ]);
+      work(workEl, [
+        ['বর্তমান ধাপ', cur.note],
+        ['পূর্ণ আউটপুট', trace.outputs.length ? trace.outputs.slice(0, 15).join(' ') + (trace.outputs.length > 15 ? ' …' : '') : 'খালি (০ বার চলেছে)']
+      ]);
+    }
+
+    $$('#ltType button').forEach(b => b.addEventListener('click', () => {
+      $$('#ltType button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      type = b.dataset.t;
+      compute();
+    }));
+
+    const rStart = bindRange('ltStart', '', compute);
+    const rEnd = bindRange('ltEnd', '', compute);
+    const rStep = bindRange('ltStep', '', compute);
+
+    $$('#ltPresets button').forEach(b => b.addEventListener('click', () => {
+      const p = b.dataset.p;
+      if (p === 'basic') { rStart.inp.value = 1; rEnd.inp.value = 5; rStep.inp.value = 1; }
+      else if (p === 'down') { rStart.inp.value = 10; rEnd.inp.value = 2; rStep.inp.value = -2; }
+      else if (p === 'false') { rStart.inp.value = 10; rEnd.inp.value = 5; rStep.inp.value = 1; }
+      else if (p === 'inf') { rStart.inp.value = 1; rEnd.inp.value = 5; rStep.inp.value = 0; }
+      rStart.upd(); rEnd.upd(); rStep.upd();
+    }));
+
+    nextBtn.addEventListener('click', () => {
+      playing = false;
+      playBtn.textContent = '▶ চালাও';
+      if (stepIdx < trace.steps.length - 1) stepIdx++;
+      else stepIdx = 0;
+      draw();
+    });
+    resetBtn.addEventListener('click', () => {
+      playing = false;
+      playBtn.textContent = '▶ চালাও';
+      stepIdx = 0;
+      draw();
+    });
+    playBtn.addEventListener('click', () => {
+      if (stepIdx >= trace.steps.length - 1) stepIdx = 0;
+      playing = !playing;
+      playBtn.textContent = playing ? '⏸ থামাও' : '▶ চালাও';
+      accum = 0;
+    });
+    Scholar.loop(dt => {
+      if (!playing || !trace) return;
+      accum += dt;
+      if (accum >= 0.45) {
+        accum = 0;
+        if (stepIdx < trace.steps.length - 1) { stepIdx++; draw(); }
+        else { playing = false; playBtn.textContent = '▶ চালাও'; }
+      }
+    });
+    compute();
+  })();
+
+  /* ---------- 3. Series Machine Lab ---------- */
+  (function initSeries() {
+    const svg = $('#serSvg'), codeEl = $('#serCode'), outEl = $('#serOut'), workEl = $('#serWork'), hintEl = $('#serHint');
+    const nInp = $('#serN'), nOut = $('#serNo');
+    let kind = 'sum';
+
+    function draw() {
+      const maxN = kind === 'factorial' ? L.FACTORIAL_INT_MAX_N : 20;
+      nInp.max = String(maxN);
+      if (+nInp.value > maxN) nInp.value = String(maxN);
+      const n = +nInp.value;
+      nOut.textContent = String(n);
+      hintEl.textContent = kind === 'factorial'
+        ? 'সর্বোচ্চ n = 12 (কারণ 13! = 6,227,020,800 যা ৪-বাইট int-এর সীমা ছাড়িয়ে যায়)।'
+        : 'n = 0 থেকে 20 পর্যন্ত যেকোনো মান বেছে নাও।';
+
+      const res = L.series(kind, n);
+      if (!res) return;
+
+      const codeLines = kind === 'factorial'
+        ? [`int fact = 1;`, `for (int i = 1; i <= ${n}; i++) fact *= i;`, `printf("%d\\n", fact); // ${res.total}`]
+        : kind === 'sum'
+        ? [`int sum = 0;`, `for (int i = 1; i <= ${n}; i++) sum += i;`, `printf("%d\\n", sum); // ${res.total}`]
+        : kind === 'squares'
+        ? [`int sum = 0;`, `for (int i = 1; i <= ${n}; i++) sum += i * i;`, `printf("%d\\n", sum); // ${res.total}`]
+        : [`int sum = 0;`, `for (int i = 1; i <= ${n}; i++) sum += (2 * i - 1);`, `printf("%d\\n", sum); // ${res.total}`];
+      renderCode(codeEl, codeLines, 1);
+
+      svg.textContent = '';
+      const W = 420, H = 250, Lpad = 36, Rpad = 16, Tpad = 26, Bpad = 36;
+      el('line', { x1: Lpad, y1: H - Bpad, x2: W - Rpad, y2: H - Bpad, class: 'axis' }, svg);
+      if (n === 0) {
+        text(svg, W / 2, H / 2 - 6, kind === 'factorial' ? 'n = 0 → লুপ ০ বার, 0! = 1' : 'n = 0 → কোনো পদ নেই, যোগফল = 0', '--ink', { 'text-anchor': 'middle', 'font-size': 15 });
+        text(svg, W / 2, H / 2 + 18, `প্রারম্ভিক মান = ${res.initVal}`, '--muted', { 'text-anchor': 'middle', 'font-size': 13 });
+      } else {
+        const vals = kind === 'factorial' ? res.steps.map(s => Math.log10(s.acc + 1)) : res.terms;
+        const maxV = Math.max(...vals, 1);
+        const bw = Math.min(28, (W - Lpad - Rpad - 8) / n - 4);
+        const gap = ((W - Lpad - Rpad) - bw * n) / (n + 1);
+        res.steps.forEach((s, idx) => {
+          const v = vals[idx];
+          const bh = Math.max(6, (v / maxV) * (H - Tpad - Bpad - 12));
+          const x = Lpad + gap + idx * (bw + gap);
+          const y = H - Bpad - bh;
+          el('rect', { x, y, width: bw, height: bh, rx: 4, style: 'fill:var(--a);opacity:.82' }, svg);
+          if (n <= 12) {
+            text(svg, x + bw / 2, y - 5, kind === 'factorial' ? `${s.i}!` : String(s.term), '--ink', { 'text-anchor': 'middle', 'font-size': 10 });
+          }
+          if (n <= 14 || idx % 2 === 0) {
+            text(svg, x + bw / 2, H - Bpad + 15, String(s.i), '--muted', { 'text-anchor': 'middle', 'font-size': 10 });
+          }
+        });
+        text(svg, W - Rpad, 16, kind === 'factorial' ? 'উচ্চতা: log₁₀(i!)' : 'প্রতিটি স্তম্ভ = i-তম পদ', '--muted', { 'text-anchor': 'end', 'font-size': 11 });
+      }
+
+      readout(outEl, [
+        ['সূত্র', res.formula],
+        ['মোট ধাপ', `${bn(n)} বার`],
+        ['চূড়ান্ত ফল', res.total.toLocaleString('en-US')]
+      ]);
+      const previewSteps = res.steps.slice(0, 6).map(s =>
+        kind === 'factorial'
+          ? [`i = ${s.i}`, `fact = ${s.acc / s.term} × ${s.term} = ${s.acc}`]
+          : [`i = ${s.i} (পদ ${s.term})`, `sum = ${s.acc - s.term} + ${s.term} = ${s.acc}`]
+      );
+      if (n === 0) {
+        work(workEl, [[`n = 0 সীমানা ক্ষেত্র`, kind === 'factorial' ? 'লুপ একবারও চলে না, তাই fact = 1 (0! = 1)।' : 'লুপ একবারও চলে না, তাই sum = 0।']]);
+      } else {
+        if (res.steps.length > 6) {
+          const last = res.steps[res.steps.length - 1];
+          previewSteps.push(['… শেষ ধাপ', `i = ${last.i} → ফল = ${last.acc.toLocaleString('en-US')}`]);
+        }
+        work(workEl, previewSteps);
+      }
+    }
+
+    $$('#serKind button').forEach(b => b.addEventListener('click', () => {
+      $$('#serKind button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      kind = b.dataset.k;
+      draw();
+    }));
+    nInp.addEventListener('input', draw);
+    draw();
+  })();
+
+  /* ---------- 4. Star Pattern Lab ---------- */
+  (function initPattern() {
+    const svg = $('#patSvg'), codeEl = $('#patCode'), textEl = $('#patText'), outEl = $('#patOut'), workEl = $('#patWork');
+    let shape = 'left';
+
+    function draw() {
+      const rows = +$('#patRows').value;
+      const res = L.starPattern(shape, rows);
+      if (!res) return;
+      renderCode(codeEl, res.codeLines, 1);
+      textEl.textContent = res.lines.join('\n');
+
+      svg.textContent = '';
+      const maxCols = shape === 'pyramid' ? 2 * rows - 1 : rows;
+      const cell = Math.min(26, Math.floor(340 / Math.max(maxCols, 1)), Math.floor(200 / rows));
+      const ox = (420 - maxCols * cell) / 2;
+      const oy = 30;
+      res.rowMeta.forEach((rm, rIdx) => {
+        text(svg, Math.max(12, ox - 16), oy + rIdx * cell + cell * 0.65, `r=${rm.r}`, '--muted', { 'text-anchor': 'end', 'font-size': 11 });
+        for (let s = 0; s < rm.spaces; s++) {
+          el('rect', { x: ox + s * cell + 3, y: oy + rIdx * cell + 3, width: cell - 6, height: cell - 6, rx: 4, style: 'fill:var(--sheet);stroke:var(--rule);stroke-dasharray:3 2' }, svg);
+        }
+        for (let c = 0; c < rm.stars; c++) {
+          const x = ox + (rm.spaces + c) * cell + cell / 2;
+          const y = oy + rIdx * cell + cell / 2;
+          el('circle', { cx: x, cy: y, r: Math.max(6, cell * 0.34), style: 'fill:var(--hl);stroke:var(--ink);stroke-width:1.4' }, svg);
+          text(svg, x, y + 4, '*', '--hl-ink', { 'text-anchor': 'middle', 'font-size': Math.min(16, cell * 0.7) });
+        }
+      });
+
+      readout(outEl, [
+        ['সারি সংখ্যা', bn(rows)],
+        ['মোট তারকা (*)', bn(res.totalStars)],
+        ['ভেতরের লুপের নিয়ম', shape === 'left' ? 'c = 1 .. r' : shape === 'inverted' ? `c = 1 .. ${rows}-r+1` : 'স্পেস: rows-r, তারকা: 2r-1']
+      ]);
+      work(workEl, res.rowMeta.map(rm => [
+        `সারি r = ${rm.r}`,
+        rm.spaces > 0 ? `স্পেস ${rm.spaces}টি, তারকা ${rm.stars}টি` : `তারকা ${rm.stars}টি`
+      ]));
+    }
+
+    $$('#patShape button').forEach(b => b.addEventListener('click', () => {
+      $$('#patShape button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      shape = b.dataset.s;
+      draw();
+    }));
+    bindRange('patRows', '', draw);
+    draw();
+  })();
+
+  /* ---------- 5. Array Shelf Lab ---------- */
+  (function initArray() {
+    const DATASETS = {
+      quiz: [68, 84, 55, 92, 76, 81],
+      temp: [31, 34, 29, 36, 33],
+      neg: [-12, -5, -19, -3, -8],
+      eight: [14, 7, 23, 19, 4, 31, 11, 18]
+    };
+    const svg = $('#arrSvg'), outEl = $('#arrOut'), workEl = $('#arrWork');
+    const playBtn = $('#arrPlay'), nextBtn = $('#arrNext'), resetBtn = $('#arrReset');
+    const idxInp = $('#arrIdx'), idxOut = $('#arrIdxo'), idxMsg = $('#arrIdxMsg');
+    let dataKey = 'quiz', op = 'max', res = null, stepIdx = 0, playing = false, accum = 0;
+
+    function updateIdxCheck() {
+      const arr = DATASETS[dataKey];
+      idxInp.max = String(arr.length);
+      if (+idxInp.value > arr.length) idxInp.value = String(arr.length);
+      const i = +idxInp.value;
+      idxOut.textContent = String(i);
+      const chk = L.arrayAccess(arr, i);
+      if (chk && chk.ok) {
+        idxMsg.className = 'verdict ok';
+        idxMsg.textContent = `বৈধ: a[${i}] = ${chk.value} (বৈধ সীমা 0 থেকে ${chk.validMax})`;
+      } else {
+        idxMsg.className = 'verdict no';
+        idxMsg.textContent = `ত্রুটি (Out of Bounds): a[${i}] বৈধ নয়! সীমা 0 থেকে ${arr.length - 1}।`;
+      }
+    }
+
+    function compute() {
+      res = L.arrayOps(DATASETS[dataKey], op);
+      stepIdx = 0;
+      playing = false;
+      playBtn.textContent = '▶ চালাও';
+      updateIdxCheck();
+      draw();
+    }
+
+    function draw() {
+      if (!res) return;
+      const cur = res.steps[Math.min(stepIdx, res.steps.length - 1)];
+      const snap = cur.snapshot;
+      const n = snap.length;
+
+      svg.textContent = '';
+      const bw = Math.min(46, Math.floor(376 / n) - 6);
+      const gap = 6;
+      const ox = (420 - (n * bw + (n - 1) * gap)) / 2;
+      const y = 96;
+
+      text(svg, 210, 32, op === 'max' ? 'সর্বোচ্চ খোঁজা (max = a[0] থেকে)' : op === 'sum' ? 'যোগফল গণনা (sum += a[i])' : `বাবল সর্ট (পাস ${bn(cur.pass)})`, '--ink', { 'text-anchor': 'middle', 'font-size': 15 });
+
+      snap.forEach((v, idx) => {
+        const x = ox + idx * (bw + gap);
+        let fill = 'var(--paper)', stroke = 'var(--rule)', sw = 2;
+        if (op === 'max') {
+          if (idx === cur.maxIdx) { fill = 'var(--good-bg)'; stroke = 'var(--good)'; sw = 2.5; }
+          if (idx === cur.i) { stroke = 'var(--a)'; sw = 2.8; }
+        } else if (op === 'sum') {
+          if (idx <= cur.i) { fill = 'var(--sky)'; stroke = 'var(--a)'; }
+        } else {
+          if (idx >= cur.sortedTail) { fill = 'var(--good-bg)'; stroke = 'var(--good)'; }
+          if (idx === cur.j || idx === cur.j2) {
+            fill = cur.swapped ? 'var(--butter)' : 'var(--sky)';
+            stroke = cur.swapped ? 'var(--r)' : 'var(--a)';
+            sw = 2.6;
+          }
+        }
+        el('rect', { x, y, width: bw, height: 50, rx: 10, style: `fill:${fill};stroke:${stroke};stroke-width:${sw}` }, svg);
+        text(svg, x + bw / 2, y + 31, String(v), '--ink', { 'text-anchor': 'middle', 'font-size': 15 });
+        text(svg, x + bw / 2, y + 68, `a[${idx}]`, '--muted', { 'text-anchor': 'middle', 'font-size': 11 });
+      });
+
+      if (op === 'bubble' && cur.swapped) {
+        const x1 = ox + cur.j * (bw + gap) + bw / 2;
+        const x2 = ox + cur.j2 * (bw + gap) + bw / 2;
+        arrow(svg, x1, y - 14, x2, y - 14, '--r', 'hR');
+        text(svg, (x1 + x2) / 2, y - 22, 'অদলবদল!', '--r', { 'text-anchor': 'middle', 'font-size': 12 });
+      }
+
+      const finalStr = op === 'max' ? `${res.result} (ইনডেক্স ${res.maxIdx})`
+        : op === 'sum' ? `${res.result} (গড় ${res.average.toFixed(2)})`
+        : `[${res.result.join(', ')}]`;
+      readout(outEl, [
+        ['ধাপ', `${bn(stepIdx + 1)} / ${bn(res.steps.length)}`],
+        ['চূড়ান্ত ফল', finalStr],
+        op === 'bubble' ? ['তুলনা / অদলবদল', `${bn(res.comparisons)} / ${bn(res.swaps)}`] : ['উপাদান সংখ্যা', bn(n)]
+      ]);
+      work(workEl, [
+        ['বর্তমান ধাপ', cur.note],
+        ['বর্তমান অ্যারে', `{${snap.join(', ')}}`]
+      ]);
+    }
+
+    $$('#arrData button').forEach(b => b.addEventListener('click', () => {
+      $$('#arrData button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      dataKey = b.dataset.d;
+      compute();
+    }));
+    $$('#arrOp button').forEach(b => b.addEventListener('click', () => {
+      $$('#arrOp button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      op = b.dataset.o;
+      compute();
+    }));
+    idxInp.addEventListener('input', updateIdxCheck);
+    nextBtn.addEventListener('click', () => {
+      playing = false; playBtn.textContent = '▶ চালাও';
+      stepIdx = stepIdx < res.steps.length - 1 ? stepIdx + 1 : 0;
+      draw();
+    });
+    resetBtn.addEventListener('click', () => {
+      playing = false; playBtn.textContent = '▶ চালাও';
+      stepIdx = 0; draw();
+    });
+    playBtn.addEventListener('click', () => {
+      if (stepIdx >= res.steps.length - 1) stepIdx = 0;
+      playing = !playing;
+      playBtn.textContent = playing ? '⏸ থামাও' : '▶ চালাও';
+      accum = 0;
+    });
+    Scholar.loop(dt => {
+      if (!playing || !res) return;
+      accum += dt;
+      if (accum >= 0.55) {
+        accum = 0;
+        if (stepIdx < res.steps.length - 1) { stepIdx++; draw(); }
+        else { playing = false; playBtn.textContent = '▶ চালাও'; }
+      }
+    });
+    compute();
+  })();
+
+  /* ---------- 6. Function Machine (Call by Value) Lab ---------- */
+  (function initFunc() {
+    const svg = $('#fnSvg'), codeEl = $('#fnCode'), outEl = $('#fnOut'), workEl = $('#fnWork');
+    const playBtn = $('#fnPlay'), nextBtn = $('#fnNext'), resetBtn = $('#fnReset'), yLbl = $('#fnYLbl');
+    let mode = 'modify', trace = null, stepIdx = 0, playing = false, accum = 0;
+
+    function compute() {
+      const x = +$('#fnX').value, y = +$('#fnY').value;
+      trace = L.callByValueTrace(mode, x, y);
+      stepIdx = 0;
+      playing = false;
+      playBtn.textContent = '▶ চালাও';
+      draw();
+    }
+
+    function draw() {
+      if (!trace) return;
+      const cur = trace.steps[Math.min(stepIdx, trace.steps.length - 1)];
+      renderCode(codeEl, trace.codeLines, cur.line);
+
+      svg.textContent = '';
+      // main() frame on left
+      el('rect', { x: 18, y: 36, width: 168, height: 180, rx: 16, style: 'fill:var(--sheet);stroke:var(--a);stroke-width:2' }, svg);
+      text(svg, 102, 60, 'main() ফ্রেম (মূল)', '--a', { 'text-anchor': 'middle', 'font-size': 13 });
+      el('rect', { x: 34, y: 76, width: 136, height: 42, rx: 10, style: 'fill:var(--paper);stroke:var(--rule);stroke-width:1.5' }, svg);
+      text(svg, 102, 102, `x = ${cur.mainX}`, '--ink', { 'text-anchor': 'middle', 'font-size': 15 });
+      el('rect', { x: 34, y: 128, width: 136, height: 42, rx: 10, style: 'fill:var(--paper);stroke:var(--rule);stroke-width:1.5' }, svg);
+      text(svg, 102, 154, `${mode === 'modify' ? 'k' : 'y'} = ${cur.mainY}`, '--ink', { 'text-anchor': 'middle', 'font-size': 15 });
+      if (cur.returned !== null) {
+        text(svg, 102, 198, `ans = ${cur.returned}`, '--good', { 'text-anchor': 'middle', 'font-size': 14 });
+      }
+
+      // Function frame on right
+      const fnName = mode === 'modify' ? 'calc() ফ্রেম (কপি)' : 'trySwap() ফ্রেম (কপি)';
+      el('rect', {
+        x: 234, y: 36, width: 168, height: 180, rx: 16,
+        style: cur.fnAlive ? 'fill:var(--sky);stroke:var(--c);stroke-width:2' : 'fill:var(--sheet);stroke:var(--rule);stroke-dasharray:5 4'
+      }, svg);
+      text(svg, 318, 60, fnName, cur.fnAlive ? '--c' : '--muted', { 'text-anchor': 'middle', 'font-size': 13 });
+
+      if (cur.fnAlive) {
+        el('rect', { x: 250, y: 76, width: 136, height: 42, rx: 10, style: 'fill:var(--paper);stroke:var(--c);stroke-width:1.8' }, svg);
+        text(svg, 318, 102, `a = ${cur.fnA}`, '--ink', { 'text-anchor': 'middle', 'font-size': 15 });
+        el('rect', { x: 250, y: 128, width: 136, height: 42, rx: 10, style: 'fill:var(--paper);stroke:var(--c);stroke-width:1.8' }, svg);
+        text(svg, 318, 154, `${mode === 'modify' ? 'k' : 'b'} = ${cur.fnB}`, '--ink', { 'text-anchor': 'middle', 'font-size': 15 });
+        arrow(svg, 188, 104, 232, 104, '--a', 'hA');
+        text(svg, 210, 94, 'কপি', '--a', { 'text-anchor': 'middle', 'font-size': 11 });
+        if (cur.returned !== null) {
+          arrow(svg, 232, 190, 188, 190, '--b', 'hB');
+          text(svg, 210, 182, 'return', '--b', { 'text-anchor': 'middle', 'font-size': 11 });
+        }
+      } else {
+        text(svg, 318, 130, stepIdx === 0 ? 'এখনো কল হয়নি' : 'ফ্রেম মুছে গেছে', '--muted', { 'text-anchor': 'middle', 'font-size': 13 });
+      }
+
+      readout(outEl, [
+        ['ধাপ', `${bn(stepIdx + 1)} / ${bn(trace.steps.length)} (${cur.title})`],
+        ['main()-এ x', `${cur.mainX} (অপরিবর্তিত)`],
+        ['ফাংশনে কপি a', cur.fnAlive ? String(cur.fnA) : 'নেই'],
+        ['রিটার্ন মান', cur.returned !== null ? String(cur.returned) : '—']
+      ]);
+      work(workEl, [[cur.title, cur.note]]);
+    }
+
+    $$('#fnMode button').forEach(b => b.addEventListener('click', () => {
+      $$('#fnMode button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      mode = b.dataset.m;
+      yLbl.childNodes[0].nodeValue = mode === 'modify' ? 'দ্বিতীয় মান k' : 'মূল চলক y';
+      compute();
+    }));
+    bindRange('fnX', '', compute);
+    bindRange('fnY', '', compute);
+    nextBtn.addEventListener('click', () => {
+      playing = false; playBtn.textContent = '▶ চালাও';
+      stepIdx = stepIdx < trace.steps.length - 1 ? stepIdx + 1 : 0;
+      draw();
+    });
+    resetBtn.addEventListener('click', () => {
+      playing = false; playBtn.textContent = '▶ চালাও';
+      stepIdx = 0; draw();
+    });
+    playBtn.addEventListener('click', () => {
+      if (stepIdx >= trace.steps.length - 1) stepIdx = 0;
+      playing = !playing;
+      playBtn.textContent = playing ? '⏸ থামাও' : '▶ চালাও';
+      accum = 0;
+    });
+    Scholar.loop(dt => {
+      if (!playing || !trace) return;
+      accum += dt;
+      if (accum >= 0.9) {
+        accum = 0;
+        if (stepIdx < trace.steps.length - 1) { stepIdx++; draw(); }
+        else { playing = false; playBtn.textContent = '▶ চালাও'; }
+      }
+    });
+    compute();
+  })();
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], index of right option, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    [R`কোন লুপটি শর্ত শুরুতেই মিথ্যা হলেও কমপক্ষে একবার চলে?`, ['for', 'while', 'do-while', 'if-else'], 2, R`do-while হলো এক্সিট-কন্ট্রোলড লুপ—এটি আগে বডি চালিয়ে শেষে শর্ত পরীক্ষা করে। for ও while আগে শর্ত দেখে বলে ০ বার চলে।`],
+    [R`int i = 1; while (i <= 5) { printf("%d ", i); i += 2; } — এর আউটপুট কী?`, ['1 3 5', '1 2 3 4 5', '2 4', '1 3'], 0, R`i শুরু হয় 1 থেকে এবং প্রতিবার 2 করে বেড়ে 1, 3, 5 ছাপে; পরের মান 7 <= 5 মিথ্যা হওয়ায় থামে। i += 2 না হয়ে i++ হলে তবেই 1 2 3 4 5 ছাপত।`],
+    [R`for (int i = 1; i <= 5; i++); — লুপটির শেষে সেমিকোলন থাকায় কী হবে?`, ['সিনট্যাক্স এরর হবে', 'লুপটি খালি বডি নিয়ে ৫ বার ঘুরবে', 'লুপটি ০ বার ঘুরবে', 'অসীম লুপ হবে'], 1, R`সেমিকোলনটি একটি খালি (null) স্টেটমেন্ট হিসেবে কাজ করে, তাই লুপ ৫ বার ঘুরে শেষ হয় কিন্তু ভেতরের কোনো কাজ করে না। এটি সিনট্যাক্স এরর নয়।`],
+    [R`do-while লুপের শেষে কোন চিহ্নটি দেওয়া বাধ্যতামূলক?`, [': (কোলন)', ', (কমা)', '. (ডট)', '; (সেমিকোলন)'], 3, R`do { ... } while (cond); গঠনে শেষে সেমিকোলন (;) বাধ্যতামূলক। কোলন (:) ব্যবহৃত হয় goto লেবেল ও switch case-এ।`],
+    [R`for (int i = 1; i <= 5; i++) { if (i == 3) break; printf("%d ", i); } — আউটপুট কী?`, ['1 2 4 5', '1 2', '1 2 3', '3 4 5'], 1, R`i == 3 হলেই break পুরো লুপ ভেঙে দেয়, তাই শুধু 1 2 ছাপে। continue থাকলে তবেই 1 2 4 5 ছাপত।`],
+    [R`for (int i = 1; i <= 5; i++) { if (i == 3) continue; printf("%d ", i); } — আউটপুট কী?`, ['1 2', '1 2 3', '1 2 4 5', '4 5'], 2, R`continue শুধু i == 3 ধাপের printf বাদ দিয়ে i++ এ চলে যায়; তাই 3 বাদে বাকি 1 2 4 5 ছাপে।`],
+    [R`নিচের কোনটি একটি অসীম (infinite) লুপ তৈরি করবে?`, ['for (int i = 1; i <= 5; i++)', 'for (int i = 5; i >= 1; i--)', 'int i = 1; while (i <= 5) { i += 0; }', 'int i = 10; while (i < 5) { i++; }'], 2, R`i += 0 করলে i সবসময় 1 থেকে যায় এবং 1 <= 5 চিরকাল সত্য থাকে। চতুর্থ অপশনটি শুরুতেই মিথ্যা হওয়ায় ০ বার চলে।`],
+    [R`1 + 2 + 3 + … + 20 ধারার যোগফল কত?`, ['210', '200', '190', '420'], 0, R`সূত্র n(n + 1)/2 = 20 × 21 / 2 = 210। 190 হলো 1 থেকে 19 পর্যন্ত যোগফল।`],
+    [R`ফ্যাক্টোরিয়াল বের করার লুপে fact চলকের প্রারম্ভিক মান কত রাখা উচিত?`, ['0', '1', '-1', 'n'], 1, R`গুণের অভেদক 1, তাই fact = 1 ধরতে হয় (এতে 0! = 1-ও ঠিক থাকে)। 0 ধরলে সব গুণফল 0 হয়ে যাবে।`],
+    [R`সাধারণ ৪-বাইট signed int চলকে সর্বোচ্চ কত পর্যন্ত ফ্যাক্টোরিয়াল সঠিকভাবে ধরে?`, ['10!', '15!', '20!', '12!'], 3, R`12! = 479,001,600 যা 2,147,483,647-এর ভেতরে, কিন্তু 13! = 6,227,020,800 ওভারফ্লো করে।`],
+    [R`সংখ্যা 1-কে মৌলিক (prime) ধরা হয় না কেন?`, ['এটি জোড় সংখ্যা', 'এটি ঋণাত্মক', 'এর আলাদা দুটি উৎপাদক নেই (মাত্র ১টি উৎপাদক)', 'এটি 0 দিয়ে বিভাজ্য'], 2, R`মৌলিক সংখ্যার সংজ্ঞা অনুযায়ী 1 ও সেই সংখ্যা—ঠিক দুটি ভিন্ন ধনাত্মক উৎপাদক থাকতে হয়; 1-এর উৎপাদক কেবল 1।`],
+    [R`ইউক্লিডের অ্যালগরিদমে 48 ও 18-এর গসাগু (GCD) ও লসাগু (LCM) যথাক্রমে কত?`, ['6 এবং 144', '12 এবং 72', '6 এবং 864', '3 এবং 144'], 0, R`48 % 18 = 12, 18 % 12 = 6, 12 % 6 = 0 → GCD = 6; LCM = (48 / 6) × 18 = 144। 864 হলো 48 × 18 (গসাগু দিয়ে ভাগ করা হয়নি)।`],
+    [R`for (int r = 1; r <= 4; r++) for (int c = 1; c <= 3; c++) printf("*"); — মোট কয়টি * ছাপবে?`, ['7', '12', '16', '9'], 1, R`বাইরের লুপ 4 বার এবং প্রতিবার ভেতরের লুপ 3 বার চলায় মোট 4 × 3 = 12টি তারকা ছাপবে (4 + 3 = 7 নয়)।`],
+    [R`int a[5] = {10, 20, 30, 40, 50}; — এখানে a[3]-এর মান কত?`, ['30', '40', '50', '20'], 1, R`ইনডেক্স 0 থেকে শুরু হয়: a[0]=10, a[1]=20, a[2]=30, a[3]=40। 1 থেকে গুনলে ভুল করে 30 মনে হতে পারে।`],
+    [R`int m[3][4]; ঘোষণায় মোট কতটি পূর্ণসংখ্যা রাখা যাবে?`, ['7', '16', '9', '12'], 3, R`3 সারি × 4 কলাম = 12টি উপাদান। সারি ও কলাম যোগ (3 + 4 = 7) করা যাবে না।`],
+    [R`char city[] = "DHAKA"; — এখানে strlen(city) এবং sizeof(city)-এর মান যথাক্রমে কত?`, ['5 এবং 5', '6 এবং 6', '5 এবং 6', '6 এবং 5'], 2, R`strlen নাল ক্যারেক্টার ('\0') বাদে 5 গোনে, কিন্তু sizeof নাল ক্যারেক্টারসহ 6 বাইট গোনে।`],
+    [R`সি ভাষায় স্ট্রিংয়ের শেষ বোঝাতে কোন ক্যারেক্টার ব্যবহৃত হয়?`, ["'\\n'", "'\\0'", "' '", "'0'"], 1, R`নাল ক্যারেক্টার '\0' (ASCII 0) স্ট্রিং শেষ নির্দেশ করে। '0' হলো অঙ্ক শূন্য (ASCII 48), আর '\n' হলো নতুন লাইন।`],
+    [R`দুটি স্ট্রিং সমান হলে strcmp(a, b) কত রিটার্ন করে?`, ['0', '1', '-1', 'strlen(a)'], 0, R`সব অক্ষর মিলে গেলে পার্থক্য 0 হয় বলে strcmp রিটার্ন করে 0। 1 নয়—তাই if (strcmp(a, b) == 0) লিখতে হয়।`],
+    [R`নিচের কোনটি &lt;math.h&gt; হেডার ফাইলের লাইব্রেরি ফাংশন?`, ['printf()', 'strlen()', 'scanf()', 'sqrt()'], 3, R`sqrt() বর্গমূল নির্ণয়ের গণিত ফাংশন (&lt;math.h&gt;)। printf/scanf থাকে &lt;stdio.h&gt;-এ এবং strlen থাকে &lt;string.h&gt;-এ।`],
+    [R`কোনো ফাংশন কোনো মান রিটার্ন না করলে তার রিটার্ন টাইপ কী হয়?`, ['null', 'empty', 'void', 'int'], 2, R`সি ভাষায় রিটার্ন মান না থাকলে void লিখতে হয়। null বা empty সি-এর রিটার্ন টাইপ নয়।`],
+    [R`কল বাই ভ্যালুতে ফাংশনের ভেতর প্যারামিটারের মান বদলালে main()-এর মূল চলকের কী হয়?`, ['অপরিবর্তিত থাকে', 'বদলে যায়', '0 হয়ে যায়', 'কম্পাইল এরর হয়'], 0, R`কল বাই ভ্যালুতে মূল চলকের কপি যায়, তাই ফাংশনের ভেতরের পরিবর্তন main()-এর মূল চলকে প্রভাব ফেলে না।`],
+    [R`রিকার্সিভ ফাংশনে বেস কেস (base case) না থাকলে কী ঘটে?`, ['ফাংশন ০ রিটার্ন করে', 'লুপ একবার চলে থামে', 'কম্পাইলার নিজেই বেস কেস বসিয়ে দেয়', 'অসীম কল হয়ে স্ট্যাক ওভারফ্লো হয়'], 3, R`থামার শর্ত না থাকায় ফাংশন নিজেকে অসীমবার কল করে কল-স্ট্যাক ভরিয়ে ফেলে, ফলে স্ট্যাক ওভারফ্লো (ক্র্যাশ) ঘটে।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>

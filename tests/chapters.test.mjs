@@ -46,6 +46,9 @@ for (const path of chapters) {
       assert.equal(new Set(opts).size, 4, `${at}: options repeat`);
       assert.ok(Number.isInteger(ans) && ans >= 0 && ans < 4, `${at}: answer index ${ans}`);
       assert.ok(typeof why === 'string' && why.trim().length > 10, `${at}: explanation too short`);
+      // The quiz is drawn as HTML, so an unescaped <math.h> would vanish from the screen.
+      const hidden = [stem, ...opts, why].join('\n').match(/<\/?[a-zA-Z][\w-]*\.\w+[^>\n]*>/);
+      assert.ok(!hidden, `${at}: write ${hidden?.[0]} with &lt; and &gt;`);
     });
   });
 }
