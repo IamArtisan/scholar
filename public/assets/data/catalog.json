@@ -858,7 +858,30 @@
             { "n": 5, "slug": "python-conditions-and-loops", "kind": "chapter", "title": "পাইথনে শর্ত ও লুপ", "en": "Conditions and Loops in Python", "status": "soon" },
             { "n": 5, "slug": "python-data-and-functions", "kind": "chapter", "title": "পাইথনে ডেটা স্ট্রাকচার, ফাংশন ও ফাইল", "en": "Data Structures, Functions and Files in Python", "status": "soon" },
             { "n": 5, "slug": "c-programming-basics", "kind": "chapter", "title": "সি ভাষার শুরু (এইচএসসি ২০২৭)", "en": "C Programming Basics (HSC 2027)", "status": "soon" },
-            { "n": 5, "slug": "c-loops-arrays-functions", "kind": "chapter", "title": "সি ভাষায় লুপ, অ্যারে ও ফাংশন (এইচএসসি ২০২৭)", "en": "Loops, Arrays and Functions in C (HSC 2027)", "status": "soon" },
+            {
+              "n": 5,
+              "slug": "c-loops-arrays-functions",
+              "kind": "chapter",
+              "title": "সি ভাষায় লুপ, অ্যারে ও ফাংশন (এইচএসসি ২০২৭)",
+              "en": "Loops, Arrays and Functions in C (HSC 2027)",
+              "status": "auto-published",
+              "publishedAt": "2026-12-27",
+              "summary": "এইচএসসি ২০২৭-এর সি ভাষা: for, while, do-while ও নেস্টেড লুপ, break-continue-goto, ধারা ও গাণিতিক সমস্যা, এক ও দ্বি-মাত্রিক অ্যারে, স্ট্রিং, ফাংশন, কল বাই ভ্যালু, স্কোপ ও রিকার্শন। ৬টি ইন্টারঅ্যাকটিভ ল্যাব, ১২টি উদাহরণ, ৪টি সৃজনশীল প্রশ্ন ও ২২টি MCQ।",
+              "sections": 11,
+              "topics": [
+                { "t": "for, while ও do-while লুপ", "a": "loop-basics", "k": "লুপ for while do-while এন্ট্রি এক্সিট কন্ট্রোলড ট্রেসার loop" },
+                { "t": "break, continue ও goto", "a": "loop-control", "k": "break continue goto লেবেল জাম্প স্টেটমেন্ট লুপ নিয়ন্ত্রণ" },
+                { "t": "ধারা যোগফল ও গাণিতিক সমস্যা", "a": "series-math", "k": "ধারা যোগফল ফ্যাক্টোরিয়াল গসাগু লসাগু মৌলিক ফিবোনাচ্চি series factorial gcd lcm prime fibonacci" },
+                { "t": "নেস্টেড লুপ ও তারকা প্যাটার্ন", "a": "nested-loops", "k": "নেস্টেড লুপ তারকা প্যাটার্ন ত্রিভুজ পিরামিড nested loop star pattern" },
+                { "t": "এক ও দ্বি-মাত্রিক অ্যারে", "a": "arrays", "k": "অ্যারে এক-মাত্রিক দ্বি-মাত্রিক ইনডেক্স বাবল সর্ট array 1D 2D bubble sort" },
+                { "t": "স্ট্রিং (ক্যারেক্টার অ্যারে)", "a": "strings", "k": "স্ট্রিং নাল ক্যারেক্টার strlen strcpy strcat strcmp string" },
+                { "t": "ফাংশন ও কল বাই ভ্যালু", "a": "functions", "k": "ফাংশন লাইব্রেরি ইউজার-ডিফাইন্ড প্রোটোটাইপ কল বাই ভ্যালু function call by value" },
+                { "t": "লোকাল-গ্লোবাল ও রিকার্শন", "a": "scope-recursion", "k": "লোকাল গ্লোবাল স্কোপ রিকার্শন বেস কেস local global scope recursion" },
+                { "t": "সূত্র ও সিনট্যাক্স", "a": "formulas", "k": "সূত্র সিনট্যাক্স সারসংক্ষেপ reference sheet" },
+                { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative questions" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
+              ]
+            },
             {
               "n": 6,
               "slug": "database-management-system",
