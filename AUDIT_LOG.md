@@ -219,9 +219,9 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 ## Week of 2026-12-21
 
 ### পাইথনে শর্ত ও লুপ (Conditions and Loops in Python), HSC ICT, Chapter 5
-- **Date and route:** 2026-12-25 · [/hsc/ict/python-conditions-and-loops/](https://scholar.iamartisan.dev/hsc/ict/python-conditions-and-loops/)
+- **Date and route:** 2026-12-27 · [/hsc/ict/python-conditions-and-loops/](https://scholar.iamartisan.dev/hsc/ict/python-conditions-and-loops/)
 - **Track and topic:** HSC · ICT · Chapter 5 Part 2 (11 sections, Python 3 only with zero C code, aligned with NCTB Class XI–XII & Alim 2026–2027 edition, revised July 2026, book pp. 172–183 / PDF pp. 178–189): indentation and code blocks (`IndentationError`), `if`/`elif`/`else` and nested `if` with condition-order ladder, `for` with all three forms of `range()` (stop excluded, empty range, `step = 0` `ValueError`), `while` loop and infinite loops, `break` and `continue` with flowchart connector (`⊗`), the four loop patterns (count, sum, max/min including all-negative initialization, search with flag variable), one problem in four representations (algorithm, SVG flowchart, Python 3 code, full trace table), classic problems (series `1+2+…+n`, odd sum, factorial with `0! = 1`, Euclid GCD, prime check with `1` not prime), nested loops (star shapes and multiplication table), common pitfalls and sort game, searchable syntax/formula sheet, 4 board-style creative questions, 24 MCQs.
-- **Status:** `auto-published`, `publishedAt: 2026-12-25`
+- **Status:** `auto-published`, `publishedAt: 2026-12-27`
 - **Interactive visuals added:**
   - বৃত্তাকার ট্র্যাকে দৌড়বিদ (hero hook): circular stadium track with runner wearing bib `i`; 4 `range()` presets (`range(n)`, `range(1, n+1)`, step `+2`, reverse `−1`), laps slider `1..8`, play/pause (`Scholar.loop` with JS time accumulator), +1 lap step and reset, live highlighted Python code, checkpoint strip, readout and `.work` step panel.
   - গ্রেড নির্ণয় সিঁড়ি (Grade ladder): marks slider `0..100` with 7 quick-jump boundary buttons (`100, 85, 79, 40, 33, 32, 0`), "শর্তের ক্রম উল্টে দাও" (`>= 33` first) toggle; 7-rung SVG ladder showing `True`/`False`/skipped branches, highlighting the wrong grade bug when order is reversed, with live code and `.work`.
