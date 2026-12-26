@@ -628,7 +628,7 @@ print(&quot;মৌলিক&quot; if is_prime else &quot;মৌলিক নয�
 <section class="chap" id="nested-loops" data-title="নেস্টেড লুপ, নামতা ও তারার প্যাটার্ন" data-n="৫.৭">
 <div class="sec-head"><span class="num">৫.৭</span><h2>নেস্টেড লুপ, গুণের নামতা ও তারার প্যাটার্ন<span class="en">Nested loops, multiplication tables and star patterns</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
 <p>একটি লুপের ভেতরে আরেকটি লুপ থাকলে তাকে বলে <b>নেস্টেড লুপ (nested loop)</b>। বাইরের লুপটিকে বলে <b>আউটার লুপ (outer loop)</b> আর ভেতরের লুপটিকে বলে <b>ইনার লুপ (inner loop)</b>।</p>
-<div class="def"><b>নেস্টেড লুপের মূল নিয়ম:</b> আউটার লুপের প্রতিটি <b>১ ধাপের</b> জন্য ইনার লুপটি তার শুরু থেকে শেষ পর্যন্ত <b>পুরোটা</b> ঘুরে শেষ করে। দেয়ালঘড়ির ঘণ্টার কাঁটা (আউটার) ১ ঘর সরার আগে মিনিটের কাঁটা (ইনার) ৬০ বার ঘুরে আসে—বিষয়টি ঠিক তেমনই!</div>
+<div class="def"><b>নেস্টেড লুপের মূল নিয়ম:</b> বাইরের লুপ <b>এক ধাপ</b> এগোনোর আগে ভেতরের লুপের <b>সব ধাপ</b> শেষ হতে হয়। বই পড়ার মতো ভাবো: একটি পাতার (আউটার) সব লাইন (ইনার) পড়া শেষ হলে তবেই পরের পাতায় যাও, আর সেখানে আবার প্রথম লাইন থেকে শুরু করো।</div>
 <p>তুমি যেকোনো লুপের ভেতরে যেকোনো লুপ বসাতে পারো: <span class="mono">for</span>-এর ভেতরে <span class="mono">for</span>, <span class="mono">for</span>-এর ভেতরে <span class="mono">while</span>, <span class="mono">while</span>-এর ভেতরে <span class="mono">while</span> কিংবা <span class="mono">while</span>-এর ভেতরে <span class="mono">for</span>। আয়তাকার গ্রিডে আউটার লুপ \(R\) বার আর ইনার লুপ প্রতিবার \(C\) বার চললে ইনার ব্লক মোট \(R \times C\) বার চলে। আর সমকোণী ত্রিভুজের তারার প্যাটার্নে ইনার লুপ \(1, 2, \dots, R\) বার চলে, ফলে মোট তারা প্রিন্ট হয় \(\frac{R(R+1)}{2}\)টি।</p>
 
 <!-- Lab 5: Nested Loop Grid -->
@@ -690,7 +690,7 @@ print(&quot;মৌলিক&quot; if is_prime else &quot;মৌলিক নয�
 <p>পরীক্ষার খাতায় এবং কোড লেখার সময় শিক্ষার্থীরা নিচের ভুলগুলো সবচেয়ে বেশি করে। এক নজরে মনে গেঁথে রাখো:</p>
 <div class="tw"><table class="t">
 <tr><th>সাধারণ ভুল</th><th>কী ঘটে</th><th>সঠিক সমাধান</th></tr>
-<tr><td>কোলনের পর স্পেস না দেওয়া</td><td><span class="mono">IndentationError</span> দেখায়</td><td>ব্লকের সব লাইনে সমান ৪ স্পেস দাও</td></tr>
+<tr><td>কোলনের পরের লাইনে ইন্ডেন্টেশন না দেওয়া</td><td><span class="mono">IndentationError</span> দেখায়</td><td>ব্লকের সব লাইনে সমান ৪ স্পেস দাও</td></tr>
 <tr><td>তুলনায় <span class="mono">=</span> লেখা (<span class="mono">if x = 5:</span>)</td><td><span class="mono">SyntaxError</span> দেখায়</td><td>তুলনা করতে সর্বদা <span class="mono">==</span> লেখো</td></tr>
 <tr><td><span class="mono">range(1, 5)</span>-এ 5 আশা করা</td><td>শুধু 1, 2, 3, 4 আসে</td><td>5 নিতে হলে <span class="mono">range(1, 6)</span> লেখো</td></tr>
 <tr><td><span class="mono">range(1, 10, 0)</span> লেখা</td><td><span class="mono">ValueError</span> দেখায়</td><td><span class="mono">step</span> কখনো 0 হতে পারবে না</td></tr>
@@ -773,7 +773,7 @@ total = 0
 for i in range(1, n + 1, 2):
     total += i
 print(&quot;যোগফল:&quot;, total)</pre></li>
-  <li>পদগুলো: <span class="mono">1, 3, 5, 7, 9, 11, 13, 15</span> (মোট ৮টি বিজোড় সংখ্যা)। যোগফল: \(1+3+5+7+9+11+13+15 = 8^2 = 64\)।</li>
+  <li>পদগুলো: <span class="mono">1, 3, 5, 7, 9, 11, 13, 15</span> (মোট ৮টি বিজোড় সংখ্যা)। যোগফল: \(1+3+5+\dots+15\) \(= 8^2 = 64\)।</li>
 </ol></div>
 <div class="row"><b>(ঘ)</b><ol class="steps">
   <li><b><span class="mono">while</span> লুপে রূপান্তর:</b><pre class="code">n = 15
@@ -1160,7 +1160,7 @@ print(&quot;পাওয়া গেছে&quot; if found else &quot;পাও�
     trSvg.textContent = '';
     const statBox = (x, title, val, fill, fg) => {
       el('rect', { x, y: 12, width: 94, height: 48, rx: 12, style: 'fill:var(' + fill + ');stroke:var(--grid-strong)' }, trSvg);
-      el('text', { x: x + 47, y: 28, 'text-anchor': 'middle', style: 'font:600 11px var(--body);fill:var(--muted)', text: title }, trSvg);
+      el('text', { x: x + 47, y: 28, 'text-anchor': 'middle', style: 'font:600 11px var(--body);fill:var(' + (fill === '--hl' ? '--hl-ink' : '--muted') + ')', text: title }, trSvg);
       el('text', { x: x + 47, y: 49, 'text-anchor': 'middle', class: 'code-t', style: 'font:700 14px var(--mono);fill:var(' + fg + ')', text: val }, trSvg);
     };
     statBox(12, 'লুপের ধরন', tr.kind, '--sheet', '--ink');
@@ -1409,10 +1409,11 @@ print(&quot;পাওয়া গেছে&quot; if found else &quot;পাও�
 
     // Top live variable banner
     const varName = ptMode === 'count' ? 'count' : ptMode === 'sum' ? 'total' : ptMode === 'max' ? 'max_val' : ptMode === 'min' ? 'min_val' : 'found';
+    const pyVal = v => v === true ? 'True' : v === false ? 'False' : String(v);
     const curVal = cur ? cur.after : (ptMode === 'search' ? false : (ptMode === 'max' && !ptBug.checked) || ptMode === 'min' ? res.nums[0] : 0);
     const badEnd = res.isBug && ptStepIdx === res.steps.length;
     el('rect', { x: 16, y: 10, width: 388, height: 32, rx: 12, style: 'fill:var(' + (badEnd ? '--bad-bg' : '--sky') + ');stroke:var(' + (badEnd ? '--bad' : '--a') + ')' }, ptSvg);
-    el('text', { x: 210, y: 31, 'text-anchor': 'middle', class: 'code-t', style: 'font:700 13.5px var(--mono);fill:var(' + (badEnd ? '--bad' : '--ink') + ')', text: varName + ' = ' + String(curVal) + (badEnd ? '  (ভুল! সঠিক: ' + res.trueResult + ')' : '') }, ptSvg);
+    el('text', { x: 210, y: 31, 'text-anchor': 'middle', class: 'code-t', style: 'font:700 13.5px var(--mono);fill:var(' + (badEnd ? '--bad' : '--ink') + ')', text: varName + ' = ' + pyVal(curVal) + (badEnd ? '  (ভুল! সঠিক: ' + res.trueResult + ')' : '') }, ptSvg);
 
     // Draw array cards
     const n = res.nums.length;
@@ -1458,8 +1459,8 @@ print(&quot;পাওয়া গেছে&quot; if found else &quot;পাও�
     }
 
     readout($('#ptOut'), [
-      ['চলক (' + varName + ')', String(curVal)],
-      ['চূড়ান্ত উত্তর', String(res.result)],
+      ['চলক (' + varName + ')', pyVal(curVal)],
+      ['চূড়ান্ত উত্তর', pyVal(res.result)],
       ['পরীক্ষিত ধাপ', bn(ptStepIdx) + ' / ' + bn(res.steps.length)]
     ]);
     work($('#ptWork'), ptStepIdx === 0
