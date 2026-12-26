@@ -1,6 +1,6 @@
 // Pure functions for HSC ICT Chapter 3 (Number Systems): base conversion with exact fractions,
 // odometer states, binary addition/subtraction, 1's and 2's complement, 8-bit signed arithmetic
-// with carry-out vs overflow, and BCD / ASCII / EBCDIC / Unicode (UTF-8, UTF-16) encoding.
+// with carry-out vs overflow, and BCD / ASCII / EBCDIC / Unicode (UTF-8, UTF-16, UTF-32) encoding.
 // Reuses window.Logic (public/assets/js/lib/logic.js) when loaded alongside it in the browser.
 // Invalid inputs always return null. Works in the browser (window.IctNumbers) and in Node.
 (function (root, factory) {
@@ -536,7 +536,7 @@
     };
   }
 
-  /* ---------- codes: BCD (8421), ASCII, EBCDIC, Unicode (UTF-8, UTF-16) ---------- */
+  /* ---------- codes: BCD (8421), ASCII, EBCDIC, Unicode (UTF-8, UTF-16, UTF-32) ---------- */
   function bcdEncode(raw) {
     let s;
     if (typeof raw === 'number') {
@@ -612,6 +612,34 @@
     }));
   }
 
+  function utf16EncodeCodePoint(cp) {
+    if (!Number.isInteger(cp) || cp < 0 || cp > 0x10FFFF || (cp >= 0xD800 && cp <= 0xDFFF)) return null;
+    if (cp <= 0xFFFF) {
+      return [{
+        unit: cp,
+        hex: cp.toString(16).toUpperCase().padStart(4, '0'),
+        bits: cp.toString(2).padStart(16, '0')
+      }];
+    }
+    const v = cp - 0x10000;
+    const hi = 0xD800 + (v >> 10);
+    const lo = 0xDC00 + (v & 0x3FF);
+    return [hi, lo].map(u => ({
+      unit: u,
+      hex: u.toString(16).toUpperCase().padStart(4, '0'),
+      bits: u.toString(2).padStart(16, '0')
+    }));
+  }
+
+  function utf32EncodeCodePoint(cp) {
+    if (!Number.isInteger(cp) || cp < 0 || cp > 0x10FFFF || (cp >= 0xD800 && cp <= 0xDFFF)) return null;
+    return {
+      unit: cp,
+      hex: cp.toString(16).toUpperCase().padStart(8, '0'),
+      bits: cp.toString(2).padStart(32, '0')
+    };
+  }
+
   function ebcdicOf(ch) {
     if (typeof ch !== 'string' || !ch.length) return null;
     const c = ch.codePointAt(0);
@@ -638,9 +666,9 @@
     const ch = chars[0];
     const cp = ch.codePointAt(0);
     const utf8 = utf8EncodeCodePoint(cp);
-    if (!utf8) return null;
-    const utf16 = [];
-    for (let i = 0; i < ch.length; i++) utf16.push(ch.charCodeAt(i).toString(16).toUpperCase().padStart(4, '0'));
+    const utf16Units = utf16EncodeCodePoint(cp);
+    const utf32 = utf32EncodeCodePoint(cp);
+    if (!utf8 || !utf16Units || !utf32) return null;
     const isAscii = cp >= 0 && cp <= 127;
     const isBengali = cp >= 0x0980 && cp <= 0x09FF;
     const isDigit = cp >= 48 && cp <= 57;
@@ -655,7 +683,12 @@
       isBengali,
       utf8Bytes: utf8,
       utf8Hex: utf8.map(b => b.hex).join(' '),
-      utf16Hex: utf16.join(' '),
+      utf16Units,
+      utf16Hex: utf16Units.map(u => u.hex).join(' '),
+      utf16Bytes: utf16Units.length * 2,
+      utf32Hex: utf32.hex,
+      utf32Bits: utf32.bits,
+      utf32Bytes: 4,
       ebcdic: ebcdicOf(ch),
       bcd: isDigit ? { digit: ch, val: cp - 48, bits: (cp - 48).toString(2).padStart(4, '0') } : null
     };
@@ -696,6 +729,8 @@
     bcdEncode,
     bcdDecode,
     utf8EncodeCodePoint,
+    utf16EncodeCodePoint,
+    utf32EncodeCodePoint,
     ebcdicOf,
     charCodeInfo,
     stringUtf8Length

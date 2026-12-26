@@ -197,7 +197,7 @@ test('twosArithmetic: exhaustive sweep of all 65,536 8-bit pairs for both sub an
   assert.equal(N.twosArithmetic(1, 1, 'mul', 8), null);
 });
 
-test('BCD, ASCII, EBCDIC and Unicode/UTF-8: full sweeps and exact Node Buffer parity', () => {
+test('BCD, ASCII, EBCDIC and Unicode (UTF-8, UTF-16, UTF-32): full sweeps and exact Node Buffer parity', () => {
   // BCD sweep 0 to 9999
   for (let n = 0; n <= 9999; n++) {
     const r = N.bcdEncode(n);
@@ -218,6 +218,12 @@ test('BCD, ASCII, EBCDIC and Unicode/UTF-8: full sweeps and exact Node Buffer pa
     assert.equal(info.isAscii, true);
     assert.equal(info.utf8Bytes.length, 1);
     assert.equal(info.utf8Bytes[0].byte, cp);
+    assert.equal(info.utf16Units.length, 1);
+    assert.equal(info.utf16Bytes, 2);
+    assert.equal(info.utf16Hex, cp.toString(16).toUpperCase().padStart(4, '0'));
+    assert.equal(info.utf32Bytes, 4);
+    assert.equal(info.utf32Hex, cp.toString(16).toUpperCase().padStart(8, '0'));
+    assert.equal(info.utf32Bits.length, 32);
   }
   for (let cp = 0x0980; cp <= 0x09FF; cp++) {
     const ch = String.fromCodePoint(cp);
@@ -228,12 +234,40 @@ test('BCD, ASCII, EBCDIC and Unicode/UTF-8: full sweeps and exact Node Buffer pa
     const wantHex = Buffer.from(ch, 'utf8').toString('hex').toUpperCase().replace(/(..)(?=.)/g, '$1 ');
     assert.equal(info.utf8Hex, wantHex);
     assert.equal(info.utf8Bytes.length, 3);
+    assert.equal(info.utf16Bytes, 2);
+    assert.equal(info.utf16Hex, cp.toString(16).toUpperCase().padStart(4, '0'));
+    assert.equal(info.utf32Bytes, 4);
+    assert.equal(info.utf32Hex, cp.toString(16).toUpperCase().padStart(8, '0'));
   }
   const emoji = N.charCodeInfo('😊');
   assertClean(emoji, 'emoji');
   assert.equal(emoji.unicodeHex, 'U+1F60A');
   assert.equal(emoji.utf8Hex, Buffer.from('😊', 'utf8').toString('hex').toUpperCase().replace(/(..)(?=.)/g, '$1 '));
   assert.equal(emoji.utf8Bytes.length, 4);
+  assert.equal(emoji.utf16Bytes, 4);
+  assert.equal(emoji.utf16Hex, 'D83D DE0A');
+  assert.equal(emoji.utf16Units.length, 2);
+  assert.equal(emoji.utf32Bytes, 4);
+  assert.equal(emoji.utf32Hex, '0001F60A');
+
+  // UTF-16 & UTF-32 boundary and invalid checks
+  for (const cp of [0, 0x7F, 0x80, 0x7FF, 0x800, 0xFFFF, 0x10000, 0x10FFFF]) {
+    const u16 = N.utf16EncodeCodePoint(cp);
+    const u32 = N.utf32EncodeCodePoint(cp);
+    assertClean(u16, `utf16(${cp})`);
+    assertClean(u32, `utf32(${cp})`);
+    assert.equal(u16.length, cp > 0xFFFF ? 2 : 1);
+    assert.equal(u32.unit, cp);
+    assert.equal(u32.hex.length, 8);
+    assert.equal(u32.bits.length, 32);
+  }
+  assert.deepEqual(N.utf16EncodeCodePoint(0x10000).map(u => u.hex), ['D800', 'DC00']);
+  assert.deepEqual(N.utf16EncodeCodePoint(0x10FFFF).map(u => u.hex), ['DBFF', 'DFFF']);
+  for (const bad of [-1, 0xD800, 0xDFFF, 0x110000, 1.5, NaN, 'A']) {
+    assert.equal(N.utf8EncodeCodePoint(bad), null);
+    assert.equal(N.utf16EncodeCodePoint(bad), null);
+    assert.equal(N.utf32EncodeCodePoint(bad), null);
+  }
 
   // EBCDIC checks
   assert.equal(N.ebcdicOf('0').hex, 'F0');
@@ -244,9 +278,6 @@ test('BCD, ASCII, EBCDIC and Unicode/UTF-8: full sweeps and exact Node Buffer pa
 
   assert.equal(N.charCodeInfo(''), null);
   assert.equal(N.charCodeInfo(null), null);
-  assert.equal(N.utf8EncodeCodePoint(-1), null);
-  assert.equal(N.utf8EncodeCodePoint(0xD800), null);
-  assert.equal(N.utf8EncodeCodePoint(0x110000), null);
 });
 
 test('all printed reference tables on the page match library outputs row by row', () => {
@@ -280,6 +311,24 @@ test('all printed reference tables on the page match library outputs row by row'
   const bcdCells = [...bcdTbl.matchAll(/<td>([01]{4})<\/td>/g)].map(m => m[1]);
   assert.equal(bcdCells.length, 10);
   bcdCells.forEach((bits, d) => assert.equal(bits, N.bcdEncode(d).bcdStr));
+
+  // Bangla Unicode table (অ, আ, ক, খ, ০, ৯, ৳)
+  const bnTbl = PAGE.match(/<table class="t c mono-t" id="bnUnicodeTable">([\s\S]*?)<\/table>/)[1];
+  const bnRows = [...bnTbl.matchAll(/<tr><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)];
+  assert.equal(bnRows.length, 7);
+  bnRows.forEach(m => {
+    const info = N.charCodeInfo(m[1]);
+    assert.ok(info && info.isBengali, `Bengali row ${m[1]}`);
+    assert.equal(m[2], info.unicodeHex);
+    assert.equal(Number(m[3]), info.codePoint);
+    assert.equal(m[4], info.utf8Hex);
+    assert.equal(m[5], info.utf16Hex);
+    assert.equal(m[6], info.utf32Hex);
+  });
+
+  // Terminology & dark-mode safety checks
+  assert.ok(!PAGE.includes('র‍্যাডিক্স পয়েন্ট'), 'page must use book term র‍্যাডিক্স বিন্দু');
+  assert.ok(PAGE.includes('র‍্যাডিক্স বিন্দু'), 'page must include র‍্যাডিক্স বিন্দু');
 });
 
 test('all 12 worked examples printed on the page are mathematically verified', () => {
@@ -343,14 +392,18 @@ test('all 12 worked examples printed on the page are mathematically verified', (
   assert.equal(ex11.extraBits, 2);
   printed('0101 1001', '111011');
 
-  // Ex 12: 'A' and 'অ'
+  // Ex 12: 'A' and 'অ' (UTF-8, UTF-16, UTF-32)
   const ex12A = N.charCodeInfo('A'), ex12Bn = N.charCodeInfo('অ');
   assert.equal(ex12A.unicodeHex, 'U+0041');
   assert.equal(ex12A.utf8Hex, '41');
+  assert.equal(ex12A.utf16Hex, '0041');
+  assert.equal(ex12A.utf32Hex, '00000041');
   assert.equal(ex12Bn.unicodeHex, 'U+0985');
   assert.equal(ex12Bn.codePoint, 2437);
   assert.equal(ex12Bn.utf8Hex, 'E0 A6 85');
-  printed('U+0041', 'U+0985', 'E0 A6 85');
+  assert.equal(ex12Bn.utf16Hex, '0985');
+  assert.equal(ex12Bn.utf32Hex, '00000985');
+  printed('U+0041', '0041', '00000041', 'U+0985', 'E0 A6 85', '0985', '00000985');
 });
 
 test('all 4 creative questions and numeric MCQ answers are verified', () => {

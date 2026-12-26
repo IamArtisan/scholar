@@ -766,9 +766,9 @@
               "status": "auto-published",
               "publishedAt": "2026-12-25",
               "sections": 11,
-              "summary": "পজিশনাল ও নন-পজিশনাল সংখ্যা পদ্ধতি, ভিত্তি ২, ৮, ১০ ও ১৬-এ ভগ্নাংশসহ রূপান্তর, বাইনারি যোগ-বিয়োগ, চিহ্নযুক্ত সংখ্যা, ১-এর ও ২-এর পরিপূরক, ওভারফ্লো এবং BCD, ASCII, EBCDIC ও ইউনিকোড। চার চাকার ওডোমিটার, যেকোনো ভিত্তি রূপান্তরকারী, ২-এর পরিপূরক সংখ্যা-বৃত্ত, ৮-বিট বিয়োগ ও কোড ভিউয়ার ল্যাব, ১২টি উদাহরণ, ৪টি সৃজনশীল প্রশ্ন ও ২২টি MCQ।",
+              "summary": "সংখ্যা পদ্ধতির ইতিহাস, পজিশনাল ও নন-পজিশনাল পদ্ধতি, MSD-LSD, ভিত্তি ২, ৮, ১০ ও ১৬-এ ভগ্নাংশসহ রূপান্তর, বাইনারি যোগ-বিয়োগ, চিহ্নযুক্ত সংখ্যা, ১-এর ও ২-এর পরিপূরক, ওভারফ্লো এবং BCD, ASCII, EBCDIC ও ইউনিকোড (UTF-8, UTF-16, UTF-32 ও বাংলা ব্লক)। চার চাকার ওডোমিটার, যেকোনো ভিত্তি রূপান্তরকারী, ২-এর পরিপূরক সংখ্যা-বৃত্ত, ৮-বিট বিয়োগ ও কোড ভিউয়ার ল্যাব, ১২টি উদাহরণ, ৪টি সৃজনশীল প্রশ্ন ও ২৬টি MCQ।",
               "topics": [
-                { "t": "সংখ্যা পদ্ধতির ধারণা", "a": "systems", "k": "সংখ্যা পদ্ধতি পজিশনাল নন-পজিশনাল ভিত্তি স্থানীয় মান র‍্যাডিক্স পয়েন্ট MSB LSB number system positional base radix" },
+                { "t": "সংখ্যা পদ্ধতির ধারণা", "a": "systems", "k": "সংখ্যা পদ্ধতি ইতিহাস মিশরীয় রোমান ব্যাবিলনীয় মায়ান হিন্দু-অ্যারাবিক পজিশনাল নন-পজিশনাল ভিত্তি স্থানীয় মান র‍্যাডিক্স বিন্দু MSD LSD MSB LSB number system history positional base radix" },
                 { "t": "দশমিক থেকে রূপান্তর", "a": "dec-convert", "k": "দশমিক থেকে বাইনারি অক্টাল হেক্সাডেসিমেল ভগ্নাংশ ভাগশেষ অসীম decimal to binary octal hexadecimal fraction" },
                 { "t": "যেকোনো ভিত্তি রূপান্তর ও ল্যাব", "a": "any-convert", "k": "যেকোনো ভিত্তি রূপান্তরকারী ৩ বিট ৪ বিট দলবদ্ধ শর্টকাট converter grouping base conversion" },
                 { "t": "বাইনারি যোগ ও বিয়োগ", "a": "binary-arith", "k": "বাইনারি যোগ বিয়োগ ক্যারি ধার বোরো binary addition subtraction carry borrow" },
@@ -831,7 +831,30 @@
                 { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
               ]
             },
-            { "n": 5, "slug": "programming-basics", "kind": "chapter", "title": "প্রোগ্রামিংয়ের ধারণা ও পাইথনের শুরু", "en": "Programming Concepts and Python Basics", "status": "soon" },
+            {
+              "n": 5,
+              "slug": "programming-basics",
+              "kind": "chapter",
+              "title": "প্রোগ্রামিংয়ের ধারণা ও পাইথনের শুরু",
+              "en": "Programming Concepts and Python Basics",
+              "status": "auto-published",
+              "publishedAt": "2026-12-25",
+              "sections": 11,
+              "summary": "প্রোগ্রাম ও ভাষার পাঁচ প্রজন্ম (1GL–5GL), অ্যাসেম্বলার-কম্পাইলার-ইন্টারপ্রেটার, প্রোগ্রাম ডিজাইন মডেল (কাঠামোগত, মডুলার, OOP-এর চার নীতি, টপ-ডাউন ও বটম-আপ), কম্পিউটেশনাল থিংকিং ও IPO, অ্যালগরিদম, ফ্লোচার্ট, ড্রাই রান ও ট্রেস টেবিল, পাইথন ৩ পরিবেশ, চলক ও নামকরণের নিয়ম, int-float-str-bool, print-input-টাইপ কাস্টিং এবং গাণিতিক-তুলনামূলক-লজিক্যাল অপারেটর। চা বানানোর রোবট, ফ্লোচার্ট রানার, টাইপ বাক্স ও এক্সপ্রেশন ইভ্যালুয়েটর ল্যাব, ১০টি উদাহরণ, ৪টি সৃজনশীল ও ২২টি MCQ।",
+              "topics": [
+                { "t": "প্রোগ্রাম ও ভাষার ৫ প্রজন্ম", "a": "languages", "k": "প্রোগ্রাম প্রোগ্রামিং ভাষা পাঁচ প্রজন্ম 1GL 2GL 3GL 4GL 5GL মেশিন অ্যাসেম্বলি উচ্চস্তর নেমোনিক SQL Prolog programming language generations mnemonic" },
+                { "t": "অনুবাদক প্রোগ্রাম", "a": "translators", "k": "অনুবাদক সোর্স কোড মেশিন কোড অবজেক্ট ফাইল অ্যাসেম্বলার কম্পাইলার ইন্টারপ্রেটার ডিবাগিং translator assembler compiler interpreter debugging" },
+                { "t": "ডিজাইন মডেল ও কম্পিউটেশনাল থিংকিং", "a": "design-models", "k": "কাঠামোগত মডুলার অবজেক্ট ওরিয়েন্টেড OOP এনক্যাপসুলেশন অ্যাবস্ট্রাকশন ইনহ্যারিটেন্স পলিমরফিজম টপ-ডাউন বটম-আপ কম্পিউটেশনাল থিংকিং IPO structured modular computational thinking" },
+                { "t": "অ্যালগরিদম, ফ্লোচার্ট ও ড্রাই রান", "a": "flowchart", "k": "অ্যালগরিদম সিউডোকোড ফ্লোচার্ট প্রবাহচিত্র প্রতীক টার্মিনেটর রম্বস সামান্তরিক ড্রাই রান ট্রেস টেবিল algorithm pseudocode flowchart dry run trace table" },
+                { "t": "পাইথন পরিবেশ ও প্রথম প্রোগ্রাম", "a": "python-setup", "k": "পাইথন ৩ ইনস্টলেশন PATH IDLE Thonny VS Code Pydroid 3 Google Colab print comment Python 3 setup" },
+                { "t": "চলক, নামকরণ ও ডেটা টাইপ", "a": "variables-types", "k": "চলক ভ্যারিয়েবল ধ্রুবক নামকরণ কীওয়ার্ড int float str bool type variable constant identifier keyword data types" },
+                { "t": "ইনপুট, আউটপুট ও টাইপ কাস্টিং", "a": "io-casting", "k": "ইনপুট আউটপুট input print টাইপ কাস্টিং ValueError bool False type casting" },
+                { "t": "অপারেটর ও প্রাধান্যক্রম", "a": "operators", "k": "অপারেটর গাণিতিক তুলনামূলক লজিক্যাল ফ্লোর ডিভিশন মডুলাস সূচক প্রাধান্যক্রম ZeroDivisionError chained comparison operators precedence and or not" },
+                { "t": "নিয়ম ও অপারেটর সারসংক্ষেপ", "a": "formulas", "k": "সূত্র নিয়ম প্রতীক অপারেটর সারসংক্ষেপ reference sheet" },
+                { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative questions" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
+              ]
+            },
             {
               "n": 5,
               "slug": "python-conditions-and-loops",
