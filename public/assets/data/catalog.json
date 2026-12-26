@@ -840,7 +840,7 @@
               "title": "পাইথনে ডেটা স্ট্রাকচার, ফাংশন ও ফাইল",
               "en": "Data Structures, Functions and Files in Python",
               "status": "auto-published",
-              "publishedAt": "2026-12-25",
+              "publishedAt": "2026-12-26",
               "sections": 11,
               "summary": "পাইথন ৩-এ লিস্ট (পজিটিভ ও নেগেটিভ ইনডেক্স, স্লাইসিং, append/insert/remove/pop, লুপ ও লিনিয়ার সার্চ), টাপল, স্ট্রিং মেথড ও প্যালিনড্রোম, ডিকশনারি ও ফ্রিকোয়েন্সি কাউন্ট, সেট (|, &, -) ও সঠিক ডেটা স্ট্রাকচার নির্বাচন, ফাংশন (def, return বনাম print, ফাংশন কন্ট্রাক্ট, লোকাল ও গ্লোবাল স্কোপ, সমস্যা বিভাজন) এবং ফাইল (open ও with, w/a/r মোড, CSV ও Read-Clean-Process-Output পাইপলাইন)। ছয়টি ল্যাব, ১২টি উদাহরণ, ৪টি সৃজনশীল ও ২৪টি MCQ।",
               "topics": [

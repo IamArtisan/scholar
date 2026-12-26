@@ -455,9 +455,9 @@ for subject, score in marks.items():
 </ul>
 <pre class="code">sci = {&quot;Nabil&quot;, &quot;Tithi&quot;, &quot;Siam&quot;, &quot;Mim&quot;}
 deb = {&quot;Siam&quot;, &quot;Mim&quot;, &quot;Rafi&quot;, &quot;Farhana&quot;}
-print(sci | deb)   # সব সদস্য (মোট ৬ জন)
-print(sci &amp; deb)   # উভয় ক্লাবে আছে: {'Siam', 'Mim'}
-print(sci - deb)   # শুধু বিজ্ঞান ক্লাবে: {'Nabil', 'Tithi'}</pre>
+print(sorted(sci | deb))   # সব সদস্য (মোট ৬ জন): ['Farhana', 'Mim', 'Nabil', 'Rafi', 'Siam', 'Tithi']
+print(sorted(sci &amp; deb))   # উভয় ক্লাবে আছে: ['Mim', 'Siam']
+print(sorted(sci - deb))   # শুধু বিজ্ঞান ক্লাবে: ['Nabil', 'Tithi']</pre>
 
 <h3>কোন ডেটা স্ট্রাকচার কখন বেছে নেবে?</h3>
 <p>ভালো প্রোগ্রামার শুধু সিনট্যাক্স জানেন না, সমস্যার ধরন দেখে সঠিক ডেটা স্ট্রাকচারটিও বেছে নেন। নিচের সারণিটি মনে রেখো:</p>
@@ -480,7 +480,7 @@ print(sci - deb)   # শুধু বিজ্ঞান ক্লাবে: {'Na
 <div class="row"><b>ধাপ</b><ol class="steps">
   <li><span class="mono">set(raw_ids)</span> = <span class="mono">{101, 105, 108, 112}</span> → অনন্য আইডি <span class="mono">4</span>টি।</li>
   <li><span class="mono">sci | deb</span>-এ মোট ৬ জন (<span class="mono">Nabil, Tithi, Siam, Mim, Rafi, Farhana</span>) → <span class="mono">len = 6</span>।</li>
-  <li><span class="mono">sci &amp; deb</span> = <span class="mono">{'Siam', 'Mim'}</span> (২ জন উভয় ক্লাবে)।</li>
+  <li><span class="mono">sci &amp; deb</span> = <span class="mono">{'Siam', 'Mim'}</span> (২ জন উভয় ক্লাবে; সেট প্রিন্ট করলে ক্রম বদলাতে পারে, তাই sorted() দিলে ['Mim', 'Siam'])।</li>
   <li><span class="mono">deb - sci</span> = <span class="mono">{'Rafi', 'Farhana'}</span> (শুধু বিতর্ক ক্লাবে)।</li>
 </ol></div>
 <span class="ans">অনন্য আইডি 4টি; len(sci | deb) = 6; কমন {'Siam', 'Mim'}; deb - sci = {'Rafi', 'Farhana'}</span></div></details>
@@ -784,8 +784,8 @@ print(&quot;সাজানো তালিকা:&quot;, sorted(unique_reg))</p
 <pre class="code">robotics = {&quot;Anika&quot;, &quot;Sajid&quot;, &quot;Rohan&quot;}
 coding = {&quot;Sajid&quot;, &quot;Rohan&quot;, &quot;Mitu&quot;, &quot;Tarek&quot;}
 
-both = robotics &amp; coding          # {'Sajid', 'Rohan'}
-only_robotics = robotics - coding # {'Anika'}
+both = robotics &amp; coding          # সেট: Sajid ও Rohan (ক্রম নির্দিষ্ট নয়)
+only_robotics = robotics - coding # সেট: শুধু Anika
 all_members = robotics | coding   # মোট ৫ জন
 
 print(&quot;উভয় দলে:&quot;, sorted(both))
