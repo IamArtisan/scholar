@@ -879,7 +879,30 @@
                 { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
               ]
             },
-            { "n": 5, "slug": "python-data-and-functions", "kind": "chapter", "title": "পাইথনে ডেটা স্ট্রাকচার, ফাংশন ও ফাইল", "en": "Data Structures, Functions and Files in Python", "status": "soon" },
+            {
+              "n": 5,
+              "slug": "python-data-and-functions",
+              "kind": "chapter",
+              "title": "পাইথনে ডেটা স্ট্রাকচার, ফাংশন ও ফাইল",
+              "en": "Data Structures, Functions and Files in Python",
+              "status": "auto-published",
+              "publishedAt": "2026-12-27",
+              "sections": 11,
+              "summary": "পাইথন ৩-এ লিস্ট (পজিটিভ ও নেগেটিভ ইনডেক্স, স্লাইসিং, append/insert/remove/pop, লুপ ও লিনিয়ার সার্চ), টাপল, স্ট্রিং মেথড ও প্যালিনড্রোম, ডিকশনারি ও ফ্রিকোয়েন্সি কাউন্ট, সেট (|, &, -) ও সঠিক ডেটা স্ট্রাকচার নির্বাচন, ফাংশন (def, return বনাম print, ফাংশন কন্ট্রাক্ট, লোকাল ও গ্লোবাল স্কোপ, সমস্যা বিভাজন) এবং ফাইল (open ও with, w/a/r মোড, CSV ও Read-Clean-Process-Output পাইপলাইন)। ছয়টি ল্যাব, ১২টি উদাহরণ, ৪টি সৃজনশীল ও ২৪টি MCQ।",
+              "topics": [
+                { "t": "লিস্ট, ইনডেক্সিং ও স্লাইসিং", "a": "lists", "k": "লিস্ট list ইনডেক্স পজিটিভ নেগেটিভ স্লাইসিং slice start stop step লিনিয়ার সার্চ linear search ZeroDivisionError IndexError" },
+                { "t": "লিস্ট অপারেশন ও টাপল", "a": "list-ops-tuple", "k": "append insert remove pop টাপল tuple mutable immutable পরিবর্তনযোগ্য অপরিবর্তনযোগ্য TypeError AttributeError ValueError" },
+                { "t": "স্ট্রিং ও টেক্সট প্রক্রিয়াকরণ", "a": "strings", "k": "স্ট্রিং string len upper lower title strip replace find count split প্যালিনড্রোম palindrome immutable" },
+                { "t": "ডিকশনারি ও ফ্রিকোয়েন্সি কাউন্ট", "a": "dictionaries", "k": "ডিকশনারি dict key value get items KeyError ফ্রিকোয়েন্সি কাউন্ট frequency count" },
+                { "t": "সেট ও ডেটা স্ট্রাকচার নির্বাচন", "a": "sets-choice", "k": "সেট set unique union intersection difference সংযোগ ছেদ পার্থক্য খালি সেট set() ডেটা স্ট্রাকচার নির্বাচন" },
+                { "t": "ফাংশন, রিটার্ন ও স্কোপ", "a": "functions", "k": "ফাংশন function def প্যারামিটার আর্গুমেন্ট parameter argument return print None ফাংশন কন্ট্রাক্ট স্কোপ scope লোকাল গ্লোবাল চলক decomposition" },
+                { "t": "ফাইল ও ডেটা পাইপলাইন", "a": "files", "k": "ফাইল file open with w a r mode টেক্সট CSV csv DictReader পাইপলাইন Read Clean Process Output FileNotFoundError" },
+                { "t": "সাধারণ ভুল ও এরর", "a": "pitfalls", "k": "এরর IndexError KeyError ValueError TypeError AttributeError ZeroDivisionError NameError debugging" },
+                { "t": "নিয়ম ও ফাংশন তালিকা", "a": "formulas", "k": "নিয়ম সূত্র সিনট্যাক্স তালিকা reference sheet" },
+                { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative questions" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
+              ]
+            },
             { "n": 5, "slug": "c-programming-basics", "kind": "chapter", "title": "সি ভাষার শুরু (এইচএসসি ২০২৭)", "en": "C Programming Basics (HSC 2027)", "status": "soon" },
             { "n": 5, "slug": "c-loops-arrays-functions", "kind": "chapter", "title": "সি ভাষায় লুপ, অ্যারে ও ফাংশন (এইচএসসি ২০২৭)", "en": "Loops, Arrays and Functions in C (HSC 2027)", "status": "soon" },
             {
