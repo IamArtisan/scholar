@@ -374,7 +374,7 @@ test('Pipelines and every worked example + CQ number printed on the page', () =>
   assert.equal(cq2.union.length, 5);
   assert.deepEqual(cq2.intersection, ['Sajid', 'Rohan']);
   assert.deepEqual(cq2.diffAB, ['Anika']);
-  printed("{'Sajid', 'Rohan'}", "{'Anika'}");
+  printed("['Anika', 'Mitu', 'Rohan', 'Sajid', 'Tarek']", 'Rohan, Sajid', 'Anika');
 
   // CQ 3
   const cq3Freq = L.frequencyTrace(['Singara', 'Tea', 'Singara', 'Samosa', 'Tea', 'Singara']);
