@@ -1,0 +1,1636 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>পাইথনে শর্ত ও লুপ · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC | Scholar</title>
+<meta name="description" content="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি অধ্যায় ৫ (পাইথনে শর্ত ও লুপ): ইন্ডেন্টেশন, if-elif-else, for ও range(), while ও অসীম লুপ, break ও continue, চারটি লুপ প্যাটার্ন, নেস্টেড লুপ, তারার প্যাটার্ন, ফ্যাক্টোরিয়াল, গ.সা.গু. ও মৌলিক সংখ্যা। পাঁচটি ইন্টারঅ্যাকটিভ ল্যাব, ১০টি উদাহরণ, ৪টি সৃজনশীল প্রশ্ন ও ২৪টি MCQ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/ict/python-conditions-and-loops/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="পাইথনে শর্ত ও লুপ · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/ict/python-conditions-and-loops/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+.stage svg{touch-action:auto}
+.work ol{grid-template-columns:minmax(0,1fr)}
+.btns button.b{min-height:42px;padding:6px 14px}
+.extra-tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--lilac);color:var(--c);margin-left:6px;vertical-align:2px}
+.verdict{font-weight:600;border-radius:14px;padding:8px 12px;margin:0;font-size:15px;line-height:1.5}
+.verdict.ok{background:var(--good-bg);color:var(--good)}
+.verdict.no{background:var(--bad-bg);color:var(--bad)}
+.verdict.warn{background:var(--butter);color:var(--ink)}
+
+/* Disable programming font ligatures everywhere code or mono text appears */
+pre.code,code,.mono,.code-lines,.work .calc,.fitem .eq,svg .lbl,svg .code-t,table.mono-t td{font-variant-ligatures:none !important}
+.work .calc{white-space:normal;overflow-wrap:anywhere}
+.mono{overflow-wrap:anywhere}
+
+pre.code{background:var(--sheet);border:1.5px solid var(--rule);border-radius:16px;padding:12px 16px;margin:10px 0;overflow-x:auto;font-family:var(--mono);font-size:13.8px;line-height:1.65;color:var(--ink);white-space:pre}
+.lab pre.code{background:var(--paper);margin:0}
+.ctl-row{display:grid;gap:4px}
+.ctl-row label,.ctl-row .lbl-s{font-weight:600;font-size:14.5px;color:var(--muted)}
+.sel{width:100%;min-width:0;min-height:44px;font-family:var(--body);font-size:15.5px;padding:8px 12px;border:2px solid var(--grid-strong);border-radius:14px;background:var(--paper);color:var(--ink)}
+.sel:focus{outline:none;border-color:var(--a)}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.grid-2{grid-template-columns:minmax(0,1fr)}}
+
+/* Interactive code viewer with highlighted executing line */
+.code-lines{background:var(--paper);border:1.5px solid var(--rule);border-radius:14px;padding:8px;font-family:var(--mono);font-size:13.3px;line-height:1.55;overflow-x:auto;display:grid;gap:2px}
+.code-ln{display:flex;gap:10px;padding:3px 8px;border-radius:8px;white-space:pre}
+.code-ln .ln-no{color:var(--muted);min-width:18px;text-align:right;user-select:none}
+.code-ln.active{background:var(--hl);color:var(--hl-ink);font-weight:600}
+.code-ln.active .ln-no{color:var(--hl-ink)}
+.code-ln.err{background:var(--bad-bg);color:var(--bad);font-weight:600}
+.code-ln.err .ln-no{color:var(--bad)}
+
+.stage-stack{display:grid;gap:10px;min-width:0;align-content:start}
+.stage-stack>*{min-width:0}
+.trace-wrap{padding:0 14px 14px;display:grid;gap:8px;min-width:0}
+.trace-box{max-height:240px;overflow:auto;background:var(--paper);border:1.5px solid var(--rule);border-radius:16px;padding:6px 10px}
+.trace-box table.t{margin:0;font-size:14px}
+.trace-box tr.cur-row{background:var(--sky)}
+.trace-box tr.brk-row{background:var(--bad-bg)}
+.trace-box tr.cnt-row{background:var(--butter);color:var(--ink)}
+table.t.mono-t td{font-family:var(--mono);font-size:13.8px}
+.fitem .eq{font-family:var(--mono);font-size:13.5px;word-break:break-word}
+.flow-box{background:var(--paper);border:1.5px solid var(--rule);border-radius:20px;padding:12px;margin:12px 0;max-width:460px}
+.flow-box svg{display:block;width:100%;height:auto}
+.pill-toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:15px;padding:8px 14px;min-height:44px;border-radius:14px;background:var(--paper);border:2px solid var(--grid-strong);color:var(--ink)}
+.pill-toggle.warn-on{background:var(--butter);border-color:var(--ink);color:var(--ink)}
+.pill-toggle input{width:18px;height:18px;accent-color:var(--b)}
+</style>
+</head>
+<body data-chapter="hsc/ict/python-conditions-and-loops" data-chapter-title="পাইথনে শর্ত ও লুপ" data-chapter-sub="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৫">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/ict/">তথ্য ও যোগাযোগ প্রযুক্তি</a><span class="sep">/</span><b aria-current="page">৫. পাইথনে শর্ত ও লুপ</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৫ (অংশ ২ · পাইথন ৩)</div>
+  <h1>পাইথনে শর্ত ও লুপ<span class="en">Conditions and Loops in Python</span></h1>
+  <p class="lead">একটি সাধারণ প্রোগ্রাম ওপর থেকে নিচে একবারেই চলে শেষ হয়। কিন্তু বাস্তব সমস্যায় কম্পিউটারকে কখনো সিদ্ধান্ত নিতে হয়, আবার কখনো একই কাজ বারবার করতে হয়। নিচের মাঠে দৌড়বিদকে চালাও—প্রতিটি পাকই একটি <b>লুপের ধাপ (iteration)</b>, আর জার্সির বিব নম্বরে বদলাচ্ছে <span class="mono">i</span>-এর মান!</p>
+
+  <!-- Lab 1 (Hero Hook): Circular Track Runner -->
+  <div class="lab" id="runner">
+    <div class="lab-head"><b>বৃত্তাকার ট্র্যাকে দৌড়বিদ</b><span class="tag">প্রতি পাক = লুপের ১টি ধাপ, বিব নম্বর = চলক i</span></div>
+    <div class="lab-body">
+      <div class="stage-stack">
+        <div class="stage"><svg id="rnSvg" viewBox="0 0 420 272" role="img" aria-label="বৃত্তাকার ট্র্যাকে দৌড়বিদের লুপ অ্যানিমেশন যেখানে প্রতি পাকে বিব নম্বর i বদলায়"></svg></div>
+        <div class="code-lines" id="rnCode" aria-label="দৌড়বিদের পাইথন কোড"></div>
+      </div>
+      <div class="controls">
+        <div class="ctl-row">
+          <span class="lbl-s">লুপের ধরন বেছে নাও:</span>
+          <div class="btns" id="rnPre"></div>
+        </div>
+        <div class="ctl"><label for="rnLaps">মোট পাক সংখ্যা (n) <output id="rnLapso"></output></label><input type="range" id="rnLaps" min="1" max="8" step="1" value="5"></div>
+        <div class="btns">
+          <button class="b on" type="button" id="rnPlay">▶ দৌড়াও</button>
+          <button class="b" type="button" id="rnStep">+১ পাক</button>
+          <button class="b" type="button" id="rnReset">↺ শুরুতে</button>
+        </div>
+        <dl class="readout" id="rnOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>এই লুপটি কীভাবে চলছে</h6>
+      <ol id="rnWork"></ol>
+    </div>
+  </div>
+</header>
+
+<!-- Section 5.1 -->
+<section class="chap" id="indent-if" data-title="ইন্ডেন্টেশন ও শর্ত (if-elif-else)" data-n="৫.১">
+<div class="sec-head"><span class="num">৫.১</span><h2>ইন্ডেন্টেশন ও শর্তসাপেক্ষ যুক্তি (if, elif, else)<span class="en">Indentation, code blocks and conditional logic</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কলেজের গেটে দারোয়ান যেমন আইডি কার্ড দেখে সিদ্ধান্ত নেন—"কার্ড থাকলে ভেতরে যাও, না থাকলে অফিসে যাও"—পাইথন প্রোগ্রামেও ঠিক তেমনি শর্ত যাচাই করে পথ বেছে নিতে হয়। এর নাম <b>কন্ডিশনাল লজিক (conditional logic)</b> বা শর্তসাপেক্ষ যুক্তি। পাইথনে এই কাজের জন্য তিনটি মূল শব্দ (keyword) ব্যবহৃত হয়: <span class="mono">if</span>, <span class="mono">elif</span> এবং <span class="mono">else</span>।</p>
+
+<h3>ইন্ডেন্টেশন (Indentation) ও কোড ব্লক</h3>
+<div class="def"><b>ইন্ডেন্টেশন (Indentation):</b> পাইথনে কোনো শর্ত বা লুপের অধীনে কোন লাইনগুলো আছে তা আলাদা বন্ধনী দিয়ে নয়, বরং লাইনের শুরুতে নির্দিষ্ট পরিমাণ ফাঁকা জায়গা (space) রেখে বোঝানো হয়। এই ফাঁকা জায়গা রাখাই <b>ইন্ডেন্টেশন</b>, আর সমান ইন্ডেন্টেশনযুক্ত লাইনগুলোর দলকে বলে <b>কোড ব্লক (block)</b>।</div>
+<p>ইন্ডেন্টেশনের তিনটি নিয়ম কখনো ভাঙা যাবে না:</p>
+<ol>
+  <li>যখনই কোনো লাইনের শেষে কোলন (<span class="mono">:</span>) বসে—যেমন <span class="mono">if</span>, <span class="mono">elif</span>, <span class="mono">else</span>, <span class="mono">for</span>, <span class="mono">while</span>—তার পরের লাইনগুলো ডানদিকে সরিয়ে লিখতে হয়।</li>
+  <li>সাধারণত <b>৪টি স্পেস</b> (অথবা ১টি Tab) ব্যবহার করা হয়। একই ব্লকের সব লাইনের শুরুতে সমান স্পেস থাকতে হবে, আর একসাথে স্পেস ও ট্যাব মেশানো যাবে না।</li>
+  <li>ইন্ডেন্টেশন ঠিক না হলে পাইথন কোডটি চালাবেই না—সরাসরি <b><span class="mono">IndentationError</span></b> দেখাবে। আর লাইনের শেষে কোলন (<span class="mono">:</span>) ভুলে গেলে দেখাবে <b><span class="mono">SyntaxError</span></b>।</li>
+</ol>
+
+<pre class="code">temp = 37
+if temp &gt;= 35:
+    print(&quot;খুব গরম&quot;)
+    print(&quot;পানি বেশি খাও&quot;)
+else:
+    print(&quot;আবহাওয়া সহনীয়&quot;)</pre>
+<p>এখানে ২য় লাইনের শেষে কোলন (<span class="mono">:</span>) আছে, আর পরের দুটি <span class="mono">print</span> লাইনের শুরুতে ৪টি করে স্পেস আছে—তাই দুটিই <span class="mono">if</span> ব্লকের অংশ।</p>
+
+<h3>একাধিক শর্ত (<span class="mono">elif</span>), নেস্টেড <span class="mono">if</span> এবং শর্তের ক্রম</h3>
+<p>দুটির বেশি পথ থাকলে <span class="mono">elif</span> (অর্থাৎ <em>else if</em>-এর সংক্ষিপ্ত রূপ) ব্যবহার করা হয়। পাইথন ওপর থেকে নিচে একের পর এক শর্ত যাচাই করে—<b>যে শর্তটি প্রথম <span class="mono">True</span> হয়, শুধু সেই ব্লকটিই চলে এবং নিচের সব <span class="mono">elif</span> ও <span class="mono">else</span> বাদ পড়ে যায়।</b> কোনো শর্তই সত্য না হলে শেষে <span class="mono">else</span> চলে।</p>
+<p>আবার একটি <span class="mono">if</span> ব্লকের ভেতরে আরেকটি <span class="mono">if</span> রাখলে তাকে বলে <b>নেস্টেড <span class="mono">if</span> (nested if)</b>—সেখানে ভেতরের <span class="mono">if</span>-এর অধীনের লাইনগুলোতে ৮টি স্পেস (দুই স্তর ইন্ডেন্টেশন) দিতে হয়।</p>
+
+<div class="note"><b>সাবধান—শর্তের ক্রম বদলালেই ভুল উত্তর!</b> পরীক্ষার গ্রেড বের করতে গিয়ে তুমি যদি <span class="mono">if marks &gt;= 33:</span> সবার ওপরে লিখে ফেলো, তবে ৮৫ পেলেও প্রথম শর্ত (<span class="mono">85 &gt;= 33</span>) সত্য হয়ে <span class="mono">D</span> প্রিন্ট করবে এবং নিচের <span class="mono">marks &gt;= 80</span> আর যাচাইই হবে না! নিচের ল্যাবে নিজেই ক্রম উল্টে দেখো।</div>
+
+<!-- Lab 2: Grade Ladder -->
+<div class="lab" id="grade">
+  <div class="lab-head"><b>গ্রেড নির্ণয় সিঁড়ি (if / elif / else)</b><span class="tag">সঠিক ক্রম বনাম উল্টো ক্রম পরীক্ষা করো</span></div>
+  <div class="lab-body">
+    <div class="stage-stack">
+      <div class="stage"><svg id="grSvg" viewBox="0 0 420 314" role="img" aria-label="নম্বর অনুযায়ী if, elif, else শর্তগুলো ওপর থেকে নিচে যাচাই হওয়ার সিঁড়ি"></svg></div>
+      <div class="code-lines" id="grCode" aria-label="গ্রেড নির্ণয়ের পাইথন কোড"></div>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="grMarks">প্রাপ্ত নম্বর (0 থেকে 100) <output id="grMarkso"></output></label><input type="range" id="grMarks" min="0" max="100" step="1" value="85"></div>
+      <div class="ctl-row">
+        <span class="lbl-s">দ্রুত নম্বর বসাও:</span>
+        <div class="btns" id="grJump">
+          <button class="b" type="button" data-m="100">100</button>
+          <button class="b" type="button" data-m="85">85</button>
+          <button class="b" type="button" data-m="79">79</button>
+          <button class="b" type="button" data-m="40">40</button>
+          <button class="b" type="button" data-m="33">33</button>
+          <button class="b" type="button" data-m="32">32</button>
+          <button class="b" type="button" data-m="0">0</button>
+        </div>
+      </div>
+      <label class="pill-toggle" id="grSwapLbl"><input type="checkbox" id="grSwap"> শর্তের ক্রম উল্টে দাও (&gt;= 33 আগে)</label>
+      <p class="verdict ok" id="grMsg"></p>
+      <dl class="readout" id="grOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>পাইথন কীভাবে সিঁড়ি বেয়ে নামল</h6>
+    <ol id="grWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১:</b> ঢাকার একটি লোকাল বাসে ৫ বছরের কম বয়সি শিশুর ভাড়া ফ্রি (0 টাকা), ৫ থেকে ১৮ বছর পর্যন্ত হাফ ভাড়া (25 টাকা) এবং ১৮ বছরের বেশি হলে পূর্ণ ভাড়া (50 টাকা)। বয়স <span class="mono">age</span> ইনপুট নিয়ে ভাড়া দেখানোর পাইথন কোড লেখো এবং <span class="mono">age = 4, 16, 24</span>-এর আউটপুট যাচাই করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>বয়স অনুযায়ী তিনটি ধাপ: <span class="mono">age &lt; 5</span> → 0 টাকা; <span class="mono">5 &lt;= age &lt;= 18</span> → 25 টাকা; <span class="mono">age &gt; 18</span> → 50 টাকা।</div></div>
+<div class="row idea"><b>ধারণা</b><div>প্রথম শর্ত <span class="mono">age &lt; 5</span> মিথ্যা হলেই <span class="mono">elif</span>-এ আসবে, তাই সেখানে শুধু <span class="mono">age &lt;= 18</span> লিখলেই ৫ থেকে ১৮ বোঝায়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>পাইথন কোড:<pre class="code">age = int(input(&quot;বয়স লিখো: &quot;))
+if age &lt; 5:
+    print(&quot;ফ্রি (0 টাকা)&quot;)
+elif age &lt;= 18:
+    print(&quot;হাফ ভাড়া (25 টাকা)&quot;)
+else:
+    print(&quot;পূর্ণ ভাড়া (50 টাকা)&quot;)</pre></li>
+  <li><span class="mono">age = 4</span>: <span class="mono">4 &lt; 5</span> সত্য → আউটপুট <span class="mono">ফ্রি (0 টাকা)</span>।</li>
+  <li><span class="mono">age = 16</span>: <span class="mono">16 &lt; 5</span> মিথ্যা, <span class="mono">16 &lt;= 18</span> সত্য → আউটপুট <span class="mono">হাফ ভাড়া (25 টাকা)</span>।</li>
+  <li><span class="mono">age = 24</span>: প্রথম দুটি শর্ত মিথ্যা, তাই <span class="mono">else</span> চলে → আউটপুট <span class="mono">পূর্ণ ভাড়া (50 টাকা)</span>।</li>
+</ol></div>
+<span class="ans">আউটপুট: 4 → ফ্রি (0 টাকা), 16 → হাফ ভাড়া (25 টাকা), 24 → পূর্ণ ভাড়া (50 টাকা)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ২:</b> নেস্টেড <span class="mono">if</span> ব্যবহার করে তিনটি সংখ্যা <span class="mono">a = 42, b = 67, c = 55</span>-এর মধ্যে বৃহত্তম সংখ্যা নির্ণয়ের পাইথন কোড ও ধাপ দেখাও।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">a = 42</span>, <span class="mono">b = 67</span>, <span class="mono">c = 55</span>।</div></div>
+<div class="row idea"><b>ধারণা</b><div>প্রথমে <span class="mono">a</span> ও <span class="mono">b</span> তুলনা করে বড়টি বাছাই করি, তারপর ভেতরের <span class="mono">if</span>-এ সেটিকে <span class="mono">c</span>-এর সাথে তুলনা করি।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>পাইথন কোড:<pre class="code">a, b, c = 42, 67, 55
+if a &gt;= b:
+    if a &gt;= c:
+        big = a
+    else:
+        big = c
+else:
+    if b &gt;= c:
+        big = b
+    else:
+        big = c
+print(&quot;বৃহত্তম:&quot;, big)</pre></li>
+  <li>বাইরের শর্ত: <span class="mono">42 &gt;= 67</span> → <span class="mono">False</span>, তাই <span class="mono">else</span> ব্লকে যায়।</li>
+  <li>ভেতরের শর্ত: <span class="mono">67 &gt;= 55</span> → <span class="mono">True</span>, তাই <span class="mono">big = 67</span>।</li>
+</ol></div>
+<span class="ans">বৃহত্তম: 67</span></div></details>
+</section>
+
+<!-- Section 5.2 -->
+<section class="chap" id="for-range" data-title="for লুপ ও range() ফাংশন" data-n="৫.২">
+<div class="sec-head"><span class="num">৫.২</span><h2><span class="mono">for</span> লুপ ও <span class="mono">range()</span> ফাংশন<span class="en">for loop and the three forms of range()</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কলেজে রোল ১ থেকে ৬০ পর্যন্ত প্রতিটি শিক্ষার্থীর নাম ডাকতে হলে ৬০ বার আলাদা লাইন লেখা বোকামি। একই কাজ নির্দিষ্ট নিয়মে বারবার চালানোর কাঠামোকেই বলে <b>লুপ (loop)</b>।</p>
+<div class="def"><b>পাইথনের লুপ:</b> পাইথনে মূলত দুই ধরনের লুপ আছে—<b><span class="mono">for</span> লুপ</b> (কতবার ঘুরবে বা কোন তালিকার ওপর ঘুরবে তা জানা থাকলে) এবং <b><span class="mono">while</span> লুপ</b> (কোনো শর্ত সত্য থাকা পর্যন্ত চালাতে হলে)। মনে রেখো, অন্যান্য কিছু প্রোগ্রামিং ভাষায় <span class="mono">do-while</span> লুপ বা <span class="mono">goto</span> স্টেটমেন্ট থাকলেও <b>পাইথনে <span class="mono">do-while</span> নেই এবং <span class="mono">goto</span>-ও নেই</b>।</div>
+
+<h3><span class="mono">range()</span> ফাংশনের তিনটি রূপ</h3>
+<p><span class="mono">for</span> লুপের সাথে সবচেয়ে বেশি ব্যবহার হয় <span class="mono">range()</span> ফাংশন, যা পূর্ণসংখ্যার একটি ক্রম (sequence) তৈরি করে। সব সময় একটি সোনার নিয়ম মনে রেখো: <b><span class="mono">stop</span> সংখ্যাটি কখনোই অন্তর্ভুক্ত হয় না (exclusive)</b>—লুপটি <span class="mono">stop</span>-এর ঠিক আগ পর্যন্ত চলে!</p>
+<div class="tw"><table class="t mono-t">
+<tr><th>রূপ (Syntax)</th><th>কীভাবে কাজ করে</th><th>উদাহরণ</th><th>তৈরি সংখ্যাগুলো</th></tr>
+<tr><td>range(stop)</td><td>0 থেকে শুরু, 1 করে বাড়ে, stop-এর আগ পর্যন্ত</td><td>range(5)</td><td>0, 1, 2, 3, 4</td></tr>
+<tr><td>range(start, stop)</td><td>start থেকে শুরু, 1 করে বাড়ে, stop-এর আগ পর্যন্ত</td><td>range(4, 9)</td><td>4, 5, 6, 7, 8</td></tr>
+<tr><td>range(start, stop, step)</td><td>start থেকে step করে বদলে stop-এর আগ পর্যন্ত</td><td>range(3, 16, 3)</td><td>3, 6, 9, 12, 15</td></tr>
+<tr><td>ঋণাত্মক step</td><td>বড় থেকে ছোটর দিকে উল্টো গণনা</td><td>range(12, 2, -3)</td><td>12, 9, 6, 3</td></tr>
+</table></div>
+
+<div class="note"><b>তিনটি জরুরি প্রান্তিক ক্ষেত্র (Edge cases):</b>
+<ul>
+  <li><b>খালি <span class="mono">range</span>:</b> <span class="mono">range(8, 3, 1)</span> বা <span class="mono">range(0)</span> বা <span class="mono">range(2, 9, -1)</span>-এ শুরু থেকেই গন্তব্যে পৌঁছানো সম্ভব নয়। এতে কোনো ত্রুটি হয় না—লুপটি <b>০ বার</b> চলে চুপচাপ পরের লাইনে চলে যায়!</li>
+  <li><b><span class="mono">step = 0</span> অবৈধ:</b> <span class="mono">range(1, 5, 0)</span> লিখলে পাইথন সরাসরি <span class="mono">ValueError: range() arg 3 must not be zero</span> ত্রুটি দেয়।</li>
+  <li><b><span class="mono">print(i)</span> বনাম <span class="mono">end=" "</span>:</b> শুধু <span class="mono">print(i)</span> লিখলে প্রতিটি সংখ্যা <b>নতুন লাইনে</b> প্রিন্ট হয়। পাশাপাশি মাঝে ফাঁকা রেখে প্রিন্ট করতে চাইলে লিখতে হয় <span class="mono">print(i, end=" ")</span> (ডাবল বা সিঙ্গেল কোটের ভেতরে একটি স্পেস দিতে ভুলো না—ফাঁকা <span class="mono">end=""</span> দিলে সংখ্যাগুলো গায়ে গায়ে লেগে <span class="mono">13579</span> হয়ে যাবে!)।</li>
+</ul></div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৩:</b> নিচের পাঁচটি <span class="mono">range()</span> ফাংশন কোন কোন সংখ্যা তৈরি করবে তা লেখো: (ক) <span class="mono">range(5)</span>, (খ) <span class="mono">range(4, 9)</span>, (গ) <span class="mono">range(3, 16, 3)</span>, (ঘ) <span class="mono">range(12, 2, -3)</span>, (ঙ) <span class="mono">range(8, 3, 1)</span>।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>ধনাত্মক <span class="mono">step</span>-এ মান <span class="mono">&lt; stop</span> এবং ঋণাত্মক <span class="mono">step</span>-এ মান <span class="mono">&gt; stop</span> থাকা পর্যন্ত সংখ্যা তৈরি হয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">range(5)</span> → 0 থেকে 5-এর আগে: <span class="mono">0, 1, 2, 3, 4</span> (মোট ৫টি)।</li>
+  <li><span class="mono">range(4, 9)</span> → 4 থেকে 9-এর আগে: <span class="mono">4, 5, 6, 7, 8</span> (9 বাদ পড়বে)।</li>
+  <li><span class="mono">range(3, 16, 3)</span> → 3 করে বেড়ে 16-এর আগে: <span class="mono">3, 6, 9, 12, 15</span>।</li>
+  <li><span class="mono">range(12, 2, -3)</span> → 3 করে কমে 2-এর ওপরে: <span class="mono">12, 9, 6, 3</span> (পরের মান 0 যা 2-এর ছোট, তাই থামে)।</li>
+  <li><span class="mono">range(8, 3, 1)</span> → শুরু 8, কিন্তু <span class="mono">step = +1</span> থাকায় শর্ত <span class="mono">8 &lt; 3</span> শুরুতেই মিথ্যা → খালি ক্রম <span class="mono">[]</span> (০ বার চলে)।</li>
+</ol></div>
+<span class="ans">(ক) 0..4, (খ) 4..8, (গ) 3, 6, 9, 12, 15, (ঘ) 12, 9, 6, 3, (ঙ) খালি []</span></div></details>
+</section>
+
+<!-- Section 5.3 -->
+<section class="chap" id="while-control" data-title="while লুপ, অসীম লুপ, break ও continue" data-n="৫.৩">
+<div class="sec-head"><span class="num">৫.৩</span><h2><span class="mono">while</span> লুপ, অসীম লুপ, <span class="mono">break</span> ও <span class="mono">continue</span><span class="en">while loop, infinite loop and loop control</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>মোবাইলের চার্জ ১০০% না হওয়া পর্যন্ত চার্জার লাগানো থাকে—ঠিক কত মিনিট লাগবে তা আগে থেকে না জানলেও শর্তটি জানা (<span class="mono">battery &lt; 100</span>)। এমন ক্ষেত্রে যখন পুনরাবৃত্তির সংখ্যা আগে থেকে ঠিক জানা নেই কিন্তু একটি শর্ত জানা আছে, তখন <b><span class="mono">while</span> লুপ</b> ব্যবহার করা হয়।</p>
+<pre class="code">step = 1
+while step &lt;= 4:
+    print(step, end=&quot; &quot;)
+    step += 1          # চলক আপডেট না করলে অসীম লুপ হবে!</pre>
+<p><b>অসীম লুপ (Infinite Loop):</b> <span class="mono">while</span> লুপের ভেতরে চলকের মান আপডেট করতে ভুলে গেলে (যেমন <span class="mono">step += 1</span> না লিখলে) অথবা উল্টো দিকে আপডেট করলে (<span class="mono">step &lt; 5</span> শর্তে <span class="mono">step -= 1</span> করলে) শর্তটি চিরকাল <span class="mono">True</span> থাকে। ফলে প্রোগ্রামটি আর কখনো থামে না—একে বলে অসীম লুপ।</p>
+
+<h3>লুপ নিয়ন্ত্রণ: <span class="mono">break</span> এবং <span class="mono">continue</span></h3>
+<ul>
+  <li><b><span class="mono">break</span>:</b> শর্ত মিলে গেলেই লুপটি <b>পুরোপুরি থামিয়ে</b> লুপের বাইরে বেরিয়ে আসে। বাকি ধাপগুলো আর চলে না।</li>
+  <li><b><span class="mono">continue</span>:</b> লুপ থামায় না; শুধু <b>বর্তমান ধাপের নিচের লাইনগুলো এড়িয়ে</b> সরাসরি লুপের পরের ধাপে চলে যায়।</li>
+</ul>
+<p>প্রবাহচিত্রে (flowchart) একাধিক তীর এক জায়গায় মিলাতে একটি ছোট বৃত্তের ভেতর ক্রস বা বৃত্তাকার <b>সংযোগকারী চিহ্ন (connector, ⊗)</b> ব্যবহার করা হয়—এতে <span class="mono">continue</span> ও <span class="mono">break</span>-এর পথ পরিষ্কার বোঝা যায়।</p>
+
+<!-- Lab 3: Loop Tracer -->
+<div class="lab" id="tracer">
+  <div class="lab-head"><b>লুপ ট্রেসার (for ও while লাইন-বাই-লাইন)</b><span class="tag">প্রতি ধাপে মান, শর্ত ও ট্রেস টেবিল দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage-stack">
+      <div class="stage"><svg id="trSvg" viewBox="0 0 420 226" role="img" aria-label="for বা while লুপের বর্তমান চলক, শর্তের ফল এবং আউটপুটের চিত্র"></svg></div>
+      <div class="code-lines" id="trCode" aria-label="লুপ ট্রেসারের পাইথন কোড"></div>
+    </div>
+    <div class="controls">
+      <div class="ctl-row">
+        <span class="lbl-s">নমুনা লুপ:</span>
+        <div class="btns" id="trPre"></div>
+      </div>
+      <div class="grid-2">
+        <div class="ctl-row">
+          <span class="lbl-s">লুপের ধরন:</span>
+          <div class="btns" id="trKind">
+            <button class="b on" type="button" data-k="for">for (range)</button>
+            <button class="b" type="button" data-k="while">while</button>
+          </div>
+        </div>
+        <div class="ctl-row" id="trCmpBox" hidden>
+          <span class="lbl-s">while শর্ত:</span>
+          <div class="btns" id="trCmp">
+            <button class="b on" type="button" data-c="&lt;">i &lt; stop</button>
+            <button class="b" type="button" data-c="&gt;">i &gt; stop</button>
+          </div>
+        </div>
+      </div>
+      <div class="ctl"><label for="trStart">start (−10 থেকে 20) <output id="trStarto"></output></label><input type="range" id="trStart" min="-10" max="20" step="1" value="1"></div>
+      <div class="ctl"><label for="trStop">stop (−10 থেকে 20) <output id="trStopo"></output></label><input type="range" id="trStop" min="-10" max="20" step="1" value="8"></div>
+      <div class="ctl"><label for="trStep">step (−5 থেকে 5) <output id="trStepo"></output></label><input type="range" id="trStep" min="-5" max="5" step="1" value="1"></div>
+      <div class="grid-2">
+        <div class="ctl-row">
+          <label for="trCont">continue মান (ঐচ্ছিক):</label>
+          <select id="trCont" class="sel"></select>
+        </div>
+        <div class="ctl-row">
+          <label for="trBrk">break মান (ঐচ্ছিক):</label>
+          <select id="trBrk" class="sel"></select>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="b" type="button" id="trPrev" aria-label="আগের ধাপ">◀ আগের</button>
+        <button class="b on" type="button" id="trNext" aria-label="পরের ধাপ">পরের ধাপ ▶</button>
+        <button class="b" type="button" id="trPlay">▶ চালাও</button>
+        <button class="b" type="button" id="trAll">শেষ ধাপ</button>
+        <button class="b" type="button" id="trReset">↺ শুরু</button>
+      </div>
+      <p class="verdict ok" id="trMsg"></p>
+      <dl class="readout" id="trOut"></dl>
+    </div>
+  </div>
+  <div class="trace-wrap">
+    <div class="lbl-s" style="font-weight:700;font-size:15px">লাইভ ট্রেস টেবিল (Trace Table)</div>
+    <div class="trace-box"><table class="t c mono-t"><thead><tr><th>ধাপ</th><th>i</th><th>শর্ত</th><th>কাজ / অ্যাকশন</th><th>আউটপুট</th></tr></thead><tbody id="trTbl"></tbody></table></div>
+  </div>
+  <div class="work">
+    <h6>বর্তমান ধাপের ব্যাখ্যা</h6>
+    <ol id="trWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৪:</b> নিচের পাইথন কোডটির ট্রেস টেবিল তৈরি করে চূড়ান্ত আউটপুট নির্ণয় করো:<br><span class="mono">for i in range(2, 14, 2):</span> — ভেতরে <span class="mono">if i == 6: continue</span>, এরপর <span class="mono">if i == 10: break</span>, শেষে <span class="mono">print(i, end=" ")</span>।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">range(2, 14, 2)</span>-এর মানগুলো: <span class="mono">2, 4, 6, 8, 10, 12</span>।</div></div>
+<div class="row idea"><b>ধারণা</b><div><span class="mono">i == 6</span> হলে <span class="mono">continue</span> শুধু 6-এর প্রিন্ট বাদ দেবে; <span class="mono">i == 10</span> হলে <span class="mono">break</span> পুরো লুপ থামিয়ে দেবে (তাই 10 ও 12 প্রিন্ট হবে না)।</div></div>
+<div class="row"><b>ধাপ</b><div>
+<div class="tw"><table class="t c mono-t">
+<tr><th>ধাপ</th><th>i</th><th>i == 6?</th><th>i == 10?</th><th>কাজ ও আউটপুট</th></tr>
+<tr><td>1</td><td>2</td><td>False</td><td>False</td><td>2 প্রিন্ট হলো</td></tr>
+<tr><td>2</td><td>4</td><td>False</td><td>False</td><td>4 প্রিন্ট হলো</td></tr>
+<tr><td>3</td><td>6</td><td>True</td><td>(যাচাই হয়নি)</td><td>continue — 6 বাদ</td></tr>
+<tr><td>4</td><td>8</td><td>False</td><td>False</td><td>8 প্রিন্ট হলো</td></tr>
+<tr><td>5</td><td>10</td><td>False</td><td>True</td><td>break — লুপ শেষ</td></tr>
+</table></div>
+</div></div>
+<span class="ans">চূড়ান্ত আউটপুট: 2 4 8</span></div></details>
+</section>
+
+<!-- Section 5.4 -->
+<section class="chap" id="loop-patterns" data-title="চারটি প্রধান লুপ প্যাটার্ন" data-n="৫.৪">
+<div class="sec-head"><span class="num">৫.৪</span><h2>চারটি প্রধান লুপ প্যাটার্ন<span class="en">Count, sum, max/min and search patterns</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বাস্তব প্রোগ্রামিংয়ের বেশির ভাগ লুপের সমস্যা চারটি পরিচিত ছকে (pattern) পড়ে। এই চারটি ছক একবার আয়ত্ত করলে যেকোনো নতুন সমস্যা দেখেই তুমি কোডের কাঠামো ধরে ফেলতে পারবে:</p>
+<ol class="method">
+  <li><span><b>গণনা প্যাটার্ন (Counting Pattern):</b> কতগুলো মান শর্ত পূরণ করল তা গোনা—যেমন ক্লাসে কতজন ৮০ বা তার বেশি নম্বর পেল। শুরুতে <span class="mono">count = 0</span> ধরে প্রতিবার শর্ত মিললে <span class="mono">count += 1</span> করি।</span></li>
+  <li><span><b>সমষ্টি প্যাটার্ন (Summation / Accumulator Pattern):</b> অনেকগুলো সংখ্যা যোগ করা—যেমন এক সপ্তাহের বাজার খরচ যোগ করা। যোগের নিরপেক্ষ সংখ্যা (additive identity) 0 বলে শুরুতে <span class="mono">total = 0</span> ধরে প্রতি ধাপে <span class="mono">total += x</span> করি।</span></li>
+  <li><span><b>সর্বোচ্চ বা সর্বনিম্ন প্যাটার্ন (Max/Min Pattern):</b> তালিকার সবচেয়ে বড় বা ছোট সংখ্যা বের করা—যেমন শীতের রাতে কয়েকটি শহরের সর্বনিম্ন তাপমাত্রা। <b>গুরুত্বপূর্ণ নিয়ম:</b> শুরুতে <span class="mono">max_val = 0</span> ধরবে না! সব সংখ্যা ঋণাত্মক হলে (যেমন <span class="mono">-14, -6, -3</span>) <span class="mono">0</span> সবগুলোর চেয়ে বড় থাকায় ভুল উত্তর <span class="mono">0</span> আসবে। সব সময় <b>প্রথম সংখ্যাটিকেই</b> (<span class="mono">max_val = nums[0]</span>) শুরুর মান ধরতে হবে।</span></li>
+  <li><span><b>অনুসন্ধান প্যাটার্ন (Search Pattern):</b> নির্দিষ্ট কোনো মান আছে কি না খোঁজা—যেমন ভর্তি তালিকায় নিজের রোল খোঁজা। শুরুতে একটি <b>ফ্ল্যাগ চলক (flag variable)</b> <span class="mono">found = False</span> নিয়ে মানটি পেলেই <span class="mono">found = True</span> করে <span class="mono">break</span> দিয়ে লুপ থামিয়ে দিই।</span></li>
+</ol>
+
+<!-- Lab 4: Pattern Machine & Series -->
+<div class="lab" id="pattern">
+  <div class="lab-head"><b>প্যাটার্ন ও ধারা মেশিন</b><span class="tag">গণনা, সমষ্টি, সর্বোচ্চ/সর্বনিম্ন, অনুসন্ধান এবং 1+2+…+n ধারা</span></div>
+  <div class="lab-body">
+    <div class="stage-stack">
+      <div class="stage"><svg id="ptSvg" viewBox="0 0 420 222" role="img" aria-label="লুপ প্যাটার্নে প্রতিটি সংখ্যা যাচাই ও চলকের মান পরিবর্তনের চিত্র"></svg></div>
+      <div class="code-lines" id="ptCode" aria-label="প্যাটার্ন মেশিনের পাইথন কোড"></div>
+    </div>
+    <div class="controls">
+      <div class="ctl-row">
+        <span class="lbl-s">প্যাটার্ন বা ধারা বাছো:</span>
+        <div class="btns" id="ptMode">
+          <button class="b on" type="button" data-m="count">গণনা (Count)</button>
+          <button class="b" type="button" data-m="sum">সমষ্টি (Sum)</button>
+          <button class="b" type="button" data-m="max">সর্বোচ্চ (Max)</button>
+          <button class="b" type="button" data-m="min">সর্বনিম্ন (Min)</button>
+          <button class="b" type="button" data-m="search">অনুসন্ধান (Search)</button>
+          <button class="b" type="button" data-m="series">ধারা (n = 0..20)</button>
+        </div>
+      </div>
+
+      <div id="ptArrControls" style="display:grid;gap:10px">
+        <div class="ctl-row">
+          <label for="ptData">সংখ্যার তালিকা:</label>
+          <select id="ptData" class="sel"></select>
+        </div>
+        <div class="ctl" id="ptThRow"><label for="ptTh">শর্ত: x &gt;= <output id="ptTho"></output></label><input type="range" id="ptTh" min="-25" max="100" step="1" value="80"></div>
+        <div class="ctl-row" id="ptTgtRow" hidden>
+          <label for="ptTgt">খোঁজার মান (target):</label>
+          <select id="ptTgt" class="sel"></select>
+        </div>
+        <label class="pill-toggle" id="ptBugLbl" hidden><input type="checkbox" id="ptBug"> ভুল শুরুর মান (max_val = 0) ব্যবহার করো</label>
+      </div>
+
+      <div id="ptSerControls" style="display:grid;gap:10px" hidden>
+        <div class="ctl-row">
+          <span class="lbl-s">ধারার ধরন:</span>
+          <div class="btns" id="ptSerKind">
+            <button class="b on" type="button" data-s="natural">1 + 2 + … + n</button>
+            <button class="b" type="button" data-s="odd_upto">n পর্যন্ত বিজোড়</button>
+            <button class="b" type="button" data-s="odd_first">প্রথম nটি বিজোড়</button>
+          </div>
+        </div>
+        <div class="ctl"><label for="ptN">n-এর মান (0 থেকে 20) <output id="ptNo"></output></label><input type="range" id="ptN" min="0" max="20" step="1" value="6"></div>
+      </div>
+
+      <div class="btns">
+        <button class="b" type="button" id="ptPrev">◀ আগের</button>
+        <button class="b on" type="button" id="ptNext">পরের ধাপ ▶</button>
+        <button class="b" type="button" id="ptAll">শেষ দেখাও</button>
+        <button class="b" type="button" id="ptReset">↺ শুরু</button>
+      </div>
+      <p class="verdict ok" id="ptMsg"></p>
+      <dl class="readout" id="ptOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>ধাপে ধাপে হিসাব</h6>
+    <ol id="ptWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৫:</b> হিমালয়ের কাছাকাছি একটি স্টেশনে ৫ ঘণ্টার তাপমাত্রা ছিল <span class="mono">[-8, -3, -15, -2, -11]</span> ডিগ্রি সেলসিয়াস। সর্বোচ্চ তাপমাত্রা বের করার সঠিক পাইথন কোড লেখো এবং <span class="mono">max_val = 0</span> ধরলে কী ভুল হতো তা দেখাও।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">temps = [-8, -3, -15, -2, -11]</span> (সব মান ঋণাত্মক)।</div></div>
+<div class="row idea"><b>ধারণা</b><div>তালিকার প্রথম মান <span class="mono">temps[0] = -8</span> দিয়ে শুরু করলে শুধু প্রকৃত তাপমাত্রাগুলোর মধ্যেই তুলনা হয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>সঠিক কোড:<pre class="code">temps = [-8, -3, -15, -2, -11]
+max_val = temps[0]
+for t in temps[1:]:
+    if t &gt; max_val:
+        max_val = t
+print(&quot;সর্বোচ্চ:&quot;, max_val)</pre></li>
+  <li>ধাপগুলো: শুরুতে <span class="mono">max_val = -8</span> → <span class="mono">-3 &gt; -8</span> সত্য (<span class="mono">-3</span>) → <span class="mono">-15 &gt; -3</span> মিথ্যা (<span class="mono">-3</span>) → <span class="mono">-2 &gt; -3</span> সত্য (<span class="mono">-2</span>) → <span class="mono">-11 &gt; -2</span> মিথ্যা (<span class="mono">-2</span>)।</li>
+  <li>ভুল পদ্ধতি (<span class="mono">max_val = 0</span>): কোনো ঋণাত্মক সংখ্যাই <span class="mono">0</span>-এর বড় নয়, তাই লুপ শেষে উত্তর আসত <span class="mono">0</span>—যা তালিকাতেই নেই!</li>
+</ol></div>
+<span class="ans">সঠিক সর্বোচ্চ তাপমাত্রা: -2 (ভুল শুরুর মানে আসত 0)</span></div></details>
+</section>
+
+<!-- Section 5.5 -->
+<section class="chap" id="four-views" data-title="একই সমস্যার চার রূপ" data-n="৫.৫">
+<div class="sec-head"><span class="num">৫.৫</span><h2>একই সমস্যার চার রূপ: অ্যালগরিদম, প্রবাহচিত্র, কোড ও ট্রেস টেবিল<span class="en">One problem in four representations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বোর্ড পরীক্ষার সৃজনশীল প্রশ্নে প্রায়ই একই সমস্যার <b>অ্যালগরিদম (algorithm)</b>, <b>প্রবাহচিত্র (flowchart)</b>, <b>পাইথন কোড</b> এবং <b>ট্রেস টেবিল (trace table)</b> একসাথে বা আলাদাভাবে লিখতে দেয়। চলো একটি পরিষ্কার সমস্যা বেছে নিয়ে চারটি রূপই পাশাপাশি মিলিয়ে দেখি।</p>
+<p><b>সমস্যা:</b> ১ থেকে ৮ পর্যন্ত জোড় সংখ্যাগুলোর যোগফল (<span class="mono">total</span>) এবং কয়টি জোড় সংখ্যা আছে (<span class="mono">count</span>) তা নির্ণয় করো।</p>
+
+<h3>১) অ্যালগরিদম (Algorithm)</h3>
+<ol>
+  <li>শুরু করি।</li>
+  <li><span class="mono">total = 0</span>, <span class="mono">count = 0</span> এবং <span class="mono">i = 1</span> ধরি।</li>
+  <li>যতক্ষণ <span class="mono">i &lt;= 8</span> হয়, নিচের ধাপগুলো পুনরাবৃত্তি করি:
+    <ul>
+      <li>যদি <span class="mono">i % 2 == 0</span> হয়, তবে <span class="mono">total = total + i</span> এবং <span class="mono">count = count + 1</span> করি।</li>
+      <li><span class="mono">i = i + 1</span> করে মান ১ বাড়াই।</li>
+    </ul>
+  </li>
+  <li>লুপ শেষে <span class="mono">count</span> ও <span class="mono">total</span> প্রিন্ট করি।</li>
+  <li>শেষ করি।</li>
+</ol>
+
+<h3>২) প্রবাহচিত্র (Flowchart)</h3>
+<div class="flow-box">
+  <svg viewBox="0 0 420 436" role="img" aria-label="১ থেকে ৮ পর্যন্ত জোড় সংখ্যার যোগফল নির্ণয়ের প্রবাহচিত্র">
+    <!-- Start oval -->
+    <rect x="135" y="10" width="110" height="34" rx="17" style="fill:var(--sky);stroke:var(--a)" stroke-width="1.8"></rect>
+    <text x="190" y="32" text-anchor="middle" style="font:700 14px var(--body);fill:var(--ink)">শুরু</text>
+    <line x1="190" y1="44" x2="190" y2="66" style="stroke:var(--muted)" stroke-width="2" marker-end="url(#hK)"></line>
+
+    <!-- Init box -->
+    <rect x="92" y="68" width="196" height="36" rx="8" style="fill:var(--mint);stroke:var(--r)" stroke-width="1.8"></rect>
+    <text x="190" y="91" text-anchor="middle" class="code-t" style="font:600 12.5px var(--mono);fill:var(--ink)">total=0, count=0, i=1</text>
+    <line x1="190" y1="104" x2="190" y2="128" style="stroke:var(--muted)" stroke-width="2" marker-end="url(#hK)"></line>
+
+    <!-- Loop condition diamond: i <= 8? -->
+    <polygon points="190,130 258,158 190,186 122,158" style="fill:var(--butter);stroke:var(--ink)" stroke-width="1.8"></polygon>
+    <text x="190" y="163" text-anchor="middle" class="code-t" style="font:700 13px var(--mono);fill:var(--ink)">i &lt;= 8?</text>
+
+    <!-- No branch to Print and End -->
+    <line x1="258" y1="158" x2="298" y2="158" style="stroke:var(--b)" stroke-width="2" marker-end="url(#hB)"></line>
+    <text x="276" y="150" text-anchor="middle" style="font:700 12px var(--body);fill:var(--b)">না</text>
+    <polygon points="308,131 414,131 402,185 296,185" style="fill:var(--rose);stroke:var(--b)" stroke-width="1.8"></polygon>
+    <text x="355" y="152" text-anchor="middle" style="font:600 12px var(--body);fill:var(--ink)">প্রিন্ট করো</text>
+    <text x="355" y="175" text-anchor="middle" class="code-t" style="font:600 11.5px var(--mono);fill:var(--ink)">count, total</text>
+    <line x1="355" y1="185" x2="355" y2="216" style="stroke:var(--muted)" stroke-width="2" marker-end="url(#hK)"></line>
+    <rect x="312" y="218" width="88" height="34" rx="17" style="fill:var(--sky);stroke:var(--a)" stroke-width="1.8"></rect>
+    <text x="356" y="240" text-anchor="middle" style="font:700 14px var(--body);fill:var(--ink)">শেষ</text>
+
+    <!-- Yes branch down to even check -->
+    <line x1="190" y1="186" x2="190" y2="210" style="stroke:var(--r)" stroke-width="2" marker-end="url(#hR)"></line>
+    <text x="206" y="202" style="font:700 12px var(--body);fill:var(--r)">হ্যাঁ</text>
+
+    <!-- Even condition diamond: i % 2 == 0? -->
+    <polygon points="190,212 268,242 190,272 112,242" style="fill:var(--butter);stroke:var(--ink)" stroke-width="1.8"></polygon>
+    <text x="190" y="247" text-anchor="middle" class="code-t" style="font:700 12.5px var(--mono);fill:var(--ink)">i % 2 == 0?</text>
+
+    <!-- Yes branch down to accumulate -->
+    <line x1="190" y1="272" x2="190" y2="298" style="stroke:var(--r)" stroke-width="2" marker-end="url(#hR)"></line>
+    <text x="206" y="289" style="font:700 12px var(--body);fill:var(--r)">হ্যাঁ</text>
+    <rect x="104" y="300" width="172" height="44" rx="8" style="fill:var(--mint);stroke:var(--r)" stroke-width="1.8"></rect>
+    <text x="190" y="318" text-anchor="middle" class="code-t" style="font:600 12px var(--mono);fill:var(--ink)">total = total + i</text>
+    <text x="190" y="335" text-anchor="middle" class="code-t" style="font:600 12px var(--mono);fill:var(--ink)">count = count + 1</text>
+    <line x1="190" y1="344" x2="190" y2="374" style="stroke:var(--muted)" stroke-width="2" marker-end="url(#hK)"></line>
+
+    <!-- No branch from even check around right to i = i + 1 -->
+    <polyline points="268,242 294,242 294,360 194,360" fill="none" style="stroke:var(--b)" stroke-width="2"></polyline>
+    <text x="281" y="234" text-anchor="middle" style="font:700 12px var(--body);fill:var(--b)">না</text>
+
+    <!-- Increment i = i + 1 -->
+    <rect x="132" y="376" width="116" height="34" rx="8" style="fill:var(--sheet);stroke:var(--a)" stroke-width="1.8"></rect>
+    <text x="190" y="398" text-anchor="middle" class="code-t" style="font:600 13px var(--mono);fill:var(--ink)">i = i + 1</text>
+
+    <!-- Loop back rail on left -->
+    <polyline points="132,393 42,393 42,116 186,116" fill="none" style="stroke:var(--a)" stroke-width="2.2" marker-end="url(#hA)"></polyline>
+    <text x="52" y="256" style="font:600 11.5px var(--body);fill:var(--a)">পরের ধাপ</text>
+  </svg>
+</div>
+
+<h3>৩) পাইথন কোড (Python 3)</h3>
+<pre class="code">total = 0
+count = 0
+for i in range(1, 9):
+    if i % 2 == 0:
+        total += i
+        count += 1
+print(&quot;জোড় সংখ্যা:&quot;, count, &quot;টি, যোগফল:&quot;, total)</pre>
+
+<h3>৪) ট্রেস টেবিল (Trace Table)</h3>
+<div class="tw"><table class="t c mono-t">
+<tr><th>ধাপ</th><th>i</th><th>i % 2 == 0?</th><th>total (আগে)</th><th>total (পরে)</th><th>count (পরে)</th></tr>
+<tr><td>1</td><td>1</td><td>False</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>2</td><td>2</td><td>True</td><td>0</td><td>2</td><td>1</td></tr>
+<tr><td>3</td><td>3</td><td>False</td><td>2</td><td>2</td><td>1</td></tr>
+<tr><td>4</td><td>4</td><td>True</td><td>2</td><td>6</td><td>2</td></tr>
+<tr><td>5</td><td>5</td><td>False</td><td>6</td><td>6</td><td>2</td></tr>
+<tr><td>6</td><td>6</td><td>True</td><td>6</td><td>12</td><td>3</td></tr>
+<tr><td>7</td><td>7</td><td>False</td><td>12</td><td>12</td><td>3</td></tr>
+<tr><td>8</td><td>8</td><td>True</td><td>12</td><td>20</td><td>4</td></tr>
+</table></div>
+<p>চূড়ান্ত আউটপুট: <span class="mono">জোড় সংখ্যা: 4 টি, যোগফল: 20</span>।</p>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৬:</b> পাইথন লুপ দিয়ে (ক) \(1 + 2 + 3 + \dots + 15\) এবং (খ) \(1 + 3 + 5 + \dots + 19\) ধারার যোগফল নির্ণয় করো এবং সূত্র দিয়ে উত্তর যাচাই করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>(ক) প্রথম ১৫টি স্বাভাবিক সংখ্যা; (খ) ১৯ পর্যন্ত বিজোড় সংখ্যা (মোট ১০টি পদ)।</div></div>
+<div class="row fm"><b>সূত্র</b><div>স্বাভাবিক সংখ্যার সমষ্টি \(S = \frac{n(n+1)}{2}\), প্রথম \(k\)টি বিজোড় সংখ্যার সমষ্টি \(S = k^2\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>(ক) কোড: <span class="mono">s = 0</span> এবং <span class="mono">for i in range(1, 16): s += i</span> → লুপ শেষে \(s = 120\)। সূত্র যাচাই: \(\frac{15 \times 16}{2} = 120\)।</li>
+  <li>(খ) কোড: <span class="mono">s = 0</span> এবং <span class="mono">for i in range(1, 20, 2): s += i</span> → পদগুলো <span class="mono">1, 3, 5, 7, 9, 11, 13, 15, 17, 19</span> (মোট \(k = 10\)টি), যোগফল \(s = 100\)। সূত্র যাচাই: \(10^2 = 100\)।</li>
+</ol></div>
+<span class="ans">(ক) 120 এবং (খ) 100</span></div></details>
+</section>
+
+<!-- Section 5.6 -->
+<section class="chap" id="classic-problems" data-title="ফ্যাক্টোরিয়াল, গ.সা.গু. ও মৌলিক সংখ্যা" data-n="৫.৬">
+<div class="sec-head"><span class="num">৫.৬</span><h2>লুপ দিয়ে ধ্রুপদি সমস্যা: ফ্যাক্টোরিয়াল, গ.সা.গু. ও মৌলিক সংখ্যা<span class="en">Factorial, GCD and prime number check</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বোর্ড পরীক্ষা এবং প্রোগ্রামিং অনুশীলনে তিনটি গাণিতিক সমস্যা বারবার আসে—ফ্যাক্টোরিয়াল, গ.সা.গু. (GCD) এবং মৌলিক সংখ্যা যাচাই। প্রতিটির পেছনেই লুপের সুন্দর যুক্তি ও গুরুত্বপূর্ণ প্রান্তিক ক্ষেত্র লুকিয়ে আছে।</p>
+
+<h3>১) ফ্যাক্টোরিয়াল (\(n!\)) ও \(0! = 1\)</h3>
+<p>যেকোনো অঋণাত্মক পূর্ণসংখ্যা \(n\)-এর ফ্যাক্টোরিয়াল হলো \(n! = 1 \times 2 \times 3 \times \dots \times n\)। যোগের শুরুতে আমরা <span class="mono">total = 0</span> ধরতাম, কিন্তু গুণের নিরপেক্ষ সংখ্যা (multiplicative identity) হলো <b>1</b>—তাই এখানে অবশ্যই <b><span class="mono">fact = 1</span></b> ধরতে হবে (<span class="mono">0</span> ধরলে সব গুণফল 0 হয়ে যেত!)। আর \(n = 0\) হলে <span class="mono">range(1, 1)</span> খালি হওয়ায় লুপ ০ বার চলে এবং <span class="mono">fact</span> থাকে <b>1</b>—অর্থাৎ <b>\(0! = 1\)</b> আপনাআপনিই সঠিক আসে!</p>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৭:</b> <span class="mono">for</span> লুপ ব্যবহার করে \(5!\) এবং \(0!\) নির্ণয়ের পাইথন কোড ও ধাপ দেখাও।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(n = 5\) এবং \(n = 0\)।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(n! = 1 \times 2 \times \dots \times n\), এবং \(0! = 1\)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>কোড:<pre class="code">n = 5
+fact = 1
+for i in range(1, n + 1):
+    fact *= i
+print(fact)</pre></li>
+  <li>\(n = 5\)-এর জন্য: <span class="mono">1 → 1×1=1 → 1×2=2 → 2×3=6 → 6×4=24 → 24×5=120</span>।</li>
+  <li>\(n = 0\)-এর জন্য: <span class="mono">range(1, 1)</span> খালি, তাই লুপ একবারও চলে না এবং <span class="mono">fact = 1</span> প্রিন্ট হয়।</li>
+</ol></div>
+<span class="ans">5! = 120 এবং 0! = 1</span></div></details>
+
+<h3>২) ইউক্লিডের পদ্ধতিতে গ.সা.গু. (GCD)</h3>
+<p>দুটি সংখ্যার গ.সা.গু. (Greatest Common Divisor) বের করতে <b>ইউক্লিডের ভাগশেষ পদ্ধতি</b> দারুণ কার্যকর: যতক্ষণ দ্বিতীয় সংখ্যা <span class="mono">b != 0</span> থাকে, ততক্ষণ <span class="mono">(a, b)</span>-কে বদলে <span class="mono">(b, a % b)</span> করি। শেষে <span class="mono">b == 0</span> হলে <span class="mono">a</span>-ই হলো গ.সা.গু.। এখানে ঠিক কত ধাপ লাগবে তা আগে থেকে জানা নেই, তাই <span class="mono">while</span> লুপ ব্যবহার করা সবচেয়ে সহজ।</p>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৮:</b> <span class="mono">while</span> লুপে ইউক্লিডের পদ্ধতি ব্যবহার করে 48 ও 18-এর গ.সা.গু. নির্ণয় করো এবং ট্রেস টেবিল দেখাও।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">a = 48</span>, <span class="mono">b = 18</span>।</div></div>
+<div class="row idea"><b>ধারণা</b><div><span class="mono">gcd(a, b) = gcd(b, a % b)</span>; <span class="mono">b == 0</span> হলে উত্তর <span class="mono">a</span>।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>পাইথন কোড:<pre class="code">a, b = 48, 18
+while b != 0:
+    a, b = b, a % b
+print(&quot;গ.সা.গু.:&quot;, a)</pre></li>
+  <li>ট্রেস: ধাপ ১: <span class="mono">48 % 18 = 12</span> → <span class="mono">a=18, b=12</span>; ধাপ ২: <span class="mono">18 % 12 = 6</span> → <span class="mono">a=12, b=6</span>; ধাপ ৩: <span class="mono">12 % 6 = 0</span> → <span class="mono">a=6, b=0</span>।</li>
+  <li>এখন <span class="mono">b != 0</span> মিথ্যা, তাই লুপ থামে এবং <span class="mono">6</span> প্রিন্ট হয়।</li>
+</ol></div>
+<span class="ans">গ.সা.গু.: 6</span></div></details>
+
+<h3>৩) মৌলিক সংখ্যা যাচাই (Prime Number Check)</h3>
+<p><b>1-এর চেয়ে বড়</b> যে পূর্ণসংখ্যার কেবল দুটি ধনাত্মক উৎপাদক আছে—1 এবং সংখ্যাটি নিজে—তাকে <b>মৌলিক সংখ্যা (prime number)</b> বলে। মনে রেখো:</p>
+<ul>
+  <li><b>1 মৌলিক সংখ্যা নয়!</b> কারণ 1-এর মাত্র একটি উৎপাদক আছে (1 নিজে), দুটি নয়।</li>
+  <li><b>2</b> হলো সবচেয়ে ছোট এবং একমাত্র জোড় মৌলিক সংখ্যা।</li>
+  <li>কোনো সংখ্যা \(n \ge 2\)-এর কোনো উৎপাদক থাকলে অন্তত একটি উৎপাদক \(\sqrt{n}\)-এর সমান বা ছোট হবে। তাই 2 থেকে \(\lfloor\sqrt{n}\rfloor\) পর্যন্ত ভাগ করে দেখাই যথেষ্ট (যদি কোনোটি দিয়ে ভাগশেষ 0 হয়, তবেই <span class="mono">is_prime = False</span> করে <span class="mono">break</span> দিই)।</li>
+</ul>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৯:</b> একটি সংখ্যা মৌলিক কি না তা যাচাই করার পাইথন প্রোগ্রাম লেখো এবং <span class="mono">n = 29</span>, <span class="mono">n = 27</span> ও <span class="mono">n = 1</span>-এর ফলাফল দেখাও।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>যাচাইয়ের মান: <span class="mono">29</span>, <span class="mono">27</span> এবং <span class="mono">1</span>।</div></div>
+<div class="row idea"><b>ধারণা</b><div>শুরুতে <span class="mono">n &lt;= 1</span> বাদ দিতে হবে। এরপর <span class="mono">2</span> থেকে \(\lfloor\sqrt{n}\rfloor\) পর্যন্ত ভাগশেষ 0 পেলেই <span class="mono">break</span>।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>পাইথন কোড:<pre class="code">n = int(input(&quot;সংখ্যা দাও: &quot;))
+if n &lt;= 1:
+    is_prime = False
+else:
+    is_prime = True
+    d = 2
+    while d * d &lt;= n:
+        if n % d == 0:
+            is_prime = False
+            break
+        d += 1
+print(&quot;মৌলিক&quot; if is_prime else &quot;মৌলিক নয়&quot;)</pre></li>
+  <li><span class="mono">n = 29</span>: <span class="mono">d = 2, 3, 4, 5</span> (যেহেতু \(5^2 = 25 \le 29 &lt; 36\))—কোনোটিতেই ভাগশেষ 0 নয় → <b>মৌলিক</b>।</li>
+  <li><span class="mono">n = 27</span>: <span class="mono">d = 2</span>-এ ভাগশেষ 1, <span class="mono">d = 3</span>-এ <span class="mono">27 % 3 == 0</span> → <span class="mono">is_prime = False</span> ও <span class="mono">break</span> → <b>মৌলিক নয়</b>।</li>
+  <li><span class="mono">n = 1</span>: প্রথম <span class="mono">if n &lt;= 1:</span> সত্য → <b>মৌলিক নয়</b>।</li>
+</ol></div>
+<span class="ans">29 → মৌলিক, 27 → মৌলিক নয়, 1 → মৌলিক নয়</span></div></details>
+</section>
+
+<!-- Section 5.7 -->
+<section class="chap" id="nested-loops" data-title="নেস্টেড লুপ, নামতা ও তারার প্যাটার্ন" data-n="৫.৭">
+<div class="sec-head"><span class="num">৫.৭</span><h2>নেস্টেড লুপ, গুণের নামতা ও তারার প্যাটার্ন<span class="en">Nested loops, multiplication tables and star patterns</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি লুপের ভেতরে আরেকটি লুপ থাকলে তাকে বলে <b>নেস্টেড লুপ (nested loop)</b>। বাইরের লুপটিকে বলে <b>আউটার লুপ (outer loop)</b> আর ভেতরের লুপটিকে বলে <b>ইনার লুপ (inner loop)</b>।</p>
+<div class="def"><b>নেস্টেড লুপের মূল নিয়ম:</b> বাইরের লুপ <b>এক ধাপ</b> এগোনোর আগে ভেতরের লুপের <b>সব ধাপ</b> শেষ হতে হয়। বই পড়ার মতো ভাবো: একটি পাতার (আউটার) সব লাইন (ইনার) পড়া শেষ হলে তবেই পরের পাতায় যাও, আর সেখানে আবার প্রথম লাইন থেকে শুরু করো।</div>
+<p>তুমি যেকোনো লুপের ভেতরে যেকোনো লুপ বসাতে পারো: <span class="mono">for</span>-এর ভেতরে <span class="mono">for</span>, <span class="mono">for</span>-এর ভেতরে <span class="mono">while</span>, <span class="mono">while</span>-এর ভেতরে <span class="mono">while</span> কিংবা <span class="mono">while</span>-এর ভেতরে <span class="mono">for</span>। আয়তাকার গ্রিডে আউটার লুপ \(R\) বার আর ইনার লুপ প্রতিবার \(C\) বার চললে ইনার ব্লক মোট \(R \times C\) বার চলে। আর সমকোণী ত্রিভুজের তারার প্যাটার্নে ইনার লুপ \(1, 2, \dots, R\) বার চলে, ফলে মোট তারা প্রিন্ট হয় \(\frac{R(R+1)}{2}\)টি।</p>
+
+<!-- Lab 5: Nested Loop Grid -->
+<div class="lab" id="nested">
+  <div class="lab-head"><b>নেস্টেড লুপ গ্রিড (তারা ও নামতা)</b><span class="tag">আউটার i আর ইনার j কীভাবে ঘর ভরে দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage-stack">
+      <div class="stage"><svg id="nsSvg" viewBox="0 0 420 278" role="img" aria-label="নেস্টেড লুপে সারি i এবং কলাম j অনুযায়ী তারা ও গুণের নামতার গ্রিড"></svg></div>
+      <div class="code-lines" id="nsCode" aria-label="নেস্টেড লুপের পাইথন কোড"></div>
+    </div>
+    <div class="controls">
+      <div class="ctl-row">
+        <span class="lbl-s">আকৃতি বা ছক বেছে নাও:</span>
+        <div class="btns" id="nsKind">
+          <button class="b on" type="button" data-k="tri">সমকোণী ত্রিভুজ *</button>
+          <button class="b" type="button" data-k="rect">আয়তক্ষেত্র *</button>
+          <button class="b" type="button" data-k="inv_tri">উল্টো ত্রিভুজ *</button>
+          <button class="b" type="button" data-k="times">গুণের নামতা</button>
+        </div>
+      </div>
+      <div class="ctl"><label for="nsRows">সারি সংখ্যা (rows: 1 থেকে 6) <output id="nsRowso"></output></label><input type="range" id="nsRows" min="1" max="6" step="1" value="4"></div>
+      <div class="ctl" id="nsColsRow"><label for="nsCols">কলাম সংখ্যা (cols: 1 থেকে 6) <output id="nsColso"></output></label><input type="range" id="nsCols" min="1" max="6" step="1" value="5"></div>
+      <div class="btns">
+        <button class="b" type="button" id="nsPrev">◀ আগের</button>
+        <button class="b on" type="button" id="nsNext">পরের ঘর ▶</button>
+        <button class="b" type="button" id="nsPlay">▶ চালাও</button>
+        <button class="b" type="button" id="nsAll">পুরোটা দেখাও</button>
+        <button class="b" type="button" id="nsReset">↺ শুরু</button>
+      </div>
+      <dl class="readout" id="nsOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>বর্তমান সারি ও কলামের কাজ</h6>
+    <ol id="nsWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১০:</b> <span class="mono">n = 4</span> সারির সমকোণী ত্রিভুজ ও উল্টো ত্রিভুজ তারার প্যাটার্ন প্রিন্ট করার পাইথন কোড লেখো এবং প্রতিটিতে মোট কয়টি তারা (<span class="mono">*</span>) প্রিন্ট হবে তা বের করো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>সারি সংখ্যা \(n = 4\)।</div></div>
+<div class="row idea"><b>ধারণা</b><div>আউটার লুপ সারি নিয়ন্ত্রণ করে, ইনার লুপ ওই সারিতে কয়টি <span class="mono">*</span> বসবে তা ঠিক করে, আর প্রতিটি সারি শেষে ফাঁকা <span class="mono">print()</span> নতুন লাইনে নামায়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>সমকোণী ত্রিভুজ (<span class="mono">1, 2, 3, 4</span>টি তারা):<pre class="code">for i in range(1, 5):
+    for j in range(1, i + 1):
+        print(&quot;*&quot;, end=&quot; &quot;)
+    print()</pre></li>
+  <li>উল্টো ত্রিভুজ (<span class="mono">4, 3, 2, 1</span>টি তারা):<pre class="code">for i in range(4, 0, -1):
+    for j in range(1, i + 1):
+        print(&quot;*&quot;, end=&quot; &quot;)
+    print()</pre></li>
+  <li>মোট তারা সংখ্যা (উভয় ক্ষেত্রেই): \(1 + 2 + 3 + 4 = \frac{4 \times 5}{2} = 10\)টি।</li>
+</ol></div>
+<span class="ans">প্রতিটি প্যাটার্নে মোট 10টি তারা (সমকোণীতে 1→4, উল্টোটিতে 4→1)</span></div></details>
+</section>
+
+<!-- Section 5.8 -->
+<section class="chap" id="common-errors" data-title="সাধারণ ভুল ও যাচাই খেলা" data-n="৫.৮">
+<div class="sec-head"><span class="num">৫.৮</span><h2>সাধারণ ভুল, প্রান্তিক ক্ষেত্র ও বাছাই খেলা<span class="en">Common pitfalls, edge cases and quick check</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>পরীক্ষার খাতায় এবং কোড লেখার সময় শিক্ষার্থীরা নিচের ভুলগুলো সবচেয়ে বেশি করে। এক নজরে মনে গেঁথে রাখো:</p>
+<div class="tw"><table class="t">
+<tr><th>সাধারণ ভুল</th><th>কী ঘটে</th><th>সঠিক সমাধান</th></tr>
+<tr><td>কোলনের পরের লাইনে ইন্ডেন্টেশন না দেওয়া</td><td><span class="mono">IndentationError</span> দেখায়</td><td>ব্লকের সব লাইনে সমান ৪ স্পেস দাও</td></tr>
+<tr><td>তুলনায় <span class="mono">=</span> লেখা (<span class="mono">if x = 5:</span>)</td><td><span class="mono">SyntaxError</span> দেখায়</td><td>তুলনা করতে সর্বদা <span class="mono">==</span> লেখো</td></tr>
+<tr><td><span class="mono">range(1, 5)</span>-এ 5 আশা করা</td><td>শুধু 1, 2, 3, 4 আসে</td><td>5 নিতে হলে <span class="mono">range(1, 6)</span> লেখো</td></tr>
+<tr><td><span class="mono">range(1, 10, 0)</span> লেখা</td><td><span class="mono">ValueError</span> দেখায়</td><td><span class="mono">step</span> কখনো 0 হতে পারবে না</td></tr>
+<tr><td><span class="mono">while</span>-এ চলক আপডেট না করা</td><td>অসীম লুপ (থামবেই না)</td><td>লুপের ভেতরে চলক বাড়াও বা কমাও</td></tr>
+<tr><td>সব ঋণাত্মক সংখ্যায় <span class="mono">max_val = 0</span></td><td>ভুল উত্তর 0 আসে</td><td>প্রথম সংখ্যা <span class="mono">nums[0]</span> দিয়ে শুরু করো</td></tr>
+<tr><td>1-কে মৌলিক ধরা</td><td>গাণিতিকভাবে ভুল</td><td>আগেই <span class="mono">if n &lt;= 1:</span> মিথ্যা ঘোষণা করো</td></tr>
+</table></div>
+
+<h3>দ্রুত বাছাই খেলা: কোন কাঠামো বা ফলাফল হবে?</h3>
+<p>প্রতিটি পরিস্থিতির জন্য সবচেয়ে সঠিক বিভাগটিতে চাপ দাও:</p>
+<div class="sort" id="loopSort"></div>
+<p class="small" id="loopSortScore" style="font-weight:600"></p>
+</section>
+
+<!-- Formula & Syntax Reference Sheet (#formulas) -->
+<section class="chap" id="formulas" data-title="নিয়ম ও সূত্রাবলি" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় নিয়ম ও সূত্রাবলি<span class="en">Syntax and formula sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="নিয়ম বা সূত্র খুঁজো (যেমন range, break, prime, ফ্যাক্টোরিয়াল)">
+<div class="flist" id="flist">
+  <div class="fitem"><div class="fn">ইন্ডেন্টেশন ও ব্লক</div><div class="eq">if শর্ত: → পরের লাইনে ৪ স্পেস</div><div class="fw">স্পেস অমিল হলে IndentationError, কোলন বাদ পড়লে SyntaxError।</div></div>
+  <div class="fitem"><div class="fn">if / elif / else সিঁড়ি</div><div class="eq">if A: ... elif B: ... else: ...</div><div class="fw">ওপর থেকে প্রথম True শর্তটিই চলে; বড় সীমা আগে লিখতে হয়।</div></div>
+  <div class="fitem"><div class="fn">range(stop)</div><div class="eq">0, 1, 2, ..., stop − 1</div><div class="fw">মোট stop-টি সংখ্যা তৈরি হয় (stop &gt; 0 হলে); stop অন্তর্ভুক্ত নয়।</div></div>
+  <div class="fitem"><div class="fn">range(start, stop)</div><div class="eq">start, start + 1, ..., stop − 1</div><div class="fw">start অন্তর্ভুক্ত, কিন্তু stop কখনোই অন্তর্ভুক্ত নয়।</div></div>
+  <div class="fitem"><div class="fn">range(start, stop, step)</div><div class="eq">step &gt; 0: সামনে · step &lt; 0: উল্টো</div><div class="fw">step = 0 দিলে ValueError; শর্ত শুরুতেই মিথ্যা হলে খালি range (০ বার)।</div></div>
+  <div class="fitem"><div class="fn">while লুপ</div><div class="eq">while শর্ত: কাজ + চলক আপডেট</div><div class="fw">শর্ত True থাকা পর্যন্ত চলে; আপডেট ভুল হলে অসীম লুপ হয়।</div></div>
+  <div class="fitem"><div class="fn">break স্টেটমেন্ট</div><div class="eq">if শর্ত: break</div><div class="fw">তাৎক্ষণিকভাবে পুরো লুপ বন্ধ করে লুপের বাইরে চলে আসে।</div></div>
+  <div class="fitem"><div class="fn">continue স্টেটমেন্ট</div><div class="eq">if শর্ত: continue</div><div class="fw">শুধু বর্তমান ধাপের বাকি অংশ বাদ দিয়ে পরের ধাপে যায়।</div></div>
+  <div class="fitem"><div class="fn">পাইথনে যা নেই</div><div class="eq">do-while নেই · goto নেই</div><div class="fw">পাইথনে শুধু for ও while লুপ আছে।</div></div>
+  <div class="fitem"><div class="fn">গণনা ও সমষ্টি প্যাটার্ন</div><div class="eq">count = 0 (count += 1) · total = 0 (total += x)</div><div class="fw">যোগের নিরপেক্ষ সংখ্যা 0, তাই শুরুতে 0 ধরতে হয়।</div></div>
+  <div class="fitem"><div class="fn">সর্বোচ্চ ও সর্বনিম্ন প্যাটার্ন</div><div class="eq">max_val = nums[0] · min_val = nums[0]</div><div class="fw">সব সংখ্যা ঋণাত্মক হতে পারে, তাই 0 না ধরে প্রথম মান দিয়ে শুরু করো।</div></div>
+  <div class="fitem"><div class="fn">অনুসন্ধান প্যাটার্ন</div><div class="eq">found = False → মিললে found = True; break</div><div class="fw">ফ্ল্যাগ চলক ব্যবহার করে পেলেই লুপ থামালে সময় বাঁচে।</div></div>
+  <div class="fitem"><div class="fn">স্বাভাবিক ও বিজোড় ধারার সমষ্টি</div><div class="eq">\(1+2+\dots+n = \frac{n(n+1)}{2}\), প্রথম \(k\) বিজোড় = \(k^2\)</div><div class="fw">\(n = 0\) হলে লুপ ০ বার চলে এবং সমষ্টি 0 হয়।</div></div>
+  <div class="fitem"><div class="fn">ফ্যাক্টোরিয়াল (n!)</div><div class="eq">\(n! = 1 \times 2 \times \dots \times n\), \(0! = 1\)</div><div class="fw">গুণের নিরপেক্ষ সংখ্যা 1, তাই fact = 1 দিয়ে শুরু।</div></div>
+  <div class="fitem"><div class="fn">ইউক্লিডের গ.সা.গু. (GCD)</div><div class="eq">while b != 0: a, b = b, a % b</div><div class="fw">b শূন্য হলে a-ই গ.সা.গু.।</div></div>
+  <div class="fitem"><div class="fn">মৌলিক সংখ্যা ও নেস্টেড ধাপ</div><div class="eq">1 মৌলিক নয় · আয়ত = R×C · ত্রিভুজ = R(R+1)/2</div><div class="fw">মৌলিক যাচাইয়ে 2 থেকে \(\lfloor\sqrt{n}\rfloor\) পর্যন্ত পরীক্ষা যথেষ্ট।</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো নিয়ম বা সূত্র মেলেনি।</p>
+</section>
+
+<!-- Creative Questions (#cq) -->
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্নের সমাধান<span class="en">Creative questions (board-style)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>চারটি সৃজনশীল প্রশ্নই এই অধ্যায়ের নতুন পাঠ্যবই অনুযায়ী মৌলিকভাবে তৈরি। আগে খাতায় নিজে সমাধান করো, তারপর উত্তর খুলে মিলিয়ে নাও।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> রাফি তার কলেজের শিক্ষার্থীদের নম্বর (<span class="mono">0</span> থেকে <span class="mono">100</span>) অনুযায়ী গ্রেড বের করার একটি পাইথন প্রোগ্রাম লিখল। কিন্তু তাড়াহুড়োয় সে <span class="mono">if marks &gt;= 33:</span> সবার ওপরে রেখে নিচে <span class="mono">elif marks &gt;= 40:</span> থেকে <span class="mono">elif marks &gt;= 80:</span> পর্যন্ত সাজিয়েছে। পরীক্ষায় ৮৪ নম্বর পাওয়া নাবিলাকে প্রোগ্রামটি ভুল গ্রেড দেখাল।<br>(ক) পাইথনে ইন্ডেন্টেশন (Indentation) কী? (খ) কোনো শর্তের ভেতর কোলনের পরের লাইনে স্পেস না দিলে কী ত্রুটি হয় এবং <span class="mono">if-elif-else</span> সিঁড়িতে প্রথম শর্ত সত্য হলে পরেরগুলোর কী হয়—ব্যাখ্যা করো। (গ) ৮০ থেকে ৩৩ পর্যন্ত সঠিক গ্রেড (<span class="mono">A+, A, A-, B, C, D, F</span>) নির্ণয়ের সম্পূর্ণ পাইথন কোড লেখো। (ঘ) নাবিলার ৮৪ নম্বরে রাফির প্রোগ্রামটি কী ভুল আউটপুট দেখাল এবং শর্তের ক্রম কেন এখানে নির্ধারক ভূমিকা রাখে—যুক্তিসহ বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>পাইথনে কোনো শর্ত বা লুপের অধীনে কোন লাইনগুলো একটি কোড ব্লকের অংশ তা বোঝাতে লাইনের শুরুতে সমান পরিমাণ ফাঁকা জায়গা (সাধারণত ৪ স্পেস বা ১ ট্যাব) রাখাকে ইন্ডেন্টেশন বলে।</div></div>
+<div class="row"><b>(খ)</b><div>কোলন (<span class="mono">:</span>)-এর পরের লাইনে ইন্ডেন্টেশন না দিলে পাইথন কোডটি না চালিয়েই <b><span class="mono">IndentationError</span></b> দেখায়। আর <span class="mono">if-elif-else</span> সিঁড়িতে পাইথন ওপর থেকে নিচে শর্ত পরীক্ষা করে—যে শর্তটি প্রথম <span class="mono">True</span> হয় শুধু সেই ব্লকটিই চলে এবং নিচের সব <span class="mono">elif</span> ও <span class="mono">else</span> সম্পূর্ণ বাদ পড়ে যায়।</div></div>
+<div class="row"><b>(গ)</b><div><pre class="code">marks = int(input(&quot;নম্বর লিখো (0-100): &quot;))
+if marks &lt; 0 or marks &gt; 100:
+    print(&quot;অবৈধ নম্বর&quot;)
+elif marks &gt;= 80:
+    print(&quot;A+&quot;)
+elif marks &gt;= 70:
+    print(&quot;A&quot;)
+elif marks &gt;= 60:
+    print(&quot;A-&quot;)
+elif marks &gt;= 50:
+    print(&quot;B&quot;)
+elif marks &gt;= 40:
+    print(&quot;C&quot;)
+elif marks &gt;= 33:
+    print(&quot;D&quot;)
+else:
+    print(&quot;F&quot;)</pre></div></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>রাফির প্রোগ্রামে সবার ওপরে ছিল <span class="mono">if marks &gt;= 33: print("D")</span>।</li>
+  <li>নাবিলার নম্বর <span class="mono">84</span> বসানো মাত্রই প্রথম শর্ত <span class="mono">84 &gt;= 33</span> হয়ে যায় <span class="mono">True</span>!</li>
+  <li>ফলে প্রোগ্রামটি সাথে সাথে <b><span class="mono">D</span></b> প্রিন্ট করে বেরিয়ে আসে এবং নিচের <span class="mono">marks &gt;= 80</span> শর্তটি আর যাচাইই করে না।</li>
+  <li>সিদ্ধান্ত: <span class="mono">&gt;=</span> শর্তের সিঁড়িতে বড় সীমা (<span class="mono">80</span>) থেকে ছোট সীমার (<span class="mono">33</span>) দিকে ক্রমানুসারে না সাজালে ৩৩ থেকে ১০০ পর্যন্ত সব নম্বরই ভুলবশত প্রথম শাখায় আটকে গিয়ে <span class="mono">D</span> দেখাবে।</li>
+</ol></div>
+<span class="ans">(গ) 80→70→60→50→40→33 ক্রমে বৈধ পাইথন কোড (ঘ) রাফির প্রোগ্রামে 84-এর আউটপুট ভুলবশত D (সঠিক A+)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> শিক্ষক ক্লাসে একটি ধারা লিখলেন: \(1 + 3 + 5 + \dots + n\)। তিনি বললেন, <span class="mono">n = 15</span> ধরে ধারাটির যোগফল বের করতে হবে—প্রথমে <span class="mono">for</span> লুপ ও <span class="mono">range()</span> দিয়ে, আর পরে <span class="mono">while</span> লুপে রূপান্তর করে।<br>(ক) <span class="mono">range(start, stop, step)</span>-এ <span class="mono">stop</span> মানটি কি ফলাফলে অন্তর্ভুক্ত হয়? (খ) <span class="mono">range(10, 2, 1)</span> এবং <span class="mono">range(1, 10, 0)</span>-এর মধ্যে পাইথনের আচরণের পার্থক্য ব্যাখ্যা করো। (গ) <span class="mono">n = 15</span>-এর জন্য ধারাটির যোগফল নির্ণয়ের অ্যালগরিদম ও <span class="mono">for</span> লুপের পাইথন কোড লিখে চূড়ান্ত যোগফল বের করো। (ঘ) কোডটিকে <span class="mono">while</span> লুপে রূপান্তর করো এবং চলক আপডেট করতে ভুলে গেলে কী ঘটবে তা বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>না, <span class="mono">range(start, stop, step)</span>-এ <span class="mono">stop</span> মানটি কখনোই অন্তর্ভুক্ত হয় না (লুপটি <span class="mono">stop</span>-এর ঠিক আগ পর্যন্ত চলে)।</div></div>
+<div class="row"><b>(খ)</b><div><span class="mono">range(10, 2, 1)</span>-এ শুরু 10, কিন্তু ধনাত্মক ধাপে (<span class="mono">+1</span>) <span class="mono">10 &lt; 2</span> শুরুতেই মিথ্যা—তাই এটি কোনো ত্রুটি না দিয়ে একটি <b>খালি ক্রম</b> তৈরি করে এবং লুপ ০ বার চলে। অন্যদিকে <span class="mono">range(1, 10, 0)</span>-এ <span class="mono">step = 0</span> অবৈধ হওয়ায় পাইথন সরাসরি <b><span class="mono">ValueError: range() arg 3 must not be zero</span></b> ত্রুটি দেখায়।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li><b>অ্যালগরিদম:</b> (১) শুরু। (২) <span class="mono">n = 15</span> ও <span class="mono">total = 0</span> ধরি। (৩) <span class="mono">i</span>-এর মান 1 থেকে শুরু করে 2 করে বাড়িয়ে 15 পর্যন্ত (<span class="mono">range(1, n + 1, 2)</span>) প্রতিটি ধাপে <span class="mono">total = total + i</span> করি। (৪) <span class="mono">total</span> প্রিন্ট করি। (৫) শেষ।</li>
+  <li><b>পাইথন কোড:</b><pre class="code">n = 15
+total = 0
+for i in range(1, n + 1, 2):
+    total += i
+print(&quot;যোগফল:&quot;, total)</pre></li>
+  <li>পদগুলো: <span class="mono">1, 3, 5, 7, 9, 11, 13, 15</span> (মোট ৮টি বিজোড় সংখ্যা)। যোগফল: \(1+3+5+\dots+15\) \(= 8^2 = 64\)।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li><b><span class="mono">while</span> লুপে রূপান্তর:</b><pre class="code">n = 15
+total = 0
+i = 1
+while i &lt;= n:
+    total += i
+    i += 2
+print(&quot;যোগফল:&quot;, total)</pre></li>
+  <li>যদি <span class="mono">i += 2</span> লাইনটি ভুলে বাদ পড়ে, তবে <span class="mono">i</span>-এর মান চিরকাল <span class="mono">1</span> থেকে যাবে এবং <span class="mono">1 &lt;= 15</span> শর্তটি কখনোই মিথ্যা হবে না। ফলে এটি একটি <b>অসীম লুপে (infinite loop)</b> পরিণত হবে এবং প্রোগ্রামটি আর থামবে না।</li>
+</ol></div>
+<span class="ans">(গ) যোগফল = 64 (ঘ) while কোড ও i += 2 বাদ পড়লে অসীম লুপের ব্যাখ্যা</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> একটি গবেষণাকেন্দ্রে শীতের ৬ রাতের সর্বনিম্ন তাপমাত্রা (°C) একটি তালিকায় রাখা হয়েছে: <span class="mono">temps = [-4, -1, -7, -2, -9, -3]</span>। তাসনিম তালিকার সবচেয়ে বেশি তাপমাত্রা (সর্বোচ্চ মান) এবং <span class="mono">-5</span> বা তার কম তাপমাত্রা কয় রাত ছিল তা বের করতে চায়। পরে সে তালিকাটিতে <span class="mono">-2</span> আছে কি না তাও খুঁজবে।<br>(ক) লুপে ফ্ল্যাগ চলক (flag variable) কী? (খ) তাসনিম যদি সর্বোচ্চ মান বের করতে <span class="mono">max_val = 0</span> দিয়ে শুরু করে, তবে উত্তর ভুল আসবে কেন? (গ) তালিকাটির সর্বোচ্চ মান এবং <span class="mono">-5</span> বা তার কম তাপমাত্রার রাতের সংখ্যা বের করার পাইথন কোড লিখে ট্রেস টেবিলসহ ফলাফল দেখাও। (ঘ) তালিকাটিতে <span class="mono">-2</span> খোঁজার জন্য অনুসন্ধান প্যাটার্নের কোড লেখো এবং এখানে <span class="mono">break</span> ব্যবহার করলে ও না করলে কাজের পার্থক্য বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>কোনো ঘটনা ঘটেছে কি না (যেমন কাঙ্ক্ষিত মানটি পাওয়া গেছে কি না) তা মনে রাখতে ব্যবহৃত বুলিয়ান (<span class="mono">True</span> বা <span class="mono">False</span>) চলককে ফ্ল্যাগ চলক বলে (যেমন <span class="mono">found = False</span>)।</div></div>
+<div class="row"><b>(খ)</b><div>তালিকার ছয়টি তাপমাত্রাই ঋণাত্মক (<span class="mono">0</span>-এর চেয়ে ছোট)। তাই <span class="mono">max_val = 0</span> ধরলে কোনো উপাদানের জন্যই <span class="mono">t &gt; 0</span> সত্য হবে না, ফলে লুপ শেষে ভুল উত্তর <span class="mono">0</span> দেখাবে—যদিও <span class="mono">0</span> তালিকাতেই নেই।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>পাইথন কোড:<pre class="code">temps = [-4, -1, -7, -2, -9, -3]
+max_val = temps[0]
+cold_nights = 0
+for t in temps:
+    if t &gt; max_val:
+        max_val = t
+    if t &lt;= -5:
+        cold_nights += 1
+print(&quot;সর্বোচ্চ:&quot;, max_val, &quot;কনকনে রাত:&quot;, cold_nights)</pre></li>
+  <li>ট্রেস: শুরু <span class="mono">max_val = -4, cold_nights = 0</span>।
+    <span class="mono">-4</span> → <span class="mono">max=-4, cold=0</span>;
+    <span class="mono">-1</span> → <span class="mono">max=-1, cold=0</span>;
+    <span class="mono">-7</span> → <span class="mono">max=-1, cold=1</span>;
+    <span class="mono">-2</span> → <span class="mono">max=-1, cold=1</span>;
+    <span class="mono">-9</span> → <span class="mono">max=-1, cold=2</span>;
+    <span class="mono">-3</span> → <span class="mono">max=-1, cold=2</span>।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>অনুসন্ধান কোড:<pre class="code">temps = [-4, -1, -7, -2, -9, -3]
+target = -2
+found = False
+for t in temps:
+    if t == target:
+        found = True
+        break
+print(&quot;পাওয়া গেছে&quot; if found else &quot;পাওয়া যায়নি&quot;)</pre></li>
+  <li><span class="mono">break</span> রাখায় ৪র্থ উপাদানে (<span class="mono">-2</span>) মিল পাওয়া মাত্রই লুপ থেমে যায়—শেষের দুটি উপাদান (<span class="mono">-9, -3</span>) আর অযথা পরীক্ষা করতে হয় না। <span class="mono">break</span> না থাকলে ফলাফল একই থাকত, কিন্তু বড় তালিকায় (যেমন ১০ লাখ ডেটায়) অযথা বাকি সব ঘর ঘুরে সময় নষ্ট হতো।</li>
+</ol></div>
+<span class="ans">(গ) সর্বোচ্চ: -1, কনকনে রাত: 2টি (ঘ) break-এর ফলে ৪র্থ ধাপেই লুপ থামে</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> সাকিব দুটি ছোট পাইথন প্রোগ্রাম বানাল। প্রথমটিতে সে একটি ধনাত্মক পূর্ণসংখ্যা <span class="mono">n</span> মৌলিক কি না তা পরীক্ষা করে, আর দ্বিতীয়টিতে নেস্টেড লুপ ব্যবহার করে নিচের সংখ্যা-প্যাটার্নটি প্রিন্ট করে:<br><span class="mono">1</span><br><span class="mono">1 2</span><br><span class="mono">1 2 3</span><br><span class="mono">1 2 3 4</span><br>(ক) নেস্টেড লুপ কী? (খ) <span class="mono">1</span> কেন মৌলিক সংখ্যা নয় এবং মৌলিক সংখ্যা যাচাইয়ে <span class="mono">n = 19</span>-এর জন্য কত পর্যন্ত ভাগ করে দেখাই যথেষ্ট? (গ) উদ্দীপকের সংখ্যা-প্যাটার্নটি প্রিন্ট করার পাইথন কোড লেখো এবং প্রথম ৩ সারির আউটার-ইনার ধাপের ট্রেস দেখাও। (ঘ) সাকিবের প্রথম প্রোগ্রামে <span class="mono">if n &lt;= 1:</span> শর্তটি বাদ দিলে <span class="mono">n = 1</span>-এর জন্য কী ভুল ফলাফল আসবে, তা সঠিক কোডসহ বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>একটি লুপের (আউটার লুপ) ভেতরে আরেকটি লুপ (ইনার লুপ) ব্যবহার করাকে নেস্টেড লুপ (nested loop) বলে।</div></div>
+<div class="row"><b>(খ)</b><div>মৌলিক সংখ্যার ঠিক দুটি ভিন্ন ধনাত্মক উৎপাদক (1 ও সংখ্যাটি নিজে) থাকতে হয়; কিন্তু 1-এর উৎপাদক মাত্র একটি (1 নিজে), তাই 1 মৌলিক নয়। আর <span class="mono">n = 19</span>-এর জন্য \(\lfloor\sqrt{19}\rfloor = 4\), তাই শুধু <span class="mono">2, 3, 4</span> দিয়ে ভাগ করে দেখাই যথেষ্ট (কোনোটিতেই ভাগশেষ 0 নয়, তাই 19 মৌলিক)।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>পাইথন কোড:<pre class="code">for i in range(1, 5):
+    for j in range(1, i + 1):
+        print(j, end=&quot; &quot;)
+    print()</pre></li>
+  <li>প্রথম ৩ সারির ট্রেস:
+    <span class="mono">i = 1</span> → <span class="mono">j = 1</span> (আউটপুট <span class="mono">1</span>);
+    <span class="mono">i = 2</span> → <span class="mono">j = 1, 2</span> (আউটপুট <span class="mono">1 2</span>);
+    <span class="mono">i = 3</span> → <span class="mono">j = 1, 2, 3</span> (আউটপুট <span class="mono">1 2 3</span>)। ৪ সারিতে মোট ইনার ধাপ = \(1+2+3+4 = 10\)।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>যদি <span class="mono">is_prime = True</span> ধরে সরাসরি <span class="mono">for d in range(2, n):</span> চালানো হয় এবং <span class="mono">if n &lt;= 1:</span> বাদ পড়ে, তবে <span class="mono">n = 1</span> দিলে <span class="mono">range(2, 1)</span> খালি হবে, লুপ ০ বার চলবে এবং <span class="mono">is_prime</span> আগের মতোই <span class="mono">True</span> থেকে গিয়ে <b>1-কে ভুলবশত মৌলিক</b> দেখাবে!</li>
+  <li>সঠিক কোড: শুরুতেই <span class="mono">if n &lt;= 1: is_prime = False</span> বসিয়ে দিতে হবে, তারপর <span class="mono">else</span>-এ <span class="mono">d = 2</span> থেকে \(\lfloor\sqrt{n}\rfloor\) পর্যন্ত পরীক্ষা করতে হবে।</li>
+</ol></div>
+<span class="ans">(গ) নেস্টেড for কোড, মোট ইনার ধাপ 10 (ঘ) n &lt;= 1 বাদ দিলে range(2, 1) খালি থাকায় 1 ভুলবশত মৌলিক দেখাবে</span></div></details>
+</section>
+
+<!-- MCQs (#mcq): 24 questions (6×ক, 6×খ, 6×গ, 6×ঘ) -->
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই সঠিক উত্তর, যুক্তি এবং সবচেয়ে কাছাকাছি ভুল অপশনটি কেন ভুল তা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/ict/">← সব অধ্যায়: তথ্য ও যোগাযোগ প্রযুক্তি</a> · <a href="/hsc/ict/number-systems/">সংখ্যা পদ্ধতি</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/ict-py-loops.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, el, text, readout, work, loop, sortGame } = Scholar;
+  const L = window.IctPyLoops;
+  const esc = s => L.escapeHtml(s) || '';
+  const press = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); };
+
+  function renderCodeBox(box, lines, activeIdx, isErr) {
+    box.innerHTML = lines.map((ln, idx) => {
+      const cls = 'code-ln' + (idx === activeIdx ? (isErr ? ' err' : ' active') : '');
+      return '<div class="' + cls + '"><span class="ln-no">' + (idx + 1) + '</span><span>' + esc(ln) + '</span></div>';
+    }).join('');
+  }
+
+  /* ---------- 1. Hero Hook: Circular Track Runner ---------- */
+  const rnSvg = $('#rnSvg'), rnCode = $('#rnCode'), rnLaps = $('#rnLaps'), rnLapso = $('#rnLapso');
+  const rnPreBox = $('#rnPre'), rnPlayBtn = $('#rnPlay');
+  let rnPreset = 'zero', rnProgress = 0, rnPlaying = false, rnTime = 0;
+
+  L.RUNNER_PRESETS.forEach((p, idx) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'b' + (idx === 0 ? ' on' : '');
+    b.dataset.p = p.id;
+    b.textContent = p.labelBn;
+    rnPreBox.appendChild(b);
+  });
+
+  function rnDraw() {
+    const laps = +rnLaps.value;
+    rnLapso.textContent = bn(laps) + ' পাক';
+    $$('#rnPre button').forEach(b => press(b, b.dataset.p === rnPreset));
+
+    const st = L.runnerState(rnPreset, laps, rnProgress);
+    if (!st) return;
+    const cfg = st.cfg;
+
+    rnSvg.textContent = '';
+    const cx = 210, cy = 126, rxOut = 152, ryOut = 80, rxMid = 132, ryMid = 64, rxIn = 112, ryIn = 48;
+
+    // Outer grass/track ring
+    el('ellipse', { cx, cy, rx: rxOut, ry: ryOut, style: 'fill:var(--sheet);stroke:var(--grid-strong)', 'stroke-width': 2 }, rnSvg);
+    el('ellipse', { cx, cy, rx: rxMid, ry: ryMid, fill: 'none', style: 'stroke:var(--rule)', 'stroke-width': 1.5, 'stroke-dasharray': '5 5' }, rnSvg);
+    el('ellipse', { cx, cy, rx: rxIn, ry: ryIn, style: 'fill:var(--paper);stroke:var(--grid-strong)', 'stroke-width': 2 }, rnSvg);
+
+    // Start / Finish gate at top
+    el('line', { x1: cx, y1: cy - ryOut, x2: cx, y2: cy - ryIn, style: 'stroke:var(--b)', 'stroke-width': 3.5 }, rnSvg);
+    text(rnSvg, cx, 26, 'শুরু / শেষ রেখা', '--b', { 'text-anchor': 'middle', style: 'font:700 12.5px var(--body);fill:var(--b)' });
+
+    // Active lap progress arc along mid-lane
+    const frac = st.started ? st.lapFrac : 0;
+    if (frac > 0.01) {
+      if (frac >= 0.999) {
+        el('ellipse', { cx, cy, rx: rxMid, ry: ryMid, fill: 'none', style: 'stroke:var(--a)', 'stroke-width': 5, opacity: '.55' }, rnSvg);
+      } else {
+        const segs = Math.max(8, Math.round(frac * 48));
+        let d = '';
+        for (let k = 0; k <= segs; k++) {
+          const a = -Math.PI / 2 + (frac * k / segs) * 2 * Math.PI;
+          const x = cx + rxMid * Math.cos(a), y = cy + ryMid * Math.sin(a);
+          d += (k === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1);
+        }
+        el('path', { d, fill: 'none', style: 'stroke:var(--a)', 'stroke-width': 5, 'stroke-linecap': 'round', opacity: '.65' }, rnSvg);
+      }
+    }
+
+    // Center infield display
+    el('text', { x: cx, y: cy - 6, 'text-anchor': 'middle', class: 'code-t', style: 'font:700 13.5px var(--mono);fill:var(--a)', text: cfg.expr }, rnSvg);
+    const lapTxt = st.finished
+      ? 'লুপ শেষ! (' + bn(cfg.totalLaps) + '/' + bn(cfg.totalLaps) + ' পাক)'
+      : st.started
+        ? 'চলছে পাক ' + bn(st.activeIdx + 1) + ' / ' + bn(cfg.totalLaps)
+        : 'শুরুর অপেক্ষায় (০/' + bn(cfg.totalLaps) + ')';
+    el('text', { x: cx, y: cy + 16, 'text-anchor': 'middle', style: 'font:600 13px var(--body);fill:var(--ink)', text: lapTxt }, rnSvg);
+
+    // Runner badge on track with bib number `i`
+    const rx = cx + rxMid * Math.cos(st.angleRad);
+    const ry = cy + ryMid * Math.sin(st.angleRad);
+    el('circle', { cx: rx, cy: ry, r: 22, style: 'fill:var(--hl);stroke:var(--ink)', 'stroke-width': 2.2 }, rnSvg);
+    el('text', { x: rx, y: ry + 5, 'text-anchor': 'middle', class: 'code-t', style: 'font:700 13px var(--mono);fill:var(--hl-ink)', text: 'i=' + st.bib }, rnSvg);
+
+    // Bottom checkpoint strip of all values in range
+    const n = cfg.values.length;
+    const chipW = Math.min(42, Math.floor(380 / n) - 6);
+    const totalW = n * chipW + (n - 1) * 6;
+    const x0 = Math.round((420 - totalW) / 2);
+    el('text', { x: 210, y: 224, 'text-anchor': 'middle', style: 'font:600 12px var(--body);fill:var(--muted)', text: 'প্রতি পাকের বিব নম্বর (i-এর মানসমূহ)' }, rnSvg);
+    cfg.values.forEach((v, idx) => {
+      const x = x0 + idx * (chipW + 6);
+      const isDone = st.started && idx < st.activeIdx || st.finished;
+      const isCur = st.started && !st.finished && idx === st.activeIdx;
+      const fill = isCur ? '--hl' : isDone ? '--good-bg' : '--sheet';
+      const stroke = isCur ? '--ink' : isDone ? '--good' : '--grid-strong';
+      const fg = isCur ? '--hl-ink' : isDone ? '--good' : '--muted';
+      el('rect', { x, y: 232, width: chipW, height: 28, rx: 8, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ')', 'stroke-width': isCur ? 2 : 1.3 }, rnSvg);
+      el('text', { x: x + chipW / 2, y: 251, 'text-anchor': 'middle', class: 'code-t', style: 'font:700 13px var(--mono);fill:var(' + fg + ')', text: String(v) }, rnSvg);
+    });
+
+    const activeCodeLine = !st.started ? 0 : (st.finished ? -1 : 1);
+    renderCodeBox(rnCode, cfg.codeLines, activeCodeLine, false);
+
+    readout($('#rnOut'), [
+      ['বর্তমান বিব নম্বর (i)', st.started ? String(st.bib) : 'শুরু হয়নি (প্রথম মান ' + cfg.values[0] + ')'],
+      ['সম্পন্ন পাক', bn(st.completedCount) + ' / ' + bn(cfg.totalLaps)],
+      ['stop মান (অন্তর্ভুক্ত নয়)', String(cfg.stop)],
+      ['এখন পর্যন্ত প্রিন্ট', st.printedSoFar.length ? st.printedSoFar.join(', ') : '—']
+    ]);
+
+    work($('#rnWork'), [
+      [esc(cfg.titleBn) + ' — তৈরি মানগুলো', cfg.expr + ' → [' + cfg.values.join(', ') + ']'],
+      ['লক্ষ্য করো: stop মান ' + cfg.stop + ' কিন্তু বিব নম্বরে কখনো আসেনি!', 'মোট পুনরাবৃত্তি = ' + cfg.totalLaps + ' বার'],
+      [st.finished ? 'সবগুলো পাক শেষ! লুপ থেমে পরের লাইনে যাবে।' : st.started ? 'পাক ' + bn(st.activeIdx + 1) + '-এ i = ' + st.bib + ' নিয়ে print() চলছে।' : '“▶ দৌড়াও” বা “+১ পাক” চেপে লুপটি শুরু করো।', '']
+    ]);
+  }
+
+  const rnStopAnim = () => { rnPlaying = false; rnPlayBtn.textContent = '▶ দৌড়াও'; press(rnPlayBtn, false); };
+  const rnAnim = loop(dt => {
+    const laps = +rnLaps.value;
+    rnTime += dt * 0.72;
+    rnProgress = Math.min(laps, rnTime);
+    rnDraw();
+    if (rnProgress >= laps) { rnAnim.stop(); rnStopAnim(); }
+  });
+
+  rnPlayBtn.addEventListener('click', () => {
+    const laps = +rnLaps.value;
+    if (rnPlaying) { rnAnim.stop(); rnStopAnim(); return; }
+    if (rnProgress >= laps) { rnProgress = 0; rnTime = 0; }
+    else { rnTime = rnProgress; }
+    rnPlaying = true;
+    rnPlayBtn.textContent = '⏸ থামাও';
+    press(rnPlayBtn, true);
+    rnAnim.start();
+  });
+  $('#rnStep').addEventListener('click', () => {
+    rnAnim.stop(); rnStopAnim();
+    const laps = +rnLaps.value;
+    rnProgress = rnProgress >= laps ? 0 : Math.min(laps, Math.floor(rnProgress) + 1);
+    rnTime = rnProgress;
+    rnDraw();
+  });
+  $('#rnReset').addEventListener('click', () => { rnAnim.stop(); rnStopAnim(); rnProgress = 0; rnTime = 0; rnDraw(); });
+  rnLaps.addEventListener('input', () => { rnAnim.stop(); rnStopAnim(); rnProgress = 0; rnTime = 0; rnDraw(); });
+  rnPreBox.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    rnAnim.stop(); rnStopAnim();
+    rnPreset = b.dataset.p; rnProgress = 0; rnTime = 0;
+    rnDraw();
+  });
+  rnDraw();
+
+  /* ---------- 2. Grade Ladder Lab ---------- */
+  const grSvg = $('#grSvg'), grCode = $('#grCode'), grMarks = $('#grMarks'), grMarkso = $('#grMarkso');
+  const grSwap = $('#grSwap'), grSwapLbl = $('#grSwapLbl'), grMsg = $('#grMsg');
+
+  function grDraw() {
+    const m = +grMarks.value;
+    const swapped = grSwap.checked;
+    grMarkso.textContent = m;
+    grSwapLbl.classList.toggle('warn-on', swapped);
+    $$('#grJump button').forEach(b => press(b, +b.dataset.m === m));
+
+    const res = L.evaluateGrade(m, swapped);
+    if (!res) return;
+
+    grSvg.textContent = '';
+    // Header badges
+    el('rect', { x: 16, y: 8, width: 140, height: 24, rx: 12, style: 'fill:var(--sky);stroke:var(--a)' }, grSvg);
+    el('text', { x: 86, y: 24, 'text-anchor': 'middle', class: 'code-t', style: 'font:700 12.5px var(--mono);fill:var(--ink)', text: 'marks = ' + m }, grSvg);
+
+    const modeFill = swapped ? '--butter' : '--good-bg';
+    const modeFg = swapped ? '--ink' : '--good';
+    const modeStroke = swapped ? '--ink' : '--good';
+    el('rect', { x: 168, y: 8, width: 236, height: 24, rx: 12, style: 'fill:var(' + modeFill + ');stroke:var(' + modeStroke + ')' }, grSvg);
+    el('text', { x: 286, y: 24, 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(' + modeFg + ')', text: swapped ? 'উল্টো ক্রম (>= 33 আগে — ফাঁদ!)' : 'সঠিক ক্রম (>= 80 থেকে >= 33)' }, grSvg);
+
+    // 7 rungs
+    res.checks.forEach((c, idx) => {
+      const y = 40 + idx * 35;
+      const isHit = c.status === 'matched';
+      const isSkip = c.status === 'skipped';
+      const rowFill = isHit ? (res.isBug ? '--bad-bg' : '--good-bg') : isSkip ? '--sheet' : '--paper';
+      const rowStroke = isHit ? (res.isBug ? '--bad' : '--good') : '--grid-strong';
+      el('rect', { x: 16, y, width: 388, height: 29, rx: 10, style: 'fill:var(' + rowFill + ');stroke:var(' + rowStroke + ');opacity:' + (isSkip ? '0.62' : '1'), 'stroke-width': isHit ? 2.2 : 1.2 }, grSvg);
+
+      const condStr = c.kw === 'else' ? 'else:' : (c.kw + ' ' + c.cond + ':');
+      el('text', { x: 26, y: y + 19, class: 'code-t', style: 'font:700 12.5px var(--mono);fill:var(' + (isSkip ? '--muted' : '--ink') + ')', text: condStr }, grSvg);
+
+      // Status text
+      const stTxt = isHit ? (c.kw === 'else' ? 'else চলল ✓' : 'True ✓') : isSkip ? 'বাদ (যাচাই হয়নি)' : 'False ✗';
+      const stCol = isHit ? (res.isBug ? '--bad' : '--good') : isSkip ? '--muted' : '--bad';
+      el('text', { x: 266, y: y + 19, 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(' + stCol + ')', text: stTxt }, grSvg);
+
+      // Grade pill at right
+      const pillFill = isHit ? (res.isBug ? '--bad' : '--good') : '--sheet';
+      const pillFg = isHit ? '--on-a' : '--muted';
+      el('rect', { x: 354, y: y + 4, width: 42, height: 21, rx: 10, style: 'fill:var(' + pillFill + ')' }, grSvg);
+      el('text', { x: 375, y: y + 19, 'text-anchor': 'middle', class: 'code-t', style: 'font:700 12.5px var(--mono);fill:var(' + pillFg + ')', text: c.grade }, grSvg);
+    });
+
+    // Bottom result strip
+    const botFill = res.isBug ? '--bad-bg' : '--sky';
+    const botFg = res.isBug ? '--bad' : '--ink';
+    el('rect', { x: 16, y: 286, width: 388, height: 22, rx: 8, style: 'fill:var(' + botFill + ')' }, grSvg);
+    const botTxt = res.isBug
+      ? 'ভুল আউটপুট: ' + res.grade + ' (সঠিক গ্রেড হওয়া উচিত ' + res.expectedGrade + '!)'
+      : 'চূড়ান্ত আউটপুট: ' + res.grade + ' (GPA ' + res.gpa + ') — ' + bn(res.checkedCount) + 'টি শর্ত যাচাই হয়েছে';
+    el('text', { x: 210, y: 301, 'text-anchor': 'middle', style: 'font:700 12px var(--body);fill:var(' + botFg + ')', text: botTxt }, grSvg);
+
+    renderCodeBox(grCode, res.codeLines, res.matchedIdx * 2 + 1, res.isBug);
+
+    if (res.isBug) {
+      grMsg.className = 'verdict no';
+      grMsg.textContent = 'ভুল গ্রেড! marks = ' + m + ' প্রথম শর্তে (marks >= 33) সত্য হয়ে ' + res.grade + ' দেখিয়েছে, যদিও সঠিক গ্রেড ' + res.expectedGrade + '।';
+    } else if (swapped && m <= 39) {
+      grMsg.className = 'verdict warn';
+      grMsg.textContent = 'ক্রম উল্টো তবু ' + m + ' নম্বরে কাকতালীয়ভাবে ' + res.grade + ' মিলেছে—এবার নম্বর 40 বা 85 করে দেখো, ভুল ধরা পড়বে!';
+    } else {
+      grMsg.className = 'verdict ok';
+      grMsg.textContent = 'সঠিক! marks = ' + m + ' → গ্রেড ' + res.grade + ' (GPA ' + res.gpa + ')।';
+    }
+
+    readout($('#grOut'), [
+      ['আউটপুট গ্রেড', res.grade + ' (GPA ' + res.gpa + ')'],
+      ['সঠিক গ্রেড', res.expectedGrade + ' (GPA ' + res.expectedGpa + ')'],
+      ['যাচাই করা শর্ত', bn(res.checkedCount) + 'টি'],
+      ['বাদ পড়া শর্ত', bn(res.skippedCount) + 'টি']
+    ]);
+
+    const steps = res.checks.filter(c => c.status !== 'skipped').map(c => {
+      const next = res.checks[c.idx + 1];
+      const why = c.kw === 'else'
+        ? 'আগের কোনো শর্ত সত্য হয়নি, তাই else চলল'
+        : esc(c.kw + ' ' + c.cond) + ' যাচাই (' + m + ' &gt;= ' + c.min + ')';
+      const calc = c.status === 'matched'
+        ? (c.kw === 'else' ? 'else → ' : 'True → ') + esc('print("' + c.grade + '")') + ' এবং সিঁড়ি শেষ!'
+        : (next && next.kw === 'else' ? 'False → else শাখায় যাও' : 'False → পরের elif-এ যাও');
+      return [why, calc];
+    });
+    if (res.skippedCount > 0) {
+      steps.push(['নিচের বাকি ' + bn(res.skippedCount) + 'টি শাখা পাইথন আর যাচাইই করেনি।', '']);
+    }
+    work($('#grWork'), steps);
+  }
+
+  grMarks.addEventListener('input', grDraw);
+  grSwap.addEventListener('change', grDraw);
+  $('#grJump').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { grMarks.value = b.dataset.m; grDraw(); } });
+  grDraw();
+
+  /* ---------- 3. Loop Tracer Lab ---------- */
+  const trSvg = $('#trSvg'), trCode = $('#trCode'), trTbl = $('#trTbl'), trMsg = $('#trMsg');
+  const trStart = $('#trStart'), trStop = $('#trStop'), trStep = $('#trStep');
+  const trCont = $('#trCont'), trBrk = $('#trBrk'), trPlayBtn = $('#trPlay');
+  let trKind = 'for', trCmp = '<', trStepIdx = 0, trPlaying = false, trClock = 0;
+
+  // Populate presets & optional continue/break dropdowns (-10..20)
+  L.TRACER_PRESETS.forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'b'; b.dataset.p = p.id; b.textContent = p.labelBn;
+    $('#trPre').appendChild(b);
+  });
+  [trCont, trBrk].forEach(sel => {
+    const off = document.createElement('option'); off.value = ''; off.textContent = 'বন্ধ (নেই)'; sel.appendChild(off);
+    for (let v = -10; v <= 20; v++) {
+      const o = document.createElement('option'); o.value = String(v); o.textContent = 'i == ' + v; sel.appendChild(o);
+    }
+  });
+  trCont.value = '3';
+  trBrk.value = '6';
+
+  function currentTrace() {
+    return L.traceLoop({
+      kind: trKind,
+      start: +trStart.value,
+      stop: +trStop.value,
+      step: +trStep.value,
+      cmp: trCmp,
+      continueVal: trCont.value === '' ? null : +trCont.value,
+      breakVal: trBrk.value === '' ? null : +trBrk.value
+    });
+  }
+
+  function trDraw() {
+    $('#trStarto').textContent = trStart.value;
+    $('#trStopo').textContent = trStop.value;
+    $('#trStepo').textContent = trStep.value;
+    $('#trCmpBox').hidden = trKind !== 'while';
+    $$('#trKind button').forEach(b => press(b, b.dataset.k === trKind));
+    $$('#trCmp button').forEach(b => press(b, b.dataset.c === trCmp));
+
+    const tr = currentTrace();
+    if (!tr) return;
+    if (trStepIdx > tr.rows.length) trStepIdx = tr.rows.length;
+
+    const curRow = trStepIdx > 0 ? tr.rows[trStepIdx - 1] : null;
+    const activeLine = !tr.ok ? 0 : (curRow ? curRow.activeLine : (trKind === 'while' ? 1 : 0));
+    renderCodeBox(trCode, tr.codeLines, activeLine, !tr.ok);
+
+    // Draw SVG overview
+    trSvg.textContent = '';
+    const statBox = (x, title, val, fill, fg) => {
+      el('rect', { x, y: 12, width: 94, height: 48, rx: 12, style: 'fill:var(' + fill + ');stroke:var(--grid-strong)' }, trSvg);
+      el('text', { x: x + 47, y: 28, 'text-anchor': 'middle', style: 'font:600 11px var(--body);fill:var(' + (fill === '--hl' ? '--hl-ink' : '--muted') + ')', text: title }, trSvg);
+      el('text', { x: x + 47, y: 49, 'text-anchor': 'middle', class: 'code-t', style: 'font:700 14px var(--mono);fill:var(' + fg + ')', text: val }, trSvg);
+    };
+    statBox(12, 'লুপের ধরন', tr.kind, '--sheet', '--ink');
+    statBox(112, 'বর্তমান i', curRow ? String(curRow.i) : (tr.ok ? String(tr.start) : 'ত্রুটি'), curRow ? '--hl' : '--sheet', curRow ? '--hl-ink' : '--ink');
+    statBox(212, 'ধাপ নং', trStepIdx + ' / ' + tr.rows.length, '--sheet', '--a');
+    const stLbl = !tr.ok ? 'Error' : tr.infinite && trStepIdx === tr.rows.length ? 'অসীম!' : curRow ? curRow.actionType : (tr.empty ? 'খালি' : 'প্রস্তুত');
+    statBox(312, 'অবস্থা', stLbl, !tr.ok || (tr.infinite && trStepIdx === tr.rows.length) ? '--bad-bg' : '--mint', !tr.ok || (tr.infinite && trStepIdx === tr.rows.length) ? '--bad' : '--ink');
+
+    // Middle panel: chips of visited values or error/infinite alert
+    if (!tr.ok) {
+      el('rect', { x: 12, y: 74, width: 396, height: 74, rx: 14, style: 'fill:var(--bad-bg);stroke:var(--bad)', 'stroke-width': 2 }, trSvg);
+      el('text', { x: 210, y: 103, 'text-anchor': 'middle', class: 'code-t', style: 'font:700 13px var(--mono);fill:var(--bad)', text: 'ValueError: range() arg 3 must not be zero' }, trSvg);
+      el('text', { x: 210, y: 128, 'text-anchor': 'middle', style: 'font:600 12.5px var(--body);fill:var(--bad)', text: 'range()-এ step কখনো 0 হতে পারে না!' }, trSvg);
+    } else if (tr.empty) {
+      el('rect', { x: 12, y: 74, width: 396, height: 74, rx: 14, style: 'fill:var(--butter);stroke:var(--ink)', 'stroke-width': 1.6 }, trSvg);
+      el('text', { x: 210, y: 105, 'text-anchor': 'middle', style: 'font:700 13.5px var(--body);fill:var(--ink)', text: 'খালি লুপ — শুরুতেই শর্ত মিথ্যা (০ বার চলেছে)' }, trSvg);
+      el('text', { x: 210, y: 128, 'text-anchor': 'middle', style: 'font:600 12px var(--body);fill:var(--ink)', text: 'কোনো ত্রুটি নয়, শুধু ভেতরের লাইন একবারও চলেনি।' }, trSvg);
+    } else {
+      el('rect', { x: 12, y: 74, width: 396, height: 74, rx: 14, style: 'fill:var(--paper);stroke:var(--grid-strong)' }, trSvg);
+      el('text', { x: 24, y: 92, style: 'font:600 11.5px var(--body);fill:var(--muted)', text: 'সম্পন্ন ধাপসমূহ (সর্বশেষ ১০টি):' }, trSvg);
+      const shown = tr.rows.slice(Math.max(0, trStepIdx - 10), trStepIdx);
+      if (!shown.length) {
+        el('text', { x: 210, y: 125, 'text-anchor': 'middle', style: 'font:600 12.5px var(--body);fill:var(--muted)', text: '“পরের ধাপ ▶” বা “▶ চালাও” চেপে ট্রেস শুরু করো' }, trSvg);
+      } else {
+        shown.forEach((r, idx) => {
+          const bx = 22 + idx * 38;
+          const isLast = idx === shown.length - 1;
+          const fill = r.actionType === 'break' ? '--bad-bg' : r.actionType === 'continue' ? '--butter' : isLast ? '--hl' : '--sky';
+          const fg = r.actionType === 'break' ? '--bad' : r.actionType === 'continue' ? '--ink' : isLast ? '--hl-ink' : '--ink';
+          el('rect', { x: bx, y: 102, width: 34, height: 32, rx: 8, style: 'fill:var(' + fill + ');stroke:var(' + (isLast ? '--ink' : '--grid-strong') + ')' }, trSvg);
+          el('text', { x: bx + 17, y: 122, 'text-anchor': 'middle', class: 'code-t', style: 'font:700 12px var(--mono);fill:var(' + fg + ')', text: String(r.i) }, trSvg);
+        });
+      }
+    }
+
+    // Output console strip at bottom
+    const outArr = curRow ? curRow.outputSoFar : [];
+    const outTxt = outArr.length ? (outArr.length > 14 ? outArr.slice(0, 14).join(' ') + ' …' : outArr.join(' ')) : '(এখনো কিছু প্রিন্ট হয়নি)';
+    el('rect', { x: 12, y: 160, width: 396, height: 54, rx: 12, style: 'fill:var(--sheet);stroke:var(--grid-strong)' }, trSvg);
+    el('text', { x: 24, y: 179, style: 'font:700 11px var(--body);fill:var(--muted)', text: 'পর্দার আউটপুট:' }, trSvg);
+    el('text', { x: 24, y: 203, class: 'code-t', style: 'font:700 12.5px var(--mono);fill:var(--a)', text: outTxt }, trSvg);
+
+    // Trace table rows up to trStepIdx
+    const visibleRows = tr.rows.slice(0, trStepIdx);
+    trTbl.innerHTML = visibleRows.length
+      ? visibleRows.map((r, idx) => {
+          const cls = r.actionType === 'break' ? 'brk-row' : r.actionType === 'continue' ? 'cnt-row' : (idx === visibleRows.length - 1 ? 'cur-row' : '');
+          return '<tr class="' + cls + '"><td>' + r.passNo + '</td><td>' + r.i + '</td><td>' + esc(r.condText) + ' (True)</td><td>' + esc(r.actionBn) + '</td><td>' + (r.printed === null ? '—' : r.printed) + '</td></tr>';
+        }).join('')
+      : '<tr><td colspan="5" style="color:var(--muted)">ধাপ এগোলে এখানে ট্রেস টেবিল ভরবে।</td></tr>';
+
+    // Verdict banner
+    if (!tr.ok) {
+      trMsg.className = 'verdict no';
+      trMsg.textContent = 'ValueError: range()-এ step = 0 দেওয়া যায় না!';
+    } else if (tr.infinite) {
+      trMsg.className = 'verdict no';
+      trMsg.textContent = 'অসীম লুপ (Infinite Loop)! এখানে i কখনো stop (' + tr.stop + ') অতিক্রম করবে না, তাই গাণিতিকভাবেই লুপটি চিরকাল চলত—নিরাপত্তার জন্য ৫০ ধাপে থামানো হয়েছে।';
+    } else if (tr.empty) {
+      trMsg.className = 'verdict warn';
+      trMsg.textContent = 'খালি লুপ: শুরুতেই শর্ত মিথ্যা, তাই ০ বার চলেছে (কোনো ত্রুটি নেই)।';
+    } else if (tr.stoppedReason === 'break') {
+      trMsg.className = 'verdict warn';
+      trMsg.textContent = 'i == ' + tr.breakVal + '-এ break পেয়ে ' + bn(tr.passes) + ' ধাপে লুপ থেমেছে।';
+    } else {
+      trMsg.className = 'verdict ok';
+      trMsg.textContent = 'স্বাভাবিকভাবে মোট ' + bn(tr.passes) + ' ধাপ চলে লুপ শেষ হবে।';
+    }
+
+    readout($('#trOut'), [
+      ['মোট ধাপ (passes)', tr.infinite ? '৫০+ (অসীম, ৫০-এ থামানো)' : bn(tr.passes) + ' ধাপ'],
+      ['প্রিন্ট হয়েছে', bn(outArr.length) + 'টি সংখ্যা'],
+      ['থামার কারণ', !tr.ok ? 'ValueError' : tr.stoppedReason === 'infinite' ? 'অসীম লুপ' : tr.stoppedReason === 'break' ? 'break স্টেটমেন্ট' : tr.stoppedReason === 'empty' ? 'শুরুতেই শর্ত মিথ্যা' : 'স্বাভাবিক সমাপ্তি']
+    ]);
+
+    const wSteps = [];
+    if (!tr.ok) {
+      wSteps.push(['range()-এর তৃতীয় আর্গুমেন্ট (step) শূন্য হলে পাইথন তাৎক্ষণিকভাবে ValueError দেয়।', esc(tr.error)]);
+    } else if (tr.empty) {
+      wSteps.push(['শুরুর মান start = ' + tr.start + ', গন্তব্য stop = ' + tr.stop + ', ধাপ step = ' + tr.step, 'শুরুতেই শর্ত মিথ্যা → ০ বার চলে']);
+    } else if (curRow) {
+      wSteps.push(['ধাপ ' + bn(curRow.passNo) + ': i = ' + curRow.i + ', শর্ত যাচাই', esc(curRow.condText) + ' → True']);
+      wSteps.push(['কাজ সম্পন্ন হলো', esc(curRow.actionBn)]);
+      if (trStepIdx === tr.rows.length) {
+        wSteps.push([tr.infinite ? '৫০ ধাপ পেরিয়েও শর্ত মিথ্যা হওয়ার কোনো সম্ভাবনা নেই—এটি গাণিতিকভাবেই অসীম লুপ!' : tr.stoppedReason === 'break' ? 'break-এর ফলে লুপ এখানেই শেষ হয়েছে।' : 'পরের মান শর্তের বাইরে চলে যাওয়ায় লুপ স্বাভাবিকভাবে শেষ হয়েছে।', '']);
+      }
+    } else {
+      wSteps.push(['প্রাথমিক অবস্থা প্রস্তুত। “পরের ধাপ ▶” চেপে লাইন-বাই-লাইন ট্রেস দেখো।', 'মোট ধাপ: ' + tr.rows.length]);
+    }
+    work($('#trWork'), wSteps);
+  }
+
+  const trStopAnim = () => { trPlaying = false; trPlayBtn.textContent = '▶ চালাও'; press(trPlayBtn, false); };
+  const trAnim = loop(dt => {
+    const tr = currentTrace();
+    if (!tr || !tr.ok || !tr.rows.length) { trAnim.stop(); trStopAnim(); return; }
+    trClock += dt;
+    if (trClock >= 0.42) {
+      trClock = 0;
+      trStepIdx = Math.min(tr.rows.length, trStepIdx + 1);
+      trDraw();
+      if (trStepIdx >= tr.rows.length) { trAnim.stop(); trStopAnim(); }
+    }
+  });
+
+  const trChanged = () => { trAnim.stop(); trStopAnim(); trStepIdx = 0; trDraw(); };
+  $('#trPre').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const p = L.TRACER_PRESETS.find(x => x.id === b.dataset.p); if (!p) return;
+    trKind = p.kind; trCmp = p.cmp;
+    trStart.value = p.start; trStop.value = p.stop; trStep.value = p.step;
+    trCont.value = p.continueVal === null ? '' : String(p.continueVal);
+    trBrk.value = p.breakVal === null ? '' : String(p.breakVal);
+    trAnim.stop(); trStopAnim();
+    const tr = currentTrace();
+    trStepIdx = tr ? tr.rows.length : 0;
+    trDraw();
+  });
+  $('#trKind').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { trKind = b.dataset.k; trChanged(); } });
+  $('#trCmp').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { trCmp = b.dataset.c; trChanged(); } });
+  [trStart, trStop, trStep].forEach(elIn => elIn.addEventListener('input', () => {
+    if (elIn === trStep && trKind === 'while') trCmp = +trStep.value < 0 ? '>' : '<';
+    trChanged();
+  }));
+  [trCont, trBrk].forEach(elIn => elIn.addEventListener('change', trChanged));
+  $('#trPrev').addEventListener('click', () => { trAnim.stop(); trStopAnim(); trStepIdx = Math.max(0, trStepIdx - 1); trDraw(); });
+  $('#trNext').addEventListener('click', () => { trAnim.stop(); trStopAnim(); const tr = currentTrace(); if (tr) trStepIdx = Math.min(tr.rows.length, trStepIdx + 1); trDraw(); });
+  $('#trAll').addEventListener('click', () => { trAnim.stop(); trStopAnim(); const tr = currentTrace(); if (tr) trStepIdx = tr.rows.length; trDraw(); });
+  $('#trReset').addEventListener('click', () => { trAnim.stop(); trStopAnim(); trStepIdx = 0; trDraw(); });
+  trPlayBtn.addEventListener('click', () => {
+    const tr = currentTrace();
+    if (!tr || !tr.ok || !tr.rows.length) return;
+    if (trPlaying) { trAnim.stop(); trStopAnim(); return; }
+    if (trStepIdx >= tr.rows.length) trStepIdx = 0;
+    trClock = 0; trPlaying = true; trPlayBtn.textContent = '⏸ থামাও'; press(trPlayBtn, true);
+    trAnim.start();
+  });
+  // Start with full trace of break/continue visible so student sees it immediately
+  trStepIdx = currentTrace().rows.length;
+  trDraw();
+
+  /* ---------- 4. Pattern Machine & Series Lab ---------- */
+  const ptSvg = $('#ptSvg'), ptCode = $('#ptCode'), ptData = $('#ptData'), ptTh = $('#ptTh'), ptTho = $('#ptTho');
+  const ptTgt = $('#ptTgt'), ptBug = $('#ptBug'), ptBugLbl = $('#ptBugLbl'), ptN = $('#ptN'), ptNo = $('#ptNo'), ptMsg = $('#ptMsg');
+  let ptMode = 'count', ptSerKind = 'natural', ptStepIdx = 6;
+
+  L.PATTERN_DATASETS.forEach(d => {
+    const o = document.createElement('option'); o.value = d.id; o.textContent = d.labelBn + ': [' + d.nums.join(', ') + ']';
+    ptData.appendChild(o);
+  });
+
+  function syncPatternTargetOptions() {
+    const ds = L.PATTERN_DATASETS.find(d => d.id === ptData.value) || L.PATTERN_DATASETS[0];
+    ptTgt.innerHTML = '';
+    const vals = [...new Set([...ds.nums, ds.defaultTarget, 99])];
+    vals.forEach(v => {
+      const o = document.createElement('option'); o.value = String(v);
+      o.textContent = ds.nums.includes(v) ? v + ' (তালিকায় আছে)' : v + ' (তালিকায় নেই)';
+      ptTgt.appendChild(o);
+    });
+    ptTgt.value = String(ds.defaultTarget);
+    ptTh.value = String(ds.defaultThreshold);
+  }
+
+  function ptDraw() {
+    $$('#ptMode button').forEach(b => press(b, b.dataset.m === ptMode));
+    $$('#ptSerKind button').forEach(b => press(b, b.dataset.s === ptSerKind));
+    const isSeries = ptMode === 'series';
+    $('#ptArrControls').hidden = isSeries;
+    $('#ptSerControls').hidden = !isSeries;
+    $('#ptThRow').hidden = ptMode !== 'count';
+    $('#ptTgtRow').hidden = ptMode !== 'search';
+    ptBugLbl.hidden = ptMode !== 'max';
+    ptBugLbl.classList.toggle('warn-on', ptBug.checked);
+    ptTho.textContent = ptTh.value;
+    ptNo.textContent = ptN.value;
+
+    ptSvg.textContent = '';
+
+    if (isSeries) {
+      const sr = L.seriesSum(ptSerKind, +ptN.value);
+      if (!sr) return;
+      if (ptStepIdx > sr.steps.length) ptStepIdx = sr.steps.length;
+      const cur = ptStepIdx > 0 ? sr.steps[ptStepIdx - 1] : null;
+      const curSum = cur ? cur.after : 0;
+
+      renderCodeBox(ptCode, sr.codeLines, sr.empty ? 2 : (cur ? 3 : 1), false);
+
+      // Header pill
+      el('rect', { x: 16, y: 10, width: 388, height: 30, rx: 12, style: 'fill:var(--sky);stroke:var(--a)' }, ptSvg);
+      el('text', { x: 210, y: 30, 'text-anchor': 'middle', class: 'code-t', style: 'font:700 13px var(--mono);fill:var(--ink)', text: 'n = ' + sr.n + '  |  total = ' + curSum + '  (চূড়ান্ত: ' + sr.total + ')' }, ptSvg);
+
+      if (sr.empty) {
+        el('rect', { x: 24, y: 74, width: 372, height: 84, rx: 14, style: 'fill:var(--butter);stroke:var(--ink)' }, ptSvg);
+        el('text', { x: 210, y: 110, 'text-anchor': 'middle', style: 'font:700 14px var(--body);fill:var(--ink)', text: 'n = 0 → লুপ ০ বার চলেছে!' }, ptSvg);
+        el('text', { x: 210, y: 134, 'text-anchor': 'middle', style: 'font:600 12.5px var(--body);fill:var(--ink)', text: 'কোনো পদ যোগ না হওয়ায় total = 0 রয়ে গেছে।' }, ptSvg);
+      } else {
+        const k = sr.terms.length;
+        const maxVal = Math.max(...sr.terms, 1);
+        const bw = Math.min(28, Math.floor(372 / k) - 3);
+        const gap = 3;
+        const totalW = k * bw + (k - 1) * gap;
+        const x0 = Math.round((420 - totalW) / 2);
+        sr.terms.forEach((val, idx) => {
+          const x = x0 + idx * (bw + gap);
+          const h = Math.max(12, Math.round((val / maxVal) * 102));
+          const y = 166 - h;
+          const isCur = idx === ptStepIdx - 1;
+          const isDone = idx < ptStepIdx;
+          const fill = isCur ? '--hl' : isDone ? '--a' : '--sheet';
+          el('rect', { x, y, width: bw, height: h, rx: 4, style: 'fill:var(' + fill + ');stroke:var(' + (isCur ? '--ink' : '--grid-strong') + ')' }, ptSvg);
+          if (bw >= 15) {
+            el('text', { x: x + bw / 2, y: 182, 'text-anchor': 'middle', class: 'code-t', style: 'font:600 10.5px var(--mono);fill:var(--muted)', text: String(val) }, ptSvg);
+          }
+        });
+      }
+      el('rect', { x: 16, y: 192, width: 388, height: 22, rx: 8, style: 'fill:var(--sheet)' }, ptSvg);
+      el('text', { x: 210, y: 207, 'text-anchor': 'middle', class: 'code-t', style: 'font:600 12px var(--mono);fill:var(--ink)', text: cur ? 'ধাপ ' + ptStepIdx + ': ' + cur.expr : 'মোট পদ = ' + sr.terms.length + ', সূত্রের মান = ' + sr.formulaVal }, ptSvg);
+
+      ptMsg.className = sr.empty ? 'verdict warn' : 'verdict ok';
+      ptMsg.textContent = sr.empty ? 'n = 0 হলে range খালি হয়, তাই যোগফল 0।' : 'লুপের যোগফল = ' + sr.total + ' (গাণিতিক সূত্রের মানও ' + sr.formulaVal + ')।';
+      readout($('#ptOut'), [
+        ['মোট পদ', bn(sr.terms.length) + 'টি'],
+        ['বর্তমান যোগফল', String(curSum)],
+        ['চূড়ান্ত যোগফল', String(sr.total)]
+      ]);
+      work($('#ptWork'), [
+        ['ধারাটি', sr.empty ? '(খালি ধারা)' : sr.terms.join(' + ')],
+        [cur ? 'ধাপ ' + bn(ptStepIdx) + '-এর যোগ' : 'মোট হিসাব', cur ? cur.expr : 'total = ' + sr.total + ' (সূত্র = ' + sr.formulaVal + ')']
+      ]);
+      return;
+    }
+
+    // Array patterns
+    const ds = L.PATTERN_DATASETS.find(d => d.id === ptData.value) || L.PATTERN_DATASETS[0];
+    const res = L.runPattern(ptMode, ds.nums, {
+      threshold: +ptTh.value,
+      target: +ptTgt.value,
+      buggyZeroInit: ptBug.checked
+    });
+    if (!res) return;
+    if (ptStepIdx > res.steps.length) ptStepIdx = res.steps.length;
+    const cur = ptStepIdx > 0 ? res.steps[ptStepIdx - 1] : null;
+
+    renderCodeBox(ptCode, res.codeLines, cur ? 3 : 1, res.isBug && ptStepIdx === res.steps.length);
+
+    // Top live variable banner
+    const varName = ptMode === 'count' ? 'count' : ptMode === 'sum' ? 'total' : ptMode === 'max' ? 'max_val' : ptMode === 'min' ? 'min_val' : 'found';
+    const pyVal = v => v === true ? 'True' : v === false ? 'False' : String(v);
+    const curVal = cur ? cur.after : (ptMode === 'search' ? false : (ptMode === 'max' && !ptBug.checked) || ptMode === 'min' ? res.nums[0] : 0);
+    const badEnd = res.isBug && ptStepIdx === res.steps.length;
+    el('rect', { x: 16, y: 10, width: 388, height: 32, rx: 12, style: 'fill:var(' + (badEnd ? '--bad-bg' : '--sky') + ');stroke:var(' + (badEnd ? '--bad' : '--a') + ')' }, ptSvg);
+    el('text', { x: 210, y: 31, 'text-anchor': 'middle', class: 'code-t', style: 'font:700 13.5px var(--mono);fill:var(' + (badEnd ? '--bad' : '--ink') + ')', text: varName + ' = ' + pyVal(curVal) + (badEnd ? '  (ভুল! সঠিক: ' + res.trueResult + ')' : '') }, ptSvg);
+
+    // Draw array cards
+    const n = res.nums.length;
+    const cardW = Math.min(54, Math.floor(388 / n) - 6);
+    const gap = 6;
+    const totalW = n * cardW + (n - 1) * gap;
+    const x0 = Math.round((420 - totalW) / 2);
+    res.nums.forEach((v, idx) => {
+      const x = x0 + idx * (cardW + gap);
+      const stepForBox = res.steps.slice(0, ptStepIdx).find(s => s.idx === idx);
+      const isCur = cur && cur.idx === idx;
+      const fill = isCur ? '--hl' : (stepForBox && stepForBox.matched) ? '--good-bg' : stepForBox ? '--sheet' : '--paper';
+      const stroke = isCur ? '--ink' : (stepForBox && stepForBox.matched) ? '--good' : '--grid-strong';
+      const fg = isCur ? '--hl-ink' : (stepForBox && stepForBox.matched) ? '--good' : '--ink';
+      el('text', { x: x + cardW / 2, y: 68, 'text-anchor': 'middle', class: 'code-t', style: 'font:600 11px var(--mono);fill:var(--muted)', text: '[' + idx + ']' }, ptSvg);
+      el('rect', { x, y: 74, width: cardW, height: 50, rx: 12, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ')', 'stroke-width': isCur ? 2.4 : 1.5 }, ptSvg);
+      el('text', { x: x + cardW / 2, y: 105, 'text-anchor': 'middle', class: 'code-t', style: 'font:700 15px var(--mono);fill:var(' + fg + ')', text: String(v) }, ptSvg);
+      if (isCur) {
+        el('text', { x: x + cardW / 2, y: 142, 'text-anchor': 'middle', style: 'font:700 13px var(--body);fill:var(--a)', text: '▲ এখানে' }, ptSvg);
+      }
+    });
+
+    // Current comparison note strip
+    el('rect', { x: 16, y: 162, width: 388, height: 48, rx: 12, style: 'fill:var(--sheet);stroke:var(--grid-strong)' }, ptSvg);
+    const noteLine = cur ? cur.noteBn : '“পরের ধাপ ▶” চেপে প্রথম উপাদান থেকে পরীক্ষা শুরু করো';
+    el('text', { x: 210, y: 191, 'text-anchor': 'middle', style: 'font:600 12.5px var(--body);fill:var(--ink)', text: noteLine }, ptSvg);
+
+    if (res.isBug) {
+      ptMsg.className = 'verdict no';
+      ptMsg.textContent = 'বাগ ধরা পড়েছে! সব সংখ্যা ঋণাত্মক হওয়ায় max_val = 0 ধরলে ভুল উত্তর 0 আসে (সঠিক সর্বোচ্চ মান ' + res.trueResult + ')।';
+    } else if (ptMode === 'max' && ptBug.checked && !res.isBug) {
+      ptMsg.className = 'verdict warn';
+      ptMsg.textContent = 'সতর্কতা: ধনাত্মক সংখ্যা থাকায় max_val = 0 কাকতালীয়ভাবে সঠিক উত্তর (' + res.result + ') দিয়েছে—কিন্তু “সব ঋণাত্মক তাপমাত্রা” তালিকা বেছে নিলেই এই ভুল ধরা পড়বে!';
+    } else if (ptMode === 'search' && !res.result) {
+      ptMsg.className = 'verdict warn';
+      ptMsg.textContent = 'তালিকার সব ' + bn(res.nums.length) + 'টি উপাদান ঘুরেও ' + res.target + ' পাওয়া যায়নি (found = False)।';
+    } else if (ptMode === 'search' && res.result) {
+      ptMsg.className = 'verdict ok';
+      ptMsg.textContent = 'ইনডেক্স ' + res.foundIdx + '-এ ' + res.target + ' পাওয়া গেছে! break-এর ফলে ' + bn(res.steps.length) + ' ধাপেই লুপ থেমেছে।';
+    } else {
+      ptMsg.className = 'verdict ok';
+      ptMsg.textContent = 'সঠিক ফলাফল: ' + varName + ' = ' + res.result + '।';
+    }
+
+    readout($('#ptOut'), [
+      ['চলক (' + varName + ')', pyVal(curVal)],
+      ['চূড়ান্ত উত্তর', pyVal(res.result)],
+      ['পরীক্ষিত ধাপ', bn(ptStepIdx) + ' / ' + bn(res.steps.length)]
+    ]);
+    work($('#ptWork'), ptStepIdx === 0
+      ? [['শুরু করতে “পরের ধাপ ▶” বা “শেষ দেখাও” চাপো।', 'মোট উপাদান: ' + res.nums.length]]
+      : res.steps.slice(0, ptStepIdx).map((s, idx) => ['ধাপ ' + bn(idx + 1) + ' (x = ' + s.value + ')', esc(s.noteBn)]));
+  }
+
+  $('#ptMode').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    ptMode = b.dataset.m;
+    if (ptMode === 'max') { ptData.value = 'all_neg'; syncPatternTargetOptions(); }
+    ptStepIdx = 99;
+    ptDraw();
+  });
+  $('#ptSerKind').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { ptSerKind = b.dataset.s; ptStepIdx = 99; ptDraw(); } });
+  ptData.addEventListener('change', () => { syncPatternTargetOptions(); ptStepIdx = 99; ptDraw(); });
+  [ptTh, ptTgt, ptBug, ptN].forEach(elIn => elIn.addEventListener('input', () => { ptStepIdx = 99; ptDraw(); }));
+  $('#ptPrev').addEventListener('click', () => { ptStepIdx = Math.max(0, ptStepIdx - 1); ptDraw(); });
+  $('#ptNext').addEventListener('click', () => { ptStepIdx += 1; ptDraw(); });
+  $('#ptAll').addEventListener('click', () => { ptStepIdx = 99; ptDraw(); });
+  $('#ptReset').addEventListener('click', () => { ptStepIdx = 0; ptDraw(); });
+  syncPatternTargetOptions();
+  ptDraw();
+
+  /* ---------- 5. Nested Loop Grid Lab ---------- */
+  const nsSvg = $('#nsSvg'), nsCode = $('#nsCode'), nsRows = $('#nsRows'), nsCols = $('#nsCols'), nsPlayBtn = $('#nsPlay');
+  let nsKind = 'tri', nsStepIdx = 10, nsPlaying = false, nsClock = 0;
+
+  function nsDraw() {
+    const rows = +nsRows.value, cols = +nsCols.value;
+    $('#nsRowso').textContent = rows;
+    $('#nsColso').textContent = cols;
+    $$('#nsKind button').forEach(b => press(b, b.dataset.k === nsKind));
+
+    const g = L.nestedGrid(nsKind, rows, cols);
+    if (!g) return;
+    $('#nsColsRow').hidden = !g.usesCols;
+    if (nsStepIdx > g.cells.length) nsStepIdx = g.cells.length;
+
+    const cur = nsStepIdx > 0 ? g.cells[nsStepIdx - 1] : null;
+    renderCodeBox(nsCode, g.codeLines, cur ? 2 : 0, false);
+
+    nsSvg.textContent = '';
+    const maxC = g.cols, maxR = g.rows;
+    const cellW = Math.min(54, Math.floor(336 / maxC));
+    const cellH = Math.min(34, Math.floor(204 / maxR));
+    const x0 = Math.round(64 + (336 - maxC * cellW) / 2);
+    const y0 = 36;
+
+    // Column headers j=1..maxC
+    for (let j = 1; j <= maxC; j++) {
+      el('text', { x: x0 + (j - 0.5) * cellW, y: 24, 'text-anchor': 'middle', class: 'code-t', style: 'font:600 11.5px var(--mono);fill:var(--muted)', text: 'j=' + j }, nsSvg);
+    }
+
+    // Row headers i
+    for (let r = 1; r <= maxR; r++) {
+      const iVal = nsKind === 'inv_tri' ? (maxR - r + 1) : r;
+      const isActiveRow = cur && ((nsKind === 'inv_tri' ? cur.visualRow : cur.i) === r);
+      el('text', { x: x0 - 10, y: y0 + (r - 0.5) * cellH + 5, 'text-anchor': 'end', class: 'code-t', style: 'font:700 12px var(--mono);fill:var(' + (isActiveRow ? '--a' : '--muted') + ')', text: 'i=' + iVal }, nsSvg);
+    }
+
+    // Cells
+    g.cells.forEach((cell, idx) => {
+      const visRow = nsKind === 'inv_tri' ? cell.visualRow : cell.i;
+      const x = x0 + (cell.j - 1) * cellW + 2;
+      const y = y0 + (visRow - 1) * cellH + 2;
+      const isCur = idx === nsStepIdx - 1;
+      const isDone = idx < nsStepIdx;
+      const fill = isCur ? '--hl' : isDone ? (nsKind === 'times' ? '--mint' : '--sky') : '--sheet';
+      const stroke = isCur ? '--ink' : isDone ? '--a' : '--grid-strong';
+      const fg = isCur ? '--hl-ink' : isDone ? '--ink' : '--muted';
+      el('rect', { x, y, width: cellW - 4, height: cellH - 4, rx: 8, style: 'fill:var(' + fill + ');stroke:var(' + stroke + ')', 'stroke-width': isCur ? 2.2 : 1.2 }, nsSvg);
+      if (isDone) {
+        el('text', { x: x + (cellW - 4) / 2, y: y + (cellH - 4) / 2 + 5, 'text-anchor': 'middle', class: 'code-t', style: 'font:700 ' + (nsKind === 'times' ? '13' : '17') + 'px var(--mono);fill:var(' + fg + ')', text: cell.text }, nsSvg);
+      }
+    });
+
+    // Bottom status bar
+    el('rect', { x: 16, y: 248, width: 388, height: 24, rx: 8, style: 'fill:var(--sheet)' }, nsSvg);
+    const barTxt = cur
+      ? 'ধাপ ' + cur.stepNo + '/' + g.totalInnerPasses + ': আউটার i=' + cur.i + ', ইনার j=' + cur.j + ' → প্রিন্ট: ' + (cur.expr || cur.text)
+      : 'মোট ইনার ধাপ = ' + g.totalInnerPasses + ' — “পরের ঘর ▶” চেপে শুরু করো';
+    el('text', { x: 210, y: 264, 'text-anchor': 'middle', class: 'code-t', style: 'font:700 12px var(--mono);fill:var(--ink)', text: barTxt }, nsSvg);
+
+    readout($('#nsOut'), [
+      ['আউটার লুপ (i)', cur ? String(cur.i) : '—'],
+      ['ইনার লুপ (j)', cur ? String(cur.j) : '—'],
+      ['মোট ইনার ধাপ', bn(nsStepIdx) + ' / ' + bn(g.totalInnerPasses)],
+      ['বর্তমান সারির প্রিন্ট', cur ? esc(cur.rowTextSoFar) : '—']
+    ]);
+
+    const fml = nsKind === 'rect' || nsKind === 'times'
+      ? rows + ' × ' + cols + ' = ' + g.totalInnerPasses + ' ধাপ'
+      : '1 + 2 + … + ' + rows + ' = ' + rows + '×' + (rows + 1) + '/2 = ' + g.totalInnerPasses + ' ধাপ';
+    work($('#nsWork'), [
+      ['মোট ইনার লুপ ঘোরার হিসাব', fml],
+      [cur ? 'আউটার i = ' + cur.i + '-এর ভেতরে ইনার j = ' + cur.j + ' চলছে' : 'ধাপ এগোলে আউটার ও ইনার চলকের সমন্বয় দেখাবে', cur ? 'সারি: ' + cur.rowTextSoFar : '']
+    ]);
+  }
+
+  const nsStopAnim = () => { nsPlaying = false; nsPlayBtn.textContent = '▶ চালাও'; press(nsPlayBtn, false); };
+  const nsAnim = loop(dt => {
+    const g = L.nestedGrid(nsKind, +nsRows.value, +nsCols.value);
+    if (!g) { nsAnim.stop(); nsStopAnim(); return; }
+    nsClock += dt;
+    if (nsClock >= 0.28) {
+      nsClock = 0;
+      nsStepIdx = Math.min(g.cells.length, nsStepIdx + 1);
+      nsDraw();
+      if (nsStepIdx >= g.cells.length) { nsAnim.stop(); nsStopAnim(); }
+    }
+  });
+
+  $('#nsKind').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { nsAnim.stop(); nsStopAnim(); nsKind = b.dataset.k; nsStepIdx = 99; nsDraw(); } });
+  [nsRows, nsCols].forEach(elIn => elIn.addEventListener('input', () => { nsAnim.stop(); nsStopAnim(); nsStepIdx = 99; nsDraw(); }));
+  $('#nsPrev').addEventListener('click', () => { nsAnim.stop(); nsStopAnim(); nsStepIdx = Math.max(0, nsStepIdx - 1); nsDraw(); });
+  $('#nsNext').addEventListener('click', () => { nsAnim.stop(); nsStopAnim(); nsStepIdx += 1; nsDraw(); });
+  $('#nsAll').addEventListener('click', () => { nsAnim.stop(); nsStopAnim(); nsStepIdx = 99; nsDraw(); });
+  $('#nsReset').addEventListener('click', () => { nsAnim.stop(); nsStopAnim(); nsStepIdx = 0; nsDraw(); });
+  nsPlayBtn.addEventListener('click', () => {
+    const g = L.nestedGrid(nsKind, +nsRows.value, +nsCols.value);
+    if (!g) return;
+    if (nsPlaying) { nsAnim.stop(); nsStopAnim(); return; }
+    if (nsStepIdx >= g.cells.length) nsStepIdx = 0;
+    nsClock = 0; nsPlaying = true; nsPlayBtn.textContent = '⏸ থামাও'; press(nsPlayBtn, true);
+    nsAnim.start();
+  });
+  nsDraw();
+
+  /* ---------- 6. Sort Game (Section 5.8) ---------- */
+  sortGame($('#loopSort'), $('#loopSortScore'), [
+    ['১ থেকে ৫০ পর্যন্ত সব রোল নম্বর প্রিন্ট করা', 'for', 'কতবার ঘুরবে তা আগে থেকেই নির্দিষ্ট (৫০ বার), তাই for ও range() সেরা।'],
+    ['সঠিক পাসওয়ার্ড না দেওয়া পর্যন্ত বারবার ইনপুট নেওয়া', 'while', 'কত চেষ্টায় মিলবে তা অজানা, শুধু শর্ত জানা—তাই while লুপ উপযুক্ত।'],
+    ['for i in range(1, 10, 0): লেখা', 'err', 'range()-এ step = 0 দিলে ValueError হয়।'],
+    ['i = 1 রেখে while i < 5: print(i) (আপডেট ছাড়া)', 'err', 'i কখনো বাড়ছে না, তাই এটি অসীম লুপে আটকে যাবে।'],
+    ['তালিকার প্রতিটি সংখ্যার যোগফল বের করা', 'for', 'তালিকার প্রতিটি উপাদান একবার করে ঘোরার জন্য for লুপ সবচেয়ে পরিষ্কার।'],
+    ['ইউক্লিডের পদ্ধতিতে b != 0 থাকা পর্যন্ত গ.সা.গু. বের করা', 'while', 'কত ধাপে ভাগশেষ 0 হবে তা আগে জানা নেই, তাই while লুপ লাগে।'],
+    ['if x > 5: লিখে পরের লাইন একদম বাম কোনা থেকে শুরু করা', 'err', 'কোলনের পরের ব্লকে ইন্ডেন্টেশন না থাকায় IndentationError হবে।'],
+    ['৪ সারি ৫ কলামের তারা প্রিন্ট করা', 'for', 'সারি ও কলামের নির্দিষ্ট সংখ্যা জানা থাকায় নেস্টেড for লুপ সেরা।']
+  ], [['for', 'for লুপ'], ['while', 'while লুপ'], ['err', 'ত্রুটি / অসীম লুপ']]);
+
+  /* ---------- MCQ: 24 questions (6×ক, 6×খ, 6×গ, 6×ঘ) ---------- */
+  const Q = [
+    ['পাইথনে কোনো শর্ত বা লুপের কোলনের (<span class="mono">:</span>) পরের লাইনে সমান ফাঁকা জায়গা না রাখলে কোন ত্রুটি দেখা দেয়?', ['<span class="mono">ValueError</span>', '<span class="mono">TypeError</span>', '<span class="mono">IndentationError</span>', '<span class="mono">NameError</span>'], 2, 'পাইথনে কোড ব্লক চেনার উপায় ইন্ডেন্টেশন; তাই ফাঁকা জায়গা অমিল হলে <span class="mono">IndentationError</span> হয়। <span class="mono">ValueError</span> ঘটে অবৈধ মানের কারণে (যেমন <span class="mono">step = 0</span>)।'],
+    ['পাইথনে একাধিক শর্ত ধারাবাহিকভাবে যাচাই করার সঠিক কীওয়ার্ড কোনটি?', ['<span class="mono">elif</span>', '<span class="mono">elseif</span>', '<span class="mono">else if</span>', '<span class="mono">switch</span>'], 0, 'পাইথনে <em>else if</em>-এর সংক্ষিপ্ত রূপ হিসেবে <span class="mono">elif</span> ব্যবহার করা হয়। <span class="mono">elseif</span> বা <span class="mono">else if</span> লিখলে <span class="mono">SyntaxError</span> হবে।'],
+    ['<span class="mono">marks = 82</span> হলে নিচের কোন কোডটি ভুলবশত <span class="mono">D</span> প্রিন্ট করবে?', ['<span class="mono">if marks &gt;= 80: print("A+")</span>', '<span class="mono">if marks == 82: print("A+")</span>', '<span class="mono">if marks &lt; 33: print("F")</span>', '<span class="mono">if marks &gt;= 33: print("D")<br>elif marks &gt;= 80: print("A+")</span>'], 3, '<span class="mono">if marks &gt;= 33</span> ওপরে থাকায় 82 প্রথম শর্তেই সত্য হয়ে <span class="mono">D</span> প্রিন্ট করবে এবং <span class="mono">elif marks &gt;= 80</span> আর যাচাই হবে না। অন্য অপশনগুলোতে এমন ফাঁদ নেই।'],
+    ['<span class="mono">range(6)</span> ফাংশনটি কোন সংখ্যাগুলো তৈরি করে?', ['1, 2, 3, 4, 5, 6', '0, 1, 2, 3, 4, 5', '0, 1, 2, 3, 4, 5, 6', '1, 2, 3, 4, 5'], 1, '<span class="mono">range(stop)</span> সব সময় 0 থেকে শুরু হয়ে <span class="mono">stop - 1</span> পর্যন্ত যায়; তাই 0 থেকে 5 (মোট ৬টি সংখ্যা)। 6 অন্তর্ভুক্ত হয় না বলে <span class="mono">0..6</span> ভুল।'],
+    ['<span class="mono">for i in range(3, 12, 3): print(i, end=" ")</span> কোডটির আউটপুট কী হবে?', ['<span class="mono">3 6 9</span>', '<span class="mono">3 6 9 12</span>', '<span class="mono">0 3 6 9</span>', '<span class="mono">3 6</span>'], 0, '3 থেকে শুরু করে 3 করে বেড়ে 12-এর আগ পর্যন্ত মানগুলো হলো 3, 6, 9। যেহেতু <span class="mono">stop = 12</span> অন্তর্ভুক্ত নয়, তাই <span class="mono">3 6 9 12</span> ভুল।'],
+    ['<span class="mono">list(range(10, 2, -3))</span>-এর ফলাফল কোনটি?', ['<span class="mono">[10, 7, 4, 1]</span>', '<span class="mono">[10, 8, 6, 4]</span>', '<span class="mono">[10, 7, 4]</span>', '<span class="mono">[]</span>'], 2, '10 থেকে 3 করে কমলে 10, 7, 4 আসে; পরের মান 1 যা <span class="mono">stop = 2</span>-এর চেয়ে ছোট, তাই থেমে যায়। 1 অন্তর্ভুক্ত করা অপশনটি ভুল।'],
+    ['<span class="mono">for i in range(7, 2, 1): print(i)</span> চালালে কী ঘটবে?', ['<span class="mono">ValueError</span> দেখাবে', 'কিছুই প্রিন্ট হবে না (লুপ ০ বার চলবে)', 'অসীম লুপে আটকে যাবে', '7 থেকে 2 পর্যন্ত উল্টো প্রিন্ট হবে'], 1, 'ধনাত্মক ধাপে (+1) শুরু 7 কিন্তু গন্তব্য 2 (<span class="mono">7 &lt; 2</span> মিথ্যা), তাই এটি একটি খালি <span class="mono">range</span>—কোনো ত্রুটি ছাড়াই ০ বার চলে। উল্টো চলতে হলে <span class="mono">step = -1</span> দিতে হতো।'],
+    ['<span class="mono">range(1, 10, 0)</span> লিখলে পাইথন কী ফলাফল দেয়?', ['খালি তালিকা <span class="mono">[]</span>', 'অসীম লুপ তৈরি করে', 'শুধু 1 প্রিন্ট করে', '<span class="mono">ValueError</span> ত্রুটি দেখায়'], 3, '<span class="mono">range()</span>-এর ধাপ (<span class="mono">step</span>) কখনো 0 হতে পারে না; শূন্য দিলে পাইথন <span class="mono">ValueError: range() arg 3 must not be zero</span> দেখায়। এটি অসীম লুপে যায় না।'],
+    ['নিচের কোনটি পাইথনের বৈধ লুপ নয়?', ['<span class="mono">for</span> লুপ', '<span class="mono">while</span> লুপ', '<span class="mono">do-while</span> লুপ', 'নেস্টেড <span class="mono">for</span> লুপ'], 2, 'পাইথনে শুধু <span class="mono">for</span> ও <span class="mono">while</span> লুপ আছে (এবং এদের নেস্টেড রূপ); <span class="mono">do-while</span> লুপ (বা <span class="mono">goto</span>) পাইথনে নেই।'],
+    ['<span class="mono">i = 1</span> রেখে <span class="mono">while i &lt; 5: print(i)</span> (কিন্তু <span class="mono">i += 1</span> ছাড়া) চালালে কী হবে?', ['1 2 3 4 প্রিন্ট হয়ে থামবে', 'অসীম লুপে চিরকাল 1 প্রিন্ট হতে থাকবে', '<span class="mono">IndentationError</span> হবে', 'একবারও চলবে না'], 1, '<span class="mono">i</span>-এর মান না বাড়ায় <span class="mono">1 &lt; 5</span> চিরকাল <span class="mono">True</span> থাকে, ফলে অসীম লুপ তৈরি হয়। আপডেট থাকলে তবেই 1 2 3 4 প্রিন্ট হয়ে থামত।'],
+    ['কোনো লুপের মাঝখানে শর্ত মিলে গেলে পুরো লুপটি সাথে সাথে বন্ধ করতে কোন স্টেটমেন্ট ব্যবহার হয়?', ['<span class="mono">break</span>', '<span class="mono">continue</span>', '<span class="mono">stop</span>', '<span class="mono">pass</span>'], 0, '<span class="mono">break</span> লুপটিকে সম্পূর্ণ থামিয়ে বাইরে বের করে আনে। <span class="mono">continue</span> লুপ থামায় না, কেবল বর্তমান ধাপটি এড়িয়ে পরের ধাপে যায়।'],
+    ['<span class="mono">for i in range(1, 6):</span> লুপে <span class="mono">if i == 3: continue</span> এবং নিচে <span class="mono">print(i, end=" ")</span> থাকলে আউটপুট কী হবে?', ['<span class="mono">1 2</span>', '<span class="mono">1 2 3</span>', '<span class="mono">3</span>', '<span class="mono">1 2 4 5</span>'], 3, '<span class="mono">i == 3</span> হলে <span class="mono">continue</span> শুধু 3-এর প্রিন্ট বাদ দিয়ে পরের ধাপ (4 ও 5) চালিয়ে যায়। <span class="mono">break</span> থাকলে তবেই আউটপুট <span class="mono">1 2</span> হতো।'],
+    ['<span class="mono">for i in range(1, 7):</span> লুপে <span class="mono">if i == 4: break</span> এবং নিচে <span class="mono">print(i, end=" ")</span> থাকলে আউটপুট কী হবে?', ['<span class="mono">1 2 3 5 6</span>', '<span class="mono">1 2 3</span>', '<span class="mono">1 2 3 4</span>', '<span class="mono">4 5 6</span>'], 1, '<span class="mono">i == 4</span> হওয়া মাত্র <span class="mono">break</span> লুপ থামিয়ে দেয়, তাই 4-এর প্রিন্ট হয় না এবং 5 ও 6-ও চলে না। <span class="mono">1 2 3 5 6</span> হতো <span class="mono">continue</span> দিলে।'],
+    ['<span class="mono">nums = [-12, -5, -19, -3]</span> তালিকা থেকে সর্বোচ্চ মান বের করতে <span class="mono">max_val = 0</span> ধরলে লুপ শেষে <span class="mono">max_val</span> কত হবে?', ['<span class="mono">-3</span>', '<span class="mono">-19</span>', '<span class="mono">-12</span>', '<span class="mono">0</span> (ভুল উত্তর)'], 3, 'সব সংখ্যা 0-এর চেয়ে ছোট হওয়ায় কোনো ধাপেই <span class="mono">x &gt; 0</span> সত্য হয় না; ফলে ভুল উত্তর 0 থেকে যায়। সঠিক উত্তর <span class="mono">-3</span> পেতে <span class="mono">max_val = nums[0]</span> ধরতে হয়।'],
+    ['তালিকা থেকে সর্বোচ্চ মান বের করার নিরাপদ ও সঠিক শুরুর মান কোনটি?', ['<span class="mono">max_val = nums[0]</span>', '<span class="mono">max_val = 0</span>', '<span class="mono">max_val = 1</span>', '<span class="mono">max_val = -1</span>'], 0, 'তালিকার প্রথম উপাদান <span class="mono">nums[0]</span> দিয়ে শুরু করলে ধনাত্মক, ঋণাত্মক বা শূন্য—সব ধরনের তালিকায়ই সঠিক উত্তর আসে। <span class="mono">0</span> বা <span class="mono">-1</span> তার চেয়ে ছোট সংখ্যার তালিকায় ব্যর্থ হয়।'],
+    ['একটি তালিকায় কোনো নির্দিষ্ট মান আছে কি না খোঁজার (Search) প্যাটার্নে শুরুতে ফ্ল্যাগ চলকের মান সাধারণত কী ধরা হয়?', ['<span class="mono">found = True</span>', '<span class="mono">found = 1</span>', '<span class="mono">found = False</span>', '<span class="mono">found = None</span>'], 2, 'শুরুতে <span class="mono">found = False</span> ধরে খুঁজতে হয় এবং মানটি পেলে <span class="mono">found = True</span> করা হয়। শুরুতেই <span class="mono">True</span> ধরলে মান না পেলেও “পাওয়া গেছে” দেখাবে!'],
+    ['<span class="mono">n = 0</span> হলে <span class="mono">s = 0</span>-এর পর <span class="mono">for i in range(1, n + 1): s += i</span> চালালে শেষে <span class="mono">s</span>-এর মান কত হবে?', ['<span class="mono">1</span>', '<span class="mono">-1</span>', 'ত্রুটি দেখাবে', '<span class="mono">0</span>'], 3, '<span class="mono">n = 0</span> হলে <span class="mono">range(1, 1)</span> খালি হয়, তাই লুপ ০ বার চলে এবং <span class="mono">s</span> আগের মান <span class="mono">0</span>-ই থাকে। কোনো ত্রুটি হয় না।'],
+    ['ফ্যাক্টোরিয়াল বের করার লুপে <span class="mono">fact = 1</span> দিয়ে শুরু করলে <span class="mono">n = 0</span>-এর জন্য ফলাফল কী আসে?', ['<span class="mono">1</span> (কারণ \(0! = 1\))', '<span class="mono">0</span>', '<span class="mono">ValueError</span>', 'অসীম লুপ'], 0, '<span class="mono">range(1, 1)</span> খালি হওয়ায় লুপ ০ বার চলে এবং <span class="mono">fact = 1</span> থাকে, যা গাণিতিক সংজ্ঞা \(0! = 1\)-এর সাথে হুবহু মেলে। <span class="mono">fact = 0</span> ধরলে সব ফ্যাক্টোরিয়ালই 0 হয়ে যেত।'],
+    ['ইউক্লিডের পদ্ধতিতে <span class="mono">a, b = 36, 15</span> দিয়ে <span class="mono">while b != 0: a, b = b, a % b</span> চালালে শেষে <span class="mono">a</span>-এর মান কত হবে?', ['<span class="mono">6</span>', '<span class="mono">5</span>', '<span class="mono">3</span>', '<span class="mono">15</span>'], 2, 'ধাপ ১: <span class="mono">(15, 36 % 15 = 6)</span>; ধাপ ২: <span class="mono">(6, 15 % 6 = 3)</span>; ধাপ ৩: <span class="mono">(3, 6 % 3 = 0)</span> → <span class="mono">a = 3</span>। 6 শুধু প্রথম ভাগশেষ, চূড়ান্ত গ.সা.গু. নয়।'],
+    ['নিচের কোন সংখ্যাটি মৌলিক সংখ্যা <b>নয়</b>?', ['2', '1', '19', '29'], 1, 'মৌলিক সংখ্যার ঠিক দুটি ভিন্ন উৎপাদক থাকতে হয়; 1-এর উৎপাদক মাত্র একটি, তাই 1 মৌলিক নয়। 2 একমাত্র জোড় মৌলিক সংখ্যা (উৎপাদক 1 ও 2)।'],
+    ['আউটার লুপ ৩ বার এবং প্রতি আউটার ধাপে ইনার লুপ ৫ বার চললে ইনার লুপের ভেতরের <span class="mono">print</span> মোট কতবার চলবে?', ['১৫ বার', '৮ বার', '৫ বার', '৩ বার'], 0, 'আউটারের প্রতিটি ধাপে ইনার ৫ বার করে চলে, তাই মোট \(3 \times 5 = 15\) বার। অনেকেই ভুল করে \(3 + 5 = 8\) ভেবে বসেন, কিন্তু নেস্টেড লুপে ধাপ গুণ হয়।'],
+    ['<span class="mono">for i in range(1, 6):</span>-এর ভেতরে <span class="mono">for j in range(1, i + 1): print("*", end=" ")</span> থাকলে মোট কয়টি তারা (<span class="mono">*</span>) প্রিন্ট হবে?', ['৫টি', '১০টি', '২৫টি', '১৫টি'], 3, '<span class="mono">i = 1, 2, 3, 4, 5</span>-এর জন্য তারা প্রিন্ট হয় \(1 + 2 + 3 + 4 + 5 = 15\)টি। ২৫টি হতো যদি ইনার লুপ প্রতিবার <span class="mono">range(1, 6)</span> (আয়তক্ষেত্র) হতো।'],
+    ['<span class="mono">print(i, end="")</span> এবং <span class="mono">print(i, end=" ")</span>-এর মূল পার্থক্য কী?', ['প্রথমটিতে নতুন লাইন হয়, দ্বিতীয়টিতে হয় না', 'প্রথমটিতে সংখ্যার মাঝে ফাঁকা থাকে না, দ্বিতীয়টিতে ১টি স্পেস থাকে', 'প্রথমটিতে ত্রুটি হয়, দ্বিতীয়টিতে হয় না', 'দুটোর আউটপুট হুবহু এক'], 1, '<span class="mono">end=""</span> খালি স্ট্রিং হওয়ায় সংখ্যাগুলো লেগে গিয়ে <span class="mono">123</span> দেখায়; <span class="mono">end=" "</span> দিলে মাঝে স্পেস থেকে <span class="mono">1 2 3</span> দেখায়। কোনোটিতেই নতুন লাইন হয় না।'],
+    ['তুলনা করার সময় <span class="mono">if x == 10:</span>-এর বদলে ভুলে <span class="mono">if x = 10:</span> লিখলে পাইথনে কী ঘটবে?', ['<span class="mono">x</span>-এর মান 10 হয়ে শর্ত সত্য হবে', 'শর্ত মিথ্যা হবে', '<span class="mono">SyntaxError</span> দেখাবে', '<span class="mono">IndentationError</span> দেখাবে'], 2, 'পাইথনে <span class="mono">=</span> হলো মান বসানোর (assignment) অপারেটর, তুলনার নয়; তাই <span class="mono">if</span> শর্তে <span class="mono">=</span> লিখলে সরাসরি <span class="mono">SyntaxError</span> হয়। এটি চুপচাপ সত্য হয় না।']
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
