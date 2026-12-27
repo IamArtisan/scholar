@@ -19,8 +19,11 @@
 <link rel="stylesheet" href="/assets/css/chapter.css">
 <style>
 .stage svg{touch-action:auto}
-.mono,code,pre,.c-panel,.c-code,.work .calc,.readout dd,.expr-grid button.b,.trace-t td,.blk-code{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+.mono,code,pre,.c-panel,.c-code,.work .calc,.readout dd,.expr-grid button.b,.trace-t td,.blk-code,.stage svg text{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
 .mono{overflow-wrap:anywhere}
+.mono.pre{white-space:pre-wrap}
+.t .mono{overflow-wrap:normal}
+.t td:first-child .mono{white-space:nowrap}
 .work ol{grid-template-columns:minmax(0,1fr)}
 .work .calc{white-space:normal;overflow-wrap:anywhere}
 .btns button.b{min-height:44px;padding:6px 14px}
@@ -33,8 +36,9 @@
 .c-block{background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:12px 16px;margin:12px 0;overflow-x:auto}
 .c-block pre{margin:0;font-family:var(--mono);font-size:14.5px;line-height:1.65;color:var(--ink)}
 .c-panel{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:8px 10px;font-family:var(--mono);font-size:13.5px;line-height:1.6;overflow-x:auto}
-.c-line{display:flex;gap:8px;padding:2px 6px;border-radius:8px;white-space:pre}
-.c-line .ln{color:var(--muted);min-width:18px;text-align:right;user-select:none}
+.c-line{display:flex;gap:8px;padding:2px 6px;border-radius:8px;white-space:pre-wrap}
+.c-line .ln{color:var(--muted);min-width:18px;text-align:right;user-select:none;flex:none}
+.c-line span:last-child{min-width:0}
 .c-line.active{background:var(--sky);color:var(--ink);font-weight:600}
 .c-line.miss{background:var(--bad-bg);color:var(--bad)}
 .c-line.hit{background:var(--good-bg);color:var(--good);font-weight:700}
@@ -199,7 +203,7 @@ int main(void) {          // ৪. মেইন ফাংশন (এখান থ
         <button class="b" type="button" data-t="char">char (1 B)</button>
       </div>
       <div id="memNumCtrl">
-        <div class="ctrl"><label for="memVal">মান নির্বাচন করো</label><input type="range" id="memVal" min="-50" max="50" step="0.1" value="12"><output id="memValo">12</output></div>
+        <div class="ctrl"><label for="memVal">মান নির্বাচন করো</label><input type="range" id="memVal" min="-50" max="50" step="0.01" value="12"><output id="memValo">12</output></div>
         <div class="btns" id="memNumPre">
           <button class="b" type="button" data-v="0">0</button>
           <button class="b" type="button" data-v="7.9">7.9 (ছাঁটাই দেখো)</button>
@@ -264,7 +268,7 @@ printf(&quot;Age: %d\nHeight: %.2f m\n&quot;, age, height);</code></pre></div>
 <div class="tw"><table class="t">
 <tr><th>স্পেসিফায়ার / চিহ্ন</th><th>কাজ</th><th>উদাহরণ আউটপুট</th></tr>
 <tr><td><span class="mono">%d</span></td><td>সাইনড পূর্ণসংখ্যা (<span class="mono">int</span>)</td><td><span class="mono">42</span>, <span class="mono">-7</span></td></tr>
-<tr><td><span class="mono">%5d</span></td><td>অন্তত ৫ ঘর প্রশস্ত ক্ষেত্র (ডানে সাজানো)</td><td><span class="mono">    4</span> (৪টি ফাঁকা ঘর + 4)</td></tr>
+<tr><td><span class="mono">%5d</span></td><td>অন্তত ৫ ঘর প্রশস্ত ক্ষেত্র (ডানে সাজানো)</td><td><span class="mono pre">    4</span> (৪টি ফাঁকা ঘর + 4)</td></tr>
 <tr><td><span class="mono">%f</span> / <span class="mono">%.2f</span></td><td>দশমিক সংখ্যা (ডিফল্ট ৬ ঘর / ঠিক ২ ঘর)</td><td><span class="mono">145.678000</span> / <span class="mono">145.68</span></td></tr>
 <tr><td><span class="mono">%lf</span></td><td><span class="mono">scanf()</span>-এ <span class="mono">double</span> ইনপুট নেওয়ার জন্য</td><td><span class="mono">scanf(&quot;%lf&quot;, &amp;x);</span></td></tr>
 <tr><td><span class="mono">%c</span></td><td>একক বর্ণ (<span class="mono">char</span>)</td><td><span class="mono">A</span></td></tr>
@@ -277,11 +281,11 @@ printf(&quot;Age: %d\nHeight: %.2f m\n&quot;, age, height);</code></pre></div>
 <div class="row"><b>প্রদত্ত</b><div><span class="mono">price = 145.678</span>, <span class="mono">qty = 4</span></div></div>
 <div class="row idea"><b>ধারণা</b><div><span class="mono">%5d</span> অন্তত ৫ ঘর জুড়ে সংখ্যা ছাপে (বামে ৪টি স্পেস), আর <span class="mono">%.2f</span> দশমিকের পর ২ ঘরে রাউন্ড করে।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
-  <li><span class="mono">%5d</span>-এ <span class="mono">4</span> ছাপতে বামে ৪টি ফাঁকা ঘর বসবে: <span class="mono">    4</span>।</li>
+  <li><span class="mono">%5d</span>-এ <span class="mono">4</span> ছাপতে বামে ৪টি ফাঁকা ঘর বসবে: <span class="mono pre">    4</span>।</li>
   <li><span class="mono">145.678</span>-কে ২ ঘরে রাউন্ড করলে হয় <span class="mono">145.68</span>।</li>
   <li><span class="mono">qty * price = 4 * 145.678 = 582.712</span>; ২ ঘরে রাউন্ড করলে <span class="mono">582.71</span>।</li>
 </ol></div>
-<span class="ans"><span class="mono">qty=    4 price=145.68 total=582.71</span></span></div></details>
+<span class="ans"><span class="mono pre">qty=    4 price=145.68 total=582.71</span></span></div></details>
 
 <details class="ex"><summary><span class="q"><b>উদাহরণ ৫:</b> সেলসিয়াস (<span class="mono">C = 37.0</span>) তাপমাত্রাকে ফারেনহাইটে রূপান্তরের C প্রোগ্রামে <span class="mono">(9 / 5) * C + 32</span> লিখলে ভুল উত্তর আসে কেন? সঠিক মান ও প্রোগ্রাম দেখাও।</span></summary><div class="sol">
 <div class="row"><b>প্রদত্ত</b><div><span class="mono">C = 37.0</span>, সূত্র <span class="mono">F = (9 / 5) × C + 32</span></div></div>
@@ -681,7 +685,7 @@ int main(void) {
 <script src="/assets/js/chapter.js"></script>
 <script>
 (function () {
-  const { $, $$, bn, fmt, el, arrow, text, readout, work, bindRange } = Scholar;
+  const { $, $$, bn, fmt, el, arrow, text, readout, work, bindRange, loop } = Scholar;
   const L = IctC;
 
   /* ---------- 1. Hero Lab: C Program Block Stack ---------- */
@@ -903,13 +907,25 @@ int main(void) {
       el('text', { x: 210, y: 73, 'text-anchor': 'middle', style: 'fill:var(--ink);font-family:var(--mono);font-size:17px;font-weight:700', text: res.expr.code }, svg);
 
       // Step cards
+      const fitSvgText = (txt, maxChars) => {
+        if (txt.startsWith('বাম পাশ 0')) return '0 && (...) → 0 (শর্ট-সার্কিট)';
+        if (txt.length <= maxChars) return txt;
+        const words = txt.split(' ');
+        let out = '';
+        for (const w of words) {
+          const next = out ? out + ' ' + w : w;
+          if (next.length > maxChars - 1) break;
+          out = next;
+        }
+        return (out || txt.slice(0, maxChars - 1)) + '…';
+      };
       const st = res.steps;
       const cardY = 100;
       const cardH = Math.min(34, Math.floor(78 / Math.max(1, st.length)) - 4);
       st.forEach((s, idx) => {
         const y = cardY + idx * (cardH + 5);
         el('rect', { x: 24, y, width: 372, height: cardH, rx: 8, style: 'fill:var(--paper);stroke:var(--rule);stroke-width:1.2' }, svg);
-        el('text', { x: 34, y: y + cardH / 2 + 4, style: 'fill:var(--ink);font-family:var(--mono);font-size:12px', text: s[1].slice(0, 52) }, svg);
+        el('text', { x: 34, y: y + cardH / 2 + 4, style: 'fill:var(--ink);font-family:var(--mono);font-size:11.5px', text: fitSvgText(s[1], 46) }, svg);
       });
 
       // Result box
@@ -1058,8 +1074,7 @@ int main(void) {
     let probId = 'largest3';
     let runData = null;
     let stepIdx = 0;
-    let playing = false;
-    let timer = null;
+    let acc = 0;
 
     const LAYOUTS = {
       largest3: {
@@ -1131,9 +1146,23 @@ int main(void) {
       }
     };
 
+    const anim = loop((dt) => {
+      if (!runData) { stopPlay(); return false; }
+      acc += dt;
+      if (acc < 0.9) return;
+      acc -= 0.9;
+      if (stepIdx < runData.steps.length - 1) {
+        stepIdx++;
+        renderAll();
+      } else {
+        stopPlay();
+        return false;
+      }
+    });
+
     function stopPlay() {
-      playing = false;
-      if (timer) { clearInterval(timer); timer = null; }
+      anim.stop();
+      acc = 0;
       playBtn.textContent = '▶ চালাও';
     }
 
@@ -1275,19 +1304,16 @@ int main(void) {
     });
     playBtn.addEventListener('click', () => {
       if (!runData) return;
-      if (playing) { stopPlay(); return; }
+      if (anim.running) { stopPlay(); return; }
       if (stepIdx >= runData.steps.length - 1) stepIdx = 0;
-      playing = true;
-      playBtn.textContent = '⏸ থামাও';
+      acc = 0;
       renderAll();
-      timer = setInterval(() => {
-        if (stepIdx < runData.steps.length - 1) {
-          stepIdx++;
-          renderAll();
-        } else {
-          stopPlay();
-        }
-      }, 900);
+      if (!anim.start()) {
+        stepIdx = runData.steps.length - 1;
+        renderAll();
+        return;
+      }
+      playBtn.textContent = '⏸ থামাও';
     });
 
     recompute();
