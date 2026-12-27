@@ -768,6 +768,7 @@ button.b { min-height: 40px; }
       const y = pts[i].y + (pts[i + 1].y - pts[i].y) * frac;
       renderHook({ x, y });
     });
+    if (!hookAnim.start()) renderHook(pts[pts.length - 1]); // reduced motion: show the message at its end
   }
 
   $('#hookSend').addEventListener('click', animateHookPacket);
@@ -1276,6 +1277,12 @@ button.b { min-height: 40px; }
         osiCtl.upd();
       }
     });
+    if (!osiLoopHandle.start()) { // reduced motion: go straight to the last step
+      osiPlaying = false;
+      $('#osiPlay').textContent = 'চালু করো';
+      $('#osiStep').value = 14;
+      osiCtl.upd();
+    }
   });
   osiCtl.upd();
 

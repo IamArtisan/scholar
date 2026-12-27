@@ -168,7 +168,7 @@ test('DNA complement and recombinant DNA: WE 1.7, MCQ 15, presets, invalid', () 
 
   // Recombine every preset
   for (const p of L.GENE_PRESETS) {
-    const rec = L.recombineDNA('GAATTC', 'CTTAAG', p.gene);
+    const rec = L.recombineDNA('GAATTC', 'GAATTC', p.gene);
     assert.equal(rec.totalLen, 6 + 6 + p.gene.length);
     assert.equal(rec.sense.length, rec.complement.length);
     assert.ok(Number.isFinite(rec.gcPct));

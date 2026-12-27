@@ -781,9 +781,15 @@ int main(void) {
       playing = !playing;
       playBtn.textContent = playing ? '⏸ থামাও' : '▶ দৌড়াও';
       accum = 0;
+      if (playing && !anim.start() && !anim.running) { // reduced motion: go straight to the last step
+        playing = false;
+        playBtn.textContent = '▶ দৌড়াও';
+        stepIdx = data.steps.length - 1;
+        draw();
+      }
     });
-    Scholar.loop(dt => {
-      if (!playing || !data) return;
+    const anim = Scholar.loop(dt => {
+      if (!playing || !data) return false;
       accum += dt;
       if (accum >= 0.55) {
         accum = 0;
@@ -892,9 +898,15 @@ int main(void) {
       playing = !playing;
       playBtn.textContent = playing ? '⏸ থামাও' : '▶ চালাও';
       accum = 0;
+      if (playing && !anim.start() && !anim.running) { // reduced motion: go straight to the last step
+        playing = false;
+        playBtn.textContent = '▶ চালাও';
+        stepIdx = trace.steps.length - 1;
+        draw();
+      }
     });
-    Scholar.loop(dt => {
-      if (!playing || !trace) return;
+    const anim = Scholar.loop(dt => {
+      if (!playing || !trace) return false;
       accum += dt;
       if (accum >= 0.45) {
         accum = 0;
@@ -1163,9 +1175,15 @@ int main(void) {
       playing = !playing;
       playBtn.textContent = playing ? '⏸ থামাও' : '▶ চালাও';
       accum = 0;
+      if (playing && !anim.start() && !anim.running) { // reduced motion: go straight to the last step
+        playing = false;
+        playBtn.textContent = '▶ চালাও';
+        stepIdx = res.steps.length - 1;
+        draw();
+      }
     });
-    Scholar.loop(dt => {
-      if (!playing || !res) return;
+    const anim = Scholar.loop(dt => {
+      if (!playing || !res) return false;
       accum += dt;
       if (accum >= 0.55) {
         accum = 0;
@@ -1263,9 +1281,15 @@ int main(void) {
       playing = !playing;
       playBtn.textContent = playing ? '⏸ থামাও' : '▶ চালাও';
       accum = 0;
+      if (playing && !anim.start() && !anim.running) { // reduced motion: go straight to the last step
+        playing = false;
+        playBtn.textContent = '▶ চালাও';
+        stepIdx = trace.steps.length - 1;
+        draw();
+      }
     });
-    Scholar.loop(dt => {
-      if (!playing || !trace) return;
+    const anim = Scholar.loop(dt => {
+      if (!playing || !trace) return false;
       accum += dt;
       if (accum >= 0.9) {
         accum = 0;
