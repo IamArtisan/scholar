@@ -94,22 +94,23 @@
 
   /* ---------- hook lab: Dhaka to village hop-by-hop routing ---------- */
   const HOOK_NODES = [
-    { id: 'dhaka', bn: 'ঢাকার ফোন', x: 52, y: 112 },
-    { id: 'tower1', bn: 'ঢাকা টাওয়ার', x: 158, y: 112 },
-    { id: 'isp', bn: 'আইএসপি কোর', x: 280, y: 66 },
-    { id: 'fibre', bn: 'জেলা ফাইবার', x: 404, y: 158 },
-    { id: 'tower2', bn: 'গ্রামের টাওয়ার', x: 518, y: 112 },
-    { id: 'village', bn: 'গ্রামের ফোন', x: 618, y: 112 }
+    { id: 'dhaka', bn: 'ঢাকার ফোন', x: 52, y: 72 },
+    { id: 'tower1', bn: 'ঢাকা টাওয়ার', x: 190, y: 72 },
+    { id: 'isp', bn: 'আইএসপি কোর', x: 330, y: 72 },
+    { id: 'fibre', bn: 'জেলা ফাইবার', x: 330, y: 222 },
+    { id: 'tower2', bn: 'গ্রামের টাওয়ার', x: 190, y: 222 },
+    { id: 'village', bn: 'গ্রামের ফোন', x: 52, y: 222 }
   ];
 
+  // lx, ly, anchor, lines: where the label goes; cutAt: where the ✕ sits (the two backups cross in the middle)
   const HOOK_LINKS = [
-    { id: 'dhaka-tower1', from: 'dhaka', to: 'tower1', ms: 5, label: '4G', primary: true },
-    { id: 'tower1-isp', from: 'tower1', to: 'isp', ms: 8, label: 'ফাইবার', primary: true },
-    { id: 'isp-fibre', from: 'isp', to: 'fibre', ms: 14, label: 'ব্যাকবোন', primary: true },
-    { id: 'fibre-tower2', from: 'fibre', to: 'tower2', ms: 9, label: 'ফাইবার', primary: true },
-    { id: 'tower2-village', from: 'tower2', to: 'village', ms: 6, label: '4G', primary: true },
-    { id: 'tower1-fibre', from: 'tower1', to: 'fibre', ms: 28, label: 'বিকল্প মাইক্রোওয়েভ', primary: false },
-    { id: 'isp-tower2', from: 'isp', to: 'tower2', ms: 32, label: 'বিকল্প রেডিও', primary: false }
+    { id: 'dhaka-tower1', from: 'dhaka', to: 'tower1', ms: 5, label: '4G', primary: true, lx: 121, ly: 62, anchor: 'middle', lines: ['4G ৫ ms'] },
+    { id: 'tower1-isp', from: 'tower1', to: 'isp', ms: 8, label: 'ফাইবার', primary: true, lx: 260, ly: 62, anchor: 'middle', lines: ['ফাইবার ৮ ms'] },
+    { id: 'isp-fibre', from: 'isp', to: 'fibre', ms: 14, label: 'ব্যাকবোন', primary: true, lx: 342, ly: 143, anchor: 'start', lines: ['ব্যাকবোন', '১৪ ms'] },
+    { id: 'fibre-tower2', from: 'fibre', to: 'tower2', ms: 9, label: 'ফাইবার', primary: true, lx: 260, ly: 240, anchor: 'middle', lines: ['ফাইবার ৯ ms'] },
+    { id: 'tower2-village', from: 'tower2', to: 'village', ms: 6, label: '4G', primary: true, lx: 121, ly: 240, anchor: 'middle', lines: ['4G ৬ ms'] },
+    { id: 'tower1-fibre', from: 'tower1', to: 'fibre', ms: 28, label: 'বিকল্প মাইক্রোওয়েভ', primary: false, cutAt: 0.27, lx: 196, ly: 118, anchor: 'end', lines: ['বিকল্প মাইক্রোওয়েভ', '২৮ ms'] },
+    { id: 'isp-tower2', from: 'isp', to: 'tower2', ms: 32, label: 'বিকল্প রেডিও', primary: false, cutAt: 0.73, lx: 196, ly: 170, anchor: 'end', lines: ['বিকল্প রেডিও', '৩২ ms'] }
   ];
 
   function hookRoute(cutLinks = []) {
