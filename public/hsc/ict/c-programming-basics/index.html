@@ -1,0 +1,1436 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>সি ভাষার শুরু (এইচএসসি ২০২৭) · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC | Scholar</title>
+<meta name="description" content="এইচএসসি ২০২৭ তথ্য ও যোগাযোগ প্রযুক্তি অধ্যায় ৫: সি (C) প্রোগ্রামের গঠন, ডেটা টাইপ, চলক, ধ্রুবক, কীওয়ার্ড, printf ও scanf, ফরম্যাট স্পেসিফায়ার, অপারেটর ও প্রাধান্যক্রম, if-else, else-if, switch-case এবং প্রবাহচিত্র থেকে C কোড। পাঁচটি ইন্টারঅ্যাকটিভ ল্যাব, ১০টি উদাহরণ, ৪টি সৃজনশীল প্রশ্ন ও ২২টি MCQ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/ict/c-programming-basics/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="সি ভাষার শুরু (এইচএসসি ২০২৭) · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/ict/c-programming-basics/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+.stage svg{touch-action:auto}
+.mono,code,pre,.c-panel,.c-code,.work .calc,.readout dd,.expr-grid button.b,.trace-t td,.blk-code{font-variant-ligatures:none!important;font-feature-settings:"liga" 0,"calt" 0!important}
+.mono{overflow-wrap:anywhere}
+.work ol{grid-template-columns:minmax(0,1fr)}
+.work .calc{white-space:normal;overflow-wrap:anywhere}
+.btns button.b{min-height:44px;padding:6px 14px}
+.syllabus-banner{background:var(--butter);color:var(--ink);border:1px solid var(--rule);border-radius:16px;padding:10px 14px;margin:10px 0 16px;font-size:15px;line-height:1.55}
+.syllabus-banner a{color:var(--a);font-weight:700}
+.verdict{font-weight:600;border-radius:14px;padding:10px 14px;margin:0;font-size:15px;line-height:1.55}
+.verdict.ok{background:var(--good-bg);color:var(--good)}
+.verdict.no{background:var(--bad-bg);color:var(--bad)}
+.verdict.warn{background:var(--butter);color:var(--ink)}
+.c-block{background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:12px 16px;margin:12px 0;overflow-x:auto}
+.c-block pre{margin:0;font-family:var(--mono);font-size:14.5px;line-height:1.65;color:var(--ink)}
+.c-panel{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:8px 10px;font-family:var(--mono);font-size:13.5px;line-height:1.6;overflow-x:auto}
+.c-line{display:flex;gap:8px;padding:2px 6px;border-radius:8px;white-space:pre}
+.c-line .ln{color:var(--muted);min-width:18px;text-align:right;user-select:none}
+.c-line.active{background:var(--sky);color:var(--ink);font-weight:600}
+.c-line.miss{background:var(--bad-bg);color:var(--bad)}
+.c-line.hit{background:var(--good-bg);color:var(--good);font-weight:700}
+.blk-list{display:grid;gap:6px}
+.blk-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--paper);border:2px solid var(--rule);border-radius:14px;padding:6px 10px;font-size:14px}
+.blk-item.is-off{border-style:dashed;border-color:var(--bad);background:var(--bad-bg)}
+.blk-item.is-warn{border-style:dashed;border-color:var(--muted);background:var(--butter);color:var(--ink)}
+.blk-meta{display:grid;gap:2px;min-width:0}
+.blk-code{font-family:var(--mono);font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.blk-role{font-size:12.5px;color:var(--muted)}
+.blk-item.is-off .blk-role{color:var(--bad)}
+.blk-item.is-warn .blk-role{color:var(--ink)}
+.blk-toggle{min-width:74px;min-height:40px;border:1px solid var(--grid-strong);background:var(--sheet);color:var(--ink);border-radius:10px;font:600 13.5px var(--body);cursor:pointer;padding:0 10px;flex:none}
+.blk-toggle:hover{border-color:var(--ink)}
+.expr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:6px}
+.expr-grid button.b{font-family:var(--mono);font-size:13px;padding:6px 10px;min-height:44px;text-align:center}
+.trace-wrap{margin:10px 14px 14px;background:var(--paper);border:1px solid var(--rule);border-radius:16px;padding:10px 12px;overflow-x:auto}
+.trace-wrap h6{margin:0 0 6px;font-family:var(--display);font-size:16px;font-weight:700}
+.trace-t{width:100%;border-collapse:collapse;font-size:13.5px}
+.trace-t th,.trace-t td{border-bottom:1px solid var(--rule);padding:5px 8px;text-align:left;font-family:var(--mono)}
+.trace-t th{color:var(--muted);font-family:var(--body);font-weight:600}
+.trace-t tr.cur td{background:var(--sky);color:var(--ink);font-weight:600}
+.type-badge{display:inline-block;font-family:var(--mono);font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;vertical-align:1px}
+.t-int{background:var(--sky);color:var(--ink)}
+.t-double{background:var(--mint);color:var(--ink)}
+.t-char{background:var(--butter);color:var(--ink)}
+.t-err{background:var(--bad-bg);color:var(--bad)}
+.char-row{display:flex;flex-wrap:wrap;gap:6px}
+.char-row button.b{min-width:44px;min-height:44px;font-family:var(--mono);font-size:15px}
+.num-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:480px){.num-grid{grid-template-columns:minmax(0,1fr)}}
+.inp-box{display:grid;gap:4px}
+.inp-box label{font-weight:600;font-size:14px}
+.inp-box input{width:100%;min-width:0;min-height:44px;font-family:var(--mono);font-size:16px;padding:6px 10px;border:2px solid var(--grid-strong);border-radius:12px;background:var(--paper);color:var(--ink)}
+.inp-box input:focus{outline:none;border-color:var(--a)}
+</style>
+</head>
+<body data-chapter="hsc/ict/c-programming-basics" data-chapter-title="সি ভাষার শুরু (এইচএসসি ২০২৭)" data-chapter-sub="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৫">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/ict/">তথ্য ও যোগাযোগ প্রযুক্তি</a><span class="sep">/</span><b aria-current="page">৫. সি ভাষার শুরু (এইচএসসি ২০২৭)</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৫ · সি প্রোগ্রামিং</div>
+  <h1>সি ভাষার শুরু (এইচএসসি ২০২৭)<span class="en">C Programming Basics (HSC 2027)</span></h1>
+  <div class="syllabus-banner"><b>সিলেবাস নোট:</b> এই পাঠটি <b>এইচএসসি ২০২৭</b> পরীক্ষার্থীদের জন্য, যাদের সংস্করণে অধ্যায় ৫-এ <b>C ভাষা</b> রয়েছে। ২০২৬–২০২৭ শিক্ষাবর্ষের নতুন বইয়ের পাইথন পাঠের জন্য দেখো <a href="/hsc/ict/programming-basics/">প্রোগ্রামিংয়ের ধারণা ও পাইথনের শুরু</a>, <a href="/hsc/ict/python-conditions-and-loops/">পাইথনে শর্ত ও লুপ</a> ও <a href="/hsc/ict/python-data-and-functions/">পাইথনে ডেটা স্ট্রাকচার, ফাংশন ও ফাইল</a>।</div>
+  <p class="lead">একটি C প্রোগ্রাম যেন পরপর সাজানো কয়েকটি কাঠামোগত ব্লক। নিচের যেকোনো একটি ব্লক—যেমন হেডার ফাইল, <span class="mono">main()</span>, বা একটি ছোট্ট সেমিকোলন (<span class="mono">;</span>)—টেনে সরিয়ে দেখো, কম্পাইলার সাথে সাথে কী ত্রুটি ধরে!</p>
+
+  <div class="lab" id="stackLab">
+    <div class="lab-head"><b>C প্রোগ্রামের ব্লক স্ট্যাক</b><span class="tag">যেকোনো ব্লক সরিয়ে কম্পাইলারের প্রতিক্রিয়া দেখো</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="stackSvg" viewBox="0 0 420 326" role="img" aria-label="একটি সম্পূর্ণ C প্রোগ্রামের ৬টি ব্লকের স্ট্যাক এবং সরিয়ে নিলে যে কম্পাইল ত্রুটি দেখা দেয়"></svg></div>
+      <div class="controls">
+        <div class="btns" id="stackPre">
+          <button class="b on" type="button" data-p="all">সব ঠিক আছে</button>
+          <button class="b" type="button" data-p="noInclude">হেডার সরাও</button>
+          <button class="b" type="button" data-p="noMain">main সরাও</button>
+          <button class="b" type="button" data-p="noSemi">সেমিকোলন সরাও</button>
+          <button class="b" type="button" data-p="noBrace">শেষ ব্রেস সরাও</button>
+          <button class="b" type="button" data-p="noRet">return 0 সরাও</button>
+        </div>
+        <div class="blk-list" id="blkList" aria-label="C প্রোগ্রামের ব্লকগুলো"></div>
+        <p class="verdict ok" id="stackMsg" aria-live="polite"></p>
+        <dl class="readout" id="stackOut"></dl>
+      </div>
+    </div>
+    <div class="work">
+      <h6>কম্পাইলার ধাপে ধাপে যা যাচাই করল</h6>
+      <ol id="stackWork"></ol>
+    </div>
+  </div>
+</header>
+
+<!-- 5.1 -->
+<section class="chap" id="c-structure" data-title="সি ভাষার গঠন" data-n="৫.১">
+<div class="sec-head"><span class="num">৫.১</span><h2>সি ভাষার পরিচিতি ও প্রোগ্রামের গঠন<span class="en">Introduction and Structure of a C Program</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রোগ্রামিং ভাষার পাঁচ প্রজন্ম, অনুবাদক প্রোগ্রাম (কম্পাইলার বনাম ইন্টারপ্রেটার), অ্যালগরিদম ও প্রবাহচিত্রের সাধারণ নিয়মগুলো ইতিমধ্যে <a href="/hsc/ict/programming-basics/">প্রোগ্রামিংয়ের ধারণা ও পাইথনের শুরু</a> অধ্যায়ে আলোচনা করা হয়েছে। এখানে আমরা সরাসরি <b>C (সি)</b> প্রোগ্রামিং ভাষার গঠন ও ব্যবহার শিখব।</p>
+<p>১৯৭২ সালে যুক্তরাষ্ট্রের বেল ল্যাবরেটরিতে <b>ডেনিস রিচি (Dennis Ritchie)</b> ইউনিক্স (UNIX) অপারেটিং সিস্টেম তৈরির জন্য C ভাষা উদ্ভাবন করেন। C একটি <b>কাঠামোগত (structured)</b> ও কম্পাইলার-ভিত্তিক প্রোগ্রামিং ভাষা। এতে উচ্চস্তরের ভাষার সহজ গঠন এবং নিম্নস্তরের হার্ডওয়্যার নিয়ন্ত্রণের ক্ষমতা দুটিই থাকায় অনেকেই একে <b>মধ্যস্তরের ভাষা (mid-level language)</b> বলেন।</p>
+
+<h3>একটি আদর্শ C প্রোগ্রামের অংশসমূহ</h3>
+<p>বাংলাদেশের যেকোনো কলেজের পরীক্ষাগারে তুমি যখন প্রথম C প্রোগ্রাম লিখবে, তার কাঠামো হবে নিচের মতো:</p>
+<div class="c-block"><pre><code>/* ১. ডকুমেন্টেশন: দুটি সংখ্যার যোগফল */
+#include &lt;stdio.h&gt;        // ২. লিংক সেকশন (হেডার ফাইল)
+#define BONUS 5           // ৩. ডেফিনিশন (প্রতীকী ধ্রুবক)
+
+int main(void) {          // ৪. মেইন ফাংশন (এখান থেকেই নির্বাহ শুরু)
+    int a = 12, b = 8;    // ৫. চলক ঘোষণা (Declaration)
+    int total = a + b + BONUS;
+    printf(&quot;Total = %d\n&quot;, total);   // ৬. নির্বাহযোগ্য স্টেটমেন্ট
+    return 0;             // ৭. অপারেটিং সিস্টেমে সফল সমাপ্তি (0) ফেরত
+}</code></pre></div>
+
+<ol class="method">
+  <li><span><b>কমেন্ট বা মন্তব্য (Comments):</b> <span class="mono">//</span> দিয়ে এক লাইনের এবং <span class="mono">/* ... */</span> দিয়ে একাধিক লাইনের ব্যাখ্যা লেখা হয়। কম্পাইলার কমেন্ট উপেক্ষা করে।</span></li>
+  <li><span><b>প্রিপ্রসেসর ও হেডার ফাইল (<span class="mono">#include &lt;stdio.h&gt;</span>):</b> <span class="mono">#</span> চিহ্ন দিয়ে শুরু হওয়া লাইনকে প্রিপ্রসেসর ডিরেক্টিভ বলে। <span class="mono">stdio.h</span> (Standard Input Output) ফাইলে <span class="mono">printf()</span> ও <span class="mono">scanf()</span>-এর ঘোষণা থাকে। এর শেষে সেমিকোলন বসে না।</span></li>
+  <li><span><b>মেইন ফাংশন (<span class="mono">int main(void)</span>):</b> প্রতিটি C প্রোগ্রামে ঠিক একটি <span class="mono">main()</span> ফাংশন থাকতেই হয়; প্রোগ্রাম চলা শুরু হয় এখান থেকেই।</span></li>
+  <li><span><b>ব্লক ও সেমিকোলন:</b> ফাংশনের দেহ <span class="mono">{</span> এবং <span class="mono">}</span> কার্লি ব্রেসের ভেতর থাকে। প্রতিটি স্টেটমেন্টের শেষে <b>সেমিকোলন (<span class="mono">;</span>)</b> দেওয়া বাধ্যতামূলক।</span></li>
+  <li><span><b>কেস-সেন্সিটিভ (Case-Sensitive):</b> C ভাষায় বড় হাতের ও ছোট হাতের অক্ষর আলাদা। তাই <span class="mono">main</span> আর <span class="mono">Main</span> এক নয়, <span class="mono">printf</span> আর <span class="mono">Printf</span> এক নয়।</span></li>
+</ol>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১:</b> নিচের C প্রোগ্রামটিতে তিনটি সিনট্যাক্স ভুল রয়েছে। প্রতিটি ভুল খুঁজে বের করো এবং সঠিক কোড লেখো:<br><span class="mono">#include &lt;stdio.h&gt;;</span> / <span class="mono">int Main(void) { int x = 10 printf(&quot;%d&quot;, x); return 0; }</span></span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>C প্রিপ্রসেসর লাইনে সেমিকোলন থাকে না, ভাষাটি কেস-সেন্সিটিভ (<span class="mono">main</span> ছোট হাতের), আর প্রতিটি স্টেটমেন্টের শেষে <span class="mono">;</span> দিতে হয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>ভুল ১: <span class="mono">#include &lt;stdio.h&gt;;</span> — হেডার ফাইলের শেষে সেমিকোলন থাকবে না।</li>
+  <li>ভুল ২: <span class="mono">Main</span> — বড় হাতের M হওয়ায় লিংকার <span class="mono">main</span> ফাংশন খুঁজে পাবে না; লিখতে হবে <span class="mono">main</span>।</li>
+  <li>ভুল ৩: <span class="mono">int x = 10</span>-এর শেষে সেমিকোলন (<span class="mono">;</span>) বাদ পড়েছে।</li>
+</ol></div>
+<span class="ans">সঠিক কোড: <span class="mono">#include &lt;stdio.h&gt;</span> তারপর <span class="mono">int main(void) { int x = 10; printf(&quot;%d&quot;, x); return 0; }</span></span></div></details>
+</section>
+
+<!-- 5.2 -->
+<section class="chap" id="types-variables" data-title="ডেটা টাইপ, চলক ও ধ্রুবক" data-n="৫.২">
+<div class="sec-head"><span class="num">৫.২</span><h2>ডেটা টাইপ, চলক, ধ্রুবক ও কীওয়ার্ড<span class="en">Data Types, Variables, Constants and Keywords</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কম্পিউটারের মেমোরি যেন সারি সারি নাম্বার দেওয়া বাক্স। তুমি যখন কোনো তথ্য—যেমন এক শিক্ষার্থীর রোল নম্বর, জিপিএ, বা শাখার নাম—মেমোরিতে রাখতে চাও, তখন একটি <b>চলক (variable)</b> ঘোষণা করো। প্রোগ্রাম চলাকালে চলকের মান বদলানো যায়, আর যে মান বদলানো যায় না তাকে বলে <b>ধ্রুবক (constant)</b>।</p>
+
+<h3>কীওয়ার্ড (Keywords) ও চলকের নামকরণের নিয়ম</h3>
+<p>C ভাষায় কিছু সংরক্ষিত শব্দ আছে যাদের অর্থ কম্পাইলারের কাছে আগে থেকেই ঠিক করা—এদের <b>কীওয়ার্ড</b> বলে। স্ট্যান্ডার্ড ANSI C-তে ৩২টি কীওয়ার্ড আছে (যেমন: <span class="mono">int</span>, <span class="mono">float</span>, <span class="mono">double</span>, <span class="mono">char</span>, <span class="mono">void</span>, <span class="mono">const</span>, <span class="mono">if</span>, <span class="mono">else</span>, <span class="mono">switch</span>, <span class="mono">case</span>, <span class="mono">break</span>, <span class="mono">default</span>, <span class="mono">for</span>, <span class="mono">while</span>, <span class="mono">return</span>, <span class="mono">sizeof</span>)। কীওয়ার্ডকে কখনো চলকের নাম হিসেবে ব্যবহার করা যাবে না।</p>
+<div class="def"><b>চলকের নামকরণের ৪টি নিয়ম:</b> (১) নামে শুধু ইংরেজি অক্ষর (<span class="mono">A–Z</span>, <span class="mono">a–z</span>), অঙ্ক (<span class="mono">0–9</span>) এবং আন্ডারস্কোর (<span class="mono">_</span>) থাকতে পারে। (২) নাম কখনো অঙ্ক দিয়ে শুরু হতে পারে না (<span class="mono">1st_num</span> অবৈধ, <span class="mono">num1</span> বৈধ)। (৩) নামের ভেতর কোনো ফাঁকা স্থান (space) বা বিশেষ চিহ্ন (<span class="mono">@</span>, <span class="mono">-</span>, <span class="mono">$</span>) থাকতে পারবে না। (৪) কোনো কীওয়ার্ড ব্যবহার করা যাবে না।</div>
+
+<h3>মৌলিক ডেটা টাইপ (Primary Data Types)</h3>
+<p>C ভাষায় প্রতিটি চলক ব্যবহার করার আগেই তার <b>ডেটা টাইপ</b> বলে দিতে হয়, যেন কম্পাইলার ঠিক কত বাইট মেমোরি বরাদ্দ করবে তা বুঝতে পারে। নিচের বাইট আকারগুলো আধুনিক ৩২/৬৪-বিট কম্পাইলারের (যেমন GCC বা Clang) <b>সাধারণ (typical)</b> মান; কম্পাইলার ও প্রসেসরভেদে <span class="mono">int</span>-এর আকার ভিন্ন হতে পারে (যেমন পুরোনো ১৬-বিট কম্পাইলারে ২ বাইট ছিল)। প্রকৃত আকার জানতে C-তে <span class="mono">sizeof()</span> অপারেটর ব্যবহার করা হয়।</p>
+
+<div class="tw"><table class="t">
+<tr><th>ডেটা টাইপ</th><th>কী ধরনের মান রাখে</th><th>সাধারণ আকার</th><th>ফরম্যাট স্পেসিফায়ার</th><th>উদাহরণ</th></tr>
+<tr><td><span class="mono">int</span></td><td>পূর্ণসংখ্যা (ধনাত্মক, ঋণাত্মক, ০)</td><td>৪ বাইট (৩২ বিট)</td><td><span class="mono">%d</span></td><td><span class="mono">int roll = 42;</span></td></tr>
+<tr><td><span class="mono">float</span></td><td>দশমিক ভগ্নাংশ (৬–৭ ঘর নির্ভুল)</td><td>৪ বাইট (৩২ বিট)</td><td><span class="mono">%f</span></td><td><span class="mono">float gpa = 4.75f;</span></td></tr>
+<tr><td><span class="mono">double</span></td><td>বেশি নির্ভুল দশমিক (১৫–১৬ ঘর)</td><td>৮ বাইট (৬৪ বিট)</td><td><span class="mono">%lf</span> (scanf) / <span class="mono">%f</span></td><td><span class="mono">double pi = 3.141592;</span></td></tr>
+<tr><td><span class="mono">char</span></td><td>একটি একক বর্ণ (ASCII কোড)</td><td>১ বাইট (৮ বিট)</td><td><span class="mono">%c</span></td><td><span class="mono">char sec = 'A';</span></td></tr>
+<tr><td><span class="mono">void</span></td><td>কোনো মান নেই (শূন্য টাইপ)</td><td>—</td><td>—</td><td><span class="mono">int main(void)</span></td></tr>
+</table></div>
+
+<p>ধ্রুবক ঘোষণা করার দুটি উপায় আছে: <span class="mono">const double PI = 3.1416;</span> (টাইপসহ ধ্রুবক চলক) অথবা প্রিপ্রসেসর ম্যাক্রো <span class="mono">#define PI 3.1416</span>। মনে রাখবে, <span class="mono">char</span> মানে একক উদ্ধৃতি <span class="mono">'A'</span> (যার ASCII মান <span class="mono">65</span>—<a href="/hsc/ict/number-systems/">সংখ্যা পদ্ধতি</a> অধ্যায়ে ASCII বিস্তারিত আছে), কিন্তু <span class="mono">&quot;A&quot;</span> হলো স্ট্রিং।</p>
+
+<div class="lab" id="memLab">
+  <div class="lab-head"><b>ল্যাব: মেমোরি বাক্স (Memory Boxes)</b><span class="tag">ডেটা টাইপ বদলে মেমোরির বাইট ও জমা মান দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="memSvg" viewBox="0 0 420 245" role="img" aria-label="int, float, double এবং char ডেটা টাইপের মেমোরি বাইট বাক্স ও জমা মান"></svg></div>
+    <div class="controls">
+      <div class="btns" id="memTypes">
+        <button class="b on" type="button" data-t="int">int (4 B)</button>
+        <button class="b" type="button" data-t="float">float (4 B)</button>
+        <button class="b" type="button" data-t="double">double (8 B)</button>
+        <button class="b" type="button" data-t="char">char (1 B)</button>
+      </div>
+      <div id="memNumCtrl">
+        <div class="ctrl"><label for="memVal">মান নির্বাচন করো</label><input type="range" id="memVal" min="-50" max="50" step="0.1" value="12"><output id="memValo">12</output></div>
+        <div class="btns" id="memNumPre">
+          <button class="b" type="button" data-v="0">0</button>
+          <button class="b" type="button" data-v="7.9">7.9 (ছাঁটাই দেখো)</button>
+          <button class="b" type="button" data-v="-12">-12</button>
+          <button class="b" type="button" data-v="3.14">3.14</button>
+        </div>
+      </div>
+      <div id="memCharCtrl" hidden>
+        <div class="char-row" id="memChars">
+          <button class="b on" type="button" data-c="A">'A'</button>
+          <button class="b" type="button" data-c="Z">'Z'</button>
+          <button class="b" type="button" data-c="a">'a'</button>
+          <button class="b" type="button" data-c="0">'0'</button>
+          <button class="b" type="button" data-c="9">'9'</button>
+          <button class="b" type="button" data-c="#">'#'</button>
+        </div>
+      </div>
+      <p class="verdict ok" id="memMsg" aria-live="polite"></p>
+      <dl class="readout" id="memOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>মেমোরিতে যেভাবে জমা হলো (আকারগুলো আধুনিক কম্পাইলারের সাধারণ মান)</h6>
+    <ol id="memWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ২:</b> নিচের কোন চলকের নামগুলো C ভাষায় বৈধ এবং কোনগুলো অবৈধ, কারণসহ লেখো: <span class="mono">total_marks</span>, <span class="mono">2ndTerm</span>, <span class="mono">int</span>, <span class="mono">student-id</span>, <span class="mono">_gpa</span>।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>নাম অক্ষর বা আন্ডারস্কোর দিয়ে শুরু হবে, অঙ্ক দিয়ে নয়; হাইফেন বা স্পেস চলবে না; কীওয়ার্ড ব্যবহার করা যাবে না।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">total_marks</span> — <b>বৈধ</b> (অক্ষর ও আন্ডারস্কোর আছে)।</li>
+  <li><span class="mono">2ndTerm</span> — <b>অবৈধ</b> (অঙ্ক <span class="mono">2</span> দিয়ে শুরু হয়েছে)।</li>
+  <li><span class="mono">int</span> — <b>অবৈধ</b> (এটি C-এর সংরক্ষিত কীওয়ার্ড)।</li>
+  <li><span class="mono">student-id</span> — <b>অবৈধ</b> (হাইফেন <span class="mono">-</span> বিয়োগ অপারেটর, নামে চলবে না)।</li>
+  <li><span class="mono">_gpa</span> — <b>বৈধ</b> (আন্ডারস্কোর দিয়ে শুরু করা যায়)।</li>
+</ol></div>
+<span class="ans">বৈধ: <span class="mono">total_marks</span>, <span class="mono">_gpa</span> · অবৈধ: <span class="mono">2ndTerm</span>, <span class="mono">int</span>, <span class="mono">student-id</span></span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৩:</b> <span class="mono">char ch = 'A'; printf(&quot;%c (%d), %c (%d)&quot;, ch, ch, ch + 3, ch + 3);</span> — এই কোডের আউটপুট কী হবে?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>C-তে প্রতিটি <span class="mono">char</span> আসলে তার ASCII পূর্ণসংখ্যা হিসেবে জমা থাকে। <span class="mono">'A'</span>-এর ASCII মান 65, তাই <span class="mono">'A' + 3 = 68</span>, যা <span class="mono">'D'</span>-এর কোড।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">ch</span>-এর মান <span class="mono">'A'</span> এবং এর ASCII সংখ্যা <span class="mono">65</span>।</li>
+  <li><span class="mono">ch + 3 = 65 + 3 = 68</span>। ASCII সারণিতে 65=A, 66=B, 67=C, 68=D।</li>
+  <li>তাই <span class="mono">%c</span> দেখাবে বর্ণ এবং <span class="mono">%d</span> দেখাবে পূর্ণসংখ্যা।</li>
+</ol></div>
+<span class="ans">আউটপুট: <span class="mono">A (65), D (68)</span></span></div></details>
+</section>
+
+<!-- 5.3 -->
+<section class="chap" id="io-specifiers" data-title="ইনপুট, আউটপুট ও স্পেসিফায়ার" data-n="৫.৩">
+<div class="sec-head"><span class="num">৫.৩</span><h2>ইনপুট, আউটপুট ও ফরম্যাট স্পেসিফায়ার<span class="en">printf, scanf and Format Specifiers</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি প্রোগ্রাম তখনই কাজের হয়, যখন ব্যবহারকারীর কাছ থেকে তথ্য (ইনপুট) নিতে পারে এবং ফলাফল (আউটপুট) দেখাতে পারে। C-এর <span class="mono">&lt;stdio.h&gt;</span> লাইব্রেরিতে এর জন্য দুটি প্রধান ফাংশন আছে: <span class="mono">scanf()</span> (কিবোর্ড থেকে ইনপুট নেওয়ার জন্য) এবং <span class="mono">printf()</span> (পর্দায় আউটপুট দেখানোর জন্য)।</p>
+
+<div class="c-block"><pre><code>int age;
+double height;
+scanf(&quot;%d %lf&quot;, &amp;age, &amp;height);          // &amp; চলকের মেমোরি ঠিকানা পাঠায়
+printf(&quot;Age: %d\nHeight: %.2f m\n&quot;, age, height);</code></pre></div>
+
+<div class="note"><b>কেন <span class="mono">scanf</span>-এ <span class="mono">&amp;</span> লাগে, <span class="mono">printf</span>-এ লাগে না?</b> <span class="mono">scanf()</span>-কে কিবোর্ডের মানটি চলকের মেমোরি বাক্সে রেখে আসতে হয়—তাই তার বাক্সের <b>ঠিকানা (address)</b> দরকার, যা <span class="mono">&amp;</span> (অ্যাড্রেস অপারেটর) দেয়। আর <span class="mono">printf()</span> শুধু মানটি পড়ে ছাপে, তাই ঠিকানা লাগে না। <span class="mono">scanf</span>-এ <span class="mono">&amp;</span> ভুলে গেলে প্রোগ্রাম ক্র্যাশ করতে পারে!</div>
+
+<h3>প্রয়োজনীয় ফরম্যাট স্পেসিফায়ার ও এস্কেপ সিকোয়েন্স</h3>
+<div class="tw"><table class="t">
+<tr><th>স্পেসিফায়ার / চিহ্ন</th><th>কাজ</th><th>উদাহরণ আউটপুট</th></tr>
+<tr><td><span class="mono">%d</span></td><td>সাইনড পূর্ণসংখ্যা (<span class="mono">int</span>)</td><td><span class="mono">42</span>, <span class="mono">-7</span></td></tr>
+<tr><td><span class="mono">%5d</span></td><td>অন্তত ৫ ঘর প্রশস্ত ক্ষেত্র (ডানে সাজানো)</td><td><span class="mono">    4</span> (৪টি ফাঁকা ঘর + 4)</td></tr>
+<tr><td><span class="mono">%f</span> / <span class="mono">%.2f</span></td><td>দশমিক সংখ্যা (ডিফল্ট ৬ ঘর / ঠিক ২ ঘর)</td><td><span class="mono">145.678000</span> / <span class="mono">145.68</span></td></tr>
+<tr><td><span class="mono">%lf</span></td><td><span class="mono">scanf()</span>-এ <span class="mono">double</span> ইনপুট নেওয়ার জন্য</td><td><span class="mono">scanf(&quot;%lf&quot;, &amp;x);</span></td></tr>
+<tr><td><span class="mono">%c</span></td><td>একক বর্ণ (<span class="mono">char</span>)</td><td><span class="mono">A</span></td></tr>
+<tr><td><span class="mono">\n</span>, <span class="mono">\t</span>, <span class="mono">\\</span>, <span class="mono">\&quot;</span>, <span class="mono">%%</span></td><td>নতুন লাইন, ট্যাব, ব্যাকস্ল্যাশ, উদ্ধৃতি, <span class="mono">%</span> চিহ্ন</td><td>লাইন ভাঙা বা বিশেষ চিহ্ন ছাপা</td></tr>
+</table></div>
+
+<p><b>সতর্কতা (<span class="mono">scanf</span> ও <span class="mono">%c</span>):</b> সংখ্যার পরপরই <span class="mono">scanf(&quot;%c&quot;, &amp;ch);</span> লিখলে আগের এন্টার (<span class="mono">\n</span>) বর্ণটি <span class="mono">ch</span>-এ ঢুকে যায়! এটি এড়াতে <span class="mono">%c</span>-এর আগে একটি ফাঁকা ঘর দিয়ে <span class="mono">scanf(&quot; %c&quot;, &amp;ch);</span> লিখতে হয়।</p>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৪:</b> নিচের কোডটি চালালে ঠিক কী আউটপুট ছাপবে?<br><span class="mono">double price = 145.678; int qty = 4; printf(&quot;qty=%5d price=%.2f total=%.2f\n&quot;, qty, price, qty * price);</span></span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">price = 145.678</span>, <span class="mono">qty = 4</span></div></div>
+<div class="row idea"><b>ধারণা</b><div><span class="mono">%5d</span> অন্তত ৫ ঘর জুড়ে সংখ্যা ছাপে (বামে ৪টি স্পেস), আর <span class="mono">%.2f</span> দশমিকের পর ২ ঘরে রাউন্ড করে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">%5d</span>-এ <span class="mono">4</span> ছাপতে বামে ৪টি ফাঁকা ঘর বসবে: <span class="mono">    4</span>।</li>
+  <li><span class="mono">145.678</span>-কে ২ ঘরে রাউন্ড করলে হয় <span class="mono">145.68</span>।</li>
+  <li><span class="mono">qty * price = 4 * 145.678 = 582.712</span>; ২ ঘরে রাউন্ড করলে <span class="mono">582.71</span>।</li>
+</ol></div>
+<span class="ans"><span class="mono">qty=    4 price=145.68 total=582.71</span></span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৫:</b> সেলসিয়াস (<span class="mono">C = 37.0</span>) তাপমাত্রাকে ফারেনহাইটে রূপান্তরের C প্রোগ্রামে <span class="mono">(9 / 5) * C + 32</span> লিখলে ভুল উত্তর আসে কেন? সঠিক মান ও প্রোগ্রাম দেখাও।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">C = 37.0</span>, সূত্র <span class="mono">F = (9 / 5) × C + 32</span></div></div>
+<div class="row idea"><b>ধারণা</b><div>C ভাষায় <span class="mono">9</span> এবং <span class="mono">5</span> দুটিই পূর্ণসংখ্যা (<span class="mono">int</span>), তাই <span class="mono">9 / 5</span>-এর মান <span class="mono">1.8</span> না হয়ে <span class="mono">1</span> হয়!</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>ভুল সূত্র: <span class="mono">(9 / 5) * 37.0 + 32 = 1 * 37.0 + 32 = 69.00</span> (সম্পূর্ণ ভুল!)।</li>
+  <li>সঠিক সূত্র: <span class="mono">(9.0 / 5.0) * 37.0 + 32 = 1.8 * 37.0 + 32 = 66.6 + 32 = 98.60</span>।</li>
+  <li>কোড: <span class="mono">double F = (9.0 / 5.0) * C + 32; printf(&quot;%.2f\n&quot;, F);</span></li>
+</ol></div>
+<span class="ans">সঠিক আউটপুট: <span class="mono">98.60</span> (ভুল সূত্রে আসত <span class="mono">69.00</span>)</span></div></details>
+</section>
+
+<!-- 5.4 -->
+<section class="chap" id="operators-precedence" data-title="অপারেটর ও প্রাধান্যক্রম" data-n="৫.৪">
+<div class="sec-head"><span class="num">৫.৪</span><h2>অপারেটর ও প্রাধান্যক্রম<span class="en">Operators and Precedence</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>কোনো গাণিতিক বা যৌক্তিক কাজ সম্পাদনের জন্য যে চিহ্নগুলো ব্যবহার করা হয়, তাদের <b>অপারেটর (operator)</b> এবং যাদের ওপর কাজটি হয় তাদের <b>অপারেন্ড (operand)</b> বলে। C ভাষার অপারেটরগুলোকে কাজের ধরন অনুযায়ী ভাগ করা যায়:</p>
+<ul>
+  <li><b>গাণিতিক (Arithmetic):</b> <span class="mono">+</span>, <span class="mono">-</span>, <span class="mono">*</span>, <span class="mono">/</span>, <span class="mono">%</span>। মনে রাখবে: C-তে দুটি <span class="mono">int</span> ভাগ করলে ভগ্নাংশ ০-এর দিকে ছাঁটাই হয় (<span class="mono">7 / 2 = 3</span>, <span class="mono">-7 / 2 = -3</span>)। আর মডুলাস (<span class="mono">%</span>) কেবল পূর্ণসংখ্যার জন্য কাজ করে (<span class="mono">float</span> বা <span class="mono">double</span>-এ কম্পাইল ত্রুটি দেয়) এবং এর চিহ্ন সব সময় ভাজ্যের (বাম সংখ্যার) মতো হয়: <span class="mono">-7 % 2 = -1</span>, <span class="mono">7 % -2 = 1</span>।</li>
+  <li><b>তুলনামূলক (Relational):</b> <span class="mono">==</span>, <span class="mono">!=</span>, <span class="mono">&lt;</span>, <span class="mono">&lt;=</span>, <span class="mono">&gt;</span>, <span class="mono">&gt;=</span>। C-তে শর্ত সত্য হলে ফলাফল পূর্ণসংখ্যা <span class="mono">1</span> এবং মিথ্যা হলে <span class="mono">0</span> হয়।</li>
+  <li><b>লজিক্যাল (Logical):</b> <span class="mono">&amp;&amp;</span> (AND), <span class="mono">||</span> (OR), <span class="mono">!</span> (NOT)। C-তে <span class="mono">0</span> মানে মিথ্যা, আর ০ ছাড়া যেকোনো সংখ্যা (যেমন <span class="mono">1</span>, <span class="mono">-5</span>) মানে সত্য।</li>
+  <li><b>অ্যাসাইনমেন্ট (Assignment):</b> <span class="mono">=</span>, <span class="mono">+=</span>, <span class="mono">-=</span>, <span class="mono">*=</span>, <span class="mono">/=</span>, <span class="mono">%=</span>। যেমন <span class="mono">sum += 5;</span> মানে <span class="mono">sum = sum + 5;</span>।</li>
+  <li><b>ইনক্রিমেন্ট ও ডিক্রিমেন্ট:</b> <span class="mono">++x</span> (আগে ১ বাড়িয়ে তারপর ব্যবহার) বনাম <span class="mono">x++</span> (আগে বর্তমান মান ব্যবহার, পরে ১ বাড়ানো); একইভাবে <span class="mono">--x</span> ও <span class="mono">x--</span>।</li>
+  <li><b>টার্নারি (Conditional) ও টাইপ কাস্টিং:</b> <span class="mono">শর্ত ? মান১ : মান২</span> এক লাইনে সিদ্ধান্ত দেয়। আর <span class="mono">(double)a / b</span> লিখে জোর করে <span class="mono">a</span>-কে দশমিক বানানোকে <b>টাইপ কাস্টিং (type casting)</b> বলে।</li>
+</ul>
+
+<div class="tw"><table class="t">
+<tr><th>স্তর (উচ্চ → নিম্ন)</th><th>অপারেটর</th><th>কাজের দিক (Associativity)</th></tr>
+<tr><td>১ (সর্বোচ্চ)</td><td><span class="mono">( )</span> বন্ধনী</td><td>বাম → ডান</td></tr>
+<tr><td>২</td><td><span class="mono">!</span>, <span class="mono">++</span>, <span class="mono">--</span>, <span class="mono">(type)</span>, <span class="mono">sizeof</span>, একক <span class="mono">-</span></td><td>ডান → বাম</td></tr>
+<tr><td>৩</td><td><span class="mono">*</span>, <span class="mono">/</span>, <span class="mono">%</span></td><td>বাম → ডান</td></tr>
+<tr><td>৪</td><td><span class="mono">+</span>, <span class="mono">-</span></td><td>বাম → ডান</td></tr>
+<tr><td>৫</td><td><span class="mono">&lt;</span>, <span class="mono">&lt;=</span>, <span class="mono">&gt;</span>, <span class="mono">&gt;=</span></td><td>বাম → ডান</td></tr>
+<tr><td>৬</td><td><span class="mono">==</span>, <span class="mono">!=</span></td><td>বাম → ডান</td></tr>
+<tr><td>৭ ও ৮</td><td>আগে <span class="mono">&amp;&amp;</span>, তারপর <span class="mono">||</span></td><td>বাম → ডান</td></tr>
+<tr><td>৯ ও ১০</td><td><span class="mono">? :</span> (টার্নারি), তারপর <span class="mono">=</span>, <span class="mono">+=</span>, <span class="mono">-=</span> ...</td><td>ডান → বাম</td></tr>
+</table></div>
+
+<div class="lab" id="exprLab">
+  <div class="lab-head"><b>ল্যাব: C এক্সপ্রেশন ইভ্যালুয়েটর</b><span class="tag">একটি করে অপারেটর প্রাধান্যক্রম মেনে হিসাব করো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="exprSvg" viewBox="0 0 420 250" role="img" aria-label="C এক্সপ্রেশনের ধাপে ধাপে মূল্যায়ন, অপারেটর প্রাধান্য ও ফলাফলের টাইপ"></svg></div>
+    <div class="controls">
+      <div class="expr-grid" id="exprBtns"></div>
+      <div class="ctrl"><label for="exA">a (int)</label><input type="range" id="exA" min="-20" max="20" step="1" value="-7"><output id="exAo">-7</output></div>
+      <div class="ctrl"><label for="exB">b (int)</label><input type="range" id="exB" min="-20" max="20" step="1" value="2"><output id="exBo">2</output></div>
+      <div class="btns" id="exprPre">
+        <button class="b" type="button" data-a="7" data-b="2">a=7, b=2</button>
+        <button class="b" type="button" data-a="-7" data-b="2">a=-7, b=2</button>
+        <button class="b" type="button" data-a="5" data-b="0">b=0 (শূন্যে ভাগ)</button>
+        <button class="b" type="button" data-a="10" data-b="7">a=10, b=7</button>
+      </div>
+      <p class="verdict ok" id="exprMsg" aria-live="polite"></p>
+      <dl class="readout" id="exprOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>C প্রাধান্যক্রম অনুযায়ী ধাপে ধাপে হিসাব</h6>
+    <ol id="exprWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৬:</b> একজন শিক্ষার্থী তিন বিষয়ে নম্বর পেয়েছে <span class="mono">75</span>, <span class="mono">82</span> ও <span class="mono">79</span>। C-তে <span class="mono">(75 + 82 + 79) / 3</span> বনাম <span class="mono">(75 + 82 + 79) / 3.0</span> এবং <span class="mono">-7 / 2</span> ও <span class="mono">-7 % 2</span>-এর মান কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>তিন বিষয়ের নম্বর 75, 82, 79 (যোগফল 236); এছাড়া <span class="mono">-7</span> ও <span class="mono">2</span>।</div></div>
+<div class="row idea"><b>ধারণা</b><div>C-তে <span class="mono">int / int</span> ভাগফল থেকে ভগ্নাংশ ০-এর দিকে কেটে ফেলে; সঠিক গড়ের জন্য অন্তত একটি অপারেন্ড দশমিক (<span class="mono">3.0</span> বা <span class="mono">(double)</span>) হতে হবে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">(75 + 82 + 79) / 3 = 236 / 3 = 78</span> (দশমিক <span class="mono">.67</span> হারিয়ে গেছে)।</li>
+  <li><span class="mono">(75 + 82 + 79) / 3.0 = 236 / 3.0 = 78.666667</span> (<span class="mono">%.2f</span>-এ <span class="mono">78.67</span>)।</li>
+  <li><span class="mono">-7 / 2 = -3</span> (০-এর দিকে ছাঁটাই) এবং <span class="mono">-7 % 2 = -7 - (-3)*2 = -1</span>।</li>
+</ol></div>
+<span class="ans">পূর্ণসংখ্যা গড় <span class="mono">78</span>, সঠিক গড় <span class="mono">78.67</span>; <span class="mono">-7 / 2 = -3</span>, <span class="mono">-7 % 2 = -1</span></span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৭:</b> <span class="mono">int x = 5, p1 = ++x + 2;</span> এবং <span class="mono">int y = 5, p2 = y++ + 2;</span> — প্রতিটি শেষে <span class="mono">p1, x, p2, y</span>-এর মান এবং <span class="mono">10 + 7 / 2 - 10 % 3</span>-এর মান নির্ণয় করো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>প্রি-ইনক্রিমেন্ট (<span class="mono">++x</span>) আগে মান ১ বাড়ায় তারপর যোগ করে; পোস্ট-ইনক্রিমেন্ট (<span class="mono">y++</span>) আগে পুরোনো মান দিয়ে যোগ করে তারপর ১ বাড়ায়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">++x + 2</span>: আগে <span class="mono">x</span> বেড়ে <span class="mono">6</span> হয়, তারপর <span class="mono">p1 = 6 + 2 = 8</span>।</li>
+  <li><span class="mono">y++ + 2</span>: আগে পুরোনো মান <span class="mono">5</span> নিয়ে <span class="mono">p2 = 5 + 2 = 7</span> হয়, তারপর <span class="mono">y</span> বেড়ে <span class="mono">6</span> হয়।</li>
+  <li><span class="mono">10 + 7 / 2 - 10 % 3</span>: আগে <span class="mono">7 / 2 = 3</span> ও <span class="mono">10 % 3 = 1</span>; তারপর <span class="mono">10 + 3 - 1 = 12</span>।</li>
+</ol></div>
+<span class="ans"><span class="mono">p1 = 8, x = 6</span> · <span class="mono">p2 = 7, y = 6</span> · এক্সপ্রেশনের মান <span class="mono">12</span></span></div></details>
+</section>
+
+<!-- 5.5 -->
+<section class="chap" id="conditions-if" data-title="শর্ত: if, if-else, else-if" data-n="৫.৫">
+<div class="sec-head"><span class="num">৫.৫</span><h2>শর্তসাপেক্ষ স্টেটমেন্ট: <span class="mono">if</span>, <span class="mono">if-else</span> ও <span class="mono">else-if</span><span class="en">Conditional Statements in C</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>বাস্তব জীবনের মতোই প্রোগ্রামেও শর্ত অনুযায়ী সিদ্ধান্ত নিতে হয়—যেমন নম্বর ৩৩ বা তার বেশি হলে পাস, না হলে ফেল; অথবা অধিবর্ষ হলে ফেব্রুয়ারিতে ২৯ দিন। C-তে শর্ত যাচাইয়ের মূল গঠন তিনটি:</p>
+<ul>
+  <li><b><span class="mono">if (শর্ত)</span>:</b> শর্ত সত্য (অশূন্য) হলেই কেবল ভেতরের ব্লকটি চলে।</li>
+  <li><b><span class="mono">if (শর্ত) { ... } else { ... }</span>:</b> শর্ত সত্য হলে প্রথম ব্লক, মিথ্যা (0) হলে <span class="mono">else</span> ব্লক চলে।</li>
+  <li><b><span class="mono">else if</span> ল্যাডার:</b> একাধিক শর্ত ওপর থেকে নিচে একে একে পরীক্ষা হয়। প্রথম যে শর্তটি সত্য হয়, শুধু সেই শাখাটি চলে—বাকি সব নিচের শর্ত বাদ পড়ে!</li>
+</ul>
+
+<div class="note"><b>তিনটি সাধারণ C ফাঁদ:</b>
+(১) <span class="mono">if (x = 5)</span> আর <span class="mono">if (x == 5)</span> এক নয়! একটি <span class="mono">=</span> মানে <span class="mono">x</span>-এ 5 বসানো (যার মান 5, অর্থাৎ সব সময় সত্য!)। তুলনার জন্য সব সময় <span class="mono">==</span> দেবে।
+(২) <span class="mono">if (a &gt; b);</span> — শর্তের শেষে ভুল করে সেমিকোলন দিলে <span class="mono">if</span> সেখানেই শেষ হয়ে যায়!
+(৩) ব্লকে একাধিক লাইন থাকলে অবশ্যই <span class="mono">{ ... }</span> দিতে হবে, নাহলে কেবল প্রথম লাইনটিই <span class="mono">if</span>-এর অধীনে থাকবে।</div>
+
+<div class="lab" id="gradeLab">
+  <div class="lab-head"><b>ল্যাব: গ্রেড নির্ণয় ল্যাডার (0–100 নম্বর)</b><span class="tag">স্লাইডার টেনে দেখো else-if কোন শর্তগুলো পরীক্ষা করে</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="gradeSvg" viewBox="0 0 420 260" role="img" aria-label="else-if ল্যাডার দিয়ে ০ থেকে ১০০ নম্বরের গ্রেড ও জিপিএ নির্ণয়"></svg></div>
+    <div class="controls">
+      <div class="ctrl"><label for="grMarks">নম্বর (marks)</label><input type="range" id="grMarks" min="0" max="100" step="1" value="76"><output id="grMarkso">76</output></div>
+      <div class="btns" id="grPre">
+        <button class="b" type="button" data-m="92">92 (A+)</button>
+        <button class="b" type="button" data-m="80">80 (সীমা)</button>
+        <button class="b" type="button" data-m="65">65 (A-)</button>
+        <button class="b" type="button" data-m="33">33 (পাস)</button>
+        <button class="b" type="button" data-m="25">25 (F)</button>
+      </div>
+      <div class="btns" id="grOrder">
+        <button class="b on" type="button" data-w="0">সঠিক ক্রম (80 → 33)</button>
+        <button class="b" type="button" data-w="1">উল্টো ক্রম (33 → 80, ভুল!)</button>
+      </div>
+      <div class="c-panel" id="grCode" aria-label="গ্রেড নির্ণয়ের C কোড"></div>
+      <p class="verdict ok" id="grMsg" aria-live="polite"></p>
+      <dl class="readout" id="grOut"></dl>
+    </div>
+  </div>
+  <div class="work">
+    <h6>প্রতিটি else-if শর্ত যাচাইয়ের ধাপ</h6>
+    <ol id="grWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৮:</b> ১৯০০ সাল অধিবর্ষ (Leap Year) নয়, কিন্তু ২০০০ সাল অধিবর্ষ কেন? এক লাইনের লজিক্যাল শর্তসহ C প্রোগ্রাম লেখো।</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>একটি বছর অধিবর্ষ হবে যদি তা ৪০০ দিয়ে বিভাজ্য হয়, <b>অথবা</b> ৪ দিয়ে বিভাজ্য হয় কিন্তু ১০০ দিয়ে বিভাজ্য না হয়: <span class="mono">(y % 400 == 0) || (y % 4 == 0 &amp;&amp; y % 100 != 0)</span>।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><b>y = 1900:</b> <span class="mono">1900 % 400 = 300 != 0</span> (মিথ্যা)। দ্বিতীয় অংশে <span class="mono">1900 % 4 == 0</span> সত্য, কিন্তু <span class="mono">1900 % 100 == 0</span> হওয়ায় <span class="mono">!= 0</span> মিথ্যা! তাই পুরো শর্ত <b>মিথ্যা</b> → অধিবর্ষ নয়।</li>
+  <li><b>y = 2000:</b> <span class="mono">2000 % 400 = 0</span> → প্রথম অংশই <b>সত্য</b>! তাই <span class="mono">||</span> পুরো শর্তকে সত্য করে → অধিবর্ষ।</li>
+  <li>C কোড: <span class="mono">if ((y % 400 == 0) || (y % 4 == 0 &amp;&amp; y % 100 != 0)) printf(&quot;Leap Year\n&quot;); else printf(&quot;Not Leap Year\n&quot;);</span></li>
+</ol></div>
+<span class="ans">১৯০০ অধিবর্ষ নয় (শতাব্দী বছর, ৪০০ দিয়ে বিভাজ্য নয়); ২০০০ অধিবর্ষ (৪০০ দিয়ে বিভাজ্য)।</span></div></details>
+</section>
+
+<!-- 5.6 -->
+<section class="chap" id="switch-case" data-title="switch-case ও break" data-n="৫.৬">
+<div class="sec-head"><span class="num">৫.৬</span><h2><span class="mono">switch-case</span> স্টেটমেন্ট ও <span class="mono">break</span>-এর ভূমিকা<span class="en">switch-case and Fall-through</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>যখন একটি পূর্ণসংখ্যা (<span class="mono">int</span>) বা বর্ণ (<span class="mono">char</span>) চলকের মান নির্দিষ্ট কয়েকটি ধ্রুবকের যেকোনো একটির সাথে মিলিয়ে কাজ করতে হয়—যেমন মোবাইলের ইউএসএসডি মেনু (১ চাপলে ব্যালেন্স, ২ চাপলে ইন্টারনেট প্যাক)—তখন অনেকগুলো <span class="mono">else if</span> লেখার চেয়ে <span class="mono">switch-case</span> অনেক পরিষ্কার।</p>
+
+<div class="c-block"><pre><code>switch (choice) {
+    case 1:
+        printf(&quot;One\n&quot;);
+        break;
+    case 2:
+        printf(&quot;Two\n&quot;);
+        break;
+    case 3:
+        printf(&quot;Three\n&quot;);
+        break;
+    default:
+        printf(&quot;Other\n&quot;);
+}</code></pre></div>
+
+<ol class="method">
+  <li><span><b>কেবল পূর্ণসংখ্যা বা বর্ণ:</b> <span class="mono">switch(...)</span>-এর ভেতরে শুধু <span class="mono">int</span> বা <span class="mono">char</span> এক্সপ্রেশন দেওয়া যায়; <span class="mono">float</span> বা <span class="mono">double</span> দিলে কম্পাইল ত্রুটি হবে।</span></li>
+  <li><span><b><span class="mono">break</span> না দিলে ফল-থ্রু (Fall-through):</b> কোনো <span class="mono">case</span> মিলে যাওয়ার পর যদি <span class="mono">break;</span> না থাকে, তবে C থামে না—নিচের সব <span class="mono">case</span> এবং <span class="mono">default</span>-এর লাইনগুলোও একটার পর একটা চালিয়ে দেয়!</span></li>
+  <li><span><b><span class="mono">default</span> শাখা:</b> কোনো <span class="mono">case</span> না মিললে <span class="mono">default</span> চলে (এটি <span class="mono">else</span>-এর মতো, তবে ঐচ্ছিক)।</span></li>
+  <li><span><b>কখন <span class="mono">switch</span> আর কখন <span class="mono">else-if</span>:</b> নির্দিষ্ট মান (যেমন <span class="mono">'+'</span>, <span class="mono">'-'</span>, <span class="mono">1</span>, <span class="mono">2</span>) মেলাতে <span class="mono">switch</span> ভালো; আর পরিসর (যেমন <span class="mono">marks &gt;= 80</span>) বা জটিল শর্তে <span class="mono">else-if</span> ব্যবহার করতে হয়।</span></li>
+</ol>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৯:</b> ওপরের <span class="mono">switch (choice)</span> কোড থেকে যদি সব <span class="mono">break;</span> মুছে ফেলা হয় এবং <span class="mono">choice = 2</span> দেওয়া হয়, তবে আউটপুট কী হবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">choice = 2</span>, কোনো <span class="mono">case</span>-এ <span class="mono">break;</span> নেই।</div></div>
+<div class="row idea"><b>ধারণা</b><div>মিল পাওয়া <span class="mono">case 2</span> থেকে শুরু করে <span class="mono">break</span> না পাওয়া পর্যন্ত নিচের সব শাখা (fall-through) একে একে চলবে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">case 1</span> মেলেনি, বাদ পড়ল।</li>
+  <li><span class="mono">case 2</span> মিলেছে → ছাপল <span class="mono">Two</span>। কিন্তু <span class="mono">break;</span> নেই!</li>
+  <li>নিচে নেমে <span class="mono">case 3</span> চলল → ছাপল <span class="mono">Three</span>।</li>
+  <li>তারপর <span class="mono">default</span> চলল → ছাপল <span class="mono">Other</span>।</li>
+</ol></div>
+<span class="ans">তিন লাইনে ছাপবে: <span class="mono">Two</span>, <span class="mono">Three</span>, <span class="mono">Other</span></span></div></details>
+</section>
+
+<!-- 5.7 -->
+<section class="chap" id="flowchart-c-lab" data-title="প্রবাহচিত্র থেকে সি কোড" data-n="৫.৭">
+<div class="sec-head"><span class="num">৫.৭</span><h2>প্রবাহচিত্র থেকে সি প্রোগ্রাম<span class="en">Flowchart to C Program Lab</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>পরীক্ষার সৃজনশীল প্রশ্নে প্রায়ই একটি প্রবাহচিত্র (flowchart) দিয়ে তার C প্রোগ্রাম লিখতে বলা হয়, অথবা C কোড দিয়ে প্রবাহচিত্র আঁকতে বলা হয়। নিচের ল্যাবে তিনটি সবচেয়ে গুরুত্বপূর্ণ বোর্ড-মানের সমস্যা (তিন সংখ্যার বৃহত্তম, জোড়-বিজোড়, এবং অধিবর্ষ) ধাপে ধাপে চালিয়ে দেখো—টোকেনটি যখন প্রবাহচিত্রের প্রতিটি ঘরে হাঁটবে, তখন পাশের ঠিক কোন C লাইনটি চলছে আর চলকের মান কী হচ্ছে, তা একসাথে জ্বলে উঠবে।</p>
+
+<div class="lab" id="flowLab">
+  <div class="lab-head"><b>ল্যাব: প্রবাহচিত্র রানার (C)</b><span class="tag">প্রবাহচিত্রের টোকেন, C কোড ও ট্রেস টেবিল একসাথে দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="flowSvg" viewBox="0 0 420 330" role="img" aria-label="তিন সংখ্যার বৃহত্তম, জোড়-বিজোড় ও অধিবর্ষ নির্ণয়ের ইন্টারঅ্যাকটিভ প্রবাহচিত্র"></svg></div>
+    <div class="controls">
+      <div class="btns" id="flowProb">
+        <button class="b on" type="button" data-p="largest3">তিন সংখ্যার বৃহত্তম</button>
+        <button class="b" type="button" data-p="evenOdd">জোড় না বিজোড়</button>
+        <button class="b" type="button" data-p="leapYear">অধিবর্ষ (Leap Year)</button>
+      </div>
+      <div id="flowInLargest" class="num-grid">
+        <div class="inp-box"><label for="flA">a (−99..99)</label><input id="flA" type="number" min="-99" max="99" value="15"></div>
+        <div class="inp-box"><label for="flB">b (−99..99)</label><input id="flB" type="number" min="-99" max="99" value="42"></div>
+        <div class="inp-box"><label for="flC">c (−99..99)</label><input id="flC" type="number" min="-99" max="99" value="27"></div>
+      </div>
+      <div id="flowInEven" class="num-grid" hidden>
+        <div class="inp-box"><label for="flN">n (−99..99)</label><input id="flN" type="number" min="-99" max="99" value="-7"></div>
+      </div>
+      <div id="flowInLeap" hidden>
+        <div class="num-grid">
+          <div class="inp-box"><label for="flY">বছর y (1900..2100)</label><input id="flY" type="number" min="1900" max="2100" value="1900"></div>
+        </div>
+        <div class="btns" id="leapPre" style="margin-top:6px">
+          <button class="b" type="button" data-y="1900">1900 (নয়)</button>
+          <button class="b" type="button" data-y="2000">2000 (হ্যাঁ)</button>
+          <button class="b" type="button" data-y="2024">2024 (হ্যাঁ)</button>
+          <button class="b" type="button" data-y="2027">2027 (নয়)</button>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="b on" type="button" id="flowPlay">▶ চালাও</button>
+        <button class="b" type="button" id="flowStep">এক ধাপ এগোও</button>
+        <button class="b" type="button" id="flowReset">শুরুতে ফেরো</button>
+      </div>
+      <div class="c-panel" id="flowCode" aria-label="প্রবাহচিত্রের সমতুল্য C কোড"></div>
+      <p class="verdict ok" id="flowMsg" aria-live="polite"></p>
+      <dl class="readout" id="flowOut"></dl>
+    </div>
+  </div>
+  <div class="trace-wrap">
+    <h6>ড্রাই রান ট্রেস টেবিল</h6>
+    <table class="trace-t">
+      <thead><tr><th>ধাপ</th><th>চলকের অবস্থা</th><th>আউটপুট</th></tr></thead>
+      <tbody id="flowTrace"></tbody>
+    </table>
+  </div>
+  <div class="work">
+    <h6>বর্তমান ধাপের ব্যাখ্যা</h6>
+    <ol id="flowWork"></ol>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১০:</b> তিনটি পূর্ণসংখ্যা <span class="mono">a = 15, b = 15, c = 10</span> দেওয়া হলে কেন <span class="mono">&gt;</span>-এর বদলে <span class="mono">&gt;=</span> ব্যবহার করা নিরাপদ? সম্পূর্ণ C কোডসহ ড্রাই রান দেখাও।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div><span class="mono">a = 15, b = 15, c = 10</span> (দুটি বৃহত্তম সংখ্যা সমান)।</div></div>
+<div class="row idea"><b>ধারণা</b><div>যদি <span class="mono">a &gt; b &amp;&amp; a &gt; c</span> এবং <span class="mono">b &gt; c</span> লেখা হয় তবে <span class="mono">a = b = 15</span> হলে প্রথম শর্ত মিথ্যা হয়, দ্বিতীয় শর্ত (<span class="mono">15 &gt; 10</span>) সত্য হয়ে ঠিক মান দেয়; কিন্তু তিনটিই সমান হলে বা <span class="mono">else if (b &gt; a &amp;&amp; b &gt; c)</span> লিখলে <span class="mono">else</span> শাখায় গিয়ে ভুল করে <span class="mono">c = 10</span> ছাপতে পারে! তাই <span class="mono">&gt;=</span> ব্যবহার করা নিরাপদ।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li><span class="mono">if (a &gt;= b &amp;&amp; a &gt;= c)</span> → <span class="mono">15 &gt;= 15 &amp;&amp; 15 &gt;= 10</span> → <span class="mono">1 &amp;&amp; 1 = 1</span> (সত্য)।</li>
+  <li><span class="mono">max = a</span> → <span class="mono">max = 15</span>।</li>
+  <li><span class="mono">printf(&quot;Max = %d\n&quot;, max);</span> → <span class="mono">Max = 15</span>।</li>
+</ol></div>
+<span class="ans">আউটপুট: <span class="mono">Max = 15</span> (<span class="mono">&gt;=</span> সমান মানের প্রান্তিক কেসেও নির্ভুল কাজ করে)</span></div></details>
+</section>
+
+<!-- Formula / Rule Sheet -->
+<section class="chap" id="formulas" data-title="নিয়ম ও সারসংক্ষেপ" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>সি ভাষার নিয়ম ও সারসংক্ষেপ<span class="en">C Basics Reference Sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="নিয়ম, অপারেটর বা স্পেসিফায়ার খোঁজো (যেমন scanf, %d, leap, switch)">
+<div class="flist" id="flist">
+  <div class="fitem"><div class="fn">ন্যূনতম C প্রোগ্রাম</div><div class="eq"><span class="mono">#include &lt;stdio.h&gt;</span> · <span class="mono">int main(void) { return 0; }</span></div><div class="fw">প্রতিটি C প্রোগ্রাম main() থেকে শুরু হয়; স্টেটমেন্ট শেষে ; বসে।</div></div>
+  <div class="fitem"><div class="fn">সাধারণ ডেটা টাইপ ও আকার</div><div class="eq"><span class="mono">char</span> (1 B), <span class="mono">int</span> (4 B), <span class="mono">float</span> (4 B), <span class="mono">double</span> (8 B)</div><div class="fw">আধুনিক ৩২/৬৪-বিট কম্পাইলারের সাধারণ মান; প্রকৃত আকার জানতে <span class="mono">sizeof()</span>।</div></div>
+  <div class="fitem"><div class="fn">ফরম্যাট স্পেসিফায়ার</div><div class="eq"><span class="mono">%d</span> (int), <span class="mono">%f</span> (float), <span class="mono">%lf</span> (scanf double), <span class="mono">%c</span> (char)</div><div class="fw"><span class="mono">%.2f</span> দশমিকের পর ২ ঘর ছাপে; <span class="mono">scanf</span>-এ চলকের আগে <span class="mono">&amp;</span> দিতে হয়।</div></div>
+  <div class="fitem"><div class="fn">পূর্ণসংখ্যার ভাগ ও মডুলাস</div><div class="eq"><span class="mono">7 / 2 = 3</span>, <span class="mono">-7 / 2 = -3</span>, <span class="mono">-7 % 2 = -1</span></div><div class="fw">C-তে int ভাগ ০-এর দিকে ছাঁটাই হয়; % শুধু পূর্ণসংখ্যায় চলে।</div></div>
+  <div class="fitem"><div class="fn">টাইপ কাস্টিং (গড় নির্ণয়)</div><div class="eq"><span class="mono">(double)(a + b) / 2</span> অথবা <span class="mono">(a + b) / 2.0</span></div><div class="fw">পূর্ণসংখ্যার ভাগে ভগ্নাংশ হারানো এড়াতে ব্যবহৃত হয়।</div></div>
+  <div class="fitem"><div class="fn">প্রি বনাম পোস্ট ইনক্রিমেন্ট</div><div class="eq"><span class="mono">++x</span> (আগে বাড়বে) বনাম <span class="mono">x++</span> (পরে বাড়বে)</div><div class="fw">x = 5 হলে <span class="mono">++x + 2 = 8</span>, কিন্তু <span class="mono">x++ + 2 = 7</span>।</div></div>
+  <div class="fitem"><div class="fn">অ্যাসাইনমেন্ট বনাম সমতা</div><div class="eq"><span class="mono">=</span> (মান বসানো) বনাম <span class="mono">==</span> (সমান কি না যাচাই)</div><div class="fw"><span class="mono">if (x = 5)</span> সব সময় সত্য হয়; শর্তে সব সময় <span class="mono">==</span> লিখবে।</div></div>
+  <div class="fitem"><div class="fn">অধিবর্ষের (Leap Year) শর্ত</div><div class="eq"><span class="mono">(y % 400 == 0) || (y % 4 == 0 &amp;&amp; y % 100 != 0)</span></div><div class="fw">১৯০০ অধিবর্ষ নয়, ২০০০ অধিবর্ষ, ২০২৪ অধিবর্ষ।</div></div>
+  <div class="fitem"><div class="fn">জোড়-বিজোড় ও টার্নারি</div><div class="eq"><span class="mono">n % 2 == 0</span> · <span class="mono">(a &gt; b) ? a : b</span></div><div class="fw">ঋণাত্মক বিজোড় সংখ্যায় <span class="mono">n % 2 == -1</span> হয়, তাই <span class="mono">== 0</span> যাচাই নিরাপদ।</div></div>
+  <div class="fitem"><div class="fn">switch-case ও break</div><div class="eq"><span class="mono">switch (int/char) { case 1: ... break; default: ... }</span></div><div class="fw"><span class="mono">break</span> না দিলে নিচের সব case (fall-through) চলে যায়।</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো নিয়ম মেলেনি।</p>
+</section>
+
+<!-- Creative Questions -->
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="সৃজনশীল">
+<div class="sec-head"><span class="num">সৃজনশীল</span><h2>সৃজনশীল প্রশ্ন (বোর্ড-মানের অনুশীলন)<span class="en">Creative Questions</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রতিটি উদ্দীপক মন দিয়ে পড়ো, আগে নিজে খাতায় উত্তর লেখার চেষ্টা করো, তারপর উত্তর খুলে মিলিয়ে নাও।</p>
+
+<div class="cq">
+  <div class="cq-head"><b>সৃজনশীল প্রশ্ন ১</b><span>পূর্ণসংখ্যার ভাগ, টাইপ কাস্টিং ও গ্রেড নির্ণয়</span></div>
+  <div class="stem">রাজশাহীর একটি কলেজের একাদশ শ্রেণির শিক্ষার্থী তানভীর পদার্থবিজ্ঞান, গণিত ও আইসিটি—এই তিনটি বিষয়ের পূর্ণসংখ্যার নম্বর (<span class="mono">75, 82, 79</span>) ইনপুট নিয়ে গড় নম্বর ও লেটার গ্রেড বের করার জন্য একটি C প্রোগ্রাম লিখল। সে গড় বের করার লাইনে লিখল <span class="mono">double avg = (a + b + c) / 3;</span>, কিন্তু ফলাফলে দশমিকের পরের অংশ <span class="mono">.00</span> দেখে অবাক হলো।</div>
+  <ol class="parts">
+    <li><b>ক.</b> কীওয়ার্ড (keyword) কী? (১)</li>
+    <li><b>খ.</b> <span class="mono">scanf()</span> ফাংশনে চলকের নামের আগে <span class="mono">&amp;</span> চিহ্ন দিতে হয় কেন? (২)</li>
+    <li><b>গ.</b> তানভীরের প্রোগ্রামে <span class="mono">avg</span>-এর মান <span class="mono">78.00</span> আসার কারণ ব্যাখ্যা করো এবং সঠিক গড় (<span class="mono">78.67</span>) দেখানোর সংশোধিত লাইন লেখো। (৩)</li>
+    <li><b>ঘ.</b> সঠিক গড় নম্বরের ওপর ভিত্তি করে <span class="mono">else-if</span> ল্যাডার দিয়ে গ্রেড (<span class="mono">80+</span> → A+, <span class="mono">70–79</span> → A, <span class="mono">60–69</span> → A-, <span class="mono">50–59</span> → B, <span class="mono">40–49</span> → C, <span class="mono">33–39</span> → D, নতুবা F) নির্ণয়ের সম্পূর্ণ C প্রোগ্রাম লেখো এবং তানভীরের নম্বরের জন্য আউটপুট দেখাও। (৪)</li>
+  </ol>
+  <details class="ex"><summary><span class="q">পূর্ণাঙ্গ উত্তর দেখো</span></summary><div class="sol">
+    <div class="row"><b>ক.</b><div>C প্রোগ্রামিং ভাষার নিজস্ব সংরক্ষিত শব্দ, যাদের নির্দিষ্ট অর্থ কম্পাইলারের কাছে আগে থেকেই নির্ধারিত (যেমন <span class="mono">int</span>, <span class="mono">if</span>, <span class="mono">return</span>), তাদের কীওয়ার্ড বলে।</div></div>
+    <div class="row"><b>খ.</b><div><span class="mono">scanf()</span> কিবোর্ড থেকে প্রাপ্ত ইনপুট সরাসরি চলকের মেমোরি অবস্থানে সংরক্ষণ করে। <span class="mono">&amp;</span> (address-of) অপারেটর সেই চলকের মেমোরি ঠিকানা <span class="mono">scanf()</span>-এর কাছে পাঠায়, যেন মানটি সঠিক বাক্সে জমা হয়।</div></div>
+    <div class="row"><b>গ.</b><div><span class="mono">a, b, c</span> তিনটিই <span class="mono">int</span> হওয়ায় <span class="mono">a + b + c = 236</span> একটি পূর্ণসংখ্যা। তাকে পূর্ণসংখ্যা <span class="mono">3</span> দিয়ে ভাগ করলে C পূর্ণসংখ্যার ভাগ করে: <span class="mono">236 / 3 = 78</span> (দশমিক অংশ <span class="mono">.666...</span> ছাঁটাই হয়)। পরে সেই <span class="mono">78</span>-ই <span class="mono">double</span>-এ বসে <span class="mono">78.00</span> হয়।<br>সংশোধিত লাইন: <span class="mono">double avg = (a + b + c) / 3.0;</span> অথবা <span class="mono">double avg = (double)(a + b + c) / 3;</span> — এতে <span class="mono">236 / 3.0 = 78.666667</span> হয় এবং <span class="mono">%.2f</span>-এ <span class="mono">78.67</span> ছাপে।</div></div>
+    <div class="row"><b>ঘ.</b><div>সম্পূর্ণ C প্রোগ্রাম:<div class="c-block"><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int a, b, c;
+    scanf(&quot;%d %d %d&quot;, &amp;a, &amp;b, &amp;c);
+    double avg = (a + b + c) / 3.0;
+    printf(&quot;Average = %.2f\n&quot;, avg);
+    if (avg &gt;= 80) printf(&quot;Grade: A+\n&quot;);
+    else if (avg &gt;= 70) printf(&quot;Grade: A\n&quot;);
+    else if (avg &gt;= 60) printf(&quot;Grade: A-\n&quot;);
+    else if (avg &gt;= 50) printf(&quot;Grade: B\n&quot;);
+    else if (avg &gt;= 40) printf(&quot;Grade: C\n&quot;);
+    else if (avg &gt;= 33) printf(&quot;Grade: D\n&quot;);
+    else printf(&quot;Grade: F\n&quot;);
+    return 0;
+}</code></pre></div>তানভীরের নম্বর <span class="mono">75, 82, 79</span>-এর জন্য <span class="mono">avg = 78.67</span>। প্রথমে <span class="mono">avg &gt;= 80</span> মিথ্যা হয়, তারপর <span class="mono">avg &gt;= 70</span> সত্য হওয়ায় আউটপুট আসে: <span class="mono">Average = 78.67</span> এবং <span class="mono">Grade: A</span>।</div></div>
+  </div></details>
+</div>
+
+<div class="cq">
+  <div class="cq-head"><b>সৃজনশীল প্রশ্ন ২</b><span>তিন সংখ্যার বৃহত্তম, প্রবাহচিত্র ও <span class="mono">=</span> বনাম <span class="mono">==</span></span></div>
+  <div class="stem">আইসিটি ল্যাবে তিনটি পূর্ণসংখ্যা <span class="mono">a, b, c</span> ইনপুট নিয়ে বৃহত্তম সংখ্যাটি বের করার কাজ দেওয়া হলো। নাফিস প্রবাহচিত্র এঁকে প্রোগ্রাম লিখল, কিন্তু সে একটি শর্তে <span class="mono">if (a = b)</span> লিখে ফেলল এবং সমান সংখ্যা (<span class="mono">15, 15, 10</span>) দিয়ে পরীক্ষা করার সময় ভুল ফলাফল পেল।</div>
+  <ol class="parts">
+    <li><b>ক.</b> ফরম্যাট স্পেসিফায়ার কী? (১)</li>
+    <li><b>খ.</b> C ভাষায় <span class="mono">if (a = b)</span> এবং <span class="mono">if (a == b)</span>-এর মধ্যে পার্থক্য উদাহরণসহ লেখো। (২)</li>
+    <li><b>গ.</b> তিনটি সংখ্যার মধ্যে বৃহত্তম সংখ্যা নির্ণয়ের অ্যালগরিদম লেখো। (৩)</li>
+    <li><b>ঘ.</b> সমান সংখ্যার প্রান্তিক কেস (<span class="mono">15, 15, 10</span>) সঠিকভাবে সমাধান করতে পারে এমন একটি C প্রোগ্রাম লেখো এবং এর ড্রাই রান দেখাও। (৪)</li>
+  </ol>
+  <details class="ex"><summary><span class="q">পূর্ণাঙ্গ উত্তর দেখো</span></summary><div class="sol">
+    <div class="row"><b>ক.</b><div><span class="mono">printf()</span> ও <span class="mono">scanf()</span> ফাংশনে কোন ধরনের ডেটা কীভাবে পড়া বা ছাপা হবে তা নির্দেশকারী <span class="mono">%</span>-যুক্ত সংকেতকে (যেমন <span class="mono">%d</span>, <span class="mono">%f</span>, <span class="mono">%c</span>) ফরম্যাট স্পেসিফায়ার বলে।</div></div>
+    <div class="row"><b>খ.</b><div><span class="mono">a == b</span> যাচাই করে <span class="mono">a</span> ও <span class="mono">b</span> সমান কি না (সমান হলে <span class="mono">1</span>, না হলে <span class="mono">0</span>)। অন্যদিকে <span class="mono">a = b</span> সরাসরি <span class="mono">b</span>-এর মান <span class="mono">a</span>-তে বসিয়ে দেয় এবং সেই মানটি শর্ত হিসেবে বিচার হয়। যেমন <span class="mono">a = 3, b = 5</span> হলে <span class="mono">if (a = b)</span>-এ <span class="mono">a</span> বদলে <span class="mono">5</span> হয়ে যাবে এবং ৫ অশূন্য হওয়ায় শর্তটি ভুলভাবে সত্য হয়ে যাবে!</div></div>
+    <div class="row"><b>গ.</b><div><b>অ্যালগরিদম:</b><br>ধাপ ১: শুরু করো।<br>ধাপ ২: তিনটি সংখ্যা <span class="mono">a, b, c</span> ইনপুট নাও।<br>ধাপ ৩: যদি <span class="mono">a &gt;= b</span> এবং <span class="mono">a &gt;= c</span> হয়, তবে <span class="mono">max = a</span> ধরো।<br>ধাপ ৪: নতুবা যদি <span class="mono">b &gt;= c</span> হয়, তবে <span class="mono">max = b</span> ধরো।<br>ধাপ ৫: নতুবা <span class="mono">max = c</span> ধরো।<br>ধাপ ৬: <span class="mono">max</span> ছাপো এবং শেষ করো।</div></div>
+    <div class="row"><b>ঘ.</b><div>C প্রোগ্রাম:<div class="c-block"><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int a, b, c, max;
+    scanf(&quot;%d %d %d&quot;, &amp;a, &amp;b, &amp;c);
+    if (a &gt;= b &amp;&amp; a &gt;= c) max = a;
+    else if (b &gt;= c) max = b;
+    else max = c;
+    printf(&quot;Max = %d\n&quot;, max);
+    return 0;
+}</code></pre></div><b>ড্রাই রান (<span class="mono">15, 15, 10</span>):</b> <span class="mono">a = 15, b = 15, c = 10</span> → প্রথম শর্ত <span class="mono">15 &gt;= 15 &amp;&amp; 15 &gt;= 10</span> সত্য (<span class="mono">1</span>) → <span class="mono">max = 15</span> → আউটপুট: <span class="mono">Max = 15</span>।</div></div>
+  </div></details>
+</div>
+
+<div class="cq">
+  <div class="cq-head"><b>সৃজনশীল প্রশ্ন ৩</b><span>অধিবর্ষ (Leap Year) ও লজিক্যাল অপারেটর</span></div>
+  <div class="stem">একটি অনলাইন জন্মনিবন্ধন সফটওয়্যারে ব্যবহারকারী কোনো বছর ইনপুট দিলে ফেব্রুয়ারি মাসে ২৮ না ২৯ দিন হবে তা যাচাই করতে হয়। একজন জুনিয়র ডেভেলপার শুধু <span class="mono">if (y % 4 == 0)</span> লিখে সফটওয়্যারটি চালু করায় ১৯০০ সালের জন্য ভুল করে ২৯ দিন দেখাল।</div>
+  <ol class="parts">
+    <li><b>ক.</b> লজিক্যাল অপারেটর কয়টি ও কী কী? (১)</li>
+    <li><b>খ.</b> C ভাষায় <span class="mono">char</span> ডেটা টাইপকে কেন ছোট পূর্ণসংখ্যাও বলা যায়? (২)</li>
+    <li><b>গ.</b> ডেভেলপারের কোডটি ১৯০০ সালের জন্য ভুল উত্তর দিল কেন এবং ২০০০ সালের ক্ষেত্রে কী হওয়া উচিত, ব্যাখ্যা করো। (৩)</li>
+    <li><b>ঘ.</b> একটিমাত্র <span class="mono">if-else</span> স্টেটমেন্টে লজিক্যাল অপারেটর ব্যবহার করে সঠিক অধিবর্ষ ও ফেব্রুয়ারি মাসের দিনসংখ্যা দেখানোর C প্রোগ্রাম লেখো। (৪)</li>
+  </ol>
+  <details class="ex"><summary><span class="q">পূর্ণাঙ্গ উত্তর দেখো</span></summary><div class="sol">
+    <div class="row"><b>ক.</b><div>C ভাষায় লজিক্যাল অপারেটর ৩টি: <span class="mono">&amp;&amp;</span> (AND), <span class="mono">||</span> (OR) এবং <span class="mono">!</span> (NOT)।</div></div>
+    <div class="row"><b>খ.</b><div><span class="mono">char</span> মেমোরিতে ১ বাইট (৮ বিট) জায়গা নিয়ে প্রতিটি বর্ণের ASCII পূর্ণসংখ্যা মান (যেমন <span class="mono">'A' = 65</span>, <span class="mono">'0' = 48</span>) জমা রাখে। তাই <span class="mono">char</span>-এর সাথে যোগ-বিয়োগ (<span class="mono">'A' + 1 = 66 = 'B'</span>) করা যায় এবং <span class="mono">%d</span> দিয়ে সংখ্যা হিসেবেও ছাপা যায়।</div></div>
+    <div class="row"><b>গ.</b><div>গ্রেগরীয় বর্ষপঞ্জির নিয়ম অনুযায়ী শতাব্দী বছর (১০০ দিয়ে বিভাজ্য) কেবল তখনই অধিবর্ষ হয় যখন তা ৪০০ দিয়েও বিভাজ্য। <span class="mono">1900 % 4 == 0</span> সত্য হওয়ায় ডেভেলপারের অসম্পূর্ণ শর্তটি ১৯০০-কে অধিবর্ষ ধরেছে, কিন্তু <span class="mono">1900 % 100 == 0</span> এবং <span class="mono">1900 % 400 = 300 != 0</span> হওয়ায় ১৯০০ অধিবর্ষ নয় (ফেব্রুয়ারি ২৮ দিন)। অন্যদিকে <span class="mono">2000 % 400 == 0</span> হওয়ায় ২০০০ অধিবর্ষ (২৯ দিন)।</div></div>
+    <div class="row"><b>ঘ.</b><div>সঠিক C প্রোগ্রাম:<div class="c-block"><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    int y;
+    scanf(&quot;%d&quot;, &amp;y);
+    if ((y % 400 == 0) || (y % 4 == 0 &amp;&amp; y % 100 != 0))
+        printf(&quot;Leap Year (29 days)\n&quot;);
+    else
+        printf(&quot;Not Leap Year (28 days)\n&quot;);
+    return 0;
+}</code></pre></div>এতে ১৯০০ দিলে <span class="mono">Not Leap Year (28 days)</span> এবং ২০০০ বা ২০২৪ দিলে <span class="mono">Leap Year (29 days)</span> ছাপবে।</div></div>
+  </div></details>
+</div>
+
+<div class="cq">
+  <div class="cq-head"><b>সৃজনশীল প্রশ্ন ৪</b><span><span class="mono">switch-case</span> ক্যালকুলেটর ও <span class="mono">break</span></span></div>
+  <div class="stem">সিলেটের একটি বইয়ের দোকানের হিসাবের জন্য মালিহা দুটি সংখ্যা <span class="mono">a, b</span> এবং একটি অপারেটর চিহ্ন (<span class="mono">'+'</span>, <span class="mono">'-'</span>, <span class="mono">'*'</span>, <span class="mono">'/'</span>) ইনপুট নিয়ে হিসাব করার একটি ছোট C প্রোগ্রাম তৈরি করছে।</div>
+  <ol class="parts">
+    <li><b>ক.</b> টার্নারি অপারেটর (ternary operator) কী? (১)</li>
+    <li><b>খ.</b> <span class="mono">switch-case</span>-এ <span class="mono">break;</span> না লিখলে কী ঘটে? (২)</li>
+    <li><b>গ.</b> <span class="mono">switch-case</span> ব্যবহার করে মালিহার ক্যালকুলেটর প্রোগ্রামটি লেখো (শূন্য দিয়ে ভাগের সুরক্ষাসহ)। (৩)</li>
+    <li><b>ঘ.</b> একই সমস্যা <span class="mono">else-if</span> ল্যাডার দিয়ে সমাধান করলে এবং <span class="mono">switch-case</span> দিয়ে সমাধান করলে কোনটি কখন বেশি উপযোগী—তুলনামূলক বিশ্লেষণ করো। (৪)</li>
+  </ol>
+  <details class="ex"><summary><span class="q">পূর্ণাঙ্গ উত্তর দেখো</span></summary><div class="sol">
+    <div class="row"><b>ক.</b><div>যে অপারেটর তিনটি অপারেন্ড নিয়ে এক লাইনে শর্তসাপেক্ষ সিদ্ধান্ত দেয় (<span class="mono">শর্ত ? মান১ : মান২</span>), তাকে টার্নারি বা কন্ডিশনাল অপারেটর বলে।</div></div>
+    <div class="row"><b>খ.</b><div><span class="mono">break;</span> না দিলে মিল পাওয়া <span class="mono">case</span>-এর কাজ শেষ হওয়ার পরও প্রোগ্রাম <span class="mono">switch</span> ব্লক থেকে বের হয় না; বরং নিচের সব <span class="mono">case</span> ও <span class="mono">default</span>-এর স্টেটমেন্টগুলো পরপর চালিয়ে দেয়। একে <b>ফল-থ্রু (fall-through)</b> বলে।</div></div>
+    <div class="row"><b>গ.</b><div>C প্রোগ্রাম:<div class="c-block"><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    double a, b;
+    char op;
+    scanf(&quot;%lf %c %lf&quot;, &amp;a, &amp;op, &amp;b);
+    switch (op) {
+        case '+': printf(&quot;%.2f\n&quot;, a + b); break;
+        case '-': printf(&quot;%.2f\n&quot;, a - b); break;
+        case '*': printf(&quot;%.2f\n&quot;, a * b); break;
+        case '/':
+            if (b != 0) printf(&quot;%.2f\n&quot;, a / b);
+            else printf(&quot;Cannot divide by zero\n&quot;);
+            break;
+        default: printf(&quot;Invalid operator\n&quot;);
+    }
+    return 0;
+}</code></pre></div></div></div>
+    <div class="row"><b>ঘ.</b><div><b>তুলনা:</b> (১) মালিহার ক্যালকুলেটরে অপারেটর <span class="mono">op</span> একটি <span class="mono">char</span> যার নির্দিষ্ট ৪টি বিচ্ছিন্ন মান (<span class="mono">'+'</span>, <span class="mono">'-'</span>, <span class="mono">'*'</span>, <span class="mono">'/'</span>) আছে—তাই এখানে <span class="mono">switch-case</span> বেশি গোছানো, পঠনযোগ্য ও দ্রুত। (২) কিন্তু <span class="mono">switch</span>-এ কেবল <span class="mono">int</span> বা <span class="mono">char</span>-এর সমতা যাচাই করা যায়; <span class="mono">float</span>/<span class="mono">double</span> মান, পরিসর (যেমন <span class="mono">marks &gt;= 80</span>) বা একাধিক চলকের জটিল শর্ত (<span class="mono">&amp;&amp;</span>, <span class="mono">||</span>) যাচাই করতে হলে অবশ্যই <span class="mono">else-if</span> ল্যাডার ব্যবহার করতে হয়।</div></div>
+  </div></details>
+</div>
+</section>
+
+<!-- MCQs -->
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল এবং বিস্তারিত ব্যাখ্যা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/ict/">← সব অধ্যায়: তথ্য ও যোগাযোগ প্রযুক্তি</a> · <a href="/hsc/ict/c-loops-arrays-functions/">পরের পাঠ: সি ভাষায় লুপ, অ্যারে ও ফাংশন →</a> · <a href="/hsc/ict/programming-basics/">পাইথনের শুরু (২০২৬–২০২৭ বই)</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/ict-c.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, el, arrow, text, readout, work, bindRange } = Scholar;
+  const L = IctC;
+
+  /* ---------- 1. Hero Lab: C Program Block Stack ---------- */
+  (function initStack() {
+    const svg = $('#stackSvg');
+    const listEl = $('#blkList');
+    const msgEl = $('#stackMsg');
+    const outEl = $('#stackOut');
+    const workEl = $('#stackWork');
+
+    const present = { include: true, main: true, decl: true, semi: true, ret: true, brace: true };
+
+    function renderList() {
+      listEl.innerHTML = L.BLOCKS.map(b => {
+        const on = present[b.id];
+        const cls = on ? 'blk-item' : (b.id === 'ret' ? 'blk-item is-warn' : 'blk-item is-off');
+        const btnTxt = on ? 'সরাও' : 'ফেরাও';
+        return '<div class="' + cls + '">' +
+          '<div class="blk-meta"><span class="blk-code">' + b.short + '</span><span class="blk-role">' + b.role + '</span></div>' +
+          '<button class="blk-toggle" type="button" data-id="' + b.id + '">' + btnTxt + '</button>' +
+          '</div>';
+      }).join('');
+      $$('.blk-toggle', listEl).forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          present[id] = !present[id];
+          $$('#stackPre .b').forEach(x => x.classList.remove('on'));
+          update();
+        });
+      });
+    }
+
+    function drawSvg(res) {
+      svg.textContent = '';
+      el('rect', { x: 10, y: 10, width: 400, height: 306, rx: 14, style: 'fill:var(--sheet);stroke:var(--rule);stroke-width:1.4' }, svg);
+      text(svg, 24, 30, 'main.c — প্রোগ্রাম ব্লক স্ট্যাক', '--muted', { 'font-size': 12.5, 'font-weight': 700 });
+
+      const y0 = 42, h = 34, gap = 6;
+      L.BLOCKS.forEach((b, i) => {
+        const on = present[b.id];
+        const y = y0 + i * (h + gap);
+        const x = on ? 22 : 44;
+        const w = on ? 376 : 354;
+        const fill = on ? 'var(--paper)' : (b.id === 'ret' ? 'var(--butter)' : 'var(--bad-bg)');
+        const stroke = on ? 'var(--grid-strong)' : (b.id === 'ret' ? 'var(--muted)' : 'var(--bad)');
+        el('rect', {
+          x, y, width: w, height: h, rx: 10,
+          style: 'fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + (on ? 1.5 : 2),
+          'stroke-dasharray': on ? '' : '6,4'
+        }, svg);
+        const label = on ? b.code : '✕ ' + b.short + ' সরানো হয়েছে';
+        el('text', {
+          x: x + 12, y: y + 21,
+          style: 'fill:' + (on ? 'var(--ink)' : (b.id === 'ret' ? 'var(--ink)' : 'var(--bad)')) + ';font-family:var(--mono);font-size:12.5px;font-weight:600',
+          text: label
+        }, svg);
+      });
+
+      // Status strip cleanly below block 5 (y = 242..276)
+      const sy = 299;
+      const sFill = res.status === 'ok' ? 'var(--good-bg)' : (res.status === 'warn' ? 'var(--butter)' : 'var(--bad-bg)');
+      const sInk = res.status === 'ok' ? 'var(--good)' : (res.status === 'warn' ? 'var(--ink)' : 'var(--bad)');
+      el('rect', { x: 22, y: sy - 16, width: 376, height: 24, rx: 8, style: 'fill:' + sFill }, svg);
+      el('text', {
+        x: 32, y: sy,
+        style: 'fill:' + sInk + ';font-family:var(--mono);font-size:11.5px;font-weight:700',
+        text: res.compilerMsg.slice(0, 52)
+      }, svg);
+    }
+
+    function update() {
+      const res = L.analyzeProgram(present);
+      renderList();
+      drawSvg(res);
+      msgEl.className = 'verdict ' + (res.status === 'ok' ? 'ok' : (res.status === 'warn' ? 'warn' : 'no'));
+      msgEl.textContent = res.errorTitle + ' — ' + res.errorMsg;
+      readout(outEl, [
+        ['কম্পাইলার অবস্থা', res.stage],
+        ['আউটপুট', res.output ? res.output : 'নেই (কম্পাইল ব্যর্থ)'],
+        ['কম্পাইলার বার্তা', res.compilerMsg]
+      ]);
+      work(workEl, res.steps);
+    }
+
+    $$('#stackPre .b').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('#stackPre .b').forEach(x => x.classList.remove('on'));
+        btn.classList.add('on');
+        const p = L.BLOCK_PRESETS[btn.dataset.p];
+        L.BLOCKS.forEach(b => { present[b.id] = !p.missing.includes(b.id); });
+        update();
+      });
+    });
+
+    update();
+  })();
+
+  /* ---------- 2. Lab: Memory Boxes ---------- */
+  (function initMem() {
+    const svg = $('#memSvg');
+    const msgEl = $('#memMsg');
+    const outEl = $('#memOut');
+    const workEl = $('#memWork');
+    const numCtrl = $('#memNumCtrl');
+    const charCtrl = $('#memCharCtrl');
+    const valSlider = $('#memVal');
+    const valOut = $('#memValo');
+
+    let curType = 'int';
+    let curChar = 'A';
+
+    function drawSvg(info) {
+      svg.textContent = '';
+      el('rect', { x: 10, y: 10, width: 400, height: 225, rx: 14, style: 'fill:var(--sheet);stroke:var(--rule);stroke-width:1.4' }, svg);
+      text(svg, 24, 32, info.decl, '--a', { 'font-family': 'var(--mono)', 'font-size': 15, 'font-weight': 700 });
+      text(svg, 396, 32, 'sizeof = ' + info.meta.bytes + ' byte (' + info.meta.bits + ' bit)', '--muted', { 'text-anchor': 'end', 'font-family': 'var(--mono)', 'font-size': 12 });
+
+      const cells = info.byteCells;
+      const n = cells.length;
+      const cols = n <= 4 ? n : 4;
+      const rows = Math.ceil(n / cols);
+      const boxW = n === 1 ? 210 : 86;
+      const boxH = 54;
+      const gapX = 10, gapY = 12;
+      const totalW = cols * boxW + (cols - 1) * gapX;
+      const startX = (420 - totalW) / 2;
+      const startY = rows === 1 ? 66 : 52;
+
+      cells.forEach((c, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const x = startX + col * (boxW + gapX);
+        const y = startY + row * (boxH + gapY);
+        const fill = info.type === 'int' ? 'var(--sky)' : (info.type === 'char' ? 'var(--butter)' : 'var(--mint)');
+        el('rect', { x, y, width: boxW, height: boxH, rx: 10, style: 'fill:' + fill + ';stroke:var(--grid-strong);stroke-width:1.6' }, svg);
+        el('text', { x: x + boxW / 2, y: y + 16, 'text-anchor': 'middle', style: 'fill:var(--muted);font-family:var(--mono);font-size:10.5px', text: c.addr }, svg);
+        el('text', { x: x + boxW / 2, y: y + 34, 'text-anchor': 'middle', style: 'fill:var(--ink);font-family:var(--mono);font-size:14px;font-weight:700', text: c.hex }, svg);
+        el('text', { x: x + boxW / 2, y: y + 48, 'text-anchor': 'middle', style: 'fill:var(--ink);font-family:var(--mono);font-size:10.5px', text: c.label }, svg);
+      });
+
+      // Stored value banner
+      el('rect', { x: 24, y: 186, width: 372, height: 36, rx: 10, style: 'fill:var(--paper);stroke:var(--rule);stroke-width:1.2' }, svg);
+      el('text', { x: 210, y: 209, 'text-anchor': 'middle', style: 'fill:var(--ink);font-family:var(--mono);font-size:13px;font-weight:700', text: 'printf → ' + info.printfOut }, svg);
+    }
+
+    function update() {
+      const isChar = curType === 'char';
+      numCtrl.hidden = isChar;
+      charCtrl.hidden = !isChar;
+      const raw = isChar ? curChar : parseFloat(valSlider.value);
+      if (!isChar) valOut.textContent = String(raw);
+      const info = L.inspectType(curType, raw);
+      if (!info) return;
+      drawSvg(info);
+      msgEl.className = 'verdict ' + (info.truncated ? 'warn' : 'ok');
+      msgEl.textContent = info.truncated
+        ? 'সতর্কতা: int টাইপে দশমিক ' + raw + ' রাখলে ভগ্নাংশ বাদ গিয়ে ' + info.stored + ' জমা হয়!'
+        : info.meta.label + ' — ' + info.meta.note;
+      readout(outEl, [
+        ['জমা হওয়া মান', info.type === 'char' ? "'" + info.stored + "' (ASCII " + info.ascii + ")" : info.formatted],
+        ['সাধারণ আকার', bn(info.meta.bytes) + ' বাইট (' + bn(info.meta.bits) + ' বিট)'],
+        ['ফরম্যাট স্পেসিফায়ার', info.meta.spec],
+        ['পরিসর (সাধারণ)', info.meta.rangeText]
+      ]);
+      work(workEl, info.steps);
+    }
+
+    $$('#memTypes .b').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('#memTypes .b').forEach(x => x.classList.remove('on'));
+        btn.classList.add('on');
+        curType = btn.dataset.t;
+        update();
+      });
+    });
+
+    valSlider.addEventListener('input', update);
+    $$('#memNumPre .b').forEach(btn => {
+      btn.addEventListener('click', () => {
+        valSlider.value = btn.dataset.v;
+        update();
+      });
+    });
+    $$('#memChars .b').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('#memChars .b').forEach(x => x.classList.remove('on'));
+        btn.classList.add('on');
+        curChar = btn.dataset.c;
+        update();
+      });
+    });
+
+    update();
+  })();
+
+  /* ---------- 3. Lab: C Expression Evaluator ---------- */
+  (function initExpr() {
+    const svg = $('#exprSvg');
+    const btnsEl = $('#exprBtns');
+    const msgEl = $('#exprMsg');
+    const outEl = $('#exprOut');
+    const workEl = $('#exprWork');
+    const aIn = $('#exA'), bIn = $('#exB');
+    const aOut = $('#exAo'), bOut = $('#exBo');
+
+    let curId = L.EXPRESSIONS[2].id; // default to a / b to showcase C int division
+
+    btnsEl.innerHTML = L.EXPRESSIONS.map(e =>
+      '<button class="b' + (e.id === curId ? ' on' : '') + '" type="button" data-id="' + e.id + '">' + e.code + '</button>'
+    ).join('');
+
+    function drawSvg(res) {
+      svg.textContent = '';
+      el('rect', { x: 10, y: 10, width: 400, height: 230, rx: 14, style: 'fill:var(--sheet);stroke:var(--rule);stroke-width:1.4' }, svg);
+      el('text', { x: 24, y: 34, style: 'fill:var(--muted);font-family:var(--mono);font-size:12.5px;font-weight:600', text: 'int a = ' + res.a + ', b = ' + res.b + ';' }, svg);
+
+      // Expression box
+      el('rect', { x: 24, y: 46, width: 372, height: 42, rx: 12, style: 'fill:var(--paper);stroke:var(--a);stroke-width:2' }, svg);
+      el('text', { x: 210, y: 73, 'text-anchor': 'middle', style: 'fill:var(--ink);font-family:var(--mono);font-size:17px;font-weight:700', text: res.expr.code }, svg);
+
+      // Step cards
+      const st = res.steps;
+      const cardY = 100;
+      const cardH = Math.min(34, Math.floor(78 / Math.max(1, st.length)) - 4);
+      st.forEach((s, idx) => {
+        const y = cardY + idx * (cardH + 5);
+        el('rect', { x: 24, y, width: 372, height: cardH, rx: 8, style: 'fill:var(--paper);stroke:var(--rule);stroke-width:1.2' }, svg);
+        el('text', { x: 34, y: y + cardH / 2 + 4, style: 'fill:var(--ink);font-family:var(--mono);font-size:12px', text: s[1].slice(0, 52) }, svg);
+      });
+
+      // Result box
+      const rFill = res.ok ? (res.resultType === 'double' ? 'var(--mint)' : 'var(--sky)') : 'var(--bad-bg)';
+      const rInk = res.ok ? 'var(--ink)' : 'var(--bad)';
+      el('rect', { x: 24, y: 192, width: 372, height: 36, rx: 10, style: 'fill:' + rFill + ';stroke:var(--grid-strong);stroke-width:1.5' }, svg);
+      el('text', {
+        x: 210, y: 215, 'text-anchor': 'middle',
+        style: 'fill:' + rInk + ';font-family:var(--mono);font-size:15px;font-weight:700',
+        text: res.ok ? 'ফলাফল: ' + res.formatted + '  [' + res.resultType + ']' : '✕ ' + res.formatted
+      }, svg);
+    }
+
+    function update() {
+      const a = parseInt(aIn.value, 10);
+      const b = parseInt(bIn.value, 10);
+      aOut.textContent = String(a);
+      bOut.textContent = String(b);
+      const res = L.evalExpression(curId, a, b);
+      if (!res) return;
+      drawSvg(res);
+      msgEl.className = 'verdict ' + (res.ok ? 'ok' : 'no');
+      msgEl.textContent = res.ok ? res.expr.desc : res.error;
+      readout(outEl, [
+        ['এক্সপ্রেশন', res.expr.code],
+        ['ফলাফল', res.formatted],
+        ['ফলাফলের টাইপ', res.ok ? res.resultType : 'ত্রুটি (শূন্যে ভাগ)']
+      ]);
+      work(workEl, res.steps);
+    }
+
+    $$('.b', btnsEl).forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('.b', btnsEl).forEach(x => x.classList.remove('on'));
+        btn.classList.add('on');
+        curId = btn.dataset.id;
+        update();
+      });
+    });
+
+    aIn.addEventListener('input', update);
+    bIn.addEventListener('input', update);
+    $$('#exprPre .b').forEach(btn => {
+      btn.addEventListener('click', () => {
+        aIn.value = btn.dataset.a;
+        bIn.value = btn.dataset.b;
+        update();
+      });
+    });
+
+    update();
+  })();
+
+  /* ---------- 4. Lab: Grade Ladder ---------- */
+  (function initGrade() {
+    const svg = $('#gradeSvg');
+    const codeEl = $('#grCode');
+    const msgEl = $('#grMsg');
+    const outEl = $('#grOut');
+    const workEl = $('#grWork');
+    const mIn = $('#grMarks');
+    const mOut = $('#grMarkso');
+
+    let wrongOrder = false;
+
+    function drawSvg(res) {
+      svg.textContent = '';
+      el('rect', { x: 10, y: 10, width: 400, height: 240, rx: 14, style: 'fill:var(--sheet);stroke:var(--rule);stroke-width:1.4' }, svg);
+      text(svg, 24, 30, 'marks = ' + res.marks + ' · else-if সিঁড়ি পরীক্ষা', '--muted', { 'font-family': 'var(--mono)', 'font-size': 12.5, 'font-weight': 700 });
+
+      const y0 = 42, rowH = 26, gap = 4;
+      res.checks.forEach((c, idx) => {
+        const y = y0 + idx * (rowH + gap);
+        let fill = 'var(--paper)', stroke = 'var(--rule)', ink = 'var(--muted)', badge = 'বাদ';
+        if (c.status === 'hit') {
+          fill = res.bugDetected ? 'var(--butter)' : 'var(--good-bg)';
+          stroke = res.bugDetected ? 'var(--bad)' : 'var(--good)';
+          ink = res.bugDetected ? 'var(--ink)' : 'var(--good)';
+          badge = '✓ সত্য → ' + c.grade;
+        } else if (c.status === 'miss') {
+          fill = 'var(--bad-bg)';
+          stroke = 'var(--bad)';
+          ink = 'var(--bad)';
+          badge = '✕ মিথ্যা';
+        }
+        el('rect', { x: 24, y, width: 372, height: rowH, rx: 8, style: 'fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + (c.status === 'hit' ? 2 : 1.2) }, svg);
+        el('text', { x: 36, y: y + 17, style: 'fill:var(--ink);font-family:var(--mono);font-size:12.5px;font-weight:600', text: (idx === 0 ? 'if (' : (c.cond === 'else' ? 'else' : 'else if (')) + (c.cond === 'else' ? '' : c.cond + ')') }, svg);
+        el('text', { x: 386, y: y + 17, 'text-anchor': 'end', style: 'fill:' + ink + ';font-family:var(--body);font-size:12.5px;font-weight:700', text: badge }, svg);
+      });
+    }
+
+    function renderCode(res) {
+      codeEl.innerHTML = res.checks.map((c, idx) => {
+        const kw = idx === 0 ? 'if (' + c.cond + ')' : (c.cond === 'else' ? 'else' : 'else if (' + c.cond + ')');
+        const cls = c.status === 'hit' ? 'c-line hit' : (c.status === 'miss' ? 'c-line miss' : 'c-line');
+        return '<div class="' + cls + '"><span class="ln">' + (idx + 1) + '</span><span>' + kw + ' printf("' + c.grade + '");</span></div>';
+      }).join('');
+    }
+
+    function update() {
+      const m = parseInt(mIn.value, 10);
+      mOut.textContent = String(m);
+      const res = L.gradeMarks(m, wrongOrder);
+      if (!res) return;
+      drawSvg(res);
+      renderCode(res);
+      msgEl.className = 'verdict ' + (res.bugDetected ? 'no' : 'ok');
+      msgEl.textContent = res.bugDetected
+        ? 'ভুল ফলাফল! ক্রম উল্টো থাকায় marks = ' + m + '-এর জন্য ' + res.trueGrade + '-এর বদলে ' + res.grade + ' দেখিয়েছে।'
+        : 'নম্বর ' + bn(m) + '-এর জন্য নির্ধারিত গ্রেড: ' + res.grade + ' (GPA ' + res.gpa + ')।';
+      readout(outEl, [
+        ['নম্বর', String(res.marks)],
+        ['গ্রেড', res.grade + (res.bugDetected ? ' (ভুল! সঠিক: ' + res.trueGrade + ')' : '')],
+        ['জিপিএ', res.gpa],
+        ['পরীক্ষিত শর্ত', bn(res.matchedIndex + 1) + 'টি']
+      ]);
+      work(workEl, res.steps);
+    }
+
+    mIn.addEventListener('input', update);
+    $$('#grPre .b').forEach(btn => {
+      btn.addEventListener('click', () => { mIn.value = btn.dataset.m; update(); });
+    });
+    $$('#grOrder .b').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('#grOrder .b').forEach(x => x.classList.remove('on'));
+        btn.classList.add('on');
+        wrongOrder = btn.dataset.w === '1';
+        update();
+      });
+    });
+
+    update();
+  })();
+
+  /* ---------- 5. Lab: Flowchart Runner for C ---------- */
+  (function initFlow() {
+    const svg = $('#flowSvg');
+    const codeEl = $('#flowCode');
+    const traceEl = $('#flowTrace');
+    const msgEl = $('#flowMsg');
+    const outEl = $('#flowOut');
+    const workEl = $('#flowWork');
+    const playBtn = $('#flowPlay');
+
+    let probId = 'largest3';
+    let runData = null;
+    let stepIdx = 0;
+    let playing = false;
+    let timer = null;
+
+    const LAYOUTS = {
+      largest3: {
+        nodes: [
+          { id: 'start', shape: 'oval', x: 210, y: 24, w: 92, h: 26, lbl: 'Start' },
+          { id: 'input', shape: 'para', x: 210, y: 64, w: 136, h: 28, lbl: 'Input a, b, c' },
+          { id: 'd1', shape: 'diam', x: 210, y: 116, w: 146, h: 42, lbl: 'a>=b && a>=c?' },
+          { id: 'p1', shape: 'rect', x: 80, y: 184, w: 88, h: 28, lbl: 'max = a' },
+          { id: 'd2', shape: 'diam', x: 306, y: 168, w: 108, h: 38, lbl: 'b >= c?' },
+          { id: 'p2', shape: 'rect', x: 226, y: 224, w: 88, h: 26, lbl: 'max = b' },
+          { id: 'p3', shape: 'rect', x: 356, y: 224, w: 88, h: 26, lbl: 'max = c' },
+          { id: 'out', shape: 'para', x: 210, y: 268, w: 112, h: 26, lbl: 'Print max' },
+          { id: 'end', shape: 'oval', x: 210, y: 308, w: 92, h: 24, lbl: 'End' }
+        ],
+        edges: [
+          ['start', 'input', ''],
+          ['input', 'd1', ''],
+          ['d1', 'p1', 'হ্যাঁ'],
+          ['d1', 'd2', 'না'],
+          ['d2', 'p2', 'হ্যাঁ'],
+          ['d2', 'p3', 'না'],
+          ['p1', 'out', ''],
+          ['p2', 'out', ''],
+          ['p3', 'out', ''],
+          ['out', 'end', '']
+        ]
+      },
+      evenOdd: {
+        nodes: [
+          { id: 'start', shape: 'oval', x: 210, y: 32, w: 104, h: 30, lbl: 'Start' },
+          { id: 'input', shape: 'para', x: 210, y: 88, w: 126, h: 32, lbl: 'Input n' },
+          { id: 'd1', shape: 'diam', x: 210, y: 158, w: 136, h: 52, lbl: 'n % 2 == 0?' },
+          { id: 'outT', shape: 'para', x: 104, y: 234, w: 118, h: 32, lbl: 'Print Even' },
+          { id: 'outF', shape: 'para', x: 316, y: 234, w: 118, h: 32, lbl: 'Print Odd' },
+          { id: 'end', shape: 'oval', x: 210, y: 298, w: 104, h: 30, lbl: 'End' }
+        ],
+        edges: [
+          ['start', 'input', ''],
+          ['input', 'd1', ''],
+          ['d1', 'outT', 'হ্যাঁ'],
+          ['d1', 'outF', 'না'],
+          ['outT', 'end', ''],
+          ['outF', 'end', '']
+        ]
+      },
+      leapYear: {
+        nodes: [
+          { id: 'start', shape: 'oval', x: 210, y: 24, w: 96, h: 26, lbl: 'Start' },
+          { id: 'input', shape: 'para', x: 210, y: 66, w: 114, h: 28, lbl: 'Input y' },
+          { id: 'd1', shape: 'diam', x: 210, y: 118, w: 130, h: 42, lbl: 'y%400 == 0?' },
+          { id: 'd2', shape: 'diam', x: 318, y: 174, w: 120, h: 42, lbl: 'y%100 == 0?' },
+          { id: 'd3', shape: 'diam', x: 210, y: 224, w: 112, h: 40, lbl: 'y%4 == 0?' },
+          { id: 'outT', shape: 'para', x: 84, y: 224, w: 110, h: 30, lbl: 'Leap Year' },
+          { id: 'outF', shape: 'para', x: 334, y: 262, w: 122, h: 30, lbl: 'Not Leap' },
+          { id: 'end', shape: 'oval', x: 210, y: 304, w: 96, h: 26, lbl: 'End' }
+        ],
+        edges: [
+          ['start', 'input', ''],
+          ['input', 'd1', ''],
+          ['d1', 'outT', 'হ্যাঁ'],
+          ['d1', 'd2', 'না'],
+          ['d2', 'outF', 'হ্যাঁ'],
+          ['d2', 'd3', 'না'],
+          ['d3', 'outT', 'হ্যাঁ'],
+          ['d3', 'outF', 'না'],
+          ['outT', 'end', ''],
+          ['outF', 'end', '']
+        ]
+      }
+    };
+
+    function stopPlay() {
+      playing = false;
+      if (timer) { clearInterval(timer); timer = null; }
+      playBtn.textContent = '▶ চালাও';
+    }
+
+    function parseStrictInt(sel) {
+      const s = $(sel).value.trim();
+      if (!/^-?\d+$/.test(s)) return NaN;
+      return Number(s);
+    }
+
+    function readInputs() {
+      if (probId === 'largest3') {
+        return { a: parseStrictInt('#flA'), b: parseStrictInt('#flB'), c: parseStrictInt('#flC') };
+      }
+      if (probId === 'evenOdd') {
+        return { n: parseStrictInt('#flN') };
+      }
+      return { y: parseStrictInt('#flY') };
+    }
+
+    function drawFlow() {
+      const lay = LAYOUTS[probId];
+      const byId = Object.fromEntries(lay.nodes.map(n => [n.id, n]));
+      const cur = runData.steps[stepIdx];
+      const visited = new Set(runData.steps.slice(0, stepIdx + 1).map(s => s.node));
+
+      svg.textContent = '';
+      el('rect', { x: 6, y: 6, width: 408, height: 318, rx: 14, style: 'fill:var(--sheet);stroke:var(--rule);stroke-width:1.3' }, svg);
+
+      // Edges
+      lay.edges.forEach(([u, v, lbl]) => {
+        const a = byId[u], b = byId[v];
+        arrow(svg, a.x, a.y + a.h / 2, b.x, b.y - b.h / 2, '--muted', 'hK', { 'stroke-width': 1.8 });
+        if (lbl) {
+          const mx = (a.x + b.x) / 2 + (b.x < a.x ? -14 : 14);
+          const my = (a.y + b.y) / 2;
+          el('text', { x: mx, y: my, 'text-anchor': 'middle', style: 'fill:var(--muted);font-family:var(--body);font-size:11.5px;font-weight:700', text: lbl }, svg);
+        }
+      });
+
+      // Nodes
+      lay.nodes.forEach(n => {
+        const isCur = cur.node === n.id;
+        const isVis = visited.has(n.id);
+        const fill = isCur ? 'var(--sky)' : (isVis ? 'var(--good-bg)' : 'var(--paper)');
+        const stroke = isCur ? 'var(--a)' : (isVis ? 'var(--good)' : 'var(--grid-strong)');
+        const sw = isCur ? 2.6 : 1.5;
+
+        if (n.shape === 'oval') {
+          el('rect', { x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: n.h / 2, style: 'fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + sw }, svg);
+        } else if (n.shape === 'rect') {
+          el('rect', { x: n.x - n.w / 2, y: n.y - n.h / 2, width: n.w, height: n.h, rx: 6, style: 'fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + sw }, svg);
+        } else if (n.shape === 'para') {
+          const hw = n.w / 2, hh = n.h / 2, sk = 10;
+          const pts = `${n.x - hw + sk},${n.y - hh} ${n.x + hw + sk},${n.y - hh} ${n.x + hw - sk},${n.y + hh} ${n.x - hw - sk},${n.y + hh}`;
+          el('polygon', { points: pts, style: 'fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + sw }, svg);
+        } else if (n.shape === 'diam') {
+          const hw = n.w / 2, hh = n.h / 2;
+          const pts = `${n.x},${n.y - hh} ${n.x + hw},${n.y} ${n.x},${n.y + hh} ${n.x - hw},${n.y}`;
+          el('polygon', { points: pts, style: 'fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + sw }, svg);
+        }
+        el('text', {
+          x: n.x, y: n.y + 4, 'text-anchor': 'middle',
+          style: 'fill:var(--ink);font-family:var(--mono);font-size:11.5px;font-weight:700',
+          text: n.lbl
+        }, svg);
+      });
+    }
+
+    function renderAll() {
+      const cur = runData.steps[stepIdx];
+      drawFlow();
+      const codeLines = L.FLOW_PROBLEMS[probId].code;
+      codeEl.innerHTML = codeLines.map((ln, idx) =>
+        '<div class="c-line' + (cur.line === idx ? ' active' : '') + '"><span class="ln">' + (idx + 1) + '</span><span>' + ln + '</span></div>'
+      ).join('');
+
+      traceEl.innerHTML = runData.steps.slice(0, stepIdx + 1).map((s, idx) =>
+        '<tr class="' + (idx === stepIdx ? 'cur' : '') + '"><td>' + bn(idx + 1) + '</td><td>' + s.vars + '</td><td>' + s.output + '</td></tr>'
+      ).join('');
+
+      msgEl.className = 'verdict ok';
+      msgEl.textContent = cur.note;
+      readout(outEl, [
+        ['ধাপ', bn(stepIdx + 1) + ' / ' + bn(runData.steps.length)],
+        ['চূড়ান্ত আউটপুট', stepIdx >= runData.steps.length - 2 ? runData.finalOutput : 'চলমান…']
+      ]);
+      work(workEl, [[`ধাপ ${bn(stepIdx + 1)}`, cur.note]]);
+    }
+
+    function recompute() {
+      stopPlay();
+      $('#flowInLargest').hidden = probId !== 'largest3';
+      $('#flowInEven').hidden = probId !== 'evenOdd';
+      $('#flowInLeap').hidden = probId !== 'leapYear';
+      const next = L.runFlowchart(probId, readInputs());
+      if (!next) {
+        runData = null;
+        msgEl.className = 'verdict no';
+        msgEl.textContent = probId === 'leapYear'
+          ? 'অবৈধ ইনপুট: ১৯০০ থেকে ২১০০-এর মধ্যে একটি পূর্ণসংখ্যা বছর দাও।'
+          : 'অবৈধ ইনপুট: −৯৯ থেকে ৯৯-এর মধ্যে পূর্ণসংখ্যা দাও।';
+        readout(outEl, [['অবস্থা', 'অবৈধ ইনপুট'], ['চূড়ান্ত আউটপুট', '—']]);
+        work(workEl, [['ইনপুট যাচাই', 'নির্ধারিত সীমার মধ্যে পূর্ণসংখ্যা দিলে প্রবাহচিত্র চলবে।']]);
+        return;
+      }
+      runData = next;
+      stepIdx = 0;
+      renderAll();
+    }
+
+    $$('#flowProb .b').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('#flowProb .b').forEach(x => x.classList.remove('on'));
+        btn.classList.add('on');
+        probId = btn.dataset.p;
+        recompute();
+      });
+    });
+
+    ['#flA', '#flB', '#flC', '#flN', '#flY'].forEach(sel => {
+      $(sel).addEventListener('change', recompute);
+    });
+    $$('#leapPre .b').forEach(btn => {
+      btn.addEventListener('click', () => { $('#flY').value = btn.dataset.y; recompute(); });
+    });
+
+    $('#flowStep').addEventListener('click', () => {
+      stopPlay();
+      if (!runData) return;
+      if (stepIdx < runData.steps.length - 1) stepIdx++;
+      else stepIdx = 0;
+      renderAll();
+    });
+    $('#flowReset').addEventListener('click', () => {
+      stopPlay();
+      if (!runData) return;
+      stepIdx = 0;
+      renderAll();
+    });
+    playBtn.addEventListener('click', () => {
+      if (!runData) return;
+      if (playing) { stopPlay(); return; }
+      if (stepIdx >= runData.steps.length - 1) stepIdx = 0;
+      playing = true;
+      playBtn.textContent = '⏸ থামাও';
+      renderAll();
+      timer = setInterval(() => {
+        if (stepIdx < runData.steps.length - 1) {
+          stepIdx++;
+          renderAll();
+        } else {
+          stopPlay();
+        }
+      }, 900);
+    });
+
+    recompute();
+  })();
+
+  /* ---------- MCQ: [question, [ক, খ, গ, ঘ], rightIndex, explanation] ---------- */
+  const R = String.raw;
+  const Q = [
+    [
+      R`প্রতিটি C প্রোগ্রামের নির্বাহ (execution) কোন ফাংশন থেকে শুরু হয়?`,
+      ['main()', 'start()', 'stdio()', 'printf()'],
+      0,
+      R`সঠিক উত্তর ক: প্রতিটি C প্রোগ্রামের নির্বাহ main() ফাংশন থেকে শুরু হয়। printf() আউটপুট ফাংশন মাত্র, এখান থেকে প্রোগ্রাম শুরু হয় না।`
+    ],
+    [
+      R`C প্রোগ্রামে printf() ও scanf() ব্যবহার করতে সাধারণত কোন হেডার ফাইল যুক্ত করা হয়?`,
+      ['&lt;math.h&gt;', '&lt;stdio.h&gt;', '&lt;string.h&gt;', '&lt;stdlib.h&gt;'],
+      1,
+      R`সঠিক উত্তর খ: Standard Input Output (&lt;stdio.h&gt;)-এ printf ও scanf-এর ঘোষণা থাকে। &lt;math.h&gt; গাণিতিক ফাংশনের (যেমন sqrt) জন্য।`
+    ],
+    [
+      R`নিচের কোনটি C ভাষায় একটি বৈধ চলকের নাম (valid identifier)?`,
+      ['2nd_score', 'float', 'total_marks', 'roll-no'],
+      2,
+      R`সঠিক উত্তর গ: total_marks-এ শুধু অক্ষর ও আন্ডারস্কোর আছে। 2nd_score অঙ্ক দিয়ে শুরু, float একটি কীওয়ার্ড, আর roll-no-তে অবৈধ হাইফেন আছে।`
+    ],
+    [
+      R`স্ট্যান্ডার্ড ANSI C ভাষায় মোট কতটি কীওয়ার্ড রয়েছে?`,
+      ['১৬টি', '২৪টি', '৬৪টি', '৩২টি'],
+      3,
+      R`সঠিক উত্তর ঘ: স্ট্যান্ডার্ড ANSI C-তে ৩২টি কীওয়ার্ড রয়েছে। ১৬ বা ২৪ ভুল সংখ্যা।`
+    ],
+    [
+      R`আধুনিক ৩২/৬৪-বিট কম্পাইলারে char ও int ডেটা টাইপের সাধারণ আকার যথাক্রমে কত বাইট?`,
+      ['১ বাইট ও ৪ বাইট', '২ বাইট ও ৪ বাইট', '৪ বাইট ও ৮ বাইট', '১ বাইট ও ৮ বাইট'],
+      0,
+      R`সঠিক উত্তর ক: char সব সময় ১ বাইট এবং আধুনিক কম্পাইলারে int সাধারণত ৪ বাইট। ৮ বাইট হলো double-এর সাধারণ আকার।`
+    ],
+    [
+      R`int x = 7.9; লিখলে x চলকে কোন মানটি জমা হবে?`,
+      ['8', '7', '7.9', 'কম্পাইল ত্রুটি'],
+      1,
+      R`সঠিক উত্তর খ: int পূর্ণসংখ্যা রাখে, তাই 7.9-এর দশমিক অংশ ০-এর দিকে ছাঁটাই (truncate) হয়ে 7 জমা হয়—এটি রাউন্ড করে 8 হয় না।`
+    ],
+    [
+      R`scanf() ফাংশনে double টাইপের চলকে ইনপুট নিতে কোন ফরম্যাট স্পেসিফায়ার ব্যবহার করা হয়?`,
+      ['%d', '%f', '%lf', '%c'],
+      2,
+      R`সঠিক উত্তর গ: scanf()-এ double-এর জন্য %lf দিতে হয়; %f দিলে তা float হিসেবে পড়ে ভুল মান বসায়।`
+    ],
+    [
+      R`printf("%.2f", 145.678); এর আউটপুট কোনটি?`,
+      ['145.67', '145.678', '145.7', '145.68'],
+      3,
+      R`সঠিক উত্তর ঘ: %.2f দশমিকের পর ২ ঘর পর্যন্ত রাউন্ড করে ছাপে, তাই 145.678 হয় 145.68 (শুধু কেটে 145.67 হয় না)।`
+    ],
+    [
+      R`C ভাষায় 7 / 2 এবং -7 / 2-এর মান যথাক্রমে কত?`,
+      ['3 এবং -3', '3.5 এবং -3.5', '3 এবং -4', '4 এবং -3'],
+      0,
+      R`সঠিক উত্তর ক: C-তে দুটি int-এর ভাগফল ০-এর দিকে ছাঁটাই হয়, তাই 7 / 2 = 3 এবং -7 / 2 = -3। (-4 হয় পাইথনের // অপারেটরে, C-তে নয়।)`
+    ],
+    [
+      R`C ভাষায় -7 % 2-এর মান কত?`,
+      ['1', '-1', '0', '-3'],
+      1,
+      R`সঠিক উত্তর খ: C-তে a % b = a - (a / b) * b, এবং এর চিহ্ন ভাজ্য a-এর মতো হয়: -7 - (-3)*2 = -1। পাইথনে এটি 1 হলেও C-তে -1।`
+    ],
+    [
+      R`মডুলাস অপারেটর (%) কোন ধরনের ডেটার ওপর কাজ করে?`,
+      ['কেবল float', 'int ও double উভয়ই', 'কেবল পূর্ণসংখ্যা (integer)', 'সব ডেটা টাইপ'],
+      2,
+      R`সঠিক উত্তর গ: C ভাষায় % কেবল পূর্ণসংখ্যার (int, long, char) জন্য সংজ্ঞায়িত; float বা double-এ % লিখলে কম্পাইল ত্রুটি হয়।`
+    ],
+    [
+      R`4 + 3 * 2 এবং (4 + 3) * 2-এর মান যথাক্রমে কত?`,
+      ['14 এবং 14', '10 এবং 10', '14 এবং 10', '10 এবং 14'],
+      3,
+      R`সঠিক উত্তর ঘ: গুণের (*) প্রাধান্য যোগের (+) চেয়ে বেশি হওয়ায় 4 + 3 * 2 = 4 + 6 = 10; আর বন্ধনী আগে হওয়ায় (4 + 3) * 2 = 7 * 2 = 14।`
+    ],
+    [
+      R`int a = 5; int b = ++a + 2; — এখানে b ও a-এর মান যথাক্রমে কত?`,
+      ['8 ও 6', '7 ও 6', '7 ও 5', '8 ও 5'],
+      0,
+      R`সঠিক উত্তর ক: ++a প্রি-ইনক্রিমেন্ট হওয়ায় আগে a বেড়ে 6 হয়, তারপর 6 + 2 = 8 বসে b-তে। (a++ হলে b হতো 7।)`
+    ],
+    [
+      R`int a = 5; int b = a++ + 2; — এখানে b ও a-এর মান যথাক্রমে কত?`,
+      ['8 ও 6', '7 ও 6', '7 ও 5', '8 ও 5'],
+      1,
+      R`সঠিক উত্তর খ: a++ পোস্ট-ইনক্রিমেন্ট হওয়ায় আগে পুরোনো মান 5 নিয়ে b = 5 + 2 = 7 হয়, তারপর a বেড়ে 6 হয়।`
+    ],
+    [
+      R`C ভাষায় তুলনামূলক এক্সপ্রেশন (10 &gt; 4)-এর মান কত?`,
+      ['True', '10', '1', '0'],
+      2,
+      R`সঠিক উত্তর গ: C-তে তুলনামূলক অপারেটর সত্য হলে পূর্ণসংখ্যা 1 এবং মিথ্যা হলে 0 ফেরত দেয় (পাইথনের মতো True নয়)।`
+    ],
+    [
+      R`int x = 3; if (x = 0) printf("Yes"); else printf("No"); — আউটপুট কী হবে?`,
+      ['Yes', 'কম্পাইল ত্রুটি', 'কিছুই ছাপবে না', 'No'],
+      3,
+      R`সঠিক উত্তর ঘ: x = 0 একটি অ্যাসাইনমেন্ট (তুলনা নয়!), যা x-এ 0 বসায় এবং এক্সপ্রেশনটির মান হয় 0 (মিথ্যা)। তাই else শাখা চলে "No" ছাপে।`
+    ],
+    [
+      R`১৯০০ এবং ২০০০ সালের মধ্যে কোনটি অধিবর্ষ (Leap Year)?`,
+      ['কেবল ২০০০', 'উভয়ই', 'কেবল ১৯০০', 'কোনোটিই নয়'],
+      0,
+      R`সঠিক উত্তর ক: ১৯০০ শতাব্দী বছর হয়েও ৪০০ দিয়ে বিভাজ্য নয়, তাই অধিবর্ষ নয়; ২০০০ সাল ৪০০ দিয়ে বিভাজ্য হওয়ায় অধিবর্ষ।`
+    ],
+    [
+      R`তিনটি int চলক a, b, c-এর সঠিক দশমিক গড় পেতে কোন এক্সপ্রেশনটি সঠিক?`,
+      ['(a + b + c) / 3', '(a + b + c) / 3.0', 'a + b + c / 3.0', '(int)(a + b + c) / 3'],
+      1,
+      R`সঠিক উত্তর খ: 3.0 (double) দিয়ে ভাগ করায় ভগ্নাংশ সংরক্ষিত থাকে। (a+b+c)/3 পূর্ণসংখ্যা ভাগ করে, আর a+b+c/3.0-এ শুধু c ভাগ হয়।`
+    ],
+    [
+      R`switch (x) স্টেটমেন্টে x-এর ডেটা টাইপ কোনটি হতে পারবে না?`,
+      ['int', 'char', 'float', 'short'],
+      2,
+      R`সঠিক উত্তর গ: switch-এ শুধু পূর্ণসংখ্যা টাইপ (int, char, short, long) চলে; float বা double দিলে কম্পাইল ত্রুটি হয়।`
+    ],
+    [
+      R`switch-case-এ একটি মিল পাওয়া case-এর শেষে break; না দিলে কী ঘটে?`,
+      ['কম্পাইল ত্রুটি হয়', 'প্রোগ্রাম থেমে যায়', 'default বাদে সব চলে', 'নিচের case-গুলোও পরপর চলতে থাকে (fall-through)'],
+      3,
+      R`সঠিক উত্তর ঘ: break না দিলে C থামে না—মিল পাওয়া case থেকে নিচের সব case ও default একে একে চলে যায় (fall-through)।`
+    ],
+    [
+      R`'A' বর্ণের ASCII মান 65 হলে printf("%c", 'A' + 3); কী ছাপবে?`,
+      ['D', '68', 'C', 'A3'],
+      0,
+      R`সঠিক উত্তর ক: 'A' + 3 = 65 + 3 = 68, এবং %c স্পেসিফায়ার 68 ASCII কোডের বর্ণ 'D' ছাপে। (%d দিলে 68 ছাপত।)`
+    ],
+    [
+      R`C প্রোগ্রামে কোন লাইনের শেষে সেমিকোলন (;) বসে না?`,
+      ['চলক ঘোষণা (int a = 5)', '#include &lt;stdio.h&gt;', 'return 0', 'printf("Hi")'],
+      1,
+      R`সঠিক উত্তর খ: প্রিপ্রসেসর ডিরেক্টিভ (#include, #define) স্টেটমেন্ট নয়, তাই এদের শেষে সেমিকোলন বসে না। বাকি সব স্টেটমেন্টে ; বাধ্যতামূলক।`
+    ]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>

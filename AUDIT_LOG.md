@@ -218,6 +218,22 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 
 ## Week of 2026-12-21
 
+### সি ভাষার শুরু (C Programming Basics — HSC 2027), HSC ICT, Chapter 5
+- **Date and route:** 2026-12-27 · [/hsc/ict/c-programming-basics/](https://scholar.iamartisan.dev/hsc/ict/c-programming-basics/)
+- **Track and topic:** HSC · ICT · Chapter 5 (HSC 2027 edition, C language). 10 sections: C program structure, data types/variables/constants/keywords, printf/scanf & format specifiers, operators & precedence, if/if-else/else-if, switch-case & break, flowchart-to-C lab, reference sheet, 4 CQs, 22 MCQs. Links to `/hsc/ict/programming-basics/` for general programming concepts and the 2026-2027 Python track.
+- **Status:** `auto-published`, `publishedAt: 2026-12-27`
+- **Interactive visuals added:**
+  - Hero C Program Block Stack: 6 toggleable blocks (`#include <stdio.h>`, `int main(void)`, variable declaration, `printf` semicolon, `return 0;`, closing `}`), 6 presets, live SVG stack + compiler status/output readout + step panel.
+  - Memory Boxes lab: `int`, `float`, `double`, `char`; numeric slider −50 to 50 (step 0.1) with truncation demo (`7.9` → `7`), 6 ASCII char buttons, byte-cell SVG with typical sizes (`sizeof` note) and `printf` output.
+  - C Expression Evaluator: 10 fixed C expressions (`a + b * 2`, `(a + b) * 2`, `a / b`, `a % b`, `(double)a / b`, `(a + b) / 2`, `(a + b) / 2.0`, `a + b / 2 - a % 3`, `a > b && b >= 0`, `!(a > 0) ? -a : a`), sliders `a` and `b` −20 to 20, step-by-step precedence evaluation with C99/C11 truncation-toward-zero and divide-by-zero error handling.
+  - Grade Ladder lab: marks 0 to 100 slider, 5 presets, toggle between correct (`80 → 33`) and reversed (`33 → 80`) `else-if` order, ticking SVG ladder, highlighted C code lines, and step panel.
+  - Flowchart Runner (C): largest of three (`a, b, c` −99 to 99), even/odd (`n` −99 to 99), leap year (`y` 1900 to 2100 with 1900/2000/2024/2027 presets); animated token on SVG flowchart synchronized with C code lines and dry-run trace table.
+- **Formulas and worked examples:** 10 worked examples (syntax errors, valid identifiers, `char` ASCII arithmetic `'A'+3`, `printf` width/precision, Celsius-to-Fahrenheit `9/5` vs `9.0/5.0`, integer division/modulo & average, `++x` vs `x++` & precedence, 1900 vs 2000 leap year, `switch` fall-through without `break`, largest of three with tie `15, 15, 10`), 4 CQs, 22 MCQs; library `public/assets/js/lib/ict-c.js` (`IctC`), verified against Apple clang (`cc -std=c11`), tested by `tests/ict-c.test.mjs` (9 tests).
+- **Review notes and edge cases to spot-check:**
+  - Not checked against the older HSC 2027 C textbook (only the revised 2026-2027 Python book is in `sources/`).
+  - Byte sizes (`int` 4 B, `float` 4 B, `double` 8 B, `char` 1 B) are explicitly labelled as typical modern 32/64-bit compiler values (`sizeof` depends on compiler/platform).
+  - Spot-check: `b = 0` in expression evaluator, `7.9` truncation in `int` memory box, reversed order in grade ladder, `1900` vs `2000` in leap year flowchart, negative odd `-7 % 2 == -1` in even/odd flowchart.
+
 ### সি ভাষায় লুপ, অ্যারে ও ফাংশন (Loops, Arrays and Functions in C), HSC ICT, Chapter 5
 - **Date and route:** 2026-12-27 · [/hsc/ict/c-loops-arrays-functions/](https://scholar.iamartisan.dev/hsc/ict/c-loops-arrays-functions/)
 - **Track and topic:** HSC · ICT · Chapter 5 (for HSC 2027 edition teaching C; 11 sections): `for`/`while`/`do-while` loops, `break`/`continue`/`goto`, series sums, factorial, GCD/LCM, prime, Fibonacci, nested loops and star patterns, 1D and 2D arrays, C strings (`'\0'`, `<string.h>`), library and user-defined functions, call by value, local vs global scope, recursion (`বাড়তি জানা`), formula/syntax sheet, 4 CQs, and 22 MCQs.
