@@ -903,7 +903,29 @@
                 { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
               ]
             },
-            { "n": 5, "slug": "c-programming-basics", "kind": "chapter", "title": "সি ভাষার শুরু (এইচএসসি ২০২৭)", "en": "C Programming Basics (HSC 2027)", "status": "soon" },
+            {
+              "n": 5,
+              "slug": "c-programming-basics",
+              "kind": "chapter",
+              "title": "সি ভাষার শুরু (এইচএসসি ২০২৭)",
+              "en": "C Programming Basics (HSC 2027)",
+              "status": "auto-published",
+              "publishedAt": "2026-12-27",
+              "sections": 10,
+              "summary": "এইচএসসি ২০২৭-এর জন্য সি (C) প্রোগ্রামিংয়ের ভিত্তি: প্রোগ্রামের গঠন, হেডার ফাইল ও main(), ডেটা টাইপ (int, float, double, char), চলক, ধ্রুবক ও কীওয়ার্ড, printf ও scanf ফরম্যাট স্পেসিফায়ার, অপারেটর ও প্রাধান্যক্রম, পূর্ণসংখ্যার ভাগ ও মডুলাস, if-else, else-if, switch-case ও break, এবং প্রবাহচিত্র থেকে C কোড। পাঁচটি ইন্টারঅ্যাকটিভ ল্যাব, ১০টি উদাহরণ, ৪টি সৃজনশীল ও ২২টি MCQ।",
+              "topics": [
+                { "t": "সি ভাষার গঠন", "a": "c-structure", "k": "সি প্রোগ্রাম গঠন ডেনিস রিচি হেডার stdio.h main সেমিকোলন কমেন্ট কেস-সেন্সিটিভ C program structure" },
+                { "t": "ডেটা টাইপ, চলক ও ধ্রুবক", "a": "types-variables", "k": "ডেটা টাইপ চলক ধ্রুবক কীওয়ার্ড int float double char void sizeof ASCII const define variable keyword" },
+                { "t": "ইনপুট, আউটপুট ও স্পেসিফায়ার", "a": "io-specifiers", "k": "ইনপুট আউটপুট printf scanf ফরম্যাট স্পেসিফায়ার %d %f %lf %c %.2f এস্কেপ সিকোয়েন্স address-of" },
+                { "t": "অপারেটর ও প্রাধান্যক্রম", "a": "operators-precedence", "k": "অপারেটর প্রাধান্যক্রম গাণিতিক তুলনামূলক লজিক্যাল পূর্ণসংখ্যা ভাগ মডুলাস টাইপ কাস্টিং ইনক্রিমেন্ট টার্নারি operators precedence" },
+                { "t": "শর্ত: if, if-else, else-if", "a": "conditions-if", "k": "শর্ত if if-else else-if ল্যাডার গ্রেড অধিবর্ষ leap year = == conditional" },
+                { "t": "switch-case ও break", "a": "switch-case", "k": "switch case break default fall-through ফল-থ্রু ক্যালকুলেটর" },
+                { "t": "প্রবাহচিত্র থেকে সি কোড", "a": "flowchart-c-lab", "k": "প্রবাহচিত্র ফ্লোচার্ট তিন সংখ্যার বৃহত্তম জোড় বিজোড় অধিবর্ষ ড্রাই রান ট্রেস টেবিল flowchart C code" },
+                { "t": "নিয়ম ও সারসংক্ষেপ", "a": "formulas", "k": "নিয়ম সারসংক্ষেপ সূত্র স্পেসিফায়ার অপারেটর reference sheet" },
+                { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative questions" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
+              ]
+            },
             {
               "n": 5,
               "slug": "c-loops-arrays-functions",
