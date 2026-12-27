@@ -252,7 +252,7 @@ VR পুরোপুরি কৃত্রিম জগৎ তৈরি কর�
   <div class="lab-head"><b>রোবট আর্ম সিমুলেটর</b><span class="tag">দুটি জয়েন্ট: 0° থেকে 180° · সেন্সর, কন্ট্রোলার, অ্যাকচুয়েটর</span></div>
   <div class="lab-body">
     <div class="stage">
-      <svg id="armSvg" viewBox="0 0 380 250" aria-label="দুই-জয়েন্ট রোবট আর্ম ও লক্ষ্যবস্তুর চিত্র"></svg>
+      <svg id="armSvg" viewBox="0 0 380 290" aria-label="দুই-জয়েন্ট রোবট আর্ম ও লক্ষ্যবস্তুর চিত্র"></svg>
     </div>
     <div class="controls">
       <div class="btns" id="armPresets">
@@ -793,7 +793,7 @@ VR পুরোপুরি কৃত্রিম জগৎ তৈরি কর�
       const dist = W.armDistance(f.x2, f.y2, tx, ty);
 
       svg.textContent = '';
-      const ox = 190, oy = 212, sc = 1.05;
+      const ox = 190, oy = 200, sc = 1.0;
       const px = x => ox + x * sc;
       const py = y => oy - y * sc;
 
@@ -933,7 +933,7 @@ VR পুরোপুরি কৃত্রিম জগৎ তৈরি কর�
           style: 'fill:' + (interactive ? (ok ? 'var(--good)' : 'var(--bad)') : 'var(--a)') + ';opacity:' + (interactive ? 0.92 : 0.75)
         }, g);
         if (interactive) {
-          el('text', { x: px, y: py + 4, 'text-anchor': 'middle', style: 'fill:#ffffff;font-family:var(--mono);font-size:10px;font-weight:700', text: String(pt.id) }, g);
+          el('text', { x: px, y: py + 4, 'text-anchor': 'middle', style: 'fill:var(--on-a);font-family:var(--mono);font-size:10px;font-weight:700', text: String(pt.id) }, g);
         }
       });
     }
@@ -1156,11 +1156,14 @@ VR পুরোপুরি কৃত্রিম জগৎ তৈরি কর�
       badge.textContent = info.inNanoRange ? 'ন্যানোটেকনোলজি পরিসরের ভেতরে (1–100 nm)' : 'ন্যানো পরিসরের বাইরে (> 100 nm)';
 
       const fmtSci = n => (n >= 0.01 && n < 1e5) ? fmt(n, 2) : n.toExponential(2);
+      const hairCmp = Math.abs(info.ratioToHair - 1) < 1e-6
+        ? 'চুলের সমান (1×)'
+        : (info.ratioToHair > 1 ? fmtSci(info.ratioToHair) + ' গুণ ছোট' : fmtSci(1 / info.ratioToHair) + ' গুণ বড়');
       readout($('#nanoRead'), [
         ['ন্যানোমিটারে (nm)', fmtSci(info.nm) + ' nm'],
         ['মাইক্রোমিটারে (µm)', fmtSci(info.um) + ' µm'],
         ['মিটারে (m)', info.meters.toExponential(2) + ' m'],
-        ['চুলের (100 µm) তুলনায়', info.ratioToHair >= 1 ? fmtSci(info.ratioToHair) + ' গুণ ছোট' : fmtSci(1 / info.ratioToHair) + ' গুণ বড়']
+        ['চুলের (100 µm) তুলনায়', hairCmp]
       ]);
 
       work($('#nanoWork'), [
