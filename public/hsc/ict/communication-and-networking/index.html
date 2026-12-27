@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC | Scholar</title>
+<meta name="description" content="ডেটা কমিউনিকেশন, ব্যান্ডউইথ, ট্রান্সমিশন মেথড ও মোড, মাধ্যম, নেটওয়ার্ক ডিভাইস, টপোলজি, OSI ৭ লেয়ার ও ক্লাউড কম্পিউটিং—ইন্টারঅ্যাক্টিভ ল্যাবসহ এইচএসসি আইসিটি অধ্যায় ২।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/ict/communication-and-networking/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/ict/communication-and-networking/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+.mono, code { font-variant-ligatures: none; overflow-wrap: anywhere; }
+table .mono, table code { overflow-wrap: normal; }
+.work .calc { white-space: normal; overflow-wrap: anywhere; font-variant-ligatures: none; }
+.badge-extra { display: inline-block; font-size: 13px; font-weight: 600; background: var(--sky); color: var(--ink); border-radius: 999px; padding: 1px 10px; margin-left: 6px; vertical-align: 2px; }
+.sel { font: inherit; font-size: 15px; padding: 8px 12px; border-radius: 12px; border: 2px solid var(--rule); background: var(--paper); color: var(--ink); width: 100%; min-height: 44px; }
+.sel:focus { outline: none; border-color: var(--a); }
+.ctl-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 480px) { .ctl-row { grid-template-columns: minmax(0, 1fr); } }
+button.b { min-height: 40px; }
+.svg-hit { cursor: pointer; }
+.svg-hit:focus-visible { outline: 3px solid var(--a); }
+.status-pill { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+.status-ok { background: var(--good-bg); color: var(--good); }
+.status-warn { background: var(--butter); color: var(--ink); }
+.status-bad { background: var(--bad-bg); color: var(--bad); }
+</style>
+</head>
+<body data-chapter="hsc/ict/communication-and-networking" data-chapter-title="কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং" data-chapter-sub="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ২">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/ict/">তথ্য ও যোগাযোগ প্রযুক্তি</a><span class="sep">/</span><b aria-current="page">২. কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ২</div>
+  <h1>কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং<span class="en">Communication Systems and Networking</span></h1>
+  <p class="lead">ঢাকার একটি ফোন থেকে গ্রামের আরেকটি ফোনে এক সেকেন্ডেই বার্তা পৌঁছায় কীভাবে? ব্যান্ডউইথ, ট্রান্সমিশন মেথড ও মোড, তার ও তারবিহীন মাধ্যম, নেটওয়ার্ক ডিভাইস, টপোলজি, OSI মডেলের ৭টি লেয়ার এবং ক্লাউড কম্পিউটিং—সবকিছু হাতে-কলমে বুঝে নাও।</p>
+
+  <!-- Hook Lab inside hero -->
+  <div class="lab" id="hookLab">
+    <div class="lab-head"><b>ঢাকা থেকে গ্রামে একটি বার্তার যাত্রা</b><span class="tag">যে কোনো লিংকে ট্যাপ করে কেটে দেখো কী হয়</span></div>
+    <div class="lab-body">
+      <div class="stage"><svg id="hookSvg" viewBox="0 0 670 226" role="img" aria-label="ঢাকা থেকে গ্রামের ফোনে বার্তা যাওয়ার ধাপে ধাপে নেটওয়ার্ক মানচিত্র"></svg></div>
+      <div class="controls">
+        <div class="btns">
+          <button type="button" class="b on" id="hookSend">বার্তা পাঠাও</button>
+          <button type="button" class="b" id="hookCutBackbone">ব্যাকবোন কাটো</button>
+          <button type="button" class="b" id="hookReset">সব ঠিক করো</button>
+        </div>
+        <div id="hookBadge" class="status-pill status-ok">মূল পথ সচল</div>
+        <dl class="readout" id="hookOut"></dl>
+        <p class="small">যে কোনো তারের ওপর ক্লিক বা ট্যাপ করলে সেটি কাটা বা জোড়া লাগবে। মূল ফাইবার কাটলে নেটওয়ার্ক বিকল্প পথে বার্তা ঘুরিয়ে দেয়।</p>
+      </div>
+    </div>
+    <div class="work"><h6>কীভাবে পথ ঠিক হলো</h6><ol id="hookWork"></ol></div>
+  </div>
+</header>
+
+<!-- 2.1 Data Communication & Bandwidth -->
+<section class="chap" id="data-comm" data-title="ডেটা কমিউনিকেশন ও ব্যান্ডউইথ" data-n="২.১">
+<div class="sec-head"><span class="num">২.১</span><h2>ডেটা কমিউনিকেশন ও ব্যান্ডউইথ<span class="en">Data Communication &amp; Bandwidth</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>তুমি যখন বন্ধুকে মোবাইলে একটি ছবি পাঠাও, তখন ছবিটি শূন্য আর একের (0 ও 1) সিগন্যালে বদলে তার বা বাতাসের মধ্য দিয়ে তার ফোনে পৌঁছায়। এক স্থান থেকে অন্য স্থানে বা এক ডিভাইস থেকে অন্য ডিভাইসে নির্ভরযোগ্যভাবে ডেটা আদান-প্রদানের এই প্রক্রিয়াই <b>ডেটা কমিউনিকেশন</b> (Data Communication)।</p>
+
+<div class="def"><b>ডেটা কমিউনিকেশনের ৫টি মৌলিক উপাদান:</b>
+<ol>
+  <li><b>উৎস (Source):</b> যে ডিভাইস ডেটা তৈরি করে (যেমন—তোমার ফোন বা কম্পিউটার)।</li>
+  <li><b>প্রেরক (Transmitter / Sender):</b> ডেটাকে মাধ্যমের উপযোগী সিগন্যালে রূপান্তর করে পাঠায় (যেমন—মোডেম বা মোবাইল ট্রান্সমিটার)।</li>
+  <li><b>মাধ্যম (Medium):</b> যে পথ দিয়ে সিগন্যাল চলাচল করে (যেমন—অপটিক্যাল ফাইবার ক্যাবল বা রেডিও ওয়েভ)।</li>
+  <li><b>প্রাপক (Receiver):</b> মাধ্যম থেকে সিগন্যাল গ্রহণ করে আবার ডেটায় রূপান্তর করে।</li>
+  <li><b>গন্তব্য (Destination):</b> যে ডিভাইস চূড়ান্ত ডেটা ব্যবহার করে (যেমন—বন্ধুর ফোন বা সার্ভার)।</li>
+</ol>
+<p>এই পুরো প্রক্রিয়া সুশৃঙ্খলভাবে চালানোর নিয়মাবলিকে বলে <b>প্রটোকল</b> (Protocol)।</p>
+</div>
+
+<h3>ব্যান্ডউইথ ও এর শ্রেণিবিভাগ <span class="en">Bandwidth</span></h3>
+<p>প্রতি সেকেন্ডে কোনো মাধ্যম দিয়ে সর্বোচ্চ যত বিট ডেটা পাঠানো যায়, তাকে <b>ব্যান্ডউইথ</b> (Bandwidth) বা ডেটা ট্রান্সমিশন স্পিড বলে। এর মূল একক <b>bps</b> (bits per second)। বড় গতির জন্য <span class="mono">kbps</span> (\(10^3\text{ bps}\)), <span class="mono">Mbps</span> (\(10^6\text{ bps}\)) ও <span class="mono">Gbps</span> (\(10^9\text{ bps}\)) ব্যবহৃত হয়।</p>
+
+<div class="note"><b>বড় B বনাম ছোট b:</b> ফাইলের আকার সাধারণত <b>বাইটে</b> (<span class="mono">KB, MB, GB</span>) লেখা হয়, আর নেটওয়ার্কের গতি <b>বিট প্রতি সেকেন্ডে</b> (<span class="mono">kbps, Mbps, Gbps</span>)। মনে রেখো, \(1\text{ Byte} = 8\text{ bits}\) এবং নেটওয়ার্কিংয়ে SI একক অনুযায়ী \(1\text{ KB} = 10^3\text{ Bytes}\) ও \(1\text{ MB} = 10^6\text{ Bytes} = 8 \times 10^6\text{ bits}\)।</div>
+
+<div class="tw"><table class="t">
+  <thead><tr><th>ব্যান্ডের ধরন</th><th>গতির সীমা</th><th>সাধারণ ব্যবহার</th></tr></thead>
+  <tbody>
+    <tr><td><b>ন্যারোব্যান্ড</b> (Narrowband)</td><td class="mono">45 – 300 bps</td><td>পুরোনো টেলিগ্রাফি ও খুব ধীরগতির সংকেত</td></tr>
+    <tr><td><b>ভয়েসব্যান্ড</b> (Voiceband)</td><td class="mono">301 – 9600 bps</td><td>ল্যান্ডফোন কণ্ঠস্বর ও ডায়াল-আপ মোডেম</td></tr>
+    <tr><td><b>ব্রডব্যান্ড</b> (Broadband)</td><td class="mono">≥ 1 Mbps</td><td>ফাইবার ইন্টারনেট, ভিডিও স্ট্রিমিং, অনলাইন ক্লাস</td></tr>
+  </tbody>
+</table></div>
+
+<!-- Lab 1: Transfer Time -->
+<div class="lab" id="txLab">
+  <div class="lab-head"><b>ল্যাব ১: ফাইল স্থানান্তর সময় ক্যালকুলেটর</b><span class="tag">MB বনাম Mbps এর ৮ গুণ সম্পর্ক দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="txSvg" viewBox="0 0 420 210" role="img" aria-label="ফাইলের আকার ও ব্যান্ডউইথ অনুযায়ী ফাইল স্থানান্তরের সময় এবং বিট-বাইট তুলনা"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="txSize">ফাইলের আকার (MB) <output id="txSizeo"></output></label><input type="range" id="txSize" min="1" max="1000" step="1" value="150"></div>
+      <div class="ctl"><label for="txSpeed">ব্যান্ডউইথ (Mbps) <output id="txSpeedo"></output></label><input type="range" id="txSpeed" min="1" max="1000" step="1" value="25"></div>
+      <dl class="readout" id="txOut"></dl>
+      <p class="small">এখানে SI একক ধরা হয়েছে: <span class="mono">1 MB = 10⁶ bytes = 8 × 10⁶ bits</span>।</p>
+    </div>
+  </div>
+  <div class="work"><h6>ধাপে ধাপে হিসাব</h6><ol id="txWork"></ol></div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১:</b> ১৫০ MB আকারের একটি লেকচার ভিডিও ২৫ Mbps ব্রডব্যান্ড সংযোগে ডাউনলোড করতে আদর্শ অবস্থায় কত সময় লাগবে? (1 MB = 10⁶ bytes)</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>ফাইলের আকার = 150 MB, ব্যান্ডউইথ = 25 Mbps</div></div>
+<div class="row idea"><b>ধারণা</b><div>ফাইলের আকার বাইটে আর গতি বিটে—তাই আগে MB-কে মেগাবিটে (Mb) নিতে ৮ দিয়ে গুণ করতে হবে।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(t = \dfrac{\text{ফাইলের আকার (MB)} \times 8}{\text{ব্যান্ডউইথ (Mbps)}}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>মোট বিট = \(150 \times 10^6 \times 8 = 1.2 \times 10^9\text{ bits} = 1200\text{ Mb}\)</li>
+  <li>সময় \(t = \dfrac{1200\text{ Mb}}{25\text{ Mbps}} = 48\text{ s}\)</li>
+</ol></div>
+<span class="ans">48 সেকেন্ড</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ২:</b> একটি কমিউনিকেশন লাইন দিয়ে প্রতি সেকেন্ডে ৪,৮০০ বিট ডেটা পাঠানো যায়। লাইনটির ব্যান্ডউইথ কত kbps এবং এটি কোন শ্রেণির ব্যান্ড?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>গতি = 4800 bps</div></div>
+<div class="row idea"><b>ধারণা</b><div>1000 bps = 1 kbps। গতি 301 থেকে 9600 bps এর মধ্যে হলে সেটি ভয়েসব্যান্ড।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>ব্যান্ডউইথ = \(\dfrac{4800}{1000} = 4.8\text{ kbps}\)</li>
+  <li>যেহেতু \(300 &lt; 4800 \le 9600\), তাই এটি ভয়েসব্যান্ড।</li>
+</ol></div>
+<span class="ans">4.8 kbps; ভয়েসব্যান্ড</span></div></details>
+</section>
+
+<!-- 2.2 Transmission Methods & Efficiency -->
+<section class="chap" id="transmission-methods" data-title="ট্রান্সমিশন মেথড ও দক্ষতা" data-n="২.২">
+<div class="sec-head"><span class="num">২.২</span><h2>ডেটা ট্রান্সমিশন মেথড ও দক্ষতা<span class="en">Transmission Methods &amp; Efficiency</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>ডেটা বিটগুলো তারের মধ্য দিয়ে একসাথে পাশাপাশি যাবে নাকি একটার পর একটা লাইন ধরে যাবে, তার ওপর ভিত্তি করে ট্রান্সমিশন দুই রকম:</p>
+<ul>
+  <li><b>প্যারালাল (Parallel) ট্রান্সমিশন:</b> একাধিক তারে একসাথে পুরো ১ বাইট (৮ বিট) বা তার বেশি বিট পাঠানো হয়। কম দূরত্বে (যেমন কম্পিউটারের ভেতরের বাসে) দ্রুত কাজ করে, কিন্তু দূরত্বে খরচ বেশি ও সিগন্যাল এলোমেলো হয়ে যায়।</li>
+  <li><b>সিরিয়াল (Serial) ট্রান্সমিশন:</b> একটি মাত্র চ্যানেলে বিটগুলো একের পর এক পাঠানো হয়। দূরপাল্লার নেটওয়ার্কে (যেমন USB, ইথারনেট, ইন্টারনেট) এটিই ব্যবহৃত হয়।</li>
+</ul>
+
+<h3>বিট সিনক্রোনাইজেশন অনুযায়ী ৩ ধরন</h3>
+<p>সিরিয়াল ট্রান্সমিশনে প্রেরক ও প্রাপকের মধ্যে বিটের শুরু-শেষ ও সময়ের সমন্বয় রাখাকে <b>বিট সিনক্রোনাইজেশন</b> বলে। এর ভিত্তিতে মেথড তিন প্রকার:</p>
+
+<div class="tw"><table class="t">
+  <thead><tr><th>পদ্ধতি</th><th>ডেটা পাঠানোর ধরন</th><th>অতিরিক্ত বিট (Overhead)</th><th>উদাহরণ</th></tr></thead>
+  <tbody>
+    <tr><td><b>অ্যাসিনক্রোনাস</b> (Asynchronous)</td><td>ক্যারেক্টার-বাই-ক্যারেক্টার (প্রতি অক্ষরে ১ স্টার্ট + ১ বা ২ স্টপ বিট)</td><td>প্রতি ৮ বিটে ২–৩ বিট বেশি লাগে, তাই দক্ষতা কম</td><td>কিবোর্ড থেকে কম্পিউটার, পাঞ্চ কার্ড রিডার</td></tr>
+    <tr><td><b>সিনক্রোনাস</b> (Synchronous)</td><td>প্রথমে প্রাইমারি স্টোরেজে জমিয়ে ব্লক বা ফ্রেম আকারে (যেমন ৮০–১৩২ ক্যারেক্টার)</td><td>পুরো ব্লকের শুরুতে হেডার ও শেষে ট্রেইলার—বড় ডেটায় দক্ষতা বেশি</td><td>কম্পিউটার থেকে কম্পিউটারে বড় ফাইল পাঠানো</td></tr>
+    <tr><td><b>আইসোক্রোনাস</b> (Isochronous)</td><td>দুটি ব্লকের মাঝের সময়-বিরতি প্রায় শূন্য রেখে নিরবচ্ছিন্ন প্রবাহে</td><td>রিয়েল-টাইম সময়ানুবর্তিতা জরুরি</td><td>লাইভ টিভি, ভিডিও কনফারেন্স, অনলাইন গেম</td></tr>
+  </tbody>
+</table></div>
+
+<div class="def"><b>ট্রান্সমিশন দক্ষতা (Transmission Efficiency):</b> মোট পাঠানো বিটের মধ্যে কত শতাংশ প্রকৃত ডেটা বিট, তা-ই দক্ষতা। যেহেতু স্টার্ট-স্টপ বিট বা হেডার-ট্রেইলার সবসময়ই কিছু অতিরিক্ত বিট যোগ করে, তাই বাস্তবে দক্ষতা কখনোই 100% হয় না।
+<div class="eq">\[\eta = \frac{\text{প্রকৃত ডেটা বিট}}{\text{মোট প্রেরিত বিট}} \times 100\%\]</div>
+</div>
+
+<!-- Lab 2: Async vs Sync -->
+<div class="lab" id="syncLab">
+  <div class="lab-head"><b>ল্যাব ২: অ্যাসিনক্রোনাস বনাম সিনক্রোনাস দক্ষতা</b><span class="tag">অক্ষর সংখ্যা বদলে দক্ষতার পার্থক্য দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="syncSvg" viewBox="0 0 420 220" role="img" aria-label="অ্যাসিনক্রোনাস ফ্রেম এবং সিনক্রোনাস ব্লকের বিট গঠন ও দক্ষতার তুলনা"></svg></div>
+    <div class="controls">
+      <div class="ctl"><label for="syncChars">অক্ষরের সংখ্যা (১ অক্ষর = ৮ বিট) <output id="syncCharso"></output></label><input type="range" id="syncChars" min="1" max="100" step="1" value="50"></div>
+      <div class="btns" role="group" aria-label="অ্যাসিনক্রোনাস স্টপ বিট">
+        <button type="button" class="b on" id="stopBtn1">১ স্টার্ট + ১ স্টপ (১০ বিট)</button>
+        <button type="button" class="b" id="stopBtn2">১ স্টার্ট + ২ স্টপ (১১ বিট)</button>
+      </div>
+      <dl class="readout" id="syncOut"></dl>
+      <p class="small">সিনক্রোনাস ব্লকে ১৬ বিট হেডার + ১৬ বিট ট্রেইলার (মোট ৩২ বিট অতিরিক্ত) ধরা হয়েছে। মাত্র ১টি অক্ষরে অ্যাসিনক্রোনাস এগিয়ে, কিন্তু বেশি অক্ষরে সিনক্রোনাস অনেক দক্ষ!</p>
+    </div>
+  </div>
+  <div class="work"><h6>দক্ষতা কীভাবে বের হলো</h6><ol id="syncWork"></ol></div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৩:</b> অ্যাসিনক্রোনাস পদ্ধতিতে ৫০টি অক্ষর (প্রতি অক্ষর ৮ বিট) পাঠাতে ১টি স্টার্ট বিট ও ১টি স্টপ বিট ব্যবহার করলে দক্ষতা কত? ২টি স্টপ বিট হলে দক্ষতা কত হবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>অক্ষর = 50টি, প্রকৃত ডেটা = \(50 \times 8 = 400\text{ bits}\)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\eta = \dfrac{\text{প্রকৃত ডেটা বিট}}{\text{মোট প্রেরিত বিট}} \times 100\%\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>১ স্টার্ট + ১ স্টপ বিট: প্রতিটি অক্ষরে অতিরিক্ত ২ বিট, মোট অতিরিক্ত = \(50 \times 2 = 100\text{ bits}\)। মোট বিট = \(400 + 100 = 500\text{ bits}\)। দক্ষতা = \(\dfrac{400}{500} \times 100\% = 80\%\)।</li>
+  <li>১ স্টার্ট + ২ স্টপ বিট: প্রতিটি অক্ষরে অতিরিক্ত ৩ বিট, মোট অতিরিক্ত = \(50 \times 3 = 150\text{ bits}\)। মোট বিট = \(400 + 150 = 550\text{ bits}\)। দক্ষতা = \(\dfrac{400}{550} \times 100\% \approx 72.73\%\)।</li>
+</ol></div>
+<span class="ans">১ স্টপ বিটে 80%; ২ স্টপ বিটে 72.73%</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৪:</b> সিনক্রোনাস পদ্ধতিতে ১০০টি অক্ষরের (৮ বিট/অক্ষর) একটি ব্লকে ১৬ বিট হেডার ও ১৬ বিট ট্রেইলার যোগ করা হলো। ট্রান্সমিশন দক্ষতা কত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>প্রকৃত ডেটা = \(100 \times 8 = 800\text{ bits}\), হেডার + ট্রেইলার = \(16 + 16 = 32\text{ bits}\)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\eta = \dfrac{\text{প্রকৃত ডেটা বিট}}{\text{মোট প্রেরিত বিট}} \times 100\%\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>মোট প্রেরিত বিট = \(800 + 32 = 832\text{ bits}\)</li>
+  <li>দক্ষতা \(\eta = \dfrac{800}{832} \times 100\% \approx 96.15\%\)</li>
+</ol></div>
+<span class="ans">96.15%</span></div></details>
+</section>
+
+<!-- 2.3 Transmission Modes -->
+<section class="chap" id="modes" data-title="ডেটা ট্রান্সমিশন মোড" data-n="২.৩">
+<div class="sec-head"><span class="num">২.৩</span><h2>ডেটা ট্রান্সমিশন মোড<span class="en">Data Transmission Modes</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>ডেটা কোন দিকে প্রবাহিত হচ্ছে এবং কতজন প্রাপক তা গ্রহণ করছে—এই দুই দৃষ্টিকোণ থেকে ট্রান্সমিশন মোডকে ভাগ করা হয়।</p>
+
+<h3>প্রবাহের দিক অনুযায়ী (Direction)</h3>
+<div class="cards">
+  <div class="card"><h5>সিমপ্লেক্স <small>Simplex</small></h5><p>ডেটা কেবল একদিকেই যায়। প্রেরক শুধু পাঠায়, প্রাপক শুধু গ্রহণ করে—পাল্টা উত্তর দেওয়ার পথ নেই।</p><p class="eg">উদাহরণ: রেডিও, টিভি সম্প্রচার, কিবোর্ড থেকে কম্পিউটার।</p></div>
+  <div class="card"><h5>হাফ-ডুপ্লেক্স <small>Half-Duplex</small></h5><p>দুই দিকেই ডেটা যেতে পারে, তবে একই সময়ে নয়। একজন কথা বলা শেষ করলে অন্যজন বলতে পারে।</p><p class="eg">উদাহরণ: পুলিশের ওয়াকিটকি, ফ্যাক্স।</p></div>
+  <div class="card"><h5>ফুল-ডুপ্লেক্স <small>Full-Duplex</small></h5><p>একই সময়ে দুই দিক থেকেই নির্বিঘ্নে ডেটা আদান-প্রদান করা যায়।</p><p class="eg">উদাহরণ: মোবাইল ফোন কল, ভিডিও কল, আধুনিক ব্রডব্যান্ড।</p></div>
+</div>
+
+<h3>প্রাপকের সংখ্যা অনুযায়ী (Delivery)</h3>
+<ul>
+  <li><b>ইউনিকাস্ট (Unicast):</b> একজন প্রেরক থেকে ঠিক একজন নির্দিষ্ট প্রাপকের কাছে ডেটা যায় (যেমন—একজন বন্ধুকে ব্যক্তিগত SMS)।</li>
+  <li><b>মাল্টিকাস্ট (Multicast):</b> একজন প্রেরক থেকে নির্দিষ্ট একটি দলের (গ্রুপের) সদস্যদের কাছে ডেটা যায় (যেমন—কলেজের গ্রুপ চ্যাট বা অনলাইন জুম ক্লাস)।</li>
+  <li><b>ব্রডকাস্ট (Broadcast):</b> একজন প্রেরক থেকে নেটওয়ার্কের আওতাভুক্ত সবার কাছে ডেটা ছড়িয়ে পড়ে (যেমন—বেতার বা টিভি সম্প্রচার)।</li>
+  <li><b>এনি-কাস্ট (Anycast)</b> <span class="badge-extra">বাড়তি জানা</span>: একই ঠিকানার একাধিক সার্ভারের মধ্যে সবচেয়ে কাছের সার্ভারটি অনুরোধ গ্রহণ করে (যেমন—আধুনিক DNS ও CDN)।</li>
+</ul>
+
+<!-- Lab 3: Modes Sort Game -->
+<div class="lab" id="modeLab">
+  <div class="lab-head"><b>ল্যাব ৩: ট্রান্সমিশন মোড বাছাই খেলা</b><span class="tag">প্রতিটি উদাহরণ কোন মোডের তা বেছে নাও</span></div>
+  <div style="padding:0 18px 18px">
+    <div id="modeSort" class="sort"></div>
+    <p class="small" id="modeScore" style="margin-top:8px;font-weight:600"></p>
+  </div>
+</div>
+</section>
+
+<!-- 2.4 Transmission Media & Mobile Generations -->
+<section class="chap" id="media" data-title="যোগাযোগের মাধ্যম ও মোবাইল প্রজন্ম" data-n="২.৪">
+<div class="sec-head"><span class="num">২.৪</span><h2>ডেটা কমিউনিকেশন মাধ্যম ও মোবাইল প্রজন্ম<span class="en">Wired, Wireless Media &amp; Mobile Generations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>ডেটা যে পথ দিয়ে প্রেরক থেকে প্রাপকে যায়, তা-ই <b>মাধ্যম</b> (Medium)। মাধ্যম দুই প্রকার—তারযুক্ত (Wired / Guided) এবং তারবিহীন (Wireless / Unguided)।</p>
+
+<h3>তারযুক্ত মাধ্যম (Wired Media)</h3>
+<div class="tw"><table class="t">
+  <thead><tr><th>ক্যাবল</th><th>গঠন ও বৈশিষ্ট্য</th><th>বৈশিষ্ট্য ও ব্যবহার</th></tr></thead>
+  <tbody>
+    <tr><td><b>টুইস্টেড পেয়ার</b> (Twisted Pair)</td><td>দুটি তামার তার পরস্পর প্যাঁচানো থাকে যাতে তড়িৎচুম্বকীয় নয়েজ (EMI) কমে। দুই ধরন: <b>UTP</b> (খরচ কম) ও <b>STP</b> (সুরক্ষা আবরণযুক্ত)।</td><td>কম দামে LAN সংযোগে সবচেয়ে বেশি ব্যবহৃত; সাধারণত ১০০ মিটার পর্যন্ত ভালো কাজ করে।</td></tr>
+    <tr><td><b>কো-এক্সিয়াল</b> (Co-axial)</td><td>কেন্দ্রে শক্ত তামার তার, তার ওপর ইনসুলেটর, তামার জালি শিল্ড ও বাইরের জ্যাকেট।</td><td>টুইস্টেড পেয়ারের চেয়ে নয়েজ কম; ক্যাবল টিভি (ডিশ লাইন) ও পুরোনো বাস নেটওয়ার্কে ব্যবহৃত।</td></tr>
+    <tr><td><b>অপটিক্যাল ফাইবার</b> (Optical Fibre)</td><td>সরু কাচ বা প্লাস্টিক তন্তু—কেন্দ্রে <b>কোর</b>, তার বাইরে <b>ক্ল্যাডিং</b> ও <b>জ্যাকেট</b>। <b>পূর্ণ অভ্যন্তরীণ প্রতিফলন</b> (Total Internal Reflection) নীতিতে আলোর সংকেত চলে।</td><td>সর্বোচ্চ ব্যান্ডউইথ, নয়েজমুক্ত, অনেক দূর পর্যন্ত সিগন্যাল দুর্বল হয় না। সাবমেরিন ক্যাবল ও আইএসপি ব্যাকবোনে ব্যবহৃত।</td></tr>
+  </tbody>
+</table></div>
+
+<h3>তারবিহীন মাধ্যম ও ফ্রিকোয়েন্সি (Wireless Media)</h3>
+<ul>
+  <li><b>রেডিও ওয়েভ (Radio Wave):</b> <span class="mono">3 kHz – 300 GHz</span>। সব দিকে ছড়ায় এবং দেয়াল ভেদ করতে পারে; বেতার, মোবাইল ও ওয়াই-ফাইয়ে ব্যবহৃত।</li>
+  <li><b>মাইক্রোওয়েভ (Microwave):</b> <span class="mono">300 MHz – 300 GHz</span>। সরলরেখায় (Line of Sight) চলে। এটি দুই রকম—<b>টেরিস্ট্রিয়াল মাইক্রোওয়েভ</b> (ভূপৃষ্ঠের উঁচু টাওয়ার থেকে টাওয়ারে) ও <b>স্যাটেলাইট মাইক্রোওয়েভ</b> (মহাকাশের কৃত্রিম উপগ্রহের মাধ্যমে দূরপাল্লার যোগাযোগ)।</li>
+  <li><b>ইনফ্রারেড (Infrared):</b> <span class="mono">300 GHz – 400 THz</span>। খুব স্বল্প দূরত্বে কাজ করে, দেয়াল ভেদ করতে পারে না; টিভির রিমোট কন্ট্রোলে ব্যবহৃত।</li>
+</ul>
+
+<h3>ব্লুটুথ, ওয়াই-ফাই ও ওয়াইম্যাক্সের তুলনা</h3>
+<p>ওয়াই-ফাই কীভাবে তরঙ্গ, চ্যানেল ও দেয়াল পেরিয়ে কাজ করে, তা আরও গভীরভাবে দেখতে পারো <a href="/explore/tech/how-wifi-works/">ওয়াই-ফাই কীভাবে কাজ করে</a> পাঠে।</p>
+<div class="tw"><table class="t">
+  <thead><tr><th>বৈশিষ্ট্য</th><th>ব্লুটুথ (Bluetooth)</th><th>ওয়াই-ফাই (Wi-Fi)</th><th>ওয়াইম্যাক্স (WiMAX)</th></tr></thead>
+  <tbody>
+    <tr><td>IEEE স্ট্যান্ডার্ড</td><td class="mono">IEEE 802.15</td><td class="mono">IEEE 802.11</td><td class="mono">IEEE 802.16</td></tr>
+    <tr><td>নেটওয়ার্কের ধরন</td><td>WPAN (ব্যক্তিগত)</td><td>WLAN (লোকাল)</td><td>WMAN (শহরব্যাপী)</td></tr>
+    <tr><td>সাধারণ পাল্লা</td><td>প্রায় ১০ মিটার</td><td>ঘরের ভেতর ৩০–১০০ মিটার</td><td>কয়েক কিলোমিটার থেকে ৫০ কিমি পর্যন্ত</td></tr>
+    <tr><td>ফ্রিকোয়েন্সি ব্যান্ড</td><td class="mono">2.4 GHz ISM</td><td class="mono">2.4 GHz / 5 GHz (নতুন 6 GHz)</td><td class="mono">2 – 66 GHz</td></tr>
+  </tbody>
+</table></div>
+
+<h3>মোবাইল যোগাযোগের প্রজন্ম (1G থেকে 5G)</h3>
+<p>আন্তর্জাতিক টেলিযোগাযোগ ইউনিয়ন (ITU-R) ও 3GPP-এর মানদণ্ড অনুযায়ী মোবাইল নেটওয়ার্ক পাঁচটি প্রজন্ম পেরিয়ে আজকের পর্যায়ে এসেছে:</p>
+<div class="tw"><table class="t">
+  <thead><tr><th>প্রজন্ম</th><th>প্রযুক্তি ও মানদণ্ড</th><th>মূল পরিবর্তন</th></tr></thead>
+  <tbody>
+    <tr><td><b>1G</b> (১৯৮০-এর দশক)</td><td>অ্যানালগ সেলুলার (AMPS)</td><td>শুধু ভয়েস কল; সিগন্যাল অ্যানালগ হওয়ায় নিরাপত্তা কম ছিল।</td></tr>
+    <tr><td><b>2G</b> (১৯৯০-এর দশক)</td><td>ডিজিটাল (GSM, CDMA)</td><td>ডিজিটাল ভয়েস, SMS ও প্রাথমিক ডেটা সেবা (GPRS/EDGE) শুরু।</td></tr>
+    <tr><td><b>3G</b> (২০০০-এর দশক)</td><td>ITU IMT-2000 (UMTS/WCDMA)</td><td>দ্রুতগতির মোবাইল ইন্টারনেট, ভিডিও কল ও মোবাইল ব্রাউজিং।</td></tr>
+    <tr><td><b>4G</b> (২০১০-এর দশক)</td><td>ITU IMT-Advanced (LTE)</td><td>সম্পূর্ণ IP-ভিত্তিক ব্রডব্যান্ড, HD ভিডিও স্ট্রিমিং ও কম ল্যাটেন্সি।</td></tr>
+    <tr><td><b>5G</b> (২০১৯ থেকে)</td><td>ITU IMT-2020 (3GPP 5G NR)</td><td>অত্যন্ত উচ্চ ধারণক্ষমতা (তাত্ত্বিক শীর্ষ লক্ষ্য 20 Gbps), অতি-স্বল্প রেডিও ল্যাটেন্সি (লক্ষ্য 1 ms) ও বিপুল IoT সংযোগ।</td></tr>
+  </tbody>
+</table></div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৫:</b> ঢাকা থেকে চট্টগ্রামের অপটিক্যাল ফাইবার পথের দৈর্ঘ্য ২৫০ km। কাচের ভেতর আলোর বেগ <span class="mono">200,000 km/s</span> ধরলে সিগন্যাল পৌঁছাতে প্রপাগেশন ডিলে কত মিলিসেকেন্ড হবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>দূরত্ব \(d = 250\text{ km}\), বেগ \(v = 200000\text{ km/s}\)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(t_{\text{prop}} = \dfrac{d}{v}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>\(t_{\text{prop}} = \dfrac{250}{200000}\text{ s} = 0.00125\text{ s}\)</li>
+  <li>মিলিসেকেন্ডে: \(0.00125 \times 1000 = 1.25\text{ ms}\)</li>
+</ol></div>
+<span class="ans">1.25 ms</span></div></details>
+</section>
+
+<!-- 2.5 Network Types & Performance -->
+<section class="chap" id="networks-and-performance" data-title="নেটওয়ার্কের ধরন ও কার্যক্ষমতা" data-n="২.৫">
+<div class="sec-head"><span class="num">২.৫</span><h2>কম্পিউটার নেটওয়ার্কের ধরন ও কার্যক্ষমতা<span class="en">Network Types &amp; Performance</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>একাধিক কম্পিউটার ও ডিভাইসকে যুক্ত করে <b>হার্ডওয়্যার রিসোর্স</b> (যেমন একটি প্রিন্টার সবার জন্য), <b>সফটওয়্যার রিসোর্স</b> এবং <b>তথ্য</b> ভাগাভাগি করাই কম্পিউটার নেটওয়ার্কিংয়ের মূল উদ্দেশ্য। নেটওয়ার্ককে তিনভাবে শ্রেণিবিভাগ করা যায়:</p>
+
+<h3>১. ভৌগোলিক বিস্তৃতি অনুযায়ী</h3>
+<div class="tw"><table class="t">
+  <thead><tr><th>ধরন</th><th>পূর্ণরূপ</th><th>বিস্তৃতি ও উদাহরণ</th></tr></thead>
+  <tbody>
+    <tr><td><b>PAN</b></td><td>Personal Area Network</td><td>ব্যক্তিগত ডিভাইস (ফোন, ইয়ারবাড, ল্যাপটপ); প্রায় ১০ মিটার পর্যন্ত।</td></tr>
+    <tr><td><b>LAN</b></td><td>Local Area Network</td><td>একটি কক্ষ, অফিস বা ভবন (রিপিটারসহ সর্বোচ্চ প্রায় ১ কিমি); কলেজের কম্পিউটার ল্যাব।</td></tr>
+    <tr><td><b>CAN</b></td><td>Campus Area Network</td><td>একাধিক LAN মিলে একটি বিশ্ববিদ্যালয় বা বড় অফিস ক্যাম্পাস (১–৫ কিমি)।</td></tr>
+    <tr><td><b>MAN</b></td><td>Metropolitan Area Network</td><td>একটি পুরো শহর বা মহানগরীজুড়ে (প্রায় ৫০ কিমি পর্যন্ত); যেমন ব্যাংকের শহরের শাখাগুলো।</td></tr>
+    <tr><td><b>WAN</b></td><td>Wide Area Network</td><td>দেশ বা বিশ্বব্যাপী বিস্তৃত; পৃথিবীর সবচেয়ে বড় WAN হলো ইন্টারনেট।</td></tr>
+  </tbody>
+</table></div>
+
+<h3>২. সার্ভিস প্রদান ও নিয়ন্ত্রণ কাঠামো অনুযায়ী</h3>
+<ul>
+  <li><b>পিয়ার-টু-পিয়ার (Peer-to-Peer):</b> কোনো কেন্দ্রীয় সার্ভার থাকে না; প্রতিটি কম্পিউটার সমান মর্যাদায় সরাসরি ফাইল বা প্রিন্টার শেয়ার করে।</li>
+  <li><b>ক্লায়েন্ট-সার্ভার (Client-Server):</b> একটি শক্তিশালী সার্ভার কেন্দ্রীয়ভাবে ডেটা ও সেবা দেয়, আর ক্লায়েন্ট কম্পিউটারগুলো তা গ্রহণ করে। এটি দুই রকম—<b>সেন্ট্রালাইজড</b> (একটি মূল হোস্ট সার্ভার সব নিয়ন্ত্রণ করে) এবং <b>ডিস্ট্রিবিউটেড</b> (একাধিক সার্ভার ও স্টোরেজে কাজ ভাগ করা থাকে)।</li>
+  <li><b>হাইব্রিড (Hybrid):</b> পিয়ার-টু-পিয়ার ও ক্লায়েন্ট-সার্ভারের সমন্বয়; বড় প্রতিষ্ঠানে জনপ্রিয়।</li>
+</ul>
+
+<h3>৩. মালিকানা অনুযায়ী</h3>
+<p><b>পাবলিক নেটওয়ার্ক</b> সবার জন্য উন্মুক্ত এবং এর কোনো একক মালিকানা নেই (যেমন ইন্টারনেট)। আর <b>প্রাইভেট নেটওয়ার্ক</b> নির্দিষ্ট প্রতিষ্ঠানের মালিকানায় ও কঠোর নিরাপত্তায় নিয়ন্ত্রিত থাকে (যেমন কোনো ব্যাংকের অভ্যন্তরীণ LAN/CAN)।</p>
+
+<h3>নেটওয়ার্কের কার্যক্ষমতা (Network Performance)</h3>
+<div class="def"><b>চারটি মূল মাপকাঠি:</b>
+<ul>
+  <li><b>ব্যান্ডউইথ (Bandwidth):</b> নেটওয়ার্কের সর্বোচ্চ তাত্ত্বিক ডেটা বহনের ক্ষমতা (bps)।</li>
+  <li><b>থ্রুপুট (Throughput):</b> বাস্তবে প্রতি সেকেন্ডে যতটুকু ডেটা সফলভাবে গন্তব্যে পৌঁছাল। নয়েজ, প্রটোকল ওভারহেড ও যানজটের কারণে থ্রুপুট সবসময় ব্যান্ডউইথের সমান বা কম হয়।</li>
+  <li><b>ল্যাটেন্সি ও ডিলে (Latency &amp; Delay):</b> ডেটা পাঠানোর পর গন্তব্যে পৌঁছাতে মোট যে সময় লাগে। মোট ডিলে = ট্রান্সমিশন ডিলে + প্রপাগেশন ডিলে + প্রসেসিং ডিলে + কিউইং ডিলে।</li>
+  <li><b>কনজেশন (Congestion):</b> ধারণক্ষমতার চেয়ে বেশি প্যাকেট একসাথে ঢুকে পড়লে ট্র্যাফিক জ্যামের মতো অবস্থা তৈরি হয়—এতে ডিলে বাড়ে, প্যাকেট হারায় ও থ্রুপুট কমে যায়।</li>
+</ul>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৬:</b> একটি নেটওয়ার্কে ২৫ KB আকারের ফাইল গন্তব্যে পাঠাতে সর্বনিম্ন ২ সেকেন্ড লাগে। কনজেশনের কারণে বাস্তবে ফাইলটি যেতে ৫ সেকেন্ড লাগল। নেটওয়ার্কটির ব্যান্ডউইথ ও থ্রুপুট নির্ণয় করো। (1 KB = 1000 bytes)</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>ফাইলের আকার = 25 KB, সর্বনিম্ন সময় = 2 s, প্রকৃত সময় = 5 s</div></div>
+<div class="row idea"><b>ধারণা</b><div>সর্বনিম্ন সময়ে হিসাব করলে সর্বোচ্চ ক্ষমতা (ব্যান্ডউইথ) পাওয়া যায়, আর প্রকৃত সময়ে হিসাব করলে বাস্তব গতি (থ্রুপুট) পাওয়া যায়।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\text{ব্যান্ডউইথ} = \dfrac{\text{মোট বিট}}{t_{\min}}\), \(\text{থ্রুপুট} = \dfrac{\text{মোট বিট}}{t_{\text{actual}}}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>মোট বিট = \(25 \times 1000 \times 8 = 200,000\text{ bits}\)</li>
+  <li>ব্যান্ডউইথ = \(\dfrac{200,000}{2} = 100,000\text{ bps} = 100\text{ kbps}\)</li>
+  <li>থ্রুপুট = \(\dfrac{200,000}{5} = 40,000\text{ bps} = 40\text{ kbps}\) (ব্যান্ডউইথের 40%)</li>
+</ol></div>
+<span class="ans">ব্যান্ডউইথ = 100 kbps; থ্রুপুট = 40 kbps</span></div></details>
+</section>
+
+<!-- 2.6 Network Devices -->
+<section class="chap" id="devices" data-title="নেটওয়ার্ক ডিভাইস" data-n="২.৬">
+<div class="sec-head"><span class="num">২.৬</span><h2>নেটওয়ার্ক ডিভাইস<span class="en">Network Devices</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>কম্পিউটারগুলোকে যুক্ত করতে এবং ডেটাকে সঠিক ঠিকানায় পৌঁছে দিতে যে যন্ত্রগুলো ব্যবহৃত হয়, সেগুলোই নেটওয়ার্ক ডিভাইস।</p>
+
+<div class="tw"><table class="t">
+  <thead><tr><th>ডিভাইস</th><th>কী কাজ করে</th><th>বৈশিষ্ট্য</th></tr></thead>
+  <tbody>
+    <tr><td><b>মোডেম (MODEM)</b></td><td>Modulator-Demodulator: ডিজিটাল সিগন্যালকে অ্যানালগে (মডুলেশন) ও অ্যানালগকে ডিজিটালে (ডিমডুলেশন) রূপান্তর করে।</td><td>টেলিফোন বা ক্যাবল লাইনে ইন্টারনেট সংযোগে ব্যবহৃত হতো।</td></tr>
+    <tr><td><b>হাব (Hub)</b></td><td>একাধিক কম্পিউটারকে যুক্ত করে LAN বানায়; কোনো পোর্টে আসা সিগন্যাল বাকি সব পোর্টে ব্রডকাস্ট করে।</td><td>কোনো বুদ্ধিমত্তা নেই; ডেটা কলিশন ও ট্র্যাফিক জ্যাম বেশি হয়।</td></tr>
+    <tr><td><b>সুইচ (Switch)</b></td><td>প্রতিটি ডিভাইসের <b>MAC অ্যাড্রেস</b> চিনে কেবল নির্দিষ্ট গন্তব্যের পোর্টে ফ্রেম পাঠায়।</td><td>কলিশন কমায় ও ডেটা নিরাপত্তা বাড়ায়; একটি LAN-এর ভেতর কাজ করে।</td></tr>
+    <tr><td><b>রাউটার (Router)</b></td><td><b>IP অ্যাড্রেস</b> পড়ে একই প্রটোকলভুক্ত একাধিক ভিন্ন নেটওয়ার্ক (যেমন LAN ও WAN) যুক্ত করে এবং সেরা পথ (Routing) বাছাই করে।</td><td>ব্যস্ত পথ এড়িয়ে বিকল্প পথে প্যাকেট পাঠাতে পারে।</td></tr>
+    <tr><td><b>গেটওয়ে (Gateway)</b></td><td>ভিন্ন প্রটোকলবিশিষ্ট দুটি নেটওয়ার্কের মধ্যে প্রটোকল রূপান্তর (Protocol Converter) করে সংযোগ ঘটায়।</td><td>দাম ও কনফিগারেশন তুলনামূলক জটিল, তবে ভিন্ন নেটওয়ার্কের সেতু।</td></tr>
+    <tr><td><b>NIC</b></td><td>Network Interface Card: কম্পিউটারকে নেটওয়ার্কের সাথে যুক্ত করে; প্রতিটি কার্ডে একটি অনন্য MAC অ্যাড্রেস থাকে।</td><td>আধুনিক ল্যাপটপ ও মাদারবোর্ডে এটি বিল্ট-ইন থাকে।</td></tr>
+  </tbody>
+</table></div>
+
+<p class="small"><b>রিপিটার ও ব্রিজ (সংক্ষিপ্ত):</b> দুর্বল হয়ে পড়া সিগন্যালকে আবার শক্তিশালী করে দূরত্ব বাড়াতে <b>রিপিটার</b> (Repeater) ব্যবহৃত হয়। আর একই প্রটোকলের দুটি LAN সেগমেন্টকে MAC অ্যাড্রেস দেখে যুক্ত ও ফিল্টার করতে <b>ব্রিজ</b> (Bridge) ব্যবহৃত হয়।</p>
+
+<!-- Lab 4: Hub, Switch & Router -->
+<div class="lab" id="devLab">
+  <div class="lab-head"><b>ল্যাব ৪: হাব, সুইচ ও রাউটার প্যাকেট ল্যাব</b><span class="tag">একটি প্যাকেট পাঠিয়ে দেখো কার কাছে কপি যায়</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="devSvg" viewBox="0 0 440 245" role="img" aria-label="হাব, সুইচ এবং রাউটারের মাধ্যমে প্যাকেট যাওয়ার পথ তুলনা"></svg></div>
+    <div class="controls">
+      <div class="btns" role="group" aria-label="ডিভাইস নির্বাচন">
+        <button type="button" class="b on" data-dev="hub">হাব (Hub)</button>
+        <button type="button" class="b" data-dev="switch">সুইচ (Switch)</button>
+        <button type="button" class="b" data-dev="router">রাউটার (Router)</button>
+      </div>
+      <div class="ctl-row">
+        <div class="ctl"><label for="devSrc">প্রেরক (LAN-A)</label><select id="devSrc" class="sel"><option value="PC-1">PC-1 (192.168.1.11)</option><option value="PC-2">PC-2 (192.168.1.12)</option><option value="PC-3">PC-3 (192.168.1.13)</option><option value="PC-4">PC-4 (192.168.1.14)</option></select></div>
+        <div class="ctl"><label for="devDst">গন্তব্য</label><select id="devDst" class="sel"><option value="PC-3">PC-3 (LAN-A)</option><option value="PC-2">PC-2 (LAN-A)</option><option value="PC-4">PC-4 (LAN-A)</option><option value="PC-1">PC-1 (LAN-A)</option><option value="Server">Server (LAN-B: 10.0.2.50)</option></select></div>
+      </div>
+      <div id="devStatus" class="status-pill status-warn">হাব সব পোর্টে কপি পাঠায়</div>
+      <dl class="readout" id="devOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>ডিভাইসটি কীভাবে সিদ্ধান্ত নিল</h6><ol id="devWork"></ol></div>
+</div>
+</section>
+
+<!-- 2.7 Network Topologies -->
+<section class="chap" id="topologies" data-title="নেটওয়ার্ক টপোলজি" data-n="২.৭">
+<div class="sec-head"><span class="num">২.৭</span><h2>নেটওয়ার্ক টপোলজি<span class="en">Network Topologies</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>নেটওয়ার্কে কম্পিউটার বা নোডগুলো কীভাবে তার বা লিংকের মাধ্যমে সাজানো থাকে এবং ডেটা কোন পথে চলাচল করে, সেই ভৌত ও যৌক্তিক বিন্যাসকেই <b>নেটওয়ার্ক টপোলজি</b> বলে।</p>
+
+<div class="tw"><table class="t">
+  <thead><tr><th>টপোলজি</th><th>গঠন</th><th>সুবিধা</th><th>অসুবিধা</th></tr></thead>
+  <tbody>
+    <tr><td><b>বাস (Bus)</b></td><td>একটি মূল ব্যাকবোন তারের (দুই প্রান্তে টার্মিনেটর) সাথে সব কম্পিউটার যুক্ত।</td><td>কম তার লাগে, খরচ কম, একটি কম্পিউটার নষ্টে বাকিগুলো সচল।</td><td>মূল ব্যাকবোন তার কাটলে পুরো নেটওয়ার্ক অচল; ডেটা কলিশনের ঝুঁকি।</td></tr>
+    <tr><td><b>রিং (Ring)</b></td><td>কম্পিউটারগুলো বৃত্তাকার পথে একের পর এক যুক্ত; একমুখী সংকেত প্রবাহ।</td><td>কেন্দ্রীয় ডিভাইস লাগে না, একমুখী হওয়ায় কলিশন হয় না।</td><td>যেকোনো একটি তার বা নোড নষ্ট হলে পুরো রিং অচল হয়ে পড়ে।</td></tr>
+    <tr><td><b>স্টার (Star)</b></td><td>সব কম্পিউটার সরাসরি একটি কেন্দ্রীয় সুইচ বা হাবের সাথে যুক্ত।</td><td>ত্রুটি ধরা সহজ, একটি কম্পিউটার নষ্টে অন্যদের সমস্যা হয় না।</td><td>কেন্দ্রীয় সুইচ বা হাব নষ্ট হলে পুরো নেটওয়ার্ক বন্ধ হয়ে যায়।</td></tr>
+    <tr><td><b>ট্রি (Tree)</b></td><td>গাছের শাখা-প্রশাখার মতো স্তরবিন্যাসে (Hierarchy) সাজানো।</td><td>বড় প্রতিষ্ঠানে নতুন শাখা যোগ করে সহজে সম্প্রসারণ করা যায়।</td><td>মূল রুট বা মধ্যবর্তী নোড নষ্ট হলে নিচের শাখা বিচ্ছিন্ন হয়ে যায়।</td></tr>
+    <tr><td><b>মেশ (Mesh)</b></td><td>প্রতিটি কম্পিউটার বাকি সব কম্পিউটারের সাথে সরাসরি যুক্ত।</td><td>সর্বোচ্চ নির্ভরযোগ্যতা—একটি তার ছিঁড়লেও বিকল্প পথে ডেটা চলে।</td><td>তারের সংখ্যা \(L = \dfrac{n(n-1)}{2}\) দ্রুত বাড়ে, তাই খরচ ও জটিলতা বেশি।</td></tr>
+    <tr><td><b>হাইব্রিড (Hybrid)</b></td><td>দুই বা ততোধিক টপোলজির সমন্বয় (যেমন স্টার + রিং; ইন্টারনেট নিজেই হাইব্রিড)।</td><td>বড় নেটওয়ার্কের প্রয়োজন অনুযায়ী নমনীয় ও প্রসারণযোগ্য।</td><td>রক্ষণাবেক্ষণ ও কনফিগারেশন জটিল এবং ব্যয়বহুল।</td></tr>
+  </tbody>
+</table></div>
+
+<div class="note"><b>মেশ টপোলজির প্রান্তিক ক্ষেত্র:</b> \(n\)টি নোডের পূর্ণ মেশে মোট তার \(L = \dfrac{n(n-1)}{2}\) এবং প্রতিটি নোডে পোর্ট লাগে \(n - 1\)টি। যদি মাত্র \(n = 1\)টি কম্পিউটার থাকে, তবে \(L = 0\) (কোনো সংযোগ তার লাগে না)।</div>
+
+<!-- Lab 5: Topology & Fault Lab -->
+<div class="lab" id="topoLab">
+  <div class="lab-head"><b>ল্যাব ৫: টপোলজি ও লিংক কাটা ল্যাব</b><span class="tag">যেকোনো তার বা কম্পিউটারে ট্যাপ করে অচল করে দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage"><svg id="topoSvg" viewBox="0 0 430 270" role="img" aria-label="নেটওয়ার্ক টপোলজি চিত্র যেখানে তার বা ডিভাইস কেটে সংযোগ পরীক্ষা করা যায়"></svg></div>
+    <div class="controls">
+      <div class="btns" role="group" aria-label="টপোলজি নির্বাচন">
+        <button type="button" class="b" data-topo="bus">বাস</button>
+        <button type="button" class="b" data-topo="ring">রিং</button>
+        <button type="button" class="b on" data-topo="star">স্টার</button>
+        <button type="button" class="b" data-topo="tree">ট্রি</button>
+        <button type="button" class="b" data-topo="mesh">মেশ</button>
+        <button type="button" class="b" data-topo="hybrid">হাইব্রিড</button>
+      </div>
+      <div class="ctl"><label for="topoN">কম্পিউটার সংখ্যা (n) <output id="topoNo"></output></label><input type="range" id="topoN" min="3" max="8" step="1" value="5"></div>
+      <div class="btns"><button type="button" class="b" id="topoHeal">সব সংযোগ ঠিক করো</button></div>
+      <div id="topoBadge" class="status-pill status-ok">সব কম্পিউটার সংযুক্ত</div>
+      <dl class="readout" id="topoOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>ত্রুটি বিশ্লেষণ</h6><ol id="topoWork"></ol></div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৭:</b> একটি ব্যাংকের ৬টি সার্ভারকে পূর্ণ মেশ টপোলজিতে যুক্ত করতে মোট কতটি তার লাগবে? পরে আরও ১টি সার্ভার যোগ করলে অতিরিক্ত কতটি তার লাগবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>প্রথমে \(n_1 = 6\), পরে \(n_2 = 7\)</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(L = \dfrac{n(n-1)}{2}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>৬টি সার্ভারের জন্য তার \(L_1 = \dfrac{6 \times 5}{2} = 15\)টি</li>
+  <li>৭টি সার্ভারের জন্য তার \(L_2 = \dfrac{7 \times 6}{2} = 21\)টি</li>
+  <li>অতিরিক্ত তার = \(21 - 15 = 6\)টি (নতুন সার্ভারটিকে আগের ৬টির প্রতিটির সাথে যুক্ত করতে হয়)।</li>
+</ol></div>
+<span class="ans">প্রথমে 15টি; পরে অতিরিক্ত 6টি তার লাগবে</span></div></details>
+</section>
+
+<!-- 2.8 Networking Layers & OSI Model -->
+<section class="chap" id="osi-layers" data-title="নেটওয়ার্কিং লেয়ার ও OSI মডেল" data-n="২.৮">
+<div class="sec-head"><span class="num">২.৮</span><h2>নেটওয়ার্কিং লেয়ার ও OSI মডেল<span class="en">Networking Layers &amp; OSI Model</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>নেটওয়ার্কের বিশাল যোগাযোগ কাজকে একসাথে না করে ছোট ছোট স্তরে (Layer) ভাগ করলে চারটি বড় সুবিধা মেলে—<b>জটিলতা কমানো</b>, <b>স্ট্যান্ডার্ডাইজেশন</b> (ভিন্ন কোম্পানির যন্ত্র একসাথে কাজ করা), <b>সহজ মেরামত</b> (ত্রুটি কোন স্তরে তা দ্রুত ধরা) এবং <b>মডুলারিটি</b> (ব্রডব্যান্ড থেকে ওয়াই-ফাইয়ে বদলালেও ব্রাউজার একইভাবে কাজ করে)।</p>
+
+<p>আন্তর্জাতিক মানদণ্ড সংস্থা <b>ISO</b> প্রণীত <b>OSI</b> (Open Systems Interconnection) মডেলে মোট <b>৭টি লেয়ার</b> রয়েছে। প্রেরকের দিক থেকে বার্তাটি লেয়ার ৭ থেকে লেয়ার ১-এ নামার সময় প্রতিটি স্তর নিজের খাম (হেডার) যোগ করে—একে <b>এনক্যাপসুলেশন</b> বলে। প্রাপকের দিকে লেয়ার ১ থেকে লেয়ার ৭-এ ওঠার সময় খামগুলো উল্টো ক্রমে খোলা হয়—একে <b>ডিক্যাপসুলেশন</b> বলে।</p>
+
+<div class="tw"><table class="t">
+  <thead><tr><th>লেয়ার</th><th>নাম</th><th>মূল কাজ</th><th>প্রটোকল / উদাহরণ</th><th>ডিভাইস</th><th>ডেটা ইউনিট</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">7</td><td><b>অ্যাপ্লিকেশন</b> (Application)</td><td>ব্যবহারকারীর অ্যাপকে নেটওয়ার্ক সেবা দেয়</td><td class="mono">HTTP, HTTPS, FTP, SMTP, DNS</td><td>হোস্ট / সফটওয়্যার</td><td>Data</td></tr>
+    <tr><td class="mono">6</td><td><b>প্রেজেন্টেশন</b> (Presentation)</td><td>ডেটা ফরম্যাটিং, এনক্রিপশন ও কমপ্রেশন</td><td class="mono">TLS/SSL, JPEG, MP4, UTF-8</td><td>হোস্ট</td><td>Data</td></tr>
+    <tr><td class="mono">5</td><td><b>সেশন</b> (Session)</td><td>সেশন শুরু, নিয়ন্ত্রণ, চেকপয়েন্ট ও সমাপ্তি</td><td class="mono">NetBIOS, RPC</td><td>হোস্ট</td><td>Data</td></tr>
+    <tr><td class="mono">4</td><td><b>ট্রান্সপোর্ট</b> (Transport)</td><td>সেগমেন্টে ভাগ করা ও নির্ভরযোগ্য/দ্রুত ডেলিভারি</td><td class="mono">TCP, UDP</td><td>হোস্ট / গেটওয়ে</td><td>Segment</td></tr>
+    <tr><td class="mono">3</td><td><b>নেটওয়ার্ক</b> (Network)</td><td>IP অ্যাড্রেসিং ও সেরা পথ নির্ণয় (Routing)</td><td class="mono">IP, ICMP</td><td>রাউটার</td><td>Packet</td></tr>
+    <tr><td class="mono">2</td><td><b>ডেটা লিঙ্ক</b> (Data Link)</td><td>MAC অ্যাড্রেসিং, ফ্রেমিং ও ত্রুটি যাচাই</td><td class="mono">Ethernet, Wi-Fi</td><td>সুইচ, ব্রিজ, NIC</td><td>Frame</td></tr>
+    <tr><td class="mono">1</td><td><b>ফিজিক্যাল</b> (Physical)</td><td>ক্যাবল বা তরঙ্গে 0 ও 1 বিট পরিবহন</td><td>বৈদ্যুতিক পালস, আলো, রেডিও</td><td>হাব, রিপিটার, ক্যাবল</td><td>Bit</td></tr>
+  </tbody>
+</table></div>
+
+<!-- Lab 6: OSI 7-Envelope Lab -->
+<div class="lab" id="osiLab">
+  <div class="lab-head"><b>ল্যাব ৬: OSI সাত খামের ল্যাব</b><span class="tag">সাত স্তরে খাম ভরা ও উল্টো ক্রমে খোলা দেখো</span></div>
+  <div class="lab-body">
+    <div class="stage">
+      <svg id="osiSvg" viewBox="0 0 430 230" role="img" aria-label="OSI মডেলের ৭টি স্তরে এনক্যাপসুলেশন এবং ডিক্যাপসুলেশন খামের দৃশ্য"></svg>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="osiStep">ধাপ (০ থেকে ১৪) <output id="osiStepo"></output></label><input type="range" id="osiStep" min="0" max="14" step="1" value="0"></div>
+      <div class="btns">
+        <button type="button" class="b" id="osiPrev">আগের ধাপ</button>
+        <button type="button" class="b on" id="osiNext">পরের ধাপ</button>
+        <button type="button" class="b" id="osiPlay">চালু করো</button>
+      </div>
+      <div id="osiPhase" class="status-pill status-ok">প্রেরক অ্যাপ</div>
+      <dl class="readout" id="osiOut"></dl>
+    </div>
+  </div>
+  <div class="work"><h6>এই ধাপে কী হচ্ছে</h6><ol id="osiWork"></ol></div>
+</div>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৮:</b> একজন শিক্ষার্থী ব্রাউজারে একটি ওয়েবপেজ খুলল। ডেটাকে এনক্রিপ্ট করা, IP ঠিকানা দেখে সেরা পথ ঠিক করা এবং সুইচের মাধ্যমে লোকাল ফ্রেম পাঠানো—প্রতিটি কাজ OSI মডেলের কোন লেয়ারের?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>প্রতিটি লেয়ারের নির্দিষ্ট দায়িত্ব, ডিভাইস ও ডেটা ইউনিট আলাদা।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>ডেটা এনক্রিপশন ও কমপ্রেশন → <b>লেয়ার ৬ (প্রেজেন্টেশন লেয়ার)</b></li>
+  <li>IP অ্যাড্রেসিং ও রাউটিং → <b>লেয়ার ৩ (নেটওয়ার্ক লেয়ার)</b>, ডেটা ইউনিট: Packet</li>
+  <li>সুইচের মাধ্যমে MAC অ্যাড্রেস দেখে লোকাল ফ্রেম পাঠানো → <b>লেয়ার ২ (ডেটা লিঙ্ক লেয়ার)</b>, ডেটা ইউনিট: Frame</li>
+</ol></div>
+<span class="ans">এনক্রিপশন: লেয়ার ৬; রাউটিং: লেয়ার ৩; সুইচ/ফ্রেম: লেয়ার ২</span></div></details>
+</section>
+
+<!-- 2.9 Cloud Computing -->
+<section class="chap" id="cloud" data-title="ক্লাউড কম্পিউটিং" data-n="২.৯">
+<div class="sec-head"><span class="num">২.৯</span><h2>ক্লাউড কম্পিউটিং<span class="en">Cloud Computing</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>নিজস্ব দামী সার্ভার বা বিশাল স্টোরেজ না কিনে ইন্টারনেটের মাধ্যমে দূরের ডেটা সেন্টারের কম্পিউটিং রিসোর্স (হার্ডওয়্যার, সফটওয়্যার, স্টোরেজ, নেটওয়ার্ক) চাহিদামতো ভাড়া নিয়ে ব্যবহার করার ব্যবস্থাই <b>ক্লাউড কম্পিউটিং</b>।</p>
+
+<h3>ক্লাউডের ৩টি ধরন (Deployment Models)</h3>
+<ul>
+  <li><b>প্রাইভেট ক্লাউড (Private Cloud):</b> একটি নির্দিষ্ট প্রতিষ্ঠানের নিজস্ব ব্যবহার ও নিয়ন্ত্রণে পরিচালিত। নিরাপত্তা সর্বোচ্চ, তবে স্থাপন ও পরিচালনা ব্যয়বহুল।</li>
+  <li><b>পাবলিক ক্লাউড (Public Cloud):</b> ইন্টারনেটে সবার জন্য উন্মুক্ত; আমাজন (AWS), মাইক্রোসফট (Azure) বা গুগল (GCP)-এর মতো সেবাদাতারা ভাড়ায় বা বিনামূল্যে সেবা দেয়।</li>
+  <li><b>হাইব্রিড ক্লাউড (Hybrid Cloud):</b> প্রাইভেট ও পাবলিক ক্লাউডের সমন্বয়। প্রতিষ্ঠান সংবেদনশীল ডেটা প্রাইভেট ক্লাউডে আর সাধারণ কাজ পাবলিক ক্লাউডে চালায়।</li>
+</ul>
+
+<h3>ক্লাউড সার্ভিস মডেল (৪টি ধরন)</h3>
+<div class="tw"><table class="t">
+  <thead><tr><th>মডেল</th><th>বাংলা নাম</th><th>কী ভাড়া দেওয়া হয়</th><th>উদাহরণ</th></tr></thead>
+  <tbody>
+    <tr><td><b>IaaS</b></td><td>অবকাঠামোগত সেবা</td><td>ভার্চুয়াল মেশিন, সার্ভার ও স্টোরেজ; ব্যবহারকারী নিজের OS ও অ্যাপ বসায়</td><td>Amazon EC2, Google Compute Engine</td></tr>
+    <tr><td><b>PaaS</b></td><td>প্ল্যাটফর্মভিত্তিক সেবা</td><td>অ্যাপ তৈরির পূর্ণ প্ল্যাটফর্ম (OS, রানটাইম, ডেটাবেজ)</td><td>Google App Engine, Azure App Service</td></tr>
+    <tr><td><b>SaaS</b></td><td>সফটওয়্যারভিত্তিক সেবা</td><td>ইন্টারনেটে সরাসরি ব্যবহারযোগ্য তৈরি সফটওয়্যার</td><td>Google Workspace, Dropbox, ইমেইল</td></tr>
+    <tr><td><b>NaaS</b></td><td>নেটওয়ার্কভিত্তিক সেবা</td><td>ভার্চুয়াল নেটওয়ার্ক, WAN ও নিরাপদ VPN অবকাঠামো</td><td>ক্লাউড-ভিত্তিক SD-WAN ও SVPN সেবা</td></tr>
+  </tbody>
+</table></div>
+
+<h3>সুবিধা ও ঝুঁকি</h3>
+<ol class="method">
+  <li><span><b>চাহিদা অনুযায়ী বৃদ্ধি (Scalability) ও On-Demand:</b> যখন যতটুকু সার্ভার ক্ষমতা দরকার, তখনই বাড়ানো বা কমানো যায়।</span></li>
+  <li><span><b>Pay as you go:</b> যতটুকু রিসোর্স ব্যবহার করবে, ঠিক ততটুকুরই বিল দিতে হয়—ছোট উদ্যোক্তাদের শুরু করা সহজ হয়।</span></li>
+  <li><span><b>স্বয়ংক্রিয় আপডেট ও কম রক্ষণাবেক্ষণ:</b> হার্ডওয়্যার ও সফটওয়্যার আপডেটের ঝামেলা সেবাদাতা সামলায়।</span></li>
+  <li><span><b>নিরাপত্তা ও গোপনীয়তার ঝুঁকি:</b> ডেটা অন্য প্রতিষ্ঠানের সার্ভারে থাকায় একক নিয়ন্ত্রণ থাকে না এবং ইন্টারনেট ছাড়া সেবা বন্ধ হয়ে যায়।</span></li>
+</ol>
+
+<details class="ex"><summary><span class="q"><b>উদাহরণ ৯:</b> একটি নতুন অনলাইন বইয়ের দোকান নিজস্ব সার্ভার না কিনে ইন্টারনেটে ভার্চুয়াল মেশিন ভাড়া নিয়ে সেখানে নিজের পছন্দমতো অপারেটিং সিস্টেম ও ওয়েবসাইট চালাতে চায়। কোন সার্ভিস মডেল ও কোন ক্লাউড ধরন তাদের জন্য উপযুক্ত?</span></summary><div class="sol">
+<div class="row idea"><b>ধারণা</b><div>নিজের পছন্দমতো OS ও অ্যাপ ইনস্টল করার স্বাধীনতা দেয় IaaS; আর কম খরচে শুরু করার জন্য পাবলিক ক্লাউড উপযুক্ত।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+  <li>ভার্চুয়াল মেশিন ভাড়া নিয়ে নিজের OS চালানো → <b>IaaS (Infrastructure as a Service)</b>।</li>
+  <li>ছোট স্টার্টআপের নিজস্ব ডেটা সেন্টার গড়ার খরচ এড়াতে → <b>পাবলিক ক্লাউড (Public Cloud)</b>।</li>
+</ol></div>
+<span class="ans">সার্ভিস মডেল: IaaS; ক্লাউড ধরন: পাবলিক ক্লাউড</span></div></details>
+</section>
+
+<!-- Formula & Rule Sheet -->
+<section class="chap" id="formulas" data-title="সূত্রাবলি ও নিয়ম" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্রাবলি ও নিয়ম<span class="en">Formula &amp; Rule Sheet</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্রের নাম লেখো (যেমন: মেশ, দক্ষতা, থ্রুপুট, IEEE)">
+<div class="flist" id="flist">
+  <div class="fitem"><div class="fn">ফাইল স্থানান্তর সময়</div><div class="eq">\(t = \dfrac{\text{আকার (MB)} \times 8}{\text{ব্যান্ডউইথ (Mbps)}}\)</div><div class="fw">1 MB = 10⁶ bytes = 8 Mb। সময় সেকেন্ডে আসে।</div></div>
+  <div class="fitem"><div class="fn">ট্রান্সমিশন দক্ষতা</div><div class="eq">\(\eta = \dfrac{\text{প্রকৃত ডেটা বিট}}{\text{মোট প্রেরিত বিট}} \times 100\%\)</div><div class="fw">অ্যাসিনক্রোনাস ও সিনক্রোনাস পদ্ধতির দক্ষতা তুলনায়।</div></div>
+  <div class="fitem"><div class="fn">ব্যান্ডউইথ ও থ্রুপুট</div><div class="eq">\(\text{গতি (bps)} = \dfrac{\text{মোট বিট}}{\text{সময় (s)}}\)</div><div class="fw">সর্বনিম্ন সময়ে ব্যান্ডউইথ, প্রকৃত সময়ে থ্রুপুট।</div></div>
+  <div class="fitem"><div class="fn">প্রপাগেশন ডিলে</div><div class="eq">\(t_{\text{prop}} = \dfrac{d}{v}\)</div><div class="fw">অপটিক্যাল ফাইবারে আলোর বেগ প্রায় 200,000 km/s।</div></div>
+  <div class="fitem"><div class="fn">মোট নেটওয়ার্ক ডিলে</div><div class="eq">\(D = D_{\text{tx}} + D_{\text{prop}} + D_{\text{proc}} + D_{\text{queue}}\)</div><div class="fw">চারটি ধাপের বিলম্বের যোগফল।</div></div>
+  <div class="fitem"><div class="fn">মেশ টপোলজির তার</div><div class="eq">\(L = \dfrac{n(n-1)}{2}\)</div><div class="fw">প্রতিটি নোডে পোর্ট সংখ্যা \(n - 1\)টি।</div></div>
+  <div class="fitem"><div class="fn">তারবিহীন IEEE স্ট্যান্ডার্ড</div><div class="eq">802.15 · 802.11 · 802.16</div><div class="fw">যথাক্রমে Bluetooth (WPAN), Wi-Fi (WLAN), WiMAX (WMAN)।</div></div>
+  <div class="fitem"><div class="fn">OSI ৭ লেয়ারের ক্রম (৭→১)</div><div class="eq">App · Pres · Ses · Trans · Net · Data Link · Phys</div><div class="fw">ডেটা ইউনিট: Data → Segment → Packet → Frame → Bit।</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<!-- Creative Questions -->
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্ন<span class="en">Creative Questions</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রতিটি উদ্দীপক মন দিয়ে পড়ে আগে নিজে উত্তর সাজাও, তারপর ট্যাপ করে সমাধান মিলিয়ে নাও।</p>
+
+<details class="ex"><summary><span class="q"><b>১.</b> একটি কলেজের অফিসে প্রতিদিন কিবোর্ড থেকে একটি করে শিক্ষার্থীর রোল টাইপ করে কম্পিউটারে নেওয়া হয় (পদ্ধতি ক)। আর দিন শেষে ১২০টি অক্ষরের পুরো রিপোর্ট একসাথে ব্লক আকারে সার্ভারে পাঠানো হয় (পদ্ধতি খ, যেখানে প্রতি ১০০ অক্ষরের ব্লকে ১৬ বিট হেডার ও ১৬ বিট ট্রেইলার যোগ হয়)।<br>(ক) বিট সিনক্রোনাইজেশন কী? (খ) লাইভ ভিডিও স্ট্রিমিংয়ে আইসোক্রোনাস ট্রান্সমিশন উপযুক্ত কেন? (গ) পদ্ধতি ক-এ ১টি স্টার্ট ও ১টি স্টপ বিট থাকলে ১২০টি অক্ষরের দক্ষতা নির্ণয় করো। (ঘ) ১২০টি অক্ষর পাঠাতে পদ্ধতি ক ও খ-এর মধ্যে কোনটি বেশি দক্ষ? গাণিতিকভাবে বিশ্লেষণ করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>সিরিয়াল ডেটা ট্রান্সমিশনে প্রেরক ও প্রাপকের মধ্যে বিটের শুরু, শেষ ও সময়ের সমন্বয় রাখার পদ্ধতিকে বিট সিনক্রোনাইজেশন বলে।</div></div>
+<div class="row"><b>(খ)</b><div>আইসোক্রোনাস ট্রান্সমিশনে দুটি ডেটা ব্লকের মাঝের সময়-বিরতি প্রায় শূন্য রাখা হয়। ফলে ছবি ও শব্দ আটকে না গিয়ে নিরবচ্ছিন্নভাবে রিয়েল-টাইমে প্রাপকের কাছে পৌঁছায়। তাই লাইভ ভিডিও বা ভিডিও কলের জন্য এটি সবচেয়ে উপযুক্ত।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>পদ্ধতি ক হলো অ্যাসিনক্রোনাস ট্রান্সমিশন। প্রতিটি অক্ষরে ৮ বিট ডেটা, তাই প্রকৃত ডেটা = \(120 \times 8 = 960\text{ bits}\)।</li>
+  <li>প্রতিটি অক্ষরে ১ স্টার্ট + ১ স্টপ = ২ বিট অতিরিক্ত, মোট অতিরিক্ত = \(120 \times 2 = 240\text{ bits}\)।</li>
+  <li>মোট প্রেরিত বিট = \(960 + 240 = 1200\text{ bits}\)।</li>
+  <li>দক্ষতা \(\eta_{\text{ক}} = \dfrac{960}{1200} \times 100\% = 80\%\)।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>পদ্ধতি খ হলো সিনক্রোনাস ট্রান্সমিশন। প্রতি ব্লকে সর্বোচ্চ ১০০ অক্ষর ধরলে ১২০টি অক্ষরের জন্য ব্লক লাগবে ২টি (প্রথম ব্লকে ১০০ অক্ষর, দ্বিতীয় ব্লকে ২০ অক্ষর)।</li>
+  <li>প্রতি ব্লকে অতিরিক্ত = \(16 + 16 = 32\text{ bits}\), তাই ২টি ব্লকে মোট অতিরিক্ত = \(2 \times 32 = 64\text{ bits}\)।</li>
+  <li>মোট প্রেরিত বিট = \(960 + 64 = 1024\text{ bits}\)।</li>
+  <li>দক্ষতা \(\eta_{\text{খ}} = \dfrac{960}{1024} \times 100\% = 93.75\%\)।</li>
+  <li>যেহেতু \(93.75\% &gt; 80\%\), তাই ১২০টি অক্ষর পাঠাতে পদ্ধতি খ (সিনক্রোনাস) বেশি দক্ষ।</li>
+</ol></div>
+<span class="ans">(গ) 80% (ঘ) পদ্ধতি খ (সিনক্রোনাস, 93.75% &gt; 80%)</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>২.</b> রাজশাহীর একটি প্রশিক্ষণ কেন্দ্রে ৬০ KB আকারের একটি নোট ফাইল আদর্শ অবস্থায় পাঠাতে সর্বনিম্ন ৪ সেকেন্ড লাগে। কিন্তু বিকেলে অনেক শিক্ষার্থী একসাথে যুক্ত হওয়ায় ফাইলটি যেতে ১৫ সেকেন্ড সময় লাগল। কেন্দ্রটির তিনটি আলাদা ভবন ২ কিলোমিটারের মধ্যে অবস্থিত। (1 KB = 1000 bytes)<br>(ক) থ্রুপুট কী? (খ) নেটওয়ার্কের ব্যান্ডউইথ ও থ্রুপুট সাধারণত সমান হয় না কেন? (গ) নেটওয়ার্কটির ব্যান্ডউইথ ও বিকেলের থ্রুপুট নির্ণয় করো। (ঘ) তিনটি ভবনের ল্যানগুলোকে একত্র করতে কোন ধরনের নেটওয়ার্ক ও কোন মাধ্যম বেছে নেওয়া উচিত—যুক্তিসহ মতামত দাও।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>কোনো নেটওয়ার্ক দিয়ে বাস্তবে প্রতি সেকেন্ডে যতটুকু ডেটা সফলভাবে গন্তব্যে পৌঁছায়, তাকে থ্রুপুট বলে।</div></div>
+<div class="row"><b>(খ)</b><div>ব্যান্ডউইথ হলো নেটওয়ার্কের সর্বোচ্চ তাত্ত্বিক ধারণক্ষমতা। কিন্তু বাস্তবে ট্র্যাফিক কনজেশন, প্যাকেট লস, নয়েজ ও প্রটোকলের অতিরিক্ত বিটের কারণে প্রকৃত গতি কমে যায়। তাই থ্রুপুট সাধারণত ব্যান্ডউইথের চেয়ে কম হয়।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>মোট বিট = \(60 \times 1000 \times 8 = 480,000\text{ bits}\)।</li>
+  <li>ব্যান্ডউইথ = \(\dfrac{480,000}{4} = 120,000\text{ bps} = 120\text{ kbps}\)।</li>
+  <li>বিকেলের থ্রুপুট = \(\dfrac{480,000}{15} = 32,000\text{ bps} = 32\text{ kbps}\)।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>২ কিমি পরিসরের মধ্যে তিনটি ভবনের LAN যুক্ত করলে সেটি হবে <b>CAN (Campus Area Network)</b>।</li>
+  <li>ভবনগুলোর মধ্যে উচ্চ গতি, নয়েজমুক্ত সংযোগ ও কনজেশন কমানোর জন্য <b>অপটিক্যাল ফাইবার ক্যাবল</b> সবচেয়ে উপযুক্ত (দূরত্ব ১০০ মিটারের বেশি হওয়ায় সাধারণ UTP এখানে যথেষ্ট নয়)।</li>
+  <li>আর ভবনের ভেতর ল্যাপটপ বা ফোনের জন্য ওয়াই-ফাই (IEEE 802.11) অ্যাক্সেস পয়েন্ট যোগ করা যেতে পারে।</li>
+</ol></div>
+<span class="ans">(গ) ব্যান্ডউইথ = 120 kbps, থ্রুপুট = 32 kbps (ঘ) CAN ও অপটিক্যাল ফাইবার</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৩.</b> নওগাঁর একটি কম্পিউটার ল্যাবে ৮টি কম্পিউটার একটি কেন্দ্রীয় সুইচের সাথে যুক্ত (ব্যবস্থা ১)। পাশের একটি গবেষণা কক্ষে ৫টি কম্পিউটারের প্রতিটি বাকি সবগুলোর সাথে সরাসরি তারে যুক্ত (ব্যবস্থা ২)। একদিন ল্যাবের কেন্দ্রীয় সুইচটি নষ্ট হয়ে গেল, আর গবেষণা কক্ষের দুটি কম্পিউটারের মাঝের একটি তার ছিঁড়ে গেল।<br>(ক) নেটওয়ার্ক টপোলজি কী? (খ) হাবের চেয়ে সুইচ কেন বেশি কার্যকর? (গ) ব্যবস্থা ২-এ মোট কতটি তার লেগেছে এবং প্রতিটি কম্পিউটারে কতটি পোর্ট প্রয়োজন? (ঘ) উদ্দীপকের দুটি দুর্ঘটনার প্রভাব তুলনা করো এবং বড় স্কুল-ল্যাবের জন্য কোন ব্যবস্থাটি বাস্তবসম্মত তা যুক্তিসহ লেখো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>কম্পিউটার নেটওয়ার্কে নোডগুলোর ভৌত সংযোগ বিন্যাস এবং ডেটা চলাচলের যৌক্তিক পথের পরিকল্পনাকে নেটওয়ার্ক টপোলজি বলে।</div></div>
+<div class="row"><b>(খ)</b><div>হাব আসা সিগন্যাল সব পোর্টে ব্রডকাস্ট করে, ফলে ডেটা কলিশন ও ট্র্যাফিক জ্যাম বাড়ে। অন্যদিকে সুইচ প্রতিটি ডিভাইসের MAC অ্যাড্রেস চিনে শুধু নির্দিষ্ট গন্তব্যের পোর্টে ফ্রেম পাঠায়, তাই গতি ও নিরাপত্তা বেশি।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>ব্যবস্থা ২ হলো পূর্ণ মেশ টপোলজি, এখানে \(n = 5\)।</li>
+  <li>মোট তার \(L = \dfrac{5 \times (5 - 1)}{2} = \dfrac{20}{2} = 10\)টি।</li>
+  <li>প্রতিটি কম্পিউটারে পোর্ট প্রয়োজন = \(n - 1 = 5 - 1 = 4\)টি।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>ব্যবস্থা ১ হলো স্টার টপোলজি: কেন্দ্রীয় সুইচ নষ্ট হওয়ায় পুরো ল্যাবের ৮টি কম্পিউটারের যোগাযোগই সম্পূর্ণ বন্ধ হয়ে গেছে।</li>
+  <li>ব্যবস্থা ২ হলো মেশ টপোলজি: ১টি তার ছিঁড়লেও বাকি ৯টি তারের মাধ্যমে বিকল্প পথে ৫টি কম্পিউটারই পরস্পরের সাথে যোগাযোগ চালিয়ে যেতে পারে।</li>
+  <li>তবে বড় স্কুল-ল্যাবে (যেমন ৩০টি কম্পিউটার) মেশে \(\frac{30 \times 29}{2} = 435\)টি তার ও প্রতিটি পিসিতে ২৯টি পোর্ট লাগবে, যা অবাস্তব। তাই বড় ল্যাবের জন্য <b>স্টার টপোলজিই</b> সাশ্রয়ী ও বাস্তবসম্মত (প্রয়োজনে একটি ব্যাকআপ সুইচ রাখা যায়)।</li>
+</ol></div>
+<span class="ans">(গ) 10টি তার, প্রতি কম্পিউটারে 4টি পোর্ট (ঘ) মেশ সচল থাকে, তবে বড় ল্যাবে স্টার বাস্তবসম্মত</span></div></details>
+
+<details class="ex"><summary><span class="q"><b>৪.</b> তানভীর ঢাকায় বসে ওয়েব ব্রাউজার দিয়ে গুগল ড্রাইভে তার প্রজেক্ট রিপোর্ট আপলোড করে সিলেটে থাকা বন্ধুকে শেয়ার করল। তার প্রতিষ্ঠান নিজস্ব গোপনীয় হিসাবের ডেটা নিজের সার্ভারে রাখে, কিন্তু সাধারণ ইমেইল ও ডকুমেন্টের জন্য পাবলিক ক্লাউড ব্যবহার করে।<br>(ক) ক্লাউড কম্পিউটিং কী? (খ) নেটওয়ার্কিংয়ে লেয়ারিং ব্যবহার করা হয় কেন? (গ) তানভীরের ব্রাউজার থেকে ডেটা তারের মাধ্যমে বের হওয়ার আগে OSI মডেলের কোন কোন লেয়ার ও ডেটা ইউনিট অতিক্রম করে তা ধারাবাহিকভাবে ব্যাখ্যা করো। (ঘ) তানভীরের প্রতিষ্ঠানের ক্লাউড ধরন ও গুগল ড্রাইভের সার্ভিস মডেল চিহ্নিত করে এদের সুবিধা ও সীমাবদ্ধতা মূল্যায়ন করো।</span></summary><div class="sol">
+<div class="row"><b>(ক)</b><div>ইন্টারনেটের মাধ্যমে চাহিদা অনুযায়ী সার্ভার, স্টোরেজ, সফটওয়্যার ও নেটওয়ার্ক রিসোর্স ভাড়া নিয়ে ব্যবহার করার প্রযুক্তিকে ক্লাউড কম্পিউটিং বলে।</div></div>
+<div class="row"><b>(খ)</b><div>নেটওয়ার্কের জটিল কাজকে ছোট স্তরে ভাগ করলে জটিলতা কমে, ভিন্ন কোম্পানির যন্ত্র একই স্ট্যান্ডার্ডে কাজ করতে পারে, ত্রুটি শনাক্ত করা সহজ হয় এবং এক লেয়ারের প্রযুক্তি বদলালে অন্য লেয়ারে প্রভাব পড়ে না।</div></div>
+<div class="row"><b>(গ)</b><ol class="steps">
+  <li>লেয়ার ৭ (অ্যাপ্লিকেশন): ব্রাউজার HTTPS অনুরোধ তৈরি করে (Data)।</li>
+  <li>লেয়ার ৬ (প্রেজেন্টেশন): ডেটা এনক্রিপ্ট ও কমপ্রেস হয় (Data)।</li>
+  <li>লেয়ার ৫ (সেশন): সার্ভারের সাথে যোগাযোগ সেশন তৈরি হয় (Data)।</li>
+  <li>লেয়ার ৪ (ট্রান্সপোর্ট): TCP ডেটাকে ছোট <b>Segment</b>-এ ভাগ করে।</li>
+  <li>লেয়ার ৩ (নেটওয়ার্ক): IP অ্যাড্রেস যোগ করে <b>Packet</b> বানায় ও রাউট ঠিক করে।</li>
+  <li>লেয়ার ২ (ডেটা লিঙ্ক): MAC অ্যাড্রেস যোগ করে <b>Frame</b> বানায়।</li>
+  <li>লেয়ার ১ (ফিজিক্যাল): ফ্রেমকে 0 ও 1 <b>Bit</b> সিগন্যালে বদলে তারে পাঠায়।</li>
+</ol></div>
+<div class="row"><b>(ঘ)</b><ol class="steps">
+  <li>প্রতিষ্ঠানটি প্রাইভেট ও পাবলিক ক্লাউড একসাথে ব্যবহার করছে—তাই এটি <b>হাইব্রিড ক্লাউড</b>। এতে গোপনীয় হিসাবের নিরাপত্তা বজায় থাকে এবং সাধারণ কাজে খরচ কমে।</li>
+  <li>গুগল ড্রাইভ হলো <b>SaaS (Software as a Service)</b>—কোনো সফটওয়্যার ইনস্টল বা সার্ভার রক্ষণাবেক্ষণ ছাড়াই যেকোনো জায়গা থেকে ফাইল শেয়ার করা যায়।</li>
+  <li>সীমাবদ্ধতা: নিরবচ্ছিন্ন ইন্টারনেট ছাড়া কাজ করা যায় না এবং পাবলিক ক্লাউডে রাখা ডেটার ওপর প্রতিষ্ঠানের একক নিয়ন্ত্রণ থাকে না।</li>
+</ol></div>
+<span class="ans">(গ) L7→L1 (Data→Segment→Packet→Frame→Bit) (ঘ) হাইব্রিড ক্লাউড ও SaaS</span></div></details>
+</section>
+
+<!-- MCQ Practice -->
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল এবং কেন ঠিক বা ভুল, তা সাথে সাথে দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/ict/">← সব অধ্যায়: তথ্য ও যোগাযোগ প্রযুক্তি</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/ict-network.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, el, arrow, text, readout, work, bindRange } = Scholar;
+  const N = window.IctNetwork;
+
+  /* ========== HOOK LAB: Dhaka -> Village hop-by-hop ========== */
+  const hookSvg = $('#hookSvg');
+  const hookCut = new Set();
+  let hookAnim = null;
+  let hookT = 0;
+
+  function renderHook(packetPos) {
+    hookSvg.textContent = '';
+    const route = N.hookRoute(hookCut);
+    const usedSet = new Set(route.linksUsed);
+    const nodeMap = Object.fromEntries(N.HOOK_NODES.map(n => [n.id, n]));
+
+    // Draw links first
+    for (const lk of N.HOOK_LINKS) {
+      const a = nodeMap[lk.from], b = nodeMap[lk.to];
+      const isCut = hookCut.has(lk.id);
+      const isUsed = usedSet.has(lk.id);
+      const color = isCut ? '--bad' : isUsed ? '--a' : '--muted';
+      const dash = isCut ? '6 6' : lk.primary ? '' : '4 4';
+      const width = isUsed ? 4 : 2.2;
+
+      const g = el('g', { class: 'svg-hit', tabindex: '0', role: 'button', 'aria-label': lk.label + (isCut ? ' (কাটা)' : ' (সচল)') }, hookSvg);
+      // Wide transparent hit area
+      el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: 'transparent', 'stroke-width': 18 }, g);
+      el('line', { x1: a.x, y1: a.y, x2: b.x, y2: b.y, style: 'stroke:var(' + color + ')', 'stroke-width': width, 'stroke-dasharray': dash, 'stroke-linecap': 'round' }, g);
+
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      const dx = lk.id === 'isp-fibre' ? 30 : lk.id === 'tower1-isp' ? -16 : lk.id === 'fibre-tower2' ? 14 : 0;
+      const dy = lk.id === 'tower1-fibre' ? 20 : lk.id === 'isp-tower2' ? -14 : lk.id === 'isp-fibre' ? -14 : lk.id === 'fibre-tower2' ? 20 : -14;
+      if (isCut) {
+        el('circle', { cx: mx, cy: my, r: 9, style: 'fill:var(--bad)' }, g);
+        el('text', { x: mx, y: my + 4, 'text-anchor': 'middle', style: 'fill:#fff;font-size:12px;font-weight:700', text: '✕' }, g);
+      } else {
+        el('text', { x: mx + dx, y: my + dy, 'text-anchor': 'middle', class: 'tick', style: 'fill:var(' + (isUsed ? '--ink' : '--muted') + ')', text: lk.label + ' (' + bn(lk.ms) + ' ms)' }, g);
+      }
+      const toggle = () => {
+        if (hookCut.has(lk.id)) hookCut.delete(lk.id); else hookCut.add(lk.id);
+        renderHook();
+      };
+      g.addEventListener('click', toggle);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    }
+
+    // Draw nodes
+    for (const nd of N.HOOK_NODES) {
+      const onPath = route.path.includes(nd.id);
+      el('circle', { cx: nd.x, cy: nd.y, r: 17, style: 'fill:var(' + (onPath ? '--paper' : '--sheet') + ');stroke:var(' + (onPath ? '--a' : '--muted') + ');stroke-width:2.6' }, hookSvg);
+      el('text', { x: nd.x, y: nd.y + 4, 'text-anchor': 'middle', style: 'font-family:var(--mono);font-size:11px;font-weight:700;fill:var(--ink)', text: nd.id === 'dhaka' ? 'DHK' : nd.id === 'village' ? 'VLG' : nd.id === 'isp' ? 'ISP' : nd.id === 'fibre' ? 'FBR' : 'TWR' }, hookSvg);
+      const lblY = nd.y < 100 ? nd.y - 25 : nd.y + 34;
+      el('text', { x: nd.x, y: lblY, 'text-anchor': 'middle', style: 'font-size:12.5px;font-weight:600;fill:var(--ink)', text: nd.bn }, hookSvg);
+    }
+
+    // Animated message dot if active
+    if (packetPos && route.delivered) {
+      el('circle', { cx: packetPos.x, cy: packetPos.y, r: 7, style: 'fill:var(--c);stroke:var(--paper);stroke-width:2' }, hookSvg);
+    }
+
+    const badge = $('#hookBadge');
+    if (!route.delivered) {
+      badge.textContent = 'বার্তা পৌঁছায়নি (পথ বিচ্ছিন্ন)';
+      badge.className = 'status-pill status-bad';
+    } else if (route.isBackup) {
+      badge.textContent = 'বিকল্প পথে বার্তা পৌঁছেছে';
+      badge.className = 'status-pill status-warn';
+    } else {
+      badge.textContent = 'মূল ফাইবার পথে সচল';
+      badge.className = 'status-pill status-ok';
+    }
+
+    readout($('#hookOut'), [
+      ['অবস্থা', route.delivered ? 'পৌঁছেছে' : 'ব্যর্থ'],
+      ['হপ সংখ্যা', route.delivered ? bn(route.linksUsed.length) + 'টি ধাপ' : '—'],
+      ['মোট ল্যাটেন্সি', route.delivered ? bn(route.latencyMs) + ' ms' : 'সংযোগ নেই']
+    ]);
+
+    const steps = route.delivered
+      ? [
+          ['নির্বাচিত পথ', route.path.map(id => nodeMap[id].bn).join(' → ')],
+          ['সিদ্ধান্ত', route.isBackup ? 'মূল লিংক কাটা থাকায় রাউটার স্বয়ংক্রিয়ভাবে বিকল্প পথে প্যাকেট ঘুরিয়ে দিয়েছে।' : 'সব মূল লিংক সচল থাকায় সবচেয়ে কম ল্যাটেন্সির পথ বেছে নেওয়া হয়েছে।']
+        ]
+      : [
+          ['সংযোগ বিচ্ছিন্ন', 'প্রান্তিক (Last-mile) বা সব বিকল্প লিংক কাটা থাকায় ঢাকার ফোন থেকে গ্রামে কোনো পথ খোলা নেই।']
+        ];
+    work($('#hookWork'), steps);
+  }
+
+  function animateHookPacket() {
+    const route = N.hookRoute(hookCut);
+    if (!route.delivered) { renderHook(); return; }
+    const nodeMap = Object.fromEntries(N.HOOK_NODES.map(n => [n.id, n]));
+    const pts = route.path.map(id => nodeMap[id]);
+    hookT = 0;
+    if (hookAnim) hookAnim.stop();
+    hookAnim = Scholar.loop(dt => {
+      hookT += dt * 0.9;
+      const segs = pts.length - 1;
+      if (hookT >= segs) {
+        renderHook(pts[segs]);
+        hookAnim.stop();
+        return;
+      }
+      const i = Math.floor(hookT);
+      const frac = hookT - i;
+      const x = pts[i].x + (pts[i + 1].x - pts[i].x) * frac;
+      const y = pts[i].y + (pts[i + 1].y - pts[i].y) * frac;
+      renderHook({ x, y });
+    });
+  }
+
+  $('#hookSend').addEventListener('click', animateHookPacket);
+  $('#hookCutBackbone').addEventListener('click', () => { hookCut.add('isp-fibre'); renderHook(); });
+  $('#hookReset').addEventListener('click', () => { hookCut.clear(); renderHook(); });
+  renderHook();
+
+  /* ========== LAB 1: Transfer Time ========== */
+  const txSvg = $('#txSvg');
+  function updateTx() {
+    const mb = +$('#txSize').value;
+    const mbps = +$('#txSpeed').value;
+    const r = N.transferTime(mb, mbps);
+    if (!r) return;
+
+    const timeTxt = r.seconds >= 60
+      ? bn(r.minutes) + ' মি. ' + bn(fmt(r.remSeconds, 1)) + ' সে.'
+      : bn(fmt(r.seconds, 2)) + ' সেকেন্ড';
+
+    readout($('#txOut'), [
+      ['মোট ডেটা (মেগাবিট)', bn(fmt(mb * 8, 0)) + ' Mb'],
+      ['মোট বিট', (r.bits / 1e6).toFixed(0) + ' × 10⁶ bits'],
+      ['স্থানান্তর সময়', timeTxt]
+    ]);
+
+    work($('#txWork'), [
+      ['১. ফাইলটিকে বাইট থেকে বিটে নাও (× 8)', mb + ' MB × 8 = ' + (mb * 8) + ' Mb (' + (r.bits / 1e6).toFixed(0) + ' × 10⁶ bits)'],
+      ['২. ব্যান্ডউইথ দিয়ে ভাগ করো', (mb * 8) + ' Mb ÷ ' + mbps + ' Mbps = ' + fmt(r.seconds, 2) + ' s']
+    ]);
+
+    txSvg.textContent = '';
+    // File box -> Pipe -> Receiver box
+    el('rect', { x: 20, y: 42, width: 108, height: 74, rx: 14, style: 'fill:var(--sky);stroke:var(--a);stroke-width:2' }, txSvg);
+    el('text', { x: 74, y: 74, 'text-anchor': 'middle', style: 'font-size:14px;font-weight:700;fill:var(--ink)', text: bn(mb) + ' MB' }, txSvg);
+    el('text', { x: 74, y: 96, 'text-anchor': 'middle', class: 'tick', text: '= ' + bn(mb * 8) + ' Mb' }, txSvg);
+
+    const pipeH = Math.max(10, Math.min(46, 8 + Math.log10(mbps + 1) * 12));
+    const pipeY = 79 - pipeH / 2;
+    el('rect', { x: 136, y: pipeY, width: 148, height: pipeH, rx: pipeH / 2, style: 'fill:var(--sheet);stroke:var(--b);stroke-width:2' }, txSvg);
+    el('text', { x: 210, y: pipeY - 10, 'text-anchor': 'middle', style: 'font-size:13px;font-weight:600;fill:var(--ink)', text: 'ব্যান্ডউইথ: ' + bn(mbps) + ' Mbps' }, txSvg);
+    arrow(txSvg, 152, 79, 268, 79, '--b', 'hB');
+
+    el('rect', { x: 292, y: 42, width: 108, height: 74, rx: 14, style: 'fill:var(--good-bg);stroke:var(--good);stroke-width:2' }, txSvg);
+    el('text', { x: 346, y: 74, 'text-anchor': 'middle', style: 'font-size:13.5px;font-weight:700;fill:var(--good)', text: 'সময় লাগবে' }, txSvg);
+    el('text', { x: 346, y: 96, 'text-anchor': 'middle', style: 'font-family:var(--mono);font-size:13px;font-weight:700;fill:var(--ink)', text: fmt(r.seconds, 2) + ' s' }, txSvg);
+
+    // Visual comparison bar of relative time (log scale)
+    const barW = Math.min(360, Math.max(16, (Math.log10(r.seconds + 1) / Math.log10(8001)) * 360));
+    el('text', { x: 24, y: 156, class: 'tick', text: 'আপেক্ষিক সময় স্কেল (লগ)' }, txSvg);
+    el('rect', { x: 24, y: 166, width: 372, height: 16, rx: 8, style: 'fill:var(--sheet)' }, txSvg);
+    el('rect', { x: 24, y: 166, width: barW, height: 16, rx: 8, style: 'fill:var(--a)' }, txSvg);
+  }
+  const txSizeCtl = bindRange('txSize', ' MB', updateTx);
+  const txSpeedCtl = bindRange('txSpeed', ' Mbps', updateTx);
+  txSizeCtl.upd();
+  txSpeedCtl.upd();
+
+  /* ========== LAB 2: Async vs Sync Efficiency ========== */
+  const syncSvg = $('#syncSvg');
+  let stopBits = 1;
+
+  function updateSync() {
+    const chars = +$('#syncChars').value;
+    const a = N.asyncEfficiency(chars, 8, 1, stopBits);
+    const s = N.syncEfficiency(chars, 8, 16, 16, 100);
+    if (!a || !s) return;
+
+    readout($('#syncOut'), [
+      ['অ্যাসিনক্রোনাস দক্ষতা', bn(fmt(a.efficiencyPct, 2)) + '% (' + bn(a.usefulBits) + '/' + bn(a.totalBits) + ' বিট)'],
+      ['সিনক্রোনাস দক্ষতা', bn(fmt(s.efficiencyPct, 2)) + '% (' + bn(s.usefulBits) + '/' + bn(s.totalBits) + ' বিট)'],
+      ['কোনটি বেশি দক্ষ?', s.efficiencyPct >= a.efficiencyPct ? 'সিনক্রোনাস' : 'অ্যাসিনক্রোনাস']
+    ]);
+
+    work($('#syncWork'), [
+      ['অ্যাসিনক্রোনাস (প্রতি অক্ষরে ১ স্টার্ট + ' + bn(stopBits) + ' স্টপ)', a.usefulBits + ' ÷ ' + a.totalBits + ' × 100% = ' + fmt(a.efficiencyPct, 2) + '%'],
+      ['সিনক্রোনাস (পুরো ব্লকে ১৬ হেডার + ১৬ ট্রেইলার = ৩২ বিট)', s.usefulBits + ' ÷ ' + s.totalBits + ' × 100% = ' + fmt(s.efficiencyPct, 2) + '%'],
+      ['তুলনা', s.efficiencyPct >= a.efficiencyPct ? 'বেশি অক্ষরে সিনক্রোনাসের ৩২ বিট ওভারহেড সবার মধ্যে ভাগ হয়ে যায়, তাই দক্ষতা বেশি।' : 'খুব কম অক্ষরে সিনক্রোনাসের স্থির ৩২ বিট হেডার-ট্রেইলার তুলনামূলক ভারী, তাই অ্যাসিনক্রোনাস এগিয়ে।']
+    ]);
+
+    syncSvg.textContent = '';
+    // Draw two horizontal stacked bars showing Useful Data vs Overhead
+    const maxW = 360;
+    const drawBar = (y, title, effPct, overBits, usefulBits, color) => {
+      el('text', { x: 24, y: y - 8, style: 'font-size:13.5px;font-weight:700;fill:var(--ink)', text: title + ' — ' + bn(fmt(effPct, 2)) + '%' }, syncSvg);
+      const uW = (effPct / 100) * maxW;
+      const oW = maxW - uW;
+      el('rect', { x: 24, y, width: uW, height: 28, rx: 6, style: 'fill:var(' + color + ')' }, syncSvg);
+      el('rect', { x: 24 + uW + 2, y, width: Math.max(4, oW - 2), height: 28, rx: 6, style: 'fill:var(--bad)' }, syncSvg);
+      el('text', { x: 24, y: y + 46, class: 'tick', text: 'প্রকৃত ডেটা: ' + bn(usefulBits) + ' বিট · অতিরিক্ত (Overhead): ' + bn(overBits) + ' বিট' }, syncSvg);
+    };
+
+    drawBar(36, 'অ্যাসিনক্রোনাস', a.efficiencyPct, a.overheadBits, a.usefulBits, '--a');
+    drawBar(128, 'সিনক্রোনাস', s.efficiencyPct, s.overheadBits, s.usefulBits, '--good');
+  }
+
+  const syncCtl = bindRange('syncChars', ' অক্ষর', updateSync);
+  $('#stopBtn1').addEventListener('click', () => { stopBits = 1; $('#stopBtn1').classList.add('on'); $('#stopBtn2').classList.remove('on'); updateSync(); });
+  $('#stopBtn2').addEventListener('click', () => { stopBits = 2; $('#stopBtn2').classList.add('on'); $('#stopBtn1').classList.remove('on'); updateSync(); });
+  syncCtl.upd();
+
+  /* ========== LAB 3: Modes Sort Game ========== */
+  Scholar.sortGame($('#modeSort'), $('#modeScore'), [
+    ['কিবোর্ড থেকে কম্পিউটারে অক্ষর যাওয়া', 'simplex', 'কিবোর্ড শুধু ডেটা পাঠায়, কম্পিউটার থেকে উল্টো সংকেত নেয় না—তাই সিমপ্লেক্স।'],
+    ['ট্র্যাফিক পুলিশের ওয়াকিটকিতে কথা বলা', 'half', 'একজন কথা বলে "ওভার" বলার পর অন্যজন বলতে পারে—তাই হাফ-ডুপ্লেক্স।'],
+    ['মোবাইল ফোনে বন্ধুর সাথে কথা বলা', 'full', 'দুজনেই একই সময়ে কথা বলতে ও শুনতে পারে—তাই ফুল-ডুপ্লেক্স।'],
+    ['রেডিওতে ক্রিকেট ধারাভাষ্য শোনা', 'simplex', 'বেতার কেন্দ্র থেকে শুধু শ্রোতার দিকেই সংকেত আসে—তাই সিমপ্লেক্স।'],
+    ['হোয়াটসঅ্যাপে ভিডিও কল', 'full', 'একই সাথে উভয় দিক থেকে অডিও ও ভিডিও আদান-প্রদান হয়—তাই ফুল-ডুপ্লেক্স।'],
+    ['ফ্যাক্স মেশিনে নথি পাঠানো ও গ্রহণ', 'half', 'একই লাইনে একবারে কেবল একদিকে ফ্যাক্স চলে—তাই হাফ-ডুপ্লেক্স।'],
+    ['টেলিভিশনে খবর সম্প্রচার', 'simplex', 'টিভি স্টেশন থেকে কেবল দর্শকের সেটে সংকেত আসে—তাই সিমপ্লেক্স।'],
+    ['অপটিক্যাল ফাইবার ব্রডব্যান্ডে একসাথে আপলোড ও ডাউনলোড', 'full', 'একই সময়ে দুই দিকে ডেটা চলাচল করে—তাই ফুল-ডুপ্লেক্স।']
+  ], [
+    ['simplex', 'সিমপ্লেক্স'],
+    ['half', 'হাফ-ডুপ্লেক্স'],
+    ['full', 'ফুল-ডুপ্লেক্স']
+  ]);
+
+  /* ========== LAB 4: Hub, Switch & Router ========== */
+  const devSvg = $('#devSvg');
+  let curDev = 'hub';
+
+  function updateDev() {
+    const src = $('#devSrc').value;
+    let dst = $('#devDst').value;
+    if (src === dst) {
+      dst = src === 'PC-1' ? 'PC-2' : 'PC-1';
+      $('#devDst').value = dst;
+    }
+    const sim = N.simulateDevice(curDev, src, dst);
+    if (!sim) return;
+
+    const coords = {
+      'PC-1': { x: 64, y: 58 },
+      'PC-2': { x: 64, y: 124 },
+      'PC-3': { x: 64, y: 192 },
+      'PC-4': { x: 184, y: 214 },
+      'DEV':  { x: 224, y: 124 },
+      'Server': { x: 374, y: 124 }
+    };
+
+    devSvg.textContent = '';
+    // LAN boxes
+    el('rect', { x: 14, y: 10, width: 256, height: 228, rx: 16, style: 'fill:var(--sky);opacity:.38' }, devSvg);
+    el('text', { x: 26, y: 28, class: 'tick', style: 'font-weight:700;fill:var(--ink)', text: 'LAN-A (192.168.1.0/24)' }, devSvg);
+    el('rect', { x: 312, y: 54, width: 116, height: 136, rx: 16, style: 'fill:var(--butter);opacity:.55' }, devSvg);
+    el('text', { x: 370, y: 74, 'text-anchor': 'middle', class: 'tick', style: 'font-weight:700;fill:var(--ink)', text: 'LAN-B (10.0.2.x)' }, devSvg);
+
+    const devPos = coords.DEV;
+    // Draw lines from LAN-A PCs to central device
+    for (const id of ['PC-1', 'PC-2', 'PC-3', 'PC-4']) {
+      const pt = coords[id];
+      const isSrc = id === src;
+      const getsCopy = sim.copiesSentTo.includes(id);
+      const isTarget = id === dst && sim.reachable;
+      const col = isSrc ? '--a' : isTarget ? '--r' : getsCopy ? '--b' : '--muted';
+      const w = (isSrc || getsCopy || isTarget) ? 3.2 : 1.8;
+      const px = id === 'PC-4' ? pt.x + 8 : pt.x + 30;
+      const py = id === 'PC-4' ? pt.y - 16 : pt.y;
+      const dx = id === 'PC-4' ? devPos.x - 10 : devPos.x - 32;
+      const dy = id === 'PC-4' ? devPos.y + 22 : devPos.y;
+      if (isSrc) arrow(devSvg, px, py, dx, dy, '--a', 'hA', { 'stroke-width': w });
+      else if (getsCopy) arrow(devSvg, dx, dy, px, py, isTarget ? '--r' : '--b', isTarget ? 'hR' : 'hB', { 'stroke-width': w });
+      else el('line', { x1: px, y1: py, x2: dx, y2: dy, style: 'stroke:var(' + col + ')', 'stroke-width': w }, devSvg);
+    }
+
+    // Link to LAN-B Server
+    const srvPt = coords.Server;
+    if (curDev === 'router') {
+      if (dst === 'Server') arrow(devSvg, devPos.x + 32, devPos.y, srvPt.x - 32, srvPt.y, '--r', 'hR', { 'stroke-width': 3.4 });
+      else el('line', { x1: devPos.x + 32, y1: devPos.y, x2: srvPt.x - 32, y2: srvPt.y, style: 'stroke:var(--muted)', 'stroke-width': 2 }, devSvg);
+    } else {
+      el('line', { x1: devPos.x + 32, y1: devPos.y, x2: srvPt.x - 32, y2: srvPt.y, style: 'stroke:var(--bad)', 'stroke-width': 2, 'stroke-dasharray': '5 5' }, devSvg);
+      el('text', { x: 298, y: 112, 'text-anchor': 'middle', style: 'font-size:11px;font-weight:700;fill:var(--bad)', text: 'ভিন্ন LAN' }, devSvg);
+    }
+
+    // Draw central device
+    const devLbl = curDev === 'hub' ? 'হাব' : curDev === 'switch' ? 'সুইচ' : 'রাউটার';
+    el('rect', { x: devPos.x - 32, y: devPos.y - 22, width: 64, height: 44, rx: 12, style: 'fill:var(--ink)' }, devSvg);
+    el('text', { x: devPos.x, y: devPos.y + 5, 'text-anchor': 'middle', style: 'font-size:13.5px;font-weight:700;fill:var(--paper)', text: devLbl }, devSvg);
+
+    // Draw hosts
+    for (const id of ['PC-1', 'PC-2', 'PC-3', 'PC-4', 'Server']) {
+      const pt = coords[id];
+      const isSrc = id === src;
+      const isDst = id === dst;
+      const stroke = isSrc ? '--a' : (isDst && sim.reachable) ? '--good' : (isDst && !sim.reachable) ? '--bad' : '--muted';
+      el('rect', { x: pt.x - 30, y: pt.y - 16, width: 60, height: 32, rx: 10, style: 'fill:var(--paper);stroke:var(' + stroke + ');stroke-width:2.4' }, devSvg);
+      el('text', { x: pt.x, y: pt.y + 4, 'text-anchor': 'middle', style: 'font-family:var(--mono);font-size:11.5px;font-weight:700;fill:var(--ink)', text: id }, devSvg);
+    }
+
+    const st = $('#devStatus');
+    if (!sim.reachable) {
+      st.textContent = devLbl + ' ভিন্ন নেটওয়ার্কে (LAN-B) প্যাকেট পাঠাতে পারে না';
+      st.className = 'status-pill status-bad';
+    } else if (sim.broadcast) {
+      st.textContent = 'হাব সব পোর্টে কপি পাঠিয়েছে (কলিশন ঝুঁকি)';
+      st.className = 'status-pill status-warn';
+    } else {
+      st.textContent = devLbl + ' কেবল গন্তব্যেই প্যাকেট পাঠিয়েছে';
+      st.className = 'status-pill status-ok';
+    }
+
+    readout($('#devOut'), [
+      ['OSI লেয়ার', 'লেয়ার ' + bn(sim.layer)],
+      ['মোট কপি পাঠানো', bn(sim.copiesCount) + 'টি'],
+      ['গন্তব্যে পৌঁছেছে?', sim.reachable ? 'হ্যাঁ (' + dst + ')' : 'না (রাউটার দরকার)']
+    ]);
+
+    const steps = [];
+    if (curDev === 'hub') {
+      steps.push(['হাব কোনো ঠিকানা পড়ে না (লেয়ার ১)', src + ' থেকে আসা সিগন্যাল LAN-A এর বাকি ৩টি পোর্টেই ব্রডকাস্ট করেছে।']);
+      steps.push(['ফলাফল', sim.reachable ? dst + ' ডেটাটি রেখেছে, অন্যগুলো বাদ দিয়েছে; তবে অপ্রয়োজনীয় ট্র্যাফিক বেড়েছে।' : 'Server ভিন্ন নেটওয়ার্ক (10.0.2.50) হওয়ায় হাব সেখানে পৌঁছাতে পারেনি।']);
+    } else if (curDev === 'switch') {
+      steps.push(['সুইচ MAC টেবিল দেখে (লেয়ার ২)', 'গন্তব্য ' + dst + ' এর MAC ঠিকানা ' + N.DEVICE_HOSTS[dst].mac + ' যাচাই করেছে।']);
+      steps.push(['ফলাফল', sim.reachable ? 'শুধু ' + dst + '-এর পোর্টে ১টি কপি পাঠানো হয়েছে—কোনো কলিশন নেই।' : 'Server ভিন্ন LAN-এ থাকায় সুইচ সরাসরি পাঠাতে পারে না; এর জন্য রাউটার লাগবে।']);
+    } else {
+      steps.push(['রাউটার IP ঠিকানা পড়ে (লেয়ার ৩)', 'গন্তব্য IP ' + N.DEVICE_HOSTS[dst].ip + ' দেখে রুট টেবিল থেকে পথ নির্বাচন করেছে।']);
+      steps.push(['ফলাফল', sim.crossNetwork ? 'LAN-A থেকে LAN-B-তে সফলভাবে প্যাকেট ফরওয়ার্ড করা হয়েছে।' : 'একই LAN-এর নির্দিষ্ট গন্তব্যে ১টি কপি পৌঁছেছে।']);
+    }
+    work($('#devWork'), steps);
+  }
+
+  $$('[data-dev]').forEach(btn => btn.addEventListener('click', () => {
+    curDev = btn.dataset.dev;
+    $$('[data-dev]').forEach(b => b.classList.toggle('on', b === btn));
+    updateDev();
+  }));
+  $('#devSrc').addEventListener('change', updateDev);
+  $('#devDst').addEventListener('change', updateDev);
+  updateDev();
+
+  /* ========== LAB 5: Topology & Fault Lab ========== */
+  const topoSvg = $('#topoSvg');
+  let curTopo = 'star';
+  const failedNodes = new Set();
+  const failedEdges = new Set();
+
+  function topoCoords(type, n) {
+    const pos = {};
+    const cx = 215, cy = 136;
+    if (type === 'bus') {
+      pos.BUS = { x: cx, y: 136 };
+      for (let i = 1; i <= n; i++) {
+        const x = 48 + ((334) * (i - 1)) / Math.max(1, n - 1);
+        pos['PC-' + i] = { x, y: i % 2 === 1 ? 52 : 220 };
+      }
+    } else if (type === 'ring' || type === 'mesh') {
+      const r = 98;
+      for (let i = 1; i <= n; i++) {
+        const a = -Math.PI / 2 + (2 * Math.PI * (i - 1)) / n;
+        pos['PC-' + i] = { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+      }
+    } else if (type === 'star') {
+      pos.SW = { x: cx, y: cy };
+      const r = 98;
+      for (let i = 1; i <= n; i++) {
+        const a = -Math.PI / 2 + (2 * Math.PI * (i - 1)) / n;
+        pos['PC-' + i] = { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+      }
+    } else if (type === 'tree') {
+      const levels = [
+        { ids: [1], y: 40 },
+        { ids: [2, 3], y: 126 },
+        { ids: [4, 5, 6, 7], y: 212 },
+        { ids: [8], y: 252 }
+      ];
+      for (const lv of levels) {
+        const active = lv.ids.filter(i => i <= n);
+        const span = lv.ids.length === 1 ? 0 : lv.ids.length === 2 ? 190 : 320;
+        active.forEach(id => {
+          const idx = lv.ids.indexOf(id);
+          const x = lv.ids.length === 1 ? cx : (cx - span / 2) + (span * idx) / (lv.ids.length - 1);
+          pos['PC-' + id] = { x, y: lv.y };
+        });
+      }
+    } else if (type === 'hybrid') {
+      const starCount = Math.max(2, Math.ceil(n / 2));
+      pos.SW = { x: 112, y: 136 };
+      for (let i = 1; i <= starCount; i++) {
+        const a = Math.PI * 0.65 + (Math.PI * 0.7 * (i - 1)) / Math.max(1, starCount - 1);
+        pos['PC-' + i] = { x: 112 + 78 * Math.cos(a), y: 136 + 82 * Math.sin(a) };
+      }
+      const rem = n - starCount;
+      for (let j = 0; j < rem; j++) {
+        const id = 'PC-' + (starCount + 1 + j);
+        const a = -Math.PI / 2 + (2 * Math.PI * j) / Math.max(1, rem);
+        const r = rem === 1 ? 0 : 62;
+        pos[id] = { x: 322 + r * Math.cos(a), y: 136 + r * Math.sin(a) };
+      }
+    }
+    return pos;
+  }
+
+  function updateTopo() {
+    const n = +$('#topoN').value;
+    const res = N.analyzeTopology(curTopo, n, failedNodes, failedEdges);
+    if (!res) return;
+    const pos = topoCoords(curTopo, n);
+    topoSvg.textContent = '';
+
+    // Draw Bus backbone specially
+    if (curTopo === 'bus') {
+      const cut = failedEdges.has('backbone') || failedNodes.has('BUS');
+      const g = el('g', { class: 'svg-hit', tabindex: '0', role: 'button', 'aria-label': 'মূল ব্যাকবোন বাস তার' }, topoSvg);
+      el('line', { x1: 30, y1: 136, x2: 400, y2: 136, stroke: 'transparent', 'stroke-width': 20 }, g);
+      el('line', { x1: 30, y1: 136, x2: 400, y2: 136, style: 'stroke:var(' + (cut ? '--bad' : '--a') + ')', 'stroke-width': 5, 'stroke-dasharray': cut ? '8 6' : '' }, g);
+      // Terminators
+      el('rect', { x: 22, y: 126, width: 10, height: 20, rx: 3, style: 'fill:var(--ink)' }, g);
+      el('rect', { x: 398, y: 126, width: 10, height: 20, rx: 3, style: 'fill:var(--ink)' }, g);
+      if (cut) {
+        el('circle', { cx: 215, cy: 136, r: 10, style: 'fill:var(--bad)' }, g);
+        el('text', { x: 215, y: 140, 'text-anchor': 'middle', style: 'fill:#fff;font-size:12px;font-weight:700', text: '✕' }, g);
+      }
+      const toggle = () => { if (failedEdges.has('backbone')) failedEdges.delete('backbone'); else failedEdges.add('backbone'); updateTopo(); };
+      g.addEventListener('click', toggle);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    }
+
+    // Draw edges
+    for (const e of res.edges) {
+      if (e.kind === 'backbone') continue;
+      const p1 = pos[e.from];
+      const p2 = e.to === 'BUS' ? { x: p1.x, y: 136 } : pos[e.to];
+      const cut = failedEdges.has(e.id);
+      const g = el('g', { class: 'svg-hit', tabindex: '0', role: 'button', 'aria-label': 'তার ' + e.id }, topoSvg);
+      el('line', { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: 'transparent', 'stroke-width': 14 }, g);
+      el('line', { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, style: 'stroke:var(' + (cut ? '--bad' : '--b') + ')', 'stroke-width': cut ? 2.2 : 2.6, 'stroke-dasharray': cut ? '5 5' : '' }, g);
+      if (cut) {
+        const mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
+        el('circle', { cx: mx, cy: my, r: 8, style: 'fill:var(--bad)' }, g);
+        el('text', { x: mx, y: my + 4, 'text-anchor': 'middle', style: 'fill:#fff;font-size:11px;font-weight:700', text: '✕' }, g);
+      }
+      const toggle = () => { if (failedEdges.has(e.id)) failedEdges.delete(e.id); else failedEdges.add(e.id); updateTopo(); };
+      g.addEventListener('click', toggle);
+      g.addEventListener('keydown', e2 => { if (e2.key === 'Enter' || e2.key === ' ') { e2.preventDefault(); toggle(); } });
+    }
+
+    // Draw nodes
+    for (const nd of res.nodes) {
+      if (nd.id === 'BUS') continue;
+      const pt = pos[nd.id];
+      const isDown = failedNodes.has(nd.id);
+      const isActive = nd.kind === 'infra' ? !isDown : res.activeHosts.includes(nd.id);
+      const g = el('g', { class: 'svg-hit', tabindex: '0', role: 'button', 'aria-label': nd.label }, topoSvg);
+      if (nd.kind === 'infra') {
+        el('rect', { x: pt.x - 24, y: pt.y - 16, width: 48, height: 32, rx: 10, style: 'fill:var(' + (isDown ? '--bad' : '--ink') + ')' }, g);
+        el('text', { x: pt.x, y: pt.y + 4, 'text-anchor': 'middle', style: 'font-size:12px;font-weight:700;fill:var(--paper)', text: isDown ? 'নষ্ট' : 'সুইচ' }, g);
+      } else {
+        el('circle', { cx: pt.x, cy: pt.y, r: 17, style: 'fill:var(' + (isDown ? '--bad-bg' : isActive ? '--paper' : '--sheet') + ');stroke:var(' + (isDown ? '--bad' : isActive ? '--good' : '--muted') + ');stroke-width:2.6' }, g);
+        el('text', { x: pt.x, y: pt.y + 4, 'text-anchor': 'middle', style: 'font-family:var(--mono);font-size:11px;font-weight:700;fill:var(--ink)', text: nd.id.replace('PC-', 'P') }, g);
+      }
+      const toggle = () => { if (failedNodes.has(nd.id)) failedNodes.delete(nd.id); else failedNodes.add(nd.id); updateTopo(); };
+      g.addEventListener('click', toggle);
+      g.addEventListener('keydown', e2 => { if (e2.key === 'Enter' || e2.key === ' ') { e2.preventDefault(); toggle(); } });
+    }
+
+    const badge = $('#topoBadge');
+    if (res.allConnected) {
+      badge.textContent = 'সব কম্পিউটার পরস্পরের সাথে সংযুক্ত';
+      badge.className = 'status-pill status-ok';
+    } else if (res.communicatingPairs === 0) {
+      badge.textContent = 'সম্পূর্ণ নেটওয়ার্ক অচল!';
+      badge.className = 'status-pill status-bad';
+    } else {
+      badge.textContent = 'আংশিক সচল (' + bn(res.activeHosts.length) + '/' + bn(n) + ' কম্পিউটার)';
+      badge.className = 'status-pill status-warn';
+    }
+
+    const rows = [
+      ['মোট তার / লিংক', bn(res.totalCables) + 'টি'],
+      ['যোগাযোগযোগ্য জোড়া', bn(res.communicatingPairs) + ' / ' + bn(res.totalPossiblePairs)],
+      ['বিচ্ছিন্ন কম্পিউটার', res.isolatedHosts.length ? res.isolatedHosts.join(', ') : 'নেই']
+    ];
+    if (curTopo === 'mesh') rows.splice(1, 0, ['মেশ সূত্র n(n−1)/2', n + '(' + (n - 1) + ')/2 = ' + N.meshLinks(n)]);
+    readout($('#topoOut'), rows);
+
+    let msg = 'সব সংযোগ স্বাভাবিক আছে। যেকোনো তার বা কম্পিউটারে ট্যাপ করে ত্রুটি পরীক্ষা করো।';
+    if (res.statusCode === 'backbone-down') msg = 'মূল ব্যাকবোন তার কাটা পড়ায় টার্মিনেটর-সমতা নষ্ট হয়েছে—পুরো বাস নেটওয়ার্ক অচল!';
+    else if (res.statusCode === 'ring-broken') msg = 'একমুখী রিং টপোলজিতে একটি তার বা নোড অচল হলেই চক্র ভেঙে পুরো নেটওয়ার্ক বন্ধ হয়ে যায়।';
+    else if (res.statusCode === 'down') msg = 'কেন্দ্রীয় সুইচ বা মূল পথ নষ্ট হওয়ায় কোনো কম্পিউটারই একে অন্যের সাথে কথা বলতে পারছে না।';
+    else if (res.statusCode === 'partial') msg = 'নেটওয়ার্কের একটি অংশ বিচ্ছিন্ন হয়েছে, তবে বাকি সচল কম্পিউটারগুলো এখনো পরস্পর যোগাযোগ করতে পারছে।';
+    else if (failedEdges.size > 0 && curTopo === 'mesh') msg = 'মেশ টপোলজিতে বিকল্প পথ থাকায় তার ছিঁড়লেও সব কম্পিউটার এখনো সংযুক্ত আছে!';
+
+    work($('#topoWork'), [
+      ['বর্তমান অবস্থা', msg],
+      ['সচল জোড়ার হিসাব', bn(res.communicatingPairs) + 'টি জোড়া যোগাযোগ করতে পারছে (মোট সম্ভাব্য জোড়া ' + bn(res.totalPossiblePairs) + 'টি)।']
+    ]);
+  }
+
+  $$('[data-topo]').forEach(btn => btn.addEventListener('click', () => {
+    curTopo = btn.dataset.topo;
+    failedNodes.clear();
+    failedEdges.clear();
+    $$('[data-topo]').forEach(b => b.classList.toggle('on', b === btn));
+    updateTopo();
+  }));
+  const topoCtl = bindRange('topoN', 'টি', () => { failedNodes.clear(); failedEdges.clear(); updateTopo(); });
+  $('#topoHeal').addEventListener('click', () => { failedNodes.clear(); failedEdges.clear(); updateTopo(); });
+  topoCtl.upd();
+
+  /* ========== LAB 6: OSI 7-Envelope Lab ========== */
+  const osiSvg = $('#osiSvg');
+  let osiPlaying = false;
+  let osiLoopHandle = null;
+  let osiClock = 0;
+
+  function updateOsi() {
+    const step = +$('#osiStep').value;
+    const st = N.osiStep(step);
+    if (!st) return;
+
+    const ph = $('#osiPhase');
+    ph.textContent = st.directionBn;
+    ph.className = 'status-pill ' + (st.phase === 'done' ? 'status-ok' : st.phase === 'transmit' ? 'status-warn' : 'status-ok');
+
+    readout($('#osiOut'), [
+      ['সক্রিয় লেয়ার', 'লেয়ার ' + bn(st.layer.number) + ': ' + st.layer.bn],
+      ['ডেটা ইউনিট (PDU)', st.layer.pdu + ' (' + st.layer.pduBn + ')'],
+      ['প্রধান ডিভাইস', st.layer.deviceBn],
+      ['প্রটোকল', st.layer.protocols]
+    ]);
+
+    work($('#osiWork'), [
+      ['লেয়ার ' + bn(st.layer.number) + ' (' + st.layer.en + ') এর কাজ', st.layer.jobBn],
+      ['বর্তমান খামের স্তর', st.activeHeaders.length ? st.activeHeaders.join(' → ') + ' → [মূল বার্তা]' : 'কেবল মূল বার্তা ("শুভ সকাল")']
+    ]);
+
+    osiSvg.textContent = '';
+    // Left: 7-layer mini ladder; Right: nested envelopes visual
+    el('text', { x: 18, y: 20, style: 'font-size:12.5px;font-weight:700;fill:var(--muted)', text: 'OSI ৭ লেয়ার' }, osiSvg);
+    for (let i = 0; i < 7; i++) {
+      const ly = N.OSI_LAYERS[i];
+      const y = 30 + i * 27;
+      const isCur = ly.number === st.layerNumber;
+      const isWrapped = st.activeHeaders.includes(ly.headerTag);
+      el('rect', { x: 16, y, width: 136, height: 22, rx: 6, style: 'fill:var(' + (isCur ? '--a' : isWrapped ? '--sky' : '--sheet') + ')' }, osiSvg);
+      el('text', { x: 24, y: y + 15, style: 'font-size:11.5px;font-weight:600;fill:var(' + (isCur ? '--on-a' : '--ink') + ')', text: 'L' + ly.number + ' ' + ly.en }, osiSvg);
+    }
+
+    // Right side: nested envelope boxes
+    const cx = 294, cy = 132;
+    el('text', { x: cx, y: 18, 'text-anchor': 'middle', style: 'font-size:12.5px;font-weight:700;fill:var(--muted)', text: st.phase === 'transmit' ? 'মাধ্যমে বিট স্রোত (01001...)' : 'খামের ভেতর খাম (' + bn(st.activeHeaders.length) + 'টি স্তর)' }, osiSvg);
+
+    const cnt = st.activeHeaders.length;
+    let outerTop = cy - 16;
+    for (let i = cnt - 1; i >= 0; i--) {
+      const pad = 10.5 * (i + 1);
+      const w = 96 + pad * 2;
+      const h = 40 + pad * 1.6;
+      const isOuter = i === cnt - 1;
+      if (isOuter) outerTop = cy - h / 2;
+      el('rect', { x: cx - w / 2, y: cy - h / 2, width: w, height: h, rx: 10, style: 'fill:var(' + (isOuter ? '--sky' : '--paper') + ');stroke:var(' + (isOuter ? '--a' : '--muted') + ');stroke-width:' + (isOuter ? 2.4 : 1.3) }, osiSvg);
+    }
+    if (cnt > 0) {
+      el('rect', { x: cx - 38, y: outerTop - 10, width: 76, height: 18, rx: 9, style: 'fill:var(--a)' }, osiSvg);
+      el('text', { x: cx, y: outerTop + 3, 'text-anchor': 'middle', style: 'font-family:var(--mono);font-size:10.5px;font-weight:700;fill:var(--on-a)', text: st.activeHeaders[cnt - 1] }, osiSvg);
+    }
+
+    // Inner message card
+    el('rect', { x: cx - 44, y: cy - 16, width: 88, height: 32, rx: 8, style: 'fill:var(--good-bg);stroke:var(--good);stroke-width:2' }, osiSvg);
+    el('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', style: 'font-size:12px;font-weight:700;fill:var(--good)', text: st.phase === 'transmit' ? '01001011' : 'শুভ সকাল' }, osiSvg);
+  }
+
+  const osiCtl = bindRange('osiStep', ' / ১৪', updateOsi);
+  $('#osiPrev').addEventListener('click', () => {
+    const v = Math.max(0, +$('#osiStep').value - 1);
+    $('#osiStep').value = v;
+    osiCtl.upd();
+  });
+  $('#osiNext').addEventListener('click', () => {
+    const v = Math.min(14, +$('#osiStep').value + 1);
+    $('#osiStep').value = v;
+    osiCtl.upd();
+  });
+  $('#osiPlay').addEventListener('click', () => {
+    if (osiPlaying) {
+      osiPlaying = false;
+      if (osiLoopHandle) osiLoopHandle.stop();
+      $('#osiPlay').textContent = 'চালু করো';
+      return;
+    }
+    osiPlaying = true;
+    $('#osiPlay').textContent = 'থামাও';
+    osiClock = +$('#osiStep').value;
+    if (osiClock >= 14) osiClock = 0;
+    osiLoopHandle = Scholar.loop(dt => {
+      osiClock += dt * 1.1;
+      if (osiClock >= 14) {
+        $('#osiStep').value = 14;
+        osiCtl.upd();
+        osiPlaying = false;
+        $('#osiPlay').textContent = 'চালু করো';
+        osiLoopHandle.stop();
+        return;
+      }
+      const step = Math.floor(osiClock);
+      if (step !== +$('#osiStep').value) {
+        $('#osiStep').value = step;
+        osiCtl.upd();
+      }
+    });
+  });
+  osiCtl.upd();
+
+  /* ========== MCQ: 22 questions spread across ক(0), খ(1), গ(2), ঘ(3) ========== */
+  const R = String.raw;
+  const Q = [
+    [R`প্রতি সেকেন্ডে কোনো মাধ্যম দিয়ে সর্বোচ্চ যত বিট ডেটা পাঠানো যায়, তাকে কী বলে?`, ['ব্যান্ডউইথ', 'ল্যাটেন্সি', 'প্রটোকল', 'টপোলজি'], 0, R`প্রতি সেকেন্ডে সর্বোচ্চ ডেটা স্থানান্তরের হারকে ব্যান্ডউইথ (bps) বলে। ল্যাটেন্সি হলো ডেটা পৌঁছাতে লাগা সময়—গতি নয়।`],
+    [R`50 MB আকারের একটি ফাইল 20 Mbps ব্যান্ডউইথে পাঠাতে আদর্শ অবস্থায় কত সেকেন্ড লাগবে? (1 MB = 10⁶ bytes)`, ['2.5 সেকেন্ড', '20 সেকেন্ড', '40 সেকেন্ড', '200 সেকেন্ড'], 1, R`50 MB = 50 × 8 = 400 Mb। তাই সময় = 400 ÷ 20 = 20 সেকেন্ড। ৮ দিয়ে গুণ না করলে ভুল উত্তর 2.5 সেকেন্ড আসে।`],
+    [R`কিবোর্ড থেকে কম্পিউটারে ডেটা পাঠাতে সাধারণত কোন ট্রান্সমিশন মেথড ব্যবহৃত হয়?`, ['সিনক্রোনাস', 'আইসোক্রোনাস', 'অ্যাসিনক্রোনাস', 'প্যারালাল'], 2, R`কিবোর্ডে অক্ষরগুলো অনিয়মিত বিরতিতে একটি করে টাইপ করা হয়, তাই ক্যারেক্টার-বাই-ক্যারেক্টার অ্যাসিনক্রোনাস মেথড ব্যবহৃত হয়। সিনক্রোনাস বড় ব্লকের জন্য।`],
+    [R`অ্যাসিনক্রোনাস ট্রান্সমিশনে ৮ বিট ডেটার সাথে ১টি স্টার্ট বিট ও ১টি স্টপ বিট যোগ করলে দক্ষতা কত?`, ['72.73%', '85%', '90%', '80%'], 3, R`প্রতি অক্ষরে প্রকৃত ডেটা ৮ বিট এবং মোট বিট ৮ + ১ + ১ = ১০ বিট। তাই দক্ষতা = (8/10) × 100% = 80%। ২টি স্টপ বিট হলে 72.73% হতো।`],
+    [R`পুলিশের ওয়াকিটকি কোন ধরনের ডেটা ট্রান্সমিশন মোডের উদাহরণ?`, ['হাফ-ডুপ্লেক্স', 'সিমপ্লেক্স', 'ফুল-ডুপ্লেক্স', 'ব্রডকাস্ট'], 0, R`ওয়াকিটকিতে দুই দিকেই কথা বলা যায়, তবে একই সময়ে কেবল একজন—তাই এটি হাফ-ডুপ্লেক্স। একমুখী হলে সিমপ্লেক্স এবং একসাথে দুই দিকে হলে ফুল-ডুপ্লেক্স হতো।`],
+    [R`গ্রুপ চ্যাটে একটি নির্দিষ্ট দলের সদস্যদের কাছে বার্তা পাঠানোকে কী বলে?`, ['ইউনিকাস্ট', 'মাল্টিকাস্ট', 'ব্রডকাস্ট', 'সিমপ্লেক্স'], 1, R`একজন থেকে একটি নির্দিষ্ট গ্রুপের সদস্যদের কাছে ডেটা পাঠালে তাকে মাল্টিকাস্ট বলে। সবার কাছে গেলে ব্রডকাস্ট, আর মাত্র একজনের কাছে গেলে ইউনিকাস্ট হতো।`],
+    [R`অপটিক্যাল ফাইবার ক্যাবলে আলোর সংকেত কোন ভৌত নীতির মাধ্যমে চলাচল করে?`, ['প্রতিসরণ', 'ব্যতিচার', 'পূর্ণ অভ্যন্তরীণ প্রতিফলন', 'অপবর্তন'], 2, R`ফাইবারের কোরের প্রতিসরাঙ্ক ক্ল্যাডিংয়ের চেয়ে বেশি হওয়ায় আলোকরশ্মি পূর্ণ অভ্যন্তরীণ প্রতিফলনের মাধ্যমে দীর্ঘ পথ অতিক্রম করে। সাধারণ প্রতিসরণে আলো বাইরে বেরিয়ে যেত।`],
+    [R`ওয়াই-ফাই (Wi-Fi) প্রযুক্তির আন্তর্জাতিক স্ট্যান্ডার্ড কোনটি?`, ['IEEE 802.15', 'IEEE 802.16', 'IEEE 802.3', 'IEEE 802.11'], 3, R`Wi-Fi হলো IEEE 802.11। IEEE 802.15 হলো Bluetooth, আর IEEE 802.16 হলো WiMAX।`],
+    [R`ব্লুটুথ প্রযুক্তি সাধারণত কোন ধরনের নেটওয়ার্ক তৈরি করে?`, ['WPAN', 'WLAN', 'WMAN', 'WWAN'], 0, R`ব্লুটুথ প্রায় ১০ মিটার পাল্লায় ব্যক্তিগত ডিভাইস যুক্ত করে, তাই এটি Wireless Personal Area Network (WPAN)। WLAN হলো ওয়াই-ফাই।`],
+    [R`ভূপৃষ্ঠের উঁচু টাওয়ার থেকে সরলরেখায় (Line of Sight) আরেক টাওয়ারে সিগন্যাল পাঠাতে কোনটি ব্যবহৃত হয়?`, ['ইনফ্রারেড', 'টেরিস্ট্রিয়াল মাইক্রোওয়েভ', 'কো-এক্সিয়াল ক্যাবল', 'টুইস্টেড পেয়ার'], 1, R`টেরিস্ট্রিয়াল মাইক্রোওয়েভ ভূপৃষ্ঠের এক টাওয়ার থেকে আরেক টাওয়ারে সরলরেখায় চলে। ইনফ্রারেড খুব স্বল্প দূরত্বে (যেমন রিমোট) কাজ করে।`],
+    [R`কোন মোবাইল প্রজন্মে প্রথম ডিজিটাল ভয়েস ও SMS সেবা চালু হয়?`, ['1G', '3G', '2G', '4G'], 2, R`2G (GSM/CDMA) প্রজন্মেই প্রথম ডিজিটাল ভয়েস ও SMS চালু হয়। 1G ছিল অ্যানালগ ভয়েস, আর 3G-তে দ্রুত মোবাইল ইন্টারনেট ও ভিডিও কল আসে।`],
+    [R`একটি বিশ্ববিদ্যালয়ের বিভিন্ন ভবনের LAN গুলোকে যুক্ত করে কোন নেটওয়ার্ক গড়ে তোলা হয়?`, ['PAN', 'MAN', 'WAN', 'CAN'], 3, R`একাধিক ভবনের LAN মিলে ১–৫ কিমি পরিসরে Campus Area Network (CAN) গঠিত হয়। পুরো শহরজুড়ে হলে MAN হতো।`],
+    [R`বাস্তবে নেটওয়ার্কে প্রতি সেকেন্ডে সফলভাবে প্রেরিত ডেটার প্রকৃত হারকে কী বলে?`, ['থ্রুপুট', 'ব্যান্ডউইথ', 'কনজেশন', 'সিনক্রোনাইজেশন'], 0, R`বাস্তব কার্যকর ডেটা স্থানান্তরের হার হলো থ্রুপুট। ব্যান্ডউইথ হলো তাত্ত্বিক সর্বোচ্চ সীমা, যা বাস্তবে পুরোটা পাওয়া যায় না।`],
+    [R`কোন ডিভাইসটি MAC অ্যাড্রেস ব্যবহার করে শুধু নির্দিষ্ট গন্তব্যের পোর্টে ফ্রেম পাঠায়?`, ['হাব', 'সুইচ', 'রিপিটার', 'মোডেম'], 1, R`সুইচ লেয়ার ২-এ MAC অ্যাড্রেস দেখে শুধু গন্তব্যের পোর্টে ফ্রেম পাঠায়। হাব কোনো ঠিকানা না দেখে সব পোর্টে ব্রডকাস্ট করে।`],
+    [R`ভিন্ন প্রটোকলবিশিষ্ট দুটি নেটওয়ার্ককে যুক্ত করতে কোন ডিভাইসটি ব্যবহৃত হয়?`, ['হাব', 'সুইচ', 'গেটওয়ে', 'রিপিটার'], 2, R`গেটওয়ে প্রটোকল কনভার্টার হিসেবে কাজ করে ভিন্ন প্রটোকলের নেটওয়ার্ক যুক্ত করে। রাউটার সাধারণত একই প্রটোকলের ভিন্ন নেটওয়ার্ক যুক্ত করে।`],
+    [R`৬টি কম্পিউটারকে পূর্ণ মেশ টপোলজিতে যুক্ত করতে মোট কতটি তারের প্রয়োজন হবে?`, ['6টি', '12টি', '30টি', '15টি'], 3, R`সূত্র L = n(n−1)/2 = 6×5/2 = 15টি তার। ২ দিয়ে ভাগ না করলে ভুল উত্তর 30 আসে।`],
+    [R`কোন টপোলজিতে কেন্দ্রীয় ডিভাইস (সুইচ বা হাব) নষ্ট হলে পুরো নেটওয়ার্ক অচল হয়ে পড়ে?`, ['স্টার টপোলজি', 'মেশ টপোলজি', 'রিং টপোলজি', 'বাস টপোলজি'], 0, R`স্টার টপোলজিতে সব কম্পিউটার কেন্দ্রীয় সুইচ/হাবের মাধ্যমে যুক্ত, তাই সেটি নষ্ট হলে পুরো নেটওয়ার্ক বন্ধ হয়। বাসে মূল ব্যাকবোন কাটলে বন্ধ হয়।`],
+    [R`একমুখী রিং টপোলজিতে যেকোনো একটি কম্পিউটার অচল হলে কী ঘটে?`, ['বাকিগুলো স্বাভাবিকভাবে চলে', 'পুরো নেটওয়ার্ক অচল হয়ে পড়ে', 'গতি দ্বিগুণ হয়', 'শুধু পাশের দুটি বন্ধ হয়'], 1, R`একমুখী বৃত্তাকার পথে ডেটা প্রতিটি নোড ঘুরে যায়, তাই একটি নোড অচল হলেই চক্র ভেঙে পুরো রিং অচল হয়ে পড়ে।`],
+    [R`OSI মডেলের কোন লেয়ারে রাউটার কাজ করে এবং ডেটা ইউনিট হিসেবে Packet তৈরি হয়?`, ['লেয়ার ২ (ডেটা লিঙ্ক)', 'লেয়ার ৪ (ট্রান্সপোর্ট)', 'লেয়ার ৩ (নেটওয়ার্ক)', 'লেয়ার ১ (ফিজিক্যাল)'], 2, R`লেয়ার ৩ (নেটওয়ার্ক লেয়ার)-এ IP অ্যাড্রেসিং ও রাউটিং হয়, যার ডিভাইস রাউটার এবং ডেটা ইউনিট Packet। সুইচ ও Frame হলো লেয়ার ২-এ।`],
+    [R`ডেটা এনক্রিপশন ও কমপ্রেশন OSI মডেলের কোন লেয়ারের কাজ?`, ['লেয়ার ৭ (অ্যাপ্লিকেশন)', 'লেয়ার ৫ (সেশন)', 'লেয়ার ৪ (ট্রান্সপোর্ট)', 'লেয়ার ৬ (প্রেজেন্টেশন)'], 3, R`প্রেজেন্টেশন লেয়ারকে (লেয়ার ৬) নেটওয়ার্কের অনুবাদক বলা হয়; এটি ফরম্যাটিং, এনক্রিপশন ও কমপ্রেশন করে।`],
+    [R`গুগল ডক্স বা ড্রপবক্স সরাসরি ইন্টারনেটে ব্যবহার করা কোন ক্লাউড সার্ভিস মডেলের উদাহরণ?`, ['SaaS', 'IaaS', 'PaaS', 'NaaS'], 0, R`তৈরি সফটওয়্যার সরাসরি ইন্টারনেটে ব্যবহার করাকে SaaS (Software as a Service) বলে। ভার্চুয়াল মেশিন ভাড়া নেওয়া হলে IaaS হতো।`],
+    [R`কোন ক্লাউড মডেলে একটি প্রতিষ্ঠান গোপনীয় ডেটা নিজের সার্ভারে এবং সাধারণ সেবা পাবলিক ক্লাউডে রাখে?`, ['প্রাইভেট ক্লাউড', 'হাইব্রিড ক্লাউড', 'পাবলিক ক্লাউড', 'কমিউনিটি ক্লাউড'], 1, R`প্রাইভেট ও পাবলিক ক্লাউডের সমন্বিত ব্যবস্থাকে হাইব্রিড ক্লাউড বলে। শুধু নিজস্ব হলে প্রাইভেট আর পুরোটা উন্মুক্ত হলে পাবলিক ক্লাউড হতো।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>

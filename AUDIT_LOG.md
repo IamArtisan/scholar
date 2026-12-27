@@ -218,6 +218,24 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 
 ## Week of 2026-12-21
 
+### কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং (Communication Systems and Networking), HSC ICT, Chapter 2
+- **Date and route:** 2026-12-27 · [/hsc/ict/communication-and-networking/](https://scholar.iamartisan.dev/hsc/ict/communication-and-networking/)
+- **Track and topic:** HSC · ICT · Chapter 2 (12 sections, checked against NCTB 2026–2027 edition pages 49–89): data communication and bandwidth, serial/parallel and async/sync/isochronous efficiency, transmission modes (simplex/half/full duplex, unicast/multicast/broadcast, anycast marked `বাড়তি জানা`), wired and wireless media (twisted pair, coaxial, optical fibre, radio, terrestrial & satellite microwave, infrared; IEEE 802.15/802.11/802.16; 1G–5G), network types (PAN/LAN/CAN/MAN/WAN, peer-to-peer, client-server centralized/distributed, hybrid, public/private) and performance (bandwidth, latency/delay, throughput, congestion), devices (modem, hub, switch, router, gateway, NIC, brief repeater/bridge), 6 topologies, OSI 7 layers, cloud computing (private/public/hybrid; IaaS/PaaS/SaaS/NaaS), formula sheet, 4 CQs, and 22 MCQs.
+- **Status:** `auto-published`, `publishedAt: 2026-12-27`
+- **Interactive visuals added:**
+  - ঢাকা থেকে গ্রামে বার্তার যাত্রা (hero hook, `#hookLab`): 6-node hop-by-hop graph with primary fibre path (42 ms) and 2 backup links; click/tap any link to cut or restore and watch automatic rerouting or disconnect.
+  - ফাইল স্থানান্তর সময় ক্যালকুলেটর (`#txLab`): file size 1–1000 MB (`1 MB = 10⁶ bytes`), bandwidth 1–1000 Mbps, showing the ×8 byte-to-bit conversion, live SVG pipe, and step-by-step calculation.
+  - অ্যাসিনক্রোনাস বনাম সিনক্রোনাস দক্ষতা ল্যাব (`#syncLab`): characters 1–100, toggle 1 stop bit vs 2 stop bits for async against 16-bit header + 16-bit trailer sync block; stacked efficiency bars and comparison steps.
+  - ট্রান্সমিশন মোড বাছাই খেলা (`#modeLab`): `Scholar.sortGame` with 8 everyday Bangladeshi scenarios sorted into সিমপ্লেক্স, হাফ-ডুপ্লেক্স, ফুল-ডুপ্লেক্স.
+  - হাব, সুইচ ও রাউটার প্যাকেট ল্যাব (`#devLab`): choose Hub, Switch, or Router, source PC-1..PC-4 (LAN-A), destination PC-1..PC-4 or Server (LAN-B); shows broadcast copies, MAC forwarding, or cross-network IP routing.
+  - টপোলজি ও লিংক কাটা ল্যাব (`#topoLab`): Bus, Ring, Star, Tree, Mesh, Hybrid; `n = 3..8` computers; tap any cable or node to fail/restore; live connectivity analysis and mesh formula $n(n-1)/2$.
+  - OSI সাত খামের ল্যাব (`#osiLab`): step 0–14 slider + Prev/Next/Play (timer kept in JS variable) animating 7-layer encapsulation (L7→L1) and decapsulation (L1→L7) with active layer PDU, device, and protocols.
+- **Formulas and worked examples:** Transfer time $t = (\text{MB} \times 8)/\text{Mbps}$, efficiency $\eta = (\text{useful}/\text{total}) \times 100\%$, bandwidth & throughput $\text{bits}/t$, optical fibre propagation delay $d/v$, total delay sum, mesh cables $n(n-1)/2$ and ports $n-1$. 9 worked examples and 4 CQs, all checked in `tests/ict-network.test.mjs` against `public/assets/js/lib/ict-network.js` (`IctNetwork`).
+- **Review notes and edge cases to spot-check:**
+  - Checked against the NCTB 2026–2027 edition (pages 49–89). Errata found in the textbook and corrected/noted here: (1) p. 53 Fig 2.3 prints "আইসোক্রেমোডেম" instead of "আইসোক্রোনাস"; (2) p. 55 truncates $40000/55000 = 72.727\ldots\%$ to `72.72%` instead of rounding to `72.73%`; (3) p. 57 Fig 2.6 writes `3 KHz` (capital K) and Bluetooth `2.4–2.45 GHz` instead of `2.400–2.4835 GHz`; (4) p. 74 describes switch "ডেটা ফিল্টারিং" as removing noise from a signal (in networking it is frame/packet filtering); (5) p. 82 Fig 2.39 (Hybrid Topology) is missing/blank; (6) pp. 85–86 number Cloud Computing as `১.৬` and `১.৬.১` instead of `২.৬` and `২.৬.১`.
+  - Mobile generations (1G–5G) reference official ITU-R standards (IMT-2000, IMT-Advanced, IMT-2020 / 3GPP 5G NR); 20 Gbps and 1 ms are explicitly labelled as ITU-R IMT-2020 theoretical targets rather than everyday speeds.
+  - Anycast is marked `বাড়তি জানা`; Repeater and Bridge are kept short per plan. Linked to `/explore/tech/how-wifi-works/`.
+
 ### সি ভাষায় লুপ, অ্যারে ও ফাংশন (Loops, Arrays and Functions in C), HSC ICT, Chapter 5
 - **Date and route:** 2026-12-27 · [/hsc/ict/c-loops-arrays-functions/](https://scholar.iamartisan.dev/hsc/ict/c-loops-arrays-functions/)
 - **Track and topic:** HSC · ICT · Chapter 5 (for HSC 2027 edition teaching C; 11 sections): `for`/`while`/`do-while` loops, `break`/`continue`/`goto`, series sums, factorial, GCD/LCM, prime, Fibonacci, nested loops and star patterns, 1D and 2D arrays, C strings (`'\0'`, `<string.h>`), library and user-defined functions, call by value, local vs global scope, recursion (`বাড়তি জানা`), formula/syntax sheet, 4 CQs, and 22 MCQs.
