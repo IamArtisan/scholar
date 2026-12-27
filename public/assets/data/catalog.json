@@ -780,7 +780,31 @@
                 { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
               ]
             },
-            { "n": 2, "slug": "communication-and-networking", "kind": "chapter", "title": "কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং", "en": "Communication Systems and Networking", "status": "soon" },
+            {
+              "n": 2,
+              "slug": "communication-and-networking",
+              "kind": "chapter",
+              "title": "কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং",
+              "en": "Communication Systems and Networking",
+              "status": "auto-published",
+              "publishedAt": "2026-12-27",
+              "sections": 12,
+              "summary": "ডেটা কমিউনিকেশন, ব্যান্ডউইথ ও ফাইল স্থানান্তর সময়, অ্যাসিনক্রোনাস-সিনক্রোনাস-আইসোক্রোনাস দক্ষতা, ট্রান্সমিশন মোড, তার ও তারবিহীন মাধ্যম, ব্লুটুথ-ওয়াইফাই-ওয়াইম্যাক্স, 1G–5G, PAN/LAN/CAN/MAN/WAN, নেটওয়ার্ক পারফরম্যান্স, ডিভাইস, ৬টি টপোলজি, OSI মডেলের ৭ লেয়ার ও ক্লাউড কম্পিউটিং। ঢাকা-গ্রাম রুট হুকসহ ৭টি ইন্টারঅ্যাক্টিভ ল্যাব, ৯টি উদাহরণ, ৪টি সৃজনশীল প্রশ্ন ও ২২টি MCQ।",
+              "topics": [
+                { "t": "ডেটা কমিউনিকেশন ও ব্যান্ডউইথ", "a": "data-comm", "k": "ডেটা কমিউনিকেশন উৎস প্রেরক মাধ্যম প্রাপক গন্তব্য ব্যান্ডউইথ bps Mbps ন্যারোব্যান্ড ভয়েসব্যান্ড ব্রডব্যান্ড ফাইল স্থানান্তর data communication bandwidth transfer time" },
+                { "t": "ট্রান্সমিশন মেথড ও দক্ষতা", "a": "transmission-methods", "k": "সিরিয়াল প্যারালাল বিট সিনক্রোনাইজেশন অ্যাসিনক্রোনাস সিনক্রোনাস আইসোক্রোনাস দক্ষতা স্টার্ট স্টপ হেডার ট্রেইলার async sync isochronous efficiency" },
+                { "t": "ডেটা ট্রান্সমিশন মোড", "a": "modes", "k": "সিমপ্লেক্স হাফ-ডুপ্লেক্স ফুল-ডুপ্লেক্স ইউনিকাস্ট মাল্টিকাস্ট ব্রডকাস্ট simplex half duplex full unicast multicast broadcast" },
+                { "t": "যোগাযোগের মাধ্যম ও মোবাইল প্রজন্ম", "a": "media", "k": "টুইস্টেড পেয়ার কো-এক্সিয়াল অপটিক্যাল ফাইবার রেডিও মাইক্রোওয়েভ ইনফ্রারেড ব্লুটুথ ওয়াই-ফাই ওয়াইম্যাক্স IEEE 802.15 802.11 802.16 1G 2G 3G 4G 5G" },
+                { "t": "নেটওয়ার্কের ধরন ও কার্যক্ষমতা", "a": "networks-and-performance", "k": "PAN LAN CAN MAN WAN পিয়ার-টু-পিয়ার ক্লায়েন্ট-সার্ভার সেন্ট্রালাইজড ডিস্ট্রিবিউটেড হাইব্রিড পাবলিক প্রাইভেট ল্যাটেন্সি ডিলে থ্রুপুট কনজেশন throughput latency congestion" },
+                { "t": "নেটওয়ার্ক ডিভাইস", "a": "devices", "k": "মোডেম হাব সুইচ রাউটার গেটওয়ে NIC রিপিটার ব্রিজ MAC IP modem hub switch router gateway" },
+                { "t": "নেটওয়ার্ক টপোলজি", "a": "topologies", "k": "বাস রিং স্টার ট্রি মেশ হাইব্রিড টপোলজি n(n-1)/2 bus ring star tree mesh hybrid topology" },
+                { "t": "নেটওয়ার্কিং লেয়ার ও OSI মডেল", "a": "osi-layers", "k": "OSI মডেল ৭ লেয়ার অ্যাপ্লিকেশন প্রেজেন্টেশন সেশন ট্রান্সপোর্ট নেটওয়ার্ক ডেটা লিঙ্ক ফিজিক্যাল এনক্যাপসুলেশন Segment Packet Frame Bit" },
+                { "t": "ক্লাউড কম্পিউটিং", "a": "cloud", "k": "ক্লাউড কম্পিউটিং প্রাইভেট পাবলিক হাইব্রিড IaaS PaaS SaaS NaaS cloud computing scalability" },
+                { "t": "সূত্রাবলি ও নিয়ম", "a": "formulas", "k": "সূত্র নিয়মাবলি formula sheet" },
+                { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative questions" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
+              ]
+            },
             {
               "n": 3,
               "slug": "number-systems",
@@ -927,7 +951,29 @@
                 { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
               ]
             },
-            { "n": 5, "slug": "c-programming-basics", "kind": "chapter", "title": "সি ভাষার শুরু (এইচএসসি ২০২৭)", "en": "C Programming Basics (HSC 2027)", "status": "soon" },
+            {
+              "n": 5,
+              "slug": "c-programming-basics",
+              "kind": "chapter",
+              "title": "সি ভাষার শুরু (এইচএসসি ২০২৭)",
+              "en": "C Programming Basics (HSC 2027)",
+              "status": "auto-published",
+              "publishedAt": "2026-12-27",
+              "sections": 10,
+              "summary": "এইচএসসি ২০২৭-এর জন্য সি (C) প্রোগ্রামিংয়ের ভিত্তি: প্রোগ্রামের গঠন, হেডার ফাইল ও main(), ডেটা টাইপ (int, float, double, char), চলক, ধ্রুবক ও কীওয়ার্ড, printf ও scanf ফরম্যাট স্পেসিফায়ার, অপারেটর ও প্রাধান্যক্রম, পূর্ণসংখ্যার ভাগ ও মডুলাস, if-else, else-if, switch-case ও break, এবং প্রবাহচিত্র থেকে C কোড। পাঁচটি ইন্টারঅ্যাকটিভ ল্যাব, ১০টি উদাহরণ, ৪টি সৃজনশীল ও ২২টি MCQ।",
+              "topics": [
+                { "t": "সি ভাষার গঠন", "a": "c-structure", "k": "সি প্রোগ্রাম গঠন ডেনিস রিচি হেডার stdio.h main সেমিকোলন কমেন্ট কেস-সেন্সিটিভ C program structure" },
+                { "t": "ডেটা টাইপ, চলক ও ধ্রুবক", "a": "types-variables", "k": "ডেটা টাইপ চলক ধ্রুবক কীওয়ার্ড int float double char void sizeof ASCII const define variable keyword" },
+                { "t": "ইনপুট, আউটপুট ও স্পেসিফায়ার", "a": "io-specifiers", "k": "ইনপুট আউটপুট printf scanf ফরম্যাট স্পেসিফায়ার %d %f %lf %c %.2f এস্কেপ সিকোয়েন্স address-of" },
+                { "t": "অপারেটর ও প্রাধান্যক্রম", "a": "operators-precedence", "k": "অপারেটর প্রাধান্যক্রম গাণিতিক তুলনামূলক লজিক্যাল পূর্ণসংখ্যা ভাগ মডুলাস টাইপ কাস্টিং ইনক্রিমেন্ট টার্নারি operators precedence" },
+                { "t": "শর্ত: if, if-else, else-if", "a": "conditions-if", "k": "শর্ত if if-else else-if ল্যাডার গ্রেড অধিবর্ষ leap year = == conditional" },
+                { "t": "switch-case ও break", "a": "switch-case", "k": "switch case break default fall-through ফল-থ্রু ক্যালকুলেটর" },
+                { "t": "প্রবাহচিত্র থেকে সি কোড", "a": "flowchart-c-lab", "k": "প্রবাহচিত্র ফ্লোচার্ট তিন সংখ্যার বৃহত্তম জোড় বিজোড় অধিবর্ষ ড্রাই রান ট্রেস টেবিল flowchart C code" },
+                { "t": "নিয়ম ও সারসংক্ষেপ", "a": "formulas", "k": "নিয়ম সারসংক্ষেপ সূত্র স্পেসিফায়ার অপারেটর reference sheet" },
+                { "t": "সৃজনশীল প্রশ্ন", "a": "cq", "k": "সৃজনশীল প্রশ্ন CQ creative questions" },
+                { "t": "MCQ অনুশীলন", "a": "mcq", "k": "বহুনির্বাচনি MCQ quiz practice" }
+              ]
+            },
             {
               "n": 5,
               "slug": "c-loops-arrays-functions",
