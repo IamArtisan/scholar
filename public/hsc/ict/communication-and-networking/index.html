@@ -827,16 +827,24 @@ button.b { min-height: 40px; }
     const s = N.syncEfficiency(chars, 8, 16, 16, 100);
     if (!a || !s) return;
 
+    const isTie = Math.abs(s.efficiencyPct - a.efficiencyPct) < 1e-9;
+    const winnerTxt = isTie ? 'দুটোই সমান' : s.efficiencyPct > a.efficiencyPct ? 'সিনক্রোনাস' : 'অ্যাসিনক্রোনাস';
+    const compareTxt = isTie
+      ? bn(chars) + 'টি অক্ষরে উভয় পদ্ধতিতেই অতিরিক্ত বিট সমান (' + bn(a.overheadBits) + ' বিট), তাই দুটোর দক্ষতাই ঠিক সমান।'
+      : s.efficiencyPct > a.efficiencyPct
+        ? 'বেশি অক্ষরে সিনক্রোনাসের ৩২ বিট ওভারহেড সবার মধ্যে ভাগ হয়ে যায়, তাই দক্ষতা বেশি।'
+        : 'খুব কম অক্ষরে সিনক্রোনাসের স্থির ৩২ বিট হেডার-ট্রেইলার তুলনামূলক ভারী, তাই অ্যাসিনক্রোনাস এগিয়ে।';
+
     readout($('#syncOut'), [
       ['অ্যাসিনক্রোনাস দক্ষতা', bn(fmt(a.efficiencyPct, 2)) + '% (' + bn(a.usefulBits) + '/' + bn(a.totalBits) + ' বিট)'],
       ['সিনক্রোনাস দক্ষতা', bn(fmt(s.efficiencyPct, 2)) + '% (' + bn(s.usefulBits) + '/' + bn(s.totalBits) + ' বিট)'],
-      ['কোনটি বেশি দক্ষ?', s.efficiencyPct >= a.efficiencyPct ? 'সিনক্রোনাস' : 'অ্যাসিনক্রোনাস']
+      ['কোনটি বেশি দক্ষ?', winnerTxt]
     ]);
 
     work($('#syncWork'), [
       ['অ্যাসিনক্রোনাস (প্রতি অক্ষরে ১ স্টার্ট + ' + bn(stopBits) + ' স্টপ)', a.usefulBits + ' ÷ ' + a.totalBits + ' × 100% = ' + fmt(a.efficiencyPct, 2) + '%'],
       ['সিনক্রোনাস (পুরো ব্লকে ১৬ হেডার + ১৬ ট্রেইলার = ৩২ বিট)', s.usefulBits + ' ÷ ' + s.totalBits + ' × 100% = ' + fmt(s.efficiencyPct, 2) + '%'],
-      ['তুলনা', s.efficiencyPct >= a.efficiencyPct ? 'বেশি অক্ষরে সিনক্রোনাসের ৩২ বিট ওভারহেড সবার মধ্যে ভাগ হয়ে যায়, তাই দক্ষতা বেশি।' : 'খুব কম অক্ষরে সিনক্রোনাসের স্থির ৩২ বিট হেডার-ট্রেইলার তুলনামূলক ভারী, তাই অ্যাসিনক্রোনাস এগিয়ে।']
+      ['তুলনা', compareTxt]
     ]);
 
     syncSvg.textContent = '';
