@@ -46,9 +46,19 @@ for (const path of chapters) {
       assert.equal(new Set(opts).size, 4, `${at}: options repeat`);
       assert.ok(Number.isInteger(ans) && ans >= 0 && ans < 4, `${at}: answer index ${ans}`);
       assert.ok(typeof why === 'string' && why.trim().length > 10, `${at}: explanation too short`);
+      // '\\text' in a plain string turns into a tab and loses its backslash: use R`...` for TeX
+      for (const s of [stem, why, ...opts]) assert.ok(!/[\t\f\v\b\r]/.test(s), `${at}: broken escape in ${JSON.stringify(s)}`);
       // The quiz is drawn as HTML, so an unescaped <math.h> would vanish from the screen.
       const hidden = [stem, ...opts, why].join('\n').match(/<\/?[a-zA-Z][\w-]*\.\w+[^>\n]*>/);
       assert.ok(!hidden, `${at}: write ${hidden?.[0]} with &lt; and &gt;`);
     });
+  });
+}
+
+// Scholar.loop() only builds an animation; without start() its button does nothing.
+for (const path of chapters) {
+  test(`animations start in ${path}`, () => {
+    const html = readFileSync(join(ROOT, 'public', path, 'index.html'), 'utf8');
+    if (/\bScholar\.loop\(/.test(html)) assert.match(html, /\.start\(\)/, 'Scholar.loop is never started');
   });
 }
