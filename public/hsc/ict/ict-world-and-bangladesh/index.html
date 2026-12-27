@@ -1,0 +1,1227 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC | Scholar</title>
+<meta name="description" content="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি অধ্যায় ১ (তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত): বিশ্বগ্রাম, ভার্চুয়াল রিয়েলিটি, কৃত্রিম বুদ্ধিমত্তা ও মেশিন লার্নিং, রোবোটিক্স, আইওটি, বিগ ডেটা, SDLC, বায়োমেট্রিক্স, বায়োইনফরমেটিক্স, জেনেটিক ইঞ্জিনিয়ারিং, ন্যানোটেকনোলজি, সাইবার নৈতিকতা ও আইন, নির্ভুল কৃষি ও ডিজিটাল ব্যবসায়িক মডেল। ছয়টি ইন্টারঅ্যাকটিভ ল্যাব, ১০টি উদাহরণ, ৪টি সৃজনশীল প্রশ্ন ও ২২টি MCQ।">
+<link rel="canonical" href="https://scholar.iamartisan.dev/hsc/ict/ict-world-and-bangladesh/">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta property="og:site_name" content="Scholar">
+<meta property="og:title" content="তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত · এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি · HSC">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://scholar.iamartisan.dev/hsc/ict/ict-world-and-bangladesh/">
+<script src="/assets/js/theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500..800&family=Anek+Bangla:wght@400..700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/chapter.css">
+<style>
+.stage svg{touch-action:auto}
+.work ol{grid-template-columns:minmax(0,1fr)}
+.btns button.b{min-height:44px;padding:6px 14px}
+.extra-tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:999px;background:var(--lilac);color:var(--c);margin-left:6px;vertical-align:2px}
+.verdict{font-weight:600;border-radius:14px;padding:8px 12px;margin:0;font-size:15px;line-height:1.5}
+.verdict.ok{background:var(--good-bg);color:var(--good)}
+.verdict.no{background:var(--bad-bg);color:var(--bad)}
+.verdict.warn{background:var(--butter);color:var(--ink)}
+.mono,.work .calc,.fitem .eq,.dna-seq{font-variant-ligatures:none}
+.mono{overflow-wrap:anywhere}
+table.t .mono{overflow-wrap:normal;word-break:normal}
+.work .calc{white-space:normal;overflow-wrap:anywhere}
+.sel{width:100%;min-width:0;min-height:44px;font-family:var(--body);font-size:15.5px;padding:8px 12px;border:2px solid var(--grid-strong);border-radius:14px;background:var(--paper);color:var(--ink)}
+.sel:focus{outline:none;border-color:var(--a)}
+.ctl-row{display:grid;gap:4px}
+.ctl-row label{font-weight:600;font-size:14.5px;color:var(--muted)}
+
+/* Hero day timeline hook */
+.day-wrap{padding:0 14px 14px;display:grid;gap:12px}
+.day-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.day-btn{text-align:left;font:inherit;background:var(--paper);color:var(--ink);border:2px solid var(--grid-strong);border-radius:14px;padding:9px 11px;cursor:pointer;min-height:54px;display:grid;gap:2px;transition:border-color .15s,background .15s}
+.day-btn:hover{border-color:var(--ink)}
+.day-btn.on{background:var(--hl);color:var(--hl-ink);border-color:var(--ink)}
+.day-btn .tm{font-family:var(--mono);font-size:12px;font-weight:600;opacity:.85}
+.day-btn .tt{font-weight:700;font-size:14px;line-height:1.25}
+.day-card{background:var(--paper);border:1.5px solid var(--rule);border-radius:18px;padding:14px 16px;display:grid;gap:8px}
+.day-card-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.day-badge{display:inline-block;background:var(--sky);color:var(--ink);font-size:13.5px;font-weight:700;padding:3px 12px;border-radius:999px}
+.day-card h3{margin:0;font-size:21px}
+.day-card p{margin:0;font-size:15.5px}
+
+/* Biometric fingerprint points */
+.fp-pt{cursor:pointer}
+.fp-pt:focus{outline:none}
+.fp-pt:focus-visible circle{stroke:var(--ink);stroke-width:3}
+
+/* Gene lab sequence badges */
+.dna-box{background:var(--paper);border:1.5px solid var(--rule);border-radius:14px;padding:10px 12px;display:grid;gap:6px}
+.dna-seq{font-family:var(--mono);font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+.dna-tag{display:inline-block;padding:1px 7px;border-radius:6px;font-weight:600}
+.dna-tag.pl{background:var(--sky);color:var(--ink)}
+.dna-tag.gn{background:var(--hl);color:var(--hl-ink)}
+.stage-pad{padding:12px;display:grid;gap:10px;align-content:start;min-width:0}
+
+/* Nano scale badge */
+.nano-badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:13.5px;font-weight:700}
+.nano-badge.in{background:var(--good-bg);color:var(--good)}
+.nano-badge.out{background:var(--butter);color:var(--ink)}
+
+/* Sort game rows */
+.sort{display:grid;gap:8px;padding:0 14px 14px}
+.sort-row{background:var(--paper);border:1.5px solid var(--rule);border-radius:16px;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.sort-row .nm{flex:1 1 240px;font-size:15.5px;line-height:1.45}
+.sort-row.ok{border-color:var(--good);background:var(--good-bg)}
+.sort-row.no{border-color:var(--bad);background:var(--bad-bg)}
+.sort-row .fb{flex:1 1 100%;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.sort-foot{padding:0 14px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+
+/* Numbered method list with wrapped span */
+ol.method{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px;counter-reset:m}
+ol.method li{counter-increment:m;display:flex;gap:10px;align-items:flex-start;background:var(--sheet);border-radius:14px;padding:10px 14px}
+ol.method li::before{content:counter(m);flex:0 0 26px;height:26px;border-radius:999px;background:var(--sky);color:var(--ink);font-family:var(--display);font-weight:800;font-size:14px;display:grid;place-items:center;margin-top:2px}
+ol.method li span{flex:1;min-width:0}
+
+/* CQ styling */
+.cq-box{background:var(--sheet);border-radius:20px;padding:16px 20px;margin:18px 0}
+.cq-box h3{margin:0 0 8px;font-size:20px}
+.cq-stem{background:var(--paper);border-left:4px solid var(--a);border-radius:10px;padding:10px 14px;margin:8px 0 12px;font-size:16px}
+.cq-qs{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:5px}
+.cq-qs li{font-size:16px}
+</style>
+</head>
+<body data-chapter="hsc/ict/ict-world-and-bangladesh" data-chapter-title="তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত" data-chapter-sub="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ১">
+
+<div class="topbar"><div class="topbar-in">
+  <nav class="crumbs" aria-label="অবস্থান"><a class="home" href="/"><img src="/assets/img/favicon.svg" alt="" width="28" height="28">Scholar</a><span class="sep">/</span><a href="/hsc/">এইচএসসি</a><span class="sep">/</span><a href="/hsc/ict/">তথ্য ও যোগাযোগ প্রযুক্তি</a><span class="sep">/</span><b aria-current="page">১. তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত</b></nav>
+  <div class="prog"><span id="progTxt">অংশ পড়া শেষ</span><div class="prog-bar"><i id="progBar"></i></div></div>
+  <button class="theme-btn" id="themeBtn" type="button">◐ সিস্টেম</button>
+</div></div>
+
+<!-- arrowheads for Scholar.arrow(): hA, hB, hR, hC, hK -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--a)"/></marker>
+    <marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--b)"/></marker>
+    <marker id="hR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--r)"/></marker>
+    <marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--c)"/></marker>
+    <marker id="hK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+  </defs>
+</svg>
+
+<div class="shell">
+<nav class="toc" aria-label="সূচিপত্র"><h4>সূচিপত্র</h4><ol id="toc"></ol></nav>
+<main>
+<details class="toc-mobile"><summary>সূচিপত্র</summary><ol id="tocM"></ol></details>
+
+<header class="hero">
+  <div class="eyebrow">এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ১</div>
+  <h1>তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত<span class="en">ICT: World and Bangladesh Perspective</span></h1>
+  <p class="lead">সকালে আঙুলের ছাপে ফোন খোলা থেকে শুরু করে রাতের অ্যাসাইনমেন্ট জমা দেওয়া—প্রতিদিনের প্রতিটি কাজের পেছনে লুকিয়ে আছে কোনো না কোনো আধুনিক তথ্যপ্রযুক্তি। রংপুরের কলেজছাত্রী নাবিলার একটি দিনের যেকোনো মুহূর্তে ট্যাপ করো আর দেখো, পেছনে কোন প্রযুক্তি কাজ করছে!</p>
+
+  <div class="lab" id="hook">
+    <div class="lab-head"><b>রংপুরের এক শিক্ষার্থীর একটি দিন</b><span class="tag">প্রতিটি মুহূর্তে ট্যাপ করো</span></div>
+    <div class="day-wrap">
+      <div class="day-strip" id="dayStrip" role="tablist" aria-label="দিনের মুহূর্তসমূহ"></div>
+      <div class="day-card" id="dayCard" role="tabpanel">
+        <div class="day-card-top">
+          <span class="day-badge" id="dayTech"></span>
+          <a id="dayLink" href="#biometrics" style="font-weight:600;font-size:14.5px">এই অংশে যাও →</a>
+        </div>
+        <h3 id="dayTitle"></h3>
+        <p id="daySummary"></p>
+        <p class="small" id="dayHow"></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 1.1 Global Village -->
+<section class="chap" id="global-village" data-title="বিশ্বগ্রাম ও উপাদান" data-n="১.১">
+<div class="sec-head"><span class="num">১.১</span><h2>বিশ্বগ্রাম ও তথ্যপ্রযুক্তির উপাদান<span class="en">Global Village and Components</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>আগে ঢাকার একজন শিক্ষার্থীকে কোনো বিদেশি বিশ্ববিদ্যালয়ের বই পড়তে হলে মাসের পর মাস অপেক্ষা করতে হতো। এখন ইন্টারনেটের মাধ্যমে মুহূর্তেই সেই বই পড়া যায়, এমনকি হাজার মাইল দূরের শিক্ষকের সাথে সরাসরি কথা বলা যায়। পৃথিবী যেন ছোট্ট একটি গ্রামে পরিণত হয়েছে।</p>
+
+<div class="def"><b>বিশ্বগ্রাম (Global Village)</b><span class="hot">মার্শাল ম্যাকলুহান</span><br>
+তথ্য ও যোগাযোগ প্রযুক্তিনির্ভর এমন একটি পরিবেশ, যেখানে পৃথিবীর সব মানুষ একক সমাজের মতো পরস্পরের সাথে সহজে যোগাযোগ করতে ও তথ্য বিনিময় করতে পারে। কানাডীয় দার্শনিক <b>মার্শাল ম্যাকলুহান</b> (Marshall McLuhan) ১৯৬২ সালে তাঁর <i>The Gutenberg Galaxy</i> এবং ১৯৬৪ সালে <i>Understanding Media</i> বইয়ে এই ধারণাটি জনপ্রিয় করেন।</div>
+
+<h3>বিশ্বগ্রাম প্রতিষ্ঠার ৫টি প্রধান উপাদান</h3>
+<p>একটি বিশ্বগ্রাম সচল রাখতে পাঁচটি উপাদান একসাথে কাজ করে:</p>
+<div class="tw"><table class="t">
+<thead><tr><th>উপাদান</th><th>ভূমিকা</th><th>বাংলাদেশের উদাহরণ</th></tr></thead>
+<tbody>
+<tr><td><b>হার্ডওয়্যার (Hardware)</b></td><td>যন্ত্রপাতি—কম্পিউটার, স্মার্টফোন, রাউটার, স্যাটেলাইট</td><td>শিক্ষার্থীর স্মার্টফোন বা কলেজের কম্পিউটার ল্যাব</td></tr>
+<tr><td><b>সফটওয়্যার (Software)</b></td><td>যন্ত্র চালানোর প্রোগ্রাম ও অ্যাপ</td><td>ব্রাউজার, জুম অ্যাপ, বাংলা টাইপিং সফটওয়্যার</td></tr>
+<tr><td><b>কানেক্টিভিটি (Connectivity)</b></td><td>ইন্টারনেট বা নেটওয়ার্ক সংযোগ—বিশ্বগ্রামের <b>সবচেয়ে গুরুত্বপূর্ণ</b> উপাদান</td><td>ফাইবার অপটিক ব্রডব্যান্ড বা ৪জি/৫জি মোবাইল নেটওয়ার্ক</td></tr>
+<tr><td><b>ডেটা (Data)</b></td><td>বিনিময়যোগ্য তথ্য, ছবি, ভিডিও বা অডিও</td><td>অনলাইন ক্লাসের লেকচার, ই-বুক, পরীক্ষার ফলাফল</td></tr>
+<tr><td><b>মানুষের সক্ষমতা (Capacity)</b></td><td>প্রযুক্তি ব্যবহারের জ্ঞান ও দক্ষতা</td><td>শিক্ষক ও শিক্ষার্থীর আইসিটি দক্ষতা</td></tr>
+</tbody>
+</table></div>
+
+<h3>বিশ্বগ্রামের প্রধান ক্ষেত্রসমূহ</h3>
+<ul>
+  <li><b>যোগাযোগ:</b> ই-মেইল, ভয়েস কল, টেলি-কনফারেন্সিং ও ভিডিও কনফারেন্সিংয়ের মাধ্যমে তাৎক্ষণিক যোগাযোগ।</li>
+  <li><b>কর্মসংস্থান:</b> আউটসোর্সিং ও ফ্রিল্যান্সিং—ঘরে বসেই রাজশাহী বা সিলেটের একজন তরুণ বিদেশের প্রতিষ্ঠানের কাজ করতে পারে।</li>
+  <li><b>শিক্ষা:</b> ই-লার্নিং (E-learning), দূরশিক্ষণ (Distance learning) ও অনলাইন ডিজিটাল লাইব্রেরি।</li>
+  <li><b>চিকিৎসা:</b> টেলিমেডিসিন (Telemedicine)—গ্রামের রোগী ভিডিও কলে বিশেষজ্ঞ চিকিৎসকের পরামর্শ নিতে পারে।</li>
+  <li><b>অফিস ও বাসস্থান:</b> কাগজবিহীন অফিস অটোমেশন (Office Automation) এবং সেন্সরনির্ভর স্মার্ট হোম (Smart Home)।</li>
+  <li><b>ব্যবসা, সংবাদ ও সংস্কৃতি:</b> ই-কমার্স, অনলাইন সংবাদপত্র, সামাজিক যোগাযোগমাধ্যম ও বিশ্বজুড়ে সাংস্কৃতিক বিনিময়।</li>
+</ul>
+
+<details class="ex"><summary><span class="q">উদাহরণ ১.১: বরিশালের একজন ফ্রিল্যান্সার ল্যাপটপ, গ্রাফিক্স সফটওয়্যার ও ব্রডব্যান্ড ইন্টারনেট ব্যবহার করে বিদেশি ক্রেতার জন্য লোগো তৈরি করে ই-মেইলে পাঠালেন। এখানে বিশ্বগ্রামের ৫টি উপাদান আলাদা করে দেখাও।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>বরিশালের ফ্রিল্যান্সারের লোগো ডিজাইন ও অনলাইনে সরবরাহের কাজ।</div></div>
+<div class="row idea"><b>ধারণা</b><div>বিশ্বগ্রামের ৫টি উপাদান হলো হার্ডওয়্যার, সফটওয়্যার, কানেক্টিভিটি, ডেটা এবং মানুষের সক্ষমতা।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+<li><b>হার্ডওয়্যার:</b> ফ্রিল্যান্সারের ল্যাপটপ ও ইন্টারনেট রাউটার।</li>
+<li><b>সফটওয়্যার:</b> গ্রাফিক্স ডিজাইন সফটওয়্যার ও ই-মেইল অ্যাপ।</li>
+<li><b>কানেক্টিভিটি:</b> ব্রডব্যান্ড ইন্টারনেট সংযোগ (যার মাধ্যমে বিদেশে ফাইল গেল)।</li>
+<li><b>ডেটা:</b> তৈরি করা লোগো ফাইল ও ই-মেইলের বার্তা।</li>
+<li><b>মানুষের সক্ষমতা:</b> ফ্রিল্যান্সারের গ্রাফিক্স ডিজাইন ও কম্পিউটার চালনার দক্ষতা।</li>
+</ol></div>
+<span class="ans">পাঁচটি উপাদান একসাথে কাজ করায় ভৌগোলিক দূরত্ব ছাড়াই কাজটি সম্পন্ন হয়েছে।</span></div></details>
+</section>
+
+<!-- 1.2 Virtual Reality -->
+<section class="chap" id="vr" data-title="ভার্চুয়াল রিয়েলিটি" data-n="১.২">
+<div class="sec-head"><span class="num">১.২</span><h2>ভার্চুয়াল রিয়েলিটি<span class="en">Virtual Reality (VR)</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>ধরো, একজন নতুন বিমানচালককে প্রথম দিনেই সত্যিকারের বিমানের ককপিটে বসিয়ে দেওয়া হলো—একটি ছোট ভুলে বড় দুর্ঘটনা ঘটতে পারে! এর সমাধান হলো কম্পিউটারের তৈরি হুবহু বাস্তবের মতো একটি কৃত্রিম জগত, যেখানে ভুল করলেও কোনো ক্ষতি হয় না।</p>
+
+<div class="def"><b>ভার্চুয়াল রিয়েলিটি (Virtual Reality)</b><br>
+হার্ডওয়্যার ও সফটওয়্যার সমন্বয়ে তৈরি এমন এক <b>ত্রিমাত্রিক (3D)</b> কম্পিউটার-নিয়ন্ত্রিত কৃত্রিম পরিবেশ, যেখানে ব্যবহারকারী নিজেকে শারীরিকভাবে উপস্থিত মনে করে এবং পরিবেশের সাথে মিথস্ক্রিয়া করতে পারে। এই উপস্থিত থাকার অনুভূতিকে <b>টেলিপ্রেজেন্স (Telepresence)</b> বলে।</div>
+
+<h3>VR সিস্টেমের প্রধান উপাদান</h3>
+<ul>
+  <li><b>হেড মাউন্টেড ডিসপ্লে (HMD):</b> চোখের সামনে পরার বিশেষ চশমা বা হেডসেট, যা দুটি চোখের জন্য আলাদা ৩ডি ছবি দেখায় এবং মাথার নড়াচড়া শনাক্ত করে।</li>
+  <li><b>ডেটা গ্লাভস (Data Glove) ও কন্ট্রোলার:</b> হাতের আঙুলের নড়াচড়া কম্পিউটারে পাঠায়, ফলে কৃত্রিম বস্তু ধরা বা সরানো যায়।</li>
+  <li><b>বডি স্যুট ও সেন্সর:</b> শরীরের অবস্থান ও নড়াচড়া অনুধাবন করে এবং স্পর্শের অনুভূতি (haptic feedback) দেয়।</li>
+  <li><b>শক্তিশালী কম্পিউটার ও সিমুলেশন সফটওয়্যার:</b> তাৎক্ষণিকভাবে (real-time) ৩ডি দৃশ্য ও শব্দ তৈরি করে।</li>
+</ul>
+
+<h3>বাস্তব প্রয়োগ ও সীমাবদ্ধতা</h3>
+<p><b>প্রয়োগ:</b> ড্রাইভিং ও ফ্লাইট সিমুলেশন প্রশিক্ষণ, চিকিৎসাবিজ্ঞানে জটিল অস্ত্রোপচারের মহড়া, সামরিক প্রশিক্ষণ, স্থাপত্য ও প্রকৌশল নকশা (বাড়ি তৈরির আগেই ভেতরে ঘুরে দেখা), মহাকাশ গবেষণা এবং শিক্ষা ও বিনোদন।</p>
+<p><b>নেতিবাচক দিক:</b> যন্ত্রপাতি ব্যয়বহুল, দীর্ঘক্ষণ ব্যবহারে মাথা ঘোরা বা চোখের চাপ (motion sickness) হতে পারে, এবং অতিরিক্ত ব্যবহারে বাস্তব সমাজ থেকে বিচ্ছিন্নতার ঝুঁকি থাকে।</p>
+
+<div class="note"><b>বাড়তি জানা <span class="extra-tag">AR বনাম VR</span></b><br>
+VR পুরোপুরি কৃত্রিম জগৎ তৈরি করে, কিন্তু <b>অগমেন্টেড রিয়েলিটি (AR)</b> বাস্তব দৃশ্যের ওপর ডিজিটাল তথ্য বা ৩ডি বস্তু বসিয়ে দেয় (যেমন ফোনের ক্যামেরায় ঘরের মেঝেতে নতুন টেবিল কেমন দেখাবে তা পরীক্ষা করা)।</div>
+
+<details class="ex"><summary><span class="q">উদাহরণ ১.২: একটি মেডিকেল কলেজে শিক্ষার্থীরা প্রকৃত রোগীর বদলে বিশেষ হেডসেট ও ডেটা গ্লাভস পরে অস্ত্রোপচার অনুশীলন করছে। প্রযুক্তিটি কী এবং এর তিনটি সুবিধা লেখো।</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>হেডসেট (HMD) ও ডেটা গ্লাভস ব্যবহার করে কৃত্রিম ৩ডি পরিবেশে অস্ত্রোপচারের অনুশীলন।</div></div>
+<div class="row idea"><b>ধারণা</b><div>ত্রিমাত্রিক সিমুলেশন ও টেলিপ্রেজেন্স তৈরি করে এমন প্রযুক্তিই ভার্চুয়াল রিয়েলিটি (VR)।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+<li><b>ঝুঁকিমুক্ত অনুশীলন:</b> ভুল করলেও প্রকৃত রোগীর কোনো ক্ষতি হয় না।</li>
+<li><b>বারবার মহড়া:</b> জটিল ধাপগুলো আয়ত্ত না হওয়া পর্যন্ত যতবার ইচ্ছা পুনরাবৃত্তি করা যায়।</li>
+<li><b>খরচ ও উপকরণ সাশ্রয়:</b> প্রতিবার নতুন সার্জিক্যাল সামগ্রী নষ্ট হয় না।</li>
+</ol></div>
+<span class="ans">প্রযুক্তিটি ভার্চুয়াল রিয়েলিটি (VR), যা ঝুঁকিমুক্ত ও সাশ্রয়ী প্রশিক্ষণ নিশ্চিত করে।</span></div></details>
+</section>
+
+<!-- 1.3 AI, Machine Learning & Robotics -->
+<section class="chap" id="ai-robotics" data-title="কৃত্রিম বুদ্ধিমত্তা ও রোবোটিক্স" data-n="১.৩">
+<div class="sec-head"><span class="num">১.৩</span><h2>কৃত্রিম বুদ্ধিমত্তা, মেশিন লার্নিং ও রোবোটিক্স<span class="en">AI, Machine Learning and Robotics</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<div class="def"><b>কৃত্রিম বুদ্ধিমত্তা (Artificial Intelligence — AI)</b><br>
+মানুষের মতো চিন্তা, শেখা, যুক্তি প্রয়োগ ও সিদ্ধান্ত নেওয়ার ক্ষমতা কম্পিউটার বা যন্ত্রে প্রয়োগ করার বিজ্ঞানই কৃত্রিম বুদ্ধিমত্তা। ১৯৫৬ সালে কম্পিউটার বিজ্ঞানী <b>জন ম্যাকার্থি (John McCarthy)</b> প্রথম "Artificial Intelligence" শব্দটি প্রচলন করেন।</div>
+
+<h3>মেশিন লার্নিং (Machine Learning)</h3>
+<p>আগে প্রোগ্রামার প্রতিটি নিয়ম হাতে লিখে দিতেন। মেশিন লার্নিংয়ে কম্পিউটারকে নিয়ম লিখে না দিয়ে বিপুল ডেটা দেওয়া হয়—যন্ত্র নিজেই ডেটা থেকে প্যাটার্ন শিখে নেয়। মেশিন লার্নিং প্রধানত তিন প্রকার:</p>
+<div class="tw"><table class="t">
+<thead><tr><th>ধরন</th><th>কীভাবে শেখে</th><th>বাস্তব উদাহরণ</th></tr></thead>
+<tbody>
+<tr><td><b>সুপারভাইজড লার্নিং (Supervised)</b></td><td>উত্তরসহ (লেবেলযুক্ত) উদাহরণ দেখে শেখে</td><td>ই-মেইল স্প্যাম নাকি সাধারণ তা শনাক্ত করা, পরীক্ষার ফলাফল অনুমান</td></tr>
+<tr><td><b>আনসুপারভাইজড লার্নিং (Unsupervised)</b></td><td>লেবেলবিহীন ডেটায় নিজেই মিল খুঁজে দল (cluster) বানায়</td><td>ই-কমার্সে একই ধরনের ক্রেতাদের আলাদা দলে ভাগ করা</td></tr>
+<tr><td><b>রিইনফোর্সমেন্ট লার্নিং (Reinforcement)</b></td><td>পরিবেশের সাথে কাজ করে সঠিক কাজে পুরস্কার ও ভুলে শাস্তি পেয়ে শেখে</td><td>দাবা খেলার AI বা বাধা এড়িয়ে হাঁটতে শেখা রোবট</td></tr>
+</tbody>
+</table></div>
+
+<h3>নিউরাল নেটওয়ার্ক, ডিপ লার্নিং ও দৈনন্দিন AI</h3>
+<p>মানুষের মস্তিষ্কের নিউরনের আদলে তৈরি গাণিতিক স্তরবিন্যাসকে <b>কৃত্রিম নিউরাল নেটওয়ার্ক (Artificial Neural Network)</b> বলে। এতে একটি ইনপুট স্তর, একাধিক লুকানো (hidden) স্তর এবং একটি আউটপুট স্তর থাকে। অনেকগুলো লুকানো স্তরযুক্ত নিউরাল নেটওয়ার্ক দিয়ে জটিল ডেটা (ছবি, কণ্ঠ, ভাষা) শেখার পদ্ধতিই <b>ডিপ লার্নিং (Deep Learning)</b>। দৈনন্দিন জীবনে ভয়েস অ্যাসিস্ট্যান্ট, বাংলা-ইংরেজি অনুবাদ অ্যাপ, ছবির মুখ শনাক্তকরণ, স্প্যাম ফিল্টার ও ভিডিও রিকমেন্ডেশন সিস্টেম এই AI মডেলেই চলে।</p>
+<p><b>এক্সপার্ট সিস্টেম (Expert System):</b> এটি একটি বিশেষায়িত AI সফটওয়্যার, যা কোনো নির্দিষ্ট বিষয়ে বিশেষজ্ঞের মতো পরামর্শ দেয়। এর মূল অংশ দুটি—<b>জ্ঞানভান্ডার (Knowledge Base)</b> এবং যুক্তি বিশ্লেষণকারী <b>ইনফারেন্স ইঞ্জিন (Inference Engine)</b>।</p>
+
+<h3>রোবোটিক্স (Robotics)</h3>
+<p>রোবট হলো প্রোগ্রাম-নিয়ন্ত্রিত এমন একটি যন্ত্র, যা মানুষের বিকল্প হিসেবে নিখুঁত, একঘেয়ে বা <b>ঝুঁকিপূর্ণ কাজ</b> (যেমন খনি, বোমা নিষ্ক্রিয়করণ, রাসায়নিক কারখানা, মহাকাশ) করতে পারে। প্রতিটি আধুনিক রোবটের মূল উপাদানগুলো হলো:</p>
+<ul>
+  <li><b>সেন্সর (Sensor):</b> পরিবেশের আলো, দূরত্ব, তাপমাত্রা বা অবস্থান মাপে (রোবটের চোখ-কান)।</li>
+  <li><b>কন্ট্রোলার / প্রসেসর (Controller):</b> সেন্সরের তথ্য বিশ্লেষণ করে পরবর্তী নির্দেশ ঠিক করে (রোবটের মস্তিষ্ক)।</li>
+  <li><b>অ্যাকচুয়েটর (Actuator):</b> বৈদ্যুতিক বা হাইড্রোলিক মোটর, যা কন্ট্রোলারের নির্দেশে জয়েন্ট বা চাকা ঘোরায় (রোবটের পেশি)।</li>
+  <li><b>পাওয়ার সিস্টেম ও ম্যানিপুলেটর:</b> ব্যাটারি বা বিদ্যুৎ সরবরাহ এবং কাজ করার হাত বা গ্রিপার।</li>
+</ul>
+
+<!-- LAB 2: Robot Arm -->
+<div class="lab" id="lab-robot">
+  <div class="lab-head"><b>রোবট আর্ম সিমুলেটর</b><span class="tag">দুটি জয়েন্ট: 0° থেকে 180° · সেন্সর, কন্ট্রোলার, অ্যাকচুয়েটর</span></div>
+  <div class="lab-body">
+    <div class="stage">
+      <svg id="armSvg" viewBox="0 0 380 250" aria-label="দুই-জয়েন্ট রোবট আর্ম ও লক্ষ্যবস্তুর চিত্র"></svg>
+    </div>
+    <div class="controls">
+      <div class="btns" id="armPresets">
+        <button class="b on" type="button" data-tx="95" data-ty="95">লক্ষ্য ১ (কাছে)</button>
+        <button class="b" type="button" data-tx="-70" data-ty="115">লক্ষ্য ২ (বামে)</button>
+        <button class="b" type="button" data-tx="0" data-ty="150">লক্ষ্য ৩ (খাড়া)</button>
+        <button class="b" type="button" data-tx="145" data-ty="105">লক্ষ্য ৪ (নাগালের বাইরে)</button>
+      </div>
+      <div class="ctl"><label for="armT1"><span>কাঁধের কোণ \(\theta_1\) (অ্যাকচুয়েটর ১)</span><output id="armT1o"></output></label><input id="armT1" type="range" min="0" max="180" step="1" value="30"></div>
+      <div class="ctl"><label for="armT2"><span>কনুইয়ের কোণ \(\theta_2\) (অ্যাকচুয়েটর ২)</span><output id="armT2o"></output></label><input id="armT2" type="range" min="0" max="180" step="1" value="60"></div>
+      <div class="btns">
+        <button class="b" type="button" id="armAuto">কন্ট্রোলার দিয়ে লক্ষ্যে যাও</button>
+      </div>
+      <p class="verdict warn" id="armMsg"></p>
+      <dl class="readout" id="armRead"></dl>
+    </div>
+  </div>
+  <div class="work"><ol id="armWork"></ol></div>
+</div>
+
+<details class="ex"><summary><span class="q">উদাহরণ ১.৩: একটি দুই-জয়েন্ট রোবট আর্মের বাহু দুটির দৈর্ঘ্য \(L_1 = 90\text{ cm}\) এবং \(L_2 = 70\text{ cm}\)। (ক) এর সর্বোচ্চ ও সর্বনিম্ন নাগাল কত? (খ) \(\theta_1 = 30^\circ\) ও \(\theta_2 = 60^\circ\) হলে প্রান্তবিন্দুর অবস্থান \((x_2, y_2)\) কত? (গ) \((140, 100)\text{ cm}\) লক্ষ্যবস্তু কি এর নাগালে আছে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(L_1 = 90\text{ cm}\), \(L_2 = 70\text{ cm}\), \(\theta_1 = 30^\circ\), \(\theta_2 = 60^\circ\), লক্ষ্য \((140, 100)\text{ cm}\)।</div></div>
+<div class="row idea"><b>ধারণা</b><div>বাহু দুটি সোজা হলে নাগাল সর্বোচ্চ, ভাঁজ হলে সর্বনিম্ন। প্রান্তবিন্দুর স্থানাঙ্ক দুটি বাহুর অনুভূমিক ও উল্লম্ব উপাংশের যোগফল।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(r_{\max} = L_1 + L_2\), \(r_{\min} = |L_1 - L_2|\), \(x_2 = L_1\cos\theta_1 + L_2\cos(\theta_1+\theta_2)\), \(y_2 = L_1\sin\theta_1 + L_2\sin(\theta_1+\theta_2)\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+<li>সর্বোচ্চ নাগাল \(r_{\max} = 90 + 70 = 160\text{ cm}\) এবং সর্বনিম্ন নাগাল \(r_{\min} = |90 - 70| = 20\text{ cm}\)।</li>
+<li>\(\theta_1 + \theta_2 = 30^\circ + 60^\circ = 90^\circ\)।</li>
+<li>\(x_2 = 90\cos 30^\circ + 70\cos 90^\circ = 77.94 + 0 = 77.94\text{ cm}\)।</li>
+<li>\(y_2 = 90\sin 30^\circ + 70\sin 90^\circ = 45 + 70 = 115\text{ cm}\)।</li>
+<li>লক্ষ্যের দূরত্ব \(r = \sqrt{140^2 + 100^2} = \sqrt{29600} \approx 172.05\text{ cm}\)। যেহেতু \(172.05 &gt; 160\), তাই লক্ষ্যটি নাগালের বাইরে।</li>
+</ol></div>
+<span class="ans">নাগাল ২০ থেকে ১৬০ cm; প্রান্তবিন্দু (77.94, 115) cm; (140, 100) cm লক্ষ্যটি নাগালের বাইরে।</span></div></details>
+
+<details class="ex"><summary><span class="q">উদাহরণ ১.৪: তিনটি AI অ্যাপের কাজ—(১) অতীতের ছবি দেখে আম পাকা নাকি কাঁচা বলা, (২) ক্রেতাদের কেনাকাটার ধরন দেখে নিজেই তিনটি দল বানানো, (৩) ভুল চাল দিলে পয়েন্ট কাটা ও সঠিক চালে পয়েন্ট দিয়ে লুডু খেলা শেখা। প্রতিটি কোন ধরনের মেশিন লার্নিং?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>তিনটি ভিন্ন AI প্রশিক্ষণের পরিস্থিতি।</div></div>
+<div class="row idea"><b>ধারণা</b><div>লেবেলযুক্ত ডেটা → সুপারভাইজড; লেবেলবিহীন দলবদ্ধকরণ → আনসুপারভাইজড; পুরস্কার-শাস্তি → রিইনফোর্সমেন্ট।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+<li>(১) আগে থেকেই "পাকা" ও "কাঁচা" লেবেল দেওয়া আছে → <b>সুপারভাইজড লার্নিং</b>।</li>
+<li>(২) কোনো লেবেল নেই, সিস্টেম নিজেই মিল খুঁজে দল বানিয়েছে → <b>আনসুপারভাইজড লার্নিং</b>।</li>
+<li>(৩) পয়েন্ট যোগ ও কাটার (পুরস্কার-শাস্তি) মাধ্যমে শেখা → <b>রিইনফোর্সমেন্ট লার্নিং</b>।</li>
+</ol></div>
+<span class="ans">(১) সুপারভাইজড, (২) আনসুপারভাইজড, (৩) রিইনফোর্সমেন্ট লার্নিং।</span></div></details>
+</section>
+
+<!-- 1.4 IoT, Big Data, SDLC & Other Frontiers -->
+<section class="chap" id="iot-bigdata-sdlc" data-title="আইওটি, বিগ ডেটা ও SDLC" data-n="১.৪">
+<div class="sec-head"><span class="num">১.৪</span><h2>আইওটি, বিগ ডেটা, সফটওয়্যার ইঞ্জিনিয়ারিং ও প্রযুক্তির অন্যান্য ক্ষেত্র<span class="en">IoT, Big Data, SDLC and Other Fields</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<h3>ইন্টারনেট অব থিংস (Internet of Things — IoT)</h3>
+<p>শুধু কম্পিউটার বা ফোন নয়—যখন ফ্যান, ফ্রিজ, ঘড়ি, মাটির আর্দ্রতা মাপার যন্ত্র বা রক্তচাপ মাপার মিটার ইন্টারনেটে যুক্ত হয়ে নিজেরাই ডেটা আদান-প্রদান ও সিদ্ধান্ত নিতে পারে, সেই নেটওয়ার্ককেই <b>আইওটি (IoT)</b> বলে। এর চারটি ধাপ: <b>সেন্সর</b> (তথ্য সংগ্রহ) → <b>কানেক্টিভিটি</b> (ইন্টারনেটে পাঠানো) → <b>ডেটা প্রসেসিং</b> (বিশ্লেষণ) → <b>ইউজার ইন্টারফেস</b> (ব্যবহারকারীকে জানানো বা স্বয়ংক্রিয় কাজ)।</p>
+
+<h3>বিগ ডেটা (Big Data)</h3>
+<p>প্রতি মিনিটে কোটি কোটি মোবাইল কল, সামাজিক মাধ্যমের পোস্ট, ব্যাংক লেনদেন ও IoT সেন্সর থেকে যে বিপুল ও বৈচিত্র্যময় ডেটা তৈরি হয়, সাধারণ ডেটাবেজে তা সামলানো যায় না—একেই <b>বিগ ডেটা</b> বলে। এর পাঁচটি বৈশিষ্ট্যকে <b>৫V</b> বলা হয় (আরও বিস্তারিত <a href="/hsc/ict/database-management-system/">ডেটাবেজ অধ্যায়ে</a>):</p>
+<ul>
+  <li><b>Volume (আয়তন):</b> টেরাবাইট থেকে পেটাবাইট মাত্রার বিশাল ডেটা।</li>
+  <li><b>Velocity (গতি):</b> অত্যন্ত দ্রুতগতিতে (রিয়েল-টাইমে) ডেটা তৈরি ও প্রবাহিত হওয়া।</li>
+  <li><b>Variety (বৈচিত্র্য):</b> লেখা, ছবি, ভিডিও, অডিও ও সেন্সর লগ—গঠিত ও অগঠিত নানা ধরনের ডেটা।</li>
+  <li><b>Veracity (নির্ভরযোগ্যতা):</b> ডেটার নির্ভুলতা ও সত্যতা যাচাই।</li>
+  <li><b>Value (মূল্য):</b> বিশ্লেষণ করে বাস্তব ও কার্যকর সিদ্ধান্ত বের করা।</li>
+</ul>
+
+<h3>সফটওয়্যার ইঞ্জিনিয়ারিং ও SDLC-এর ৬টি ধাপ</h3>
+<p>নির্ভরযোগ্য, মানসম্মত ও সময়মতো সফটওয়্যার তৈরির সুশৃঙ্খল প্রকৌশল পদ্ধতিই <b>সফটওয়্যার ইঞ্জিনিয়ারিং</b>। একটি সফটওয়্যার তৈরির জীবনচক্রকে <b>SDLC (Software Development Life Cycle)</b> বলে, যার ৬টি ধাপ:</p>
+<ol class="method">
+  <li><span><b>পরিকল্পনা ও চাহিদা বিশ্লেষণ (Planning &amp; Requirement Analysis):</b> সফটওয়্যারটি কী সমস্যা সমাধান করবে, বাজেট ও সময় কত লাগবে তা নির্ধারণ করা।</span></li>
+  <li><span><b>ডিজাইন (Design):</b> সফটওয়্যারের কাঠামো, ডেটাবেজ ও পর্দার নকশা (UI/UX) তৈরি করা।</span></li>
+  <li><span><b>ডেভেলপমেন্ট / কোডিং (Development):</b> নকশা অনুযায়ী প্রোগ্রামিং ভাষায় কোড লেখা।</span></li>
+  <li><span><b>টেস্টিং (Testing):</b> সফটওয়্যারের ভুল (bug) খুঁজে বের করে ঠিক করা এবং চাহিদা পূরণ হয়েছে কি না যাচাই করা।</span></li>
+  <li><span><b>স্থাপনা / ডিপ্লয়মেন্ট (Deployment):</b> ব্যবহারকারীদের হাতে বা সার্ভারে সফটওয়্যারটি চালু করা।</span></li>
+  <li><span><b>রক্ষণাবেক্ষণ (Maintenance):</b> চালুর পর নতুন সমস্যা সমাধান, নিরাপত্তা আপডেট ও নতুন সুবিধা যোগ করা।</span></li>
+</ol>
+
+<h3>প্রযুক্তির আরও চারটি ক্ষেত্র</h3>
+<ul>
+  <li><b>ক্রায়োসার্জারি (Cryosurgery):</b> অত্যন্ত নিম্ন তাপমাত্রা (তরল নাইট্রোজেন বা আর্গন গ্যাস ব্যবহার করে) প্রয়োগ করে শরীরের অস্বাভাবিক বা রোগাক্রান্ত কোষ (যেমন আঁচিল বা টিউমার) ধ্বংস করার চিকিৎসাপদ্ধতি। এতে রক্তপাত কম হয়।</li>
+  <li><b>মহাকাশ অভিযান (Space Exploration):</b> কৃত্রিম উপগ্রহ (স্যাটেলাইট) উৎক্ষেপণ, আবহাওয়া ও যোগাযোগ পর্যবেক্ষণ এবং মঙ্গল গ্রহে রোভার পরিচালনায় শক্তিশালী কম্পিউটার ও রিমোট সেন্সিং ব্যবহৃত হয়।</li>
+  <li><b>আইসিটি-নির্ভর উৎপাদন (ICT-based Production):</b> কারখানায় CAD (Computer-Aided Design) দিয়ে পণ্যের নকশা এবং CAM (Computer-Aided Manufacturing) দিয়ে স্বয়ংক্রিয় যন্ত্রে নিখুঁত উৎপাদন।</li>
+  <li><b>প্রতিরক্ষা (Defence):</b> রাডার, জিপিএস, মানববিহীন ড্রোন, স্যাটেলাইট নজরদারি ও সাইবার প্রতিরক্ষা ব্যবস্থায় তথ্যপ্রযুক্তি অপরিহার্য।</li>
+</ul>
+
+<details class="ex"><summary><span class="q">উদাহরণ ১.৫: একটি কলেজের জন্য "অনলাইন উপস্থিতি ও নোটিশ অ্যাপ" তৈরি করতে গেলে SDLC-এর ৬টি ধাপ কীভাবে প্রয়োগ হবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>কলেজের উপস্থিতি ও নোটিশ অ্যাপ তৈরির প্রকল্প।</div></div>
+<div class="row idea"><b>ধারণা</b><div>সফটওয়্যার উন্নয়নের প্রতিটি ধাপ ক্রমানুসারে সম্পন্ন করলে ভুল ও খরচ কমে।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+<li><b>চাহিদা বিশ্লেষণ:</b> অধ্যক্ষ, শিক্ষক ও শিক্ষার্থীদের কাছ থেকে অ্যাপে কী কী সুবিধা থাকবে তার তালিকা নেওয়া।</li>
+<li><b>ডিজাইন:</b> লগইন পর্দা, হাজিরা টেবিল ও ডেটাবেজ নকশা আঁকা।</li>
+<li><b>ডেভেলপমেন্ট:</b> নির্ধারিত ভাষায় অ্যাপের কোড লেখা।</li>
+<li><b>টেস্টিং:</b> নকল ডেটা দিয়ে হাজিরা যোগ, নোটিশ পাঠানো ও লগইন পরীক্ষা করে বাগ দূর করা।</li>
+<li><b>ডিপ্লয়মেন্ট:</b> কলেজের সার্ভারে চালু করে শিক্ষক-শিক্ষার্থীদের ব্যবহারের জন্য উন্মুক্ত করা।</li>
+<li><b>রক্ষণাবেক্ষণ:</b> নতুন শিক্ষাবর্ষের ক্লাস যোগ করা ও নিরাপত্তা আপডেট রাখা।</li>
+</ol></div>
+<span class="ans">ছয়টি ধাপ অনুসরণে নির্ভরযোগ্য ও টেকসই কলেজ অ্যাপ তৈরি সম্ভব।</span></div></details>
+</section>
+
+<!-- 1.5 Biometrics -->
+<section class="chap" id="biometrics" data-title="বায়োমেট্রিক্স" data-n="১.৫">
+<div class="sec-head"><span class="num">১.৫</span><h2>বায়োমেট্রিক্স<span class="en">Biometrics</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>পাসওয়ার্ড ভুলে যাওয়া যায়, আইডি কার্ড হারিয়ে যেতে পারে—কিন্তু তোমার আঙুলের ছাপ বা চোখের আইরিশের গঠন শুধু তোমারই! মানুষের এমন অনন্য জৈবিক বৈশিষ্ট্য দিয়ে পরিচয় যাচাই করাই বায়োমেট্রিক্স।</p>
+
+<div class="def"><b>বায়োমেট্রিক্স (Biometrics)</b><br>
+মানুষের দৈহিক গঠন বা আচরণগত অনন্য বৈশিষ্ট্য পরিমাপ ও বিশ্লেষণ করে কোনো ব্যক্তিকে স্বয়ংক্রিয়ভাবে শনাক্ত (identification) বা যাচাই (verification) করার প্রযুক্তি।</div>
+
+<h3>বায়োমেট্রিক্সের দুই ধরন</h3>
+<div class="tw"><table class="t">
+<thead><tr><th>ধরন</th><th>পদ্ধতিসমূহ</th><th>বৈশিষ্ট্য ও ব্যবহার</th></tr></thead>
+<tbody>
+<tr><td><b>শরীরবৃত্তীয় (Physiological)</b></td><td>ফিঙ্গারপ্রিন্ট, হ্যান্ড জিওমেট্রি, ফেস রিকগনিশন, আইরিশ ও রেটিনা স্ক্যান, ডিএনএ (DNA)</td><td>শারীরিক গঠনের ওপর ভিত্তি করে; আইরিশ/রেটিনা ও ডিএনএ সবচেয়ে নিখুঁত, ফিঙ্গারপ্রিন্ট সবচেয়ে প্রচলিত (স্মার্টফোন, এনআইডি, পাসপোর্ট)</td></tr>
+<tr><td><b>আচরণগত (Behavioural)</b></td><td>ভয়েস রিকগনিশন, সিগনেচার ভেরিফিকেশন, টাইপিং কী-স্ট্রোক</td><td>কাজের অভ্যাসের ওপর ভিত্তি করে; ঠান্ডা লাগলে বা মানসিক চাপে সামান্য বদলাতে পারে</td></tr>
+</tbody>
+</table></div>
+
+<h3>থ্রেশহোল্ড, FAR এবং FRR</h3>
+<p>বায়োমেট্রিক যন্ত্র স্ক্যান করা ছাপের সাথে সংরক্ষিত টেমপ্লেটের মিলের শতকরা হার (ম্যাচ স্কোর) হিসাব করে। এই স্কোর একটি নির্দিষ্ট <b>সীমা বা থ্রেশহোল্ড (Threshold)</b>-এর সমান বা বেশি হলে অনুমতি মেলে।</p>
+<ul>
+  <li><b>FAR (False Acceptance Rate):</b> অপরিচিত ব্যক্তিকে ভুল করে অনুমোদন দেওয়ার হার। থ্রেশহোল্ড খুব কম হলে FAR বেড়ে যায় (নিরাপত্তা কমে)।</li>
+  <li><b>FRR (False Rejection Rate):</b> বৈধ ব্যক্তিকে ভুল করে আটকে দেওয়ার হার (যেমন আঙুল ভেজা বা কাটা থাকলে)। থ্রেশহোল্ড খুব বেশি হলে FRR বেড়ে যায় (ভোগান্তি বাড়ে)।</li>
+</ul>
+
+<!-- LAB 3: Biometric Matcher -->
+<div class="lab" id="lab-bio">
+  <div class="lab-head"><b>বায়োমেট্রিক ম্যাচিং ল্যাব</b><span class="tag">১২টি মিনিউশিয়া বিন্দু · থ্রেশহোল্ড ০% থেকে ১০০%</span></div>
+  <div class="lab-body">
+    <div class="stage">
+      <svg id="bioSvg" viewBox="0 0 380 230" aria-label="সংরক্ষিত আঙুলের ছাপ ও স্ক্যান করা ছাপের ১২টি বিন্দু তুলনা"></svg>
+    </div>
+    <div class="controls">
+      <div class="btns" id="bioPresets">
+        <button class="b on" type="button" data-p="clean">বৈধ (পরিষ্কার)</button>
+        <button class="b" type="button" data-p="wet">বৈধ (ভেজা/ক্ষত)</button>
+        <button class="b" type="button" data-p="impostorA">অপরিচিত ক</button>
+        <button class="b" type="button" data-p="impostorB">অপরিচিত খ</button>
+      </div>
+      <p class="small" style="margin:0">টিপ: ডানের ছবিতে যেকোনো বিন্দুতে ট্যাপ করে মিল চালু বা বন্ধ করতে পারো।</p>
+      <div class="ctl"><label for="bioThr"><span>ম্যাচ থ্রেশহোল্ড (সীমা)</span><output id="bioThro"></output></label><input id="bioThr" type="range" min="0" max="100" step="1" value="75"></div>
+      <p class="verdict ok" id="bioMsg"></p>
+      <dl class="readout" id="bioRead"></dl>
+    </div>
+  </div>
+  <div class="work"><ol id="bioWork"></ol></div>
+</div>
+
+<details class="ex"><summary><span class="q">উদাহরণ ১.৬: একটি ফিঙ্গারপ্রিন্ট সিস্টেমে ১২টি মিনিউশিয়া বিন্দু যাচাই করা হয়। বৈধ কর্মীর ভেজা আঙুলে ৮টি বিন্দু এবং এক অপরিচিত ব্যক্তির ৪টি বিন্দু মিলেছে। থ্রেশহোল্ড ৭৫% বনাম ৬০% রাখলে কী ঘটবে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>মোট বিন্দু = ১২; বৈধ (ভেজা আঙুল) = ৮টি মিল; অপরিচিত = ৪টি মিল; থ্রেশহোল্ড = ৭৫% ও ৬০%।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\text{ম্যাচ স্কোর} = \frac{\text{মিল বিন্দু}}{\text{মোট বিন্দু}} \times 100\%\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+<li>বৈধ কর্মীর স্কোর = \(\frac{8}{12}\times 100\% \approx 66.67\%\)।</li>
+<li>অপরিচিত ব্যক্তির স্কোর = \(\frac{4}{12}\times 100\% \approx 33.33\%\)।</li>
+<li><b>থ্রেশহোল্ড ৭৫% হলে:</b> \(66.67\% &lt; 75\%\) হওয়ায় বৈধ কর্মীও বাদ পড়বেন (False Reject — FRR বাড়ে), আর অপরিচিত ব্যক্তি আটকে যাবেন (True Reject)।</li>
+<li><b>থ্রেশহোল্ড ৬০% হলে:</b> \(66.67\% \ge 60\%\) হওয়ায় বৈধ কর্মী ঢুকতে পারবেন (True Accept), এবং \(33.33\% &lt; 60\%\) হওয়ায় অপরিচিত ব্যক্তি তখনও আটকে থাকবেন (True Reject)।</li>
+</ol></div>
+<span class="ans">থ্রেশহোল্ড ৭৫%-এ বৈধ কর্মীর False Reject হয়; ৬০%-এ উভয় ক্ষেত্রেই সঠিক সিদ্ধান্ত মেলে।</span></div></details>
+</section>
+
+<!-- 1.6 Bioinformatics & Genetic Engineering -->
+<section class="chap" id="bioinfo-genetic" data-title="বায়োইনফরমেটিক্স ও জেনেটিক ইঞ্জিনিয়ারিং" data-n="১.৬">
+<div class="sec-head"><span class="num">১.৬</span><h2>বায়োইনফরমেটিক্স ও জেনেটিক ইঞ্জিনিয়ারিং<span class="en">Bioinformatics and Genetic Engineering</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<h3>বায়োইনফরমেটিক্স (Bioinformatics)</h3>
+<p>একজন মানুষের DNA-তে প্রায় ৩০০ কোটি ক্ষারক জোড়া (base pair) থাকে—হাতে লিখে বা খালি চোখে এই বিশাল জৈব তথ্য বিশ্লেষণ করা অসম্ভব। <b>বায়োইনফরমেটিক্স</b> হলো জীববিজ্ঞান, কম্পিউটার বিজ্ঞান ও পরিসংখ্যানের সমন্বিত শাখা, যা জৈবিক ডেটা সংরক্ষণ, অনুসন্ধান ও বিশ্লেষণ করে। DNA-র চারটি ক্ষারক হলো অ্যাডেনিন (A), থাইমিন (T), সাইটোসিন (C) এবং গুয়ানিন (G); সবসময় <b>A-এর সাথে T</b> এবং <b>C-এর সাথে G</b> জোড়া বাঁধে।</p>
+<p><b>ব্যবহার:</b> জিনোম সিকোয়েন্সিং (যেমন বাংলাদেশের বিজ্ঞানীদের পাটের জীবনরহস্য বা জিনোম সিকোয়েন্স উন্মোচন), নতুন ওষুধ আবিষ্কার, জিনগত রোগ শনাক্তকরণ এবং বিবর্তন গবেষণা।</p>
+
+<h3>জেনেটিক ইঞ্জিনিয়ারিং (Genetic Engineering)</h3>
+<div class="def"><b>জেনেটিক ইঞ্জিনিয়ারিং ও রিকম্বিন্যান্ট DNA (rDNA)</b><br>
+কোনো জীবের DNA-তে কাঙ্ক্ষিত বৈশিষ্ট্যের জিন যুক্ত করে বা পরিবর্তন করে নতুন গুণসম্পন্ন জীব (GMO — Genetically Modified Organism) তৈরির কৌশলই জেনেটিক ইঞ্জিনিয়ারিং। দুটি ভিন্ন উৎসের DNA জোড়া দিয়ে তৈরি নতুন DNA-কে <b>রিকম্বিন্যান্ট DNA (rDNA)</b> বলে।</div>
+
+<p><b>রিকম্বিন্যান্ট DNA তৈরির ৪টি মূল ধাপ:</b> (১) দাতা জীবের DNA থেকে কাঙ্ক্ষিত জিন শনাক্ত করে <b>রেস্ট্রিকশন এনজাইম (Restriction Enzyme)</b> বা "আণবিক কাঁচি" দিয়ে কাটা, (২) বাহক হিসেবে ব্যাকটেরিয়ার বৃত্তাকার <b>প্লাজমিড (Plasmid)</b> একই এনজাইম দিয়ে কাটা, (৩) <b>লাইগেজ এনজাইম (Ligase Enzyme)</b> বা "আণবিক আঠা" দিয়ে জিনটি প্লাজমিডে জোড়া লাগানো, এবং (৪) পোষক কোষে (যেমন <i>E. coli</i>) প্রবেশ করিয়ে সংখ্যাবৃদ্ধি করা।</p>
+<p><b>ব্যবহার ও সতর্কতা:</b> ডায়াবেটিস রোগীদের জন্য মানব ইনসুলিন উৎপাদন, ভ্যাকসিন তৈরি, বাংলাদেশের ধান ও পাট গবেষণায় উচ্চফলনশীল ও লবণ-সহিষ্ণু জাত উদ্ভাবন। তবে অনিয়ন্ত্রিত প্রয়োগে জীববৈচিত্র্যের ক্ষতি বা অ্যালার্জির ঝুঁকি থাকায় কঠোর জৈব-নিরাপত্তা নীতিমালা মানা জরুরি।</p>
+
+<!-- LAB 4: Gene Cut and Paste -->
+<div class="lab" id="lab-gene">
+  <div class="lab-head"><b>জিন কাট ও পেস্ট — রিকম্বিন্যান্ট DNA ল্যাব</b><span class="tag">ধাপে ধাপে rDNA তৈরি করো</span></div>
+  <div class="lab-body">
+    <div class="stage">
+      <svg id="geneSvg" viewBox="0 0 380 230" aria-label="রিকম্বিন্যান্ট ডিএনএ তৈরির ধাপসমূহের চিত্র"></svg>
+    </div>
+    <div class="controls">
+      <div class="ctl-row">
+        <label for="geneSel">কাঙ্ক্ষিত জিন বাছো</label>
+        <select id="geneSel" class="sel"></select>
+      </div>
+      <div class="btns" id="geneBtns">
+        <button class="b on" type="button" data-st="0">১. মূল DNA</button>
+        <button class="b" type="button" data-st="1">২. কাট (রেস্ট্রিকশন)</button>
+        <button class="b" type="button" data-st="2">৩. জোড়া (লাইগেজ)</button>
+        <button class="b" type="button" data-st="3">৪. ক্লোনিং (পোষক কোষ)</button>
+      </div>
+      <div class="dna-box" id="geneSeqBox"></div>
+      <dl class="readout" id="geneRead"></dl>
+    </div>
+  </div>
+  <div class="work"><ol id="geneWork"></ol></div>
+</div>
+
+<details class="ex"><summary><span class="q">উদাহরণ ১.৭: একটি দাতা জিনের একক স্ট্র্যান্ডের সিকোয়েন্স <span class="mono">ATGGCCTTA</span>। (ক) এর পরিপূরক (complementary) স্ট্র্যান্ড কী হবে? (খ) এতে G ও C ক্ষারকের শতকরা হার কত? (গ) এটি প্লাজমিডে যুক্ত করতে কোন দুটি এনজাইম লাগে?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>দাতা জিন স্ট্র্যান্ড = <span class="mono">ATGGCCTTA</span> (মোট ৯টি ক্ষারক)।</div></div>
+<div class="row idea"><b>ধারণা</b><div>DNA-তে <span class="mono">A↔T</span> এবং <span class="mono">C↔G</span> জোড়া বাঁধে। কাটার জন্য রেস্ট্রিকশন এনজাইম ও জোড়া লাগানোর জন্য লাইগেজ এনজাইম ব্যবহৃত হয়।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+<li>প্রতিটি ক্ষারকের বিপরীত ক্ষারক বসালে পাই: <span class="mono">A→T, T→A, G→C, G→C, C→G, C→G, T→A, T→A, A→T</span> ⇒ <span class="mono">TACCGGAAT</span>।</li>
+<li>স্ট্র্যান্ডে G আছে ২টি, C আছে ২টি; মোট G+C = ৪টি। শতকরা হার = \(\frac{4}{9}\times 100\% \approx 44.44\%\)।</li>
+<li>কাটার এনজাইম: <b>রেস্ট্রিকশন এনজাইম</b>; জোড়া দেওয়ার এনজাইম: <b>লাইগেজ এনজাইম</b>।</li>
+</ol></div>
+<span class="ans">পরিপূরক স্ট্র্যান্ড TACCGGAAT; G+C হার ৪৪.৪৪%; এনজাইম দুটি হলো রেস্ট্রিকশন ও লাইগেজ।</span></div></details>
+</section>
+
+<!-- 1.7 Nanotechnology -->
+<section class="chap" id="nanotech" data-title="ন্যানোটেকনোলজি" data-n="১.৭">
+<div class="sec-head"><span class="num">১.৭</span><h2>ন্যানোটেকনোলজি<span class="en">Nanotechnology</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<div class="def"><b>ন্যানোটেকনোলজি (Nanotechnology)</b><br>
+\(1\text{ nm} = 10^{-9}\text{ m}\) (এক মিটারের এক শত কোটি ভাগের এক ভাগ)। সাধারণত <b>১ থেকে ১০০ ন্যানোমিটার</b> মাত্রায় পদার্থের পরমাণু ও অণু নিয়ন্ত্রণ করে নতুন ধর্মসম্পন্ন উপাদান, যন্ত্র বা কণা (ন্যানো-পার্টিকেল) তৈরির প্রযুক্তিই ন্যানোটেকনোলজি।</div>
+
+<p><b>কেন ন্যানো স্কেলে পদার্থের ধর্ম বদলে যায়?</b> কোনো বস্তুকে যত ছোট টুকরো করা হয়, তার আয়তনের তুলনায় পৃষ্ঠের ক্ষেত্রফল তত বেড়ে যায়। \(a\) বাহুবিশিষ্ট একটি ঘনকের পৃষ্ঠ-আয়তন অনুপাত হলো \(\frac{S}{V} = \frac{6a^2}{a^3} = \frac{6}{a}\)। ফলে ন্যানো-কণাগুলো রাসায়নিকভাবে অনেক বেশি সক্রিয় হয় এবং কোয়ান্টাম প্রভাবের কারণে রং, গলনাঙ্ক বা পরিবাহিতাও বদলে যায়।</p>
+<p><b>দুটি পদ্ধতি:</b> বড় বস্তুকে কেটে ছোট করাকে <b>টপ-ডাউন (Top-down)</b> এবং পরমাণু বা অণু সাজিয়ে বড় কাঠামো গড়াকে <b>বটম-আপ (Bottom-up)</b> পদ্ধতি বলে।</p>
+<p><b>ব্যবহার:</b> দ্রুতগতির ও কম বিদ্যুৎ-খরচের কম্পিউটার চিপ, চিকিৎসায় নির্দিষ্ট রোগাক্রান্ত কোষে ওষুধ পৌঁছানো (targeted drug delivery), খাদ্য প্যাকেজিং, উন্নত সৌরকোষ, পানি ও বায়ু দূষণ রোধে ন্যানো-ফিল্টার, সানস্ক্রিনে জিংক অক্সাইড ন্যানো-কণা এবং হালকা ও টেকসই খেলাধুলার সামগ্রী। তবে ন্যানো-কণা শ্বাস-প্রশ্বাসে শরীরে ঢুকে ক্ষতির ঝুঁকি তৈরি করতে পারে বলে নিরাপদ ব্যবহার জরুরি।</p>
+
+<!-- LAB 5: Nano Zoom -->
+<div class="lab" id="lab-nano">
+  <div class="lab-head"><b>ন্যানো জুম স্কেল</b><span class="tag">১ মিটার থেকে ১ ন্যানোমিটার পর্যন্ত ১০-এর ঘাতে জুম করো</span></div>
+  <div class="lab-body">
+    <div class="stage">
+      <svg id="nanoSvg" viewBox="0 0 380 230" aria-label="১০-এর ঘাতে ১ মিটার থেকে ১ ন্যানোমিটার পর্যন্ত জুম স্কেল"></svg>
+    </div>
+    <div class="controls">
+      <div class="ctl"><label for="nanoExp"><span>দৈর্ঘ্যের স্কেল \(10^{k}\text{ m}\)</span><output id="nanoExpo"></output></label><input id="nanoExp" type="range" min="-9" max="0" step="0.1" value="-8"></div>
+      <div class="btns" id="nanoPresets">
+        <button class="b" type="button" data-e="0">১ m (ডেস্ক)</button>
+        <button class="b" type="button" data-e="-4">১০০ µm (চুল)</button>
+        <button class="b" type="button" data-e="-7">১০০ nm (ভাইরাস)</button>
+        <button class="b on" type="button" data-e="-8">১০ nm (চিপ)</button>
+        <button class="b" type="button" data-e="-9">১ nm (ফুলারিন)</button>
+      </div>
+      <div><span class="nano-badge in" id="nanoBadge"></span></div>
+      <dl class="readout" id="nanoRead"></dl>
+    </div>
+  </div>
+  <div class="work"><ol id="nanoWork"></ol></div>
+</div>
+
+<details class="ex"><summary><span class="q">উদাহরণ ১.৮: মানুষের একটি চুলের ব্যাস \(80\text{ µm}\) এবং একটি ন্যানো-কণার ব্যাস \(10\text{ nm}\)। ন্যানো-কণাটি চুলের চেয়ে কত গুণ ছোট এবং একই আকারের ঘনক ধরলে এর পৃষ্ঠ-আয়তন অনুপাত কত গুণ বেশি?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>\(a_1 = 80\text{ µm} = 80 \times 10^{-6}\text{ m} = 8 \times 10^{-5}\text{ m}\); \(a_2 = 10\text{ nm} = 10 \times 10^{-9}\text{ m} = 10^{-8}\text{ m}\)।</div></div>
+<div class="row fm"><b>সূত্র</b><div>\(\text{দৈর্ঘ্যের অনুপাত} = \frac{a_1}{a_2}\), এবং ঘনকের \(\frac{S}{V} = \frac{6}{a}\)</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+<li>দৈর্ঘ্যের অনুপাত = \(\frac{8 \times 10^{-5}}{10^{-8}} = 8 \times 10^{3} = 8000\)।</li>
+<li>পৃষ্ঠ-আয়তন অনুপাতের তুলনা = \(\frac{6/a_2}{6/a_1} = \frac{a_1}{a_2} = 8000\)।</li>
+</ol></div>
+<span class="ans">ন্যানো-কণাটি চুলের চেয়ে ৮,০০০ গুণ ছোট এবং এর পৃষ্ঠ-আয়তন অনুপাত ৮,০০০ গুণ বেশি।</span></div></details>
+</section>
+
+<!-- 1.8 ICT Ethics & Cyber Security -->
+<section class="chap" id="ethics-cyber" data-title="নৈতিকতা ও সাইবার নিরাপত্তা" data-n="১.৮">
+<div class="sec-head"><span class="num">১.৮</span><h2>তথ্যপ্রযুক্তির নৈতিকতা ও সাইবার নিরাপত্তা<span class="en">ICT Ethics and Cyber Security</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<p>নৈতিকতা হলো উচিত ও অনুচিতের মানদণ্ড। মনে রেখো—<b>সব অনৈতিক কাজ বেআইনি নাও হতে পারে, কিন্তু সব বেআইনি কাজই অনৈতিক।</b> কম্পিউটার এথিক্স ইনস্টিটিউট (CEI, ১৯৯২) কম্পিউটার ব্যবহারকারীদের জন্য ১০টি নৈতিক নির্দেশনা তৈরি করে, যার মূল ভাব নিজের ভাষায় নিচে দেওয়া হলো:</p>
+
+<ol class="method">
+  <li><span>অন্য কারও ক্ষতি করার জন্য কম্পিউটার ব্যবহার কোরো না।</span></li>
+  <li><span>অন্যের কম্পিউটার-সংক্রান্ত কাজে অযথা হস্তক্ষেপ বা বাধা দিও না।</span></li>
+  <li><span>অনুমতি ছাড়া অন্যের ফাইল বা গোপন নথিতে প্রবেশ কোরো না।</span></li>
+  <li><span>চুরি বা প্রতারণার উদ্দেশ্যে কম্পিউটার ব্যবহার কোরো না।</span></li>
+  <li><span>মিথ্যা তথ্য বা গুজব ছড়াতে কম্পিউটার ব্যবহার কোরো না।</span></li>
+  <li><span>লাইসেন্সবিহীন সফটওয়্যার কপি বা ব্যবহার কোরো না।</span></li>
+  <li><span>বিনা অনুমতিতে অন্যের কম্পিউটার রিসোর্স (যেমন ওয়াই-ফাই বা সার্ভার) ব্যবহার কোরো না।</span></li>
+  <li><span>অন্যের মেধাস্বত্ব বা লেখা নিজের নামে চালিয়ে দিও না।</span></li>
+  <li><span>তুমি যে প্রোগ্রাম বা সিস্টেম বানাচ্ছ, সমাজের ওপর তার প্রভাব কী হবে তা আগে ভাবো।</span></li>
+  <li><span>অন্য মানুষের প্রতি শ্রদ্ধা ও বিবেচনা বজায় রেখে প্রযুক্তি ব্যবহার করো।</span></li>
+</ol>
+
+<h3>প্রচলিত সাইবার অপরাধ</h3>
+<ul>
+  <li><b>হ্যাকিং (Hacking):</b> অনুমতি ছাড়া অন্যের কম্পিউটার, নেটওয়ার্ক বা ডেটায় প্রবেশ ও নিয়ন্ত্রণ নেওয়া। (ক্ষতি না করে নিরাপত্তা ত্রুটি জানালে <i>White Hat</i>, ক্ষতির উদ্দেশ্যে করলে <i>Black Hat</i> হ্যাকার)।</li>
+  <li><b>ফিশিং (Phishing):</b> ব্যাংক বা পরিচিত প্রতিষ্ঠানের নামে নকল ই-মেইল, এসএমএস বা ওয়েবসাইট পাঠিয়ে পাসওয়ার্ড, পিন, ওটিপি বা কার্ড নম্বর চুরি করা।</li>
+  <li><b>স্প্যামিং (Spamming):</b> অনুমতি ছাড়াই অযাচিত বা বিরক্তিকর বিজ্ঞাপনী ই-মেইল বা বার্তা হাজারো মানুষকে পাঠানো।</li>
+  <li><b>সফটওয়্যার পাইরেসি (Software Piracy):</b> নির্মাতার অনুমতি বা লাইসেন্স ছাড়া সফটওয়্যার কপি, ক্র্যাক বা বিতরণ করা।</li>
+  <li><b>প্লেজিয়ারিজম (Plagiarism / কুম্ভীলকবৃত্তি):</b> অন্যের লেখা, গবেষণা বা অ্যাসাইনমেন্ট হুবহু বা সামান্য বদলে তথ্যসূত্র ছাড়া নিজের নামে চালিয়ে দেওয়া।</li>
+</ul>
+
+<h3>সাইবার নিরাপত্তা ও বাংলাদেশের সাইবার আইন</h3>
+<p>দেশের গুরুত্বপূর্ণ তথ্য পরিকাঠামো (<b>CII — Critical Information Infrastructure</b>, যেমন ব্যাংকিং, বিদ্যুৎ, টেলিযোগাযোগ) রক্ষায় প্রতিটি দেশে ন্যাশনাল সার্ট (NCIRT) কাজ করে। বাংলাদেশে বাংলাদেশ কম্পিউটার কাউন্সিল (BCC)-এর অধীনে <b>BGD e-GOV CIRT</b> এই দায়িত্ব পালন করে।</p>
+<p>বিশ্বের প্রথম সাইবার আইন ছিল যুক্তরাজ্যের <i>Computer Misuse Act 1990</i>। বাংলাদেশে সাইবার অপরাধ দমনে আইনের ধারাবাহিকতা: <b>তথ্য ও যোগাযোগ প্রযুক্তি আইন ২০০৬</b> (সংশোধিত ২০১৩) → <b>ডিজিটাল নিরাপত্তা আইন ২০১৮</b> → <b>সাইবার নিরাপত্তা আইন ২০২৩</b> → <b>সাইবার সুরক্ষা অধ্যাদেশ ২০২৫</b> (মে ২০২৫) → এবং তা রহিত করে প্রণীত <b>সাইবার সুরক্ষা আইন ২০২৬</b> (২০২৬ সালের ৮১ নং আইন, এপ্রিল ২০২৬-এ সংসদে পাস এবং ২১ মে ২০২৫ থেকে কার্যকর বলে গণ্য)। এই আইনে গুরুত্বপূর্ণ তথ্য পরিকাঠামোতে বেআইনি প্রবেশ, হ্যাকিং ও ডেটা চুরি, ডিজিটাল জালিয়াতি ও ছদ্মবেশ ধারণ, এবং আর্থিক প্রতিষ্ঠানে সাইবার প্রতারণার জন্য কারাদণ্ড ও অর্থদণ্ডের বিধান রাখা হয়েছে। (ডেটা সুরক্ষায় এনক্রিপশন কীভাবে কাজ করে তা দেখতে পারো <a href="/explore/tech/how-encryption-works/">এনক্রিপশন পাঠে</a>।)</p>
+
+<!-- LAB 6: Ethics Sort Game -->
+<div class="lab" id="lab-ethics">
+  <div class="lab-head"><b>নৈতিকতা বাছাই খেলা</b><span class="tag">৮টি দৈনন্দিন পরিস্থিতি যাচাই করো</span></div>
+  <div class="sort" id="ethicsBox"></div>
+  <div class="sort-foot">
+    <span class="small" id="ethicsScore">০/৮ সঠিক</span>
+    <button class="b" type="button" id="ethicsReset">আবার শুরু করো</button>
+  </div>
+</div>
+
+<details class="ex"><summary><span class="q">উদাহরণ ১.৯: রাফির ফোনে একটি এসএমএস এল—"আপনার মোবাইল ব্যাংকিং অ্যাকাউন্ট বন্ধ হয়ে যাচ্ছে, এখনই নিচের লিংকে পিন দিন।" অন্যদিকে তার বন্ধু অন্যের ওয়েবসাইট থেকে প্রবন্ধ কপি করে নিজের নামে জমা দিল। দুটি ঘটনা কোন ধরনের সাইবার অপরাধ এবং রাফির কী করা উচিত?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>(১) নকল লিংকে পিন চাওয়ার এসএমএস, (২) তথ্যসূত্র ছাড়া অন্যের লেখা নিজের নামে জমা দেওয়া।</div></div>
+<div class="row idea"><b>ধারণা</b><div>ছদ্মবেশে গোপন তথ্য চুরির চেষ্টা ফিশিং; অন্যের লেখা নিজের নামে চালানো প্লেজিয়ারিজম।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+<li>প্রথম ঘটনাটি <b>ফিশিং (Phishing)</b>—ভয় দেখিয়ে গোপন পিন চুরি করার কৌশল।</li>
+<li>দ্বিতীয় ঘটনাটি <b>প্লেজিয়ারিজম (Plagiarism)</b>—যা শিক্ষাক্ষেত্রে গুরুতর অনৈতিক কাজ।</li>
+<li>রাফির করণীয়: অচেনা লিংকে ক্লিক না করা, কখনো পিন বা ওটিপি শেয়ার না করা এবং প্রয়োজনে সংশ্লিষ্ট ব্যাংকের অফিশিয়াল হেল্পলাইনে যাচাই করা।</li>
+</ol></div>
+<span class="ans">প্রথমটি ফিশিং, দ্বিতীয়টি প্লেজিয়ারিজম; অচেনা লিংকে পিন না দেওয়াই নিরাপদ।</span></div></details>
+</section>
+
+<!-- 1.9 Society, Precision Agriculture, E-Services & Digital Business Models -->
+<section class="chap" id="society-economy" data-title="সমাজ, কৃষি ও ডিজিটাল অর্থনীতি" data-n="১.৯">
+<div class="sec-head"><span class="num">১.৯</span><h2>সমাজ, নির্ভুল কৃষি, ই-সেবা ও ডিজিটাল অর্থনীতি<span class="en">Society, Precision Agriculture and Digital Economy</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+
+<h3>চতুর্থ শিল্প বিপ্লব (4IR) ও সমাজে প্রভাব</h3>
+<p>অটোমেশন, কৃত্রিম বুদ্ধিমত্তা, আইওটি, রোবোটিক্স ও বিগ ডেটার সমন্বয়ে শিল্প ও সমাজে যে বড় পরিবর্তন এসেছে, ওয়ার্ল্ড ইকোনমিক ফোরামের প্রতিষ্ঠাতা <b>ক্লাউস শোয়াব</b> (২০১৬) তাকে <b>চতুর্থ শিল্প বিপ্লব (4IR বা Industry 4.0)</b> বলেছেন। এর ফলে শিক্ষা, চিকিৎসা, ব্যাংকিং ও অফিস ব্যবস্থাপনায় গতি ও স্বচ্ছতা বেড়েছে। তবে অতিরিক্ত স্ক্রিন ব্যবহারে <b>সামাজিক মাধ্যম ও গেম আসক্তি</b>, চোখের চাপ, ঘুমের ব্যাঘাত ও সাইবার অপরাধের মতো নেতিবাচক প্রভাবও দেখা যাচ্ছে—তাই প্রযুক্তির পরিমিত ও সচেতন ব্যবহার জরুরি।</p>
+
+<h3>নির্ভুল কৃষি (Precision Agriculture)</h3>
+<p>স্যাটেলাইট, ড্রোন, GPS, IoT সেন্সর ও বিগ ডেটা ব্যবহার করে জমির ঠিক কোন অংশে কতটুকু পানি, সার বা কীটনাশক দরকার তা মেপে প্রয়োগ করার পদ্ধতিই <b>নির্ভুল কৃষি</b>। যেমন মাটির আর্দ্রতা সেন্সরভিত্তিক <b>স্মার্ট সেচ ব্যবস্থা</b> কেবল জমি শুকিয়ে গেলেই পাম্প চালু করে—ফলে পানির অপচয় ও খরচ দুই-ই কমে এবং ফলন বাড়ে।</p>
+
+<h3>বাংলাদেশে প্রচলিত ই-সেবাসমূহ</h3>
+<ul>
+  <li><b>ই-ব্যাংকিং ও ক্যাশলেস লেনদেন:</b> এটিএম, ইন্টারনেট ব্যাংকিং, মোবাইল ব্যাংকিং এবং বাংলা QR কোডের মাধ্যমে দিন-রাত ২৪ ঘণ্টা লেনদেন।</li>
+  <li><b>ই-কমার্স ও এম-কমার্স:</b> ওয়েবসাইট বা মোবাইল অ্যাপের মাধ্যমে ঘরে বসে পণ্য কেনাবেচা।</li>
+  <li><b>ই-কৃষি:</b> অনলাইন ও হেল্পলাইনের মাধ্যমে আবহাওয়া, বীজ, সার ও ফসলের রোগবালাই বিষয়ে তাৎক্ষণিক পরামর্শ।</li>
+  <li><b>ই-গভর্ন্যান্স ও ই-পর্চা:</b> সরকারি সেবায় ডিজিটাল পদ্ধতি চালু করা; যেমন <b>ই-পর্চা</b> সেবার মাধ্যমে ভূমি অফিসে দীর্ঘ লাইন ছাড়াই অনলাইনে জমির খতিয়ান বা রেকর্ড সংগ্রহ করা যায়।</li>
+</ul>
+
+<h3>তথ্যপ্রযুক্তির যুগে ব্যবসা-বাণিজ্যের ৭টি মডেল</h3>
+<div class="tw"><table class="t">
+<thead><tr><th>মডেল</th><th>কীভাবে কাজ করে</th><th>উদাহরণ</th></tr></thead>
+<tbody>
+<tr><td><b>B2C (Business to Consumer)</b></td><td>ব্যবসা প্রতিষ্ঠান সরাসরি সাধারণ ক্রেতার কাছে বিক্রি করে</td><td>কোনো ব্র্যান্ডের নিজস্ব ওয়েবসাইট থেকে পোশাক বা বই কেনা</td></tr>
+<tr><td><b>B2B (Business to Business)</b></td><td>এক ব্যবসা প্রতিষ্ঠান অন্য প্রতিষ্ঠানের কাছে পণ্য বা কাঁচামাল বিক্রি করে</td><td>পোশাক কারখানা অনলাইনে সুতা বা কাপড় উৎপাদকের কাছ থেকে কেনা</td></tr>
+<tr><td><b>C2C (Consumer to Consumer)</b></td><td>এক সাধারণ ক্রেতা অন্য সাধারণ ক্রেতার কাছে নতুন বা ব্যবহৃত পণ্য বিক্রি করে</td><td>অনলাইন ক্লাসিফায়েড সাইটে নিজের পুরোনো সাইকেল বা ল্যাপটপ বিক্রি</td></tr>
+<tr><td><b>মার্কেটপ্লেস / অ্যাগ্রিগেটর</b></td><td>নিজেরা পণ্য মজুত না করে ক্রেতা-বিক্রেতা বা চালক-যাত্রীকে প্ল্যাটফর্মে যুক্ত করে কমিশন নেয়</td><td>অনলাইন শপিং মার্কেটপ্লেস, রাইড-শেয়ারিং বা ফুড ডেলিভারি অ্যাপ</td></tr>
+<tr><td><b>সাবস্ক্রিপশন (Subscription)</b></td><td>মাসিক বা বাৎসরিক নির্দিষ্ট ফির বিনিময়ে সেবা বা কনটেন্ট ব্যবহার</td><td>ভিডিও স্ট্রিমিং প্ল্যাটফর্ম বা ক্লাউড স্টোরেজ সেবা</td></tr>
+<tr><td><b>ফ্রিমিয়াম (Freemium)</b></td><td>মৌলিক সুবিধা বিনামূল্যে (Free), উন্নত ফিচারের জন্য অর্থ (Premium)</td><td>ফ্রি সংস্করণে বিজ্ঞাপনসহ গান বা ডিজাইন অ্যাপ, প্রিমিয়ামে বিজ্ঞাপনমুক্ত সুবিধা</td></tr>
+<tr><td><b>এফ-কমার্স (F-Commerce)</b></td><td>সামাজিক যোগাযোগমাধ্যম (বিশেষত ফেসবুক পেজ/গ্রুপ/লাইভ) ব্যবহার করে বিক্রি</td><td>ঘরে তৈরি খাবার, হস্তশিল্প বা পোশাক ফেসবুক পেজে অর্ডার নিয়ে বিক্রি</td></tr>
+</tbody>
+</table></div>
+
+<p><b>বাংলাদেশের আইসিটি অবকাঠামো:</b> অর্থনৈতিক উন্নয়নে ফ্রিল্যান্সিং ও আউটসোর্সিংয়ের পাশাপাশি দেশে হাই-টেক ও সফটওয়্যার টেকনোলজি পার্ক, জাতীয় ডেটা সেন্টার, স্থানীয় হার্ডওয়্যার সংযোজন, স্টার্টআপ উদ্যোগ এবং উপজেলা পর্যায় পর্যন্ত ফাইবার অপটিক সংযোগ বিস্তৃত হচ্ছে।</p>
+
+<details class="ex"><summary><span class="q">উদাহরণ ১.১০: (ক) সুমি ফেসবুক পেজে হাতে আঁকা পাঞ্জাবি বিক্রি করে। (খ) তানিম নিজের ব্যবহৃত সাইকেল একটি অনলাইন সাইটে আরেক শিক্ষার্থীর কাছে বিক্রি করল। (গ) একটি অ্যাপের নিজের কোনো গাড়ি নেই, কিন্তু চালক ও যাত্রীকে যুক্ত করে কমিশন নেয়। প্রতিটি কোন ব্যবসায়িক মডেল?</span></summary><div class="sol">
+<div class="row"><b>প্রদত্ত</b><div>তিনটি ডিজিটাল ব্যবসায়িক লেনদেনের ধরন।</div></div>
+<div class="row idea"><b>ধারণা</b><div>সামাজিক মাধ্যমে বিক্রি → এফ-কমার্স; ক্রেতা থেকে ক্রেতা → C2C; মধ্যস্থতাকারী প্ল্যাটফর্ম → অ্যাগ্রিগেটর/মার্কেটপ্লেস।</div></div>
+<div class="row"><b>ধাপ</b><ol class="steps">
+<li>(ক) ফেসবুক পেজ ব্যবহার করে সরাসরি বিক্রি → <b>এফ-কমার্স (F-Commerce)</b>।</li>
+<li>(খ) একজন সাধারণ মানুষ আরেকজন সাধারণ মানুষের কাছে ব্যবহৃত পণ্য বিক্রি করছে → <b>C2C (Consumer to Consumer)</b>।</li>
+<li>(গ) নিজস্ব গাড়ি ছাড়াই চালক-যাত্রী যুক্ত করে কমিশন নেওয়া → <b>অ্যাগ্রিগেটর / মার্কেটপ্লেস মডেল</b>।</li>
+</ol></div>
+<span class="ans">(ক) এফ-কমার্স, (খ) C2C, (গ) অ্যাগ্রিগেটর / মার্কেটপ্লেস মডেল।</span></div></details>
+</section>
+
+<!-- Formula & Key Rules Sheet -->
+<section class="chap" id="formulas" data-title="সূত্র ও মূল নিয়ম" data-n="সূত্র">
+<div class="sec-head"><span class="num">সূত্র</span><h2>প্রয়োজনীয় সূত্র ও মূল নিয়মাবলি<span class="en">Formulas and key rules</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<input id="fq" class="fsearch" type="search" placeholder="সূত্র বা বিষয়ের নাম লেখো (যেমন: ন্যানো, রোবট, FAR, DNA)">
+<div class="flist" id="flist">
+<div class="fitem"><div class="fn">ন্যানোমিটার ও ন্যানো স্কেল</div><div class="eq">\(1\text{ nm} = 10^{-9}\text{ m}\), ন্যানো পরিসর: \(1\text{–}100\text{ nm}\)</div><div class="fw">ন্যানোটেকনোলজির দৈর্ঘ্য রূপান্তর ও পরিসর যাচাইয়ে।</div></div>
+<div class="fitem"><div class="fn">পৃষ্ঠ-আয়তন অনুপাত (ঘনক)</div><div class="eq">\(\frac{S}{V} = \frac{6a^2}{a^3} = \frac{6}{a}\)</div><div class="fw">ন্যানো স্কেলে বাহু \(a\) ছোট হলে রাসায়নিক সক্রিয়তা কেন বাড়ে তা বোঝাতে।</div></div>
+<div class="fitem"><div class="fn">বায়োমেট্রিক ম্যাচ স্কোর</div><div class="eq">\(\text{স্কোর} = \frac{\text{মিল বিন্দু}}{\text{মোট বিন্দু}} \times 100\%\)</div><div class="fw">স্কোর থ্রেশহোল্ডের সমান বা বেশি হলে অনুমোদন মেলে।</div></div>
+<div class="fitem"><div class="fn">FAR বনাম FRR</div><div class="eq">থ্রেশহোল্ড বাড়লে FAR কমে, FRR বাড়ে</div><div class="fw">নিরাপত্তা (কম FAR) ও ব্যবহারযোগ্যতার (কম FRR) ভারসাম্য নির্ণয়ে।</div></div>
+<div class="fitem"><div class="fn">দুই-জয়েন্ট রোবট আর্মের নাগাল</div><div class="eq">\(|L_1 - L_2| \le r \le L_1 + L_2\)</div><div class="fw">লক্ষ্যবস্তু রোবট আর্মের নাগালের ভেতরে আছে কি না যাচাই করতে।</div></div>
+<div class="fitem"><div class="fn">রোবট আর্মের প্রান্তবিন্দু</div><div class="eq">\(x_2 = L_1\cos\theta_1 + L_2\cos(\theta_1+\theta_2),\; y_2 = L_1\sin\theta_1 + L_2\sin(\theta_1+\theta_2)\)</div><div class="fw">জয়েন্টের কোণ থেকে রোবট আর্মের মাথার অবস্থান বের করতে।</div></div>
+<div class="fitem"><div class="fn">DNA ক্ষারক জোড়া নিয়ম</div><div class="eq">A ↔ T এবং C ↔ G</div><div class="fw">বায়োইনফরমেটিক্স ও জেনেটিক ইঞ্জিনিয়ারিংয়ে পরিপূরক স্ট্র্যান্ড নির্ণয়ে।</div></div>
+<div class="fitem"><div class="fn">বিশ্বগ্রামের ৫টি উপাদান</div><div class="eq">হার্ডওয়্যার, সফটওয়্যার, কানেক্টিভিটি, ডেটা, মানুষের সক্ষমতা</div><div class="fw">কানেক্টিভিটি বিশ্বগ্রামের সবচেয়ে গুরুত্বপূর্ণ উপাদান।</div></div>
+<div class="fitem"><div class="fn">বিগ ডেটার ৫V</div><div class="eq">Volume, Velocity, Variety, Veracity, Value</div><div class="fw">বিগ ডেটার পাঁচটি মূল বৈশিষ্ট্য মনে রাখতে।</div></div>
+<div class="fitem"><div class="fn">SDLC-এর ৬টি ধাপ</div><div class="eq">বিশ্লেষণ → ডিজাইন → ডেভেলপমেন্ট → টেস্টিং → ডিপ্লয়মেন্ট → রক্ষণাবেক্ষণ</div><div class="fw">সফটওয়্যার ইঞ্জিনিয়ারিংয়ের জীবনচক্রের ক্রম।</div></div>
+<div class="fitem"><div class="fn">বাংলাদেশের সাইবার আইনের ক্রম</div><div class="eq">আইসিটি আইন ২০০৬ → ডিজিটাল নিরাপত্তা ২০১৮ → সাইবার নিরাপত্তা ২০২৩ → অধ্যাদেশ ২০২৫ → সাইবার সুরক্ষা আইন ২০২৬</div><div class="fw">বর্তমান আইন: সাইবার সুরক্ষা আইন, ২০২৬ (২০২৬ সালের ৮১ নং আইন)।</div></div>
+</div>
+<p class="small" id="fnone" hidden>কোনো সূত্র মেলেনি।</p>
+</section>
+
+<!-- 4 Creative Questions -->
+<section class="chap" id="cq" data-title="সৃজনশীল প্রশ্ন" data-n="CQ">
+<div class="sec-head"><span class="num">CQ</span><h2>সৃজনশীল প্রশ্ন<span class="en">Creative questions with full answers</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>প্রতিটি উদ্দীপক মনোযোগ দিয়ে পড়ে আগে নিজে উত্তর ভাবো, তারপর সমাধান খুলে মিলিয়ে নাও।</p>
+
+<div class="cq-box">
+  <h3>সৃজনশীল প্রশ্ন ১</h3>
+  <div class="cq-stem">একটি গবেষণাগারের প্রধান দরজায় ১২টি মিনিউশিয়া বিন্দুভিত্তিক ফিঙ্গারপ্রিন্ট স্ক্যানার বসানো আছে এবং এর থ্রেশহোল্ড ৭৫%। একদিন গবেষক ড. মাহবুবের আঙুলে সামান্য ক্ষত থাকায় মাত্র ৮টি বিন্দু মিলেছে এবং দরজা খোলেনি। অন্যদিকে একজন অপরিচিত ব্যক্তির ৫টি বিন্দু মিলেছে। বিরক্ত হয়ে ড. মাহবুব থ্রেশহোল্ড কমিয়ে ৬৫% করার অথবা চোখের আইরিশ স্ক্যানার বসানোর প্রস্তাব দিলেন।</div>
+  <ol class="cq-qs">
+    <li><b>ক.</b> বায়োমেট্রিক্স কী? (১)</li>
+    <li><b>খ.</b> "সব অনৈতিক কাজ বেআইনি নয়, কিন্তু সব বেআইনি কাজই অনৈতিক"—ব্যাখ্যা করো। (২)</li>
+    <li><b>গ.</b> ড. মাহবুব ও অপরিচিত ব্যক্তির ম্যাচ স্কোর নির্ণয় করো এবং ৭৫% থ্রেশহোল্ডে কী ধরনের ত্রুটি ঘটেছে তা ব্যাখ্যা করো। (৩)</li>
+    <li><b>ঘ.</b> গবেষণাগারের নিরাপত্তার জন্য থ্রেশহোল্ড ৬৫% করা এবং আইরিশ স্ক্যানার বসানো—দুটি প্রস্তাবের যৌক্তিকতা বিশ্লেষণ করো। (৪)</li>
+  </ol>
+  <details class="ex"><summary><span class="q">পূর্ণ উত্তর দেখো (সৃজনশীল ১)</span></summary><div class="sol">
+    <div class="row"><b>ক</b><div>মানুষের দৈহিক গঠন বা আচরণগত অনন্য বৈশিষ্ট্য পরিমাপ করে পরিচয় শনাক্ত বা যাচাই করার প্রযুক্তিকে বায়োমেট্রিক্স বলে।</div></div>
+    <div class="row"><b>খ</b><div>নৈতিকতা হলো সামাজিক ও মানবিক উচিত-অনুচিতের বোধ, আর আইন হলো রাষ্ট্রের বাধ্যতামূলক বিধি। যেমন কোনো সহপাঠীকে অকারণে কটু কথা বলা অনৈতিক হলেও সবসময় দণ্ডনীয় অপরাধ নাও হতে পারে; কিন্তু হ্যাকিং বা চুরি যেমন বেআইনি, তেমনি তা নৈতিকভাবেও অন্যায়।</div></div>
+    <div class="row"><b>গ</b><div>মোট বিন্দু = ১২।<br>ড. মাহবুবের ম্যাচ স্কোর = \(\frac{8}{12}\times 100\% \approx 66.67\%\)।<br>অপরিচিত ব্যক্তির ম্যাচ স্কোর = \(\frac{5}{12}\times 100\% \approx 41.67\%\)।<br>থ্রেশহোল্ড ৭৫% হওয়ায় বৈধ ব্যবহারকারী ড. মাহবুবের স্কোর (\(66.67\% &lt; 75\%\)) বাদ পড়েছে—এটি <b>ভুল প্রত্যাখ্যান (False Reject / FRR)</b>। অপরিচিত ব্যক্তি (\(41.67\% &lt; 75\%\)) সঠিকভাবেই প্রত্যাখ্যাত হয়েছেন।</div></div>
+    <div class="row"><b>ঘ</b><div>থ্রেশহোল্ড ৬৫% করলে ড. মাহবুবের স্কোর (\(66.67\% \ge 65\%\)) অনুমোদিত হবে এবং অপরিচিত ব্যক্তি (\(41.67\% &lt; 65\%\)) তখনও আটকে থাকবেন। তবে থ্রেশহোল্ড বেশি কমালে ভবিষ্যতে FAR (ভুল অনুমোদন) বাড়ার ঝুঁকি থাকে। অন্যদিকে <b>আইরিশ স্ক্যান</b> একটি উচ্চ-নির্ভুল শরীরবৃত্তীয় বায়োমেট্রিক্স, যা হাতের ক্ষত, ধুলা বা ঘামে প্রভাবিত হয় না এবং নকল করা প্রায় অসম্ভব। তাই উচ্চ নিরাপত্তার গবেষণাগারের জন্য আইরিশ স্ক্যানার (বা ফিঙ্গারপ্রিন্টের সাথে বিকল্প হিসেবে আইরিশ) যুক্ত করাই সবচেয়ে যৌক্তিক।</div></div>
+  </div></details>
+</div>
+
+<div class="cq-box">
+  <h3>সৃজনশীল প্রশ্ন ২</h3>
+  <div class="cq-stem">একটি আধুনিক অটোমোবাইল কারখানায় নতুন কর্মীদের ঝালাই (ওয়েল্ডিং) শেখাতে বিশেষ হেডসেট ও ডেটা গ্লাভস ব্যবহার করা হয়। আর মূল কারখানার উচ্চ-তাপমাত্রার অংশে \(L_1 = 80\text{ cm}\) ও \(L_2 = 60\text{ cm}\) বাহুবিশিষ্ট একটি দুই-জয়েন্ট রোবট আর্ম কাজ করে।</div>
+  <ol class="cq-qs">
+    <li><b>ক.</b> টেলিপ্রেজেন্স কী? (১)</li>
+    <li><b>খ.</b> ঝুঁকিপূর্ণ কাজে মানুষের বদলে রোবট ব্যবহার করা হয় কেন? (২)</li>
+    <li><b>গ.</b> রোবট আর্মটির \(\theta_1 = 0^\circ\) ও \(\theta_2 = 90^\circ\) হলে প্রান্তবিন্দুর অবস্থান \((x_2, y_2)\) ও মূলবিন্দু থেকে দূরত্ব \(r\) নির্ণয় করো। এটি কি \((120, 90)\text{ cm}\) বিন্দুতে পৌঁছাতে পারবে? (৩)</li>
+    <li><b>ঘ.</b> নতুন কর্মীদের প্রশিক্ষণে ব্যবহৃত প্রযুক্তিটি কীভাবে দুর্ঘটনা ও খরচ কমাতে ভূমিকা রাখে তা বিশ্লেষণ করো। (৪)</li>
+  </ol>
+  <details class="ex"><summary><span class="q">পূর্ণ উত্তর দেখো (সৃজনশীল ২)</span></summary><div class="sol">
+    <div class="row"><b>ক</b><div>ভার্চুয়াল রিয়েলিটির কৃত্রিম ত্রিমাত্রিক পরিবেশে ব্যবহারকারীর নিজেকে শারীরিকভাবে উপস্থিত মনে করার অনুভূতিকে টেলিপ্রেজেন্স বলে।</div></div>
+    <div class="row"><b>খ</b><div>উচ্চ তাপমাত্রা, বিষাক্ত গ্যাস, তেজস্ক্রিয়তা বা বিস্ফোরণের ঝুঁকি মানুষের প্রাণহানি ঘটাতে পারে। রোবট ক্লান্তি ছাড়াই এসব পরিবেশে নিখুঁতভাবে একটানা কাজ করতে পারে, ফলে মানুষের জীবন সুরক্ষিত থাকে।</div></div>
+    <div class="row"><b>গ</b><div>এখানে \(L_1 = 80\text{ cm}\), \(L_2 = 60\text{ cm}\), \(\theta_1 = 0^\circ\), \(\theta_2 = 90^\circ\)।<br>
+    \(x_2 = 80\cos 0^\circ + 60\cos 90^\circ = 80 + 0 = 80\text{ cm}\)।<br>
+    \(y_2 = 80\sin 0^\circ + 60\sin 90^\circ = 0 + 60 = 60\text{ cm}\)।<br>
+    দূরত্ব \(r = \sqrt{80^2 + 60^2} = \sqrt{10000} = 100\text{ cm}\)।<br>
+    সর্বোচ্চ নাগাল \(r_{\max} = 80 + 60 = 140\text{ cm}\)। লক্ষ্য \((120, 90)\text{ cm}\)-এর দূরত্ব \(\sqrt{120^2 + 90^2} = \sqrt{22500} = 150\text{ cm} &gt; 140\text{ cm}\), তাই রোবট আর্মটি সেখানে পৌঁছাতে পারবে না।</div></div>
+    <div class="row"><b>ঘ</b><div>উদ্দীপকে কর্মীদের প্রশিক্ষণে <b>ভার্চুয়াল রিয়েলিটি (VR)</b> ব্যবহৃত হয়েছে। বাস্তব ওয়েল্ডিংয়ে আগুন, ধোঁয়া ও বৈদ্যুতিক শকের ঝুঁকি থাকে এবং প্রতিবার ধাতব পাত ও রড নষ্ট হয়। VR সিমুলেটরে HMD ও ডেটা গ্লাভস ব্যবহার করে কর্মীরা ঝুঁকিমুক্ত ৩ডি পরিবেশে যতবার খুশি ভুল করে শিখতে পারে—কোনো কাঁচামাল নষ্ট হয় না এবং দুর্ঘটনার আশঙ্কা শূন্যে নেমে আসে।</div></div>
+  </div></details>
+</div>
+
+<div class="cq-box">
+  <h3>সৃজনশীল প্রশ্ন ৩</h3>
+  <div class="cq-stem">খুলনার উপকূলীয় লবণাক্ত জমির জন্য বিজ্ঞানীরা কম্পিউটারে জিনোম ডেটাবেজ বিশ্লেষণ করে একটি লবণ-সহিষ্ণু জিন শনাক্ত করেন এবং তা ধানের কোষে প্রবেশ করিয়ে নতুন জাত উদ্ভাবন করেন। পাশাপাশি আরেকটি দল \(20\text{ nm}\) ব্যাসের ন্যানো-সার কণা নিয়ে গবেষণা করছে, যা ফসলের পাতায় দ্রুত শোষিত হয়।</div>
+  <ol class="cq-qs">
+    <li><b>ক.</b> রিকম্বিন্যান্ট DNA (rDNA) কী? (১)</li>
+    <li><b>খ.</b> ন্যানো স্কেলে পদার্থের রাসায়নিক সক্রিয়তা বেড়ে যায় কেন? (২)</li>
+    <li><b>গ.</b> উদ্দীপকের প্রথম অংশে ব্যবহৃত দুটি প্রযুক্তির নাম উল্লেখ করে তাদের ভূমিকা ব্যাখ্যা করো। (৩)</li>
+    <li><b>ঘ.</b> \(80\text{ µm}\) ব্যাসের চুলের তুলনায় উদ্দীপকের ন্যানো-সার কণাটি কত গুণ ছোট তা হিসাব করো এবং কৃষিতে এই প্রযুক্তির সম্ভাবনা ও সতর্কতা মূল্যায়ন করো। (৪)</li>
+  </ol>
+  <details class="ex"><summary><span class="q">পূর্ণ উত্তর দেখো (সৃজনশীল ৩)</span></summary><div class="sol">
+    <div class="row"><b>ক</b><div>জেনেটিক ইঞ্জিনিয়ারিংয়ের মাধ্যমে দুটি ভিন্ন উৎসের DNA জোড়া লাগিয়ে তৈরি নতুন DNA অণুকে রিকম্বিন্যান্ট DNA (rDNA) বলে।</div></div>
+    <div class="row"><b>খ</b><div>ঘনকের পৃষ্ঠ-আয়তন অনুপাত \(\frac{S}{V} = \frac{6}{a}\)। কণার আকার \(a\) ন্যানো স্কেলে নেমে এলে আয়তনের তুলনায় পৃষ্ঠের ক্ষেত্রফল বহুগুণ বেড়ে যায়, ফলে বিক্রিয়ায় অংশ নেওয়ার মতো পৃষ্ঠ-পরমাণুর সংখ্যা বেড়ে রাসায়নিক সক্রিয়তা বৃদ্ধি পায়।</div></div>
+    <div class="row"><b>গ</b><div>প্রথম অংশে দুটি প্রযুক্তি ব্যবহৃত হয়েছে: (১) কম্পিউটারে জিনোম ডেটাবেজ বিশ্লেষণ হলো <b>বায়োইনফরমেটিক্স</b>, যা বিপুল জৈব ডেটা থেকে কাঙ্ক্ষিত লবণ-সহিষ্ণু জিন খুঁজে বের করতে সাহায্য করেছে; (২) জিনটি ধানের কোষে প্রবেশ করিয়ে নতুন জাত উদ্ভাবন হলো <b>জেনেটিক ইঞ্জিনিয়ারিং</b>, যা লবণাক্ত জমিতে খাদ্য উৎপাদন বাড়ায়।</div></div>
+    <div class="row"><b>ঘ</b><div>চুলের ব্যাস \(a_1 = 80\text{ µm} = 80\times 10^{-6}\text{ m} = 8\times 10^{-5}\text{ m}\); ন্যানো-সার কণা \(a_2 = 20\text{ nm} = 20\times 10^{-9}\text{ m} = 2\times 10^{-8}\text{ m}\)।<br>
+    অনুপাত = \(\frac{8\times 10^{-5}}{2\times 10^{-8}} = 4000\)। অর্থাৎ ন্যানো-সার কণাটি চুলের চেয়ে <b>৪,০০০ গুণ ছোট</b> এবং এর পৃষ্ঠ-আয়তন অনুপাত ৪,০০০ গুণ বেশি।<br>
+    <b>সম্ভাবনা ও সতর্কতা:</b> কম সারে বেশি পুষ্টি পৌঁছানো ও পরিবেশদূষণ কমানো সম্ভব; তবে ন্যানো-কণা মাটি, পানি ও খাদ্যশৃঙ্খলে দীর্ঘমেয়াদে কী প্রভাব ফেলে তা পরীক্ষা করে নিরাপদ মাত্রায় প্রয়োগ করা আবশ্যক।</div></div>
+  </div></details>
+</div>
+
+<div class="cq-box">
+  <h3>সৃজনশীল প্রশ্ন ৪</h3>
+  <div class="cq-stem">কলেজছাত্র অরিত্র নিজের পড়াশোনার ফাঁকে ফেসবুক পেজ খুলে হাতের তৈরি নোটবুক বিক্রি করে। তার এক বন্ধু অনলাইনে একটি বড় প্ল্যাটফর্মের মাধ্যমে শত শত দোকানদার ও ক্রেতাকে যুক্ত করে প্রতিটি বিক্রিতে কমিশন নেয়। একদিন অরিত্রর পেজের মতো হুবহু নকল পেজ খুলে একটি চক্র ক্রেতাদের কাছ থেকে বিকাশ পিন নেওয়ার চেষ্টা করে।</div>
+  <ol class="cq-qs">
+    <li><b>ক.</b> সফটওয়্যার পাইরেসি কী? (১)</li>
+    <li><b>খ.</b> ফ্রিমিয়াম ও সাবস্ক্রিপশন মডেলের মধ্যে পার্থক্য লেখো। (২)</li>
+    <li><b>গ.</b> অরিত্র ও তার বন্ধুর ব্যবসার মডেল দুটি চিহ্নিত করে ব্যাখ্যা করো। (৩)</li>
+    <li><b>ঘ.</b> অরিত্রর সাথে ঘটে যাওয়া ঘটনাটি কোন ধরনের সাইবার অপরাধ? বাংলাদেশের বর্তমান সাইবার আইন ও সচেতনতার আলোকে এর প্রতিকার বিশ্লেষণ করো। (৪)</li>
+  </ol>
+  <details class="ex"><summary><span class="q">পূর্ণ উত্তর দেখো (সৃজনশীল ৪)</span></summary><div class="sol">
+    <div class="row"><b>ক</b><div>সফটওয়্যার নির্মাতার অনুমতি বা বৈধ লাইসেন্স ছাড়া সফটওয়্যার কপি, ক্র্যাক বা বিতরণ করাকে সফটওয়্যার পাইরেসি বলে।</div></div>
+    <div class="row"><b>খ</b><div>সাবস্ক্রিপশন মডেলে সেবা ব্যবহার করতে নিয়মিত মাসিক বা বাৎসরিক ফি দিতে হয়। অন্যদিকে ফ্রিমিয়াম (Free + Premium) মডেলে মূল সেবাটি বিনামূল্যে ব্যবহার করা যায়, কেবল উন্নত বা বিজ্ঞাপনমুক্ত সুবিধার জন্য অর্থ দিতে হয়।</div></div>
+    <div class="row"><b>গ</b><div>অরিত্র ফেসবুক পেজের মাধ্যমে সরাসরি পণ্য বিক্রি করায় তার ব্যবসাটি <b>এফ-কমার্স (F-Commerce)</b> মডেল। আর তার বন্ধু নিজে পণ্য মজুত না করে বহু দোকানদার ও ক্রেতাকে এক প্ল্যাটফর্মে যুক্ত করে কমিশন নেওয়ায় সেটি <b>মার্কেটপ্লেস বা অ্যাগ্রিগেটর মডেল</b>।</div></div>
+    <div class="row"><b>ঘ</b><div>নকল পেজ খুলে ছদ্মবেশে ক্রেতাদের পিন চুরির চেষ্টা <b>ফিশিং (Phishing)</b> ও ডিজিটাল প্রতারণা। বাংলাদেশের বর্তমান <b>সাইবার সুরক্ষা আইন, ২০২৬</b> অনুযায়ী ডিজিটাল মাধ্যমে ছদ্মবেশ ধারণ, প্রতারণা ও আর্থিক জালিয়াতি শাস্তিযোগ্য অপরাধ। প্রতিকারে অরিত্রকে পেজে সতর্কতামূলক পোস্ট দিতে হবে, ক্রেতাদের কখনো পিন বা ওটিপি না দেওয়ার পরামর্শ দিতে হবে, নকল পেজ রিপোর্ট করতে হবে এবং প্রয়োজনে আইনশৃঙ্খলা বাহিনী ও BGD e-GOV CIRT-এর সহায়তা নিতে হবে।</div></div>
+  </div></details>
+</div>
+</section>
+
+<!-- 22 MCQs -->
+<section class="chap" id="mcq" data-title="MCQ অনুশীলন" data-n="MCQ">
+<div class="sec-head"><span class="num">MCQ</span><h2>বহুনির্বাচনি অনুশীলন<span class="en">Practice quiz with explanations</span></h2><button class="done-btn" type="button">পড়া শেষ</button></div>
+<p>একটি অপশনে চাপলেই ঠিক-ভুল ও ব্যাখ্যা দেখাবে।</p>
+<div class="mcq" id="mcqList"></div>
+<div class="score"><span id="mcqScore">০/০ সঠিক</span><button type="button" id="mcqReset">আবার শুরু</button></div>
+</section>
+
+<footer>
+<p><a href="/hsc/ict/">← সব অধ্যায়: তথ্য ও যোগাযোগ প্রযুক্তি</a> · <a href="/hsc/ict/database-management-system/">ডেটাবেজ ম্যানেজমেন্ট</a> · <a href="/">Scholar হোম</a></p>
+</footer>
+</main>
+</div>
+
+<script src="/assets/js/lib/ict-world.js"></script>
+<script src="/assets/js/chapter.js"></script>
+<script>
+(function () {
+  const { $, $$, bn, fmt, el, arrow, text, readout, work, bindRange, loop, reduced } = Scholar;
+  const W = window.IctWorld;
+
+  /* ---------- 1. Hero Hook: A day in Rangpur ---------- */
+  (function initHook() {
+    const strip = $('#dayStrip');
+    const techEl = $('#dayTech'), linkEl = $('#dayLink'), titleEl = $('#dayTitle');
+    const sumEl = $('#daySummary'), howEl = $('#dayHow');
+    let cur = 0;
+
+    function show(idx) {
+      cur = idx;
+      const m = W.DAY_MOMENTS[idx];
+      techEl.textContent = m.tech + ' · ' + m.domain;
+      linkEl.setAttribute('href', m.section);
+      titleEl.textContent = m.time + ' — ' + m.title;
+      sumEl.textContent = m.summary;
+      howEl.textContent = 'পেছনের প্রযুক্তি: ' + m.how;
+      $$('.day-btn', strip).forEach((b, i) => {
+        b.classList.toggle('on', i === idx);
+        b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      });
+    }
+
+    W.DAY_MOMENTS.forEach((m, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'day-btn' + (i === 0 ? ' on' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+      b.innerHTML = '<span class="tm">' + m.time + '</span><span class="tt">' + m.title + '</span>';
+      b.addEventListener('click', () => show(i));
+      strip.appendChild(b);
+    });
+    show(0);
+  })();
+
+  /* ---------- 2. Robot Arm Lab ---------- */
+  (function initRobot() {
+    const svg = $('#armSvg');
+    const L1 = 90, L2 = 70;
+    let tx = 95, ty = 95;
+    let curT1 = 30, curT2 = 60;
+    const t1Ctl = bindRange('armT1', '°', () => {
+      anim.stop();
+      curT1 = +$('#armT1').value;
+      draw();
+    });
+    const t2Ctl = bindRange('armT2', '°', () => {
+      anim.stop();
+      curT2 = +$('#armT2').value;
+      draw();
+    });
+
+    let startT1 = 30, startT2 = 60, goalT1 = 30, goalT2 = 60, animT = 0;
+    const anim = loop(dt => {
+      animT += dt;
+      const u = Math.min(1, animT / 0.65);
+      const ease = 1 - Math.pow(1 - u, 3);
+      curT1 = startT1 + (goalT1 - startT1) * ease;
+      curT2 = startT2 + (goalT2 - startT2) * ease;
+      $('#armT1').value = Math.round(curT1);
+      $('#armT2').value = Math.round(curT2);
+      $('#armT1o').textContent = fmt(curT1, 0) + '°';
+      $('#armT2o').textContent = fmt(curT2, 0) + '°';
+      draw();
+      return u < 1;
+    });
+
+    function draw() {
+      const f = W.armForward(L1, L2, curT1, curT2);
+      const ik = W.armInverse(tx, ty, L1, L2);
+      const dist = W.armDistance(f.x2, f.y2, tx, ty);
+
+      svg.textContent = '';
+      const ox = 190, oy = 212, sc = 1.05;
+      const px = x => ox + x * sc;
+      const py = y => oy - y * sc;
+
+      // Reach rings (rMax and rMin)
+      el('path', {
+        d: 'M ' + px(-f.rMax) + ' ' + oy + ' A ' + (f.rMax * sc) + ' ' + (f.rMax * sc) + ' 0 0 1 ' + px(f.rMax) + ' ' + oy,
+        fill: 'none', style: 'stroke:var(--grid-strong)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4'
+      }, svg);
+      el('path', {
+        d: 'M ' + px(-f.rMin) + ' ' + oy + ' A ' + (f.rMin * sc) + ' ' + (f.rMin * sc) + ' 0 0 1 ' + px(f.rMin) + ' ' + oy,
+        fill: 'none', style: 'stroke:var(--grid-strong)', 'stroke-width': 1.2, 'stroke-dasharray': '3 3'
+      }, svg);
+      // Floor line
+      el('line', { x1: 16, y1: oy, x2: 364, y2: oy, style: 'stroke:var(--muted)', 'stroke-width': 2 }, svg);
+      // Base mount
+      el('rect', { x: ox - 20, y: oy, width: 40, height: 14, rx: 4, style: 'fill:var(--muted)' }, svg);
+
+      // Target marker (placed cleanly inside viewBox)
+      const tpx = Math.max(22, Math.min(358, px(tx)));
+      const tpy = Math.max(22, Math.min(oy - 6, py(ty)));
+      el('circle', {
+        cx: tpx, cy: tpy, r: 9,
+        style: 'fill:' + (ik.reachable ? 'var(--good-bg)' : 'var(--bad-bg)') + ';stroke:' + (ik.reachable ? 'var(--good)' : 'var(--bad)'),
+        'stroke-width': 2.2
+      }, svg);
+      text(svg, tpx + (tx > 70 ? -52 : 13), tpy - 11, 'লক্ষ্য', ik.reachable ? '--good' : '--bad');
+
+      // Arm links
+      const j1x = px(f.x1), j1y = py(f.y1);
+      const j2x = px(f.x2), j2y = py(f.y2);
+      el('line', { x1: ox, y1: oy, x2: j1x, y2: j1y, style: 'stroke:var(--a)', 'stroke-width': 8, 'stroke-linecap': 'round' }, svg);
+      el('line', { x1: j1x, y1: j1y, x2: j2x, y2: j2y, style: 'stroke:var(--b)', 'stroke-width': 6.5, 'stroke-linecap': 'round' }, svg);
+
+      // Joints & end-effector
+      el('circle', { cx: ox, cy: oy, r: 7, style: 'fill:var(--paper);stroke:var(--ink);stroke-width:2.5' }, svg);
+      el('circle', { cx: j1x, cy: j1y, r: 6, style: 'fill:var(--paper);stroke:var(--ink);stroke-width:2.2' }, svg);
+      el('circle', { cx: j2x, cy: j2y, r: 5.5, style: 'fill:var(--r)' }, svg);
+
+      // Clean legend at top-left
+      text(svg, 14, 20, 'L1=90 cm, L2=70 cm (সর্বোচ্চ ১৬০ cm)', '--muted');
+
+      const msgEl = $('#armMsg');
+      if (!ik.reachable) {
+        msgEl.className = 'verdict no';
+        msgEl.textContent = 'লক্ষ্য নাগালের বাইরে! দূরত্ব ' + bn(fmt(ik.r, 1)) + ' cm (সর্বোচ্চ নাগাল ' + bn(ik.rMax) + ' cm)।';
+      } else if (dist <= 4) {
+        msgEl.className = 'verdict ok';
+        msgEl.textContent = 'সফল! রোবটের মাথা লক্ষ্যবস্তু স্পর্শ করেছে (ত্রুটি ' + bn(fmt(dist, 1)) + ' cm)।';
+      } else {
+        msgEl.className = 'verdict warn';
+        msgEl.textContent = 'লক্ষ্য নাগালের ভেতরে আছে—কোণ ঘোরাও বা "কন্ট্রোলার দিয়ে লক্ষ্যে যাও" বোতামে চাপো।';
+      }
+
+      readout($('#armRead'), [
+        ['প্রান্তবিন্দু (x₂, y₂)', '(' + fmt(f.x2, 1) + ', ' + fmt(f.y2, 1) + ') cm'],
+        ['লক্ষ্যের অবস্থান', '(' + fmt(tx, 0) + ', ' + fmt(ty, 0) + ') cm · r = ' + fmt(ik.r, 1) + ' cm'],
+        ['লক্ষ্য থেকে দূরত্ব', fmt(dist, 1) + ' cm'],
+        ['নাগালের সীমা', fmt(f.rMin, 0) + ' থেকে ' + fmt(f.rMax, 0) + ' cm']
+      ]);
+
+      work($('#armWork'), [
+        ['সেন্সর (Sensor): লক্ষ্যের অবস্থান ও দূরত্ব মাপে', 'r = √(' + fmt(tx, 0) + '² + ' + fmt(ty, 0) + '²) = ' + fmt(ik.r, 2) + ' cm'],
+        ['কন্ট্রোলার (Controller): নাগাল ও কোণ যাচাই করে', ik.reachable ? 'নাগালে আছে → প্রয়োজনে θ₁=' + fmt(ik.deg1, 1) + '°, θ₂=' + fmt(ik.deg2, 1) + '°' : 'r > ' + fmt(f.rMax, 0) + ' cm → নাগালের বাইরে, অ্যাকচুয়েটর থামিয়ে রাখে'],
+        ['অ্যাকচুয়েটর (Actuator): বর্তমান কোণে প্রান্তবিন্দু', 'x₂ = 90 cos(' + fmt(curT1, 0) + '°) + 70 cos(' + fmt(curT1 + curT2, 0) + '°) = ' + fmt(f.x2, 1) + ' cm, y₂ = ' + fmt(f.y2, 1) + ' cm']
+      ]);
+    }
+
+    $$('#armPresets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        anim.stop();
+        $$('#armPresets button').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        tx = +btn.dataset.tx;
+        ty = +btn.dataset.ty;
+        draw();
+      });
+    });
+
+    $('#armAuto').addEventListener('click', () => {
+      const ik = W.armInverse(tx, ty, L1, L2);
+      if (!ik || !ik.reachable) { draw(); return; }
+      if (reduced) {
+        curT1 = ik.deg1; curT2 = ik.deg2;
+        $('#armT1').value = Math.round(curT1);
+        $('#armT2').value = Math.round(curT2);
+        $('#armT1o').textContent = fmt(curT1, 0) + '°';
+        $('#armT2o').textContent = fmt(curT2, 0) + '°';
+        draw();
+      } else {
+        startT1 = curT1; startT2 = curT2;
+        goalT1 = ik.deg1; goalT2 = ik.deg2;
+        animT = 0;
+        anim.reset();
+        anim.start();
+      }
+    });
+
+    t1Ctl.upd();
+    t2Ctl.upd();
+  })();
+
+  /* ---------- 3. Biometric Matcher Lab ---------- */
+  (function initBio() {
+    const svg = $('#bioSvg');
+    let profile = W.BIOMETRIC_PROFILES[0];
+    let flags = profile.matches.slice();
+    let thr = 75;
+
+    const thrCtl = bindRange('bioThr', '%', () => {
+      thr = +$('#bioThr').value;
+      draw();
+    });
+
+    function drawPrint(cx, cy, label, interactive) {
+      el('rect', { x: cx - 72, y: cy - 88, width: 144, height: 184, rx: 22, style: 'fill:var(--sheet);stroke:var(--rule);stroke-width:1.5' }, svg);
+      // Stylized fingerprint ridges
+      for (let r = 18; r <= 62; r += 11) {
+        el('ellipse', { cx, cy: cy + 4, rx: r * 0.85, ry: r * 1.15, fill: 'none', style: 'stroke:var(--grid-strong)', 'stroke-width': 1.4 }, svg);
+      }
+      text(svg, cx, cy - 95, label, '--muted', { 'text-anchor': 'middle' });
+
+      W.BIOMETRIC_POINTS.forEach((pt, i) => {
+        const px = cx - 108 + pt.x;
+        const py = cy - 110 + pt.y;
+        const ok = flags[i];
+        const g = el('g', { class: interactive ? 'fp-pt' : '' }, svg);
+        if (interactive) {
+          g.setAttribute('tabindex', '0');
+          g.setAttribute('role', 'button');
+          g.setAttribute('aria-label', 'বিন্দু ' + bn(pt.id) + (ok ? ' মিলেছে' : ' মেলেনি'));
+          const toggle = () => { flags[i] = !flags[i]; draw(); };
+          g.addEventListener('click', toggle);
+          g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+        }
+        el('circle', {
+          cx: px, cy: py, r: interactive ? 9 : 6,
+          style: 'fill:' + (interactive ? (ok ? 'var(--good)' : 'var(--bad)') : 'var(--a)') + ';opacity:' + (interactive ? 0.92 : 0.75)
+        }, g);
+        if (interactive) {
+          el('text', { x: px, y: py + 4, 'text-anchor': 'middle', style: 'fill:#ffffff;font-family:var(--mono);font-size:10px;font-weight:700', text: String(pt.id) }, g);
+        }
+      });
+    }
+
+    function draw() {
+      const sc = W.biometricScore(flags, thr);
+      const rt = W.biometricRates(thr);
+      const out = W.biometricOutcome(profile.isGenuine, sc.accepted);
+
+      svg.textContent = '';
+      drawPrint(96, 114, 'সংরক্ষিত টেমপ্লেট', false);
+      drawPrint(284, 114, 'স্ক্যান (ট্যাপ করে বদলাও)', true);
+
+      const msgEl = $('#bioMsg');
+      msgEl.className = 'verdict ' + (out.ok ? 'ok' : 'no');
+      let extra = '';
+      if (thr === 0) extra = ' থ্রেশহোল্ড ০% হলে সবাই ঢুকে পড়ে (FAR ১০০%)!';
+      else if (thr === 100) extra = ' থ্রেশহোল্ড ১০০% হলে সামান্য ত্রুটিতেও বৈধ ব্যক্তি বাদ পড়ে (FRR সর্বোচ্চ)!';
+      msgEl.textContent = (sc.accepted ? 'অনুমোদিত — ' : 'প্রত্যাখ্যাত — ') + out.bn + '।' + extra;
+
+      readout($('#bioRead'), [
+        ['মিল বিন্দু', bn(sc.matched) + '/' + bn(sc.total)],
+        ['ম্যাচ স্কোর', fmt(sc.scorePct, 1) + '%'],
+        ['থ্রেশহোল্ড', fmt(thr, 0) + '%'],
+        ['মডেল FAR (ভুল অনুমোদন)', fmt(rt.farPct, 1) + '%'],
+        ['মডেল FRR (ভুল প্রত্যাখ্যান)', fmt(rt.frrPct, 1) + '%']
+      ]);
+
+      work($('#bioWork'), [
+        ['ম্যাচ স্কোর হিসাব', '(' + sc.matched + ' / ' + sc.total + ') × 100% = ' + fmt(sc.scorePct, 2) + '%'],
+        ['থ্রেশহোল্ডের সাথে তুলনা', fmt(sc.scorePct, 1) + '% ' + (sc.accepted ? '≥' : '<') + ' ' + fmt(thr, 0) + '% ⇒ ' + (sc.accepted ? 'অনুমোদিত' : 'প্রত্যাখ্যাত')],
+        ['FAR বনাম FRR সম্পর্ক', 'থ্রেশহোল্ড ' + fmt(thr, 0) + '%-এ FAR = ' + fmt(rt.farPct, 1) + '% এবং FRR = ' + fmt(rt.frrPct, 1) + '% (বিপরীতমুখী পরিবর্তন)']
+      ]);
+    }
+
+    $$('#bioPresets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('#bioPresets button').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        profile = W.BIOMETRIC_PROFILES.find(p => p.id === btn.dataset.p) || W.BIOMETRIC_PROFILES[0];
+        flags = profile.matches.slice();
+        draw();
+      });
+    });
+
+    thrCtl.upd();
+  })();
+
+  /* ---------- 4. Gene Cut & Paste Lab ---------- */
+  (function initGene() {
+    const svg = $('#geneSvg');
+    const sel = $('#geneSel');
+    const seqBox = $('#geneSeqBox');
+    let preset = W.GENE_PRESETS[0];
+    let step = 0;
+    const PL_LEFT = 'GAATTC';
+    const PL_RIGHT = 'CTTAAG';
+
+    W.GENE_PRESETS.forEach(p => {
+      const o = document.createElement('option');
+      o.value = p.id;
+      o.textContent = p.name + ' (' + p.gene + ')';
+      sel.appendChild(o);
+    });
+
+    function draw() {
+      const rec = W.recombineDNA(PL_LEFT, PL_RIGHT, preset.gene);
+      const geneInfo = W.complementDNA(preset.gene);
+      svg.textContent = '';
+
+      // Left: Donor DNA strand
+      text(svg, 92, 22, 'দাতা DNA ও কাঙ্ক্ষিত জিন', '--muted', { 'text-anchor': 'middle' });
+      if (step === 0) {
+        el('rect', { x: 22, y: 42, width: 140, height: 22, rx: 8, style: 'fill:var(--sky);stroke:var(--a);stroke-width:1.5' }, svg);
+        el('rect', { x: 56, y: 42, width: 72, height: 22, rx: 6, style: 'fill:var(--hl)' }, svg);
+        text(svg, 92, 57, preset.gene, '--hl-ink', { 'text-anchor': 'middle', 'font-size': 11 });
+      } else {
+        el('rect', { x: 22, y: 42, width: 32, height: 22, rx: 6, style: 'fill:var(--sky);opacity:.5' }, svg);
+        el('rect', { x: 130, y: 42, width: 32, height: 22, rx: 6, style: 'fill:var(--sky);opacity:.5' }, svg);
+        if (step === 1) {
+          el('rect', { x: 56, y: 78, width: 72, height: 22, rx: 6, style: 'fill:var(--hl);stroke:var(--ink);stroke-width:1.5' }, svg);
+          text(svg, 92, 93, preset.gene, '--hl-ink', { 'text-anchor': 'middle', 'font-size': 11 });
+          text(svg, 92, 118, 'রেস্ট্রিকশন এনজাইমে কাটা', '--a', { 'text-anchor': 'middle' });
+        }
+      }
+
+      // Right: Plasmid circle
+      const cx = 274, cy = 122, R = 64;
+      text(svg, cx, 22, step >= 2 ? 'রিকম্বিন্যান্ট DNA (rDNA)' : 'ব্যাকটেরিয়ার প্লাজমিড', '--muted', { 'text-anchor': 'middle' });
+      if (step === 0) {
+        el('circle', { cx, cy, r: R, fill: 'none', style: 'stroke:var(--a)', 'stroke-width': 10 }, svg);
+        text(svg, cx, cy + 4, 'প্লাজমিড', '--ink', { 'text-anchor': 'middle' });
+      } else if (step === 1) {
+        // Open plasmid gap at top
+        el('path', {
+          d: 'M ' + (cx + 28) + ' ' + (cy - 57) + ' A ' + R + ' ' + R + ' 0 1 1 ' + (cx - 28) + ' ' + (cy - 57),
+          fill: 'none', style: 'stroke:var(--a)', 'stroke-width': 10, 'stroke-linecap': 'round'
+        }, svg);
+        text(svg, cx, cy + 4, 'কাটা প্লাজমিড', '--a', { 'text-anchor': 'middle' });
+      } else if (step === 2) {
+        el('path', {
+          d: 'M ' + (cx + 28) + ' ' + (cy - 57) + ' A ' + R + ' ' + R + ' 0 1 1 ' + (cx - 28) + ' ' + (cy - 57),
+          fill: 'none', style: 'stroke:var(--a)', 'stroke-width': 10
+        }, svg);
+        el('path', {
+          d: 'M ' + (cx - 28) + ' ' + (cy - 57) + ' A ' + R + ' ' + R + ' 0 0 1 ' + (cx + 28) + ' ' + (cy - 57),
+          fill: 'none', style: 'stroke:var(--good)', 'stroke-width': 11
+        }, svg);
+        text(svg, cx, cy + 4, 'লাইগেজ জোড়া!', '--good', { 'text-anchor': 'middle' });
+      } else {
+        // Step 3: Cloning inside host cells
+        [cx - 46, cx + 46].forEach(hx => {
+          el('rect', { x: hx - 38, y: 68, width: 76, height: 112, rx: 32, style: 'fill:var(--good-bg);stroke:var(--good);stroke-width:2' }, svg);
+          el('circle', { cx: hx, cy: 124, r: 22, fill: 'none', style: 'stroke:var(--a)', 'stroke-width': 5 }, svg);
+          el('path', { d: 'M ' + (hx - 12) + ' 105 A 22 22 0 0 1 ' + (hx + 12) + ' 105', fill: 'none', style: 'stroke:var(--good)', 'stroke-width': 6 }, svg);
+        });
+        text(svg, cx, 204, 'পোষক কোষে সংখ্যাবৃদ্ধি ও নতুন বৈশিষ্ট্য প্রকাশ', '--good', { 'text-anchor': 'middle' });
+      }
+
+      // Bottom summary in SVG
+      if (step < 3) text(svg, 92, 180, 'লক্ষ্য: ' + preset.host, '--muted', { 'text-anchor': 'middle' });
+
+      seqBox.innerHTML =
+        '<div class="dna-seq"><b>জিন (৫\'→৩\'):</b> <span class="dna-tag gn">' + geneInfo.sense + '</span></div>' +
+        '<div class="dna-seq"><b>পরিপূরক (৩\'→৫\'):</b> <span class="dna-tag pl">' + geneInfo.complement + '</span></div>' +
+        (step >= 2 ? '<div class="dna-seq"><b>rDNA অংশ:</b> <span class="dna-tag pl">' + PL_LEFT + '</span>+<span class="dna-tag gn">' + preset.gene + '</span>+<span class="dna-tag pl">' + PL_RIGHT + '</span></div>' : '');
+
+      readout($('#geneRead'), [
+        ['নির্বাচিত বৈশিষ্ট্য', preset.trait],
+        ['জিনের দৈর্ঘ্য', bn(geneInfo.length) + 'টি ক্ষারক জোড়া'],
+        ['মোট rDNA অংশ', bn(rec.totalLen) + 'টি ক্ষারক জোড়া (GC: ' + fmt(rec.gcPct, 1) + '%)']
+      ]);
+
+      const stepNotes = [
+        ['ধাপ ১ — দাতা DNA ও প্লাজমিড নির্বাচন', 'প্লাজমিড অংশ ' + PL_LEFT + '…' + PL_RIGHT + ' এবং দাতা জিন ' + preset.gene],
+        ['ধাপ ২ — রেস্ট্রিকশন এনজাইম দিয়ে কাটা', 'একই "আণবিক কাঁচি" দিয়ে দাতা জিন ও প্লাজমিডের প্রান্ত কাটা হলো'],
+        ['ধাপ ৩ — লাইগেজ এনজাইম দিয়ে জোড়া লাগানো', 'rDNA সিকোয়েন্স: ' + rec.sense + ' (মোট ' + rec.totalLen + ' bp)'],
+        ['ধাপ ৪ — পোষক কোষে প্রবেশ ও ক্লোনিং', preset.host + '-এ প্রতিলিপি তৈরি হয়ে ' + preset.trait + ' শুরু হয়']
+      ];
+      work($('#geneWork'), stepNotes.slice(0, step + 1));
+    }
+
+    sel.addEventListener('change', () => {
+      preset = W.GENE_PRESETS.find(p => p.id === sel.value) || W.GENE_PRESETS[0];
+      draw();
+    });
+
+    $$('#geneBtns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        $$('#geneBtns button').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        step = +btn.dataset.st;
+        draw();
+      });
+    });
+
+    draw();
+  })();
+
+  /* ---------- 5. Nano Zoom Lab ---------- */
+  (function initNano() {
+    const svg = $('#nanoSvg');
+    let exp = -8;
+
+    const expCtl = bindRange('nanoExp', '', () => {
+      exp = +$('#nanoExp').value;
+      $('#nanoExpo').textContent = '10^(' + fmt(exp, 1) + ') m';
+      syncPresetBtn();
+      draw();
+    });
+
+    function syncPresetBtn() {
+      $$('#nanoPresets button').forEach(b => {
+        b.classList.toggle('on', Math.abs(+b.dataset.e - exp) < 0.05);
+      });
+    }
+
+    function draw() {
+      const info = W.nanoScale(exp);
+      svg.textContent = '';
+
+      // Powers of 10 horizontal ruler
+      const L = 24, R = 356, Y = 178;
+      // Highlight nano zone (-9 to -7)
+      const xAt = e => L + ((e - (-9)) / 9) * (R - L);
+      el('rect', { x: xAt(-9), y: Y - 18, width: xAt(-7) - xAt(-9), height: 34, rx: 8, style: 'fill:var(--good-bg)' }, svg);
+      text(svg, (xAt(-9) + xAt(-7)) / 2, Y - 24, 'ন্যানো পরিসর (1–100 nm)', '--good', { 'text-anchor': 'middle', 'font-size': 11 });
+
+      el('line', { x1: L, y1: Y, x2: R, y2: Y, style: 'stroke:var(--muted)', 'stroke-width': 2.5 }, svg);
+      for (let e = -9; e <= 0; e++) {
+        const x = xAt(e);
+        el('line', { x1: x, y1: Y - 6, x2: x, y2: Y + 6, style: 'stroke:var(--muted)', 'stroke-width': 1.6 }, svg);
+        if (e % 3 === 0 || e === -7) {
+          text(svg, x, Y + 22, '10^' + e, '--muted', { 'text-anchor': 'middle', 'font-size': 10.5 });
+        }
+      }
+
+      // Pointer on ruler
+      const px = xAt(exp);
+      el('circle', { cx: px, cy: Y, r: 8, style: 'fill:var(--a);stroke:var(--paper);stroke-width:2' }, svg);
+
+      // Magnifier card in upper area
+      el('rect', { x: 24, y: 18, width: 332, height: 112, rx: 16, style: 'fill:var(--sheet);stroke:var(--rule);stroke-width:1.5' }, svg);
+      // Visual cube showing relative surface-to-volume intensity
+      const frac = (-exp) / 9; // 0 at 1m, 1 at 1nm
+      const boxS = 54 - frac * 26;
+      const bx = 76 - boxS / 2, by = 74 - boxS / 2;
+      el('rect', {
+        x: bx, y: by, width: boxS, height: boxS, rx: 6,
+        style: 'fill:' + (info.inNanoRange ? 'var(--good)' : 'var(--a)') + ';opacity:.85'
+      }, svg);
+      text(svg, 76, 118, 'ঘনক (a = 10^' + fmt(exp, 1) + ' m)', '--muted', { 'text-anchor': 'middle', 'font-size': 10.5 });
+
+      text(svg, 140, 48, 'কাছাকাছি বাস্তব উদাহরণ:', '--muted', { 'font-size': 12 });
+      el('text', { x: 140, y: 74, style: 'fill:var(--ink);font-family:var(--display);font-size:17px;font-weight:800', text: info.nearest.name }, svg);
+      text(svg, 140, 96, info.nearest.approx + ' (' + info.nearest.source + ')', '--a', { 'font-size': 11.5 });
+
+      const badge = $('#nanoBadge');
+      badge.className = 'nano-badge ' + (info.inNanoRange ? 'in' : 'out');
+      badge.textContent = info.inNanoRange ? 'ন্যানোটেকনোলজি পরিসরের ভেতরে (1–100 nm)' : 'ন্যানো পরিসরের বাইরে (> 100 nm)';
+
+      const fmtSci = n => (n >= 0.01 && n < 1e5) ? fmt(n, 2) : n.toExponential(2);
+      readout($('#nanoRead'), [
+        ['ন্যানোমিটারে (nm)', fmtSci(info.nm) + ' nm'],
+        ['মাইক্রোমিটারে (µm)', fmtSci(info.um) + ' µm'],
+        ['মিটারে (m)', info.meters.toExponential(2) + ' m'],
+        ['চুলের (100 µm) তুলনায়', info.ratioToHair >= 1 ? fmtSci(info.ratioToHair) + ' গুণ ছোট' : fmtSci(1 / info.ratioToHair) + ' গুণ বড়']
+      ]);
+
+      work($('#nanoWork'), [
+        ['একক রূপান্তর (1 m = 10⁹ nm)', 'a = 10^(' + fmt(exp, 1) + ') m = ' + fmtSci(info.nm) + ' nm'],
+        ['ঘনকের পৃষ্ঠ-আয়তন অনুপাত (6 / a)', 'S/V = ' + info.svPerMeter.toExponential(2) + ' m⁻¹ (যত ছোট, সক্রিয়তা তত বেশি)'],
+        ['ন্যানো সীমা যাচাই (1 থেকে 100 nm)', info.inNanoRange ? '1 nm ≤ ' + fmtSci(info.nm) + ' nm ≤ 100 nm → ন্যানো পরিসর' : fmtSci(info.nm) + ' nm > 100 nm → বৃহৎ/মাইক্রো পরিসর']
+      ]);
+    }
+
+    $$('#nanoPresets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        exp = +btn.dataset.e;
+        $('#nanoExp').value = exp;
+        expCtl.upd();
+      });
+    });
+
+    expCtl.upd();
+  })();
+
+  /* ---------- 6. Ethics Sort Game ---------- */
+  (function initEthics() {
+    const box = $('#ethicsBox'), scoreEl = $('#ethicsScore');
+    const choices = [['ethical', 'নৈতিক'], ['unethical', 'অনৈতিক / অপরাধ']];
+    function build() {
+      box.textContent = '';
+      scoreEl.textContent = '০/' + bn(W.ETHICS_ITEMS.length) + ' সঠিক';
+      Scholar.sortGame(box, scoreEl, W.ETHICS_ITEMS, choices);
+    }
+    $('#ethicsReset').addEventListener('click', build);
+    build();
+  })();
+
+  /* ---------- MCQ (22 questions, spread across ক, খ, গ, ঘ) ---------- */
+  const R = String.raw;
+  const Q = [
+    [R`বিশ্বগ্রাম (Global Village) ধারণাটির প্রবক্তা কে?`, ['টিম বার্নার্স-লি', 'মার্শাল ম্যাকলুহান', 'জন ম্যাকার্থি', 'ক্লাউস শোয়াব'], 1, R`কানাডীয় দার্শনিক মার্শাল ম্যাকলুহান বিশ্বগ্রামের ধারণা দেন। জন ম্যাকার্থি কৃত্রিম বুদ্ধিমত্তা এবং ক্লাউস শোয়াব চতুর্থ শিল্প বিপ্লবের ধারণা জনপ্রিয় করেন।`],
+    [R`বিশ্বগ্রাম প্রতিষ্ঠার সবচেয়ে গুরুত্বপূর্ণ উপাদান কোনটি?`, ['কানেক্টিভিটি (ইন্টারনেট সংযোগ)', 'প্রিন্টার', 'পেনড্রাইভ', 'স্ক্যানার'], 0, R`হার্ডওয়্যার ও সফটওয়্যার থাকলেও কানেক্টিভিটি (নেটওয়ার্ক সংযোগ) ছাড়া বিশ্বজুড়ে যোগাযোগ সম্ভব নয়।`],
+    [R`ভার্চুয়াল রিয়েলিটিতে (VR) কৃত্রিম পরিবেশের ছবি সাধারণত কত মাত্রিক হয়?`, ['একমাত্রিক (1D)', 'দ্বিমাত্রিক (2D)', 'ত্রিমাত্রিক (3D)', 'শূন্যমাত্রিক'], 2, R`VR হেডসেট (HMD) দুই চোখের জন্য আলাদা দৃশ্য দেখিয়ে ত্রিমাত্রিক (3D) গভীরতা ও বাস্তব অনুভূতি তৈরি করে; দ্বিমাত্রিক ছবিতে এই গভীরতা থাকে না।`],
+    [R`কৃত্রিম পরিবেশে নিজেকে শারীরিকভাবে উপস্থিত মনে করার অনুভূতিকে কী বলে?`, ['টেলিমেডিসিন', 'টেলিপ্রেজেন্স', 'ফিশিং', 'অটোমেশন'], 1, R`ভার্চুয়াল রিয়েলিটিতে উপস্থিতির অনুভূতি হলো টেলিপ্রেজেন্স। টেলিমেডিসিন হলো দূর থেকে চিকিৎসাসেবা।`],
+    [R`"Artificial Intelligence" শব্দটি ১৯৫৬ সালে প্রথম কে প্রচলন করেন?`, ['জন ম্যাকার্থি', 'অ্যালান টিউরিং', 'মার্শাল ম্যাকলুহান', 'চার্লস ব্যাবেজ'], 0, R`জন ম্যাকার্থি ১৯৫৬ সালে AI শব্দটি প্রচলন করেন। অ্যালান টিউরিং টিউরিং টেস্টের জন্য পরিচিত, তবে AI নামটি দেননি।`],
+    [R`লেবেলযুক্ত (উত্তরসহ) ডেটা ব্যবহার করে মেশিনকে শেখানোর পদ্ধতি কোনটি?`, ['আনসুপারভাইজড লার্নিং', 'রিইনফোর্সমেন্ট লার্নিং', 'সুপারভাইজড লার্নিং', 'ক্রায়োসার্জারি'], 2, R`সুপারভাইজড লার্নিংয়ে ইনপুট ও সঠিক লেবেল একসাথে দেওয়া হয়। আনসুপারভাইজড লার্নিংয়ে কোনো লেবেল থাকে না।`],
+    [R`পুরস্কার ও শাস্তির মাধ্যমে পরিবেশের সাথে মিথস্ক্রিয়া করে শেখার পদ্ধতি কোনটি?`, ['সুপারভাইজড লার্নিং', 'আনসুপারভাইজড লার্নিং', 'ডিপ কপিং', 'রিইনফোর্সমেন্ট লার্নিং'], 3, R`রিইনফোর্সমেন্ট লার্নিংয়ে এজেন্ট সঠিক কাজে পুরস্কার এবং ভুলে শাস্তি পেয়ে শেখে।`],
+    [R`রোবটের কোন অংশটি মানুষের পেশির মতো জয়েন্ট বা চাকা ঘোরানোর কাজ করে?`, ['সেন্সর', 'অ্যাকচুয়েটর', 'র‍্যাম', 'কম্পাইলার'], 1, R`অ্যাকচুয়েটর (মোটর বা হাইড্রোলিক যন্ত্র) রোবটের অঙ্গ সঞ্চালন করে। সেন্সর পরিবেশের তথ্য মাপে, অঙ্গ নাড়ায় না।`],
+    [R`দুই-জয়েন্ট রোবট আর্মের বাহু দুটি \(L_1 = 90\text{ cm}\) ও \(L_2 = 70\text{ cm}\) হলে এর সর্বোচ্চ নাগাল কত?`, ['\(160\text{ cm}\)', '\(20\text{ cm}\)', '\(80\text{ cm}\)', '\(114\text{ cm}\)'], 0, R`সর্বোচ্চ নাগাল \(r_{\max} = L_1 + L_2 = 90 + 70 = 160\text{ cm}\)। \(20\text{ cm}\) হলো সর্বনিম্ন নাগাল \(|L_1 - L_2|\)।`],
+    [R`বিগ ডেটার ৫V-এর মধ্যে কোনটি ডেটার নির্ভুলতা ও নির্ভরযোগ্যতা বোঝায়?`, ['Volume', 'Velocity', 'Veracity', 'Variety'], 2, R`Veracity অর্থ ডেটার সত্যতা বা নির্ভরযোগ্যতা। Volume আয়তন, Velocity গতি এবং Variety বৈচিত্র্য বোঝায়।`],
+    [R`সফটওয়্যার উন্নয়ন জীবনচক্র (SDLC)-এর প্রথম ধাপ কোনটি?`, ['টেস্টিং', 'রক্ষণাবেক্ষণ', 'ডিপ্লয়মেন্ট', 'পরিকল্পনা ও চাহিদা বিশ্লেষণ'], 3, R`সফটওয়্যার বানানোর আগে চাহিদা ও পরিকল্পনা ঠিক করতে হয়; টেস্টিং ও রক্ষণাবেক্ষণ কোডিংয়ের পরে আসে।`],
+    [R`অতি নিম্ন তাপমাত্রা প্রয়োগ করে রোগাক্রান্ত কোষ ধ্বংস করার চিকিৎসাপদ্ধতি কোনটি?`, ['ক্রায়োসার্জারি', 'টেলিমেডিসিন', 'বায়োইনফরমেটিক্স', 'অ্যাঞ্জিওপ্লাস্টি'], 0, R`ক্রায়োসার্জারিতে তরল নাইট্রোজেন বা আর্গন গ্যাস দিয়ে অতি নিম্ন তাপমাত্রায় অস্বাভাবিক টিস্যু ধ্বংস করা হয়।`],
+    [R`নিচের কোনটি আচরণগত (Behavioural) বায়োমেট্রিক্সের উদাহরণ?`, ['ফিঙ্গারপ্রিন্ট', 'আইরিশ স্ক্যান', 'ভয়েস রিকগনিশন', 'ডিএনএ'], 2, R`ভয়েস, সিগনেচার ও টাইপিং ধরন আচরণগত বায়োমেট্রিক্স। ফিঙ্গারপ্রিন্ট, আইরিশ ও ডিএনএ শরীরবৃত্তীয় বায়োমেট্রিক্স।`],
+    [R`বায়োমেট্রিক সিস্টেমে ম্যাচ থ্রেশহোল্ড অনেক বাড়িয়ে দিলে কোনটি ঘটবে?`, ['FAR বাড়বে, FRR কমবে', 'FAR কমবে, FRR বাড়বে', 'উভয়ই শূন্য হবে', 'উভয়ই ১০০% হবে'], 1, R`থ্রেশহোল্ড বেশি হলে অপরিচিত ব্যক্তির ঢোকার সম্ভাবনা (FAR) কমে, কিন্তু বৈধ ব্যক্তিও সামান্য ত্রুটিতে বাদ পড়েন (FRR বাড়ে)।`],
+    [R`DNA-এর একটি স্ট্র্যান্ড <span class="mono">ATCG</span> হলে এর পরিপূরক স্ট্র্যান্ড কোনটি?`, ['<span class="mono">TAGC</span>', '<span class="mono">GCTA</span>', '<span class="mono">CGAT</span>', '<span class="mono">ATCG</span>'], 0, R`DNA-তে A-এর বিপরীতে T এবং C-এর বিপরীতে G বসে; তাই ATCG-এর পরিপূরক হলো TAGC।`],
+    [R`জেনেটিক ইঞ্জিনিয়ারিংয়ে কাঙ্ক্ষিত জিন প্লাজমিডে জোড়া লাগাতে কোন এনজাইম ব্যবহৃত হয়?`, ['রেস্ট্রিকশন এনজাইম', 'অ্যামাইলেজ', 'লাইগেজ এনজাইম', 'পেপসিন'], 2, R`লাইগেজ এনজাইম ("আণবিক আঠা") DNA খণ্ড জোড়া লাগায়। রেস্ট্রিকশন এনজাইম কাটার কাজ করে।`],
+    [R`এক ন্যানোমিটার (\(1\text{ nm}\)) সমান কত মিটার?`, ['\(10^{-6}\text{ m}\)', '\(10^{-12}\text{ m}\)', '\(10^{-3}\text{ m}\)', '\(10^{-9}\text{ m}\)'], 3, R`\(1\text{ nm} = 10^{-9}\text{ m}\)। \(10^{-6}\text{ m}\) হলো ১ মাইক্রোমিটার (µm)।`],
+    [R`ন্যানোটেকনোলজিতে সাধারণত কত মাত্রার কণা নিয়ে কাজ করা হয়?`, ['১ থেকে ১০০ মিটার', '১ থেকে ১০০ ন্যানোমিটার', '১ থেকে ১০০ মিলিমিটার', '১ থেকে ১০০ সেন্টিমিটার'], 1, R`ন্যানোটেকনোলজির প্রচলিত পরিসর ১ থেকে ১০০ ন্যানোমিটার (\(10^{-9}\) থেকে \(10^{-7}\text{ m}\))।`],
+    [R`ব্যাংকের নামে নকল ই-মেইল পাঠিয়ে পাসওয়ার্ড ও ওটিপি চুরির চেষ্টাকে কী বলে?`, ['ফিশিং (Phishing)', 'স্প্যামিং', 'প্লেজিয়ারিজম', 'পাইরেসি'], 0, R`ছদ্মবেশে প্রতারণার মাধ্যমে গোপন তথ্য সংগ্রহই ফিশিং। স্প্যামিং হলো অযাচিত বিজ্ঞাপনী বার্তা পাঠানো।`],
+    [R`অন্যের লেখা বা অ্যাসাইনমেন্ট তথ্যসূত্র ছাড়া নিজের নামে চালিয়ে দেওয়াকে কী বলে?`, ['হ্যাকিং', 'ফিশিং', 'প্লেজিয়ারিজম', 'স্প্যামিং'], 2, R`অন্যের লেখা বা গবেষণা নিজের নামে চালানোই প্লেজিয়ারিজম (কুম্ভীলকবৃত্তি)।`],
+    [R`বাংলাদেশে সাইবার অপরাধ দমনে "সাইবার সুরক্ষা অধ্যাদেশ ২০২৫" রহিত করে কোন আইন প্রণীত হয়েছে?`, ['তথ্য ও যোগাযোগ প্রযুক্তি আইন ২০০৬', 'ডিজিটাল নিরাপত্তা আইন ২০১৮', 'সাইবার নিরাপত্তা আইন ২০২৩', 'সাইবার সুরক্ষা আইন ২০২৬'], 3, R`২০২৬ সালে প্রণীত "সাইবার সুরক্ষা আইন, ২০২৬" (২০২৬ সালের ৮১ নং আইন) পূর্ববর্তী সাইবার সুরক্ষা অধ্যাদেশ ২০২৫-কে রহিত করেছে।`],
+    [R`নিজেরা পণ্য মজুত না করে বহু বিক্রেতা ও ক্রেতাকে এক প্ল্যাটফর্মে যুক্ত করে কমিশন নেওয়ার ব্যবসায়িক মডেল কোনটি?`, ['C2C', 'মার্কেটপ্লেস / অ্যাগ্রিগেটর', 'ফ্রিমিয়াম', 'B2B'], 1, R`মার্কেটপ্লেস বা অ্যাগ্রিগেটর প্ল্যাটফর্ম মধ্যস্থতাকারী হিসেবে ক্রেতা-বিক্রেতা বা চালক-যাত্রীকে যুক্ত করে কমিশন নেয়। C2C-তে সাধারণ ক্রেতারা সরাসরি একে অন্যের কাছে বিক্রি করে।`]
+  ];
+  Scholar.mcq(Q);
+})();
+</script>
+</body>
+</html>
