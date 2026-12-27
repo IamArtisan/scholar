@@ -23,7 +23,7 @@
     { id: 'include', code: '#include <stdio.h>', role: 'হেডার ফাইল সংযোগ', short: 'হেডার (#include)' },
     { id: 'main', code: 'int main(void)', role: 'প্রোগ্রামের শুরুর বিন্দু', short: 'main() শিরোনাম' },
     { id: 'decl', code: '    int a = 12, b = 8;', role: 'চলক ঘোষণা ও মান', short: 'চলক ঘোষণা' },
-    { id: 'semi', code: '    printf("Sum = %d\\n", a + b);', role: 'আউটপুট ও সেমিকোলন (;)', short: 'printf ও সেমিকোলন' },
+    { id: 'semi', code: '    printf("Sum = %d\\n", a + b);', role: 'আউটপুট স্টেটমেন্টের শেষ চিহ্ন', short: 'printf-এর সেমিকোলন (;)' },
     { id: 'ret', code: '    return 0;', role: 'অপারেটিং সিস্টেমে ০ ফেরত', short: 'return 0;' },
     { id: 'brace', code: '}', role: 'main ব্লকের সমাপ্তি বন্ধনী', short: 'শেষ ব্রেস (})' }
   ];
@@ -287,6 +287,7 @@
 
     if (typeKey === 'float') {
       const stored = cleanZero(Math.fround(val));
+      const lit = Number.isInteger(val) ? cleanZero(val).toFixed(1) : String(val); // 12f is not valid C, 12.0f is
       const buf = new ArrayBuffer(4);
       const view = new DataView(buf);
       view.setFloat32(0, stored, false);
@@ -304,7 +305,7 @@
       return {
         type: 'float',
         meta,
-        decl: `float y = ${val}f;`,
+        decl: `float y = ${lit}f;`,
         stored,
         formatted: f6,
         printfCode: 'printf("%f | %.2f", y, y);',
@@ -312,7 +313,7 @@
         truncated: false,
         byteCells,
         steps: [
-          ['ঘোষণা', `float y = ${val}f; → সাধারণত ৪ বাইট (৩২ বিট) জায়গা বরাদ্দ হয়।`],
+          ['ঘোষণা', `float y = ${lit}f; → সাধারণত ৪ বাইট (৩২ বিট) জায়গা বরাদ্দ হয়।`],
           ['সিঙ্গল প্রিসিশন', `float প্রায় ৬–৭ ঘর পর্যন্ত নির্ভুল থাকে; %f ডিফল্টভাবে দশমিকের পর ৬ ঘর ছাপে।`],
           ['আউটপুট', `%f ছাপবে ${f6} এবং %.2f ছাপবে ${f2}।`]
         ]
@@ -449,7 +450,9 @@
       result = cleanZero(a / b);
       resultType = 'double';
       steps.push(['১. টাইপ কাস্টিং (double)a', `${a} → ${fmtCFloat(a, 1)} (double)`]);
-      steps.push(['২. ভগ্নাংশসহ ভাগ', `${fmtCFloat(a, 1)} / ${b} = ${fmtCFloat(result, 6)} (double)`]);
+      const negZero = a === 0 && b < 0; // real C keeps the sign: 0.0 / -5 prints -0.000000
+      steps.push(['২. ভগ্নাংশসহ ভাগ', `${fmtCFloat(a, 1)} / ${b} = ${negZero ? '-' : ''}${fmtCFloat(result, 6)} (double)`]);
+      if (negZero) steps.push(['৩. চিহ্নসহ শূন্য', '-0.0 আর 0.0 সমান; double শূন্যের চিহ্নও মনে রাখে']);
     } else if (exprId === 'avgInt') {
       const s = cleanZero(a + b);
       result = cDiv(s, 2);
@@ -497,7 +500,7 @@
       error: null,
       result,
       resultType,
-      formatted: resultType === 'double' ? fmtCFloat(result, 6) : String(result),
+      formatted: resultType === 'double' ? (exprId === 'castDiv' && a === 0 && b < 0 ? '-' : '') + fmtCFloat(result, 6) : String(result),
       steps
     };
   }

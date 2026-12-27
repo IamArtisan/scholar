@@ -71,6 +71,10 @@ test('Memory boxes: int, float, double, char and invalid inputs', () => {
   assert.equal(f1.byteCells.length, 4);
   assert.equal(f1.printfOut.endsWith('| 3.14'), true);
 
+  assert.equal(L.inspectType('float', 12).decl, 'float y = 12.0f;'); // 12f does not compile
+  assert.equal(L.inspectType('float', -0.5).decl, 'float y = -0.5f;');
+  assert.equal(L.evalExpression('castDiv', 0, -5).formatted, '-0.000000'); // as printed by gcc
+
   const d1 = L.inspectType('double', 145.678);
   assert.equal(d1.byteCells.length, 8);
   assert.equal(d1.printfOut, '145.678000 | 145.68');

@@ -224,7 +224,7 @@ Once a module is approved, change its catalog status from `auto-published` to `v
 - **Status:** `auto-published`, `publishedAt: 2026-12-27`
 - **Interactive visuals added:**
   - Hero C Program Block Stack: 6 toggleable blocks (`#include <stdio.h>`, `int main(void)`, variable declaration, `printf` semicolon, `return 0;`, closing `}`), 6 presets, live SVG stack + compiler status/output readout + step panel.
-  - Memory Boxes lab: `int`, `float`, `double`, `char`; numeric slider −50 to 50 (step 0.1) with truncation demo (`7.9` → `7`), 6 ASCII char buttons, byte-cell SVG with typical sizes (`sizeof` note) and `printf` output.
+  - Memory Boxes lab: `int`, `float`, `double`, `char`; numeric slider −50 to 50 (step 0.01) with truncation demo (`7.9` → `7`), 6 ASCII char buttons, byte-cell SVG with typical sizes (`sizeof` note) and `printf` output.
   - C Expression Evaluator: 10 fixed C expressions (`a + b * 2`, `(a + b) * 2`, `a / b`, `a % b`, `(double)a / b`, `(a + b) / 2`, `(a + b) / 2.0`, `a + b / 2 - a % 3`, `a > b && b >= 0`, `!(a > 0) ? -a : a`), sliders `a` and `b` −20 to 20, step-by-step precedence evaluation with C99/C11 truncation-toward-zero and divide-by-zero error handling.
   - Grade Ladder lab: marks 0 to 100 slider, 5 presets, toggle between correct (`80 → 33`) and reversed (`33 → 80`) `else-if` order, ticking SVG ladder, highlighted C code lines, and step panel.
   - Flowchart Runner (C): largest of three (`a, b, c` −99 to 99), even/odd (`n` −99 to 99), leap year (`y` 1900 to 2100 with 1900/2000/2024/2027 presets); animated token on SVG flowchart synchronized with C code lines and dry-run trace table.
@@ -233,6 +233,7 @@ Once a module is approved, change its catalog status from `auto-published` to `v
   - Not checked against the older HSC 2027 C textbook (only the revised 2026-2027 Python book is in `sources/`).
   - Byte sizes (`int` 4 B, `float` 4 B, `double` 8 B, `char` 1 B) are explicitly labelled as typical modern 32/64-bit compiler values (`sizeof` depends on compiler/platform).
   - Spot-check: `b = 0` in expression evaluator, `7.9` truncation in `int` memory box, reversed order in grade ladder, `1900` vs `2000` in leap year flowchart, negative odd `-7 % 2 == -1` in even/odd flowchart.
+  - Changed in review: the memory lab wrote `float y = 12f;`, which does not compile, and now writes `12.0f`; `(double)0 / -5` shows `-0.000000` as real C prints it; the block stack keeps the `printf` line and shows only the semicolon as missing; `\\` in the escape table was shown as a single backslash (MathJax); example 1 no longer calls all three faults syntax errors, example 10 no longer claims `>` fails when all three numbers are equal; quiz explanations no longer repeat the right option; creative questions lost their double numbering. 10,280 expression, type, flowchart and leap-year cases match real C (gcc).
 
 ### সি ভাষায় লুপ, অ্যারে ও ফাংশন (Loops, Arrays and Functions in C), HSC ICT, Chapter 5
 - **Date and route:** 2026-12-27 · [/hsc/ict/c-loops-arrays-functions/](https://scholar.iamartisan.dev/hsc/ict/c-loops-arrays-functions/)

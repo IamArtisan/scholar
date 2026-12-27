@@ -74,6 +74,12 @@
 .inp-box label{font-weight:600;font-size:14px}
 .inp-box input{width:100%;min-width:0;min-height:44px;font-family:var(--mono);font-size:16px;padding:6px 10px;border:2px solid var(--grid-strong);border-radius:12px;background:var(--paper);color:var(--ink)}
 .inp-box input:focus{outline:none;border-color:var(--a)}
+.lab-body>.stage{align-self:start}
+.cq{margin:26px 0}
+.cq-head{display:grid;gap:2px;margin-bottom:8px}
+.cq-head b{font-family:var(--display);font-size:19px}
+.cq-head>span{color:var(--muted)}
+.cq ol.parts{list-style:none;padding-left:0;display:grid;gap:6px}
 </style>
 </head>
 <body data-chapter="hsc/ict/c-programming-basics" data-chapter-title="সি ভাষার শুরু (এইচএসসি ২০২৭)" data-chapter-sub="এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৫">
@@ -104,7 +110,7 @@
   <div class="eyebrow">এইচএসসি তথ্য ও যোগাযোগ প্রযুক্তি, অধ্যায় ৫ · সি প্রোগ্রামিং</div>
   <h1>সি ভাষার শুরু (এইচএসসি ২০২৭)<span class="en">C Programming Basics (HSC 2027)</span></h1>
   <div class="syllabus-banner"><b>সিলেবাস নোট:</b> এই পাঠটি <b>এইচএসসি ২০২৭</b> পরীক্ষার্থীদের জন্য, যাদের সংস্করণে অধ্যায় ৫-এ <b>C ভাষা</b> রয়েছে। ২০২৬–২০২৭ শিক্ষাবর্ষের নতুন বইয়ের পাইথন পাঠের জন্য দেখো <a href="/hsc/ict/programming-basics/">প্রোগ্রামিংয়ের ধারণা ও পাইথনের শুরু</a>, <a href="/hsc/ict/python-conditions-and-loops/">পাইথনে শর্ত ও লুপ</a> ও <a href="/hsc/ict/python-data-and-functions/">পাইথনে ডেটা স্ট্রাকচার, ফাংশন ও ফাইল</a>।</div>
-  <p class="lead">একটি C প্রোগ্রাম যেন পরপর সাজানো কয়েকটি কাঠামোগত ব্লক। নিচের যেকোনো একটি ব্লক—যেমন হেডার ফাইল, <span class="mono">main()</span>, বা একটি ছোট্ট সেমিকোলন (<span class="mono">;</span>)—টেনে সরিয়ে দেখো, কম্পাইলার সাথে সাথে কী ত্রুটি ধরে!</p>
+  <p class="lead">একটি C প্রোগ্রাম যেন পরপর সাজানো কয়েকটি কাঠামোগত ব্লক। নিচের যেকোনো একটি ব্লক—যেমন হেডার ফাইল, <span class="mono">main()</span>, বা একটি ছোট্ট সেমিকোলন (<span class="mono">;</span>)—সরিয়ে দেখো, কম্পাইলার সাথে সাথে কী ত্রুটি ধরে!</p>
 
   <div class="lab" id="stackLab">
     <div class="lab-head"><b>C প্রোগ্রামের ব্লক স্ট্যাক</b><span class="tag">যেকোনো ব্লক সরিয়ে কম্পাইলারের প্রতিক্রিয়া দেখো</span></div>
@@ -158,11 +164,11 @@ int main(void) {          // ৪. মেইন ফাংশন (এখান থ
   <li><span><b>কেস-সেন্সিটিভ (Case-Sensitive):</b> C ভাষায় বড় হাতের ও ছোট হাতের অক্ষর আলাদা। তাই <span class="mono">main</span> আর <span class="mono">Main</span> এক নয়, <span class="mono">printf</span> আর <span class="mono">Printf</span> এক নয়।</span></li>
 </ol>
 
-<details class="ex"><summary><span class="q"><b>উদাহরণ ১:</b> নিচের C প্রোগ্রামটিতে তিনটি সিনট্যাক্স ভুল রয়েছে। প্রতিটি ভুল খুঁজে বের করো এবং সঠিক কোড লেখো:<br><span class="mono">#include &lt;stdio.h&gt;;</span> / <span class="mono">int Main(void) { int x = 10 printf(&quot;%d&quot;, x); return 0; }</span></span></summary><div class="sol">
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১:</b> নিচের C প্রোগ্রামটিতে তিনটি ভুল রয়েছে। প্রতিটি ভুল খুঁজে বের করো এবং সঠিক কোড লেখো:<br><span class="mono">#include &lt;stdio.h&gt;;</span> / <span class="mono">int Main(void) { int x = 10 printf(&quot;%d&quot;, x); return 0; }</span></span></summary><div class="sol">
 <div class="row idea"><b>ধারণা</b><div>C প্রিপ্রসেসর লাইনে সেমিকোলন থাকে না, ভাষাটি কেস-সেন্সিটিভ (<span class="mono">main</span> ছোট হাতের), আর প্রতিটি স্টেটমেন্টের শেষে <span class="mono">;</span> দিতে হয়।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
-  <li>ভুল ১: <span class="mono">#include &lt;stdio.h&gt;;</span> — হেডার ফাইলের শেষে সেমিকোলন থাকবে না।</li>
-  <li>ভুল ২: <span class="mono">Main</span> — বড় হাতের M হওয়ায় লিংকার <span class="mono">main</span> ফাংশন খুঁজে পাবে না; লিখতে হবে <span class="mono">main</span>।</li>
+  <li>ভুল ১: <span class="mono">#include &lt;stdio.h&gt;;</span> — হেডার ফাইলের শেষে সেমিকোলন থাকবে না (অনেক কম্পাইলার এখানে শুধু সতর্কবার্তা দেয়, তবু এটি ভুল লেখা)।</li>
+  <li>ভুল ২: <span class="mono">Main</span> — বড় হাতের M হওয়ায় কম্পাইলের পরের ধাপে লিংকার <span class="mono">main</span> ফাংশন খুঁজে পাবে না; লিখতে হবে <span class="mono">main</span>।</li>
   <li>ভুল ৩: <span class="mono">int x = 10</span>-এর শেষে সেমিকোলন (<span class="mono">;</span>) বাদ পড়েছে।</li>
 </ol></div>
 <span class="ans">সঠিক কোড: <span class="mono">#include &lt;stdio.h&gt;</span> তারপর <span class="mono">int main(void) { int x = 10; printf(&quot;%d&quot;, x); return 0; }</span></span></div></details>
@@ -203,7 +209,7 @@ int main(void) {          // ৪. মেইন ফাংশন (এখান থ
         <button class="b" type="button" data-t="char">char (1 B)</button>
       </div>
       <div id="memNumCtrl">
-        <div class="ctrl"><label for="memVal">মান নির্বাচন করো</label><input type="range" id="memVal" min="-50" max="50" step="0.01" value="12"><output id="memValo">12</output></div>
+        <div class="ctl"><label for="memVal">মান নির্বাচন করো<output id="memValo">12</output></label><input type="range" id="memVal" min="-50" max="50" step="0.01" value="12"></div>
         <div class="btns" id="memNumPre">
           <button class="b" type="button" data-v="0">0</button>
           <button class="b" type="button" data-v="7.9">7.9 (ছাঁটাই দেখো)</button>
@@ -272,7 +278,7 @@ printf(&quot;Age: %d\nHeight: %.2f m\n&quot;, age, height);</code></pre></div>
 <tr><td><span class="mono">%f</span> / <span class="mono">%.2f</span></td><td>দশমিক সংখ্যা (ডিফল্ট ৬ ঘর / ঠিক ২ ঘর)</td><td><span class="mono">145.678000</span> / <span class="mono">145.68</span></td></tr>
 <tr><td><span class="mono">%lf</span></td><td><span class="mono">scanf()</span>-এ <span class="mono">double</span> ইনপুট নেওয়ার জন্য</td><td><span class="mono">scanf(&quot;%lf&quot;, &amp;x);</span></td></tr>
 <tr><td><span class="mono">%c</span></td><td>একক বর্ণ (<span class="mono">char</span>)</td><td><span class="mono">A</span></td></tr>
-<tr><td><span class="mono">\n</span>, <span class="mono">\t</span>, <span class="mono">\\</span>, <span class="mono">\&quot;</span>, <span class="mono">%%</span></td><td>নতুন লাইন, ট্যাব, ব্যাকস্ল্যাশ, উদ্ধৃতি, <span class="mono">%</span> চিহ্ন</td><td>লাইন ভাঙা বা বিশেষ চিহ্ন ছাপা</td></tr>
+<tr><td><span class="mono">\n</span>, <span class="mono">\t</span>, <span class="mono mathjax_ignore">\\</span>, <span class="mono">\&quot;</span>, <span class="mono">%%</span></td><td>নতুন লাইন, ট্যাব, ব্যাকস্ল্যাশ, উদ্ধৃতি, <span class="mono">%</span> চিহ্ন</td><td>লাইন ভাঙা বা বিশেষ চিহ্ন ছাপা</td></tr>
 </table></div>
 
 <p><b>সতর্কতা (<span class="mono">scanf</span> ও <span class="mono">%c</span>):</b> সংখ্যার পরপরই <span class="mono">scanf(&quot;%c&quot;, &amp;ch);</span> লিখলে আগের এন্টার (<span class="mono">\n</span>) বর্ণটি <span class="mono">ch</span>-এ ঢুকে যায়! এটি এড়াতে <span class="mono">%c</span>-এর আগে একটি ফাঁকা ঘর দিয়ে <span class="mono">scanf(&quot; %c&quot;, &amp;ch);</span> লিখতে হয়।</p>
@@ -329,8 +335,8 @@ printf(&quot;Age: %d\nHeight: %.2f m\n&quot;, age, height);</code></pre></div>
     <div class="stage"><svg id="exprSvg" viewBox="0 0 420 250" role="img" aria-label="C এক্সপ্রেশনের ধাপে ধাপে মূল্যায়ন, অপারেটর প্রাধান্য ও ফলাফলের টাইপ"></svg></div>
     <div class="controls">
       <div class="expr-grid" id="exprBtns"></div>
-      <div class="ctrl"><label for="exA">a (int)</label><input type="range" id="exA" min="-20" max="20" step="1" value="-7"><output id="exAo">-7</output></div>
-      <div class="ctrl"><label for="exB">b (int)</label><input type="range" id="exB" min="-20" max="20" step="1" value="2"><output id="exBo">2</output></div>
+      <div class="ctl"><label for="exA">a (int)<output id="exAo">-7</output></label><input type="range" id="exA" min="-20" max="20" step="1" value="-7"></div>
+      <div class="ctl"><label for="exB">b (int)<output id="exBo">2</output></label><input type="range" id="exB" min="-20" max="20" step="1" value="2"></div>
       <div class="btns" id="exprPre">
         <button class="b" type="button" data-a="7" data-b="2">a=7, b=2</button>
         <button class="b" type="button" data-a="-7" data-b="2">a=-7, b=2</button>
@@ -387,7 +393,7 @@ printf(&quot;Age: %d\nHeight: %.2f m\n&quot;, age, height);</code></pre></div>
   <div class="lab-body">
     <div class="stage"><svg id="gradeSvg" viewBox="0 0 420 260" role="img" aria-label="else-if ল্যাডার দিয়ে ০ থেকে ১০০ নম্বরের গ্রেড ও জিপিএ নির্ণয়"></svg></div>
     <div class="controls">
-      <div class="ctrl"><label for="grMarks">নম্বর (marks)</label><input type="range" id="grMarks" min="0" max="100" step="1" value="76"><output id="grMarkso">76</output></div>
+      <div class="ctl"><label for="grMarks">নম্বর (marks)<output id="grMarkso">76</output></label><input type="range" id="grMarks" min="0" max="100" step="1" value="76"></div>
       <div class="btns" id="grPre">
         <button class="b" type="button" data-m="92">92 (A+)</button>
         <button class="b" type="button" data-m="80">80 (সীমা)</button>
@@ -515,9 +521,9 @@ printf(&quot;Age: %d\nHeight: %.2f m\n&quot;, age, height);</code></pre></div>
   </div>
 </div>
 
-<details class="ex"><summary><span class="q"><b>উদাহরণ ১০:</b> তিনটি পূর্ণসংখ্যা <span class="mono">a = 15, b = 15, c = 10</span> দেওয়া হলে কেন <span class="mono">&gt;</span>-এর বদলে <span class="mono">&gt;=</span> ব্যবহার করা নিরাপদ? সম্পূর্ণ C কোডসহ ড্রাই রান দেখাও।</span></summary><div class="sol">
+<details class="ex"><summary><span class="q"><b>উদাহরণ ১০:</b> তিনটি পূর্ণসংখ্যা <span class="mono">a = 15, b = 15, c = 10</span> দেওয়া হলে কেন <span class="mono">&gt;</span>-এর বদলে <span class="mono">&gt;=</span> ব্যবহার করা নিরাপদ? C কোডসহ ড্রাই রান দেখাও।</span></summary><div class="sol">
 <div class="row"><b>প্রদত্ত</b><div><span class="mono">a = 15, b = 15, c = 10</span> (দুটি বৃহত্তম সংখ্যা সমান)।</div></div>
-<div class="row idea"><b>ধারণা</b><div>যদি <span class="mono">a &gt; b &amp;&amp; a &gt; c</span> এবং <span class="mono">b &gt; c</span> লেখা হয় তবে <span class="mono">a = b = 15</span> হলে প্রথম শর্ত মিথ্যা হয়, দ্বিতীয় শর্ত (<span class="mono">15 &gt; 10</span>) সত্য হয়ে ঠিক মান দেয়; কিন্তু তিনটিই সমান হলে বা <span class="mono">else if (b &gt; a &amp;&amp; b &gt; c)</span> লিখলে <span class="mono">else</span> শাখায় গিয়ে ভুল করে <span class="mono">c = 10</span> ছাপতে পারে! তাই <span class="mono">&gt;=</span> ব্যবহার করা নিরাপদ।</div></div>
+<div class="row idea"><b>ধারণা</b><div>যদি <span class="mono">a &gt; b &amp;&amp; a &gt; c</span> এবং <span class="mono">b &gt; c</span> লেখা হয় তবে <span class="mono">a = b = 15</span> হলে প্রথম শর্ত মিথ্যা হয়, দ্বিতীয় শর্ত (<span class="mono">15 &gt; 10</span>) সত্য হয়ে ঠিক মান দেয়; কিন্তু দ্বিতীয় শর্তটি <span class="mono">else if (b &gt; a &amp;&amp; b &gt; c)</span> লিখলে <span class="mono">else</span> শাখায় গিয়ে ভুল করে <span class="mono">c = 10</span> ছাপে! তাই <span class="mono">&gt;=</span> ব্যবহার করা নিরাপদ।</div></div>
 <div class="row"><b>ধাপ</b><ol class="steps">
   <li><span class="mono">if (a &gt;= b &amp;&amp; a &gt;= c)</span> → <span class="mono">15 &gt;= 15 &amp;&amp; 15 &gt;= 10</span> → <span class="mono">1 &amp;&amp; 1 = 1</span> (সত্য)।</li>
   <li><span class="mono">max = a</span> → <span class="mono">max = 15</span>।</li>
@@ -736,7 +742,7 @@ int main(void) {
           style: 'fill:' + fill + ';stroke:' + stroke + ';stroke-width:' + (on ? 1.5 : 2),
           'stroke-dasharray': on ? '' : '6,4'
         }, svg);
-        const label = on ? b.code : '✕ ' + b.short + ' সরানো হয়েছে';
+        const label = on ? b.code : (b.id === 'semi' ? 'printf("Sum = %d\\n", a + b)  ✕ ; নেই' : '✕ ' + b.short + ' সরানো হয়েছে');
         el('text', {
           x: x + 12, y: y + 21,
           style: 'fill:' + (on ? 'var(--ink)' : (b.id === 'ret' ? 'var(--ink)' : 'var(--bad)')) + ';font-family:var(--mono);font-size:12.5px;font-weight:600',
@@ -767,7 +773,7 @@ int main(void) {
         ['আউটপুট', res.output ? res.output : 'নেই (কম্পাইল ব্যর্থ)'],
         ['কম্পাইলার বার্তা', res.compilerMsg]
       ]);
-      work(workEl, res.steps);
+      work(workEl, res.steps.map(([h, c]) => [h.replace(/^[০-৯]+\. /, ''), c]));
     }
 
     $$('#stackPre .b').forEach(btn => {
@@ -954,7 +960,7 @@ int main(void) {
         ['ফলাফল', res.formatted],
         ['ফলাফলের টাইপ', res.ok ? res.resultType : 'ত্রুটি (শূন্যে ভাগ)']
       ]);
-      work(workEl, res.steps);
+      work(workEl, res.steps.map(([h, c]) => [h.replace(/^[০-৯]+\. /, ''), c]));
     }
 
     $$('.b', btnsEl).forEach(btn => {
@@ -1042,7 +1048,7 @@ int main(void) {
         ['জিপিএ', res.gpa],
         ['পরীক্ষিত শর্ত', bn(res.matchedIndex + 1) + 'টি']
       ]);
-      work(workEl, res.steps);
+      work(workEl, res.steps.map(([h, c]) => [h.replace(/^[০-৯]+\. /, ''), c]));
     }
 
     mIn.addEventListener('input', update);
@@ -1326,133 +1332,133 @@ int main(void) {
       R`প্রতিটি C প্রোগ্রামের নির্বাহ (execution) কোন ফাংশন থেকে শুরু হয়?`,
       ['main()', 'start()', 'stdio()', 'printf()'],
       0,
-      R`সঠিক উত্তর ক: প্রতিটি C প্রোগ্রামের নির্বাহ main() ফাংশন থেকে শুরু হয়। printf() আউটপুট ফাংশন মাত্র, এখান থেকে প্রোগ্রাম শুরু হয় না।`
+      R`প্রতিটি C প্রোগ্রামের নির্বাহ main() ফাংশন থেকে শুরু হয়। printf() আউটপুট ফাংশন মাত্র, এখান থেকে প্রোগ্রাম শুরু হয় না।`
     ],
     [
       R`C প্রোগ্রামে printf() ও scanf() ব্যবহার করতে সাধারণত কোন হেডার ফাইল যুক্ত করা হয়?`,
       ['&lt;math.h&gt;', '&lt;stdio.h&gt;', '&lt;string.h&gt;', '&lt;stdlib.h&gt;'],
       1,
-      R`সঠিক উত্তর খ: Standard Input Output (&lt;stdio.h&gt;)-এ printf ও scanf-এর ঘোষণা থাকে। &lt;math.h&gt; গাণিতিক ফাংশনের (যেমন sqrt) জন্য।`
+      R`Standard Input Output (&lt;stdio.h&gt;)-এ printf ও scanf-এর ঘোষণা থাকে। &lt;math.h&gt; গাণিতিক ফাংশনের (যেমন sqrt) জন্য।`
     ],
     [
       R`নিচের কোনটি C ভাষায় একটি বৈধ চলকের নাম (valid identifier)?`,
       ['2nd_score', 'float', 'total_marks', 'roll-no'],
       2,
-      R`সঠিক উত্তর গ: total_marks-এ শুধু অক্ষর ও আন্ডারস্কোর আছে। 2nd_score অঙ্ক দিয়ে শুরু, float একটি কীওয়ার্ড, আর roll-no-তে অবৈধ হাইফেন আছে।`
+      R`total_marks-এ শুধু অক্ষর ও আন্ডারস্কোর আছে। 2nd_score অঙ্ক দিয়ে শুরু, float একটি কীওয়ার্ড, আর roll-no-তে অবৈধ হাইফেন আছে।`
     ],
     [
       R`স্ট্যান্ডার্ড ANSI C ভাষায় মোট কতটি কীওয়ার্ড রয়েছে?`,
       ['১৬টি', '২৪টি', '৬৪টি', '৩২টি'],
       3,
-      R`সঠিক উত্তর ঘ: স্ট্যান্ডার্ড ANSI C-তে ৩২টি কীওয়ার্ড রয়েছে। ১৬ বা ২৪ ভুল সংখ্যা।`
+      R`স্ট্যান্ডার্ড ANSI C-তে ৩২টি কীওয়ার্ড রয়েছে। ১৬ বা ২৪ ভুল সংখ্যা।`
     ],
     [
       R`আধুনিক ৩২/৬৪-বিট কম্পাইলারে char ও int ডেটা টাইপের সাধারণ আকার যথাক্রমে কত বাইট?`,
       ['১ বাইট ও ৪ বাইট', '২ বাইট ও ৪ বাইট', '৪ বাইট ও ৮ বাইট', '১ বাইট ও ৮ বাইট'],
       0,
-      R`সঠিক উত্তর ক: char সব সময় ১ বাইট এবং আধুনিক কম্পাইলারে int সাধারণত ৪ বাইট। ৮ বাইট হলো double-এর সাধারণ আকার।`
+      R`char সব সময় ১ বাইট এবং আধুনিক কম্পাইলারে int সাধারণত ৪ বাইট। ৮ বাইট হলো double-এর সাধারণ আকার।`
     ],
     [
       R`int x = 7.9; লিখলে x চলকে কোন মানটি জমা হবে?`,
       ['8', '7', '7.9', 'কম্পাইল ত্রুটি'],
       1,
-      R`সঠিক উত্তর খ: int পূর্ণসংখ্যা রাখে, তাই 7.9-এর দশমিক অংশ ০-এর দিকে ছাঁটাই (truncate) হয়ে 7 জমা হয়—এটি রাউন্ড করে 8 হয় না।`
+      R`int পূর্ণসংখ্যা রাখে, তাই 7.9-এর দশমিক অংশ ০-এর দিকে ছাঁটাই (truncate) হয়ে 7 জমা হয়—এটি রাউন্ড করে 8 হয় না।`
     ],
     [
       R`scanf() ফাংশনে double টাইপের চলকে ইনপুট নিতে কোন ফরম্যাট স্পেসিফায়ার ব্যবহার করা হয়?`,
       ['%d', '%f', '%lf', '%c'],
       2,
-      R`সঠিক উত্তর গ: scanf()-এ double-এর জন্য %lf দিতে হয়; %f দিলে তা float হিসেবে পড়ে ভুল মান বসায়।`
+      R`scanf()-এ double-এর জন্য %lf দিতে হয়; %f দিলে তা float হিসেবে পড়ে ভুল মান বসায়।`
     ],
     [
       R`printf("%.2f", 145.678); এর আউটপুট কোনটি?`,
       ['145.67', '145.678', '145.7', '145.68'],
       3,
-      R`সঠিক উত্তর ঘ: %.2f দশমিকের পর ২ ঘর পর্যন্ত রাউন্ড করে ছাপে, তাই 145.678 হয় 145.68 (শুধু কেটে 145.67 হয় না)।`
+      R`%.2f দশমিকের পর ২ ঘর পর্যন্ত রাউন্ড করে ছাপে, তাই 145.678 হয় 145.68 (শুধু কেটে 145.67 হয় না)।`
     ],
     [
       R`C ভাষায় 7 / 2 এবং -7 / 2-এর মান যথাক্রমে কত?`,
       ['3 এবং -3', '3.5 এবং -3.5', '3 এবং -4', '4 এবং -3'],
       0,
-      R`সঠিক উত্তর ক: C-তে দুটি int-এর ভাগফল ০-এর দিকে ছাঁটাই হয়, তাই 7 / 2 = 3 এবং -7 / 2 = -3। (-4 হয় পাইথনের // অপারেটরে, C-তে নয়।)`
+      R`C-তে দুটি int-এর ভাগফল ০-এর দিকে ছাঁটাই হয়, তাই 7 / 2 = 3 এবং -7 / 2 = -3। (-4 হয় পাইথনের // অপারেটরে, C-তে নয়।)`
     ],
     [
       R`C ভাষায় -7 % 2-এর মান কত?`,
       ['1', '-1', '0', '-3'],
       1,
-      R`সঠিক উত্তর খ: C-তে a % b = a - (a / b) * b, এবং এর চিহ্ন ভাজ্য a-এর মতো হয়: -7 - (-3)*2 = -1। পাইথনে এটি 1 হলেও C-তে -1।`
+      R`C-তে a % b = a - (a / b) * b, এবং এর চিহ্ন ভাজ্য a-এর মতো হয়: -7 - (-3)*2 = -1। পাইথনে এটি 1 হলেও C-তে -1।`
     ],
     [
       R`মডুলাস অপারেটর (%) কোন ধরনের ডেটার ওপর কাজ করে?`,
       ['কেবল float', 'int ও double উভয়ই', 'কেবল পূর্ণসংখ্যা (integer)', 'সব ডেটা টাইপ'],
       2,
-      R`সঠিক উত্তর গ: C ভাষায় % কেবল পূর্ণসংখ্যার (int, long, char) জন্য সংজ্ঞায়িত; float বা double-এ % লিখলে কম্পাইল ত্রুটি হয়।`
+      R`C ভাষায় % কেবল পূর্ণসংখ্যার (int, long, char) জন্য সংজ্ঞায়িত; float বা double-এ % লিখলে কম্পাইল ত্রুটি হয়।`
     ],
     [
       R`4 + 3 * 2 এবং (4 + 3) * 2-এর মান যথাক্রমে কত?`,
       ['14 এবং 14', '10 এবং 10', '14 এবং 10', '10 এবং 14'],
       3,
-      R`সঠিক উত্তর ঘ: গুণের (*) প্রাধান্য যোগের (+) চেয়ে বেশি হওয়ায় 4 + 3 * 2 = 4 + 6 = 10; আর বন্ধনী আগে হওয়ায় (4 + 3) * 2 = 7 * 2 = 14।`
+      R`গুণের (*) প্রাধান্য যোগের (+) চেয়ে বেশি হওয়ায় 4 + 3 * 2 = 4 + 6 = 10; আর বন্ধনী আগে হওয়ায় (4 + 3) * 2 = 7 * 2 = 14।`
     ],
     [
       R`int a = 5; int b = ++a + 2; — এখানে b ও a-এর মান যথাক্রমে কত?`,
       ['8 ও 6', '7 ও 6', '7 ও 5', '8 ও 5'],
       0,
-      R`সঠিক উত্তর ক: ++a প্রি-ইনক্রিমেন্ট হওয়ায় আগে a বেড়ে 6 হয়, তারপর 6 + 2 = 8 বসে b-তে। (a++ হলে b হতো 7।)`
+      R`++a প্রি-ইনক্রিমেন্ট হওয়ায় আগে a বেড়ে 6 হয়, তারপর 6 + 2 = 8 বসে b-তে। (a++ হলে b হতো 7।)`
     ],
     [
       R`int a = 5; int b = a++ + 2; — এখানে b ও a-এর মান যথাক্রমে কত?`,
       ['8 ও 6', '7 ও 6', '7 ও 5', '8 ও 5'],
       1,
-      R`সঠিক উত্তর খ: a++ পোস্ট-ইনক্রিমেন্ট হওয়ায় আগে পুরোনো মান 5 নিয়ে b = 5 + 2 = 7 হয়, তারপর a বেড়ে 6 হয়।`
+      R`a++ পোস্ট-ইনক্রিমেন্ট হওয়ায় আগে পুরোনো মান 5 নিয়ে b = 5 + 2 = 7 হয়, তারপর a বেড়ে 6 হয়।`
     ],
     [
       R`C ভাষায় তুলনামূলক এক্সপ্রেশন (10 &gt; 4)-এর মান কত?`,
       ['True', '10', '1', '0'],
       2,
-      R`সঠিক উত্তর গ: C-তে তুলনামূলক অপারেটর সত্য হলে পূর্ণসংখ্যা 1 এবং মিথ্যা হলে 0 ফেরত দেয় (পাইথনের মতো True নয়)।`
+      R`C-তে তুলনামূলক অপারেটর সত্য হলে পূর্ণসংখ্যা 1 এবং মিথ্যা হলে 0 ফেরত দেয় (পাইথনের মতো True নয়)।`
     ],
     [
       R`int x = 3; if (x = 0) printf("Yes"); else printf("No"); — আউটপুট কী হবে?`,
       ['Yes', 'কম্পাইল ত্রুটি', 'কিছুই ছাপবে না', 'No'],
       3,
-      R`সঠিক উত্তর ঘ: x = 0 একটি অ্যাসাইনমেন্ট (তুলনা নয়!), যা x-এ 0 বসায় এবং এক্সপ্রেশনটির মান হয় 0 (মিথ্যা)। তাই else শাখা চলে "No" ছাপে।`
+      R`x = 0 একটি অ্যাসাইনমেন্ট (তুলনা নয়!), যা x-এ 0 বসায় এবং এক্সপ্রেশনটির মান হয় 0 (মিথ্যা)। তাই else শাখা চলে "No" ছাপে।`
     ],
     [
       R`১৯০০ এবং ২০০০ সালের মধ্যে কোনটি অধিবর্ষ (Leap Year)?`,
       ['কেবল ২০০০', 'উভয়ই', 'কেবল ১৯০০', 'কোনোটিই নয়'],
       0,
-      R`সঠিক উত্তর ক: ১৯০০ শতাব্দী বছর হয়েও ৪০০ দিয়ে বিভাজ্য নয়, তাই অধিবর্ষ নয়; ২০০০ সাল ৪০০ দিয়ে বিভাজ্য হওয়ায় অধিবর্ষ।`
+      R`১৯০০ শতাব্দী বছর হয়েও ৪০০ দিয়ে বিভাজ্য নয়, তাই অধিবর্ষ নয়; ২০০০ সাল ৪০০ দিয়ে বিভাজ্য হওয়ায় অধিবর্ষ।`
     ],
     [
       R`তিনটি int চলক a, b, c-এর সঠিক দশমিক গড় পেতে কোন এক্সপ্রেশনটি সঠিক?`,
       ['(a + b + c) / 3', '(a + b + c) / 3.0', 'a + b + c / 3.0', '(int)(a + b + c) / 3'],
       1,
-      R`সঠিক উত্তর খ: 3.0 (double) দিয়ে ভাগ করায় ভগ্নাংশ সংরক্ষিত থাকে। (a+b+c)/3 পূর্ণসংখ্যা ভাগ করে, আর a+b+c/3.0-এ শুধু c ভাগ হয়।`
+      R`3.0 (double) দিয়ে ভাগ করায় ভগ্নাংশ সংরক্ষিত থাকে। (a+b+c)/3 পূর্ণসংখ্যা ভাগ করে, আর a+b+c/3.0-এ শুধু c ভাগ হয়।`
     ],
     [
       R`switch (x) স্টেটমেন্টে x-এর ডেটা টাইপ কোনটি হতে পারবে না?`,
       ['int', 'char', 'float', 'short'],
       2,
-      R`সঠিক উত্তর গ: switch-এ শুধু পূর্ণসংখ্যা টাইপ (int, char, short, long) চলে; float বা double দিলে কম্পাইল ত্রুটি হয়।`
+      R`switch-এ শুধু পূর্ণসংখ্যা টাইপ (int, char, short, long) চলে; float বা double দিলে কম্পাইল ত্রুটি হয়।`
     ],
     [
       R`switch-case-এ একটি মিল পাওয়া case-এর শেষে break; না দিলে কী ঘটে?`,
       ['কম্পাইল ত্রুটি হয়', 'প্রোগ্রাম থেমে যায়', 'default বাদে সব চলে', 'নিচের case-গুলোও পরপর চলতে থাকে (fall-through)'],
       3,
-      R`সঠিক উত্তর ঘ: break না দিলে C থামে না—মিল পাওয়া case থেকে নিচের সব case ও default একে একে চলে যায় (fall-through)।`
+      R`break না দিলে C থামে না—মিল পাওয়া case থেকে নিচের সব case ও default একে একে চলে যায় (fall-through)।`
     ],
     [
       R`'A' বর্ণের ASCII মান 65 হলে printf("%c", 'A' + 3); কী ছাপবে?`,
       ['D', '68', 'C', 'A3'],
       0,
-      R`সঠিক উত্তর ক: 'A' + 3 = 65 + 3 = 68, এবং %c স্পেসিফায়ার 68 ASCII কোডের বর্ণ 'D' ছাপে। (%d দিলে 68 ছাপত।)`
+      R`'A' + 3 = 65 + 3 = 68, এবং %c স্পেসিফায়ার 68 ASCII কোডের বর্ণ 'D' ছাপে। (%d দিলে 68 ছাপত।)`
     ],
     [
       R`C প্রোগ্রামে কোন লাইনের শেষে সেমিকোলন (;) বসে না?`,
       ['চলক ঘোষণা (int a = 5)', '#include &lt;stdio.h&gt;', 'return 0', 'printf("Hi")'],
       1,
-      R`সঠিক উত্তর খ: প্রিপ্রসেসর ডিরেক্টিভ (#include, #define) স্টেটমেন্ট নয়, তাই এদের শেষে সেমিকোলন বসে না। বাকি সব স্টেটমেন্টে ; বাধ্যতামূলক।`
+      R`প্রিপ্রসেসর ডিরেক্টিভ (#include, #define) স্টেটমেন্ট নয়, তাই এদের শেষে সেমিকোলন বসে না। বাকি সব স্টেটমেন্টে ; বাধ্যতামূলক।`
     ]
   ];
   Scholar.mcq(Q);
